@@ -1,0 +1,223 @@
+$(document).ready(function() {
+
+    var currentTab = 0; // Current tab is set to be the first tab (0)
+    let propertyIndex = 1;
+    const $profileInput = $('#profile-upload');
+    const $logoFileInput = $('#logo-file-upload');
+    showTab(currentTab); // Display the current tab
+    
+    // Initialize Cropme with circular viewport
+    let profileCropper = $('#profile-cropper-container').cropme({
+        container: { width: 150, height: 150 },
+        viewport: { width: 150, height: 150, type: 'circle' },
+        // zoom: { max: 3, enable: true },
+    });
+
+    // Initialize Cropme for Logo Image
+    let logoCropper = $('#logo-cropper-container').cropme({
+        container: { width: 150, height: 150 },
+        viewport: { width: 150, height: 150, type: 'square' },
+        zoom: { max: 3, enable: true },
+    });
+
+
+    // Open file input when clicking on cropper area
+    $('.select-image-btn, .choose-image-btn').on('click', function(e) {
+        e.preventDefault();
+        $(this).next('input').click();
+    });
+
+    // Load image into Cropme on file selection
+    $profileInput.on('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profileCropper.cropme('bind', { url: e.target.result }).then(() => {
+                    console.log("Profile image bound successfully.");
+                });                
+            };
+            reader.readAsDataURL(file);
+            $("#profile-cropper-container .cropme-container").css({ 'background' : 'none' });
+        }
+        $('#delete-icon').removeClass('d-none');
+    });
+
+    // Load image into Logo Cropme
+    $logoFileInput.on('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                logoCropper.cropme('bind', { url: e.target.result });
+            };
+            reader.readAsDataURL(file);
+            $("#logo-cropper-container .cropme-container").css({ 'background': 'none' });
+        }
+        $('#delete-logo').removeClass('d-none');
+    });
+
+    $('#delete-icon').on('click', function(e) {
+        e.preventDefault();
+        profileCropper.cropme('bind', { url: '' });
+        $profileInput.val('');
+        $(this).addClass('d-none');
+        $("#profile-cropper-container .cropme-container").css({ 'background' : '' });
+    });
+
+
+    $('#delete-logo').on('click', function(e) {
+        e.preventDefault();
+        logoCropper.cropme('bind', { url: '' });
+        $logoFileInput.val('');
+        $(this).addClass('d-none');
+        $("#logo-cropper-container .cropme-container").css({ 'background' : '' });
+    });
+
+    // On submit button click, crop and submit the form with AJAX
+    $('#submit-btn').on('click', function(e) {
+        e.preventDefault();
+        let form = $('#completeProfileForm')[0];
+        let formData = new FormData(form);
+        let cropPromises = [];
+
+        // Ensure any file input without a selected file is removed
+        $('input[type="file"]').each(function() {
+            if (!this.files || !this.files.length) {
+                $(this).remove();
+            }
+        });
+
+        // Check if profile image file input has a selected file
+        if ($profileInput[0].files && $profileInput[0].files[0]) {
+            const profilePromise = profileCropper.cropme('crop', { type: 'base64', width: 600, height: 600 })
+                .then(function(profileCroppedImg) {
+                    if (profileCroppedImg) {
+                        formData = checkImgAndAppendForm(formData, profileCroppedImg, 'profile_image');
+                    }
+                });
+            cropPromises.push(profilePromise);
+        }
+
+        // Check if logo image file input has a selected file
+        if ($logoFileInput.length && $logoFileInput[0].files && $logoFileInput[0].files[0]) {
+            const logoPromise = logoCropper.cropme('crop', { type: 'base64', width: 600, height: 600 })
+                .then(function(logoImage) {
+                    if (logoImage) {
+                        formData = checkImgAndAppendForm(formData, logoImage, 'agent_logo');
+                    }
+                });
+            cropPromises.push(logoPromise);
+        }
+
+        // Wait for all cropping to complete, then make the AJAX call
+        Promise.all(cropPromises).then(function() {
+            $.ajax({
+                url: $(form).attr('action'),
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(data) {
+                    $('#mainContainer').html(data);
+                    document.body.scrollTop = document.documentElement.scrollTop = 0;
+                }
+            });
+        });
+    });
+
+
+    function checkImgAndAppendForm(formData, croppedImg, inputName) {
+        if (croppedImg && /^data:image\/(jpeg|png|jpg);base64,[A-Za-z0-9+/]+={0,2}$/.test(croppedImg)) { // Check if base64 data exists
+            const { blob, extension } = base64ToBlob(croppedImg);
+            formData.append(inputName, blob, `${inputName}.${extension}`); // Append with dynamic extension
+        }
+        return formData;
+    }
+
+    $('#addMoreProperty').on('click', function (e) {
+        e.preventDefault();
+        propertyIndex++;
+
+        // Clone the template
+        const $newProperty = $('.addProperty').first().clone();
+        $newProperty.attr('data-property-index', propertyIndex);
+
+        // Update the text and attributes
+        $newProperty.find('.left-text').text(`Property ${propertyIndex}`);
+        $newProperty.find('.remove-property-btn').removeClass('d-none');
+        $newProperty.find('input, button, label').each(function () {
+            const $this = $(this);
+            if ($this.attr('id')) {
+                $this.attr('id', $this.attr('id').replace(/\d+/, propertyIndex));
+            }
+            if ($this.attr('name')) {
+                $this.attr('name', $this.attr('name').replace(/\[\d+\]/, `[${propertyIndex - 1}]`));
+            }
+            // Reset value for input fields
+            if ($this.is('input')) {
+                if ($this.attr('type') === 'text') {
+                    $this.val(''); // Clear text input
+                } else if ($this.attr('type') === 'file') {
+                    $this.val(null); // Clear file input
+                } else if ($this.attr('type') === 'radio') {
+                    $this.prop('checked', false); // Uncheck radio buttons
+                }
+            }
+        });
+
+        // Append new property to container
+        $('#appendPropertyHere').before($newProperty);
+
+        // Bind remove button event to new property
+        $newProperty.find('.remove-property-btn').on('click', function () {
+            $newProperty.remove();
+            reindexProperties();
+        });
+    });
+
+    function reindexProperties() {        
+        $('.property-container .addProperty').each(function (index) {
+            const $property = $(this);
+            propertyIndex = index + 1; // Display-friendly index
+
+            $property.attr('data-property-index', propertyIndex);
+            $property.find('.left-text').text(`Property ${propertyIndex}`);
+
+            $property.find('input, label').each(function () {
+                const $this = $(this);
+                if ($this.attr('id')) {
+                    $this.attr('id', $this.attr('id').replace(/\d+/, propertyIndex));
+                }
+                if ($this.attr('name')) {
+                    $this.attr('name', $this.attr('name').replace(/\[\d+\]/, `[${index}]`));
+                }
+            });
+        });
+    }
+
+    // Function to convert base64 to Blob and dynamically set the MIME type and extension
+    function base64ToBlob(base64) {
+        // Extract MIME type from Base64 string
+        const mimeMatch = base64.match(/^data:(image\/[a-zA-Z]+);base64,/);
+        const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+
+        // Determine the file extension based on the MIME type
+        const extension = mimeType.split('/')[1];
+
+        // Convert Base64 to binary data
+        const binary = atob(base64.split(',')[1]);
+        const array = [];
+        for (let i = 0; i < binary.length; i++) {
+            array.push(binary.charCodeAt(i));
+        }
+
+         // Create the Blob object with the correct MIME type
+        const blob = new Blob([new Uint8Array(array)], { type: mimeType });
+
+        return { blob, extension }; // Return both the Blob and extension
+    }
+});

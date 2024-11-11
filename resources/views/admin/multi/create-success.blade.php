@@ -35,7 +35,7 @@
     		
     		<div class="row">
     				<div class="col-lg-12">
-    					<a href="http://1-800.lenoxproperty.com/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a></h1>
+    					<a href="{{ url('/') }}/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a></h1>
     				</div>
     		</div>
     		<br />

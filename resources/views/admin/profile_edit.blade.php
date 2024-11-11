@@ -471,7 +471,7 @@
                               <div class="col-md-6">
                                   <p>Profile Photo</p>
                             <div class="form-group  {{ $errors->has('photo')? 'has-error':'' }}">
-                                <label class="col-sm-6 control-label">@if($user->photo)<img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" class="profile-avatar" />@else No Photo @endif</label>
+                                <label class="col-sm-6 control-label">@if($user->photo)<img src="{{ url('/') }}/uploads/avatar/{{ $user->photo }}" class="profile-avatar" />@else No Photo @endif</label>
                                 <div class="col-sm-6">
                                     <input type="file" id="photo" name="photo" class="filestyle" placeholder="{{ $user->photo }}" >
                                     {!! $errors->has('photo')? '<p class="help-block">'.$errors->first('photo').'</p>':'' !!}
@@ -479,9 +479,9 @@
                             </div>
                             </div>
                             <div class="col-md-6">
-                                <p>Logo - <a href="https://1-800.lenoxproperty.com/dashboard/u/posts/image-crop">Click here to crop your logo for a cleaner look and / or to remove any extra whitespace.</a></p>
+                                <p>Logo - <a href="{{ url('/') }}/dashboard/u/posts/image-crop">Click here to crop your logo for a cleaner look and / or to remove any extra whitespace.</a></p>
                             <div class="form-group  {{ $errors->has('agent_logo')? 'has-error':'' }}">
-                                <label class="col-sm-6 control-label">@if($user->agent_logo)<img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo  }}" class="profile-avatar" />@else No Photo @endif</label>
+                                <label class="col-sm-6 control-label">@if($user->agent_logo)<img src="{{ url('/') }}/uploads/avatar/{{ $user->agent_logo  }}" class="profile-avatar" />@else No Photo @endif</label>
                                 <div class="col-sm-6">
                                     <input type="file" id="agent_logo" name="agent_logo" class="filestyle" placeholder="{{ $user->agent_logo }}" >
                                         {!! $errors->has('agent_logo')? '<p class="help-block">'.$errors->first('agent_logo').'</p>':'' !!}

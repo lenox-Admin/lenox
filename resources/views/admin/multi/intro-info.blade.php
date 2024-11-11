@@ -35,12 +35,12 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="residential_rental" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=residential_rental&sale_type=Rental';">
+                    <input type="radio" name="category" value="residential_rental" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=residential_rental&sale_type=Rental';">
                     <img src="{{ asset('assets/img/res-rent.png') }}" />
                     <br>
                 </div>
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="residential_sale" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Condo';">
+                    <input type="radio" name="category" value="residential_sale" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Condo';">
                     <img src="{{ asset('assets/img/condo-sale.png') }}" />
                     <br>
                 </div>
@@ -48,12 +48,12 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="residential_sale" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Single-Family';">
+                    <input type="radio" name="category" value="residential_sale" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Single-Family';">
                     <img src="{{ asset('assets/img/home-sale.png') }}" />
                     <br>
                 </div>
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="residential_sale" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Multi-Family';">
+                    <input type="radio" name="category" value="residential_sale" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=residential_sale&sale_type=Multi-Family';">
                     <img src="{{ asset('assets/img/mf-sale.png') }}" />
                     <br>
                 </div>
@@ -61,12 +61,12 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="commercial_rental" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=commercial_rental&sale_type=Commercial';">
+                    <input type="radio" name="category" value="commercial_rental" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=commercial_rental&sale_type=Commercial';">
                     <img src="{{ asset('assets/img/comm-lease.png') }}" />
                     <br>
                 </div>
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="commercial_sale" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=commercial_sale&sale_type=Commercial';">
+                    <input type="radio" name="category" value="commercial_sale" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=commercial_sale&sale_type=Commercial';">
                     <img src="{{ asset('assets/img/comm-sale.png') }}" />
                     <br>
                 </div>
@@ -74,7 +74,7 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <input type="radio" name="category" value="land_sale" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/u/posts/multi/create-info?category=land_sale&sale_type=land_sale';">
+                    <input type="radio" name="category" value="land_sale" onclick="window.location='{{ url('/') }}/dashboard/u/posts/multi/create-info?category=land_sale&sale_type=land_sale';">
                     <img src="{{ asset('assets/img/land-sale.png') }}" />
                     <br>
                 </div>

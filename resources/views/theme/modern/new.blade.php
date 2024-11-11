@@ -313,7 +313,7 @@ src="http://realtyri.com/uploads/logo/1493298353wsgtd-1489070237fcmar-logo.png" 
 	</div>
 </div>
 <div align="center">
-<h3><a class="btn btn-info btn-lg" href="http://1-800.lenoxproperty.com/pmclisting?q=">To see only professionally managed apartments, click here.</a></h3>
+<h3><a class="btn btn-info btn-lg" href="{{ url('/') }}/pmclisting?q=">To see only professionally managed apartments, click here.</a></h3>
 </div>
 
 <div class="modern-post-ad-call-to-action">
