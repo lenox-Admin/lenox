@@ -60,15 +60,24 @@ $('.back-btn').on('click', function(e) {
 
 $('.next-btn-click').on('click', function(e) {
     e.preventDefault()
-    var valid = true;
-    $(this).closest('.tab').find('.url-input').each(function() {        
+          
+    if(validateCurrentTab($(this))) {
+        showTab(++currentTab);
+    }
+});
+
+function validateCurrentTab($this) {
+    let valid = true;
+    console.log($this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)'));
+    
+    $this.closest('.tab').find('.url-input').each(function() {        
         if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {
             $(this).addClass('is-invalid');
             $(this).next('.invalid-feedback').show();
             valid = false;
         }
     });    
-    $(this).closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {    
+    $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {    
         if (!$(this).val()) {
             $(this).addClass('is-invalid');
             $(this).next('.invalid-feedback').show(); // Ensure there's a span or element with a class 'invalid-feedback'
@@ -77,12 +86,10 @@ $('.next-btn-click').on('click', function(e) {
             $(this).removeClass('is-invalid');
             $(this).next('.invalid-feedback').hide();
         }
-    });        
-    if(valid) {
-        showTab(++currentTab);
-    }
-});
+    });
 
+    return valid;
+}
 
 function showTab(n) {
     // This function will display the specified tab of the form...

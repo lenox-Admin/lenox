@@ -32,7 +32,7 @@
                                     <label for="input-20-video">Upload up to 20 photos which show your work</label>
                                     <div class="col-sm-12 image-container">
                                         <button class="choose-image-btn">Choose Files</button>
-                                        <input type="file" class="hidden-file-input fileInput form-control" name="photo6" multiple>
+                                        <input type="file" class="hidden-file-input fileInput form-control" name="photo6[]" multiple>
                                     </div>
                                     <ul class="fileList"></ul>
                                 </div>

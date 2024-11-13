@@ -19,7 +19,7 @@ class ProfileController extends Controller
             return redirect()->to('dashboard');
         }
         if($request->ajax()) {
-            $input = $request->except(['_token', 'pintrest', 'linkedin', 'tiktok']);
+            $input = $request->except(['_token']);
             $input['user_temp'] = $input['user_type'];
             $user->update($input);
             return view('profile.setup-success')->render();
@@ -188,10 +188,9 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('photo6')){
-        	foreach($request->file('photo6') as $livefile) {
+            foreach($request->file('photo6') as $livefile) {
                 $name=$livefile->getClientOriginalName();
                 $livefile->move(public_path().'/files/', $name);  
-                $data[] = $name;
                 
                 Media::create ( [ 
                     'user_id' => $user->id,

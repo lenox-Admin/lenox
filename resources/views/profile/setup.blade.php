@@ -284,6 +284,7 @@
                                     <option value="tiles">Tile Contractors</option>
                                     <option value="windows">Window Contractors</option>
                                 </select>
+                                <div class="invalid-feedback">Please enter a valid sub category.</div>
                             </div>
                         </div>
                         <div class="form-group">
@@ -388,31 +389,37 @@
                         <div class="form-group">
                             <div class="col-sm-6">
                                 <label for="fb-input-id" class="form-label">Facebook</label>
-                                <input type="text" class="form-control" name="facebook" id="fb-input-id" placeholder="Enter Facebook URL">
+                                <input type="text" class="form-control url-input" name="facebook" id="fb-input-id" placeholder="Enter Facebook URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                             <div class="col-sm-6">
                                 <label for="insta-input-id" class="form-label">Instagram</label>
-                                <input type="text" class="form-control" name="instagram" id="insta-input-id" placeholder="Enter Instagram URL">
+                                <input type="text" class="form-control url-input" name="instagram" id="insta-input-id" placeholder="Enter Instagram URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-sm-6">
                                 <label for="twitter-input-id" class="form-label">Twitter</label>
-                                <input type="text" class="form-control" name="twitter" id="twitter-input-id" placeholder="Enter Twitter URL">
+                                <input type="text" class="form-control url-input" name="twitter" id="twitter-input-id" placeholder="Enter Twitter URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                             <div class="col-sm-6">
                                 <label for="pintrest-input-id" class="form-label">Pintrest</label>
-                                <input type="text" class="form-control" name="pintrest" id="pintrest-input-id" placeholder="Enter Pintrest URL">
+                                <input type="text" class="form-control url-input" name="pintrest" id="pintrest-input-id" placeholder="Enter Pintrest URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-sm-6">
                                 <label for="linkedin-input-id" class="form-label">Linkedin</label>
-                                <input type="text" class="form-control" name="linkedin" id="linkedin-input-id" placeholder="Enter Linkedin URL">
+                                <input type="text" class="form-control url-input" name="linkedin" id="linkedin-input-id" placeholder="Enter Linkedin URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                             <div class="col-sm-6">
                                 <label for="tiktok-input-id" class="form-label">TikTok</label>
-                                <input type="text" class="form-control" name="tiktok" id="tiktok-input-id" placeholder="Enter TikTok URL">
+                                <input type="text" class="form-control url-input" name="tiktok" id="tiktok-input-id" placeholder="Enter TikTok URL">
+                                <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
                         <div class="form-group">
@@ -441,23 +448,25 @@
     $('#submit-btn').on('click', function (e) {
         e.preventDefault(); // Prevent the default form submission behavior
         // Update CKEditor instances
-        for (instance in CKEDITOR.instances) {
-            CKEDITOR.instances[instance].updateElement();
-        }
-        var form_data = $(this).closest('form').serialize();
-
-        $.ajax({
-            url: '{{ route('profile.setup') }}',
-            type: "POST",
-            data: form_data,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function (data) {
-                $('#mainContainer').html(data);
-                document.body.scrollTop = document.documentElement.scrollTop = 0;
+        if(validateCurrentTab($(this))) {
+            for (instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
             }
-        });
+            var form_data = $(this).closest('form').serialize();
+
+            $.ajax({
+                url: '{{ route('profile.setup') }}',
+                type: "POST",
+                data: form_data,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (data) {
+                    $('#mainContainer').html(data);
+                    document.body.scrollTop = document.documentElement.scrollTop = 0;
+                }
+            });
+        }
     });
    
 </script>

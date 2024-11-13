@@ -414,6 +414,27 @@
                                             {!! $errors->has('instagram')? '<p class="help-block">'.$errors->first('instagram').'</p>':'' !!}
                                         </div>
                                     </div>
+                                    <div class="form-group {{ $errors->has('pintrest')? 'has-error':'' }}">
+                                        <label for="pintrest" class="col-sm-4 control-label">Pintrest</label>
+                                        <div class="col-sm-8">
+                                            <input type="pintrest" class="form-control" id="pintrest" value="{{ old('pintrest')? old('pintrest') : $user->pintrest }}" name="pintrest" placeholder="Pintrest">
+                                            {!! $errors->has('pintrest')? '<p class="help-block">'.$errors->first('pintrest').'</p>':'' !!}
+                                        </div>
+                                    </div>
+                                    <div class="form-group {{ $errors->has('linkedin')? 'has-error':'' }}">
+                                        <label for="linkedin" class="col-sm-4 control-label">Linkedin</label>
+                                        <div class="col-sm-8">
+                                            <input type="linkedin" class="form-control" id="linkedin" value="{{ old('linkedin')? old('linkedin') : $user->linkedin }}" name="linkedin" placeholder="Linkedin">
+                                            {!! $errors->has('linkedin')? '<p class="help-block">'.$errors->first('linkedin').'</p>':'' !!}
+                                        </div>
+                                    </div>
+                                    <div class="form-group {{ $errors->has('tiktok')? 'has-error':'' }}">
+                                        <label for="tiktok" class="col-sm-4 control-label">Tiktok</label>
+                                        <div class="col-sm-8">
+                                            <input type="tiktok" class="form-control" id="tiktok" value="{{ old('tiktok')? old('tiktok') : $user->tiktok }}" name="tiktok" placeholder="Tiktok">
+                                            {!! $errors->has('tiktok')? '<p class="help-block">'.$errors->first('tiktok').'</p>':'' !!}
+                                        </div>
+                                    </div>
                             </li>
 
                             <li>
