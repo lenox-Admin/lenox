@@ -29,9 +29,9 @@ $('input[name="user_type"]').on('click', function() {
 
 $("#select-professional").change(function () {
     if ($(this).val() == "contractors") {
-        $("#subcat_wrap").show();
+        $("#subcat_wrap").show().find('input, textarea, select').prop('disabled', false);
     } else {
-        $("#subcat_wrap").hide();
+        $("#subcat_wrap").hide().find('input, textarea, select').prop('disabled', true);
     }
 });
 
@@ -67,9 +67,7 @@ $('.next-btn-click').on('click', function(e) {
 });
 
 function validateCurrentTab($this) {
-    let valid = true;
-    console.log($this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)'));
-    
+    let valid = true;    
     $this.closest('.tab').find('.url-input').each(function() {        
         if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {
             $(this).addClass('is-invalid');
