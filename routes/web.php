@@ -216,9 +216,20 @@ Route::group(['prefix'=>'login'], function(){
 
 Route::resource('user', 'UserController');
 
+
 //Dashboard Route
 Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
     Route::get('/', ['as'=>'dashboard', 'uses' => 'DashboardController@dashboard']);
+
+    Route::group(['prefix' => 'property'], function() {
+        Route::get('/create/{step}', 'PropertyController@create')->name('v1.property.create');
+        Route::post('/create/{step}', 'PropertyController@store')->name('v1.property.store');
+        Route::get('/success', 'PropertyController@success')->name('v1.property.success');
+        Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('v1.property.deleteMedia');
+        Route::POST('/uploadMedia', 'PropertyController@uploadMedia')->name('v1.property.uploadMedia');
+        Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('v1.property.updateMediaOrder');
+    });
+    
     
     Route::post('register_user', ['as'=>'register_user', 'uses' => 'UserController@registerUser']);
     

@@ -1,4 +1,4 @@
-.delete-icon {
+.delete-icon{
     position: absolute;
     top: 0;
     right: 0;
@@ -82,7 +82,7 @@ input[type='file'] {
     position: relative;
 }
 
-.choose-image-btn {
+.choose-image-btn, .choose-pdf-btn {
     width: 185px;
     height: 36px !important;
     border-radius: 10px 0px 0px 0px;

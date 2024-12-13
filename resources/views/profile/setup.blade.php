@@ -70,7 +70,7 @@
                             <label>
                                 <input type="radio" name="user_type" value="agent" class="hidden-radio">
                                 <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3 class="fw-500">Realtor</h3>
+                                <h3 class="fw-500">Real Estate Agent</h3>
                             </label>
                         </div>
                     </div>
@@ -81,27 +81,29 @@
                     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
                     <p class="center-line">My Company</p>
                     <div class="company-container">
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="company-name-id" class="form-label">Company Name *</label>
                                 <input type="text" class="form-control" id="company-name-id" name="company" placeholder="ex: Lenox Property" required>
                                 <div class="invalid-feedback">Please enter a valid company name.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-number-id" class="form-label">Street Number *</label>
                                 <input type="text" class="form-control" id="street-number-id" name="street_num" placeholder="ex: 94" required>
                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-name-id" class="form-label">Street Name *</label>
                                 <input type="text" class="form-control" id="street-name-id" name="street_name" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-type-id" class="form-label">Street Type *</label>
                                 <select class="form-control" id="street-type-id" name="street_type" required>
                                     <option value="" disabled selected>Select a Street Type</option>
@@ -111,17 +113,21 @@
                                 </select>
                                 <div class="invalid-feedback">Please select a street type.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="unit-num-id" class="form-label">Unit No</label>
                                 <input type="text" class="form-control" id="unit-num-id" name="unit_no" placeholder="Enter Unit Number">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="zip-id" class="form-label">Zip *</label>
                                 <input type="text" class="form-control" id="zip-id" name="zip" placeholder="ex: 10001" required>
                                 <div class="invalid-feedback">Please enter a valid zip code.</div>
                             </div>
+                        </div>
+                        <div class="form-group">
                             <div class="col-sm-6">
                                 <label for="city-select-id" class="form-label">City *</label>
                                 <select class="form-control" id="city-select-id" name="city" required>
@@ -133,8 +139,8 @@
                                 <div class="invalid-feedback">Please select a city.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="state-select-id" class="form-label">State *</label>
                                 <select class="form-control" id="state-select-id" name="state" required>
                                     <option value="" disabled selected>Select a State</option>
@@ -143,20 +149,22 @@
                                 <div class="invalid-feedback">Please select a state.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="office-phone-id" class="form-label">Office Phone *</label>
                                 <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="website-id" class="form-label">Website *</label>
                                 <input type="text" class="form-control" id="website-id" name="website" placeholder="Enter your website URL" required>
                                 <div class="invalid-feedback">Please enter a valid website URL.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                             </div>
                         </div>
@@ -170,18 +178,20 @@
                         <span>This is your residential address and not the address of the property you want to sell/lease</span>
                     </p>
                     <div class="company-container">
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-number-id-1" class="form-label">Street Number</label>
                                 <input type="text" class="form-control" id="street-number-id-1" name="street_num" placeholder="ex: 94">
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-name-id-1" class="form-label">Street Name</label>
                                 <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-type-id-1" class="form-label">Street Type</label>
                                 <select class="form-control" id="street-type-id-1" name="street_type">
                                     <option value="" disabled selected>Select a Street Type</option>
@@ -190,17 +200,21 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="unit-num-id-1" class="form-label">Unit No</label>
                                 <input type="text" class="form-control" id="unit-num-id-1" name="unit_no" placeholder="Enter Unit Number">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="zip-id-1" class="form-label">Zip</label>
                                 <input type="text" class="form-control" id="zip-id-1" name="zip" placeholder="ex: 10001">
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="city-select-id-1" class="form-label">City</label>
                                 <select class="form-control" id="city-select-id-1" name="city">
                                     <option value="" disabled selected>Select a City</option>
@@ -210,8 +224,8 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="state-select-id-1" class="form-label">State</label>
                                 <select class="form-control" id="state-select-id-1" name="state">
                                     <option value="" disabled selected>Select a State</option>
@@ -219,18 +233,20 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
-                                <label for="office-phone-id-1" class="form-label">Office Phone</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="office-phone-id-1" class="form-label">Phone No.</label>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="mobile" placeholder="ex: (555) 555-1234">
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="website-id-1" class="form-label">Website</label>
                                 <input type="text" class="form-control" id="website-id-1" name="website" placeholder="Enter your website URL">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                             </div>
                         </div>
@@ -244,8 +260,8 @@
                         <span>This is your business address and not the address of the property you want to sell/lease</span>
                     </p>
                     <div class="company-container">
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="select-professional" class="form-label">What type of professional are you *</label>
                                 <select class="form-control" id="select-professional" name="category" required>
                                     <option value="" disabled selected>Select a category</option>
@@ -257,8 +273,8 @@
                             </div>
                         </div>
 
-                        <div class="form-group" id="subcat_wrap" style="display:none">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12" id="subcat_wrap" style="display:none">
+                            <div class="form-group">
                                 <label for="subcat" class="form-label">Subcategory *</label>
                                 <select class="form-control" id="subcat" name="subcat" required>
                                     <option value="">Subcategory Type</option>
@@ -287,27 +303,29 @@
                                 <div class="invalid-feedback">Please enter a valid sub category.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="company-name-id-2" class="form-label">Company Name *</label>
                                 <input type="text" class="form-control" id="company-name-id-2" name="company" placeholder="ex: Lenox Property" required>
                                 <div class="invalid-feedback">Please enter a valid company name.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-number-id-2" class="form-label">Street Number *</label>
                                 <input type="text" class="form-control" id="street-number-id-2" name="street_num" placeholder="ex: 94" required>
                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-name-id-2" class="form-label">Street Name *</label>
                                 <input type="text" class="form-control" id="street-name-id-2" name="street_name" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="street-type-id-2" class="form-label">Street Type *</label>
                                 <select class="form-control" id="street-type-id-2" name="street_type" required>
                                     <option value="" disabled selected>Select a Street Type</option>
@@ -317,30 +335,34 @@
                                 </select>
                                 <div class="invalid-feedback">Please select a street type.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="unit-num-id-2" class="form-label">Unit No</label>
                                 <input type="text" class="form-control" id="unit-num-id-2" name="unit_no" placeholder="Enter Unit Number">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="zip-id-2" class="form-label">Zip *</label>
                                 <input type="text" class="form-control" id="zip-id-2" name="zip" placeholder="ex: 10001" required>
                                 <div class="invalid-feedback">Please enter a valid zip code.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="city-select-id-2" class="form-label">City *</label>
                                 <select class="form-control" id="city-select-id-2" name="city" required>
                                     <option value="" disabled selected>Select a City</option>
-                                    @foreach (\App\Constants::CITIES as $item)
-                                        <option value="{{ $item }}">{{ $item }}</option>
-                                    @endforeach
+                                    @foreach (\App\City::getAllCities() as $item)
+                                    <option value="{{ $item->city_name }}">{{ $item->city_name }}</option>
+                                @endforeach
                                 </select>
                                 <div class="invalid-feedback">Please select a city.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="state-select-id-2" class="form-label">State *</label>
                                 <select class="form-control" id="state-select-id-2" name="state" required>
                                     <option value="" disabled selected>Select a State</option>
@@ -349,20 +371,22 @@
                                 <div class="invalid-feedback">Please select a state.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="office-phone-id-2" class="form-label">Office Phone *</label>
                                 <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="website-id-2" class="form-label">Website</label>
                                 <input type="text" class="form-control url-input" id="website-id-2" name="website" placeholder="Enter your website URL">
                                 <div class="invalid-feedback">Please enter a valid website URL.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                                <div class="form-group">
                                 <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                             </div>
                         </div>
@@ -374,56 +398,62 @@
                     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
                     <p class="center-line">About Me</p>
                     <div class="company-container">
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="title-input-id" class="form-label">Title</label>
                                 <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <label for="description-textarea" class="form-label">Description</label>
                                 <textarea name="description" class="form-control" id="description-textarea" name="description" cols="30" rows="10"></textarea>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="fb-input-id" class="form-label">Facebook</label>
                                 <input type="text" class="form-control url-input" name="facebook" id="fb-input-id" placeholder="Enter Facebook URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="insta-input-id" class="form-label">Instagram</label>
                                 <input type="text" class="form-control url-input" name="instagram" id="insta-input-id" placeholder="Enter Instagram URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="twitter-input-id" class="form-label">Twitter</label>
                                 <input type="text" class="form-control url-input" name="twitter" id="twitter-input-id" placeholder="Enter Twitter URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="pintrest-input-id" class="form-label">Pintrest</label>
                                 <input type="text" class="form-control url-input" name="pintrest" id="pintrest-input-id" placeholder="Enter Pintrest URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-6">
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="linkedin-input-id" class="form-label">Linkedin</label>
                                 <input type="text" class="form-control url-input" name="linkedin" id="linkedin-input-id" placeholder="Enter Linkedin URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
-                            <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
                                 <label for="tiktok-input-id" class="form-label">TikTok</label>
                                 <input type="text" class="form-control url-input" name="tiktok" id="tiktok-input-id" placeholder="Enter TikTok URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group">
                                 <button class="form-control next-btn" id="submit-btn">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                             </div>
                         </div>

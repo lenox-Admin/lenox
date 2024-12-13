@@ -1,11 +1,10 @@
 <?php
 
-// app/Constants.php
 namespace App;
 
 class Constants
 {
-    // Property Types
+        // Property Types
     const CITIES = [
         "Barrington",
         "Bristol",
@@ -42,7 +41,7 @@ class Constants
         "Woonsocket"
     ];
 
-    // Street Types
+        // Street Types
     const STREET_TYPES = [
         "Avenue",
         "Beach",
@@ -82,14 +81,217 @@ class Constants
     ];
 
     const PROF_CATEGORY = [
-        'contractors' => 'Contractors',
-        'inspectors' => 'Home Inspectors',
-        'agents' => 'Insurance Agents',
-        'photographers' => 'Photography',
-        'brokers' => 'Mortgage Lender',
-        'moving' => 'Moving',
-        'attorneys' => 'Real Estate Attorney',
+        'contractors'        => 'Contractors',
+        'inspectors'         => 'Home Inspectors',
+        'agents'             => 'Insurance Agents',
+        'photographers'      => 'Photography',
+        'brokers'            => 'Mortgage Lender',
+        'moving'             => 'Moving',
+        'attorneys'          => 'Real Estate Attorney',
         'real-estate-agents' => 'Real Estate Agents',
-        'videographers' => 'videographers'
+        'videographers'      => 'videographers'
     ];
+
+    const HEATING_TYPE = [
+        "No Heat"          => "No Heat",
+        "Baseboard"        => "Baseboard",
+        "Central Heat"     => "Central Heat",
+        "Steam"            => "Steam",
+        "Forced Air"       => "Forced Air",
+        "Forced Water"     => "Forced Water",
+        "Gas on Gas"       => "Gas on Gas",
+        "Geothermal"       => "Geothermal",
+        "Heat Pump"        => "Heat Pump",
+        "Hydro-Air"        => "Hydro-Air",
+        "Other Heat"       => "Other Heat",
+        "Partially Heated" => "Partially Heated",
+        "Radiant Heat"     => "Radiant Heat"
+    ];
+
+    const HEATING_FUEL = [
+        "none"     => "None",
+        "coal"     => "Coal",
+        "electric" => "Electric",
+        "gas"      => "Gas",
+        "bottle"   => "Bottle Gas",
+        "kerosene" => "Kerosene",
+        "oil"      => "Oil",
+        "solar"    => "Solar",
+        "wood"     => "Wood",
+        "other"    => "Other Fuel"
+    ];
+
+    const COOLING_TYPE = [
+        "none"       => "None",
+        "fan"        => "Attic Fan",
+        "central"    => "Central Air",
+        "ductless"   => "Ductless AC",
+        "heat"       => "Heat Pump",
+        "individual" => "Individual Unit",
+        "wall"       => "Wall Unit",
+        "whole"      => "Whole Hse Fan",
+        "window"     => "Window Units"
+    ];
+
+    const HOT_WATER_FUEL = [
+        "None"     => "None",
+        "Common"   => "Common",
+        "Electric" => "Electric",
+        "Gas"      => "Gas",
+        "In Fee"   => "In Fee",
+        "Oil"      => "Oil",
+        "Rented"   => "Rented",
+        "Solar"    => "Solar"
+    ];
+
+    const GARAGE_TYPE = [
+        "none"     => "None",
+        "attached" => "Attached",
+        "carport"  => "Carport",
+        "detached" => "Detached",
+        "integral" => "Integral",
+    ];
+
+    const BASEMENT_TYPE = [
+        "none"      => "None",
+        "crawl"     => "Crawl Space",
+        "full"      => "Full",
+        "partially" => "Partially Finished",
+        "finished"  => "Finished",
+    ];
+
+    const BASEMENT_ACCESS = [
+        "bulkhead" => "Bulkhead",
+        "intext"   => "Interior and Exterior",
+        "int"      => "Interior Only",
+        "walkout"  => "Walkout"
+    ];
+
+    const FINISHED_FLOOR = [
+        "ceramic"  => "Ceramic",
+        "hardwood" => "Hardwood",
+        "laminate" => "Laminate",
+        "marble"   => "Marble",
+        "other"    => "Other",
+        "parquet"  => "Parquet",
+        "particle" => "Particle Board",
+        "pine"     => "Pine",
+        "plywood"  => "Plywood",
+        "vinyl"    => "Vinyl",
+        "wall"     => "Wall to Wall Carpet"
+    ];
+
+    const APPLIANCES = [
+        'owned'      => 'Alarm Owned',
+        'rental'     => 'Alarm Rented',
+        'grill'      => 'Barbecue Grill',
+        'cable'      => 'Cable TV',
+        'ceilingfan' => 'Ceiling Fan',
+        'antenna'    => 'Central Antenna',
+        'vacuum'     => 'Central Vacuum',
+        'coal'       => 'Coal Stove',
+        'compressor' => 'Compressor',
+        'dish'       => 'Dishwasher',
+        'dryer'      => 'Dryer',
+        'elevator'   => 'Elevator',
+        'exhaust'    => 'Exhaust Fan',
+        'freight'    => 'Freight Elevator',
+        'furniture'  => 'Furniture',
+        'disposal'   => 'Garbage Disposal',
+        'grease'     => 'Grease Pit',
+        'hood'       => 'Hood',
+        'hottub'     => 'Hot Tub',
+        'hydraulic'  => 'Hydraulic Lift',
+        'intercom'   => 'Intercom',
+        'microwave'  => 'Microwave',
+        'oven'       => 'Oven/Range',
+        'pellet'     => 'Pellet Stove',
+        'fridge'     => 'Refrigerator',
+        'sat'        => 'Satellite Dish',
+        'sauna'      => 'Sauna',
+        'trash'      => 'Trash Compactor',
+        'tvantenna'  => 'TV Antenna',
+        'washer'     => 'Washer',
+        'whirlpool'  => 'Whirlpool',
+        'woodstove'  => 'Wood Stove'
+    ];
+
+    const CONDO_STYLE = [
+        'Below Ground Unit' => 'Below Ground Unit',
+        'Co-Op'             => 'Co-Op',
+        'Dock'              => 'Dock',
+        'High Rise'         => 'High Rise',
+        'Loft'              => 'Loft',
+        'One Level'         => 'One Level',
+        'Other'             => 'Other',
+        'Slip'              => 'Slip',
+        'Town House'        => 'Town House'
+    ];
+
+    const SINGLE_PROPERTY_STYLE = [
+            "Bungalow"               => "Bungalow",
+            "Cape Cod"               => "Cape Cod",
+            "Colonial"               => "Colonial",
+            "Contemporary"           => "Contemporary",
+            "Cottage"                => "Cottage",
+            "Historic"               => "Historic",
+            "Log Home"               => "Log Home",
+            "Manufactured / Mobile"  => "Manufactured / Mobile",
+            "Manufactured / Modular" => "Manufactured / Modular",
+            "Other"                  => "Other",
+            "Raised Ranch"           => "Raised Ranch",
+            "Ranch"                  => "Ranch",
+            "Single Family Attached" => "Single Family Attached",
+            "Split Level"            => "Split Level",
+            "Tri-level"              => "Tri-level",
+            "Tudor"                  => "Tudor",
+            "Victorian"              => "Victorian",
+    ];
+
+    const WATER = [
+        "Available"        => "Available",
+        "Cistern"          => "Cistern",
+        "Common Meter"     => "Common Meter",
+        "Connected"        => "Connected",
+        "In Fee"           => "In Fee",
+        "Individual Meter" => "Individual Meter",
+        "Municipal"        => "Municipal",
+        "None"             => "None",
+        "private"          => "Private",
+        "Public Available" => "Public Available",
+        "Public Connected" => "Public Connected",
+        "Well"             => "Well"
+    ];
+
+    const SEWER = [
+        "Available"  => "Available",
+        "Cesspool"  => "Cesspool",
+        "Common Meter" => "Common Meter",
+        "Connected"  => "Connected",
+        "In Fee" => "In Fee",
+        "Municipal"  => "Municipal",
+        "None"  => "None",
+        "Other"  => "Other",
+        "Pre-Treatment" => "Pre-Treatment",
+        "Public Avail" => "Public Avail",
+        "Septic System" => "Septic System",
+        "Storm"  => "Storm",
+        "Unknown"  => "Unknown",
+    ];
+
+    const PETS = [
+        "pets_nopets"     => "No Pets",
+        "pets_cats"       => "Cats",
+        "pets_large"      => "Large (25 lbs+)",
+        "pets_norestrict" => "No Restrictions",
+        "pets_negotiable" => "Negotiable",
+        "pets_small"      => "Small Dogs (under 25 lbs)",
+    ];
+
+    const SALE_TYPE = [
+        'condo' =>  'Condo',
+        'single-family' =>  'Single-Family',
+        'multi-family' =>  'Multi-Family',
+    ];
+
 }
