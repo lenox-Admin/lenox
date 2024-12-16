@@ -1,0 +1,211 @@
+@extends('layout.main')
+
+@section('page-css')
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+@endsection
+
+@section('main')
+    @if (!$lUser->is_basic())
+        @include('admin.sidebar_menu')
+    @endif
+
+    <div id="page-wrapper">
+        <div class="container-fluid">
+            <div class="row">
+                @include('admin.property.include.sidebar')
+                <!-- Main Content -->
+                <div class="col-sm-10">
+                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                        @csrf
+                        <input type="hidden" name="nextStep" value="2">
+                        <div class="custom-box">
+                            <p class="heading-line">Enter your property address
+                                <span>Use the search bar to fill in your address quickly.</span>
+                            </p>
+                            <div class="property-container">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div id="map" style="width: 100%; height: 400px; margin-bottom: 20px;"></div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="street-number-id-1" class="form-label">Street Number *</label>
+                                                <input type="text" class="form-control" id="street-number-id-1" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
+                                                <div class="invalid-feedback">Please enter a valid street number.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="street-name-id-1" class="form-label">Street Name *</label>
+                                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
+                                                <div class="invalid-feedback">Please enter a valid street name.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="street-type-id-1" class="form-label">Street Type *</label>
+                                                <select class="form-control" id="street-type-id-1" name="street_type" required>
+                                                    <option value="" disabled selected>Select a Street Type</option>
+                                                    @foreach (\App\Constants::STREET_TYPES as $item)
+                                                        <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <div class="invalid-feedback">Please enter a valid street type.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="unit-num-id-1" class="form-label">Unit No</label>
+                                                <input type="text" class="form-control" id="unit-num-id-1" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="zip-id-1" class="form-label">Zip *</label>
+                                                <input type="text" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                <div class="invalid-feedback">Please enter a valid zipcode.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="city-select-id-1" class="form-label">City *</label>
+                                                <select class="form-control" id="city-select-id-1" name="city_id" required>
+                                                    <option value="" disabled selected>Select a City</option>
+                                                    @foreach (\App\City::getAllCities() as $item)
+                                                        <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <div class="invalid-feedback">Please select a city.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="state-select-id-1" class="form-label">State *</label>
+                                                <select class="form-control" id="state-select-id-1" name="state_id" required>
+                                                    <option value="" disabled selected>Select a State</option>
+                                                    <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option>
+                                                </select>
+                                                <div class="invalid-feedback">Please select a state.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="col-sm-12">
+                                        <dic class="btn-container justify-content-end">
+                                            <div class="form-group">
+                                                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', 'property-type') }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                            </div>
+                                        </dic>
+                                    </div> --}}
+                                    @include('admin.property.include.buttons')
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('page-js')
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&libraries=places"></script>
+<script src="{{ asset('assets/js/property.js') }}"></script>
+<script>
+
+    let map, marker, autocomplete;
+
+    function initMap() {
+        // Initialize the map
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: { lat: 37.7749, lng: -122.4194 }, // Default center (San Francisco)
+            zoom: 13
+        });
+
+        // Initialize a marker
+        marker = new google.maps.Marker({
+            map: map,
+            draggable: true
+        });
+
+        // Initialize the autocomplete
+        autocomplete = new google.maps.places.Autocomplete(
+            $('#autocomplete')[0],
+            { types: ['geocode'] }
+        );
+
+        autocomplete.setFields(['address_component', 'geometry']);
+
+        // On place selection, update map and fields
+        autocomplete.addListener('place_changed', function () {
+            const place = autocomplete.getPlace();
+
+            if (place.geometry) {
+                // Update map
+                map.setCenter(place.geometry.location);
+                map.setZoom(15);
+                marker.setPosition(place.geometry.location);
+            }
+
+            updateAddressFields(place.address_components);
+        });
+
+        // Add event listener to marker for manual drag
+        google.maps.event.addListener(marker, 'dragend', function () {
+            const position = marker.getPosition();
+
+            // Geocode the dragged position
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ location: position }, function (results, status) {
+                if (status === 'OK' && results[0]) {
+                    updateAddressFields(results[0].address_components);
+
+                    // Update autocomplete input
+                    $('#autocomplete').val(results[0].formatted_address);
+                }
+            });
+        });
+
+        // Click map to place marker
+        google.maps.event.addListener(map, 'click', function (event) {
+            marker.setPosition(event.latLng);
+            map.panTo(event.latLng);
+
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ location: event.latLng }, function (results, status) {
+                if (status === 'OK' && results[0]) {
+                    updateAddressFields(results[0].address_components);
+                    $('#autocomplete').val(results[0].formatted_address);
+                }
+            });
+        });
+    }
+
+    // Update address fields
+    function updateAddressFields(components) {
+        const getAddressComponent = (type) => {
+            const component = components.find(c => c.types.includes(type));
+            return component ? component.long_name : '';
+        };
+
+        // Populate fields
+        $('#street-number').val(getAddressComponent('street_number'));
+        $('#street-name').val(getAddressComponent('route'));
+        $('#street-type').val(''); // Street type is not directly provided
+        $('#city').val(getAddressComponent('locality'));
+        $('#state').val(getAddressComponent('administrative_area_level_1'));
+        $('#zip').val(getAddressComponent('postal_code'));
+    }
+
+    // Initialize the autocomplete on window load
+    $(document).on('ready', function () {
+        initMap();
+    });
+</script>
+@endsection

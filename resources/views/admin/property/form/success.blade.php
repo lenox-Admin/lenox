@@ -1,0 +1,43 @@
+@extends('layout.main')
+
+@section('page-css')
+<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+@endsection
+
+@section('main')
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-sm-12">
+                    <div class="container text-center">
+                    <!-- Main Box -->
+                    <div class="success-custom-box">
+                        <div class="row">
+                            <div class="col-sm-12 mb-8">
+                                <img class="div-shadow" src="{{ asset('assets/images/green-check.png') }}" />
+                                <h4>
+                                    Congratulations. <br> Your property has been added. </h4>
+                            </div>
+                            <div class="col-sm-5">
+                                @if ($ad)
+                                    <a href="{{ route('single_ad', $ad->slug) }}" class="form-control later-btn">View property</a>
+                                @else
+                                    <a href="{{ route('my_ads')}}" class="form-control later-btn">View property</a>
+                                @endif
+                            </div>
+                            <div class="col-sm-7">
+                                <a href="{{ route('v1.property.create', 1) }}" class="form-control complete-btn">Add another property</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('page-js')
+
+@endsection

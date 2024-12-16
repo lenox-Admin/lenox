@@ -42,7 +42,7 @@
 
 						<div class="form-group">
 							<label for="taxes">Taxes</label>
-								<input type="text" class="form-control" id="taxes"
+								<input type="number" class="form-control" id="taxes"
 									value="{{ $ad->taxes }}" name="taxes"
 									placeholder="Taxes">
 						</div>

@@ -773,27 +773,27 @@
 						<label for="floors" class="col-sm-4 control-label">Finished Floor</label>
 						<div class="col-sm-8">
 							<input type="checkbox" value="1" name="ceramic" {{ $ad->ceramic
-						== '1'? 'checked="checked"' : '' }}>Ceramic</label>
-<input type="checkbox" value="1" name="hardwood" {{ $ad->hardwood
-						== '1'? 'checked="checked"' : '' }}>Hardwood</label>
-<input type="checkbox" value="1" name="laminate" {{ $ad->laminate
-						== '1'? 'checked="checked"' : '' }}>Laminate</label>
-<input type="checkbox" value="1" name="marble" {{ $ad->marble
-						== '1'? 'checked="checked"' : '' }}>Marble</label>
-<input type="checkbox" value="1" name="other" {{ $ad->other
-						== '1'? 'checked="checked"' : '' }}>Other</label>
-<input type="checkbox" value="1" name="parquet" {{ $ad->parquet
-						== '1'? 'checked="checked"' : '' }}>Parquet</label>
-<input type="checkbox" value="1" name="particle" {{ $ad->particle
-						== '1'? 'checked="checked"' : '' }}>Particle Board</label>
-<input type="checkbox" value="1" name="pine" {{ $ad->pine
-						== '1'? 'checked="checked"' : '' }}>Pine</label>
-<input type="checkbox" value="1" name="plywood" {{ $ad->plywood
-						== '1'? 'checked="checked"' : '' }}>Plywood</label>
-<input type="checkbox" value="1" name="vinyl" {{ $ad->vinyl
-						== '1'? 'checked="checked"' : '' }}>Vinyl</label>
-<input type="checkbox" value="1" name="wall" {{ $ad->wall
-						== '1'? 'checked="checked"' : '' }}>Wall to Wall Carpet</label>
+													== '1'? 'checked="checked"' : '' }}>Ceramic</label>
+							<input type="checkbox" value="1" name="hardwood" {{ $ad->hardwood
+													== '1'? 'checked="checked"' : '' }}>Hardwood</label>
+							<input type="checkbox" value="1" name="laminate" {{ $ad->laminate
+													== '1'? 'checked="checked"' : '' }}>Laminate</label>
+							<input type="checkbox" value="1" name="marble" {{ $ad->marble
+													== '1'? 'checked="checked"' : '' }}>Marble</label>
+							<input type="checkbox" value="1" name="other" {{ $ad->other
+													== '1'? 'checked="checked"' : '' }}>Other</label>
+							<input type="checkbox" value="1" name="parquet" {{ $ad->parquet
+													== '1'? 'checked="checked"' : '' }}>Parquet</label>
+							<input type="checkbox" value="1" name="particle" {{ $ad->particle
+													== '1'? 'checked="checked"' : '' }}>Particle Board</label>
+							<input type="checkbox" value="1" name="pine" {{ $ad->pine
+													== '1'? 'checked="checked"' : '' }}>Pine</label>
+							<input type="checkbox" value="1" name="plywood" {{ $ad->plywood
+													== '1'? 'checked="checked"' : '' }}>Plywood</label>
+							<input type="checkbox" value="1" name="vinyl" {{ $ad->vinyl
+													== '1'? 'checked="checked"' : '' }}>Vinyl</label>
+							<input type="checkbox" value="1" name="wall" {{ $ad->wall
+													== '1'? 'checked="checked"' : '' }}>Wall to Wall Carpet</label>
 						</div>
 					</div>
 						<div class="form-group {{ $errors->has('basement_type')? 'has-error':'' }}">

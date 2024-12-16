@@ -24,9 +24,9 @@ if (!function_exists('media_url')) {
             if ($img->type == 'image'){
                 if ($img->storage == 'public'){
                     if ($full_size){
-                        $url_path = asset('uploads/images/'.$img->media_name);
+                        $url_path = asset('public/uploads/images/'.$img->media_name);
                     }else{
-                        $url_path = asset('uploads/images/thumbs/'.$img->media_name);
+                        $url_path = asset('public/uploads/images/thumbs/'.$img->media_name);
                     }
                 }elseif ($img->storage == 's3'){
                     if ($full_size){

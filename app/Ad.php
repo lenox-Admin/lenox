@@ -8,6 +8,14 @@ use Illuminate\Support\Facades\Auth;
 class Ad extends Model
 {
     protected $guarded = [];
+
+    protected static function boot() {
+        parent::boot();
+    
+        static::creating(function ($model) {
+            $model->slug = $model->generateSlug();
+        });
+    }
     
     public function user(){
         return $this->belongsTo(User::class);
@@ -139,6 +147,29 @@ class Ad extends Model
         if ($this->open_house == 1)
             return true;
         return false;
+    }
+
+    public function generateSlug() {
+        $slugPrefix = $this->getSlugPrefix();
+        return $slugPrefix . unique_slug($this->title);
+    }
+    
+    protected function getSlugPrefix() {
+        if ($this->category == "residential_sale") {
+            return "residential-real-estate-";
+        } elseif ($this->category == "commercial_sale") {
+            return "commercial-real-estate-";
+        } elseif ($this->category == "land_sale") {
+            return "land-real-estate-";
+        } elseif (in_array($this->type, ["Condo", "Single-Family", "Loft", "Townhouse", "PMC"])) {
+            return "residential-rental-";
+        } elseif (in_array($this->type, [
+            "Office", "Flex", "Medical", "Restaurant", "Storefront", "Industrial", "Warehouse", "Other", "Commercial"
+        ])) {
+            return "commercial-lease-";
+        }
+    
+        return ""; // Default or fallback prefix
     }
 
 }

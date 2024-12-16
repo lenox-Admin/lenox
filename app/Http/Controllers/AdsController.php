@@ -4070,7 +4070,7 @@ public function upload(Request $request) {
 				'end_date' => Carbon::parse($request->end_date),
 		];
 		
-		dd($data);
+		// dd($data);
 		
         if(empty($request->session()->get('ad'))){
             $ad = new Ad();

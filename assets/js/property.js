@@ -1,0 +1,258 @@
+const $fileInput = $("#profile-upload");
+const $imgContainer = $(".img-container");
+const $dragBox = $(".drag-box");
+// let uploadedFiles = []; // Array to store new files
+// let originalFiles = []; // Array to track the initial files for reordering
+const $multiUnitsDropdown = $('#total_units');
+$(document).on('ready', function() {
+
+    // On submit button click, crop and submit the form with AJAX
+    $('#submit-btn').on('click', function(e) {
+        e.preventDefault();
+        let form = $('#propertyForm')[0];
+        $this = $(this);
+        if(validateForm(form)) {
+            removeCommaInNum();
+            let formData = new FormData(form);
+            $.ajax({
+                url: $(form).attr('action'),
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(data) {
+                    if(data.redirectTo) {
+                        window.location.href = $this.data('redirect-url');
+                    }
+                }
+            });
+        } else {
+            $('html, body').animate({
+                scrollTop: $('.is-invalid').offset().top - 200 //#DIV_ID is an example. Use the id of your destination on the page
+            }, 'slow');
+        }
+    });
+
+
+    function validateForm(form) {
+        let valid = true;
+        if (typeof CKEDITOR !== "undefined") {                
+            for (instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
+            }
+        }
+        // Validate all required inputs and selects
+        $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function() {
+            if (!$(this).val()) { // Trim to handle spaces
+                $(this).addClass('is-invalid');
+                $(this).closest('.form-group').find('.invalid-feedback').show(); // Ensure you have an element with 'invalid-feedback' class next to the input
+                valid = false;
+            } else {
+                $(this).removeClass('is-invalid');
+                $(this).closest('.form-group').find('.invalid-feedback').hide();
+            }
+        });
+    
+        // Validate URL fields if needed
+        $(form).find('.url-input').each(function() {
+            const urlValue = $(this).val().trim();
+            if (urlValue && !isValidUrl(urlValue)) { // Validate only if there's a value
+                $(this).addClass('is-invalid');
+                $(this).next('.invalid-feedback').show();
+                valid = false;
+            } else {
+                $(this).removeClass('is-invalid');
+                $(this).next('.invalid-feedback').hide();
+            }
+        });
+    
+        return valid;
+    }
+
+    $('#back-btn').on('click', function(e) {
+        e.preventDefault();
+        window.location.href = $(this).data('redirect-url');
+    });
+
+    // Open file input when clicking on cropper area
+    $('.select-image-btn, .choose-image-btn').on('click', function(e) {
+        e.preventDefault();
+        $(this).next('input').click();
+    });
+
+    // Function to validate URL format
+    function isValidUrl(url) {
+        const urlPattern = new RegExp(
+            '^(https?:\\/\\/)?' +                // Protocol (optional)
+            '((([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,})' + // Domain
+            '|((\\d{1,3}\\.){3}\\d{1,3}))' +      // OR IP (v4) address
+            '(\\:\\d+)?(\\/[-a-zA-Z0-9@:%_+.~#?&/=]*)?' + // Port and path
+            '(\\?[;&a-zA-Z0-9%_+.~#?&/=]*)?' +    // Query string (optional)
+            '(\\#[-a-zA-Z0-9_]*)?$'               // Fragment (optional)
+        );
+
+        return urlPattern.test(url);
+    }
+
+    // Format number with commas while typing
+    $("input[data-type='number']").on('input', function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (!isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        } else {
+            $(this).val(0);
+        }
+    });
+
+    function removeCommaInNum() {
+        $("input[data-type='number']").each(function() {
+            const value = $(this).val().replace(/,/g, ''); // Remove commas
+            $(this).val(value); // Set the clean value
+        });
+    }
+
+    // Handle changes in the multi_units dropdown
+    $multiUnitsDropdown.on('change', function () {        
+        const selectedUnits = parseInt($(this).val(), 4); // Get the selected value
+        const existingUnitSections = $('.unit-section');
+
+        // Remove excess sections if decreasing units
+        if (existingUnitSections.length > selectedUnits) {
+            existingUnitSections.slice(selectedUnits).remove();
+        }
+
+        // Add new sections if increasing units
+        for (let i = existingUnitSections.length + 1; i <= selectedUnits; i++) {
+            appendUnitSection(i);
+        }
+    });
+
+    // Handle the "All Units are Same" checkbox
+    $('#all-unit-same').on('change', function () {
+        if (this.checked) {
+            $(".unit-section[data-unit=1] .heading-line").text('Unit');
+            $('.unit-section').filter(function() {
+                return $(this).data('unit') !== 1;
+            }).hide();
+        } else {
+            $(".unit-section[data-unit=1] .heading-line").text('Unit 1');
+            $('.unit-section').show();
+        }
+    });
+    
+    $multiUnitsDropdown.trigger('change');
+    
+});
+function copyUnitData(element) {
+    const sourceId = $(element).data('source');
+    const targetId = $(element).data('target');
+    const $source = $(`.unit-section[data-unit="${sourceId}"]`);
+    const $target = $(`.unit-section[data-unit="${targetId}"]`);
+    
+    $target.find('select, input').each(function () {
+        const $this = $(this);
+        const name = $this.attr('name');
+
+        // Check if the `name` attribute exists
+        if (name) {
+            const sourceName = name.replace(`[${targetId}]`, `[${sourceId}]`);
+            const value = $source.find(`[name="${sourceName}"]`).val();
+            $this.val(value);
+        }
+    });
+}  
+
+// Function to append a new unit section
+function appendUnitSection(unitNumber) {
+    let checkboxTemplate = '';
+
+    // Dynamic checkbox for copying data
+    if (unitNumber > 1) {
+        checkboxTemplate = `<div class="d-flex" style="gap:15px">
+            <span>Copy</span>`;
+        for (let i = 1; i < unitNumber; i++) {
+            checkboxTemplate += `<div class="checkbox-group mt-3">
+                    <label for="copy-unit-data-${i}" class="checkbox-label" style="width:100% !important">
+                        <input type="checkbox" class="copy-unit-data" onclick="copyUnitData(this)" data-source="${i}" data-target="${unitNumber}" 
+                        id="copy-unit-data-${i}">Unit ${i}
+                    </label>
+                </div>`;
+        }
+        checkboxTemplate += `</div>`;
+    }
+    const multiLease = {
+        "vacant"  : "Vacant",
+        "owner"   : "Owner",
+        "relative": "relative",
+        "leased"  : "leased",
+        "no lease": "no lease"
+    }
+
+    const unitTemplate = `
+        <div class="unit-section" data-unit="${unitNumber}">
+        <div class="col-sm-12">
+            <div class="d-flex justify-content-between">
+                <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Unit ${unitNumber}</p>
+                ${checkboxTemplate}
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group">
+                <label for="multi_type_${unitNumber}" class="form-label">Unit Type</label>
+                <select class="form-control" id="multi_type_${unitNumber}" name="unit_details[${unitNumber}][multi_type]">
+                    <option value="" disabled selected>Select Unit Type</option>
+                    <option value="residential">Residential</option>
+                    <option value="commercial">Commercial</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="multi_beds_${unitNumber}" class="form-label">Beds</label>
+                <select class="form-control" id="multi_beds_${unitNumber}" name="unit_details[${unitNumber}][multi_beds]">
+                    <option value="" disabled selected>Select Beds</option>
+                    <option value="Studio">Studio</option>
+                    ${[...Array(10).keys()].map(num => `<option value="${num + 1}">${num + 1}</option>`).join('')}
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="multi_sqft_${unitNumber}">Square Footage</label>
+                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_sqft]" id="multi_sqft_${unitNumber}" 
+                    placeholder="Enter Sq. Footage">
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="multi_baths_${unitNumber}" class="form-label">Full Bathrooms</label>
+                <select class="form-control" id="multi_baths_${unitNumber}" name="unit_details[${unitNumber}][multi_baths]">
+                    <option value="" disabled selected>Select Full Bathrooms</option>
+                    ${[...Array(10).keys()].map(num => `<option value="${num + 1}">${num + 1}</option>`).join('')}
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="multi_rent_${unitNumber}">Rent</label>
+                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_rent]" id="multi_rent_${unitNumber}" 
+                    placeholder="Enter Rent">
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="multi_lease_${unitNumber}" class="form-label">Lease</label>
+                <select class="form-control" id="multi_lease_${unitNumber}" name="unit_details[${unitNumber}][multi_lease]">
+                    <option value="" disabled selected>Select Lease</option>
+                     ${Object.keys(multiLease).map(key => `<option value="${key}">${multiLease[key]}</option>`).join('')}
+                </select>
+            </div>
+        </div>
+    `;
+    
+    $('#appendUnitDetails').append(unitTemplate);
+}
+

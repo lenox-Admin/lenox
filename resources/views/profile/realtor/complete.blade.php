@@ -27,29 +27,29 @@
                             <span>Additional info about this section can be added here</span>
                         </p>
                         <div class="company-container">
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video2-input-id" class="form-label">Video 1 URL</label>
                                     <input type="text" class="form-control url-input" id="video2-input-id" name="video2" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video3-input-id" class="form-label">Video 2 URL</label>
                                     <input type="text" class="form-control url-input" id="video3-input-id" name="video3" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video4-input-id" class="form-label">Video 3 URL</label>
                                     <input type="text" class="form-control url-input" id="video4-input-id" name="video4" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12"> 
+                            <div class="col-sm-12"> 
+                                <div class="form-group">
                                     <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
@@ -64,8 +64,8 @@
                         </p>
                         <div class="property-container">
                             <div class="addProperty" data-property-index="1">
-                                <div class="form-group">
-                                    <div class="col-sm-12">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
                                         <div class="header-row">
                                             <h4 class="left-text">Property 1</h4>
                                             <h4 class="right-text remove-property-btn d-none">
@@ -76,16 +76,18 @@
                                         <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Enter address">
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <div class="col-sm-6">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
                                         <label for="selling-input-1" class="form-label">Selling Price</label>
                                         <input type="text" class="form-control" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
                                     </div>
-                                    <div class="col-sm-6">
+                                </div>
+                                <div class="col-sm-6">
+                                    {{-- <div class="form-group"> --}}
                                         <div>
                                             <label class="d-block">Who did you represent?</label>
                                         </div>
-                                        <div class="form-group mt-4 mb-0">
+                                        <div class="form-group mt-4 mb-0 d-flex">
                                             <div class="radio-inline custom-radio">
                                                 <label><input type="radio" name="property[0][representation]" value="Buyer" checked> Buyer</label>
                                             </div>
@@ -96,10 +98,10 @@
                                                 <label><input type="radio" name="property[0][representation]" value="Both"> Both</label>
                                             </div>
                                         </div>                               
-                                    </div>
+                                    {{-- </div> --}}
                                 </div>
-                                <div class="form-group">
-                                    <div class="col-sm-12">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
                                         <div class="col-sm-12 image-container">
                                             <button class="choose-image-btn">Choose an image</button>
                                             <input type="file" class="hidden-file-input" name="property[0][image]">
@@ -109,15 +111,15 @@
                                 <hr>
                             </div>
                             <div id="appendPropertyHere"></div>
-                            <div class="form-group add-more">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group add-more">
                                     <div class="header-row">
                                         <button class="left-text" id="addMoreProperty">+ Add another property</button>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12"> 
+                            <div class="col-sm-12">  
+                                <div class="form-group">
                                     <button class="form-control next-btn" id="submit-btn">Complete Setup <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
@@ -126,8 +128,8 @@
                 </div>
                 <div class="row">
                     <div class="property-container">
-                        <div class="form-group add-later-btn text-center">
-                            <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <div class="form-group add-later-btn text-center">
                                 <a href="http://1-800.lenoxproperty.local/dashboard" class="later-btn">I'll do this later</a>
                             </div>
                         </div>

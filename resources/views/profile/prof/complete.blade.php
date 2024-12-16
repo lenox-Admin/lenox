@@ -27,39 +27,39 @@
                             <span>Additional info about this section can be added here</span>
                         </p>
                         <div class="company-container">
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="input-20-video">Upload up to 20 photos which show your work</label>
-                                    <div class="col-sm-12 image-container">
+                                    <div class="image-container">
                                         <button class="choose-image-btn">Choose Files</button>
                                         <input type="file" class="hidden-file-input fileInput form-control" name="photo6[]" multiple>
                                     </div>
                                     <ul class="fileList"></ul>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video2-input-id" class="form-label">Video 1 URL</label>
                                     <input type="text" class="form-control url-input" id="video2-input-id" name="video2" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video3-input-id" class="form-label">Video 2 URL</label>
                                     <input type="text" class="form-control url-input" id="video3-input-id" name="video3" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <label for="video4-input-id" class="form-label">Video 3 URL</label>
                                     <input type="text" class="form-control url-input" id="video4-input-id" name="video4" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12"> 
+                            <div class="col-sm-12"> 
+                                <div class="form-group">
                                     <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
@@ -73,8 +73,8 @@
                             <span>Additional info about this section can be added here</span>
                         </p>
                         <div class="company-container">
-                            <div class="form-group">
-                                <div class="col-sm-10">
+                            <div class="col-sm-10">
+                                <div class="form-group">
                                     <label for="video2-input-id" class="form-label mb-3">Select all the payment types you accept</label>
                                     <div class="row">
                                         <div class="col-sm-4 mb-3">
@@ -140,8 +140,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <div class="day-selector">
                                         <label style="flex:1">Days</label>
                                         <div class="day-option monday" data-day="Monday">M</div>
@@ -200,8 +200,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="col-sm-12"> 
+                            <div class="col-sm-12">
+                                <div class="form-group">
                                     <button class="form-control next-btn" id="submit-btn">Complete Setup <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
@@ -253,7 +253,6 @@
             $('.fileInput').on('change', function() {
                 const files = $(this)[0].files;
                 const fileList = $(this).closest('.form-group').find('.fileList');
-                console.log(fileList);
                 
                 fileList.empty();
 

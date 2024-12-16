@@ -15,7 +15,7 @@
                 <a href="{{ route('dashboard') }}" class="form-control later-btn">I'll do it later</a>
             </div>
             <div class="col-sm-8">
-                <a href="{{ route('property.add') }}" class="form-control complete-btn">Add your first property</a>
+                <a href="{{ route('v1.property.create', 1) }}" class="form-control complete-btn">Add your first property</a>
             </div>
         </div>
     </div>

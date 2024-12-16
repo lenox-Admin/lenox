@@ -12,4 +12,8 @@ class City extends Model
     public function state(){
         return $this->belongsTo(State::class);
     }
+
+    public static function getAllCities() {
+        return self::where('state_id', 1)->orderBy('city_name')->get();
+    }
 }

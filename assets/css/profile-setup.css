@@ -26,7 +26,7 @@ h1 {
 
 /* Main container with border-radius */
 .custom-box {
-    border: 1px solid rgba(128, 128, 128, 0.5);
+    border: 1px solid #80808080;
     /* Light grey with opacity */
     border-radius: 40px;
     padding: 50px 100px;
@@ -34,7 +34,7 @@ h1 {
     margin: 30px auto;
     width: 80%;
     /* Adjust width as per your need */
-    background: rgba(255, 255, 255, 1);
+    background: #ffffff;
     margin-bottom: 8rem;
 
     label p {
@@ -46,9 +46,7 @@ h1 {
 .center-line {
     font-size: 18px;
     margin-top: 30px;
-    /* Spacing below the line */
     margin-bottom: 30px;
-    /* Spacing below the line */
     font-size: 24px;
     font-weight: 400;
     line-height: 36px;
@@ -129,7 +127,7 @@ p span {
     
 
     .form-group {
-        display: flex;
+        /* display: flex;w */
         /* align-items: center; */
         margin-bottom: 40px;
         position: relative;
@@ -201,7 +199,7 @@ p span {
     width: 60%;
     /* Adjust width as per your need */
     background: rgba(255, 255, 255, 1);
-    margin-bottom: 8rem;
+    margin-bottom: 15rem;
 
     h4 {
         font-size: 24px;
@@ -238,9 +236,5 @@ p span {
         font-weight: 600;
         line-height: 30px;
         height: auto;
-    }
-
-    .btn-container {
-        margin: 40px 0 90px 0;
     }
 }

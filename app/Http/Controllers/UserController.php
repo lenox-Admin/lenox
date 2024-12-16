@@ -380,7 +380,7 @@ class UserController extends Controller
             // After creating the user send an email with the random token generated in the create method above
             $email = new EmailVerification(new User(['email_token' => $user_create->email_token, 'name' => $user_create->name]));
             //Mail::to($user_create->email)->send($email);
-            Mail::to('ronmellojr@gmail.com')->send($email);
+            // Mail::to('karan.jadav@growexx.com')->send($email);
             //dd("Mail sent!");
             DB::commit();
             return redirect(route('login'))->with('success', trans('We have sent you a verification email!'));
@@ -1081,7 +1081,9 @@ class UserController extends Controller
             $user->last_login = Carbon::now();
             $user->save();
             //dd("In loop!");
-
+            if($user->is_basic()) {
+                return redirect(route('profile.setup'));
+            }
             return redirect(route('dashboard'));
             //return redirect()->intended(route('dashboard'));
             //return redirect($request->session()->get('url.intended'));
