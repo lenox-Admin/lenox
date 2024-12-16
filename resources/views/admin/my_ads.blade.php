@@ -32,7 +32,7 @@
 
                 <div class="row">
     				<div class="col-lg-12">
-    					{{ $ads->total() }} Total Live Listings <a href="http://1-800.lenoxproperty.com/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a></h1>
+    					{{ $ads->total() }} Total Live Listings <a href="{{ url('/') }}/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a></h1>
     				</div>
     			</div><br />
                 @include('admin.flash_msg')

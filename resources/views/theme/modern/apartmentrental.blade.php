@@ -300,14 +300,14 @@ src="http://realtyri.com/uploads/logo/1493298353wsgtd-1489070237fcmar-logo.png" 
         </div>
         <div class="col-xs-6 col-lg-3 tenant-info">
             <legend>Tenant Info</legend>
-            <p><a href="http://1-800.lenoxproperty.com/page/everything-a-landlord-needs-to-know">Everything you need to know</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/landlord-city-and-town-info-in-ri">City and Town Info</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/local-rental-laws">Links to Local Laws</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/lead-paint-and-fire-law-info-in-ri">Lead and Fire Law Info</a></p>
+            <p><a href="{{ url('/') }}/page/everything-a-landlord-needs-to-know">Everything you need to know</a></p>
+            <p><a href="{{ url('/') }}/page/landlord-city-and-town-info-in-ri">City and Town Info</a></p>
+            <p><a href="{{ url('/') }}/page/local-rental-laws">Links to Local Laws</a></p>
+            <p><a href="{{ url('/') }}/page/lead-paint-and-fire-law-info-in-ri">Lead and Fire Law Info</a></p>
             <p><a href="https://www.rentometer.com" target="_blank">Did I price my apartment right?</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/free-tenant-screening-tools-for-ri">Screening Tools</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/eviction-information-and-forms-for-ri">Eviction</a></p>
-            <p><a href="http://1-800.lenoxproperty.com/page/free-leases-applications-and-other-forms-for-apartment-rentals">Free Leases and Other Documents</a></li>
+            <p><a href="{{ url('/') }}/page/free-tenant-screening-tools-for-ri">Screening Tools</a></p>
+            <p><a href="{{ url('/') }}/page/eviction-information-and-forms-for-ri">Eviction</a></p>
+            <p><a href="{{ url('/') }}/page/free-leases-applications-and-other-forms-for-apartment-rentals">Free Leases and Other Documents</a></li>
         </div>
     </div>
 </div>

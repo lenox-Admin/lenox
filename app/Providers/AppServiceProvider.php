@@ -7,6 +7,7 @@ use App\Post;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use App\Constants;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -93,6 +94,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->singleton('constants', function () {
+            return new Constants();
+        });
     }
 }

@@ -1,0 +1,246 @@
+* {
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Hide all steps by default: */
+.tab, #realtorFormTab, #landlordFormTab, #businessOwnerFormTab {
+    clip-path: inset(0 100% 100% 0); /* Completely clips element */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.tab.active {
+    clip-path: none !important; /* Makes element fully visible */
+    position: relative !important;
+}
+
+.hidden-radio {
+    display: none;
+}
+
+/* Main container with border-radius */
+.custom-box {
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    /* Light grey with opacity */
+    border-radius: 40px;
+    padding: 50px 100px;
+    text-align: center;
+    margin: 30px auto;
+    width: 80%;
+    /* Adjust width as per your need */
+    background: rgba(255, 255, 255, 1);
+    margin-bottom: 8rem;
+
+    label p {
+        font-size: 18px;
+    }
+}
+
+/* Single line centered */
+.center-line {
+    font-size: 18px;
+    margin-top: 30px;
+    /* Spacing below the line */
+    margin-bottom: 30px;
+    /* Spacing below the line */
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 36px;
+    white-space: pre-line;
+}
+p span {
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Sub-boxes */
+.sub-box {
+    border: 1px solid rgba(230, 230, 230, 1);
+    /* Light grey with opacity */
+    border-radius: 20px;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    p {
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 30px;
+        text-align: center;
+    }
+    h3 {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 36px;
+        text-align: center;
+        margin-bottom: 0;
+    }
+}
+
+.select-user-container {
+    .col-sm-4 :hover {
+        background-color: #f5f5f5;
+        cursor: pointer;
+    }
+    .col-sm-6 :hover {
+        background-color: #f5f5f5;
+        cursor: pointer;
+    }
+    .col-sm-12 :hover {
+        background-color: #f5f5f5;
+        cursor: pointer;
+    }
+}
+
+.back-btn {
+    border: none;
+    background: none;
+    font-weight: 500;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 1);
+}
+
+.company-container,
+.about-container,
+.property-container {
+    width: 80%;
+    margin: 0 auto;
+    text-align: left;
+
+    .next-btn{
+        color: #1c3880;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 25px;
+        text-align: center;
+    }
+    .next-btn :hover {
+        background-color: #f5f5f5;
+        cursor: pointer;
+    }
+    .next-btn .fa{
+        font-size: 14px !important;
+    }
+    
+
+    .form-group {
+        display: flex;
+        /* align-items: center; */
+        margin-bottom: 40px;
+        position: relative;
+        input,
+        select,
+        button {
+            border-radius: 10px;
+            border: 1px solid #1c3880;
+            height: 4.5rem;
+        }
+
+        textarea {
+            border-radius: 10px;
+            border: 1px solid #1c3880;
+        }
+
+        label {
+            font-weight: 500;
+            margin-left: 5px;
+
+            p {
+                font-size: 18px;
+            }
+        }
+        input:hover, textarea:hover {
+            cursor: text;
+        }
+        select:hover{
+            cursor: pointer;
+        }
+        .radio-inline {
+            display: flex;
+            align-items: center; /* Vertically center align */
+        }
+        .radio-inline label {
+            margin-left: 5px; /* Spacing between the radio and text */
+            justify-content: flex-end; /* Aligns text to the right */
+        }
+    }
+
+    .form-control.is-invalid {
+        border-color: #dc3545 !important;
+        /* Red border for invalid inputs */
+    }
+
+    .invalid-feedback {
+        display: none;
+        position: absolute;
+        left: 20px;
+        /* Hide by default */
+        color: #dc3545 !important;
+        /* Red text color for error messages */
+    }
+
+    /* Show feedback message when the input is invalid */
+    .form-control.is-invalid~.invalid-feedback {
+        display: block;
+    }
+}
+
+/* Main container with border-radius */
+.success-custom-box {
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    /* Light grey with opacity */
+    border-radius: 40px;
+    padding: 50px 100px;
+    text-align: center;
+    margin: 100px auto;
+    width: 60%;
+    /* Adjust width as per your need */
+    background: rgba(255, 255, 255, 1);
+    margin-bottom: 8rem;
+
+    h4 {
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 36px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 30px;
+        text-align: center;
+        margin-top: 24px;
+    }
+
+    .complete-btn {
+        color: #1c3880;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 30px;
+        border-radius: 10px;
+        border: 1px solid #1c3880;
+        height: auto;
+        width: auto;
+        padding: 8px 40px;
+    }
+
+    .later-btn {
+        color: rgba(0, 0, 0, 0.5);
+        background: none;
+        border: none;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 30px;
+        height: auto;
+    }
+
+    .btn-container {
+        margin: 40px 0 90px 0;
+    }
+}

@@ -66,7 +66,7 @@ body {
                     <div class="col-md-3 col-sm-6 col-xs-6">
                         <div class="top-rectangle">
         					<div class="ads-thumbnail">
-                        		<a href="http://1-800.lenoxproperty.com/agent/{{ $user->id }}">
+                        		<a href="{{ url('/') }}/agent/{{ $user->id }}">
                                     <p class="colorline">
                                         @if($user->photo)
                                         <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
@@ -84,7 +84,7 @@ body {
                                 Rating: <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><br />
                             </p>
                             <p class="details" align="center">
-                                <a href="http://1-800.lenoxproperty.com/agent/{{ $user->id }}" class="btn btn-primary primary-color">More Info</a>
+                                <a href="{{ url('/') }}/agent/{{ $user->id }}" class="btn btn-primary primary-color">More Info</a>
                             </p>
                             &nbsp;
                             <p align="center">@if($user->agent_logo) <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo }}" height="40%" width="40%" /></a> @else <img src="http://1-800.lenoxproperty.com/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
@@ -100,7 +100,7 @@ body {
 @else
 <div class="alert alert-warning">
     <h2>
-		<a href="http://1-800.lenoxproperty.com/realestateagent"><i class="fa fa-info-circle"></i> @lang('app.search_not_found')</a>
+		<a href="{{ url('/') }}/realestateagent"><i class="fa fa-info-circle"></i> @lang('app.search_not_found')</a>
 	</h2>
 </div>
 @endif

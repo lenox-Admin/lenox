@@ -231,7 +231,11 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
     Route::get('landlord_dashboard', ['as'=>'landlord_dashboard', 'uses' => 'DashboardController@landlordDashboard']);
     
     Route::get('storyboard', ['as'=>'storyboard', 'uses' => 'DashboardController@storyboard']);
-
+    Route::get('profile/setup', 'ProfileController@setup');
+    Route::post('profile/setup', ['as' => 'profile.setup', 'uses' => 'ProfileController@setup']);
+    Route::get('profile/complete', 'ProfileController@complete');
+    Route::post('profile/complete', ['as' => 'profile.complete', 'uses' => 'ProfileController@complete']);
+    
     Route::group(['middleware'=>'only_admin_access'], function(){
         Route::group(['prefix'=>'settings'], function(){
             Route::get('theme-settings', ['as'=>'theme_settings', 'uses' => 'SettingsController@ThemeSettings']);
@@ -470,7 +474,7 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
             
             Route::post('images-store/{id}', ['as'=>'images_store', 'uses'=>'AdsController@imagesStore']);
             
-            Route::get('/multi/intro-info', 'AdsController@introInfo');
+            Route::get('/multi/intro-info', 'AdsController@introInfo')->name('property.add');
             
             Route::get('/multi/create-info', 'AdsController@createInfo');
             Route::post('/multi/create-info/{category}/{sale_type}', 'AdsController@postCreateInfo');

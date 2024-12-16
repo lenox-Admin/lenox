@@ -1,0 +1,256 @@
+.delete-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 32px;
+    width: 32px;
+    background: rgba(136, 145, 169, 1);
+    color: #fff;
+    font-size: 18px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 1);
+    padding: 8px;
+    cursor: pointer;
+    z-index: 10000; /* Make sure the icon is on top */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cropper-container {
+    width: 150px;
+    height: 150px;
+    margin: auto;
+    cursor: pointer;
+    position: relative; /* Enable positioning for child elements */
+}
+
+.cropme-container {
+    background-image: url('../images/profile-avatar.svg'); /* Default image */
+    width: 150px;
+    height: 150px;
+    margin: auto;
+    cursor: pointer;
+    position: relative;
+    /* border: 1px solid rgba(0, 0, 0, 0.5); Rounded border effect */
+    border-radius: 50%;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+#logo-cropper-container .cropme-container {
+    /* background: rgba(85, 96, 128, 1); */
+    /* content: "LOGO"; */
+    background-image: url('../images/select-logo.svg'); /* Default image */
+    border-radius: 0;
+}
+
+/* Hide file input */
+input[type='file'] {
+    display: none !important;
+}
+.viewport {
+    box-shadow: none;
+    border: none !important;
+}
+.col-sm-12 :hover{
+    background-color: unset !important;
+}
+
+.select-image-btn {
+    color: #1c3880;
+    border: 1px solid #b9b9b9 !important;
+    font-size: 14px !important;
+    width: 60%;
+    justify-content: center;
+    line-height: 27px;
+    height: 40px !important;
+    text-align: center;
+    margin-top: 25px;
+
+}
+
+.image-container {
+    border-radius: 10px;
+    border: 1px solid #1c3880;
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligns button to the left */
+    padding: 4px 4px; /* Optional padding to give space from the border */
+    position: relative;
+}
+
+.choose-image-btn {
+    width: 185px;
+    height: 36px !important;
+    border-radius: 10px 0px 0px 0px;
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+    background: rgba(188, 188, 188, 1);
+    position: relative;
+    z-index: 100000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-property-btn {
+    color: #385399;
+    font-size: 22px;
+}
+
+.property-container {
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px; /* Adds space below the headers */
+        margin-left: 5px;
+    }
+    
+    .left-text {
+        font-weight: bold;
+    }
+    
+    .right-text {
+        cursor: pointer;
+    }
+    
+    .custom-radio input {
+        height: auto;
+    }
+
+    .add-more button {
+        background: none;
+        border: none;
+        height: 24px;
+    }
+
+    hr{
+        width: 95%;
+    }
+}
+
+.add-later-btn a{
+    font-size: 18px;
+    color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.add-later-btn{
+    margin-bottom: 80px !important;
+}
+
+.card-checkbox {
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid #1c3880;
+    transition: border 0.3s, background-color 0.3s;
+    text-align: center;
+}
+
+.card-checkbox.selected {
+    border: 2px solid #1c3880;  /* Blue border on selection */
+    background-color: #e9f5ff;   /* Optional selected background color */
+}
+
+.card-checkbox img{
+    height: 35px;
+}
+
+.card-checkbox input[type="checkbox"] {
+    display: none;
+}
+.card-checkbox .fa-check {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    color: #fff;  /* Icon color */
+    font-size: 1em;
+    background: #1c3880;
+    border-radius: 50%;  /* Make it round */
+    padding: 3px;  /* Adjust size of the circle */
+    width: 20px;
+    height: 20px;
+    display: none;  /* Hide by default */
+}
+
+.card-checkbox.selected .fa-check {
+    display: block;  /* Show only when selected */
+}
+.icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.day-selector {
+    display: flex;
+    justify-content: center;
+}
+
+.day-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    cursor: pointer;
+    margin: 5px;
+    border: 1px solid #ccc;
+    background: rgba(217, 217, 217, 1);
+}
+
+.day-option.selected {
+    background-color: #1c3880;
+    color: #fff;
+}
+.day-option:hover {
+    background-color: #1c3880 !important;
+    color: #fff!important;
+}
+
+.hours-selector {
+    margin-top: 20px;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid #1c3880;
+}
+
+.day-selector, .day-hours{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Align label and inputs */
+}
+
+.day-hours{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    display: none;
+}
+
+.hours-selector label {
+    flex: 0 0 auto;
+    margin-right: 10px;
+    width: 150px;
+}
+
+.day-hours input {
+    line-height: 10px;
+    height: 50px;
+    padding: 10px;
+}
+.fileList {
+    list-style-type: circle;
+    padding: 0;
+    margin-left: 25px;
+    margin-top: 10px;
+}
+
+.fileList li {
+    margin-bottom: 5px;
+}
+

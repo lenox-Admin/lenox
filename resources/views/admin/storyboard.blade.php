@@ -1,7 +1,7 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" id="main-css" href="http://1-800.lenoxproperty.com/assets/css/styles.min.css" type="text/css" media="all">
+<link rel="stylesheet" id="main-css" href="{{ url('/') }}/assets/css/styles.min.css" type="text/css" media="all">
 @endsection
 
 @section('main')

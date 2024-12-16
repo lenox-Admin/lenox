@@ -41,7 +41,7 @@
                             @if($lUser->is_admin())
                             <tr>
                                 <th>Edit</th>
-                                <td><a href="http://1-800.lenoxproperty.com/dashboard/user/edit/{{ $user->id }}"><i class="fa fa-pencil-square-o"></i> @lang('app.edit') </a></td>
+                                <td><a href="{{ url('/') }}/dashboard/user/edit/{{ $user->id }}"><i class="fa fa-pencil-square-o"></i> @lang('app.edit') </a></td>
                             </tr>
                             @endif
                             <tr>
@@ -95,7 +95,7 @@
                             @if($lUser->is_admin())
                             <tr>
                                 <th>Edit</th>
-                                <td><a href="http://1-800.lenoxproperty.com/dashboard/user/edit/{{ $user->id }}"><i class="fa fa-pencil-square-o"></i> @lang('app.edit') </a></td>
+                                <td><a href="{{ url('/') }}/dashboard/user/edit/{{ $user->id }}"><i class="fa fa-pencil-square-o"></i> @lang('app.edit') </a></td>
                             </tr>
                             @endif
                         </table>

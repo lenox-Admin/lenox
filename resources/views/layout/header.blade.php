@@ -13,6 +13,7 @@
     <!-- bootstrap css -->
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap-theme.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-bootstrap.css') }}">
     <!-- Font awesome 4.4.0 -->
     <link rel="stylesheet" href="{{ asset('assets/font-awesome-4.7.0/css/font-awesome.min.css') }}">
     <!-- load page specific css -->
@@ -233,7 +234,7 @@
                 height: 68px;
             }
             .photo-background {
-                background-image: url("https://1-800.lenoxproperty.com/assets/img/photo-bottom.jpg");
+                background-image: url("{{ url('/') }}/assets/img/photo-bottom.jpg");
             	background-attachment: fixed;
             	background-position: 0 50%;
             	background-repeat: no-repeat;
@@ -364,7 +365,7 @@
             <div class="logo-brand navbar-brand">
                 <a href="{{ route('home') }}">
                     <!--<img src="{{ logo_url() }}">-->
-		    <img src="https://1-800.lenoxproperty.com/assets/img/logo.jpg" width="200px" height="100px" />
+		    <img src="{{ url('/') }}/assets/img/logo.jpg" width="200px" height="100px" />
                 </a>
             </div>
         </div>
@@ -376,32 +377,32 @@
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>For Sale</li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Homes for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Condos for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Multi-Family for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?land_type%5B%5D=residential&min_price=&max_price=&q_new=">Land for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?category=residential_sale&q=">All Residential for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/open-houses">Open Houses</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Homes for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Condos for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">Multi-Family for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?land_type%5B%5D=residential&min_price=&max_price=&q_new=">Land for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?category=residential_sale&q=">All Residential for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/open-houses">Open Houses</a></li>
     						    </ul>
 						    </li>    
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>For Rent</li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=apartment&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Apartments for Rent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Houses for Rent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Condos for Rent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?category=residential_rental&q=">All Residential for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=apartment&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Apartments for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Houses for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Condos for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?category=residential_rental&q=">All Residential for Rent</a></li>
     						    </ul>
 						    </li> 
 						    <li class="mega-menu-column">
 						        <ul>                            
     						        <li class="nav-header" style="color:#C31D21";>Information</li>
     						        <li><a href="{{ route('login') }}">List Your Property</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/realestateagent">Agent Finder</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-professionals">Industry Professionals</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/brokers">Mortgage Information</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/home-buyer-information">Buyer Education</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/home-sale-information">Seller Education</a></li>
+    						        <li><a href="{{ url('/') }}/realestateagent">Agent Finder</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-professionals">Industry Professionals</a></li>
+    						        <li><a href="{{ url('/') }}/brokers">Mortgage Information</a></li>
+    						        <li><a href="{{ url('/') }}/home-buyer-information">Buyer Education</a></li>
+    						        <li><a href="{{ url('/') }}/home-sale-information">Seller Education</a></li>
     						    </ul>
 						    </li> 
 					    </ul>
@@ -412,34 +413,34 @@
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>For Sale</li>
-    								<li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=retail&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Retail for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Multi-Family for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=industrial&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Industrial for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=healthcare&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Healthcare for Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=hotel&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Hotel for Sale&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?comm_type%5B%5D=mixed use&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Mixed Use For Sale</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?land_type%5B%5D=commercial&min_price=&max_price=&q_new=">Land for Sale&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?category=commercial_sale&q=">All for Sale</a></li>
+    								<li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=retail&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Retail for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Multi-Family for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=industrial&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Industrial for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=healthcare&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Healthcare for Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=hotel&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Hotel for Sale&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?comm_type%5B%5D=mixed use&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Mixed Use For Sale</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?land_type%5B%5D=commercial&min_price=&max_price=&q_new=">Land for Sale&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?category=commercial_sale&q=">All for Sale</a></li>
     						    </ul>
 						    </li>    
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>For Rent</li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=retail&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Retail for Rent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=industrial&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Industrial for Rent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?beds=&attached_bath=&type%5B%5D=office&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Office for Rent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-properties?category=commercial_rental&q=">All for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=retail&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Retail for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=industrial&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Industrial for Rent</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?beds=&attached_bath=&type%5B%5D=office&min_price=&max_price=&min_sqft=&max_sqft=&q_new=">Office for Rent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-properties?category=commercial_rental&q=">All for Rent</a></li>
     						    </ul>
 						    </li> 
 						    <li class="mega-menu-column">
 						        <ul>                            
     						        <li class="nav-header" style="color:#C31D21";>Information</li>
     						        <li><a href="{{ route('login') }}">List Your Property</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/realestateagent">Agent Finder</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/real-estate-professionals">Industry Professionals</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/page/mortgage-information">Mortgage Information</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/home-buyer-information">Buyer Education</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/home-sale-information">Seller Education</a></li>
+    						        <li><a href="{{ url('/') }}/realestateagent">Agent Finder</a></li>
+    						        <li><a href="{{ url('/') }}/real-estate-professionals">Industry Professionals</a></li>
+    						        <li><a href="{{ url('/') }}/page/mortgage-information">Mortgage Information</a></li>
+    						        <li><a href="{{ url('/') }}/home-buyer-information">Buyer Education</a></li>
+    						        <li><a href="{{ url('/') }}/home-sale-information">Seller Education</a></li>
     						    </ul>
 						    </li> 
 					    </ul>
@@ -451,19 +452,19 @@
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>Seller Information</li>
     						        <li><a href="{{ route('login') }}">List Your Property</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/home-selling-tips">Home Selling Tips</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/what-is-my-home-worth">What's My Home Worth?</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/realestateagent">How to Select an Agent</a></li>
-    						        <li><a href="https://1-800.lenoxproperty.com/home-sale-information">Seller Education</a></li>
+                    			    <li><a href="{{ url('/') }}/home-selling-tips">Home Selling Tips</a></li>
+                    			    <li><a href="{{ url('/') }}/what-is-my-home-worth">What's My Home Worth?</a></li>
+                    			    <li><a href="{{ url('/') }}/realestateagent">How to Select an Agent</a></li>
+    						        <li><a href="{{ url('/') }}/home-sale-information">Seller Education</a></li>
     						    </ul>
 						    </li>
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>Professionals</li>
-    						        <li><a href="https://1-800.lenoxproperty.com/photographers">Photographers</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/videographers">Videographers</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/real-estate-attorneys">Real Estate Attorneys</a></li>
-                    			    <li><a href="https://1-800.lenoxproperty.com/appraisers">Appraisers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+    						        <li><a href="{{ url('/') }}/photographers">Photographers</a></li>
+                    			    <li><a href="{{ url('/') }}/videographers">Videographers</a></li>
+                    			    <li><a href="{{ url('/') }}/real-estate-attorneys">Real Estate Attorneys</a></li>
+                    			    <li><a href="{{ url('/') }}/appraisers">Appraisers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
     						    </ul>
 						    </li>
 					    </ul>
@@ -474,52 +475,52 @@
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>Buyer Information</li>
-    						        <li><a href="https://1-800.lenoxproperty.com/buyer-information">Buyer Information</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/open-houses">Open Houses</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/realestateagent">How to Select an Agent</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/home-inspection-companies">Home Inspectors</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/brokers">Mortgage professionals</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/real-estate-attorneys">Real Estate Attorney's</a></li>
-                				    <li><a href="https://1-800.lenoxproperty.com/home-buyer-information">Buyer Education&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+    						        <li><a href="{{ url('/') }}/buyer-information">Buyer Information</a></li>
+                				    <li><a href="{{ url('/') }}/open-houses">Open Houses</a></li>
+                				    <li><a href="{{ url('/') }}/realestateagent">How to Select an Agent</a></li>
+                				    <li><a href="{{ url('/') }}/home-inspection-companies">Home Inspectors</a></li>
+                				    <li><a href="{{ url('/') }}/brokers">Mortgage professionals</a></li>
+                				    <li><a href="{{ url('/') }}/real-estate-attorneys">Real Estate Attorney's</a></li>
+                				    <li><a href="{{ url('/') }}/home-buyer-information">Buyer Education&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
     						    </ul>
 						    </li>    
 					    </ul>
 				</li>
           </ul>
           <ul class="nav navbar-nav navbar-right">
-              <li><a href="https://1-800.lenoxproperty.com/realestateagent"><p class="nav-header">Agent Finder</p></a></li>
+              <li><a href="{{ url('/') }}/realestateagent"><p class="nav-header">Agent Finder</p></a></li>
               <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown"><p class="nav-header">Landlord/Tenant Info</p></a>
 						<ul class="dropdown-menu mega-menu-2">
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>Landlord Info</li>
-    								    <li><a href="https://1-800.lenoxproperty.com/landlord-all-you-need-to-know">Everything you need to know</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-city-and-town-info">City and Town Info</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-links-to-local-laws">Links to Local Laws</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-lead-and-fire-law">Lead and Fire Law Info</a></li>
+    								    <li><a href="{{ url('/') }}/landlord-all-you-need-to-know">Everything you need to know</a></li>
+                        				<li><a href="{{ url('/') }}/ri-city-and-town-info">City and Town Info</a></li>
+                        				<li><a href="{{ url('/') }}/ri-links-to-local-laws">Links to Local Laws</a></li>
+                        				<li><a href="{{ url('/') }}/ri-lead-and-fire-law">Lead and Fire Law Info</a></li>
                         				<li><a href="https://www.rentometer.com" target="_blank">Did I price my apartment right?</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-screening-tools">Screening Tools&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-eviction">Eviction</a></li>
-                        				<li><a href="https://1-800.lenoxproperty.com/ri-free-leases-and-other-documents">Free Leases and Other Documents</a></li>
+                        				<li><a href="{{ url('/') }}/ri-screening-tools">Screening Tools&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                        				<li><a href="{{ url('/') }}/ri-eviction">Eviction</a></li>
+                        				<li><a href="{{ url('/') }}/ri-free-leases-and-other-documents">Free Leases and Other Documents</a></li>
     						    </ul>
 						    </li>    
 						    <li class="mega-menu-column">
     						    <ul>
     						        <li class="nav-header" style="color:#C31D21";>Tenant Info</li>
-    								<li><a href="https://1-800.lenoxproperty.com/tenant-all-you-need-to-know">Everything you need to know</a></li>
-                			 		<li><a href="https://1-800.lenoxproperty.com/ri-utility-information">Utility Information&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-                			 		<li><a href="https://1-800.lenoxproperty.com/ri-links-to-local-laws">Local Laws&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-                	                <li><a href="https://1-800.lenoxproperty.com/ri-city-and-town-info">City and Town Info</a></li>
+    								<li><a href="{{ url('/') }}/tenant-all-you-need-to-know">Everything you need to know</a></li>
+                			 		<li><a href="{{ url('/') }}/ri-utility-information">Utility Information&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                			 		<li><a href="{{ url('/') }}/ri-links-to-local-laws">Local Laws&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                	                <li><a href="{{ url('/') }}/ri-city-and-town-info">City and Town Info</a></li>
                 	                <li><a href="https://www.rentometer.com" target="_blank">Is your rent too high?</a></li>
                 			 		<li><a href="https://moversguide.usps.com/mgo/disclaimer?referral=MG80" target="_blank">Get your mail forwarded</a></li>
-                			 		<li><a href="https://1-800.lenoxproperty.com/ri-lead-and-fire-law">Lead and Fire Law Info</a></li>
+                			 		<li><a href="{{ url('/') }}/ri-lead-and-fire-law">Lead and Fire Law Info</a></li>
     						    </ul>
 						    </li> 
 					    </ul>
 				</li>
               @if(!Auth::check())
-              <li><a href="https://1-800.lenoxproperty.com/user/create"><p class="nav-header">Sign Up</p></a></li>
+              <li><a href="{{ url('/') }}/user/create"><p class="nav-header">Sign Up</p></a></li>
               @endif
               @if(Auth::check())
                 <li><a href="{{ route('logout') }}"><p class="nav-header">Logout</p></a></li>

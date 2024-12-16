@@ -1,0 +1,145 @@
+@extends('layout.main')
+
+@section('page-css')
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+@endsection
+
+@section('main')
+    <div class="container text-center" id="mainContainer">
+        <h1 class="mt-6 fw-900">Complete your profile</h1>
+        {{-- <p class="fs-4">
+        It appears this is your first time logging in. Let’s get you set up! <br>
+        Please select your main area of interest today from the choices below.
+    </p> --}}
+        <div class="container">
+            <form method="POST" enctype="multipart/form-data" id="completeProfileForm">
+                @csrf
+                <!-- Main Box -->
+                <div class="custom-box">
+                    @include('profile.include.profile-input', ['user_type' => 'agent'])
+
+                    <!-- Tab 2: videos about me -->
+                    <div class="tab row" id="aboutVideosID">
+                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 2 of 3 </button>
+                        <p class="center-line">Add up to 3 videos where you can <br> give helpful tips to customers
+                            <span>Additional info about this section can be added here</span>
+                        </p>
+                        <div class="company-container">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label for="video2-input-id" class="form-label">Video 1 URL</label>
+                                    <input type="text" class="form-control url-input" id="video2-input-id" name="video2" placeholder="Enter your video">
+                                    <div class="invalid-feedback">Please enter video URL.</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label for="video3-input-id" class="form-label">Video 2 URL</label>
+                                    <input type="text" class="form-control url-input" id="video3-input-id" name="video3" placeholder="Enter your video">
+                                    <div class="invalid-feedback">Please enter video URL.</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label for="video4-input-id" class="form-label">Video 3 URL</label>
+                                    <input type="text" class="form-control url-input" id="video4-input-id" name="video4" placeholder="Enter your video">
+                                    <div class="invalid-feedback">Please enter video URL.</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-12"> 
+                                    <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: About Me -->
+                    <div class="tab row">
+                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 3 </button>
+                        <p class="center-line">Add details about the properties <br> you’ve sold
+                            <span>Additional info about this section can be added here</span>
+                        </p>
+                        <div class="property-container">
+                            <div class="addProperty" data-property-index="1">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="header-row">
+                                            <h4 class="left-text">Property 1</h4>
+                                            <h4 class="right-text remove-property-btn d-none">
+                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                            </h4>
+                                        </div>
+                                        <label for="address-input-1" class="form-label">Address</label>
+                                        <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Enter address">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-6">
+                                        <label for="selling-input-1" class="form-label">Selling Price</label>
+                                        <input type="text" class="form-control" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div>
+                                            <label class="d-block">Who did you represent?</label>
+                                        </div>
+                                        <div class="form-group mt-4 mb-0">
+                                            <div class="radio-inline custom-radio">
+                                                <label><input type="radio" name="property[0][representation]" value="Buyer" checked> Buyer</label>
+                                            </div>
+                                            <div class="radio-inline custom-radio">
+                                                <label><input type="radio" name="property[0][representation]" value="Seller"> Seller</label>
+                                            </div>
+                                            <div class="radio-inline custom-radio">
+                                                <label><input type="radio" name="property[0][representation]" value="Both"> Both</label>
+                                            </div>
+                                        </div>                               
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-12 image-container">
+                                            <button class="choose-image-btn">Choose an image</button>
+                                            <input type="file" class="hidden-file-input" name="property[0][image]">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                            </div>
+                            <div id="appendPropertyHere"></div>
+                            <div class="form-group add-more">
+                                <div class="col-sm-12">
+                                    <div class="header-row">
+                                        <button class="left-text" id="addMoreProperty">+ Add another property</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-12"> 
+                                    <button class="form-control next-btn" id="submit-btn">Complete Setup <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="property-container">
+                        <div class="form-group add-later-btn text-center">
+                            <div class="col-sm-12">
+                                <a href="http://1-800.lenoxproperty.local/dashboard" class="later-btn">I'll do this later</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection
+
+@section('page-js')
+    <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-setup.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+@endsection

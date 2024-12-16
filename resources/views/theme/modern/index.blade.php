@@ -166,19 +166,19 @@ div.col-sm-5.five-two {
                                             <div class="row">
                                                 <div class="col-sm-4">
                                                     <div id="single">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/single.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/single.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff";>Houses</p></a>
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <div id="apartment">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=residential_rental&q="><img src="{{ asset('assets/img/apartment.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties?category=residential_rental&q="><img src="{{ asset('assets/img/apartment.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff">Apartments</p></a>
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <div id="commercial">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=commercial_sale&q="><img src="{{ asset('assets/img/commercial.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties?category=commercial_sale&q="><img src="{{ asset('assets/img/commercial.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff">Commercial</p></a>
                                                 </div>
@@ -188,7 +188,7 @@ div.col-sm-5.five-two {
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div id="condo">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/condo.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/condo.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff">Condos</p>
                                                 </div>
@@ -198,13 +198,13 @@ div.col-sm-5.five-two {
                                             <div class="row">
                                                 <div class="col-sm-4">
                                                     <div id="multi">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/multi.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=multi-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new="><img src="{{ asset('assets/img/multi.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff">Multi-Family</p></a>
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <div id="land">
-                                				        <a href="http://1-800.lenoxproperty.com/real-estate-properties/land-sales"><img src="{{ asset('assets/img/land.png') }}" height="50px" width="50px" />
+                                				        <a href="{{ url('/') }}/real-estate-properties/land-sales"><img src="{{ asset('assets/img/land.png') }}" height="50px" width="50px" />
                                 				    </div>
                                 				    <p style="color:#ffffff">Land</p></a>
                                                 </div>
@@ -407,17 +407,17 @@ div.col-sm-5.five-two {
                         <div class="col-md-7 col-sm-12 five-three">
                             <div class="row">
                                 <div class="col-md-4 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
+                                    <a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
                                         <img src="{{ asset('assets/img/houses.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div>
                                 <div class="col-md-4 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
+                                    <a href="{{ url('/') }}/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
                                     <img src="{{ asset('assets/img/condos.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div>
                                 <div class="col-md-4 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/real-estate-properties/land-sales">
+                                    <a href="{{ url('/') }}/real-estate-properties/land-sales">
                                     <img src="{{ asset('assets/img/land2.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div><!-- end inner row -->
@@ -426,7 +426,7 @@ div.col-sm-5.five-two {
                         <div class="col-md-5 col-sm-12 five-two">
                             <div class="row">
                                 <div class="col-md-6 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=residential_rental&q=">
+                                    <a href="{{ url('/') }}/real-estate-properties?category=residential_rental&q=">
                                     <img src="{{ asset('assets/img/apartments.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div>
@@ -445,7 +445,7 @@ div.col-sm-5.five-two {
                         <div class="col-md-7 col-sm-12 five-three">
                             <div class="row">
                                 <div class="col-md-4 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=commercial_sale&q=">
+                                    <a href="{{ url('/') }}/real-estate-properties?category=commercial_sale&q=">
                                     <img src="{{ asset('assets/img/commercial2.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div>
@@ -455,7 +455,7 @@ div.col-sm-5.five-two {
                                     </a>
                                 </div>
                                 <div class="col-md-4 col-sm-4 col-xs-6">
-                                    <a href="http://1-800.lenoxproperty.com/home-improvement">
+                                    <a href="{{ url('/') }}/home-improvement">
                                     <img src="{{ asset('assets/img/home-improvement.png') }}" width="200px" height="auto" />
                                     </a>
                                 </div><!-- end inner row -->

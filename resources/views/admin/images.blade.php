@@ -2,8 +2,8 @@
 $title }} | @endif @parent @endsection
 
 @section('page-css')
-<link rel="stylesheet" href="http://1-800.lenoxproperty.com/assets/css/bootstrap-3.min.css">
-<link href="http://1-800.lenoxproperty.com/assets/css/dropzone.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('/') }}/assets/css/bootstrap-3.min.css">
+<link href="{{ url('/') }}/assets/css/dropzone.min.css" rel="stylesheet">
 @endsection
 
 @section('main')

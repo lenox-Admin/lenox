@@ -194,7 +194,7 @@
                             </div>
                                                                              
                 <div class="form-group" align="center">
-                    <a href="http://1-800.lenoxproperty.com/dashboard/u/posts/profile/edit">
+                    <a href="{{ url('/') }}/dashboard/u/posts/profile/edit">
                     	<img type="submit" src="{{ asset('assets/img/start-my-profile.jpg') }}" width="137px" height="45px" />
                     </a>
                 </div>

@@ -17,7 +17,7 @@
   bottom:0;
   text-align:center;
 }
-<div class
+/* <div> */
 </style>
 @endsection
 
@@ -35,10 +35,10 @@
                                             <div class="col-lg-12">
                                                 <h1 class="page-header">Seller @lang('app.dashboard')</h1>
                                                 <h2><img src="http://1-800.lenoxproperty.com/assets/img/buyrent.png" width="36px" height="36px" />&nbsp;
-                                    					    <input type="radio" name="user_type" value="saveuser" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/agent_dashboard';"> Are you a real estate agent or management company?
+                                    					    <input type="radio" name="user_type" value="saveuser" onclick="window.location='{{ url('/') }}/dashboard/agent_dashboard';"> Are you a real estate agent or management company?
                                     				    </h2>
                                                 <h2><img src="http://1-800.lenoxproperty.com/assets/img/buyrent.png" width="36px" height="36px" />&nbsp;
-                                    					    <input type="radio" name="user_type" value="saveuser" onclick="window.location='http://1-800.lenoxproperty.com/dashboard/landlord_dashboard';"> Are you a landlord or a property owner?
+                                    					    <input type="radio" name="user_type" value="saveuser" onclick="window.location='{{ url('/') }}/dashboard/landlord_dashboard';"> Are you a landlord or a property owner?
                                     				    </h2>
                                             </div>
                                         </div>
