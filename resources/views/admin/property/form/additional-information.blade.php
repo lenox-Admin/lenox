@@ -52,7 +52,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="assessment">Assessment *</label>
-                                            <input type="text" class="form-control" name="assessment" id="assessment" 
+                                            <input type="number" class="form-control" name="assessment" id="assessment" 
                                                 placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
                                             <div class="invalid-feedback">Please enter assesment</div>
                                         </div>

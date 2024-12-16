@@ -39,14 +39,31 @@ $(document).on('ready', function() {
 
     function validateForm(form) {
         let valid = true;
-        if (typeof CKEDITOR !== "undefined") {                
-            for (instance in CKEDITOR.instances) {
-                CKEDITOR.instances[instance].updateElement();
+        // Ensure CKEditor updates its associated <textarea>
+        if (typeof CKEDITOR !== "undefined") {
+            for (const instanceName in CKEDITOR.instances) {
+                if (CKEDITOR.instances.hasOwnProperty(instanceName)) {
+                    const instance = CKEDITOR.instances[instanceName];
+                    instance.updateElement(); // Updates the underlying <textarea>
+                    const value = instance.getData().trim(); // Get the trimmed data from the editor
+                    const textarea = $(`#${instance.element.$.id}`); // Find the associated textarea
+    
+                    if (!value) {
+                        textarea.closest('.form-group').find('.cke_editor_description-textarea').addClass('is-invalid');
+                        textarea.closest('.form-group').find('.invalid-feedback').show();                            
+                        valid = false;
+                    } else {
+                        textarea.removeClass('is-invalid');
+                        textarea.closest('.form-group').find('.invalid-feedback').hide();
+                    }
+                }
             }
         }
-        // Validate all required inputs and selects
-        $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function() {
-            if (!$(this).val()) { // Trim to handle spaces
+
+        // Validate all required inputs, selects, and textareas
+        $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function () {
+            const value = $(this).val().trim(); // Trim spaces
+            if (!value) {
                 $(this).addClass('is-invalid');
                 $(this).closest('.form-group').find('.invalid-feedback').show(); // Ensure you have an element with 'invalid-feedback' class next to the input
                 valid = false;

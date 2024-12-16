@@ -2229,7 +2229,7 @@ See Description
                                                             @if($ad->multi_half4)
                     					<td>{{$ad->multi_half4}}</td>
                     					@else
-                    					<td>&nbsp;</td>
+                    					<td>0</td>
                                                             @endif 
                                                             @if($ad->multi_sqft4)
                     					<td>{{number_format($ad->multi_sqft4)}}</td>
