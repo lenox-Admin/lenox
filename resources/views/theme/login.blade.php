@@ -17,7 +17,7 @@
                         <div class="alert alert-success">{!! session('registration_success') !!}</div>
                     @endif
 
-                    <h3 class="authTitle"><a href="http://1-800.lenoxproperty.local/user/create" target="_self"><button class="btn btn-lg btn-primary btn-block">Not Registered? Sign-Up</button></a></h3>
+                    <h3 class="authTitle"><a href="{{ route('user.create') }}" target="_self"><button class="btn btn-lg btn-primary btn-block">Not Registered? Sign-Up</button></a></h3>
 
                     <div class="row row-sm-offset-3">
                         <div class="col-xs-12">
