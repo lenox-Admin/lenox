@@ -30,33 +30,62 @@
                                             <label for="title-input-id" class="form-label">Property Title * 
                                                 <i class="fa fa-info-circle" title="The title is used to display the property on your dashboard. This will not be visible to buyers."></i>
                                             </label>
-                                            <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title" value="{{ $ad->title ?? null }}" required>
+                                            <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter Your Title" value="{{ $ad->title ?? null }}" required>
                                             <div class="invalid-feedback">Please enter property title.</div>
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="price-input-id" class="form-label">Property Price * <span>(Number Only)</span> </label>
-                                            <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter price" value="{{ $ad->price ?? null }}" required>
+                                            <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
                                             <div class="invalid-feedback">Please enter property price.</div>
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-group">
-                                            @if (@$ad->type == "condo")
-                                                @php 
-                                                    $typeArray = \App\Constants::CONDO_STYLE;
-                                                    $fieldName = 'condo_style';
-                                                @endphp
-                                            @else
-                                                @php 
-                                                    $typeArray = \App\Constants::SINGLE_PROPERTY_STYLE;
-                                                    $fieldName = 'style';
-                                                @endphp
-                                            @endif
-                                            <label for="{{ $fieldName }}" class="form-label">Property Style </label>
+                                            @switch(@$ad->sale_type)
+                                                @case("Condo")
+                                                    @php
+                                                        $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
+                                                        $fieldName = 'condo_style';
+                                                        $label = "Property Style";
+                                                    @endphp
+                                                    @break
+                                                @case("Residential_Rental")
+                                                @case("Multi-Family")
+                                                @case("Commercial_Rental")
+                                                    @php
+                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                        $fieldName = 'type';
+                                                        $label = "Property Type";
+                                                    @endphp
+                                                    @break
+                                                @case("Commercial_Sale")
+                                                    @php
+                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                        $fieldName = 'comm_type';
+                                                        $label = "Property Type";
+                                                    @endphp
+                                                    @break
+                                                @case("land_sale")
+                                                    @php
+                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                        $fieldName = 'land_type';
+                                                        $label = "Property Type";
+                                                    @endphp
+                                                    @break
+                                                @case("Single-Family")
+
+                                                    @php
+                                                        $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
+                                                        $fieldName = 'style';
+                                                        $label = "Property Style";
+                                                    @endphp
+                                                    @break                                                    
+                                            @endswitch
+                                            <label for="{{ $fieldName }}" class="form-label"> {{ $label }} </label>
                                             <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}">
-                                                <option value="" disabled selected>Please select property style</option>
+                                                <option value="" disabled selected>Please Select {{ $label }}</option>
                                                 @foreach ($typeArray as $key => $value)
                                                     <option value="{{ $key }}" @if ($ad->$fieldName == $key) selected @endif>{{ $value }}</option>
                                                 @endforeach

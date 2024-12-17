@@ -28,7 +28,7 @@
                                 @endif
                             </div>
                             <div class="col-sm-7">
-                                <a href="{{ route('v1.property.create', 1) }}" class="form-control complete-btn">Add another property</a>
+                                <a href="{{ route('v1.property.create', 'address') }}" class="form-control complete-btn">Add another property</a>
                             </div>
                         </div>
                     </div>

@@ -4,7 +4,7 @@ namespace App;
 
 class Constants
 {
-        // Property Types
+    // Property Types
     const CITIES = [
         "Barrington",
         "Bristol",
@@ -41,7 +41,7 @@ class Constants
         "Woonsocket"
     ];
 
-        // Street Types
+    // Street Types
     const STREET_TYPES = [
         "Avenue",
         "Beach",
@@ -216,19 +216,8 @@ class Constants
         'woodstove'  => 'Wood Stove'
     ];
 
-    const CONDO_STYLE = [
-        'Below Ground Unit' => 'Below Ground Unit',
-        'Co-Op'             => 'Co-Op',
-        'Dock'              => 'Dock',
-        'High Rise'         => 'High Rise',
-        'Loft'              => 'Loft',
-        'One Level'         => 'One Level',
-        'Other'             => 'Other',
-        'Slip'              => 'Slip',
-        'Town House'        => 'Town House'
-    ];
-
-    const SINGLE_PROPERTY_STYLE = [
+   const PROPERTY_STYLE = [
+        "Single-Family" => [
             "Bungalow"               => "Bungalow",
             "Cape Cod"               => "Cape Cod",
             "Colonial"               => "Colonial",
@@ -246,6 +235,61 @@ class Constants
             "Tri-level"              => "Tri-level",
             "Tudor"                  => "Tudor",
             "Victorian"              => "Victorian",
+        ],
+        "Condo" => [
+            'Below Ground Unit' => 'Below Ground Unit',
+            'Co-Op'             => 'Co-Op',
+            'Dock'              => 'Dock',
+            'High Rise'         => 'High Rise',
+            'Loft'              => 'Loft',
+            'One Level'         => 'One Level',
+            'Other'             => 'Other',
+            'Slip'              => 'Slip',
+            'Town House'        => 'Town House'
+        ]
+    ];
+
+    const PROPERTY_TYPE = [
+        "Multi-Family" => [
+            "Apartment"  => "Apartment" ,
+            "Other"  => "Other" ,
+            "Side/Side" => "Side/Side",
+            "Up/Down" => "Up/Down",
+        ],
+        "land_sale" => [
+            "Residential" => "Residential",
+            "Commercial"  => "Commercial",
+        ],
+        "Commercial_Rental" => [
+            "Commercial" => "Commercial",
+            "Flex"       => "Flex",
+            "Industrial" => "Industrial",
+            "Medical"    => "Medical",
+            "Office"     => "Office",
+            "Other"      => "Other",
+            "Restaurant" => "Restaurant",
+            "Retail"     => "Retail",
+            "Storefront" => "Storefront",
+            "Warehouse"  => "Warehouse",
+        ],
+        "Commercial_Sale" => [
+            "Office"       => "Office",
+            "Retail"       => "Retail",
+            "Multi-Family" => "Multi-Family",
+            "Industrial"   => "Industrial",
+            "Health"       => "Health",
+            "Hotel"        => "Hotel",
+            "Special"      => "Special",
+            "Mixed Use"    => "Mixed Use",
+        ],
+        "Residential_Rental" => [
+            "Apartment"     => "Apartment",
+            "Condo"         => "Condo",
+            "Loft"          => "Loft",
+            "PMC"           => "PMC",
+            "Single-Family" => "Single-Family",
+            "Townhouse"     => "Townhouse",
+        ],
     ];
 
     const WATER = [

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
 <style>
 .remove-file-icon {
-    color: #c90d0d;
+    color: #a50909;
     margin-left: 10px;
     font-size: 16px;
     display: inline-block;
