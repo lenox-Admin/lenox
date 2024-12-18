@@ -34,9 +34,8 @@
                                         <div class="form-group">
                                             <label for="total_units" class="form-label">Number of Units</label>
                                             <select class="form-control" id="total_units" name="total_units">
-                                                {{-- <option value="" disabled selected>Select number of bedrooms</option> --}}
                                                 @foreach (range(1,4) as $item)
-                                                    <option value="{{ $item }}" @if(@$ad->beds == $item || $loop->first) selected @endif>{{ $item }}</option>
+                                                    <option value="{{ $item }}" @if(@$ad->total_units == $item || $loop->first) selected @endif>{{ $item }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
