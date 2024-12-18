@@ -44,7 +44,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             @php
-                                                $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
+                                                $typeArray = \App\Constants::PROPERTY_STYLE['Single-Family'];
                                                 $fieldName = 'style';
                                                 $label = "Property Style";
                                             @endphp
