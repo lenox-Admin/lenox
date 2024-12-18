@@ -43,6 +43,11 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-group">
+                                            @php
+                                                $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
+                                                $fieldName = 'style';
+                                                $label = "Property Style";
+                                            @endphp
                                             @switch(@$ad->sale_type)
                                                 @case("Condo")
                                                     @php
@@ -73,15 +78,7 @@
                                                         $fieldName = 'land_type';
                                                         $label = "Property Type";
                                                     @endphp
-                                                    @break
-                                                @case("Single-Family")
-
-                                                    @php
-                                                        $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
-                                                        $fieldName = 'style';
-                                                        $label = "Property Style";
-                                                    @endphp
-                                                    @break                                                    
+                                                    @break                                                  
                                             @endswitch
                                             <label for="{{ $fieldName }}" class="form-label"> {{ $label }} </label>
                                             <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}">
