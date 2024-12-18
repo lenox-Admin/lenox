@@ -41,7 +41,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
-                            <img src="assets/img/Condos.png" alt="Condos" class="">
+                            <img src="assets/img/condos.png" alt="Condos" class="">
                         </a>
                     </div>
                     <h3>Condos</h3>
@@ -81,7 +81,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/home-improvement">
-                            <img src="assets/img/Home-Improvement.png" alt="Home-Improvement" class="">
+                            <img src="assets/img/home-improvement.png" alt="Home-Improvement" class="">
                         </a>
                     </div>
                     <h3>Home Improvement</h3>

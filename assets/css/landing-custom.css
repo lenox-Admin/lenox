@@ -217,7 +217,7 @@ input::-webkit-input-placeholder, input::placeholder {
     background-size: contain;
 }
 .landing-banner form.form-inline .form-group .form-control {
-    width: 125%;
+    width: 100%;
     border-radius: 0 8px 8px 0;
     border: 1px solid #00C8D7;
     border-left: 0;
@@ -227,6 +227,10 @@ input::-webkit-input-placeholder, input::placeholder {
     font-weight: 500;
     color: #000;
     padding-right: 55px;
+}
+.landing-banner form.form-inline .form-group  {
+    width: 100%;
+    overflow: hidden;
 }
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
@@ -574,7 +578,7 @@ input::-webkit-input-placeholder, input::placeholder {
 
 @media only screen and (max-width: 1400px) {
     .landing-banner form.form-inline .form-group .form-control {
-        width: 105%;
+        width: 100%;
     }
 }
 
@@ -764,4 +768,221 @@ input::-webkit-input-placeholder, input::placeholder {
 .footer-menu h4 {
     margin: 20px 0 10px;
 }
+}
+
+/* MEGA MENU STYLE
+    ********************************/ 
+    .mega-menu-3 {
+        padding: 10px 0px ! important;
+        width: 740px;
+        border-radius: 0;
+        margin-top: 0px;
+    }
+    .mega-menu-3 li {
+        display: inline-block;
+        float: left;
+        padding: 3px 0px;
+    }
+    .mega-menu-3 li.mega-menu-column {
+        margin-right: 20px;
+        width: 220px;
+    }
+    .mega-menu-3 .nav-header {
+        padding: 0 !important;
+        margin-bottom: 10px;
+        display: inline-block;
+        width: 100%;
+    }
+    .mega-menu-2 {
+        padding: 10px 0px ! important;
+        width: 740px;
+        border-radius: 0;
+        margin-top: 0px;
+    }
+    .mega-menu-2 li {
+        display: inline-block;
+        float: left;
+        padding: 3px 0px;
+    }
+    .mega-menu-2 li.mega-menu-column {
+        margin-right: 20px;
+        width: 250px;
+    }
+    .mega-menu-2 .nav-header {
+        padding: 0 !important;
+        margin-bottom: 10px;
+        display: inline-block;
+        width: 100%;
+    }
+    .top-text {
+        font-family: Roboto;
+        font-size: 15px;
+        font-weight: normal;
+        font-stretch: normal;
+        font-style: normal;
+        line-height: normal;
+        letter-spacing: normal;
+        color: #2B308B;
+    }
+    @media(min-width: 400px) {
+        .button-menu-mobile {
+            display:none;
+        }
+    }
+    #navbarSupportedContent1 {
+        color: red;
+    }
+    #category {
+        width:300px;
+        border-radius:5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+    }
+    .grid-container {
+        padding: 10px;
+    }
+.grid-container-admin {
+padding: 40px;
+}
+    .grid-container-bottom {
+        padding: 200px;
+    }
+    #single {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #single:hover {
+        top: -10px;
+    }
+    #apartment {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #apartment:hover {
+        top: -10px;
+    }
+    #condo {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #condo:hover {
+        top: -10px;
+    }
+    #commercial {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #commercial:hover {
+        top: -10px;
+    }
+    #multi {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #multi:hover {
+        top: -10px;
+    }
+    #land {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #land:hover {
+        top: -10px;
+    }
+    #pros {
+        position: relative;
+        top: 0;
+        transition: top ease 0.5s;
+    }
+    #pros:hover {
+        top: -10px;
+    }
+    .btn-transparent {
+        background: transparent;
+        color: #F2F2F2;
+        -webkit-transition: background .2s ease-in-out, border .2s ease-in-out;
+        -moz-transition: background .2s ease-in-out, border .2s ease-in-out;
+        -o-transition: background .2s ease-in-out, border .2s ease-in-out;
+        transition: background .2s ease-in-out, border .2s ease-in-out;
+        border: 2px solid #F2F2F2;
+        border-radius: 60px;
+        width: 251px;
+        height: 68px;
+    }
+    .btn-transparent:hover {
+        color: white;
+        background-color: rgba(255,255,255,0.2);
+    }
+    .btn-main {
+        background: transparent;
+        color: #F2F2F2;
+        -webkit-transition: background .2s ease-in-out, border .2s ease-in-out;
+        -moz-transition: background .2s ease-in-out, border .2s ease-in-out;
+        -o-transition: background .2s ease-in-out, border .2s ease-in-out;
+        transition: background .2s ease-in-out, border .2s ease-in-out;
+        border: 2px solid #F2F2F2;
+        border-radius: 60px;
+        width: 251px;
+        height: 42px;
+    }
+    .btn-main:hover {
+        color: white;
+        background-color: rgba(255,255,255,0.2);
+    }
+    .btn-solid {
+        border-radius: 60px;
+        width: 251px;
+        height: 68px;
+    }
+    .product-slide .step-buttons a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 15px;
+    height: 124px;
+    width: 166px;
+    text-decoration: none;
+    border-radius: 16px;
+    box-shadow: 2px 2px 5px 0 rgba(0,0,0,.1);
+    background-color: #fff;
+    border: solid 1px #ccc;
+}
+#navbar {
+    background-color: #ffffff;
+}
+.dropdown:hover .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+.admin-container {
+    padding-top: 250px;
+}
+.top-rectangle {
+  border-radius: 5px;
+  box-shadow: 0 6px 30px 0 rgba(211, 211, 211, 0.5);
+  background-color: #ffffff;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  height: 100%;
+  margin-bottom: 5px;
+}
+.top-rectangle:hover {
+    box-shadow: 0 4px 8px 0 rgba(35,50,106, 0.4), 0 6px 20px 0 rgba(35,50,106, 0.19);
+}
+.modal-content {
+    padding: 20px;
+}
+.modal-title {
+    color: #000;
+}
+
+.form-group {
+    width: 100;
 }
