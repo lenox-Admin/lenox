@@ -32,7 +32,9 @@ class HomeController extends Controller
 
         return view($this->theme.'index');
     }
-
+    public function indexNew(){
+        return view('landing.index');
+    }
     public function contactUs(){
         $title = trans('app.contact_us');
         return view('theme.contact_us', compact('title'));

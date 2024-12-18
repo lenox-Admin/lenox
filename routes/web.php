@@ -42,6 +42,7 @@ Route::post('set-rating', ['as' => 'set-rating', 'uses'=>'UserController@setRati
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses'=>'UserController@aveRating']);
 
 Route::get('/', ['as' => 'home', 'uses'=>'HomeController@index']);
+Route::get('/', ['as' => 'home', 'uses'=>'HomeController@indexNew']);
 
 Route::get('advanced_search', ['as' => 'advanced_search', 'uses'=>'AdsController@advanced_search'] );
 
