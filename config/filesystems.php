@@ -55,6 +55,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'logo_storage' => [
+            'driver' => 'local',
+            //'root' => storage_path('app'),
+            'root' => public_path(),
+            'visibility' => 'public',
+        ],
+
         /*    's3' => [
                 'driver' => 's3',
                 'key' => get_option('amazon_key'),

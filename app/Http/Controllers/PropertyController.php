@@ -18,22 +18,17 @@ use Intervention\Image\Facades\Image;
 class PropertyController extends Controller
 {
     public function create(Request $request, $step) {
-        $user = Auth::user();
         $data['ad'] = $ad = $request->session()->get('ad');
-        // dd($ad->condo_fee);
         $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
+        $step = !empty($ad) ? $step : 'address';
         return view("admin.property.form.$step", $data);
     }
 
     public function store(Request $request, $currentStep) {
     try{
         $data = $request->only(self::getOnlyArray($currentStep));
-        $redirectTo = route('v1.property.create', $currentStep);
         $ad = $this->firstOrCreateAd($request, $data);
-        // dd($data);
-        unset($ad->all_units_same);
         if($currentStep == 'unit-details' && $request->has('unit_details')) {
-            // $ad->save();
             foreach(range(1, $request->total_units) as $unitNo) {
                 $key = ($unitNo > 1) ? $unitNo : null;
                 $detailsData = ($request->all_units_same) ? $request->unit_details[1] : $request->unit_details[$unitNo];
@@ -50,20 +45,14 @@ class PropertyController extends Controller
 
         $ad->fill($data);
         $request->session()->put('ad', $ad);
-        if($currentStep == 'property-type') {
-            $ad->sale_type = \App\Constants::SALE_TYPE[$request->type];
-        }
-       
         if($currentStep == 'interior-details') {
             $ad->save();
         }
 
         if($currentStep == 'additional-information' && isset($ad->id)) {
             self::storeUploadedPDF($request, $ad);
-            session()->forget('ad');
-            $redirectTo = route('v1.property.success');
         }
-        return response()->json(['ad' => $ad,'redirectTo' => $redirectTo], 200);
+        return response()->json(['success' => true, 'data' => $ad,], 200);
     } catch(\Exception $e) {
         dd($e);
     } 
@@ -99,7 +88,7 @@ class PropertyController extends Controller
             case 'property-type':
                 $only = [
                     'category',
-                    'type'
+                    'sale_type'
                 ];
                 break;
             case 'basic-info':
@@ -108,6 +97,9 @@ class PropertyController extends Controller
                     'price',
                     'condo_style',
                     'style',
+                    'type',
+                    'comm_type',
+                    'land_type',
                     'description'
                 ];
                 break;

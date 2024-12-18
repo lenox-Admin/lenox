@@ -24,7 +24,7 @@ $(document).on('ready', function() {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(data) {
-                    if(data.redirectTo) {
+                    if(data.success) {
                         window.location.href = $this.data('redirect-url');
                     }
                 }
@@ -39,21 +39,36 @@ $(document).on('ready', function() {
 
     function validateForm(form) {
         let valid = true;
-        if (typeof CKEDITOR !== "undefined") {                
-            for (instance in CKEDITOR.instances) {
-                CKEDITOR.instances[instance].updateElement();
+        // Ensure CKEditor updates its associated <textarea>
+        if (typeof CKEDITOR !== "undefined") {
+            for (const instanceName in CKEDITOR.instances) {
+                if (CKEDITOR.instances.hasOwnProperty(instanceName)) {
+                    const instance = CKEDITOR.instances[instanceName];
+                    instance.updateElement(); // Updates the underlying <textarea>
+                    const value = instance.getData().trim(); // Get the trimmed data from the editor
+                    const textarea = $(`#${instance.element.$.id}`); // Find the associated textarea
+    
+                    if (!value) {
+                        textarea.closest('.form-group').find('.cke_editor_description-textarea').addClass('is-invalid');
+                        textarea.closest('.form-group').find('.invalid-feedback').show();                            
+                        valid = false;
+                    } else {
+                        textarea.removeClass('is-invalid');
+                        textarea.closest('.form-group').find('.invalid-feedback').hide();
+                    }
+                }
             }
         }
-        // Validate all required inputs and selects
-        $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function() {
-            if (!$(this).val()) { // Trim to handle spaces
-                $(this).addClass('is-invalid');
-                $(this).closest('.form-group').find('.invalid-feedback').show(); // Ensure you have an element with 'invalid-feedback' class next to the input
-                valid = false;
-            } else {
-                $(this).removeClass('is-invalid');
-                $(this).closest('.form-group').find('.invalid-feedback').hide();
-            }
+
+        // Validate all required inputs, selects, and textareas
+        $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function () {
+            const value = $(this).val()?.trim(); // Get and trim value in one step
+            const isValid = value; // Check if value is not empty or whitespace
+
+            $(this).toggleClass('is-invalid', !isValid); // Add/remove 'is-invalid' class based on validity
+            $(this).closest('.form-group').find('.invalid-feedback').toggle(!isValid); // Show/hide feedback
+
+            if (!isValid) valid = false; // Update the form's validity flag
         });
     
         // Validate URL fields if needed
@@ -128,15 +143,15 @@ $(document).on('ready', function() {
         for (let i = existingUnitSections.length + 1; i <= selectedUnits; i++) {
             appendUnitSection(i);
         }
+        if ($('#all-unit-same:checked').val() == 1) {
+            hideOtherUnits();
+        }    
     });
 
     // Handle the "All Units are Same" checkbox
     $('#all-unit-same').on('change', function () {
         if (this.checked) {
-            $(".unit-section[data-unit=1] .heading-line").text('Unit');
-            $('.unit-section').filter(function() {
-                return $(this).data('unit') !== 1;
-            }).hide();
+            hideOtherUnits();
         } else {
             $(".unit-section[data-unit=1] .heading-line").text('Unit 1');
             $('.unit-section').show();
@@ -146,6 +161,14 @@ $(document).on('ready', function() {
     $multiUnitsDropdown.trigger('change');
     
 });
+
+function hideOtherUnits() {
+    $(".unit-section[data-unit=1] .heading-line").text('Unit');
+    $('.unit-section').filter(function() {
+        return $(this).data('unit') !== 1;
+    }).hide();
+}
+
 function copyUnitData(element) {
     const sourceId = $(element).data('source');
     const targetId = $(element).data('target');
@@ -171,7 +194,7 @@ function appendUnitSection(unitNumber) {
 
     // Dynamic checkbox for copying data
     if (unitNumber > 1) {
-        checkboxTemplate = `<div class="d-flex" style="gap:15px">
+        checkboxTemplate = `<div class="d-flex align-items-center" style="gap:15px">
             <span>Copy</span>`;
         for (let i = 1; i < unitNumber; i++) {
             checkboxTemplate += `<div class="checkbox-group mt-3">

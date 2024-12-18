@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
 <style>
 .remove-file-icon {
-    color: #c90d0d;
+    color: #a50909;
     margin-left: 10px;
     font-size: 16px;
     display: inline-block;
@@ -52,7 +52,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="assessment">Assessment *</label>
-                                            <input type="text" class="form-control" name="assessment" id="assessment" 
+                                            <input type="number" class="form-control" name="assessment" id="assessment" 
                                                 placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
                                             <div class="invalid-feedback">Please enter assesment</div>
                                         </div>

@@ -1,60 +1,6 @@
 <!-- Left Sidebar -->
 @php
-    $stepsArray = [
-        'address'       => 'Address',
-        'property-type' => 'Property Type',
-        'basic-info'    => 'Basic info'
-    ];
-    switch (@$ad->type) {
-        case 'multi-family':
-            $stepsArray += [
-                'property-details'       => 'Property Details',
-                'unit-details'           => 'Unit Details',
-                'ameneties'              => 'Ameneties',
-                'interior-details'       => 'Interior details',
-                'ameneties'              => 'Ameneties',
-                'media'                  => 'Media',
-                'additional-information' => 'Additional Information',
-            ];
-            break;
-        case 'condo':
-            $stepsArray += [
-                'condo-details'          => 'Condo Details',
-                'ameneties'              => 'Ameneties',
-                'interior-details'       => 'Interior details',
-                'ameneties'              => 'Ameneties',
-                'media'                  => 'Media',
-                'additional-information' => 'Additional Information',
-            ];
-            break;
-        
-        default:
-            $stepsArray += [
-                'property-details'       => 'Property Details',
-                'ameneties'              => 'Ameneties',
-                'interior-details'       => 'Interior details',
-                'ameneties'              => 'Ameneties',
-                'media'                  => 'Media',
-                'additional-information' => 'Additional Information',
-            ];
-            break;
-    }
-    // dd($stepsArray);
-@endphp
-@php
-//     $stepsArray = [
-//         'Address',
-//         'Property Type',
-//         'Basic Info',
-//         'Property Details',
-//         'Ameneties',
-//         'Interior details',
-//         'Media',
-//         'Additional Information'
-// ];
-// if(@$ad->type == "condo"){
-//     $stepsArray[3] = 'Condo Details';
-// }
+    $stepsArray = getAddPropertySteps(@$ad);
 @endphp
 <div class="col-lg-2 col-md-12 col-xs-12 bg-light property-sidebar">
     <ul class="steps list-unstyled">

@@ -19,7 +19,6 @@
                     <div class="custom-box">
                         <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                             @csrf
-                            <input type="hidden" name="nextStep" value="{{ (@$ad->type == "multi-family") ? '4-1' : '5'}}">
                             <p class="heading-line">Property Details
                                 {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
                             </p>
@@ -62,7 +61,7 @@
                                         </div>
                                     </div>
 
-                                    @if (@$ad->type == "multi-family")
+                                    @if (@$ad->sale_type == "Multi-Family")
                                        @include('admin.property.form.multi-family.property-details')
                                     @else                                      
                                         <div class="col-sm-12">

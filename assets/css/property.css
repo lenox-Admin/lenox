@@ -82,6 +82,27 @@ i:hover {
     z-index: 1;
 }
 
+.step:first-child:before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    height: 50%;
+    width: 2px;
+    background-color: #fff;
+    top: 0;
+    z-index: 2;
+}
+.step:last-child::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    height: 50%;
+    width: 2px;
+    background-color: #ddd;
+    top: 0;
+    z-index: 1;
+}
+
 .custom-box{
     /* margin: 0 auto !important; */
     width: 100%;

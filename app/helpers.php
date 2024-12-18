@@ -511,3 +511,49 @@ if (!function_exists('get_address')) {
         return $address;
     }
 }
+
+if (!function_exists('getAddPropertySteps')) {
+    function getAddPropertySteps($ad = null) {
+        $stepsArray = [
+            'address'       => 'Address',
+            'property-type' => 'Property Type',
+            'basic-info'    => 'Basic info'
+        ];
+        $saleType = (!empty($ad) && $ad->sale_type) ? $ad->sale_type : 'Single-Family';
+        switch ($saleType) {
+            case 'Multi-Family':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'unit-details'           => 'Unit Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'Condo':
+                $stepsArray += [
+                    'condo-details'          => 'Condo Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            
+            default:
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+        }
+        return $stepsArray;
+    }
+}

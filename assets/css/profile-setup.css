@@ -168,7 +168,7 @@ p span {
         }
     }
 
-    .form-control.is-invalid {
+    .is-invalid {
         border-color: #dc3545 !important;
         /* Red border for invalid inputs */
     }
@@ -183,7 +183,7 @@ p span {
     }
 
     /* Show feedback message when the input is invalid */
-    .form-control.is-invalid~.invalid-feedback {
+    .is-invalid~.invalid-feedback {
         display: block;
     }
 }
