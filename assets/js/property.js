@@ -11,6 +11,7 @@ $(document).on('ready', function() {
         e.preventDefault();
         let form = $('#propertyForm')[0];
         $this = $(this);
+        $(this).prop('disabled', true);
         if(validateForm(form)) {
             removeCommaInNum();
             let formData = new FormData(form);
@@ -29,10 +30,14 @@ $(document).on('ready', function() {
                     }
                 }
             });
+            setTimeout(() => {
+                $(this).prop('disabled', false);
+            }, 500);
         } else {
             $('html, body').animate({
                 scrollTop: $('.is-invalid').offset().top - 200 //#DIV_ID is an example. Use the id of your destination on the page
             }, 'slow');
+            $(this).prop('disabled', false);
         }
     });
 
