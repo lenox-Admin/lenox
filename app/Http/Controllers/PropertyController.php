@@ -21,6 +21,9 @@ class PropertyController extends Controller
         $data['ad'] = $ad = $request->session()->get('ad');
         $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
         $step = !empty($ad) ? $step : 'address';
+        if($step == 'success' && isset($ad->id)) {
+            return redirect()->route('v1.property.success');
+        }
         return view("admin.property.form.$step", $data);
     }
 
@@ -228,7 +231,7 @@ class PropertyController extends Controller
         $ad = $request->session()->get('ad');
         if(!empty($ad)) {
             session()->forget('ad');
-            return view('admin.property.create.success', compact('ad'));
+            return view('admin.property.form.success', compact('ad'));
         }
         
         return redirect()->to('dashboard');

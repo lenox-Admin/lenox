@@ -27,12 +27,11 @@ $(document).on('ready', function() {
                 success: function(data) {
                     if(data.success) {
                         window.location.href = $this.data('redirect-url');
+                    } else {
+                        $(this).prop('disabled', false);
                     }
                 }
             });
-            setTimeout(() => {
-                $(this).prop('disabled', false);
-            }, 500);
         } else {
             $('html, body').animate({
                 scrollTop: $('.is-invalid').offset().top - 200 //#DIV_ID is an example. Use the id of your destination on the page
