@@ -39,7 +39,7 @@
             <option value="" disabled selected>Select Lease Type</option>
             @foreach (\App\Constants::LEASE_TYPE as $key => $value)
                 @php
-                    $isSelected = (!$loop->first && (@$ad->lease_type != $key)) ?: 'selected';
+                    $isSelected = ($ad->lease_type != $key) ?: 'selected';
                 @endphp
                 <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
             @endforeach
