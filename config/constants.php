@@ -435,5 +435,12 @@ class Constants
         'Wooded' => 'Wooded',
     ];
     
-    
+    const LEASE_TYPE = [
+        'Full Service' => 'Full Service',
+        'Industrial Gross' => 'Industrial Gross',
+        'NNN' => 'NNN',
+        'Modified Gross' => 'Modified Gross',
+        'Modified Net' => 'Modified Net',
+        'Other' => 'Other',
+    ];  
 }

@@ -70,7 +70,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-6" class="property-type-radio">
-                                                <input type="radio" name="category" value="commercial_rental" data-sale-type="Commercial_Rental" id="property-type-radio-6" disabled>
+                                                <input type="radio" name="category" value="commercial_rental" data-sale-type="Commercial_Rental" id="property-type-radio-6">
                                                 <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
                                                 <h4>Commercial Property for Lease</h4>
                                             </label>

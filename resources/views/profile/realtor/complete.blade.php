@@ -68,9 +68,9 @@
                                     <div class="form-group">
                                         <div class="header-row">
                                             <h4 class="left-text">Property 1</h4>
-                                            <h4 class="right-text remove-property-btn d-none">
+                                            <div class="right-text remove-property-btn d-none">
                                                 <i class="fa fa-trash" aria-hidden="true"></i>
-                                            </h4>
+                                            </div>
                                         </div>
                                         <label for="address-input-1" class="form-label">Address</label>
                                         <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Enter address">
@@ -108,7 +108,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <hr>
+                                <div class="col-sm-12">
+                                    <hr>
+                                </div>
                             </div>
                             <div id="appendPropertyHere"></div>
                             <div class="col-sm-12">

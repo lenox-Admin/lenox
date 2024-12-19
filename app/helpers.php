@@ -549,6 +549,21 @@ if (!function_exists('getAddPropertySteps')) {
                     'media'                      => 'Media',
                 ];
                 break;
+            case 'Commercial_Rental':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'Commercial_Sale':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'supplementary-details'  => 'Supplementary Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
             case 'land_sale':
                 $stepsArray += [
                     'land-details'           => 'Land Details',
