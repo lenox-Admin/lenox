@@ -346,6 +346,14 @@ class Constants
         "See Description"            => "See Description"
     ];
 
+    const LAND_UTILITIES = [
+        'electric_lu'  => 'Electric',
+        'gas_lu'       => 'Gas',
+        'muniwater_lu' => 'Muni Water',
+        'none_lu'      => 'None',
+        'sewer_lu'     => 'Sewer',
+    ];
+
     const LAUNDRY = [
         "No Laundry"             => "No Laundry",
         "Laundry on Site"        => "Laundry on Site",
@@ -383,4 +391,49 @@ class Constants
         "Dogs Allowed"     => "Dogs Allowed",
         "Dogs NOT Allowed" => "Dogs NOT Allowed"
     ];
+
+    const PROPERTYZONING = [
+        'Condominium' => 'Condominium',
+        'Multi-Family' => 'Multi-Family',
+        'Residential' => 'Residential',
+    ];
+
+    const LAND_STATUS = [
+        'approval' => 'Approval(s) Needed',
+        'Finished Lot' => 'Finished Lot',
+        'Other' => 'Other',
+        'Raw Land' => 'Raw Land',
+        'Rough Grade' => 'Rough Grade',
+    ];
+    
+    const ROAD_OPTIONS = [
+        'Black Tar' => 'Black Tar',
+        'Blacktop' => 'Blacktop',
+        'Concrete' => 'Concrete',
+        'Dirt' => 'Dirt',
+        'Gravel' => 'Gravel',
+        'High Traffic' => 'High Traffic',
+        'Municipal' => 'Municipal',
+        'None' => 'None',
+        'Oil' => 'Oil',
+        'Paper' => 'Paper',
+        'Private' => 'Private',
+        'Sidewalks' => 'Sidewalks',
+        'State' => 'State',
+        'St Lites' => 'St Lites',
+        'Tar & Chip' => 'Tar & Chip',
+        'Unimproved' => 'Unimproved',
+    ];
+
+    const TOPOGRAPHY = [
+        'Level' => 'Level',
+        'Lowland' => 'Lowland',
+        'Open' => 'Open',
+        'Rocky' => 'Rocky',
+        'Rolling' => 'Rolling',
+        'Wetlands' => 'Wetlands',
+        'Wooded' => 'Wooded',
+    ];
+    
+    
 }

@@ -138,6 +138,13 @@ class PropertyController extends Controller
                     'prop_mgmt'
                 ], array_keys(\App\Constants::PETS));
                 break;
+            case 'land-details':
+                $only = array_merge_recursive([
+                    "lot_sqft",
+                    "lot_acres",
+                    "lot_frontage",
+                ], array_keys(\App\Constants::LAND_UTILITIES));
+                break;
             case 'unit-details':
                 $only = [
                     'total_units',
@@ -150,6 +157,15 @@ class PropertyController extends Controller
                     "half_bath",
                     "utilities",
                     "square_unit_space",
+                ];
+                break;
+            case 'supplementary-details':
+                $only = [
+                    "land_status",
+                    "approved_lots",
+                    "prop_zoning",
+                    "road",
+                    "topography",
                 ];
                 break;
             case 'ameneties':

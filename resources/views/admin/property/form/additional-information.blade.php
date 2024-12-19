@@ -82,24 +82,26 @@
                                                 <div class="invalid-feedback">Please select water.</div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="sewer" class="form-label">Sewer *</label>
-                                                <select class="form-control" id="sewer" name="sewer" required>
-                                                    <option value="" disabled selected>Please select sewer</option>
-                                                    @foreach (\App\Constants::SEWER as $key => $value)
-                                                        @php
-                                                            $isSelected = (!$loop->first && (@$ad->sewer != $key)) ?: 'selected';
-                                                        @endphp
-                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <div class="invalid-feedback">Please select sewer.</div>
+                                        @if ($ad->sale_type != 'land_sale')    
+                                            <div class="col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="sewer" class="form-label">Sewer *</label>
+                                                    <select class="form-control" id="sewer" name="sewer" required>
+                                                        <option value="" disabled selected>Please select sewer</option>
+                                                        @foreach (\App\Constants::SEWER as $key => $value)
+                                                            @php
+                                                                $isSelected = (!$loop->first && (@$ad->sewer != $key)) ?: 'selected';
+                                                            @endphp
+                                                            <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select sewer.</div>
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endif
                                         <div class="col-sm-12">
                                             <p class="heading-line mb-5" style="font-size: 24px; margin-bottom:14px;">Supporting Documents
-                                                <span style="font-size: 20px;">Add Up to three additional documents such as disclosures, Property Tax Cards, Lot layouts which you feel will help perspective buyers want to buy your house.</span>
+                                                <span style="font-size: 20px;">Add upto three additional documents such as Disclosures, Property Tax Cards, Lot Layouts which you feel will help perspective buyers want to buy your house.</span>
                                             </p>
                                         </div>
                                         <div class="col-sm-6">
