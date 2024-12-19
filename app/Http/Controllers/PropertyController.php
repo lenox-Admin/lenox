@@ -21,11 +21,14 @@ class PropertyController extends Controller
     public function create(Request $request, $step) {
         $data['ad'] = $ad = $request->session()->get('ad');
         $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
-        $step = !empty($ad) ? $step : 'address';
-        if($step == 'success' && isset($ad->id)) {
-            return redirect()->route('v1.property.success');
+        if(empty($ad) && $step != 'address') {
+            return redirect()->route('v1.property.create', 'address');
+        } else {
+            if($step == 'success' && isset($ad->id)) {
+                return redirect()->route('v1.property.success');
+            }
+            return view("admin.property.form.$step", $data);
         }
-        return view("admin.property.form.$step", $data);
     }
 
     public function store(Request $request, $currentStep) {
@@ -47,6 +50,12 @@ class PropertyController extends Controller
             }
         }
 
+        if($request->has('pf1')) {
+            foreach(range(1, 6) as $index) {
+                $fieldName = "pf$index";
+                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
+            }
+        }
         $ad->fill($data);
         $request->session()->put('ad', $ad);
         if($currentStep == 'basic-info') {
@@ -59,6 +68,7 @@ class PropertyController extends Controller
         return response()->json(['success' => true, 'data' => $ad,], 200);
     } catch(\Exception $e) {
         Log::error($e);
+        dd($e);
     } 
     }
 
@@ -119,7 +129,11 @@ class PropertyController extends Controller
                     'leased_land',
                     'pandl',
                     'owner_exp',
-                    'owner_inc'
+                    'owner_inc',
+                    "space_available",
+                    "building_size",
+                    "year_built",
+                    "lease_type"
                 ];
                 break;
             case 'condo-details':
@@ -211,6 +225,10 @@ class PropertyController extends Controller
                     "cats",
                     "dogs",
                     "laundry",
+                    "sqft_price",
+                    "comm_use",
+                    "location",
+                    "building_class",
                 ], array_keys(\App\Constants::AMENITIES));
                 break;
         }

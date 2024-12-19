@@ -36,9 +36,12 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-group">
-                                            <label for="price-input-id" class="form-label">Property Price * <span>(Number Only)</span> </label>
+                                            @php
+                                                $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
+                                            @endphp
+                                            <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
                                             <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
-                                            <div class="invalid-feedback">Please enter property price.</div>
+                                            <div class="invalid-feedback">Please enter price.</div>
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
