@@ -6,7 +6,7 @@ use App\Constants;
 use Illuminate\Http\Request;
 use Auth;
 use Intervention\Image\Facades\Image;
-use Log;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Media;
 
