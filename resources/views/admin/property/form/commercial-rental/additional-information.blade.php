@@ -22,6 +22,6 @@
     <div class="form-group">
         <label for="building_class">Building Class</label>
         <input type="number" class="form-control" name="building_class" id="building_class" 
-            placeholder="Sq. Footage" value="{{ $ad->building_class ?? null }}">
+            placeholder="Enter Building Class" value="{{ $ad->building_class ?? null }}">
     </div>
 </div>

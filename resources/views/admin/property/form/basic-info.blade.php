@@ -93,6 +93,22 @@
                                             <div class="invalid-feedback">Please select property style.</div>
                                         </div>
                                     </div>
+                                    @if ($ad->sale_type == 'Commercial_Sale')
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="comm_sub" class="form-label">Property Subtype</label>
+                                                <select class="form-control" id="comm_sub" name="comm_sub">
+                                                    <option value="" disabled selected>Please select comm_sub</option>
+                                                    @foreach (\App\Constants::COMMERCIAL_SALE_SUB_TYPE as $key => $value)
+                                                        @php
+                                                            $isSelected = (@$ad->comm_sub != $key) ?: 'selected';
+                                                        @endphp
+                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    @endif
                                     <div class="col-sm-12">
                                         <div class="form-group">
                                             <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title=""></i></label>

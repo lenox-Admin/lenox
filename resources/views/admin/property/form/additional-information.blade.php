@@ -69,22 +69,24 @@
                                                     placeholder="Enter County" value="{{ $ad->county ?? null }}">
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="water" class="form-label">Water *</label>
-                                                <select class="form-control" id="water" name="water" required>
-                                                    <option value="" disabled selected>Please select water</option>
-                                                    @foreach (\App\Constants::WATER as $key => $value)
-                                                        @php
-                                                            $isSelected = (!$loop->first && (@$ad->water != $key)) ?: 'selected';
-                                                        @endphp
-                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <div class="invalid-feedback">Please select water.</div>
+                                        @if ($ad->sale_type != 'Commercial_Sale')
+                                            <div class="col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="water" class="form-label">Water *</label>
+                                                    <select class="form-control" id="water" name="water" required>
+                                                        <option value="" disabled selected>Please select water</option>
+                                                        @foreach (\App\Constants::WATER as $key => $value)
+                                                            @php
+                                                                $isSelected = (!$loop->first && (@$ad->water != $key)) ?: 'selected';
+                                                            @endphp
+                                                            <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select water.</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        @if ($ad->sale_type != 'land_sale')    
+                                        @endif
+                                        @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
                                             <div class="col-sm-6">
                                                 <div class="form-group">
                                                     <label for="sewer" class="form-label">Sewer *</label>
