@@ -72,12 +72,12 @@ class PropertyController extends Controller
     } 
     }
 
-    public function firstOrCreateAd(Request $request, $data) {
+    public function firstOrCreateAd(Request $request, &$data) {
         if(empty($request->session()->get('ad'))){
             $ad = new Ad();
             $data += [
-                'start_date' => Carbon::now(),
-                'end_date' => Carbon::now()->addDays(30)
+                'start_date' => Carbon::now()->toDateTimeString(), // Current datetime
+                'end_date' => Carbon::now()->addDays(30)->toDateTimeString() // 30 days from now
             ];
         }else{
             $ad = $request->session()->get('ad');
