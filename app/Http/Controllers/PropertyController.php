@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Input;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Log;
 
 
 class PropertyController extends Controller
@@ -48,16 +49,16 @@ class PropertyController extends Controller
 
         $ad->fill($data);
         $request->session()->put('ad', $ad);
-        if($currentStep == 'interior-details') {
+        if($currentStep == 'basic-info') {
             $ad->save();
         }
 
-        if($currentStep == 'additional-information' && isset($ad->id)) {
+        if($currentStep == 'additional-information') {
             self::storeUploadedPDF($request, $ad);
         }
         return response()->json(['success' => true, 'data' => $ad,], 200);
     } catch(\Exception $e) {
-        dd($e);
+        Log::error($e);
     } 
     }
 
@@ -74,6 +75,7 @@ class PropertyController extends Controller
         
         return $ad; 
     }
+
     public function getOnlyArray($currentStep) {
         $only = [];
         switch ($currentStep) {
@@ -141,6 +143,15 @@ class PropertyController extends Controller
                     'total_units',
                 ];
                 break;
+            case 'residential-rental-details':
+                $only = [
+                    "beds",
+                    "attached_bath",
+                    "half_bath",
+                    "utilities",
+                    "square_unit_space",
+                ];
+                break;
             case 'ameneties':
                 $only = [
                     'heating_type',
@@ -171,15 +182,20 @@ class PropertyController extends Controller
                 break;
 
             case 'additional-information':
-                $only = [
+                $only = array_merge_recursive([
                     'condo_style',
                     'tax_year',
                     'taxes',
                     'assessment',
                     'county',
                     'water',
-                    'sewer'
-                ];
+                    'sewer',
+                    "heat",
+                    "parking",
+                    "cats",
+                    "dogs",
+                    "laundry",
+                ], array_keys(\App\Constants::AMENITIES));
                 break;
         }
 
@@ -229,6 +245,7 @@ class PropertyController extends Controller
 
     public function success(Request $request) {
         $ad = $request->session()->get('ad');
+
         if(!empty($ad)) {
             session()->forget('ad');
             return view('admin.property.form.success', compact('ad'));

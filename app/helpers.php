@@ -542,6 +542,13 @@ if (!function_exists('getAddPropertySteps')) {
                     'additional-information' => 'Additional Information',
                 ];
                 break;
+            case 'Rental':
+                $stepsArray += [
+                    'residential-rental-details' => 'Residential Rental Details',
+                    'additional-information'     => 'Additional Information',
+                    'media'                      => 'Media',
+                ];
+                break;
             
             default:
                 $stepsArray += [

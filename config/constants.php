@@ -282,7 +282,7 @@ class Constants
             "Special"      => "Special",
             "Mixed Use"    => "Mixed Use",
         ],
-        "Residential_Rental" => [
+        "Rental" => [
             "Apartment"     => "Apartment",
             "Condo"         => "Condo",
             "Loft"          => "Loft",
@@ -338,4 +338,49 @@ class Constants
         'multi-family' =>  'Multi-Family',
     ];
 
+    const UTILITIES = [
+        "No Utilities Included"      => "No Utilities Included",
+        "Heat Included"              => "Heat Included",
+        "Electricity Included"       => "Electricity Included",
+        "Heat and Electric Included" => "Heat and Electric Included",
+        "See Description"            => "See Description"
+    ];
+
+    const LAUNDRY = [
+        "No Laundry"             => "No Laundry",
+        "Laundry on Site"        => "Laundry on Site",
+        "Laundry in Unit"        => "Laundry in Unit",
+        "Washer / Dryer Hookups" => "Washer / Dryer Hookups",
+    ];
+
+    const PARKING = [
+        "No Parking"         => "No Parking",
+        "Off Street Parking" => "Off Street Parking",
+        "Garage Parking"     => "Garage Parking"
+    ];
+
+    const AMENITIES = [
+        'hfloors'         => 'Hardwood Floors',
+        'carpet'          => 'Carpeted Floors',
+        'tile'            => 'Tile Flooring',
+        'stainless'       => 'Stainless Steel Appliances',
+        'granite'         => 'Granite Countertops',
+        'central'         => 'Central Air Conditioning',
+        'furnishedapt'    => 'Furnished Apartment',
+        'basementstorage' => 'Basement Storage',
+        'fireplace'       => 'Fireplace',
+        'yard'            => 'Yard',
+        'ceiling'         => 'Ceiling Fan',
+        'gourmet'         => 'Gourmet Kitchen',
+    ];
+
+    const CATS = [
+        "Cats Allowed"     => "Cats Allowed",
+        "Cats NOT Allowed" => "Cats NOT Allowed"
+    ];
+
+    const DOGS = [
+        "Dogs Allowed"     => "Dogs Allowed",
+        "Dogs NOT Allowed" => "Dogs NOT Allowed"
+    ];
 }
