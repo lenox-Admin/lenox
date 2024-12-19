@@ -549,6 +549,14 @@ if (!function_exists('getAddPropertySteps')) {
                     'media'                      => 'Media',
                 ];
                 break;
+            case 'land_sale':
+                $stepsArray += [
+                    'land-details'           => 'Land Details',
+                    'supplementary-details'  => 'Supplementary Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
             
             default:
                 $stepsArray += [
