@@ -2,7 +2,7 @@
     <div class="form-group">
         <label for="space_available">Space Available in Sq Ft *</label>
         <input type="number" class="form-control" name="space_available" id="space_available" 
-            placeholder="Sq. Footage" value="{{ $ad->space_available ?? null }}" required>
+            placeholder="Enter space available" value="{{ $ad->space_available ?? null }}" required>
         <div class="invalid-feedback">Please enter a valid space</div>
     </div>
 </div>
@@ -10,7 +10,7 @@
     <div class="form-group">
         <label for="building_size">Building Size in Sq Ft</label>
         <input type="number" class="form-control" name="building_size" id="building_size" 
-            placeholder="Sq. Footage" value="{{ $ad->building_size ?? null }}">
+            placeholder="Enter building size" value="{{ $ad->building_size ?? null }}">
     </div>
 </div>
 <div class="col-sm-6">
@@ -29,7 +29,7 @@
     <div class="form-group">
         <label for="year_built">Year Built</label>
         <input type="number" class="form-control" name="year_built" id="year_built" 
-            placeholder="Sq. Footage" value="{{ $ad->year_built ?? null }}">
+            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
     </div>
 </div>
 <div class="col-sm-6">

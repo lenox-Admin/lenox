@@ -1032,7 +1032,7 @@ if (isset($ad->multi_rent10)) {
             </div>
         </div>
     </div>
-@elseif($ad->sale_type == 'Commercial')
+@elseif($ad->sale_type == 'Commercial' || $ad->sale_type == 'Commercial_Sale')
     <!-- Commercial Sale -->
     <div class="container">
         <div class="row top-rectangle">
@@ -1255,7 +1255,7 @@ if (isset($ad->multi_rent10)) {
                             <h4>Commercial Real Estate for Rent</h4>
                         @elseif($ad->sale_type == 'Single-Family' or $ad->sale_type == 'Condo' or $ad->sale_type == 'Multi-Family')
                             <h4>Residential Real Estate for Sale</h4>
-                        @elseif($ad->sale_type == 'Commercial')
+                        @elseif($ad->sale_type == 'Commercial' || $ad->sale_type == 'Commercial_Sale')
                             <h4>Commercial Real Estate for Sale</h4>
                         @elseif($ad->sale_type == 'land_sale')
                             <h4>Land Real Estate for Sale</h4>
@@ -3752,7 +3752,7 @@ if (isset($ad->multi_rent10)) {
                                     @endif
         </div>
     </div>
-@elseif($ad->sale_type == 'Commercial')
+@elseif($ad->sale_type == 'Commercial' || $ad->sale_type == 'Commercial_Sale')
     <div class="row">
         @if ($ad->comm_type)
             <div class="col-sm-6 col-md-6">

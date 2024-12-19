@@ -133,7 +133,8 @@ class PropertyController extends Controller
                     "space_available",
                     "building_size",
                     "year_built",
-                    "lease_type"
+                    "lease_type",
+                    "total_units"
                 ];
                 break;
             case 'condo-details':
@@ -175,6 +176,15 @@ class PropertyController extends Controller
                 break;
             case 'supplementary-details':
                 $only = [
+                    "stories",
+                    "comm_units",
+                    "res_units",
+                    "tenancy",
+                    "opercentage",
+                    "caprate",
+                    "comm_use",
+                    "building_class",
+                    "location",
                     "land_status",
                     "approved_lots",
                     "prop_zoning",

@@ -45,6 +45,8 @@
                                 <div class="row">
                                     @if (@$ad->sale_type == "Commercial_Rental")
                                         @include('admin.property.form.commercial-rental.property-details')
+                                    @elseif (@$ad->sale_type == "Commercial_Sale")
+                                        @include('admin.property.form.commercial-sale.property-details')
                                     @else
                                         <div class="col-sm-6">
                                             <div class="form-group">
