@@ -410,7 +410,10 @@ input::placeholder {
     color: #000;
     padding-right: 55px;
 }
-
+.landing-banner form.form-inline .form-group  {
+    width: 100%;
+    overflow: hidden;
+}
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
     top: 35%;
