@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12 text-center">
-                <h2><span class="blue-text font-gendy">Real<span class="black-text">Estate</span> 101</span></h2>
+                <h2><span class="blue-text font-gendy">Real<span class="black-text">Estate</span></span><span class="blue-text"> 101</span></h2>
                 <h3>Step <span class="blue-text">1</span>: Train your Brain</h3>
             </div>
         </div>

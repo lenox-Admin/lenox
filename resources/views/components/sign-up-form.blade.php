@@ -5,7 +5,7 @@
                 
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12 center"> 
-                <h2>We have an obsession with <span class="blue-text font-gendy">Real</span>Estate and invite you to Join Us</h2> 
+                <h2>We have an obsession with <span class="blue-text font-gendy">Real</span><span class="font-gendy">Estate</span> and invite you to <i>Join Us</i></h2> 
                 <p>to help create what we believe is a better way to all things Real Estate</p>
                 <form class="form-inline signup-form" method="get">
                     <div class="form-group">
