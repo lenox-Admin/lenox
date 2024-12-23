@@ -4310,7 +4310,7 @@ if (isset($ad->multi_rent10)) {
                         width="35px" />&nbsp; MOVING COMPANIES</a></p>
         </div>
         <div class="col-md-11 right-bottom-pane">
-            <a href="https://1-800.lenoxproperty.com/agent/{{ @$ad->user->id }}">
+            <a href="{{ url('') }}/agent/{{ @$ad->user->id }}">
                 <div class="col-md-12" align="center">
                     <legend>Presented By</legend>
                     <p class="header">{{ @$ad->user->name }}</p>
@@ -4324,7 +4324,7 @@ if (isset($ad->multi_rent10)) {
                         @endif
                     </p>
                     @if (@$ad->user->agent_logo)
-                        <p><img src="https://1-800.lenoxproperty.com/uploads/avatar/{{ $ad->user->agent_logo }}"
+                        <p><img src="{{ url('') }}/uploads/avatar/{{ $ad->user->agent_logo }}"
                                 alt="RI Property Rentals" class="logo"></p>
                     @endif
                     <p>
