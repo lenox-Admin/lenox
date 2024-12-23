@@ -4162,24 +4162,24 @@ if (isset($ad->multi_rent10)) {
     <div class="col-md-9">
         @if ($ad->company_pdf)
             <div class="col-md-3">
-                <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf }}" target="_blank">
-                    <img src="https://1-800.lenoxproperty.com/assets/img/pdf-icon.png" width="40px" />
+                <a href="{{ url('') }}/pdf/{{ $ad->company_pdf }}" target="_blank">
+                    <img src="{{ url('') }}/assets/img/pdf-icon.png" width="40px" />
                     <p>{{ $ad->pdf_title }}</p>
                 </a>
             </div>
         @endif
         @if ($ad->company_pdf2)
             <div class="col-md-3">
-                <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf2 }}" target="_blank">
-                    <img src="https://1-800.lenoxproperty.com/assets/img/pdf-icon.png" width="40px" />
+                <a href="{{ url('') }}/pdf/{{ $ad->company_pdf2 }}" target="_blank">
+                    <img src="{{ url('') }}/assets/img/pdf-icon.png" width="40px" />
                     <p>{{ $ad->pdf_title2 }}</p>
                 </a>
             </div>
         @endif
         @if ($ad->company_pdf3)
             <div class="col-md-3">
-                <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf3 }}" target="_blank">
-                    <img src="https://1-800.lenoxproperty.com/assets/img/pdf-icon.png" width="40px" />
+                <a href="{{ url('') }}/pdf/{{ $ad->company_pdf3 }}" target="_blank">
+                    <img src="{{ url('') }}/assets/img/pdf-icon.png" width="40px" />
                     <p>{{ $ad->pdf_title3 }}</p>
                 </a>
             </div>
