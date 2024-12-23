@@ -25,7 +25,7 @@
                             <label>
                                 <input type="radio" name="user_type" value="saveuser" class="hidden-radio">
                                 <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Buy/Lease</h3>
+                                <h3>Buy or Lease</h3>
                                 <p class="fw-300">a Property</p>
                             </label>
                         </div>
@@ -35,7 +35,7 @@
                             <label>
                                 <input type="radio" name="user_type" value="seller_select" class="hidden-radio">
                                 <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Sell/Lease</h3>
+                                <h3>Sell or Lease</h3>
                                 <p class="fw-300">a Property</p>
                             </label>
                         </div>
@@ -235,8 +235,8 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="office-phone-id-1" class="form-label">Phone No.</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="mobile" placeholder="ex: (555) 555-1234">
+                                <label for="office-phone-id-1" class="form-label">Secondary No.</label>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -401,7 +401,7 @@
                         <div class="col-sm-12">
                             <div class="form-group">
                                 <label for="title-input-id" class="form-label">Title</label>
-                                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title">
+                                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title ex. Owner, Property Manager, Friend of the owner">
                             </div>
                         </div>
                         <div class="col-sm-12">
@@ -492,8 +492,12 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (data) {
-                    $('#mainContainer').html(data);
-                    document.body.scrollTop = document.documentElement.scrollTop = 0;
+                    if($('input[name="user_type"]').val() == "saveuser") {
+                        window.location.href = "{{ route('dashboard') }}";
+                    } else {
+                        $('#mainContainer').html(data);
+                        document.body.scrollTop = document.documentElement.scrollTop = 0;
+                    }
                 }
             });
         }

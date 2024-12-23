@@ -60,6 +60,7 @@ p span {
 /* Sub-boxes */
 .sub-box {
     border: 1px solid rgba(230, 230, 230, 1);
+    width: 100%;
     /* Light grey with opacity */
     border-radius: 20px;
     padding: 20px;
