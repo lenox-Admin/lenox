@@ -4316,10 +4316,10 @@ if (isset($ad->multi_rent10)) {
                     <p class="header">{{ @$ad->user->name }}</p>
                     <p>
                         @if (@$ad->user->photo)
-                            <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $ad->user->photo }}"
+                            <img src="{{ url('') }}/uploads/avatar/{{ $ad->user->photo }}"
                                 width="100%" height="100%" />
                         @else
-                            <img src="http://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%"
+                            <img src="{{ url('') }}/assets/img/default-new.png" width="100%"
                                 height="100%" />
                         @endif
                     </p>
