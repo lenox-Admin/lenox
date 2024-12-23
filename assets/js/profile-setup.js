@@ -10,8 +10,9 @@ $('input[name="user_type"]').on('click', function() {
         removeTab($('#realtorFormTab'));
         removeTab($('#landlordFormTab'));
         showTab(2);
-    }
-    else {
+    } else if($(this).val() == 'saveuser') {
+        $("#submit-btn").trigger("click");
+    } else {
         if($(this).val() == 'agent') {
             addTab($('#realtorFormTab'));
             removeTab($('#landlordFormTab'));
