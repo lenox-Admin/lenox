@@ -25,6 +25,8 @@ class PropertyController extends Controller
             return redirect()->route('v1.property.create', 'address');
         } else {
             if($step == 'success' && isset($ad->id)) {
+                $ad->status = 1;
+                $ad->save();
                 return redirect()->route('v1.property.success');
             }
             return view("admin.property.form.$step", $data);
