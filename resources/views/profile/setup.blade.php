@@ -2,6 +2,16 @@
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <style>
+        .select-landlord-owner-box {
+            display: flex;
+        }
+        .select-landlord-owner-box .sub-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
 @endsection
 
 @section('main')
@@ -56,22 +66,28 @@
                 <div class="tab row select-user-container">
                     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
                     <p class="center-line">I am a</p>
-                    <div class="col-sm-6">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="landlord" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3 class="fw-500">Landlord/Owner</h3>
-                            </label>
+                    <div class="select-landlord-owner-box">
+                        <div class="col-sm-6 d-flex">
+                            <div class="sub-box">
+                                <label>
+                                    <input type="radio" name="user_type" value="landlord" class="hidden-radio">
+                                    <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                    <h3 class="fw-500">
+                                        Property Owner <br>
+                                            or <br>
+                                        Landlord
+                                    </h3>
+                                </label>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="agent" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3 class="fw-500">Real Estate Agent</h3>
-                            </label>
+                        <div class="col-sm-6 d-flex">
+                            <div class="sub-box">
+                                <label>
+                                    <input type="radio" name="user_type" value="agent" class="hidden-radio">
+                                    <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                    <h3 class="fw-500">Real Estate Agent</h3>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
