@@ -28,12 +28,12 @@
                     <div class="form-group">
                         <input type="text" id="searchTerms" class="form-control" name="q"
                             value="<?php echo e(request('q')); ?>" placeholder="Address, City or Zip" />
-                        <input class="search-icon" type="image" src="<?php echo e(asset('assets/img/search.svg')); ?>" />
+                        <input class="search-icon" type="image" src="<?php echo e(asset('assets/img/search.svg')); ?>" alt="Search Icon" />
                     </div>
                 </form>
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12">
-                <div><img class="w-100" src="<?php echo e(asset('assets/img/landing-banner-right.png')); ?>" /></div>
+                <div><img class="w-100" src="<?php echo e(asset('assets/img/landing-banner-right.png')); ?>" alt="The Future of RealEstate is Here" /></div>
             </div>
         </div>
     </div>

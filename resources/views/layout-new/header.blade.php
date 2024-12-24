@@ -11,7 +11,7 @@
     <title><?php echo $__env->yieldContent('title'); ?> | 1-800RealEstate.com</title>
     <meta name="description" content="<?php echo $__env->yieldContent('description'); ?>">
     <meta name="keywords" content="<?php echo $__env->yieldContent('keywords'); ?>">
-    <!--<meta name="viewport" content="width=device-width, initial-scale=1" />-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- bootstrap css -->
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/bootstrap.min.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/bootstrap-theme.min.css')); ?>">
@@ -117,7 +117,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-res-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-res-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
                                                     <p>Search through all types of Commercial Real Estate for sale</p>
@@ -126,7 +126,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-res-for-sale.svg" alt="Icon">
+                                                <img src="assets/img/icon-res-for-sale.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
                                                     <p>Search through all types of commercial property for rent</p>
@@ -135,7 +135,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-agent-finder.svg" alt="Icon">
+                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -144,7 +144,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-comm-industry-professionals.svg"
+                                                <img src="assets/img/icon-comm-industry-professionals.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -154,7 +154,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
@@ -165,7 +165,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
@@ -196,7 +196,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-res-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-res-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
                                                     <p>Search through all types of Commercial Real Estate for sale</p>
@@ -205,7 +205,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-res-for-sale.svg" alt="Icon">
+                                                <img src="assets/img/icon-res-for-sale.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
                                                     <p>Search through all types of commercial property for rent</p>
@@ -214,7 +214,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-agent-finder.svg" alt="Icon">
+                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -223,7 +223,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-comm-industry-professionals.svg"
+                                                <img src="assets/img/icon-comm-industry-professionals.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -233,7 +233,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
@@ -245,7 +245,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
@@ -268,7 +268,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-list-a-property.svg" alt="Icon">
+                                                <img src="assets/img/icon-list-a-property.png" alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
                                                     <p>It is free to post properties for sale or for rent on
@@ -278,7 +278,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
                                                     <p>Educate yourself about what it takes to sell commercial property
@@ -288,7 +288,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-agent-finder.svg" alt="Icon">
+                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -297,7 +297,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-comm-industry-professionals.svg"
+                                                <img src="assets/img/icon-comm-industry-professionals.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -307,7 +307,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-home-selling-tips.svg"
+                                                <img src="assets/img/icon-home-selling-tips.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Home Selling Tips</h5>
@@ -319,7 +319,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-whats-my-property-worth.svg"
+                                                <img src="assets/img/icon-whats-my-property-worth.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>What’s my home worth?</h5>
@@ -343,7 +343,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
                                                     <p>Educate yourself about the buying process and put a plan together
@@ -353,7 +353,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-agent-finder.svg" alt="Icon">
+                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -362,7 +362,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-comm-industry-professionals.svg" alt="Icon">
+                                                <img src="assets/img/icon-comm-industry-professionals.png" alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
                                                     <p>Research the right team of professionals who will help you along
@@ -373,7 +373,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-open-house.svg"
+                                                <img src="assets/img/icon-open-house.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Open Houses</h5>
@@ -383,7 +383,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-how-to-buy.svg"
+                                                <img src="assets/img/icon-how-to-buy.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>How to buy a home</h5>
@@ -393,7 +393,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-search-properties.svg"
+                                                <img src="assets/img/icon-search-properties.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>
@@ -417,7 +417,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Landlord Resources</h5>
                                                     <p>How to Advertise, price and manage your apartments</p>
@@ -426,7 +426,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
                                                     <p>It is free to post residential or commercial properties for rent
@@ -437,7 +437,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg" alt="Icon">
+                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Find Contractors</h5>
                                                     <p>If you need work done on your property this is the place to find
@@ -448,7 +448,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Tenant Resources</h5>
@@ -458,7 +458,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>
@@ -470,7 +470,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.svg"
+                                                <img src="assets/img/icon-residental-property-for-rent.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Save and Share Properties</h5>
