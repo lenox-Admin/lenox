@@ -162,6 +162,9 @@ input::placeholder {
 .dropdown:hover .dropdown-menu {
     display: block;
 }
+.collapse {
+    transition: height 0.3s ease; 
+}
 
 /* Mega Menu Content */
 .mega-menu-content {
@@ -288,6 +291,7 @@ input::placeholder {
     color: rgb(0 9 41 / 70%);
     font-size: 16px;
     line-height: 24px;
+    font-weight: 500;
 }
 
 #footer ul li a:hover {
@@ -349,7 +353,7 @@ input::placeholder {
     padding: 18px 15px;
     border-radius: 8px;
     display: flex;
-    width: 120%;
+    width: 118%;
     overflow: visible;
     z-index: 999;
     position: absolute;
@@ -441,8 +445,8 @@ input::placeholder {
 }
 
 .landing-section2 .left h2 span {
-    font-size: 60px;
-    line-height: 70px;
+    font-size: 70px;
+    line-height: 77px;
 }
 
 .landing-section2 .left h3 {
@@ -543,6 +547,11 @@ input::placeholder {
     letter-spacing: -1px;
 }
 
+.landing-section4 h2 .font-gendy {
+    font-size: 58px;
+    line-height: 82px;
+}
+
 .landing-section4 h2 .black-text {
     color: #000000;
 }
@@ -575,7 +584,7 @@ input::placeholder {
 
 .landing-section4 .entry-content p {
     text-align: center;
-    color: #000929;
+    color: rgb(0 9 41 / 50%);
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
@@ -636,6 +645,7 @@ input::placeholder {
     line-height: 36px;
     letter-spacing: -1px;
     margin: -20px 50px 0;
+    color: #000929;
 }
 
 .realestate-supersite {
@@ -724,7 +734,7 @@ input::placeholder {
     color: rgb(2 26 71 / 50%);
     font-size: 16px;
     line-height: 26px;
-    font-weight: 400;
+    font-weight: 500;
     text-align: center;
 }
 
@@ -780,6 +790,7 @@ input::placeholder {
     line-height: 20px;
     margin-top: 12px;
     font-weight: 500;
+    color: #9EA3AE;
 }
 
 
@@ -869,7 +880,7 @@ input::placeholder {
 
     .landing-banner form.form-inline .form-group input.search-icon {
         top: 38%;
-        right: 4%;
+        right: 6%;
         height: 30px;
         width: 30px;
     }
@@ -913,6 +924,10 @@ input::placeholder {
 
     .navbar-header {
         width: 100%;
+    }
+
+    .navbar>.container .navbar-brand, .navbar>.container-fluid .navbar-brand {
+        margin-left: -5px;
     }
 
     .navbar-default .navbar-toggle,
@@ -1064,7 +1079,7 @@ input::placeholder {
     }
 
     .landing-section6 .left-box {
-        padding: 30px 50px;
+        padding: 10px 50px 0;
     }
 }
 
@@ -1078,6 +1093,10 @@ input::placeholder {
     .landing-banner form.form-inline .form-group,
     .landing-banner form.form-inline .form-group .form-control {
         width: 100%;
+    }
+
+    .landing-banner form.form-inline .form-group input.search-icon {
+        right: 4%;
     }
 
     #footer .social-links {
@@ -1096,6 +1115,14 @@ input::placeholder {
 
     .navbar-header {
         width: inherit;
+    }
+
+    .navbar-default {
+        padding: 0 30px;
+    }
+
+    .navbar>.container .navbar-brand, .navbar>.container-fluid .navbar-brand {
+        margin-left: 0;
     }
 
     .navbar-default .navbar-collapse.show {
@@ -1117,6 +1144,10 @@ input::placeholder {
 
     .no-leftbar .mega-right {
         padding: 30px;
+    }
+
+    main {
+        padding: 0 15px;
     }
 
     .landing-banner h1 {
@@ -1171,7 +1202,8 @@ input::placeholder {
     }
 
     .landing-section3 {
-        padding: 40px 0;
+        padding: 30px 15px;
+        margin: 0 -15px;
     }
 
     .landing-section3 .row {
@@ -1189,10 +1221,23 @@ input::placeholder {
         line-height: 38px;
     }
 
+    .landing-section4 .entry-card {
+        padding: 0;
+    }
+
     .landing-section4 h3,
     .landing-section5 p {
         font-size: 30px;
         line-height: 50px;
+    }
+
+    .landing-section5 .row.boxes {
+        margin-top: 0px;
+    }
+
+    .landing-section6 {
+        padding: 0;
+        margin: 0 -15px;
     }
 
     .landing-section6 .left-box {
@@ -1205,8 +1250,17 @@ input::placeholder {
         line-height: 44px;
     }
 
+    .sign-up-form .center h2 span {
+        font-size: 36px;
+        line-height: 44px;
+    }
+
     .landing-section6 .left-box .row {
         margin-bottom: 40px;
+    }
+
+    #footer {
+        padding: 50px 15px 0;
     }
 
     .footer-menu .row {
