@@ -33,8 +33,8 @@
                 <div class="row">
     				<div class="col-lg-12">
     					{{ $ads->total() }} Total Live Listings 
-                        <a href="{{ route('v1.property.create', 'address') }}" class="btn btn-primary pull-right">+ Add New Property </a>
-                        <a href="{{ url('/') }}/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a>
+                        <a href="{{ route('v1.property.create', 'address') }}" class="btn btn-primary pull-right">+ Add Property </a>
+                        {{-- <a href="{{ url('/') }}/dashboard/u/posts/multi/intro-info" class="btn btn-primary pull-right">+ Add Property</a> --}}
     				</div>
     			</div><br />
                 @include('admin.flash_msg')
