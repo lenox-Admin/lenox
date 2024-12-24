@@ -94,7 +94,7 @@
                 <div class="logo-brand navbar-brand">
                     <a href="<?php echo e(route('home')); ?>">
                         <!--<img src="<?php echo e(logo_url()); ?>">-->
-                        <img src="{{ asset('assets/img/logo.svg') }}" width="224px" height="40px" />
+                        <img src="{{ asset('assets/img/logo.png') }}" alt="Real Estate .com" />
                     </a>
                 </div>
             </div>
