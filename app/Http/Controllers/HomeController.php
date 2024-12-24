@@ -169,6 +169,10 @@ class HomeController extends Controller
     public function howitworks(){
         return view('theme.modern.how-it-works');
     }
+
+    public function howitworksNew(){
+        return view('how-it-works.index');
+    }
     
     public function homebuyerinformation(){
         return view('theme.modern.home-buyer-information');
