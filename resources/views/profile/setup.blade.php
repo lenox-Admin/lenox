@@ -508,7 +508,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (data) {
-                    if($('input[name="user_type"]').val() == "saveuser") {
+                    if ($('input[name="user_type"]:checked').val() === "saveuser") {
                         window.location.href = "{{ route('dashboard') }}";
                     } else {
                         $('#mainContainer').html(data);
