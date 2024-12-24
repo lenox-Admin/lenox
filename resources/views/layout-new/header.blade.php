@@ -11,7 +11,7 @@
     <title><?php echo $__env->yieldContent('title'); ?> | 1-800RealEstate.com</title>
     <meta name="description" content="<?php echo $__env->yieldContent('description'); ?>">
     <meta name="keywords" content="<?php echo $__env->yieldContent('keywords'); ?>">
-    <!--<meta name="viewport" content="width=device-width, initial-scale=1" />-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- bootstrap css -->
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/bootstrap.min.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/bootstrap-theme.min.css')); ?>">

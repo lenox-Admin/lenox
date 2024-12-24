@@ -266,7 +266,7 @@ input::placeholder {
     margin-left: -10px;
 }
 
-.footer-menu h4 {
+.footer-menu .title {
     color: #000929;
     font-size: 16px;
     line-height: 24px;
@@ -1267,7 +1267,7 @@ input::placeholder {
         margin-bottom: 0;
     }
 
-    .footer-menu h4 {
+    .footer-menu .title {
         margin: 20px 0 10px;
     }
 }

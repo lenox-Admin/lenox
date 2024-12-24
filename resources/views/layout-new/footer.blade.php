@@ -10,7 +10,7 @@
             <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 footer-menu">
                 <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>RESIDENTIAL</h4>
+                        <div class="title">RESIDENTIAL</div>
                         <ul>
                             <li><a href="#">Real Estate Agents</a></li>
                             <li><a href="#">Buyer Information</a></li>
@@ -19,7 +19,7 @@
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>COMMERCIAL</h4>
+                        <div class="title">COMMERCIAL</div>
                         <ul>
                             <li><a href="#">Buy and sell properties</a></li>
                             <li><a href="#">Find or Lease Properties</a></li>
@@ -27,7 +27,7 @@
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>BUY, RENT, SELL</h4>
+                        <div class="title">BUY, RENT, SELL</div>
                         <ul>
                             <li><a href="#">How It Works</a></li>
                             <li><a href="#">Landlord Information</a></li>
@@ -38,14 +38,14 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>BUY A HOME</h4>
+                        <div class="title">BUY A HOME</div>
                         <ul>
                             <li><a href="#">Buy</a></li>
                             <li><a href="#">Finance</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>TERMS & PRIVACY</h4>
+                        <div class="title">TERMS & PRIVACY</div>
                         <ul>
                             <li><a href="#">Trust & Safety</a></li>
                             <li><a href="#">Terms of Service</a></li>
@@ -53,7 +53,7 @@
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>RESOURCES</h4>
+                        <div class="title">RESOURCES</div>
                         <ul>
                             <li><a href="#">Blog</a></li>
                             <li><a href="#">Guides</a></li>
