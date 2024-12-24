@@ -10,29 +10,29 @@
             <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 footer-menu">
                 <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>SELL A HOME</h4>
+                        <h4>RESIDENTIAL</h4>
                         <ul>
-                            <li><a href="#">Request an offer</a></li>
-                            <li><a href="#">Pricing</a></li>
-                            <li><a href="#">Reviews</a></li>
-                            <li><a href="#">Stories</a></li>
+                            <li><a href="#">Real Estate Agents</a></li>
+                            <li><a href="#">Buyer Information</a></li>
+                            <li><a href="#">Seller Information</a></li>
+                            <li><a href="#">Pick your team</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>BUY, RENT AND SELL</h4>
+                        <h4>COMMERCIAL</h4>
                         <ul>
                             <li><a href="#">Buy and sell properties</a></li>
-                            <li><a href="#">Rent home</a></li>
-                            <li><a href="#">Builder trade-up</a></li>
+                            <li><a href="#">Find or Lease Properties</a></li>
+                            <li><a href="#">List your property</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <h4>ABOUT</h4>
+                        <h4>BUY, RENT, SELL</h4>
                         <ul>
-                            <li><a href="#">Company</a></li>
-                            <li><a href="#">How it works</a></li>
-                            <li><a href="#">Contact</a></li>
-                            <li><a href="#">Investors</a></li>
+                            <li><a href="#">How It Works</a></li>
+                            <li><a href="#">Landlord Information</a></li>
+                            <li><a href="#">Tenant Information</a></li>
+                            <li><a href="#">Contact Us</a></li>
                         </ul>
                     </div>
                 </div>
@@ -172,23 +172,28 @@
 <?php endif; ?>
 
 <script>
-    // Menu Toggle Icon Logic
     $(document).ready(function() {
+        // Menu Toggle Icon Logic (on button click)
         $('#menu-toggle').on('click', function() {
             var icon = $('#menu-icon');
             var target = $('#navbar-collapse');
-            if (target.hasClass('in')) {
+
+            // Bootstrap handles the collapse, so no need for slideToggle here
+            // But we will change the icon based on whether the menu is open or closed
+            if (target.hasClass('show')) {
+                // If the menu is open (has 'show' class), set the hamburger icon
                 icon.html(`
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
-                `); // Default Icon
+                `);
             } else {
-                icon.html('&times;'); // Close Icon
+                // If the menu is closed, set the close (×) icon
+                icon.html('&times;');
             }
         });
 
-        // Reset icon when the menu collapses (Bootstrap event)
+        // Reset icon when the menu is fully collapsed (Bootstrap's event)
         $('#navbar-collapse').on('hidden.bs.collapse', function() {
             $('#menu-icon').html(`
                 <span class="icon-bar"></span>
@@ -196,8 +201,14 @@
                 <span class="icon-bar"></span>
             `);
         });
+
+        // Change icon to close (×) when the menu is expanded (Bootstrap's event)
+        $('#navbar-collapse').on('shown.bs.collapse', function() {
+            $('#menu-icon').html('&times;');
+        });
     });
 </script>
+
 
 </body>
 
