@@ -340,6 +340,12 @@ input::placeholder {
     width: 33px;
     height: 14px;
     margin-left: 8px;
+    transform: rotate(0deg);
+    transition: transform 0.3s ease;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li.open>a span.caret {
+    transform: rotate(-180deg);
 }
 
 #footer .footer-dropdown-menu-box .dropdown-menu-custom {
