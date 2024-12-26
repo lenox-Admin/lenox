@@ -135,7 +135,7 @@ $(document).on('ready', function() {
 
     // Handle changes in the multi_units dropdown
     $multiUnitsDropdown.on('change', function () {        
-        const selectedUnits = parseInt($(this).val(), 4); // Get the selected value
+        const selectedUnits = parseInt($(this).val(), 5); // Get the selected value
         const existingUnitSections = $('.unit-section');
 
         // Remove excess sections if decreasing units

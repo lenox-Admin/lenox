@@ -216,6 +216,7 @@
             $titleElement.prop("required", true)
             $titleElement.parent().find('label').text("PDF Title*");
         } else {
+            $titleElement.val('');
             $titleElement.prop("required", false)
             $titleElement.parent().find('label').text("PDF Title");
         }

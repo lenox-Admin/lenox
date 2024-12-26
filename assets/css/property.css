@@ -194,6 +194,8 @@ i:hover {
     display: flex;
     justify-content: space-between;
     margin-top: 14px;
+    margin-left: 13px;
+    width: 98%;
     button {
         width: 120px;
     }
@@ -208,7 +210,7 @@ i:hover {
 
 .checkbox-label {
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     cursor: pointer;
     font-size: 15px;
     white-space: unset;
