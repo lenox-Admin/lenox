@@ -168,7 +168,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="office-phone-id" class="form-label">Office Phone *</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id" name="office" placeholder="ex: (555) 555-1234" required>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
                         </div>
@@ -252,7 +252,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="office-phone-id-1" class="form-label">Secondary No.</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -390,7 +390,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="office-phone-id-2" class="form-label">Office Phone *</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234" required>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
                         </div>
@@ -491,10 +491,31 @@
     // instance, using default configuration.
     CKEDITOR.replace( 'description-textarea' );
 
+    function formatPhoneNumber(input) {
+        // Remove all non-numeric characters
+        let value = input.value.replace(/\D/g, '');
+        
+        // Apply the phone number format (###-###-####)
+        if (value.length <= 3) {
+            input.value = value;
+        } else if (value.length <= 6) {
+            input.value = value.slice(0, 3) + '-' + value.slice(3);
+        } else {
+            input.value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6, 10);
+        }
+    }
+    // Add event listener to all elements with the input-phone class
+    $(document).on('input', '.input-phone', function () {
+        formatPhoneNumber(this);
+    });
     $('#submit-btn').on('click', function (e) {
         e.preventDefault(); // Prevent the default form submission behavior
         // Update CKEditor instances
         if(validateCurrentTab($(this))) {
+            $('.input-phone').each(function () {
+                $(this).val($(this).val().replace(/-/g, ''));
+            });
+
             for (instance in CKEDITOR.instances) {
                 CKEDITOR.instances[instance].updateElement();
             }

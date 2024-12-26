@@ -64,7 +64,7 @@ class ProfileController extends Controller
 
                 $user->update($input);
                 $this->checkAndUploadMedia($request);
-                return view('profile.success')->render();
+                return view('profile.success', compact('user'))->render();
             }
             if($user->is_landlord()) {
                 return view('profile.landlord.complete', compact('user'));

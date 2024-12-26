@@ -96,13 +96,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    {{-- <div class="col-sm-12">
-                                        <dic class="btn-container justify-content-end">
-                                            <div class="form-group">
-                                                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', 'property-type') }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
-                                            </div>
-                                        </dic>
-                                    </div> --}}
                                     @include('admin.property.include.buttons')
                                 </div>
                             </div>

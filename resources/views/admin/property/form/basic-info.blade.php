@@ -83,14 +83,14 @@
                                                     @endphp
                                                     @break                                                  
                                             @endswitch
-                                            <label for="{{ $fieldName }}" class="form-label"> {{ $label }} </label>
-                                            <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}">
+                                            <label for="{{ $fieldName }}" class="form-label"> {{ $label }}* </label>
+                                            <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}" required>
                                                 <option value="" disabled selected>Please Select {{ $label }}</option>
                                                 @foreach ($typeArray as $key => $value)
                                                     <option value="{{ $key }}" @if ($ad->$fieldName == $key) selected @endif>{{ $value }}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="invalid-feedback">Please select property style.</div>
+                                            <div class="invalid-feedback">Please select {{ strtolower($label) }}.</div>
                                         </div>
                                     </div>
                                     @if ($ad->sale_type == 'Commercial_Sale')

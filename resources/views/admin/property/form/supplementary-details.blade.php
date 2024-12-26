@@ -30,7 +30,7 @@
                                                 <label for="stories">Number of Stories *</label>
                                                 <input type="number" class="form-control" name="stories" id="stories" 
                                                     placeholder="Enter Number of Stories" value="{{ $ad->stories ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Number of Stories</div>
+                                                <div class="invalid-feedback">Please enter number of stories</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -38,7 +38,7 @@
                                                 <label for="comm_units">Number of Commercial Units *</label>
                                                 <input type="number" class="form-control" name="comm_units" id="comm_units" 
                                                     placeholder="Enter Number of Commercial Units" value="{{ $ad->comm_units ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Number of Commercial Units</div>
+                                                <div class="invalid-feedback">Please enter number of commercial units</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -46,7 +46,7 @@
                                                 <label for="res_units">Number of Residential Units *</label>
                                                 <input type="number" class="form-control" name="res_units" id="res_units" 
                                                     placeholder="Enter Number of Residential Units" value="{{ $ad->res_units ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Number of Residential Units</div>
+                                                <div class="invalid-feedback">Please enter number of residential units</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -58,7 +58,7 @@
                                                         <option value="{{ $item }}" @if(@$ad->tenancy == $item) selected @endif>{{ $item }}</option>
                                                     @endforeach
                                                 </select>
-                                                <div class="invalid-feedback">Please select Tenancy.</div>
+                                                <div class="invalid-feedback">Please select tenancy.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -66,7 +66,7 @@
                                                 <label for="opercentage">Occupancy % *</label>
                                                 <input type="number" class="form-control" name="opercentage" id="opercentage" 
                                                     placeholder="Enter Occupancy %" value="{{ $ad->opercentage ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Occupancy %</div>
+                                                <div class="invalid-feedback">Please enter occupancy %</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -74,7 +74,7 @@
                                                 <label for="caprate">Cap Rate % *</label>
                                                 <input type="number" class="form-control" name="caprate" id="caprate" 
                                                     placeholder="Enter Cap Rate %" value="{{ $ad->caprate ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Cap Rate %</div>
+                                                <div class="invalid-feedback">Please enter cap rate %</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -82,7 +82,7 @@
                                                 <label for="comm_use">Property Use *</label>
                                                 <input type="number" class="form-control" name="comm_use" id="comm_use" 
                                                     placeholder="Enter Property Use" value="{{ $ad->comm_use ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Cap Rate %</div>
+                                                <div class="invalid-feedback">Please enter cap rate %</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -90,14 +90,14 @@
                                                 <label for="building_class">Building Class *</label>
                                                 <input type="number" class="form-control" name="building_class" id="building_class" 
                                                     placeholder="Enter Building Class" value="{{ $ad->building_class ?? null }}" required>
-                                                <div class="invalid-feedback">Please Enter Cap Rate %</div>
+                                                <div class="invalid-feedback">Please enter cap rate %</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="sqft_price">Location Description *</label>
                                                 <textarea name="location" class="form-control" id="location" cols="30" rows="4" required>{{ @$ad->location }}</textarea>
-                                                <div class="invalid-feedback">Please Enter Cap Rate %</div>
+                                                <div class="invalid-feedback">Please enter cap rate %</div>
                                             </div>
                                         </div>
                                     @else
