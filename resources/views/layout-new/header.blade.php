@@ -416,7 +416,7 @@
                                 <div class="mega-right">
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
-                                            <a href="https://1-800.lenoxproperty.com/landlord-all-you-need-to-know">
+                                            <a href="{{ url('') }}/landlord-all-you-need-to-know">
                                                 <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Landlord Resources</h5>
@@ -425,7 +425,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="https://dev.lenoxproperty.com/login">
+                                            <a href="{{ url('') }}/login">
                                                 <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
@@ -498,7 +498,7 @@
                     </li>
                     <?php endif; ?>
                     <?php if(!Auth::check()): ?>
-                    <li><a href="https://1-800.lenoxproperty.com/user/create">
+                    <li><a href="{{ url('') }}/user/create">
                             <p class="nav-header">Sign Up</p>
                         </a></li>
                     <?php endif; ?>
