@@ -4,19 +4,19 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     @endsection @section('main')
     <main>
-        @include('components.landing-banner')
+        @include('components.landing.landing-banner')
 
-        @include('components.landing-section2')
+        @include('components.landing.landing-section2')
 
-        @include('components.landing-section3')
+        @include('components.landing.landing-section3')
 
-        @include('components.landing-section4')
+        @include('components.landing.landing-section4')
 
-        @include('components.landing-section5')
+        @include('components.landing.landing-section5')
 
-        @include('components.landing-section6')
+        @include('components.landing.landing-section6')
 
-        @include('components.sign-up-form')
+        @include('components.landing.sign-up-form')
     </main>
     @endsection @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>

@@ -209,6 +209,24 @@
     });
 </script>
 
+<!-- Optional: Custom JS for sliding behavior -->
+<script>
+    $(document).ready(function () {
+        var totalItems = $('.carousel-inner .item').length;
+        var itemWidth = $('.carousel-inner .item').outerWidth(true);
+        var itemsVisible = 2.5; // Show 2.5 items at a time
+        var totalWidth = itemWidth * totalItems;
+
+        // Set the width of the carousel to show 2.5 items
+        $('.carousel-inner').css('width', totalWidth);
+        
+        // Automatically rotate the slides
+        $('#myCarousel').carousel({
+            interval: 3000, // Set the interval between slide transitions
+            wrap: true // Allow continuous looping of the carousel
+        });
+    });
+</script>
 
 </body>
 

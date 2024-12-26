@@ -68,6 +68,10 @@ input::placeholder {
     color: #fff;
 }
 
+main {
+    margin-top: 96px;
+}
+
 .navbar-default {
     padding: 0 20px 0 50px;
     height: 96px;
@@ -321,7 +325,6 @@ input::placeholder {
 /* landing banner */
 .landing-banner {
     padding: 50px 0;
-    margin-top: 96px;
 }
 
 .landing-banner h1 {
@@ -793,6 +796,62 @@ input::placeholder {
     color: #9EA3AE;
 }
 
+/* How it works */
+.inner-top-banner {
+    padding: 0;
+    background: url(../img/how-it-works-banner.jpg) no-repeat;
+    background-size: cover;
+    height: calc(100vh - 96px);
+}
+.inner-top-banner .box {
+    margin: 109px 0 0;
+    background: #000000D9;
+    padding: 40px 40px 70px 40px;
+}
+.inner-top-banner .box h2 {
+    color: #fff;
+    font-size: 40px;
+    line-height: 56px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    padding: 0 20px 50px;
+}
+.inner-top-banner .box p{
+    color: #fff;
+    font-size: 32px;
+    line-height: 43px;
+    font-weight: 500;
+}
+
+/* */
+.carousel-inner {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Set up the item to show 2.5 items on screen */
+.carousel-inner .item {
+    flex: 0 0 40%; /* 40% of the screen size */
+    margin-right: 10px;
+    transition: transform 0.5s ease;
+}
+
+/* Optional: Set a fixed height for the carousel */
+.carousel-inner {
+    height: 400px; /* Adjust as needed */
+}
+
+/* Ensuring the image covers the entire carousel item */
+.carousel-inner .item img {
+    width: 100%;
+    height: 100%; 
+}
+
+/* Optional: Add a slight spacing between the images */
+.carousel-inner .item {
+    margin-right: 5%;
+}
 
 @media(max-width: 600px) {
     .mobile-hide {
