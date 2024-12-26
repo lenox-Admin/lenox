@@ -12,27 +12,30 @@
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                         <div class="title">RESIDENTIAL</div>
                         <ul>
-                            <li><a href="#">Real Estate Agents</a></li>
-                            <li><a href="#">Buyer Information</a></li>
-                            <li><a href="#">Seller Information</a></li>
+                            <li><a href="{{ url('') }}/realestateagent">Real Estate Agents</a></li>
+                            <li><a href="{{ url('') }}/buyer-information">Buyer Information</a></li>
+                            <li><a href="{{ url('') }}/home-selling-tips">Seller Information</a></li>
                             <li><a href="#">Pick your team</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                         <div class="title">COMMERCIAL</div>
                         <ul>
-                            <li><a href="#">Buy and sell properties</a></li>
-                            <li><a href="#">Find or Lease Properties</a></li>
-                            <li><a href="#">List your property</a></li>
+                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Buy
+                                    and sell properties</a></li>
+                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Find
+                                    or Lease Properties</a></li>
+                            <li><a href="{{ url('') }}/login">List your property</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                         <div class="title">BUY, RENT, SELL</div>
                         <ul>
-                            <li><a href="#">How It Works</a></li>
-                            <li><a href="#">Landlord Information</a></li>
-                            <li><a href="#">Tenant Information</a></li>
-                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="{{ url('') }}/how-it-works">How It Works</a></li>
+                            <li><a href="{{ url('') }}/landlord-all-you-need-to-know">Landlord Information</a>
+                            </li>
+                            <li><a href="{{ url('') }}/tenant-all-you-need-to-know">Tenant Information</a></li>
+                            <li><a href="{{ url('') }}/contact-us">Contact Us</a></li>
                         </ul>
                     </div>
                 </div>
@@ -45,35 +48,56 @@
                 <ul class="nav navbar-nav">
                     <!-- Homes -->
                     <li>
-                        <a href="#" class="toggle-menu" data-target="#homes-menu">Homes <span class="caret"></span></a>
+                        <a href="#" class="toggle-menu" data-target="#homes-menu">Homes <span
+                                class="caret"></span></a>
                         <div id="homes-menu" class="dropdown-menu-custom">
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=barrington">Barrington Homes</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=bristol">Bristol real estate</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=burrillville">Burrillville real estate</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=residential_sale&q=barrington">Barrington
+                                Homes</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=bristol">Bristol
+                                real estate</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=residential_sale&q=burrillville">Burrillville
+                                real estate</a>
                         </div>
                     </li>
                     <!-- Apartments -->
                     <li>
-                        <a href="#" class="toggle-menu" data-target="#apartments-menu">Apartments <span class="caret"></span></a>
+                        <a href="#" class="toggle-menu" data-target="#apartments-menu">Apartments <span
+                                class="caret"></span></a>
                         <div id="apartments-menu" class="dropdown-menu-custom">
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=barrington">Barrington apartments for rent</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=bristol">Bristol apartments for rent</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=burrillville">Burrillville apartments for rent</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=barrington">Barrington
+                                apartments for rent</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=bristol">Bristol
+                                apartments for rent</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=burrillville">Burrillville
+                                apartments for rent</a>
                             </a>
                         </div>
                     </li>
                     <!-- Commercial -->
                     <li>
-                        <a href="#" class="toggle-menu" data-target="#commercial-menu">Commercial <span class="caret"></span></a>
+                        <a href="#" class="toggle-menu" data-target="#commercial-menu">Commercial <span
+                                class="caret"></span></a>
                         <div id="commercial-menu" class="dropdown-menu-custom">
-                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=barrington">Barrington commercial</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=bristol">Bristol commercial</a>
-                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=burrillville">Burrillville commercial</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=barrington">Barrington
+                                commercial</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=bristol">Bristol
+                                commercial</a>
+                            <a
+                                href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=burrillville">Burrillville
+                                commercial</a>
                         </div>
                     </li>
                     <!-- Professionals -->
                     <li>
-                        <a href="#" class="toggle-menu" data-target="#professionals-menu">Professionals <span class="caret"></span></a>
+                        <a href="#" class="toggle-menu" data-target="#professionals-menu">Professionals <span
+                                class="caret"></span></a>
                         <div id="professionals-menu" class="dropdown-menu-custom">
                             <a href="{{ url('') }}/open-houses">Rhode Island open houses</a>
                             <a href="{{ url('') }}/brokers">Rhode Island mortgage pros</a>
@@ -93,7 +117,8 @@
                 <li><a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms & Conditions</a></li>
                 <li><a href="{{ url('') }}/fair-housing">Fair Housing</a></li>
             </ul>
-            <a href="{{ url('') }}/page/do-not-sell-my-personal-information" class="button">Do Not Sell My Personal Information</a>
+            <a href="{{ url('') }}/page/do-not-sell-my-personal-information" class="button">Do Not Sell My
+                Personal Information</a>
         </div>
     </div>
     <hr />
@@ -261,7 +286,16 @@
         $(".toggle-menu").on("click", function (e) {
             e.preventDefault();
             var target = $(this).data("target");
-            $(target).slideToggle(); // Toggle dropdown visibility
+            var parentLi = $(this).parent(); // Get parent <li>
+
+            // Toggle dropdown visibility
+            $(target).slideToggle(function() {
+                if ($(this).is(":visible")) {
+                    parentLi.addClass("open"); // Add 'open' class if visible
+                } else {
+                    parentLi.removeClass("open"); // Remove 'open' class if hidden
+                }
+            });
         });
     });
 </script>
