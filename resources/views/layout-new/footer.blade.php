@@ -36,36 +36,66 @@
                         </ul>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <div class="title">BUY A HOME</div>
-                        <ul>
-                            <li><a href="#">Buy</a></li>
-                            <li><a href="#">Finance</a></li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <div class="title">TERMS & PRIVACY</div>
-                        <ul>
-                            <li><a href="#">Trust & Safety</a></li>
-                            <li><a href="#">Terms of Service</a></li>
-                            <li><a href="#">Privacy Policy</a></li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                        <div class="title">RESOURCES</div>
-                        <ul>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Guides</a></li>
-                            <li><a href="#">FAQ</a></li>
-                            <li><a href="#">Help Center</a></li>
-                        </ul>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-
+    <div class="footer-dropdown-menu-box">
+        <div class="container">
+            <nav class="navbar navbar-custom">
+                <ul class="nav navbar-nav">
+                    <!-- Homes -->
+                    <li>
+                        <a href="#" class="toggle-menu" data-target="#homes-menu">Homes <span class="caret"></span></a>
+                        <div id="homes-menu" class="dropdown-menu-custom">
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=barrington">Barrington Homes</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=bristol">Bristol real estate</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_sale&q=burrillville">Burrillville real estate</a>
+                        </div>
+                    </li>
+                    <!-- Apartments -->
+                    <li>
+                        <a href="#" class="toggle-menu" data-target="#apartments-menu">Apartments <span class="caret"></span></a>
+                        <div id="apartments-menu" class="dropdown-menu-custom">
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=barrington">Barrington apartments for rent</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=bristol">Bristol apartments for rent</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=burrillville">Burrillville apartments for rent</a>
+                            </a>
+                        </div>
+                    </li>
+                    <!-- Commercial -->
+                    <li>
+                        <a href="#" class="toggle-menu" data-target="#commercial-menu">Commercial <span class="caret"></span></a>
+                        <div id="commercial-menu" class="dropdown-menu-custom">
+                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=barrington">Barrington commercial</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=bristol">Bristol commercial</a>
+                            <a href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=burrillville">Burrillville commercial</a>
+                        </div>
+                    </li>
+                    <!-- Professionals -->
+                    <li>
+                        <a href="#" class="toggle-menu" data-target="#professionals-menu">Professionals <span class="caret"></span></a>
+                        <div id="professionals-menu" class="dropdown-menu-custom">
+                            <a href="{{ url('') }}/open-houses">Rhode Island open houses</a>
+                            <a href="{{ url('') }}/brokers">Rhode Island mortgage pros</a>
+                            <a href="{{ url('') }}/photographers">Rhode Island photographers</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="footer-custom">
+        <div class="container">
+            <ul class="list-inline">
+                <li><a href="{{ url('') }}/page/about-us">About</a></li>
+                <li><a href="{{ url('') }}/page/terms-and-conditions">Terms & Conditions</a></li>
+                <li><a href="{{ url('') }}/page/privacy-policy">Privacy Policy</a></li>
+                <li><a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms & Conditions</a></li>
+                <li><a href="{{ url('') }}/fair-housing">Fair Housing</a></li>
+            </ul>
+            <a href="{{ url('') }}/page/do-not-sell-my-personal-information" class="button">Do Not Sell My Personal Information</a>
+        </div>
+    </div>
     <hr />
     <div class="container">
         <div class="row">
@@ -205,6 +235,16 @@
         // Change icon to close (×) when the menu is expanded (Bootstrap's event)
         $('#navbar-collapse').on('shown.bs.collapse', function() {
             $('#menu-icon').html('&times;');
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $(".toggle-menu").on("click", function (e) {
+            e.preventDefault();
+            var target = $(this).data("target");
+            $(target).slideToggle(); // Toggle dropdown visibility
         });
     });
 </script>
