@@ -402,24 +402,24 @@ a.button-contact:hover{
                     @if($user->asp5), {{ ucwords($user->asp5) }}@endif
                 </p>
                 <p>
-                    @if($user->cash)<img src="https://1-800.lenoxproperty.com/files/cash.jpg" width="60px" /> @endif
-                    @if($user->visa)<img src="https://1-800.lenoxproperty.com/files/visa.png" width="60px" /> @endif 
-                    @if($user->mastercard)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/mastercard.png" width="60px" /> @endif
-                    @if($user->zelle)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/zelle.png" width="60px" /> @endif 
-                    @if($user->paypal)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/paypal.png" width="60px" /> @endif
-                    @if($user->venmo)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/venmo.png" width="60px" /> @endif 
-                    @if($user->cashapp)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/cashapp.png" width="60px" /> @endif 
-                    @if($user->checks)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/checks.png" width="60px" /> @endif 
+                    @if($user->cash)<img src="{{ url('') }}/files/cash.jpg" width="60px" /> @endif
+                    @if($user->visa)<img src="{{ url('') }}/files/visa.png" width="60px" /> @endif 
+                    @if($user->mastercard)&nbsp;&nbsp;<img src="{{ url('') }}/files/mastercard.png" width="60px" /> @endif
+                    @if($user->zelle)&nbsp;&nbsp;<img src="{{ url('') }}/files/zelle.png" width="60px" /> @endif 
+                    @if($user->paypal)&nbsp;&nbsp;<img src="{{ url('') }}/files/paypal.png" width="60px" /> @endif
+                    @if($user->venmo)&nbsp;&nbsp;<img src="{{ url('') }}/files/venmo.png" width="60px" /> @endif 
+                    @if($user->cashapp)&nbsp;&nbsp;<img src="{{ url('') }}/files/cashapp.png" width="60px" /> @endif 
+                    @if($user->checks)&nbsp;&nbsp;<img src="{{ url('') }}/files/checks.png" width="60px" /> @endif 
                     </p>
                     @if($user->twitter or $user->facebook or $user->instagram)
                             @if($user->twitter)
-                                <a href="{{ $user->twitter }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/twitter.png" width="40px" /></a>
+                                <a href="{{ $user->twitter }}" target="_blank"><img src="{{ url('') }}/assets/images/twitter.png" width="40px" /></a>
                             @endif
                             @if($user->facebook)
-                                <a href="{{ $user->facebook }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/facebook.png" width="40px" /></a>
+                                <a href="{{ $user->facebook }}" target="_blank"><img src="{{ url('') }}/assets/images/facebook.png" width="40px" /></a>
                             @endif
                             @if($user->instagram)
-                                <a href="{{ $user->instagram }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/instagram.png" width="40px" /></a>
+                                <a href="{{ $user->instagram }}" target="_blank"><img src="{{ url('') }}/assets/images/instagram.png" width="40px" /></a>
                             @endif
                         @endif
                 <p><b>Mon:</b> {{ $user->mh }}, <b>Tues:</b> {{ $user->th }}, <b>Wed:</b> {{ $user->wh }}, <b>Thurs:</b> {{ $user->rh }}, <b>Fri:</b> {{ $user->fh }}, <b>Sat:</b> {{ $user->sh }}, <b>Sun:</b> {{ $user->uh }}</p>
@@ -434,7 +434,7 @@ a.button-contact:hover{
             @foreach($agent_images->sortBy('image_order') as $image)
             @if($loop->index > 2) @break @endif
             <div class="col-md-4 col-sm-6 col-xs-12">
-                <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}" width="auto" height="200px" />
+                <img src="{{ url('') }}/files/{{ $image->media_name }}" width="auto" height="200px" />
             </div>
             @endforeach
 			<div class="centered">
