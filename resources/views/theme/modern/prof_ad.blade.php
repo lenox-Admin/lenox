@@ -402,14 +402,14 @@ a.button-contact:hover{
                     @if($user->asp5), {{ ucwords($user->asp5) }}@endif
                 </p>
                 <p>
-                    @if($user->cash)<img src="{{ url('') }}/files/cash.jpg" width="60px" /> @endif
-                    @if($user->visa)<img src="{{ url('') }}/files/visa.png" width="60px" /> @endif 
-                    @if($user->mastercard)&nbsp;&nbsp;<img src="{{ url('') }}/files/mastercard.png" width="60px" /> @endif
-                    @if($user->zelle)&nbsp;&nbsp;<img src="{{ url('') }}/files/zelle.png" width="60px" /> @endif 
-                    @if($user->paypal)&nbsp;&nbsp;<img src="{{ url('') }}/files/paypal.png" width="60px" /> @endif
-                    @if($user->venmo)&nbsp;&nbsp;<img src="{{ url('') }}/files/venmo.png" width="60px" /> @endif 
-                    @if($user->cashapp)&nbsp;&nbsp;<img src="{{ url('') }}/files/cashapp.png" width="60px" /> @endif 
-                    @if($user->checks)&nbsp;&nbsp;<img src="{{ url('') }}/files/checks.png" width="60px" /> @endif 
+                    @if($user->cash)<img src="https://1-800.lenoxproperty.com/files/cash.jpg" width="60px" /> @endif
+                    @if($user->visa)<img src="https://1-800.lenoxproperty.com/files/visa.png" width="60px" /> @endif 
+                    @if($user->mastercard)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/mastercard.png" width="60px" /> @endif
+                    @if($user->zelle)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/zelle.png" width="60px" /> @endif 
+                    @if($user->paypal)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/paypal.png" width="60px" /> @endif
+                    @if($user->venmo)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/venmo.png" width="60px" /> @endif 
+                    @if($user->cashapp)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/cashapp.png" width="60px" /> @endif 
+                    @if($user->checks)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/checks.png" width="60px" /> @endif 
                     </p>
                     @if($user->twitter or $user->facebook or $user->instagram)
                             @if($user->twitter)
