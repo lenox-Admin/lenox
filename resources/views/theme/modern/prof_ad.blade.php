@@ -223,7 +223,7 @@ a.button-contact:hover{
     <div class="overlay-content">
 	    <div class="fotorama" data-width="100%" data-height="100%">
         @foreach($agent_images->sortBy('image_order') as $img)
-        	<img src="https://1-800.lenoxproperty.com/files/{{ $img->media_name }}" alt="Professional Photo">
+        	<img src="{{ url('') }}/files/{{ $img->media_name }}" alt="Professional Photo">
         @endforeach
         </div>
   </div>
@@ -235,9 +235,9 @@ a.button-contact:hover{
         <div class="col-md-3">
             <div align="center">
             @if($user->photo)
-            <img src="https://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
+            <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
             @else
-            <img src="https://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%" height="100%" />
+            <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
             @endif
             <p>&nbsp;</p>
             @if($user->name)
