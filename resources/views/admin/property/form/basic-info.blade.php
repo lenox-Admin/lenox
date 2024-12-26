@@ -98,7 +98,7 @@
                                             <div class="form-group">
                                                 <label for="comm_sub" class="form-label">Property Subtype</label>
                                                 <select class="form-control" id="comm_sub" name="comm_sub">
-                                                    <option value="" disabled selected>Please select comm_sub</option>
+                                                    <option value="" disabled selected>Please select property subtype</option>
                                                     @foreach (\App\Constants::COMMERCIAL_SALE_SUB_TYPE as $key => $value)
                                                         @php
                                                             $isSelected = (@$ad->comm_sub != $key) ?: 'selected';
