@@ -242,19 +242,21 @@
 <!-- Optional: Custom JS for sliding behavior -->
 <script>
     $(document).ready(function () {
-        var totalItems = $('.carousel-inner .item').length;
-        var itemWidth = $('.carousel-inner .item').outerWidth(true);
-        var itemsVisible = 2.5; // Show 2.5 items at a time
-        var totalWidth = itemWidth * totalItems;
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        let currentIndex = 0;
+        const totalItems = sliderWrapper.children.length;
+        const visibleItems = 2.5;
+        const itemWidth = sliderWrapper.children[0].offsetWidth + 10; // Include margin
 
-        // Set the width of the carousel to show 2.5 items
-        $('.carousel-inner').css('width', totalWidth);
-        
-        // Automatically rotate the slides
-        $('#myCarousel').carousel({
-            interval: 3000, // Set the interval between slide transitions
-            wrap: true // Allow continuous looping of the carousel
-        });
+        function autoSlide() {
+            currentIndex += visibleItems;
+            if (currentIndex >= totalItems) {
+                currentIndex = 0;
+            }
+            sliderWrapper.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        }
+
+        setInterval(autoSlide, 3000);
 
         $(".toggle-menu").on("click", function (e) {
             e.preventDefault();

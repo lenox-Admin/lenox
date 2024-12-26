@@ -929,34 +929,58 @@ main {
     font-weight: 500;
 }
 
-/* */
-.carousel-inner {
-    display: flex;
+/* innerpage */
+.innerpage section {
+    padding: 60px 0;
+}
+.innerpage section h2 {
+    margin: 0 0 15px;
+    color: #021A47;
+    font-size: 60px;
+    line-height: 66px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    padding: 0;
+}
+.innerpage section p {
+    color: #000000;
+    font-size: 32px;
+    line-height: 51px;
+    font-weight: 500;
+    padding: 0;
+}
+.slider {
+    flex: 1;
+    max-width: 400px;
     overflow: hidden;
-    width: 100%;
+    position: relative;
 }
-
-/* Set up the item to show 2.5 items on screen */
-.carousel-inner .item {
-    flex: 0 0 40%; /* 40% of the screen size */
+.slider-wrapper {
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.5s ease-in-out;
+}
+.property {
+    flex: 0 0 calc(33.33% - 10px); /* Show 2.5 items */
     margin-right: 10px;
-    transition: transform 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
 }
-
-/* Optional: Set a fixed height for the carousel */
-.carousel-inner {
-    height: 400px; /* Adjust as needed */
-}
-
-/* Ensuring the image covers the entire carousel item */
-.carousel-inner .item img {
+.property img {
     width: 100%;
-    height: 100%; 
+    height: auto;
 }
-
-/* Optional: Add a slight spacing between the images */
-.carousel-inner .item {
-    margin-right: 5%;
+.property h3 {
+    margin: 10px 0 0;
+    font-size: 18px;
+}
+.property p {
+    margin: 5px 0;
+    color: #555;
 }
 
 @media(max-width: 600px) {
