@@ -101,7 +101,7 @@
             <div id="navbar-collapse" class="navbar-collapse collapse">
                 <ul class="nav navbar-nav">
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Residential</a>
+                        <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Residential</a>
                         <ul class="dropdown-menu">
                             <div class="mega-menu-content">
                                 <!-- Left Part -->
@@ -110,7 +110,7 @@
                                     <p>It is free to post properties for sale or for rent on 1-800RealEstate.com. You
                                         can also post personal pages about your business. We want to help you promote
                                         your listings.</p>
-                                    <a class="blue-button" href="#">List property</a>
+                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
                                 </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">
@@ -180,16 +180,14 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Commercial</a>
+                        <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Commercial</a>
                         <ul class="dropdown-menu">
                             <div class="mega-menu-content">
                                 <!-- Left Part -->
                                 <div class="mega-left">
                                     <h4>List yourself or Your property</h4>
-                                    <p>It is free to post properties for sale or for rent on 1-800RealEstate.com. You
-                                        can also post personal pages about your business. We want to help you promote
-                                        your listings.</p>
-                                    <a class="blue-button" href="#">List property</a>
+                                    <p>It is free to post properties for sale or for rent on 1-800RealEstate.com. You can also post personal pages about your business. We want to help you promote your listings.</p>
+                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
                                 </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">
@@ -260,9 +258,15 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seller</a>
+                        <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Seller</a>
                         <ul class="dropdown-menu">
-                            <div class="mega-menu-content no-leftbar">
+                            <div class="mega-menu-content">
+                                <!-- Left Part -->
+                                <div class="mega-left">
+                                    <h4>Do you have a plan?</h4>
+                                    <p>A Goal without a plan is just a wish.  If you fail to plan you are planning to fail.</p>
+                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
+                                </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">
                                     <div class="row">
@@ -335,9 +339,15 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Buyer</a>
+                        <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Buyer</a>
                         <ul class="dropdown-menu">
-                            <div class="mega-menu-content no-leftbar">
+                            <div class="mega-menu-content">
+                                <!-- Left Part -->
+                                <div class="mega-left">
+                                    <h4>Do Your Homework</h4>
+                                    <p>Researching every step of the process will not assure you definite rewards, but it assures lesser risk.</p>
+                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
+                                </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">
                                     <div class="row">
@@ -409,7 +419,7 @@
                     </li>
                     <li><a href="{{ url('') }}/realestateagent">Agents</a></li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Landlord/Tenant</a>
+                        <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Landlord/Tenant</a>
                         <ul class="dropdown-menu">
                             <div class="mega-menu-content no-leftbar">
                                 <!-- Right Part -->
