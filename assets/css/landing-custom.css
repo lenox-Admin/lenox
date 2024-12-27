@@ -955,38 +955,72 @@ main {
     font-weight: 500;
     padding: 0;
 }
-.slider {
-    flex: 1;
-    max-width: 400px;
-    overflow: hidden;
+.property-slider .slick-track {
+    left: 100px;
+}
+.property-slider {
     position: relative;
 }
-.slider-wrapper {
-    display: flex;
-    flex-direction: row;
-    transition: transform 0.5s ease-in-out;
-}
 .property {
-    flex: 0 0 calc(33.33% - 10px); /* Show 2.5 items */
-    margin-right: 10px;
-    display: flex;
-    flex-direction: column;
     border: 1px solid #ddd;
     border-radius: 8px;
     overflow: hidden;
     text-align: center;
+    transition: transform 0.3s ease;
+    background: #fff;
 }
 .property img {
     width: 100%;
     height: auto;
 }
 .property h3 {
-    margin: 10px 0 0;
+    margin: 10px 0;
     font-size: 18px;
 }
 .property p {
     margin: 5px 0;
     color: #555;
+}
+
+/* Ensure first slide is fully visible */
+.slick-list {
+    overflow: hidden;
+}
+
+.slick-slide {
+    margin: 0 15px; /* Add spacing between slides */
+}
+
+/* Highlight center slide for focus */
+.slick-center .property {
+    transform: scale(1.1); /* Zoom effect on center slide */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Customize navigation arrows */
+.slick-prev, .slick-next {
+    z-index: 1;
+    background: #333;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slick-prev:hover, .slick-next:hover {
+    background: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .slick-slide {
+        margin: 0 10px;
+    }
+    .property-slider .slick-track {
+    left: 0;
+}
 }
 
 @media(max-width: 600px) {

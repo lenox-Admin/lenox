@@ -263,25 +263,40 @@
         });
     });
 </script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <!-- Optional: Custom JS for sliding behavior -->
 <script>
     $(document).ready(function () {
-        const sliderWrapper = document.querySelector('.slider-wrapper');
-        let currentIndex = 0;
-        const totalItems = sliderWrapper.children.length;
-        const visibleItems = 2.5;
-        const itemWidth = sliderWrapper.children[0].offsetWidth + 10; // Include margin
-
-        function autoSlide() {
-            currentIndex += visibleItems;
-            if (currentIndex >= totalItems) {
-                currentIndex = 0;
-            }
-            sliderWrapper.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
-        }
-
-        setInterval(autoSlide, 3000);
+        $('.property-slider').slick({
+                infinite: true, // Enable infinite loop
+                slidesToShow: 2.5, // Show 2.5 slides (left full, right half)
+                slidesToScroll: 1, // Scroll one slide at a time
+                autoplay: true, // Enable auto sliding
+                autoplaySpeed: 3000, // Speed of auto sliding in milliseconds
+                dots: false, // Hide navigation dots
+                arrows: false, // Show navigation arrows
+                centerMode: true, // Enable centering of the active slide
+                centerPadding: '10px', // Adds some padding around the center slide for balance
+                speed: 500, // Transition speed
+                responsive: [
+                    {
+                        breakpoint: 992, // For smaller screens
+                        settings: {
+                            slidesToShow: 2.5,
+                            centerMode: true,
+                            centerPadding: '10px', // Adds some padding around the center slide
+                        }
+                    },
+                    {
+                        breakpoint: 767, // For mobile screens
+                        settings: {
+                            slidesToShow: 1,
+                            centerMode: false,
+                            centerPadding: '0', // Remove padding on mobile
+                        }
+                    }
+                ]
+            });
 
         $(".toggle-menu").on("click", function (e) {
             e.preventDefault();
