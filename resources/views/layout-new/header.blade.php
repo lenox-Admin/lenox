@@ -120,7 +120,7 @@
                                                 <img src="assets/img/icon-res-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
-                                                    <p>Search through all types of Commercial Real Estate for sale</p>
+                                                    <p>Search through all types of residential real estate for sale</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -129,7 +129,7 @@
                                                 <img src="assets/img/icon-res-for-sale.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
-                                                    <p>Search through all types of commercial property for rent</p>
+                                                    <p>Search through all types of residential property for rent</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -158,8 +158,7 @@
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
-                                                    <p>Educate yourself about the process of buying commercial real
-                                                        estate</p>
+                                                    <p>Educate yourself about the process of buying residential real estate</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -169,8 +168,7 @@
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
-                                                    <p>Educate yourself about what it takes to sell commercial property
-                                                    </p>
+                                                    <p>Educate yourself about what it takes to sell residential property</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -197,7 +195,7 @@
                                                 <img src="assets/img/icon-res-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
-                                                    <p>Search through all types of Commercial Real Estate for sale</p>
+                                                    <p>Search through all types of commercial real estate for sale</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -264,7 +262,7 @@
                                 <!-- Left Part -->
                                 <div class="mega-left">
                                     <h4>Do you have a plan?</h4>
-                                    <p>A Goal without a plan is just a wish.  If you fail to plan you are planning to fail.</p>
+                                    <p>A goal without a plan is just a wish. If you fail to plan you are planning to fail.</p>
                                     <a class="blue-button" href="{{ url('') }}/login">List property</a>
                                 </div>
                                 <!-- Right Part -->
@@ -295,7 +293,7 @@
                                                 <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
-                                                    <p>Research the leading Real Estate agents in your area</p>
+                                                    <p>Research the leading real estate agents in your area</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -316,8 +314,7 @@
                                                 <div>
                                                     <h5>Home Selling Tips</h5>
                                                     <p>Industry professionals have laid out the steps needed to sell
-                                                        your
-                                                        property</p>
+                                                        your property</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -328,8 +325,7 @@
                                                 <div>
                                                     <h5>What’s my home worth?</h5>
                                                     <p>The most vital part of the sales process is knowing how to price
-                                                        your
-                                                        property</p>
+                                                        your property</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -366,7 +362,7 @@
                                                 <img src="assets/img/icon-agent-finder.png" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
-                                                    <p>Research the leading Real Estate agents in your area</p>
+                                                    <p>Research the leading real estate agents in your area</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -376,8 +372,7 @@
                                                 <div>
                                                     <h5>Industry Professionals</h5>
                                                     <p>Research the right team of professionals who will help you along
-                                                        the
-                                                        way</p>
+                                                        the way</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -430,7 +425,7 @@
                                                 <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
                                                 <div>
                                                     <h5>Landlord Resources</h5>
-                                                    <p>How to Advertise, price and manage your apartments</p>
+                                                    <p>How to advertise, price and manage your apartments</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -440,8 +435,7 @@
                                                 <div>
                                                     <h5>List your Property</h5>
                                                     <p>It is free to post residential or commercial properties for rent
-                                                        on
-                                                        1-800RealEstate.com.</p>
+                                                        on 1-800RealEstate.com.</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -473,8 +467,7 @@
                                                 <div>
                                                     <h5>Search Properties</h5>
                                                     <p>Search through all types of listings and find what you are
-                                                        looking
-                                                        for</p>
+                                                        looking for</p>
                                                 </div>
                                             </a>
                                         </div>
