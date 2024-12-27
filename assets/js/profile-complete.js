@@ -80,6 +80,7 @@ $(document).ready(function() {
         let form = $('#completeProfileForm')[0];
         let formData = new FormData(form);
         let cropPromises = [];
+        $(this).prop('disabled', true);
 
         // Ensure any file input without a selected file is removed
         $('input[type="file"]').each(function() {
@@ -124,6 +125,10 @@ $(document).ready(function() {
                 success: function(data) {
                     $('#mainContainer').html(data);
                     document.body.scrollTop = document.documentElement.scrollTop = 0;
+                },
+                error: function(error) {
+                    console.error('Error during form submission', error);
+                    $(this).prop('disabled', false); // Re-enable the submit button on error
                 }
             });
         });
