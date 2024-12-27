@@ -71,7 +71,7 @@ input[type='file'] {
 
 }
 
-.image-container {
+.file-input-container {
     border-radius: 10px;
     border: 1px solid #1c3880;
     height: 4.5rem;

@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
 @endsection
 
 @section('main')
@@ -26,7 +26,7 @@
 @endsection
 
 @section('page-js')
-    <script src="{{ asset('assets/js/profile-setup.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
     <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
 @endsection
