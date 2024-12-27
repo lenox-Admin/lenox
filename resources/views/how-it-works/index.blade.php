@@ -12,6 +12,13 @@
         @include('components.how-it-works.collection-of-ads-section')
 
         @include('components.how-it-works.attractive-information-section')
+
+        @include('components.how-it-works.connect-directly-section')
+
+        @include('components.how-it-works.professionals-available-section')
+
+        @include('components.how-it-works.footer-banner')
+
     </main>
     @endsection @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>

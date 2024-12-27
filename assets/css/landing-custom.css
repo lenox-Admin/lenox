@@ -920,11 +920,13 @@ main {
     background-size: cover;
     height: calc(100vh - 96px);
 }
+
 .inner-top-banner .box {
     margin: 109px 0 0;
     background: #000000D9;
     padding: 40px 40px 70px 40px;
 }
+
 .inner-top-banner .box h2 {
     color: #fff;
     font-size: 40px;
@@ -933,7 +935,8 @@ main {
     letter-spacing: -1px;
     padding: 0 20px 50px;
 }
-.inner-top-banner .box p{
+
+.inner-top-banner .box p {
     color: #fff;
     font-size: 32px;
     line-height: 43px;
@@ -944,8 +947,9 @@ main {
 .innerpage section {
     padding: 60px 0;
 }
+
 .innerpage section h2 {
-    margin: 0 0 15px;
+    margin: 0 0 30px;
     color: #021A47;
     font-size: 60px;
     line-height: 66px;
@@ -953,6 +957,7 @@ main {
     letter-spacing: -1px;
     padding: 0;
 }
+
 .innerpage section p {
     color: #000000;
     font-size: 32px;
@@ -960,26 +965,32 @@ main {
     font-weight: 500;
     padding: 0;
 }
+
 .multiple-properties-section .row {
     display: flex;
     align-items: center;
 }
+
 .property-slider .slick-track {
     left: 110px;
 }
+
 .property-slider {
     position: relative;
 }
+
 .property {
     overflow: hidden;
     transition: transform 0.3s ease;
     background: #fff;
 }
+
 .property img {
     width: 100%;
     height: auto;
     border-radius: 5px;
 }
+
 .property-slider .property h3 {
     font-size: 16px;
     line-height: 24px;
@@ -988,6 +999,7 @@ main {
     color: #000;
     margin: 5px 0;
 }
+
 .property-slider .property p {
     margin: 0;
     color: #000;
@@ -1004,11 +1016,12 @@ main {
 }
 
 .slick-center .property {
-    transform: scale(1.1); 
+    transform: scale(1.1);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-.slick-prev, .slick-next {
+.slick-prev,
+.slick-next {
     z-index: 1;
     background: #333;
     color: white;
@@ -1019,14 +1032,27 @@ main {
     align-items: center;
     justify-content: center;
 }
-.slick-prev:hover, .slick-next:hover {
+
+.slick-prev:hover,
+.slick-next:hover {
     background: #555;
 }
+
 .collection-of-ads-section .left img {
     width: 100%;
 }
+
 .collection-of-ads-section .right {
     text-align: right;
+}
+
+.connect-directly-section .center {
+    text-align: center;
+}
+
+section.footer-banner-section img {
+    width: 100%;
+    height: auto;
 }
 
 /* Responsive adjustments */
@@ -1034,9 +1060,10 @@ main {
     .slick-slide {
         margin: 0 10px;
     }
+
     .property-slider .slick-track {
-    left: 0;
-}
+        left: 0;
+    }
 }
 
 @media(max-width: 600px) {
@@ -1089,6 +1116,23 @@ main {
 @media only screen and (max-width: 1400px) {
     .landing-banner form.form-inline .form-group .form-control {
         width: 100%;
+    }
+    .inner-top-banner .box {
+        margin: 80px 0 0;
+    }
+
+    .inner-top-banner .box h2 {
+        padding: 0 0 20px;
+    }
+
+    .innerpage section h2 {
+        font-size: 50px;
+        line-height: 56px;
+    }
+
+    .innerpage section p {
+        font-size: 28px;
+        line-height: 40px;
     }
 }
 
