@@ -102,6 +102,11 @@ main {
     padding: 36px 14px;
 }
 
+.navbar-default .navbar-nav>li>a.no-link {
+    cursor: default;
+    pointer-events: none;
+}
+
 .navbar-default .navbar-nav>li>a:hover:after {
     border-bottom: 2px solid #0DB3C5;
     content: "";
