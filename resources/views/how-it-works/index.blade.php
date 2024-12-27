@@ -8,6 +8,10 @@
         @include('components.how-it-works.top-banner')
 
         @include('components.how-it-works.multiple-properties-section')
+
+        @include('components.how-it-works.collection-of-ads-section')
+
+        @include('components.how-it-works.attractive-information-section')
     </main>
     @endsection @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
