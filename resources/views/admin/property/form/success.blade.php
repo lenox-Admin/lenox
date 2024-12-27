@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
 @endsection
 
 @section('main')

@@ -1,8 +1,8 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
     <style>
         .form-group {
             margin-bottom: 24px !important;

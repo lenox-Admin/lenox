@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
 <style>
 .remove-file-icon {
     color: #a50909;
@@ -111,7 +111,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="pdf_title2">PDF 1</label>
-                                                <div class="image-container">
+                                                <div class="file-input-container">
                                                     <button class="choose-pdf-btn">Select File</button>
                                                     <span class="file-name">No file chosen</span>
                                                     <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
@@ -130,7 +130,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="pdf_title2">PDF 2</label>
-                                                <div class="image-container">
+                                                <div class="file-input-container">
                                                     <button class="choose-pdf-btn">Select File</button>
                                                     <span class="file-name">No file chosen</span>
                                                     <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
@@ -149,7 +149,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="pdf_title2">PDF 3</label>
-                                                <div class="image-container">
+                                                <div class="file-input-container">
                                                     <button class="choose-pdf-btn">Select File</button>
                                                     <span class="file-name">No file chosen</span>
                                                     <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>

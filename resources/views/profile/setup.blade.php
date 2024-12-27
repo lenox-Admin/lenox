@@ -1,7 +1,7 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <style>
         .select-landlord-owner-box {
             display: flex;
@@ -485,7 +485,7 @@
 
 @section('page-js')
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
-<script src="{{ asset('assets/js/profile-setup.js') }}"></script>
+<script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
 <script>
     // Replace the <textarea id="editor1"> with a CKEditor
     // instance, using default configuration.

@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
 @endsection
 
 @section('main')
@@ -102,7 +102,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="form-group">
-                                        <div class="col-sm-12 image-container">
+                                        <div class="col-sm-12 file-input-container">
                                             <button class="choose-image-btn">Choose an image</button>
                                             <input type="file" class="hidden-file-input" name="property[0][image]">
                                         </div>
@@ -144,6 +144,6 @@
 
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
-    <script src="{{ asset('assets/js/profile-setup.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
     <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
 @endsection

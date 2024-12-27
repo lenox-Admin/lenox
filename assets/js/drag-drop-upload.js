@@ -20,38 +20,6 @@ $(document).on('ready', function() {
         });
     });
 
-    // Initialize sortable for drag-and-drop reordering
-    // $(".img-container").sortable({
-    //     cursor: "move", // Cursor style during dragging
-    //     update: function (event, ui) {
-    //         updateFileOrder();
-    //     }
-    // });
-
-    // // Function to preview images
-    // const previewImages = (files) => {
-    //     $.each(files, function (index, file) {
-    //         if (!file.type.startsWith("image/")) return;
-
-    //         // Add the file to the uploadedFiles array
-    //         uploadedFiles.push(file);
-
-    //         // Create a FileReader to read the file and generate a preview
-    //         const reader = new FileReader();
-    //         reader.onload = function (e) {
-    //             const imgHtml = `
-    //                 <div class="col-sm-3 position-relative mb-5">
-    //                     <div class="image-wrap">
-    //                         <button class="delete-icon"><i class="fa fa-trash" data-file-name="${file.name}" title="Remove"></i></button>
-    //                         <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
-    //                     </div>
-    //                 </div>
-    //             `;
-    //             $imgContainer.append(imgHtml);
-    //         };
-    //         reader.readAsDataURL(file);
-    //     });
-    // };
     // Handle file input change
     $fileInput.on("change", function (e) {
         const files = e.target.files;
