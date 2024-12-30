@@ -225,16 +225,14 @@ class AdsController extends Controller {
 	 * Photographer Listing
 	 */
 	public function photographerlisting(Request $request) {
-		dd($request);
-
-            if ($request->city) {
+        if ($request->city) {
 			$users = User::select('*')->whereCategory('photographers')->where ( 'city', 'LIKE', "%{$request->city}%" );
                     if ($request->q) {
 			$users = $users->where ( 'name', 'LIKE', "%{$request->q}%" );
 		    }
 		} else {
-                    $users = User::select('*')->whereCategory('photographers');
-                }
+			$users = User::select('*')->whereCategory('photographers');
+		}
 		$users = $users->get();
 		return view ( $this->theme . 'photographerlisting', compact ( 'users' ));
 	}
