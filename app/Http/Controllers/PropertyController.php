@@ -78,8 +78,9 @@ class PropertyController extends Controller
         if(empty($request->session()->get('ad'))){
             $ad = new Ad();
             $data += [
-                'start_date' => Carbon::now()->toDateTimeString(), // Current datetime
-                'end_date' => Carbon::now()->addDays(30)->toDateTimeString() // 30 days from now
+                'start_date' => Carbon::now()->toDateTimeString(),              // Current datetime
+                'end_date'   => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
+                'user_id'    => Auth::user()->id
             ];
         }else{
             $ad = $request->session()->get('ad');
@@ -254,29 +255,26 @@ class PropertyController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function storeUploadedPDF(Request $request, $ad)
-    {
-        $user_id = Auth::user()->id;
-        
+    {        
         $uniqueFileName = "";
         $uniqueFileName2 = "";
         $uniqueFileName3 = "";
         
         if($request->company_pdf) {
             $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
-            $request->company_pdf->move(public_path().'/public/pdf/', $uniqueFileName);
+            $request->company_pdf->move(public_path().'/pdf/', $uniqueFileName);
         }
         
         if($request->company_pdf2) {
             $uniqueFileName2 = uniqid() . $request->company_pdf2->getClientOriginalName();
-            $request->company_pdf2->move(public_path().'/public/pdf/', $uniqueFileName2);
+            $request->company_pdf2->move(public_path().'/pdf/', $uniqueFileName2);
         }
         
         if($request->company_pdf3) {
             $uniqueFileName3 = uniqid() . $request->company_pdf3->getClientOriginalName();
-            $request->company_pdf3->move(public_path().'/public/pdf/', $uniqueFileName3);
+            $request->company_pdf3->move(public_path().'/pdf/', $uniqueFileName3);
         }
         
-        $ad->user_id = $user_id;
         $ad->company_pdf = $uniqueFileName;
         $ad->company_pdf2 = $uniqueFileName2;
         $ad->company_pdf3 = $uniqueFileName3;
