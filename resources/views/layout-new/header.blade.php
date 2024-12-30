@@ -54,7 +54,7 @@
     <script src="<?php echo e(asset('assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js')); ?>"></script>
 
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
-    <link rel="stylesheet" type="text/css" href="<?php echo e(asset('assets/css/landing-custom.css')); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo e(asset('assets/css/landing-custom.css?version=1.0.0')); ?>" />
 </head>
 
 <body>
