@@ -424,13 +424,13 @@ a.button-contact:hover{
                     @endif
                     @if($user->pintrest or $user->linkedin or $user->tiktok)
                         @if($user->linkedin)
-                            <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ url('') }}/assets/images/linkedin.png" width="30px" /></a>
+                            <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ url('') }}/assets/images/linkedin.png" width="30px" class="ml-2"/></a>
                         @endif
                         @if($user->pintrest)
-                            <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ url('') }}/assets/images/pintrest.png" width="40px" /></a>
+                            <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ url('') }}/assets/images/pintrest.png" width="30px" class="ml-2"/></a>
                         @endif
                         @if($user->tiktok)
-                            <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" /></a>
+                            <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" class="ml-2"/></a>
                         @endif
                     @endif
                 <p><b>Mon:</b> {{ $user->mh }}, <b>Tues:</b> {{ $user->th }}, <b>Wed:</b> {{ $user->wh }}, <b>Thurs:</b> {{ $user->rh }}, <b>Fri:</b> {{ $user->fh }}, <b>Sat:</b> {{ $user->sh }}, <b>Sun:</b> {{ $user->uh }}</p>
