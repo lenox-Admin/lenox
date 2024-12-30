@@ -180,7 +180,7 @@ td {
         <div class="row">
             <div class="col-md-3">
             @if($user->photo) <p><img src="{{ $user->get_photo() }}" height="345" width=100%" /></p> @else <p><img
-                                                                            src="http://1-800.lenoxproperty.com/uploads/avatar/face.jpg" height="345" width=100%" /></p> @endif
+                                                                            src="{{ url('') }}/uploads/avatar/face.jpg" height="345" width=100%" /></p> @endif
             </div>
             <div class="col-md-3">
             @if($user->name) <h2>{{ $user->name }}</h2> @endif
@@ -217,11 +217,11 @@ td {
     <div class="container">
         <div class="row">
             <div class="col-md-3">
-            <p>@if($user->agent_logo) <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo }}" height="60%" width="60%" /></a> @else <p>&nbsp;</p>
+            <p>@if($user->agent_logo) <img src="{{ url('') }}/uploads/avatar/{{ $user->agent_logo }}" height="60%" width="60%" /></a> @else <p>&nbsp;</p>
                                                                         	@endif</p>
             </div>
             <div class="col-md-3">
-            <p><img src="http://1-800.lenoxproperty.com/uploads/avatar/ratings.png" /></p>
+            <p><img src="{{ url('') }}/uploads/avatar/ratings.png" /></p>
             </div>
             <div class="col-md-2">
                         <p><a href="#" class="btn btn-primary btn-lg"
@@ -261,13 +261,13 @@ td {
         <div class="row">
 <legend>Special Offers:</legend>
             <div class="col-md-4">
-                <img src="http://1-800.lenoxproperty.com/uploads/avatar/coupon-holder.png" />
+                <img src="{{ url('') }}/uploads/avatar/coupon-holder.png" />
             </div>
             <div class="col-md-4">
-                <img src="http://1-800.lenoxproperty.com/uploads/avatar/coupon-holder.png" />
+                <img src="{{ url('') }}/uploads/avatar/coupon-holder.png" />
             </div>
             <div class="col-md-4">
-                <img src="http://1-800.lenoxproperty.com/uploads/avatar/coupon-holder.png" />
+                <img src="{{ url('') }}/uploads/avatar/coupon-holder.png" />
             </div>
         </div>
     </div>

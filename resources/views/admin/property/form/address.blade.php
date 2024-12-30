@@ -16,7 +16,7 @@
                 @include('admin.property.include.sidebar')
                 <!-- Main Content -->
                 <div class="col-sm-10">
-                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                    <form action="{{ url()->current() }}" method="POST" id="propertyForm" autocomplete="false">
                         @csrf
                         <input type="hidden" name="nextStep" value="2">
                         <div class="custom-box">
@@ -69,7 +69,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="zip-id-1" class="form-label">Zip *</label>
-                                                <input type="text" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                <input type="number" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                 <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                             </div>
                                         </div>
