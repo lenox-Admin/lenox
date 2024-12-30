@@ -154,7 +154,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="assets/img/icon-buyer-education.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
@@ -164,7 +164,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="assets/img/icon-seller-education.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
@@ -229,7 +229,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="assets/img/icon-buyer-education.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
@@ -241,7 +241,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="assets/img/icon-seller-education.png"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
@@ -280,7 +280,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
+                                                <img src="assets/img/icon-seller-education.png" alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
                                                     <p>Educate yourself about what it takes to sell commercial property
@@ -349,7 +349,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-residental-property-for-rent.png" alt="Icon">
+                                                <img src="assets/img/icon-buyer-education.png" alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
                                                     <p>Educate yourself about the buying process and put a plan together
