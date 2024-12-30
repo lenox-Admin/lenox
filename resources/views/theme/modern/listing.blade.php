@@ -495,7 +495,7 @@ div.absolute {
                                     <span class="modern-img-indicator">
                                         <i class="fa fa-file-image-o fa"> {{ $ad->media_img->count() }} Photos</i>
                                         @if($ad->user->agent_logo)
-									    <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $ad->user->agent_logo }}" class="img-logo" />
+									    <img src="{{ url('') }}/avatar/{{ $ad->user->agent_logo }}" class="img-logo" />
 									    @else
 										<img src="https://1-800.rmellodesign.com/assets/img/logo.jpg" class="img-logo" />
 										@endif

@@ -57,9 +57,9 @@ a.button-contact:hover{
                         		<a href="{{ url('/') }}/professional/{{ $user->id }}">
                                     <p class="colorline">
                                         @if($user->photo)
-                                        <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" height="100%" width="100%" />
+                                        <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" height="100%" width="100%" />
                                         @else
-                                        <img src="http://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%" height="100%" />
+                                        <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
                                         @endif
                                     </p>
                                     <p class="title-header" align="center">
@@ -125,7 +125,7 @@ a.button-contact:hover{
                         <p class="details" align="center">
                             <a href="{{ url('/') }}/professional/{{ $user->id }}" target="_blank" class="button-contact">More Info</a>
                         </p>
-                            <p align="center">@if($user->agent_logo) <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo }}" height="40%" width="40%" /></a> @else <img src="http://1-800.lenoxproperty.com/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
+                            <p align="center">@if($user->agent_logo) <img src="{{ url('') }}/avatar/{{ $user->agent_logo }}" height="40%" width="40%" /></a> @else <img src="{{ url('') }}/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
                                                                                         	@endif</p>
                                 </a>
                             </div>
