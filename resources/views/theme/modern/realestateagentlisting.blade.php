@@ -65,7 +65,7 @@ a.button-contact:hover{
                         		<a href="{{ url('/') }}/agent/{{ $user->id }}">
                                     <p class="colorline">
                                         @if($user->photo)
-                                        <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" class="img-profile" />
+                                        <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" class="img-profile" />
                                         @else
                                         <img src="http://1-800.lenoxproperty.com/assets/img/default-new.png" class="img-profile" />
                                         @endif
@@ -133,7 +133,7 @@ a.button-contact:hover{
                         <p class="details" align="center">
                             <a href="{{ url('/') }}/agent/{{ $user->id }}" target="_blank" class="button-contact">More Info</a>
                         </p>
-                            <p align="center">@if($user->agent_logo) <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo }}" class="img-logo" /></a> @else <img src="http://1-800.lenoxproperty.com/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
+                            <p align="center">@if($user->agent_logo) <img src="{{ url('') }}/uploads/avatar/{{ $user->agent_logo }}" class="img-logo" /></a> @else <img src="{{ url('') }}/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
                                                                                         	@endif</p>
                                 </a>
                             </div>
