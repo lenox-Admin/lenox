@@ -1,6 +1,6 @@
 <section class="collection-of-ads-section">
     <div class="container">
-        <div class="row">
+        <div class="row reverce-row">
             <div class="col-md-6 col-sm-12 col-xs-12 left">
                 <img src="assets/img/collection-of-ads.jpg" alt="Collection of Ads">
             </div>
