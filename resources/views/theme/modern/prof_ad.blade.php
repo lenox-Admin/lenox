@@ -412,16 +412,27 @@ a.button-contact:hover{
                     @if($user->checks)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/checks.png" width="60px" /> @endif 
                     </p>
                     @if($user->twitter or $user->facebook or $user->instagram)
-                            @if($user->twitter)
-                                <a href="{{ $user->twitter }}" target="_blank"><img src="{{ url('') }}/assets/images/twitter.png" width="40px" /></a>
-                            @endif
-                            @if($user->facebook)
-                                <a href="{{ $user->facebook }}" target="_blank"><img src="{{ url('') }}/assets/images/facebook.png" width="40px" /></a>
-                            @endif
-                            @if($user->instagram)
-                                <a href="{{ $user->instagram }}" target="_blank"><img src="{{ url('') }}/assets/images/instagram.png" width="40px" /></a>
-                            @endif
+                        @if($user->twitter)
+                            <a href="{{ $user->twitter }}" target="_blank"><img src="{{ url('') }}/assets/images/twitter.png" width="35px" /></a>
                         @endif
+                        @if($user->facebook)
+                            <a href="{{ $user->facebook }}" target="_blank"><img src="{{ url('') }}/assets/images/facebook.png" width="40px" /></a>
+                        @endif
+                        @if($user->instagram)
+                            <a href="{{ $user->instagram }}" target="_blank"><img src="{{ url('') }}/assets/images/instagram.png" width="40px" /></a>
+                        @endif
+                    @endif
+                    @if($user->pintrest or $user->linkedin or $user->tiktok)
+                        @if($user->linkedin)
+                            <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ url('') }}/assets/images/linkedin.png" width="30px" /></a>
+                        @endif
+                        @if($user->pintrest)
+                            <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ url('') }}/assets/images/pintrest.png" width="40px" /></a>
+                        @endif
+                        @if($user->tiktok)
+                            <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" /></a>
+                        @endif
+                    @endif
                 <p><b>Mon:</b> {{ $user->mh }}, <b>Tues:</b> {{ $user->th }}, <b>Wed:</b> {{ $user->wh }}, <b>Thurs:</b> {{ $user->rh }}, <b>Fri:</b> {{ $user->fh }}, <b>Sat:</b> {{ $user->sh }}, <b>Sun:</b> {{ $user->uh }}</p>
         </div>
     </div>
