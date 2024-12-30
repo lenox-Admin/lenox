@@ -59,7 +59,7 @@ a.button-contact:hover{
                                         @if($user->photo)
                                         <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" height="100%" width="100%" />
                                         @else
-                                        <img src="http://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%" height="100%" />
+                                        <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
                                         @endif
                                     </p>
                                     <p class="title-header" align="center">
