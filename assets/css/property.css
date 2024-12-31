@@ -147,7 +147,10 @@ i:hover {
         margin-left: 10px;
     }
     img {
-        margin-left: 20px;
+        margin-left: 10px;
+        margin-right: 5px;
+        width:65px;
+        height: 60px;
     }
     h4 {
         font-size: 20px;
