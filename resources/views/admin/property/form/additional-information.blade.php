@@ -2,16 +2,8 @@
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
-<style>
-.remove-file-icon {
-    color: #a50909;
-    margin-left: 10px;
-    font-size: 16px;
-    display: inline-block;
-}
-</style>
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')

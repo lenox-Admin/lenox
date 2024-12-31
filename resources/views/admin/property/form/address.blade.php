@@ -2,7 +2,7 @@
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -64,6 +64,12 @@
                                             <div class="form-group">
                                                 <label for="unit-num-id-1" class="form-label">Unit No</label>
                                                 <input type="text" class="form-control" id="unit-num-id-1" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="neighborhood" class="form-label">Neighborhood</label>
+                                                <input type="text" class="form-control" id="neighborhood" name="neighborhood" placeholder="Enter Neighborhood" value="{{ $ad->neighborhood ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">

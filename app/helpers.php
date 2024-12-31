@@ -587,3 +587,28 @@ if (!function_exists('getAddPropertySteps')) {
         return $stepsArray;
     }
 }
+
+if (!function_exists('convert24to12BusinessHours')) {
+    function convert24to12BusinessHours($timeRange) {
+        if(!empty($timeRange) && stripos($timeRange, 'to') !== false) {
+
+            // Extract start and end times
+            list($startTime, $endTime) = explode(" TO ", $timeRange);
+            
+            // Create DateTime objects
+            $startDatetime = DateTime::createFromFormat('H:i', $startTime);
+            $endDatetime = DateTime::createFromFormat('H:i', $endTime);
+            
+            // Format times to 12-hour format with AM/PM
+            $formatted_startTime = $startDatetime->format('h:i A');
+            $formatted_endTime = $endDatetime->format('h:i A');
+            
+            // Create the formatted time range string
+            $formatted_timeRange = $formatted_startTime . " TO " . $formatted_endTime;
+            
+            echo $formatted_timeRange; // Output: 09:00 AM TO 06:00 PM
+        }
+
+        return false;
+    }
+}

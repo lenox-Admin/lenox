@@ -308,14 +308,3 @@ input[type="checkbox"]:checked::after {
     }
 
 }
-.file-name {
-    margin-left: 10px;
-    font-style: italic;
-    color: #555;
-    white-space: nowrap;
-    min-width: 0;
-    max-width: calc(100% - 220px);
-    overflow: hidden;
-    display: block;
-    text-overflow: ellipsis;
-}

@@ -22,7 +22,7 @@ $(document).ready(function() {
 
 
     // Open file input when clicking on cropper area
-    $('.select-image-btn, .choose-image-btn').on('click', function(e) {
+    $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
         e.preventDefault();
         $(this).next('input').click();
     });
@@ -146,7 +146,11 @@ $(document).ready(function() {
     $('#addMoreProperty').on('click', function (e) {
         e.preventDefault();
         propertyIndex++;
-
+                
+        if (propertyIndex > 6) {
+            toastr.error("You cannot add more than 6 properties.");
+            return;
+        }
         // Clone the template
         const $newProperty = $('.addProperty').first().clone();
         $newProperty.attr('data-property-index', propertyIndex);
@@ -154,6 +158,8 @@ $(document).ready(function() {
         // Update the text and attributes
         $newProperty.find('.left-text').text(`Property ${propertyIndex}`);
         $newProperty.find('.remove-property-btn').removeClass('d-none');
+        $newProperty.find(".file-name").text("No file chosen");
+        $newProperty.find(".remove-file-icon").hide();
         $newProperty.find('input, button, label').each(function () {
             const $this = $(this);
             if ($this.attr('id')) {
