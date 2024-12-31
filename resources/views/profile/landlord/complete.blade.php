@@ -3,7 +3,7 @@
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -27,6 +27,6 @@
 
 @section('page-js')
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0'') }}"></script>
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
 @endsection

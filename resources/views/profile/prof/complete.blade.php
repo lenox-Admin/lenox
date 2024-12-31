@@ -3,42 +3,7 @@
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
-    <style>
-        .img-container{
-            img {
-                width: 100%;
-                object-fit: contain;
-                max-height: 150px;
-                max-width: 350px;
-                border-radius: 13px;
-            }
-            .delete-icon, .delete-icon-uploaded  {
-                position: absolute;
-                height: 32px;
-                width: 32px;
-                color: #2a4089;
-                background: rgb(255, 255, 255, .6);
-                font-size: 20px;
-                border-radius: 50%;
-                padding: 5px;
-                cursor: pointer;
-                display: flex;
-                border: 1px solid rgb(42 64 137 / 30%);
-            }
-            .col-sm-4 {
-                overflow: hidden;
-            }
-            .image-wrap{
-                display: flex;
-                justify-content: center;
-                background: #1c38801a;
-                height: 100px;
-                border-radius: 10px;
-                position: relative;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -191,48 +156,48 @@
                                     </div>
                                     
                                     <div class="hours-selector">
-                                        <div class="day-hours" data-day="Monday">
+                                        <div class="day-hours hide" data-day="Monday">
                                             <label>Monday</label>
-                                            <input type="time" class="from-hour" name="working_hours[mh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[mh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[mh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[mh][to]">
                                         </div>
 
-                                        <div class="day-hours" data-day="Tuesday">
+                                        <div class="day-hours hide" data-day="Tuesday">
                                             <label>Tuesday</label>
-                                            <input type="time" class="from-hour" name="working_hours[th][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[th][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[th][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[th][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Wednesday">
+                                        <div class="day-hours hide" data-day="Wednesday">
                                             <label>Wednesday</label>
-                                            <input type="time" class="from-hour" name="working_hours[wh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[wh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[wh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[wh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Thurday">
+                                        <div class="day-hours hide" data-day="Thurday">
                                             <label>Thurday</label>
-                                            <input type="time" class="from-hour" name="working_hours[rh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[rh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[rh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[rh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Friday">
+                                        <div class="day-hours hide" data-day="Friday">
                                             <label>Friday</label>
-                                            <input type="time" class="from-hour" name="working_hours[fh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[fh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[fh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[fh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Saturday">
+                                        <div class="day-hours hide" data-day="Saturday">
                                             <label>Saturday</label>
-                                            <input type="time" class="from-hour" name="working_hours[sh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[sh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[sh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[sh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Friday">
+                                        <div class="day-hours hide" data-day="Friday">
                                             <label>Friday</label>
-                                            <input type="time" class="from-hour" name="working_hours[uh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[uh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[uh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[uh][to]">
                                         </div>
                                     </div>
                                 </div>
@@ -260,27 +225,40 @@
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0'') }}"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
     <script>
 
         $(document).ready(function() {
+
+            // On load page first we disable all time inputs
+            $('.day-hours').addClass('hide');
+            $('.from-hour, .to-hour').prop('disabled', true);
+
             $('.card-checkbox input[type="checkbox"]').on('change', function() {
                 // Find the closest .card-checkbox and toggle the 'selected' class
                 $(this).closest('.card-checkbox').toggleClass('selected', this.checked);
             });
 
             // To show time selection on selecting day
-            $('.day-option').click(function() {
+            $('.day-option').on('click', function() {
                 $(this).toggleClass('selected');
                 const day = $(this).data('day');
                 const hoursSelector = $('.day-hours[data-day="' + day + '"]');
+                const fromHourInput = hoursSelector.find('.from-hour');
+                const toHourInput = hoursSelector.find('.to-hour');
 
                 if ($(this).hasClass('selected')) {
-                    hoursSelector.css({"display":"flex"});
+                    hoursSelector.removeClass('hide');
+                     // Enable the inputs when the day is selected
+                    fromHourInput.prop('disabled', false);
+                    toHourInput.prop('disabled', false);
                 } else {
-                    hoursSelector.css({"display":"none"});
+                    hoursSelector.addClass('hide');
+                    // Disable the inputs when the day is not selected
+                    fromHourInput.prop('disabled', true);
+                    toHourInput.prop('disabled', true);
                 }
             });
             
@@ -314,7 +292,7 @@
                         };
                         reader.readAsDataURL(file); // Read the image file as a data URL
                     } else {
-                        alert(`${file.name} is not a valid image file.`);
+                        toastr.error(`${file.name} is not a valid image file.`);
                     }
                 });
 

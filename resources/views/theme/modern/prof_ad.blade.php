@@ -433,7 +433,14 @@ a.button-contact:hover{
                             <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" class="ml-2"/></a>
                         @endif
                     @endif
-                <p><b>Mon:</b> {{ $user->mh }}, <b>Tues:</b> {{ $user->th }}, <b>Wed:</b> {{ $user->wh }}, <b>Thurs:</b> {{ $user->rh }}, <b>Fri:</b> {{ $user->fh }}, <b>Sat:</b> {{ $user->sh }}, <b>Sun:</b> {{ $user->uh }}</p>
+                <p>
+                <b>Mon:</b> {{ convert24to12BusinessHours($user->mh) }},
+                <b>Tues:</b> {{ convert24to12BusinessHours($user->th) }},
+                <b>Wed:</b> {{ convert24to12BusinessHours($user->wh) }},
+                <b>Thurs:</b> {{ convert24to12BusinessHours($user->rh) }},
+                <b>Fri:</b> {{ convert24to12BusinessHours($user->fh) }},
+                <b>Sat:</b> {{ convert24to12BusinessHours($user->sh) }},
+                <b>Sun:</b> {{ convert24to12BusinessHours($user->uh) }}</p>
         </div>
     </div>
 </div>

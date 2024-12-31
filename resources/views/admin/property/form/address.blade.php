@@ -2,7 +2,7 @@
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -68,6 +68,12 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
+                                                <label for="neighborhood" class="form-label">Neighborhood</label>
+                                                <input type="text" class="form-control" id="neighborhood" name="neighborhood" placeholder="Enter Neighborhood" value="{{ $ad->neighborhood ?? '' }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
                                                 <label for="zip-id-1" class="form-label">Zip *</label>
                                                 <input type="number" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                 <div class="invalid-feedback">Please enter a valid zipcode.</div>
@@ -85,7 +91,7 @@
                                                 <div class="invalid-feedback">Please select a city.</div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-12">
+                                        <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="state-select-id-1" class="form-label">State *</label>
                                                 <select class="form-control" id="state-select-id-1" name="state_id" required>

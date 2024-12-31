@@ -98,6 +98,7 @@ class PropertyController extends Controller
                     'street_name',
                     'street_type',
                     'unit_no',
+                    'neighborhood',
                     'zipcode',
                     'state_id',
                     'city_id',

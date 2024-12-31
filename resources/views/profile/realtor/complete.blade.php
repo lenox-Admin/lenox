@@ -3,7 +3,7 @@
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -89,13 +89,13 @@
                                         </div>
                                         <div class="form-group mt-4 mb-0 d-flex">
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Buyer" checked> Buyer</label>
+                                                <label><input type="radio" name="property[0][representation]" value="buyer" checked>Buyer</label>
                                             </div>
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Seller"> Seller</label>
+                                                <label><input type="radio" name="property[0][representation]" value="seller">Seller</label>
                                             </div>
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Both"> Both</label>
+                                                <label><input type="radio" name="property[0][representation]" value="Buyer & Seller">Both</label>
                                             </div>
                                         </div>                               
                                     {{-- </div> --}}
@@ -105,10 +105,13 @@
                                         <div class="col-sm-12 file-input-container">
                                             <button class="choose-image-btn">Choose an image</button>
                                             <input type="file" class="hidden-file-input" name="property[0][image]">
+                                            <span class="file-name">No file chosen</span>
+                                            <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-12">
+                                <div class="col-sm-12 mt-3">
+                                    <div class="img-container" id="previewImg0"></div>
                                     <hr>
                                 </div>
                             </div>
@@ -145,5 +148,35 @@
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.0') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0'') }}"></script>
+
+    <script>
+        // Update the file name when a file is selected
+        $(document).on('change', '.hidden-file-input', function(e) {
+            if(this.files[0]) {
+                const file = this.files[0];
+                const fileType = file.type;
+
+                // Check if the file is an image
+                if (!fileType.startsWith("image/")) {
+                    toastr.error("Please upload a valid image file.");
+                    $(this).val(""); // Clear the input
+                    return;
+                }
+
+                // If it's an image, display the file name and show the remove icon
+                const fileName = file.name;
+                $(this).siblings(".file-name").text(fileName);
+                $(this).siblings(".remove-file-icon").show();
+            }
+        });
+
+        $(document).on('click', '.remove-file-icon', function(e) {
+            const fileInput = $(this).siblings(".hidden-file-input");
+            const fileNameElement = $(this).siblings(".file-name");
+            fileInput.val(""); // Clear the file input
+            fileNameElement.text("No file chosen");
+            $(this).hide(); // Hide the remove icon
+        });
+    </script>
 @endsection

@@ -142,12 +142,16 @@ i:hover {
     border: 1px solid #80808080 ;
     cursor: pointer;
     transition: 0.2s ease;
+    align-items: center;
     input {
         width: 24px;
         margin-left: 10px;
     }
     img {
         margin-left: 20px;
+        margin-right: 10px;
+        width:85px;
+        height: 80px;
     }
     h4 {
         font-size: 20px;
@@ -307,15 +311,4 @@ input[type="checkbox"]:checked::after {
         position: relative;
     }
 
-}
-.file-name {
-    margin-left: 10px;
-    font-style: italic;
-    color: #555;
-    white-space: nowrap;
-    min-width: 0;
-    max-width: calc(100% - 220px);
-    overflow: hidden;
-    display: block;
-    text-overflow: ellipsis;
 }

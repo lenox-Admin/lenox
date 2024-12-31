@@ -2,7 +2,7 @@
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 <style>
     .unit-section .checkbox-group {
         margin-bottom: 0;
