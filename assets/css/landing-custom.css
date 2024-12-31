@@ -98,6 +98,11 @@ input::placeholder {
     padding: 36px 14px;
 }
 
+.navbar-default .navbar-nav>li>a.no-link {
+    cursor: default;
+    pointer-events: none;
+}
+
 .navbar-default .navbar-nav>li>a:hover:after {
     border-bottom: 2px solid #0DB3C5;
     content: "";
@@ -163,6 +168,10 @@ input::placeholder {
     display: block;
 }
 
+.collapse {
+    transition: height 0.3s ease;
+}
+
 /* Mega Menu Content */
 .mega-menu-content {
     display: flex;
@@ -204,6 +213,13 @@ input::placeholder {
     width: 75%;
 }
 
+.mega-right .row {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 33.33%;
+    flex-wrap: wrap;
+}
+
 .no-leftbar .mega-right {
     width: 100%;
     padding: 55px 15% 0;
@@ -223,8 +239,8 @@ input::placeholder {
 }
 
 .mega-item img {
-    width: 40px;
-    height: 40px;
+    width: 70px;
+    height: 70px;
     margin-right: 10px;
 }
 
@@ -263,7 +279,7 @@ input::placeholder {
     margin-left: -10px;
 }
 
-.footer-menu h4 {
+.footer-menu .title {
     color: #000929;
     font-size: 16px;
     line-height: 24px;
@@ -288,12 +304,126 @@ input::placeholder {
     color: rgb(0 9 41 / 70%);
     font-size: 16px;
     line-height: 24px;
+    font-weight: 500;
 }
 
 #footer ul li a:hover {
     color: rgb(0 9 41 / 100%);
 }
 
+/* Navbar Styles */
+#footer .footer-dropdown-menu-box {
+    background: #021A47;
+    padding: 54px 0 0;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav {
+    width: 100%;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li {
+    display: inline-block;
+    width: 22%;
+    margin-right: 3%;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a {
+    color: #fff;
+    font-size: 20px;
+    line-height: 30px;
+    padding: 0;
+    display: block;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a:hover,
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a:focus,
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li.open>a {
+    background-color: transparent;
+    color: #fff;
+    outline: 0;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a span.caret {
+    background: url(../img/arrow-blue.svg) no-repeat;
+    background-size: contain;
+    border: 0;
+    width: 33px;
+    height: 14px;
+    margin-left: 8px;
+    transform: rotate(0deg);
+    transition: transform 0.1s ease;
+}
+
+#footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li.open>a span.caret {
+    transform: rotate(-180deg);
+}
+
+#footer .footer-dropdown-menu-box .dropdown-menu-custom {
+    display: none;
+    padding: 10px 0;
+    text-align: left;
+    width: 100%;
+}
+#footer .footer-dropdown-menu-box .dropdown-menu-custom ul li {
+    margin: 0;
+}
+#footer .footer-dropdown-menu-box .dropdown-menu-custom ul li a {
+    color: #fff;
+    padding: 3px 0;
+    display: block;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+#footer .footer-dropdown-menu-box .dropdown-menu-custom ul li a:hover {
+    color: #ccc;
+}
+
+/* Footer Custom Styles */
+#footer .footer-custom {
+    background-color: #021A47;
+    color: #fff;
+    padding: 35px 0px 50px 0;
+    text-align: center;
+}
+
+#footer .footer-custom ul {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+}
+
+#footer .footer-custom ul>li {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+}
+
+#footer .footer-custom ul>li a {
+    color: #fff;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    padding: 0;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+#footer .footer-custom ul>li a:hover {
+    text-decoration: underline;
+    color: #ccc;
+}
+
+#footer .footer-custom a.button {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+}
+
+/* footer Copytight */
 #footer .copyright-text p {
     color: rgb(0 9 41 / 50%);
     font-size: 16px;
@@ -349,7 +479,7 @@ input::placeholder {
     padding: 18px 15px;
     border-radius: 8px;
     display: flex;
-    width: 120%;
+    width: 118%;
     overflow: visible;
     z-index: 999;
     position: absolute;
@@ -385,7 +515,7 @@ input::placeholder {
 .landing-banner form.form-inline .select-option::after {
     content: ' ';
     position: absolute;
-    top: 50%;
+    top: 52%;
     right: 10px;
     transform: translateY(-50%);
     display: block;
@@ -394,7 +524,7 @@ input::placeholder {
     z-index: 99;
     pointer-events: none;
     display: block;
-    background: url(../img/arrow-blue.svg) no-repeat;
+    background: url(../img/arrow-blue-small.svg) no-repeat;
     background-size: contain;
 }
 
@@ -410,10 +540,12 @@ input::placeholder {
     color: #000;
     padding-right: 55px;
 }
-.landing-banner form.form-inline .form-group  {
+
+.landing-banner form.form-inline .form-group {
     width: 100%;
     overflow: hidden;
 }
+
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
     top: 35%;
@@ -441,8 +573,8 @@ input::placeholder {
 }
 
 .landing-section2 .left h2 span {
-    font-size: 60px;
-    line-height: 70px;
+    font-size: 70px;
+    line-height: 77px;
 }
 
 .landing-section2 .left h3 {
@@ -543,6 +675,11 @@ input::placeholder {
     letter-spacing: -1px;
 }
 
+.landing-section4 h2 .font-gendy {
+    font-size: 58px;
+    line-height: 82px;
+}
+
 .landing-section4 h2 .black-text {
     color: #000000;
 }
@@ -575,7 +712,7 @@ input::placeholder {
 
 .landing-section4 .entry-content p {
     text-align: center;
-    color: #000929;
+    color: rgb(0 9 41 / 50%);
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
@@ -636,6 +773,7 @@ input::placeholder {
     line-height: 36px;
     letter-spacing: -1px;
     margin: -20px 50px 0;
+    color: #000929;
 }
 
 .realestate-supersite {
@@ -724,7 +862,7 @@ input::placeholder {
     color: rgb(2 26 71 / 50%);
     font-size: 16px;
     line-height: 26px;
-    font-weight: 400;
+    font-weight: 500;
     text-align: center;
 }
 
@@ -780,6 +918,7 @@ input::placeholder {
     line-height: 20px;
     margin-top: 12px;
     font-weight: 500;
+    color: #9EA3AE;
 }
 
 
@@ -869,7 +1008,7 @@ input::placeholder {
 
     .landing-banner form.form-inline .form-group input.search-icon {
         top: 38%;
-        right: 4%;
+        right: 6%;
         height: 30px;
         width: 30px;
     }
@@ -899,6 +1038,12 @@ input::placeholder {
     }
 }
 
+@media only screen and (max-width: 1200px) {
+    #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a {
+        font-size: 18px;
+    }
+}
+
 
 @media only screen and (max-width: 1140px) {
     .navbar-brand {
@@ -913,6 +1058,11 @@ input::placeholder {
 
     .navbar-header {
         width: 100%;
+    }
+
+    .navbar>.container .navbar-brand,
+    .navbar>.container-fluid .navbar-brand {
+        margin-left: -5px;
     }
 
     .navbar-default .navbar-toggle,
@@ -964,6 +1114,11 @@ input::placeholder {
         margin: 0;
     }
 
+    .navbar-default .navbar-nav>li>a.no-link {
+        cursor: pointer;
+        pointer-events: inherit;
+    }
+
     .navbar-default .navbar-nav>li {
         margin: 8px 0;
         border-bottom: 1px solid #ddd;
@@ -987,7 +1142,7 @@ input::placeholder {
 
     .navbar-default .navbar-nav>li.dropdown>a:after {
         content: "";
-        background: url(../img/arrow-blue.svg) no-repeat;
+        background: url(../img/arrow-blue-small.svg) no-repeat;
         background-size: contain;
         height: 6px;
         width: 15px;
@@ -1064,7 +1219,7 @@ input::placeholder {
     }
 
     .landing-section6 .left-box {
-        padding: 30px 50px;
+        padding: 10px 50px 0;
     }
 }
 
@@ -1080,12 +1235,26 @@ input::placeholder {
         width: 100%;
     }
 
+    .landing-banner form.form-inline .form-group input.search-icon {
+        right: 4%;
+    }
+
     #footer .social-links {
         margin: 10px 0 0;
     }
 
     #footer .footer-logo {
         margin-bottom: 35px;
+    }
+
+    #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li {
+        display: inline-block;
+        width: 100%;
+        margin: 0 0 30px;
+    }
+
+    #footer .footer-custom ul>li {
+        flex: inherit;
     }
 }
 
@@ -1096,6 +1265,15 @@ input::placeholder {
 
     .navbar-header {
         width: inherit;
+    }
+
+    .navbar-default {
+        padding: 0 30px;
+    }
+
+    .navbar>.container .navbar-brand,
+    .navbar>.container-fluid .navbar-brand {
+        margin-left: 0;
     }
 
     .navbar-default .navbar-collapse.show {
@@ -1117,6 +1295,10 @@ input::placeholder {
 
     .no-leftbar .mega-right {
         padding: 30px;
+    }
+
+    main {
+        padding: 0 15px;
     }
 
     .landing-banner h1 {
@@ -1171,7 +1353,8 @@ input::placeholder {
     }
 
     .landing-section3 {
-        padding: 40px 0;
+        padding: 30px 15px;
+        margin: 0 -15px;
     }
 
     .landing-section3 .row {
@@ -1189,10 +1372,23 @@ input::placeholder {
         line-height: 38px;
     }
 
+    .landing-section4 .entry-card {
+        padding: 0;
+    }
+
     .landing-section4 h3,
     .landing-section5 p {
         font-size: 30px;
         line-height: 50px;
+    }
+
+    .landing-section5 .row.boxes {
+        margin-top: 0px;
+    }
+
+    .landing-section6 {
+        padding: 0;
+        margin: 0 -15px;
     }
 
     .landing-section6 .left-box {
@@ -1205,15 +1401,48 @@ input::placeholder {
         line-height: 44px;
     }
 
+    .sign-up-form .center h2 span {
+        font-size: 36px;
+        line-height: 44px;
+    }
+
     .landing-section6 .left-box .row {
         margin-bottom: 40px;
+    }
+
+    #footer {
+        padding: 50px 15px 0;
     }
 
     .footer-menu .row {
         margin-bottom: 0;
     }
 
-    .footer-menu h4 {
+    .footer-menu .title {
         margin: 20px 0 10px;
+    }
+
+    #footer .footer-dropdown-menu-box {
+        padding: 30px 30px 0;
+        margin: 0 -15px;
+    }
+
+    #footer .footer-custom {
+        padding: 0 15px 30px;
+        margin: 0 -15px;
+        text-align: left;
+    }
+
+    #footer .footer-custom ul {
+        flex-direction: column;
+    }
+
+    #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a span.caret {
+        width: 24px;
+        height: 11px;
+    }
+
+    #footer .footer-custom ul>li {
+        justify-content: left;
     }
 }
