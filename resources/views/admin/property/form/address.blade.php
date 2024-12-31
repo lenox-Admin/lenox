@@ -91,7 +91,7 @@
                                                 <div class="invalid-feedback">Please select a city.</div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-12">
+                                        <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="state-select-id-1" class="form-label">State *</label>
                                                 <select class="form-control" id="state-select-id-1" name="state_id" required>
