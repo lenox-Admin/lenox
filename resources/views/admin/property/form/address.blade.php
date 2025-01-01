@@ -16,7 +16,7 @@
                 @include('admin.property.include.sidebar')
                 <!-- Main Content -->
                 <div class="col-sm-10">
-                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                    <form action="{{ url()->current() }}" method="POST" id="propertyForm" autocomplete="false">
                         @csrf
                         <input type="hidden" name="nextStep" value="2">
                         <div class="custom-box">
