@@ -25,10 +25,9 @@ $(document).on('ready', function() {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(data) {
+                    $(this).prop('disabled', false);
                     if(data.success) {
                         window.location.href = $this.data('redirect-url');
-                    } else {
-                        $(this).prop('disabled', false);
                     }
                 }
             });
