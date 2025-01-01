@@ -37,7 +37,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="street-number" class="form-label">Street Number *</label>
-                                                <input type="number" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
+                                                <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
                                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                                             </div>
                                         </div>
