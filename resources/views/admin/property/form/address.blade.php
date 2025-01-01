@@ -16,7 +16,7 @@
                 @include('admin.property.include.sidebar')
                 <!-- Main Content -->
                 <div class="col-sm-10">
-                    <form action="{{ url()->current() }}" method="POST" id="propertyForm" autocomplete="false">
+                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                         @csrf
                         <input type="hidden" name="nextStep" value="2">
                         <div class="custom-box">
@@ -36,22 +36,22 @@
                                     <div class="col-sm-6">
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-number-id-1" class="form-label">Street Number *</label>
-                                                <input type="text" class="form-control" id="street-number-id-1" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
+                                                <label for="street-number" class="form-label">Street Number *</label>
+                                                <input type="number" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
                                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-name-id-1" class="form-label">Street Name *</label>
-                                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
+                                                <label for="street-name" class="form-label">Street Name *</label>
+                                                <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
                                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-type-id-1" class="form-label">Street Type *</label>
-                                                <select class="form-control" id="street-type-id-1" name="street_type" required>
+                                                <label for="street-type" class="form-label">Street Type *</label>
+                                                <select class="form-control" id="street-type" name="street_type" required>
                                                     <option value="" disabled selected>Select a Street Type</option>
                                                     @foreach (\App\Constants::STREET_TYPES as $item)
                                                         <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
@@ -62,8 +62,8 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="unit-num-id-1" class="form-label">Unit No</label>
-                                                <input type="text" class="form-control" id="unit-num-id-1" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
+                                                <label for="unit-num" class="form-label">Unit No</label>
+                                                <input type="text" class="form-control" id="unit-num" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -74,18 +74,18 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="zip-id-1" class="form-label">Zip *</label>
-                                                <input type="number" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                <label for="zip" class="form-label">Zip *</label>
+                                                <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                 <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="city-select-id-1" class="form-label">City *</label>
-                                                <select class="form-control" id="city-select-id-1" name="city_id" required>
+                                                <label for="city-select" class="form-label">City *</label>
+                                                <select class="form-control" id="city-select" name="city" required>
                                                     <option value="" disabled selected>Select a City</option>
                                                     @foreach (\App\City::getAllCities() as $item)
-                                                        <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
+                                                        <option value="{{ $item->id }}"  {{ (@$ad->city != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
                                                     @endforeach
                                                 </select>
                                                 <div class="invalid-feedback">Please select a city.</div>
@@ -93,10 +93,10 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="state-select-id-1" class="form-label">State *</label>
-                                                <select class="form-control" id="state-select-id-1" name="state_id" required>
+                                                <label for="state-select" class="form-label">State *</label>
+                                                <select class="form-control" id="state-select" name="state" required>
                                                     <option value="" disabled selected>Select a State</option>
-                                                    <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option>
+                                                    <option value="3965"  {{ (@$ad->state != 3965) ?: 'selected' }}>Rhode Island</option>
                                                 </select>
                                                 <div class="invalid-feedback">Please select a state.</div>
                                             </div>
@@ -196,7 +196,6 @@
         // Populate fields
         $('#street-number').val(getAddressComponent('street_number'));
         $('#street-name').val(getAddressComponent('route'));
-        $('#street-type').val(''); // Street type is not directly provided
         $('#city').val(getAddressComponent('locality'));
         $('#state').val(getAddressComponent('administrative_area_level_1'));
         $('#zip').val(getAddressComponent('postal_code'));
