@@ -82,10 +82,10 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="city-select" class="form-label">City *</label>
-                                                <select class="form-control" id="city-select" name="city" required>
+                                                <select class="form-control" id="city-select" name="city_id" required>
                                                     <option value="" disabled selected>Select a City</option>
                                                     @foreach (\App\City::getAllCities() as $item)
-                                                        <option value="{{ $item->id }}"  {{ (@$ad->city != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
+                                                        <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
                                                     @endforeach
                                                 </select>
                                                 <div class="invalid-feedback">Please select a city.</div>
@@ -94,9 +94,11 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="state-select" class="form-label">State *</label>
-                                                <select class="form-control" id="state-select" name="state" required>
+                                                <select class="form-control" id="state-select" name="state_id" required>
                                                     <option value="" disabled selected>Select a State</option>
-                                                    <option value="3965"  {{ (@$ad->state != 3965) ?: 'selected' }}>Rhode Island</option>
+                                                    {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
+                                                    {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
+                                                    <option value="1" {{ @$ad->state_id == 1 ? 'selected':'' }}>Rhode Island</option>
                                                 </select>
                                                 <div class="invalid-feedback">Please select a state.</div>
                                             </div>
