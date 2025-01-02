@@ -23,9 +23,25 @@ $(document).on('ready', function() {
     // Handle file input change
     $fileInput.on("change", function (e) {
         const files = e.target.files;
-        uploadImages(files);
+        showDragLoader(); // Show the loader when files are dropped
+        uploadImages(files, hideDragLoader); // Pass `hideDragLoader` as a callback to remove the loader
         $fileInput.val(""); // Clear input after handling files
     });
+
+    // Show a loader overlay on the drag-and-drop area
+    const showDragLoader = () => {
+        $('.loader').show();
+        $dragBox.find('.drag-box-inner').addClass('disabled'); // Add a disabled class to prevent interactions
+    };
+
+    // Remove the loader overlay
+    const hideDragLoader = () => {
+        $('.loader').hide();
+        $dragBox.find('.drag-box-inner').removeClass('disabled'); // Remove the disabled class
+    };
+
+    // showDragLoader(); // Show the loader when files are dropped
+
 
     // Drag-and-drop functionality
     $dragBox.on("dragover", function (e) {
@@ -40,12 +56,14 @@ $(document).on('ready', function() {
     $dragBox.on("drop", function (e) {
         e.preventDefault();
         $(this).removeClass("drag-hover");
+
         const files = e.originalEvent.dataTransfer.files;
-        uploadImages(files);
+        showDragLoader(); // Show the loader when files are dropped
+        uploadImages(files, hideDragLoader); // Pass `hideDragLoader` as a callback to remove the loader
     });
 
-    // Function to upload images via AJAX with order
-    const uploadImages = (files) => {
+    // Function to upload images via AJAX
+    const uploadImages = (files, callback) => {
         const formData = new FormData();
 
         // Add each image to FormData along with its order
@@ -55,9 +73,9 @@ $(document).on('ready', function() {
             formData.append("order[]", index); // Append the file's order
         });
 
-        // Make the AJAX call to upload all the images at once
+        // AJAX call to upload images
         $.ajax({
-            url: uploadUrl,  // Replace with your server endpoint
+            url: uploadUrl, // Replace with your server endpoint
             type: 'POST',
             data: formData,
             contentType: false,
@@ -66,7 +84,7 @@ $(document).on('ready', function() {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function (data) {
-                // Assuming the server returns the image details (id, url, etc.)
+                // Append uploaded images to the container
                 $.each(data, function (index, image) {
                     const imgHtml = `
                         <div class="col-sm-3 position-relative mb-5">
@@ -83,6 +101,9 @@ $(document).on('ready', function() {
             },
             error: function (xhr, status, error) {
                 console.error("Upload failed: " + error);
+            },
+            complete: function () {
+                callback(); // Hide loader after AJAX completes
             }
         });
     };
