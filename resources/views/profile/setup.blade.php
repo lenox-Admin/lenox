@@ -7,9 +7,11 @@
             display: flex;
         }
         .select-landlord-owner-box .sub-box {
-            display: flex;
             align-items: center;
             justify-content: center;
+        }
+        label img {
+            width: 150px;
         }
     </style>
 @endsection
@@ -31,34 +33,28 @@
                 <div class="tab row select-user-container">
                     <p class="center-line">I am looking to</p>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="saveuser" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Buy or Lease</h3>
-                                <p class="fw-300">a Property</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="saveuser" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/buy_or_lease.png') }}" />
+                            <h3>Buy or Lease</h3>
+                            <p class="fw-300">a Property</p>
+                        </label>
                     </div>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="seller_select" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Sell or Lease</h3>
-                                <p class="fw-300">a Property</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="seller_select" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/woman_realtor.png') }}" />
+                            <h3>Sell or Lease</h3>
+                            <p class="fw-300">a Property</p>
+                        </label>
                     </div>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="prof" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Advertise</h3>
-                                <p class="fw-300">my business</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="prof" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/business_owner.png') }}" />
+                            <h3>Advertise</h3>
+                            <p class="fw-300">my business</p>
+                        </label>
                     </div>
                 </div>
 
@@ -68,26 +64,22 @@
                     <p class="center-line">I am a</p>
                     <div class="select-landlord-owner-box">
                         <div class="col-sm-6 d-flex">
-                            <div class="sub-box">
-                                <label>
-                                    <input type="radio" name="user_type" value="landlord" class="hidden-radio">
-                                    <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                    <h3 class="fw-500">
-                                        Property Owner <br>
-                                            or <br>
-                                        Landlord
-                                    </h3>
-                                </label>
-                            </div>
+                            <label class="sub-box">
+                                <input type="radio" name="user_type" value="landlord" class="hidden-radio">
+                                <img class="div-shadow" src="{{ asset('assets/img/profile-setup/home_owner.png') }}" />
+                                <h3 class="fw-500">
+                                    Property Owner <br>
+                                        or <br>
+                                    Landlord
+                                </h3>
+                            </label>
                         </div>
                         <div class="col-sm-6 d-flex">
-                            <div class="sub-box">
-                                <label>
-                                    <input type="radio" name="user_type" value="agent" class="hidden-radio">
-                                    <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                    <h3 class="fw-500">Real Estate Agent</h3>
-                                </label>
-                            </div>
+                            <label class="sub-box">
+                                <input type="radio" name="user_type" value="agent" class="hidden-radio">
+                                <img class="div-shadow mb-5" src="{{ asset('assets/img/profile-setup/woman_realtor.png') }}" />
+                                <h3 class="fw-500">Real Estate Agent</h3>
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -175,7 +167,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="website-id" class="form-label">Website *</label>
-                                <input type="text" class="form-control" id="website-id" name="website" placeholder="Enter your website URL" required>
+                                <input type="text" class="form-control url-input" id="website-id" name="website" placeholder="Enter your website URL" required>
                                 <div class="invalid-feedback">Please enter a valid website URL.</div>
                             </div>
                         </div>
@@ -258,7 +250,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="website-id-1" class="form-label">Website</label>
-                                <input type="text" class="form-control" id="website-id-1" name="website" placeholder="Enter your website URL">
+                                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL">
                             </div>
                         </div>
                         <div class="col-sm-12">

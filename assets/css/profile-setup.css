@@ -177,7 +177,7 @@ p span {
     .invalid-feedback {
         display: none;
         position: absolute;
-        left: 20px;
+        left: 6px;
         /* Hide by default */
         color: #dc3545 !important;
         /* Red text color for error messages */

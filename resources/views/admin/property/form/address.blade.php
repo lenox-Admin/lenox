@@ -37,14 +37,14 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="street-number" class="form-label">Street Number *</label>
-                                                <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
+                                                <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}" autocomplete="address-line1">
                                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="street-name" class="form-label">Street Name *</label>
-                                                <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
+                                                <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required autocomplete="address-line2">
                                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                                             </div>
                                         </div>
