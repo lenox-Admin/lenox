@@ -68,14 +68,7 @@ $('.next-btn-click').on('click', function(e) {
 });
 
 function validateCurrentTab($this) {
-    let valid = true;    
-    $this.closest('.tab').find('.url-input').each(function() {        
-        if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {
-            $(this).addClass('is-invalid');
-            $(this).next('.invalid-feedback').show();
-            valid = false;
-        }
-    });    
+    let valid = true;        
     $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {    
         if (!$(this).val()) {
             $(this).addClass('is-invalid');
@@ -84,6 +77,13 @@ function validateCurrentTab($this) {
         } else {
             $(this).removeClass('is-invalid');
             $(this).next('.invalid-feedback').hide();
+        }
+    });
+    $this.closest('.tab').find('.url-input').each(function() {        
+        if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {            
+            $(this).addClass('is-invalid');
+            $(this).next('.invalid-feedback').show();
+            valid = false;
         }
     });
 
