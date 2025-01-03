@@ -1207,7 +1207,11 @@ if (isset($ad->multi_rent10)) {
                                             Floor {{ $ad->floor_no }}
                                         @endif
                     </p>
-                    <p>{{ $ad->new_city }}, {{ $ad->new_state }} {{ $ad->zipcode }}</p>
+                    @php
+                        $cityName = !empty($ad->city->city_name) ? $ad->city->city_name : $ad->new_city;
+                        $stateName = !empty($ad->state->state_name) ? $ad->state->state_name : $ad->new_state;
+                    @endphp
+                    <p>{{ $cityName }}, {{ $stateName }} {{ $ad->zipcode }}</p>
                     @if ($ad->type == 'apartment' or $ad->type == 'condo' or $ad->type == 'single-family' or $ad->type == 'loft')
                     @endif
                 </div>
