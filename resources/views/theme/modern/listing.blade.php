@@ -481,7 +481,7 @@ div.absolute {
                                     <a href="{{ route('single_ad', $ad->slug) }}">
     								    <ul class="bxslider" style="display:none">
                                             @if($ad->media_img->count() != 0)
-                                                @foreach($ad->media_img as $img)
+                                                @foreach($ad->media_img->sortBy('image_order') as $img)
                                                 <div class="img-hover-zoom--point-zoom">
                                                     <li><img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}" width="100%" /></li>
                                                 </div>
