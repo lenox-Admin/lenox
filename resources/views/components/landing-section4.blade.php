@@ -10,7 +10,7 @@
             <div class="col-md-4 mb30 wow fadeInUp" data-wow-delay=".2s">
                 <div class="entry-card ">
                     <a href="https://1-800.lenoxproperty.com/home-buyer-information" class="entry-thumb">
-                        <img src="<?php echo e(asset('assets/img/BuyerInformation.png')); ?>" alt="Buyer Information" class="w-100">
+                        <img src="{{ asset('assets/img/BuyerInformation.png') }}" alt="Buyer Information" class="w-100">
                         <div class="entry-content">
                             <h4 class="entry-title">                            
                                 Buyer Information
@@ -29,7 +29,7 @@
             <div class="col-md-4 mb30 wow fadeInUp" data-wow-delay=".3s">
                 <div class="entry-card">
                     <a href="https://1-800.lenoxproperty.com/home-sale-information" class="entry-thumb">
-                        <img src="<?php echo e(asset('assets/img/SellerInformation.png')); ?>" alt="Seller Information" class="w-100">
+                        <img src="{{ asset('assets/img/SellerInformation.png') }}" alt="Seller Information" class="w-100">
                         <div class="entry-content">
                             <h4 class="entry-title text-capitalize">
                                 Seller Information
@@ -47,7 +47,7 @@
             <div class="col-md-4 mb30 wow fadeInUp" data-wow-delay=".4s">
                 <div class="entry-card">
                     <a href="https://1-800.lenoxproperty.com/landlord-tenant-information" class="entry-thumb">
-                        <img src="<?php echo e(asset('assets/img/LandlordTenantInformation.png')); ?>" alt="Landlord / Tenant Information" class="w-100" />
+                        <img src="{{ asset('assets/img/LandlordTenantInformation.png') }}" alt="Landlord / Tenant Information" class="w-100" />
                         <div class="entry-content">
                             <h4 class="entry-title text-capitalize">
                                 Landlord / Tenant Information
@@ -64,4 +64,4 @@
             </div><!--/.col-->
         </div>
     </div>
-</section><?php /**PATH C:\xampp\htdocs\1-800\resources\views/components/landing-section4.blade.php ENDPATH**/ ?>
+</section>

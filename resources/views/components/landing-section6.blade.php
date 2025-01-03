@@ -32,4 +32,4 @@
             </div>
         </div>
     </div>
-</section> <?php /**PATH C:\xampp\htdocs\1-800\resources\views/components/landing-section6.blade.php ENDPATH**/ ?>
+</section>

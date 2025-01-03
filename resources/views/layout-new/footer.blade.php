@@ -769,7 +769,7 @@
 </script>
 <!-- Conditional page load script -->
 <?php if(request()->segment(1) === 'dashboard'): ?>
-<script src="<?php echo e(asset('assets/plugins/metisMenu/dist/metisMenu.min.js')); ?>"></script>
+<script src="{{ asset('assets/plugins/metisMenu/dist/metisMenu.min.js') }}"></script>
 <script>
     $(function() {
         $('#side-menu').metisMenu();
@@ -781,7 +781,7 @@
         closeButton: true
     };
 </script>
-<?php echo $__env->yieldContent('page-js'); ?> <?php if(get_option('additional_js')): ?> <?php echo get_option('additional_js'); ?>} <?php endif; ?>
+@yield('page-js') @if(get_option('additional_js')) {!! get_option('additional_js') !!} @endif
 <script>
     $(document).on('click', '.ghuranti', function() {
         $('.themeqx-demo-chooser-wrap').toggleClass('open');
@@ -793,7 +793,7 @@
     };
 
     var navbar = document.getElementById("navbar");
-    //var sticky = navbar.offsetTop;
+    var sticky = navbar.offsetTop;
 
     function myFunction() {
         if (window.pageYOffset >= sticky) {
@@ -884,5 +884,3 @@
 </body>
 
 </html>
-
-<?php /**PATH C:\xampp\htdocs\1-800\resources\views/layout-new/footer.blade.php ENDPATH**/ ?>
