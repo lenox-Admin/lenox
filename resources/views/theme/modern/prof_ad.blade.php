@@ -327,7 +327,7 @@ a.button-contact:hover{
             </p>
             </div>
             <p class="details" align="center">
-                <a href="{{ $user->website }}" target="_blank" class="button-contact">Website</a>
+                <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="button-contact">Website</a>
             </p>
         </div>
         <div class="col-md-6">

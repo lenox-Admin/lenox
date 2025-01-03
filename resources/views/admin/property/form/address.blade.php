@@ -27,7 +27,7 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <div class="form-group">
-                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search" readonly>
+                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search">
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
@@ -116,7 +116,7 @@
 @endsection
 
 @section('page-js')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
 <script src="{{ asset('assets/js/property.js') }}"></script>
 <script>
 
@@ -189,7 +189,7 @@
     }
 
     // Update address fields
-    function updateAddressFields(components) {
+    function updateAddressFields(components) {        
         const getAddressComponent = (type) => {
             const component = components.find(c => c.types.includes(type));
             return component ? component.long_name : '';
@@ -198,9 +198,27 @@
         // Populate fields
         $('#street-number').val(getAddressComponent('street_number'));
         $('#street-name').val(getAddressComponent('route'));
-        $('#city').val(getAddressComponent('locality'));
-        $('#state').val(getAddressComponent('administrative_area_level_1'));
+        $('#neighborhood').val(getAddressComponent('neighborhood'));
         $('#zip').val(getAddressComponent('postal_code'));
+        const cityName = getAddressComponent('locality');
+        const stateName = getAddressComponent('administrative_area_level_1');
+        
+        if(cityName) {
+            $('#city-select option').each(function () {                
+                if ($(this).text().trim().toLowerCase() === cityName.trim().toLowerCase()) {
+                    $(this).prop('selected', true); // Select the option
+                    return false; // Break the loop
+                }
+            });
+        }
+        if(stateName) {
+            $('#state-select option').each(function () {
+                if ($(this).text().trim().toLowerCase() === stateName.trim().toLowerCase()) {
+                    $(this).prop('selected', true); // Select the option
+                    return false; // Break the loop
+                }
+            });
+        }
     }
 
     // Initialize the autocomplete on window load

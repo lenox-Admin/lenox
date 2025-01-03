@@ -612,3 +612,13 @@ if (!function_exists('convert24to12BusinessHours')) {
         return false;
     }
 }
+
+if (!function_exists('getWebsiteUrl')) {
+    function getWebsiteUrl($website) {
+        if (!empty($website) && !preg_match('/^https?:\/\//i', $website)) {
+            return "https://{$website}";
+        }
+
+        return $website;
+    }
+}
