@@ -18,25 +18,6 @@
 
     <link rel="stylesheet" href="{{ asset('assets/plugins/toastr/toastr.min.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/plugins/nprogress/nprogress.css') }}">
-
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/jssocials.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/jssocials-theme-flat.css') }}" />
-
-    @if (request()->segment(1) === 'dashboard')
-        <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
-        <link rel="stylesheet" href="{{ asset('assets/plugins/metisMenu/dist/metisMenu.min.css') }}">
-    @endif
-
-    @php
-        $default_style = get_option('default_style');
-    @endphp
-    @if ($default_style == 'default')
-        <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    @else
-        <link rel="stylesheet" href="{{ asset("assets/css/style-{$default_style}.css") }}">
-    @endif
-
     @yield('page-css')
 
     @if (get_option('additional_css'))
@@ -48,7 +29,7 @@
     <script src="{{ asset('assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js') }}"></script>
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.0') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.1') }}" />
 </head>
 
 <body>
@@ -483,7 +464,7 @@
                         </ul>
                     </li>
                 </ul>
-                <ul class="nav navbar-nav navbar-right">
+                {{-- <ul class="nav navbar-nav navbar-right">
                     @if (Auth::check())
                         <li><a href="{{ route('logout') }}">
                                 <p class="nav-header">Logout</p>
@@ -496,6 +477,16 @@
                                 <p class="nav-header">Sign Up</p>
                             </a></li>
                     @endif
+                </ul> --}}
+                <ul class="nav navbar-nav navbar-right logged-in">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="assets/img/icon-profile.svg" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{{ route('logout') }}">
+                                <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
+                            </a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
     </nav>
