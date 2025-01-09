@@ -1456,6 +1456,7 @@ input::placeholder {
 /* dashboard css */
 ul.nav.navbar-nav.navbar-right.logged-in li {
     position: relative;
+    margin: 26px 5px;
 }
 ul.nav.navbar-nav.navbar-right.logged-in li a {
     background: rgba(42, 64, 137, 0.1);
