@@ -69,7 +69,7 @@
                                                         <option value="" disabled selected>Please select water</option>
                                                         @foreach (\App\Constants::WATER as $key => $value)
                                                             @php
-                                                                $isSelected = (!$loop->first && (@$ad->water != $key)) ?: 'selected';
+                                                                $isSelected = (@$ad->water != $key) ?: 'selected';
                                                             @endphp
                                                             <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
                                                         @endforeach
@@ -86,7 +86,7 @@
                                                         <option value="" disabled selected>Please select sewer</option>
                                                         @foreach (\App\Constants::SEWER as $key => $value)
                                                             @php
-                                                                $isSelected = (!$loop->first && (@$ad->sewer != $key)) ?: 'selected';
+                                                                $isSelected = (@$ad->sewer != $key) ?: 'selected';
                                                             @endphp
                                                             <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
                                                         @endforeach

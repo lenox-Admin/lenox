@@ -12,8 +12,9 @@
                 <div class="col-md-12">
                     <div class="form-group">
                         <!-- Cropper Container -->
-                        <div id="profile-cropper-container" class="cropper-container">
+                        <div class="cropper-container">
                             <i class="fa fa-trash delete-icon d-none" aria-hidden="true" id="delete-icon"></i>
+                            <div id="profile-cropper-container"></div>
                         </div>
                         <label class="d-flex" style="justify-content: center">
                             <button class="form-control next-btn select-image-btn">Select image</i></button>
@@ -26,8 +27,9 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <!-- Cropper Container -->
-                        <div id="profile-cropper-container" class="cropper-container">
+                        <div class="cropper-container">
                             <i class="fa fa-trash delete-icon d-none" aria-hidden="true" id="delete-icon"></i>
+                            <div id="profile-cropper-container"></div>
                         </div>
                         <label class="d-flex" style="justify-content: center">
                             <button class="form-control next-btn select-image-btn">Select image</i></button>
@@ -39,8 +41,9 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <!-- Cropper Container -->
-                        <div id="logo-cropper-container" class="cropper-container">
+                        <div class="cropper-container">
                             <i class="fa fa-trash delete-icon d-none" aria-hidden="true" id="delete-logo"></i>
+                            <div id="logo-cropper-container"></div>
                         </div>
                         <label class="d-flex" style="justify-content: center">
                             <button class="form-control next-btn select-image-btn">Select logo</i></button>

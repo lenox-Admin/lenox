@@ -288,7 +288,7 @@ class Constants
             "Loft"          => "Loft",
             "PMC"           => "PMC",
             "Single-Family" => "Single-Family",
-            "Townhouse"     => "Townhouse",
+            // "Townhouse"     => "Townhouse",
         ],
     ];
 

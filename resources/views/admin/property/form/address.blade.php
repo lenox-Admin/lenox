@@ -125,7 +125,7 @@
     function initMap() {
         // Initialize the map
         map = new google.maps.Map(document.getElementById('map'), {
-            center: { lat: 37.7749, lng: -122.4194 }, // Default center (San Francisco)
+            center: { lat: 41.5801, lng:  -71.4774 }, // Default center (San Francisco)
             zoom: 13
         });
 
