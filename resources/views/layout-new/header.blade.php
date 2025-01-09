@@ -464,29 +464,32 @@
                         </ul>
                     </li>
                 </ul>
-                {{-- <ul class="nav navbar-nav navbar-right">
-                    @if (Auth::check())
-                        <li><a href="{{ route('logout') }}">
-                                <p class="nav-header">Logout</p>
-                            </a></li>
-                    @else
-                        <li>
-                            <a href="{{ route('login') }}">Login</a>
-                            </li>
-                        <li><a href="{{ url('') }}/user/create">
-                                <p class="nav-header">Sign Up</p>
-                            </a></li>
-                    @endif
-                </ul> --}}
-                <ul class="nav navbar-nav navbar-right logged-in">
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="assets/img/icon-profile.svg" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
-                        <ul class="dropdown-menu">
+                @if (Auth::check())                    
+                    <ul class="nav navbar-nav navbar-right logged-in">
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="assets/img/icon-profile.svg" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="{{ route('logout') }}">
+                                    <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
+                                </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                @else
+                    <ul class="nav navbar-nav navbar-right">
+                        @if (Auth::check())
                             <li><a href="{{ route('logout') }}">
-                                <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
-                            </a></li>
-                        </ul>
-                    </li>
-                </ul>
+                                    <p class="nav-header">Logout</p>
+                                </a></li>
+                        @else
+                            <li>
+                                <a href="{{ route('login') }}">Login</a>
+                                </li>
+                            <li><a href="{{ url('') }}/user/create">
+                                    <p class="nav-header">Sign Up</p>
+                                </a></li>
+                        @endif
+                    </ul>
+                @endif
             </div>
     </nav>
