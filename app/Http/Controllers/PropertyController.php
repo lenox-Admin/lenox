@@ -136,7 +136,6 @@ class PropertyController extends Controller
                     'owner_inc',
                     "space_available",
                     "building_size",
-                    "year_built",
                     "lease_type",
                     "total_units"
                 ];
@@ -243,6 +242,7 @@ class PropertyController extends Controller
                     "comm_use",
                     "location",
                     "building_class",
+                    'year_built',
                 ], array_keys(\App\Constants::AMENITIES));
                 break;
         }

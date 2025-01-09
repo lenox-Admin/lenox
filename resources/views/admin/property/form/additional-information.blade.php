@@ -46,6 +46,16 @@
                                                     placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
                                             </div>
                                         </div>
+                                        @if (@$ad->sale_type != 'land_sale')
+                                            <div class="col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="year_built">Year Built *</label>
+                                                    <input type="number" class="form-control" name="year_built" id="year_built" 
+                                                        placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
+                                                    <div class="invalid-feedback">Please enter year built.</div>
+                                                </div>
+                                            </div>
+                                        @endif
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label for="assessment">Assessment *</label>
