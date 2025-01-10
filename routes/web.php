@@ -220,6 +220,7 @@ Route::resource('user', 'UserController');
 //Dashboard Route
 Route::group(['prefix'=>'new-dashboard'], function(){
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
+    Route::get('/favorite/properties', ['as'=>'new-dashboard.favorite.properties', 'uses' => 'NewDashboardController@favoriteProperties']);
 });
 
 //Dashboard Route
