@@ -933,9 +933,10 @@ main {
 }
 
 .inner-top-banner .box {
-    margin: 109px 0 0;
+    margin: 16% 0 0;
     background: #000000D9;
-    padding: 40px 40px 70px 40px;
+    padding: 25px 40px 60px 35px;
+    max-width: 630px;
 }
 
 .inner-top-banner .box h2 {
@@ -949,9 +950,14 @@ main {
 
 .inner-top-banner .box p {
     color: #fff;
-    font-size: 32px;
-    line-height: 43px;
+    font-size: 30px;
+    line-height: 42px;
     font-weight: 500;
+}
+
+.inner-top-banner .box p span {
+    font-size: 34px;
+    line-height: 42px;
 }
 
 /* innerpage */
@@ -975,6 +981,11 @@ main {
     line-height: 51px;
     font-weight: 500;
     padding: 0;
+}
+
+.innerpage section p span {
+    font-size: 35px;
+    line-height: 51px;
 }
 
 .multiple-properties-section .row {
@@ -1103,6 +1114,11 @@ section.footer-banner-section img {
 
     .innerpage section p {
         font-size: 28px;
+        line-height: 40px;
+    }
+
+    .innerpage section p span {
+        font-size: 30px;
         line-height: 40px;
     }
 
@@ -1612,6 +1628,11 @@ section.footer-banner-section img {
 
     .inner-top-banner .box p, .innerpage section p {
         font-size: 24px;
+        line-height: 34px;
+    }
+
+    .inner-top-banner .box p span, .innerpage section p span {
+        font-size: 27px;
         line-height: 34px;
     }
 

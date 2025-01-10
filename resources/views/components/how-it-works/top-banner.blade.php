@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12 col-xs-12">
             <div class="box">
                 <h2>How it Works</h2>
-                <p>1-800RealEstate.com empowers people with knowledge so that they can choose the best path for them to
+                <p>1-800<span class="blue-text font-gendy">Real</span><span class="font-gendy">Estate</span>.com empowers people with knowledge so that they can choose the best path for them to
                     buy, sell or lease real property</p>
             </div>
         </div>

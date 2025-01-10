@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12 col-xs-12 left">
                 <h2>Multiple Properties</h2>
-                <p>Real estate agents or property owners can post their residential or commercial properties on 1-800RealEstate for FREE. We strongly encourage the use of video and want our users to create their ads and individual page to grow your own individual business.</p>
+                <p>Real estate agents or property owners can post their residential or commercial properties on 1-800<span class="blue-text font-gendy">Real</span><span class="font-gendy">Estate</span>.com for FREE. We strongly encourage the use of video and want our users to create their ads and individual page to grow your own individual business.</p>
             </div>
             <div class="col-md-6 col-sm-12 col-xs-12 right">
                 <div class="property-slider">
