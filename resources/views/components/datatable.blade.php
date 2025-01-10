@@ -18,7 +18,7 @@
                             <tr>
                                 <td>
                                     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                        <img src="{{ media_url($ad->feature_img) }}" class="thumb-listing-table" alt="">
+                                        <img src="{{ media_url($ad->feature_img) }}" class="thumb-listing-table w-100" alt="">
                                     </a>
                                 </td>
                                 <td>
