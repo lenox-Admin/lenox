@@ -6,7 +6,7 @@
                         class="font-gendy">Estate</span></h2>
                 <h3>A straightforward Real Estate buying and selling platform with uncompromising consumer focus.</h3>
                 <div class="button">
-                    <a href="{{ url('') }}/how-it-works">How it Works</a>
+                    <a href="{{ url('/how-it-works')}}">How it Works</a>
                 </div>
             </div>
             <div class="col-md-7 col-sm-12 col-xs-12 right">
