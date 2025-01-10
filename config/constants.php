@@ -4,7 +4,7 @@ namespace App;
 
 class Constants
 {
-        // Property Types
+    // Property Types
     const CITIES = [
         "Barrington",
         "Bristol",
@@ -41,7 +41,7 @@ class Constants
         "Woonsocket"
     ];
 
-        // Street Types
+    // Street Types
     const STREET_TYPES = [
         "Avenue",
         "Beach",
@@ -216,19 +216,8 @@ class Constants
         'woodstove'  => 'Wood Stove'
     ];
 
-    const CONDO_STYLE = [
-        'Below Ground Unit' => 'Below Ground Unit',
-        'Co-Op'             => 'Co-Op',
-        'Dock'              => 'Dock',
-        'High Rise'         => 'High Rise',
-        'Loft'              => 'Loft',
-        'One Level'         => 'One Level',
-        'Other'             => 'Other',
-        'Slip'              => 'Slip',
-        'Town House'        => 'Town House'
-    ];
-
-    const SINGLE_PROPERTY_STYLE = [
+   const PROPERTY_STYLE = [
+        "Single-Family" => [
             "Bungalow"               => "Bungalow",
             "Cape Cod"               => "Cape Cod",
             "Colonial"               => "Colonial",
@@ -246,6 +235,61 @@ class Constants
             "Tri-level"              => "Tri-level",
             "Tudor"                  => "Tudor",
             "Victorian"              => "Victorian",
+        ],
+        "Condo" => [
+            'Below Ground Unit' => 'Below Ground Unit',
+            'Co-Op'             => 'Co-Op',
+            'Dock'              => 'Dock',
+            'High Rise'         => 'High Rise',
+            'Loft'              => 'Loft',
+            'One Level'         => 'One Level',
+            'Other'             => 'Other',
+            'Slip'              => 'Slip',
+            'Town House'        => 'Town House'
+        ]
+    ];
+
+    const PROPERTY_TYPE = [
+        "Multi-Family" => [
+            "Apartment"  => "Apartment" ,
+            "Other"  => "Other" ,
+            "Side/Side" => "Side/Side",
+            "Up/Down" => "Up/Down",
+        ],
+        "land_sale" => [
+            "Residential" => "Residential",
+            "Commercial"  => "Commercial",
+        ],
+        "Commercial_Rental" => [
+            "Commercial" => "Commercial",
+            "Flex"       => "Flex",
+            "Industrial" => "Industrial",
+            "Medical"    => "Medical",
+            "Office"     => "Office",
+            "Other"      => "Other",
+            "Restaurant" => "Restaurant",
+            "Retail"     => "Retail",
+            "Storefront" => "Storefront",
+            "Warehouse"  => "Warehouse",
+        ],
+        "Commercial_Sale" => [
+            "Office"       => "Office",
+            "Retail"       => "Retail",
+            "Multi-Family" => "Multi-Family",
+            "Industrial"   => "Industrial",
+            "Health"       => "Health",
+            "Hotel"        => "Hotel",
+            "Special"      => "Special",
+            "Mixed Use"    => "Mixed Use",
+        ],
+        "Rental" => [
+            "Apartment"     => "Apartment",
+            "Condo"         => "Condo",
+            "Loft"          => "Loft",
+            "PMC"           => "PMC",
+            "Single-Family" => "Single-Family",
+            // "Townhouse"     => "Townhouse",
+        ],
     ];
 
     const WATER = [
@@ -294,4 +338,144 @@ class Constants
         'multi-family' =>  'Multi-Family',
     ];
 
+    const UTILITIES = [
+        "No Utilities Included"      => "No Utilities Included",
+        "Heat Included"              => "Heat Included",
+        "Electricity Included"       => "Electricity Included",
+        "Heat and Electric Included" => "Heat and Electric Included",
+        "See Description"            => "See Description"
+    ];
+
+    const LAND_UTILITIES = [
+        'electric_lu'  => 'Electric',
+        'gas_lu'       => 'Gas',
+        'muniwater_lu' => 'Muni Water',
+        'none_lu'      => 'None',
+        'sewer_lu'     => 'Sewer',
+    ];
+
+    const LAUNDRY = [
+        "No Laundry"             => "No Laundry",
+        "Laundry on Site"        => "Laundry on Site",
+        "Laundry in Unit"        => "Laundry in Unit",
+        "Washer / Dryer Hookups" => "Washer / Dryer Hookups",
+    ];
+
+    const PARKING = [
+        "No Parking"         => "No Parking",
+        "Off Street Parking" => "Off Street Parking",
+        "Garage Parking"     => "Garage Parking"
+    ];
+
+    const AMENITIES = [
+        'hfloors'         => 'Hardwood Floors',
+        'carpet'          => 'Carpeted Floors',
+        'tile'            => 'Tile Flooring',
+        'stainless'       => 'Stainless Steel Appliances',
+        'granite'         => 'Granite Countertops',
+        'central'         => 'Central Air Conditioning',
+        'furnishedapt'    => 'Furnished Apartment',
+        'basementstorage' => 'Basement Storage',
+        'fireplace'       => 'Fireplace',
+        'yard'            => 'Yard',
+        'ceiling'         => 'Ceiling Fan',
+        'gourmet'         => 'Gourmet Kitchen',
+    ];
+
+    const CATS = [
+        "Cats Allowed"     => "Cats Allowed",
+        "Cats NOT Allowed" => "Cats NOT Allowed"
+    ];
+
+    const DOGS = [
+        "Dogs Allowed"     => "Dogs Allowed",
+        "Dogs NOT Allowed" => "Dogs NOT Allowed"
+    ];
+
+    const PROPERTYZONING = [
+        'Condominium' => 'Condominium',
+        'Multi-Family' => 'Multi-Family',
+        'Residential' => 'Residential',
+    ];
+
+    const LAND_STATUS = [
+        'approval' => 'Approval(s) Needed',
+        'Finished Lot' => 'Finished Lot',
+        'Other' => 'Other',
+        'Raw Land' => 'Raw Land',
+        'Rough Grade' => 'Rough Grade',
+    ];
+    
+    const ROAD_OPTIONS = [
+        'Black Tar' => 'Black Tar',
+        'Blacktop' => 'Blacktop',
+        'Concrete' => 'Concrete',
+        'Dirt' => 'Dirt',
+        'Gravel' => 'Gravel',
+        'High Traffic' => 'High Traffic',
+        'Municipal' => 'Municipal',
+        'None' => 'None',
+        'Oil' => 'Oil',
+        'Paper' => 'Paper',
+        'Private' => 'Private',
+        'Sidewalks' => 'Sidewalks',
+        'State' => 'State',
+        'St Lites' => 'St Lites',
+        'Tar & Chip' => 'Tar & Chip',
+        'Unimproved' => 'Unimproved',
+    ];
+
+    const TOPOGRAPHY = [
+        'Level' => 'Level',
+        'Lowland' => 'Lowland',
+        'Open' => 'Open',
+        'Rocky' => 'Rocky',
+        'Rolling' => 'Rolling',
+        'Wetlands' => 'Wetlands',
+        'Wooded' => 'Wooded',
+    ];
+    
+    const LEASE_TYPE = [
+        'Full Service' => 'Full Service',
+        'Industrial Gross' => 'Industrial Gross',
+        'NNN' => 'NNN',
+        'Modified Gross' => 'Modified Gross',
+        'Modified Net' => 'Modified Net',
+        'Other' => 'Other',
+    ];  
+
+    const COMMERCIAL_SALE_SUB_TYPE = [
+        "Office Condo"                             => "Office Condo",
+        "Office Building"                          => "Office Building",
+        "Office Medical office"                    => "Office Medical office",
+        "Industrial Flex Space"                    => "Industrial Flex Space",
+        "Industrial Manufacturing"                 => "Industrial Manufacturing",
+        "Industrial Warehouse"                     => "Industrial Warehouse",
+        "Industrial Storage Facility"              => "Industrial Storage Facility",
+        "Industrial R&D"                           => "Industrial R&D",
+        "Industrial Office Showroom"               => "Industrial Office Showroom",
+        "Retail Condo"                             => "Retail Condo",
+        "Retail Strip Center"                      => "Retail Strip Center",
+        "Retail Restaurant"                        => "Retail Restaurant",
+        "Retail Mall"                              => "Retail Mall",
+        "Retail Free Standing Building"            => "Retail Free Standing Building",
+        "Retail Service/ Gas Station"              => "Retail Service/ Gas Station",
+        "Retail Special Use"                       => "Retail Special Use",
+        "Retail Auto"                              => "Retail Auto",
+        "Health Care Hospital"                     => "Health Care Hospital",
+        "Health Care Assisted Living Center"       => "Health Care Assisted Living Center",
+        "Health Care Nursing Home"                 => "Health Care Nursing Home",
+        "Special Purpose Religious Facility"       => "Special Purpose Religious Facility",
+        "Special Purpose Marina"                   => "Special Purpose Marina",
+        "Special Purpose Golf Course"              => "Special Purpose Golf Course",
+        "Special Purpose Theater"                  => "Special Purpose Theater",
+        "Special Purpose Theme or activity center" => "Special Purpose Theme or activity center",
+        "Special Purpose"                          => "Special Purpose",
+        "Hotel Motel Bed and Breakfast"            => "Hotel Motel Bed and Breakfast",
+        "Hotel/Motel Full Service"                 => "Hotel/Motel Full Service",
+        "Hotel/Motel Limited Service"              => "Hotel/Motel Limited Service",
+        "Multi Family Garden Low Rise"             => "Multi Family Garden Low Rise",
+        "Multi Family Mid/ High Rise"              => "Multi Family Mid/ High Rise",
+        "Multi Family Mobile Home"                 => "Multi Family Mobile Home"
+    ];
 }

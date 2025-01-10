@@ -1,45 +1,6 @@
 <!-- Left Sidebar -->
 @php
-    $stepsArray = [
-        'address',
-        'property-type',
-        'basic-info'
-    ];
-    switch (@$ad->type) {
-        case 'multi-family':
-            $newArray = [
-                'property-details',
-                'unit-details',
-                'ameneties',
-                'interior-details',
-                'media' ,
-                'additional-information',
-                'success'
-            ];
-            break;
-        case 'condo':
-            $newArray = [
-                'condo-details',
-                'ameneties',
-                'interior-details',
-                'media' ,
-                'additional-information',
-                'success'
-            ];
-            break;
-        
-        default:
-            $newArray = [
-                'property-details',
-                'ameneties' ,
-                'interior-details',
-                'media' ,
-                'additional-information',
-                'success'
-            ];
-            break;
-    }
-    $stepsArray = array_merge($stepsArray, $newArray);
+    $stepsArray =  array_keys(getAddPropertySteps(@$ad));
     $currentIndex = (in_array(request()->step, $stepsArray)) ? array_search(request()->step, $stepsArray) : 0;
 @endphp
 <div class="row">
@@ -53,9 +14,15 @@
         @else
             <div class="btn-container justify-content-end">
         @endif
+        @if (count($stepsArray) == $currentIndex+1)
+            <div class="form-group">
+                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', 'success') }}">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        @else
             <div class="form-group">
                 <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', $stepsArray[$currentIndex+1]) }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </div>
+        @endif
         </div>
     </div>
 </div>

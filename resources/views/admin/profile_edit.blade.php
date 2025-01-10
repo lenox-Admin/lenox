@@ -532,7 +532,7 @@
                                         @foreach($agent_images->sortBy('image_order') as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -719,7 +719,7 @@
                                         @foreach($agent_images1 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -780,7 +780,7 @@
                                         @foreach($agent_images2 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -841,7 +841,7 @@
                                         @foreach($agent_images3 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -902,7 +902,7 @@
                                         @foreach($agent_images4 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -963,7 +963,7 @@
                                         @foreach($agent_images5 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>
@@ -1024,7 +1024,7 @@
                                         @foreach($agent_images6 as $image)
                                         <div class="creating-ads-img-wrap">
                                     <li id="image_li_{{ $image->id }}" class="ui-sortable-handle mr-2 mt-2">
-                                        <div><a href="javascript:void(0);" class="img-link"><img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
+                                        <div><a href="javascript:void(0);" class="img-link"><img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="200"></a>
                                             <div class="img-action-wrap" id="{{ $image->id }}">
                                                 <a href="javascript:;" class="imgDeleteBtn"><i class="fa fa-trash-o"></i> </a>
                                             </div>

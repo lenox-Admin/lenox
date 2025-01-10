@@ -1,7 +1,19 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <style>
+        .select-landlord-owner-box {
+            display: flex;
+        }
+        .select-landlord-owner-box .sub-box {
+            align-items: center;
+            justify-content: center;
+        }
+        label img {
+            width: 150px;
+        }
+    </style>
 @endsection
 
 @section('main')
@@ -21,34 +33,28 @@
                 <div class="tab row select-user-container">
                     <p class="center-line">I am looking to</p>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="saveuser" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Buy/Lease</h3>
-                                <p class="fw-300">a Property</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="saveuser" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/buy_or_lease.png') }}" />
+                            <h3>Buy or Lease</h3>
+                            <p class="fw-300">a Property</p>
+                        </label>
                     </div>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="seller_select" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Sell/Lease</h3>
-                                <p class="fw-300">a Property</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="seller_select" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/woman_realtor.png') }}" />
+                            <h3>Sell or Lease</h3>
+                            <p class="fw-300">a Property</p>
+                        </label>
                     </div>
                     <div class="col-sm-4">
-                        <div class="sub-box">
-                            <label>
-                                <input type="radio" name="user_type" value="prof" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3>Advertise</h3>
-                                <p class="fw-300">my business</p>
-                            </label>
-                        </div>
+                        <label class="sub-box">
+                            <input type="radio" name="user_type" value="prof" class="hidden-radio">
+                            <img class="div-shadow" src="{{ asset('assets/img/profile-setup/business_owner.png') }}" />
+                            <h3>Advertise</h3>
+                            <p class="fw-300">my business</p>
+                        </label>
                     </div>
                 </div>
 
@@ -56,20 +62,22 @@
                 <div class="tab row select-user-container">
                     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
                     <p class="center-line">I am a</p>
-                    <div class="col-sm-6">
-                        <div class="sub-box">
-                            <label>
+                    <div class="select-landlord-owner-box">
+                        <div class="col-sm-6 d-flex">
+                            <label class="sub-box">
                                 <input type="radio" name="user_type" value="landlord" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
-                                <h3 class="fw-500">Landlord/Owner</h3>
+                                <img class="div-shadow" src="{{ asset('assets/img/profile-setup/home_owner.png') }}" />
+                                <h3 class="fw-500">
+                                    Property Owner <br>
+                                        or <br>
+                                    Landlord
+                                </h3>
                             </label>
                         </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="sub-box">
-                            <label>
+                        <div class="col-sm-6 d-flex">
+                            <label class="sub-box">
                                 <input type="radio" name="user_type" value="agent" class="hidden-radio">
-                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                <img class="div-shadow mb-5" src="{{ asset('assets/img/profile-setup/woman_realtor.png') }}" />
                                 <h3 class="fw-500">Real Estate Agent</h3>
                             </label>
                         </div>
@@ -152,14 +160,14 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="office-phone-id" class="form-label">Office Phone *</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id" name="office" placeholder="ex: (555) 555-1234" required>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="website-id" class="form-label">Website *</label>
-                                <input type="text" class="form-control" id="website-id" name="website" placeholder="Enter your website URL" required>
+                                <input type="text" class="form-control url-input" id="website-id" name="website" placeholder="Enter your website URL" required>
                                 <div class="invalid-feedback">Please enter a valid website URL.</div>
                             </div>
                         </div>
@@ -235,14 +243,14 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="office-phone-id-1" class="form-label">Phone No.</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-1" name="mobile" placeholder="ex: (555) 555-1234">
+                                <label for="office-phone-id-1" class="form-label">Secondary No.</label>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="website-id-1" class="form-label">Website</label>
-                                <input type="text" class="form-control" id="website-id-1" name="website" placeholder="Enter your website URL">
+                                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL">
                             </div>
                         </div>
                         <div class="col-sm-12">
@@ -374,7 +382,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="office-phone-id-2" class="form-label">Office Phone *</label>
-                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234" required>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234" required>
                                 <div class="invalid-feedback">Please enter a valid phone number.</div>
                             </div>
                         </div>
@@ -401,7 +409,7 @@
                         <div class="col-sm-12">
                             <div class="form-group">
                                 <label for="title-input-id" class="form-label">Title</label>
-                                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title">
+                                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title ex. Owner, Property Manager, Friend of the owner">
                             </div>
                         </div>
                         <div class="col-sm-12">
@@ -469,16 +477,37 @@
 
 @section('page-js')
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
-<script src="{{ asset('assets/js/profile-setup.js') }}"></script>
+<script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
 <script>
     // Replace the <textarea id="editor1"> with a CKEditor
     // instance, using default configuration.
     CKEDITOR.replace( 'description-textarea' );
 
+    function formatPhoneNumber(input) {
+        // Remove all non-numeric characters
+        let value = input.value.replace(/\D/g, '');
+        
+        // Apply the phone number format (###-###-####)
+        if (value.length <= 3) {
+            input.value = value;
+        } else if (value.length <= 6) {
+            input.value = value.slice(0, 3) + '-' + value.slice(3);
+        } else {
+            input.value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6, 10);
+        }
+    }
+    // Add event listener to all elements with the input-phone class
+    $(document).on('input', '.input-phone', function () {
+        formatPhoneNumber(this);
+    });
     $('#submit-btn').on('click', function (e) {
         e.preventDefault(); // Prevent the default form submission behavior
         // Update CKEditor instances
         if(validateCurrentTab($(this))) {
+            $('.input-phone').each(function () {
+                $(this).val($(this).val().replace(/-/g, ''));
+            });
+
             for (instance in CKEDITOR.instances) {
                 CKEDITOR.instances[instance].updateElement();
             }
@@ -492,8 +521,12 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (data) {
-                    $('#mainContainer').html(data);
-                    document.body.scrollTop = document.documentElement.scrollTop = 0;
+                    if ($('input[name="user_type"]:checked').val() === "saveuser") {
+                        window.location.href = "{{ route('dashboard') }}";
+                    } else {
+                        $('#mainContainer').html(data);
+                        document.body.scrollTop = document.documentElement.scrollTop = 0;
+                    }
                 }
             });
         }

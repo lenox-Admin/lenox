@@ -71,7 +71,7 @@ input[type='file'] {
 
 }
 
-.image-container {
+.file-input-container {
     border-radius: 10px;
     border: 1px solid #1c3880;
     height: 4.5rem;
@@ -80,6 +80,23 @@ input[type='file'] {
     justify-content: flex-start; /* Aligns button to the left */
     padding: 4px 4px; /* Optional padding to give space from the border */
     position: relative;
+    .file-name {
+        margin-left: 10px;
+        font-style: italic;
+        color: #555;
+        white-space: nowrap;
+        min-width: 0;
+        max-width: calc(100% - 220px);
+        overflow: hidden;
+        display: block;
+        text-overflow: ellipsis;
+    }
+    .remove-file-icon {
+        color: #a50909;
+        margin-left: 10px;
+        font-size: 16px;
+        display: inline-block;
+    }
 }
 
 .choose-image-btn, .choose-pdf-btn {
@@ -127,7 +144,8 @@ input[type='file'] {
     }
 
     hr{
-        width: 95%;
+        width: 100%;
+        margin-top: 25px;
     }
 }
 
@@ -137,7 +155,7 @@ input[type='file'] {
 }
 
 .add-later-btn{
-    margin-bottom: 80px !important;
+    margin-bottom: 10rem;
 }
 
 .card-checkbox {
@@ -229,7 +247,6 @@ input[type='file'] {
 .day-hours{
     margin-top: 5px;
     margin-bottom: 5px;
-    display: none;
 }
 
 .hours-selector label {
@@ -254,3 +271,36 @@ input[type='file'] {
     margin-bottom: 5px;
 }
 
+.img-container{
+    img {
+        width: 100%;
+        object-fit: contain;
+        max-height: 150px;
+        max-width: 350px;
+        border-radius: 13px;
+    }
+    .delete-icon, .delete-icon-uploaded  {
+        position: absolute;
+        height: 32px;
+        width: 32px;
+        color: #2a4089;
+        background: rgb(255, 255, 255, .6);
+        font-size: 20px;
+        border-radius: 50%;
+        padding: 5px;
+        cursor: pointer;
+        display: flex;
+        border: 1px solid rgb(42 64 137 / 30%);
+    }
+    .col-sm-4 {
+        overflow: hidden;
+    }
+    .image-wrap{
+        display: flex;
+        justify-content: center;
+        background: #1c38801a;
+        height: 100px;
+        border-radius: 10px;
+        position: relative;
+    }
+}

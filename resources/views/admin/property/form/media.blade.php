@@ -1,10 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
-
 @endsection
 
 @section('main')
@@ -29,14 +28,17 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <div class="drag-box">
-                                            <p>Drag & Drop here to upload images
-                                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                                            </p>
-                                            <div class="d-flex justify-content-center mt-6">
-                                                <div class="form-group mb-0">
-                                                    <button class="form-control next-btn select-image-btn">Browse</i></button>
-                                                        <input type="file" name="property_images" id="profile-upload" class="hidden-file-input" accept="image/*"
-                                                            style="display: none;" multiple>
+                                            <span class="loader" style="display: none;"></span>
+                                            <div class="drag-box-inner">
+                                                <p>Drag & Drop here to upload images
+                                                    {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                                </p>
+                                                <div class="d-flex justify-content-center mt-6">
+                                                    <div class="form-group mb-0">
+                                                        <button class="form-control next-btn select-image-btn">Browse</i></button>
+                                                            <input type="file" name="property_images" id="profile-upload" class="hidden-file-input" accept="image/*"
+                                                                style="display: none;" multiple>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

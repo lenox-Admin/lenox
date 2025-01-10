@@ -205,7 +205,7 @@ body {
     <div class="overlay-content">
 	    <div class="fotorama" data-width="100%" data-height="100%">
         @foreach($agent_images as $img)
-        	<img src="http://1-800.lenoxproperty.com/files/{{ $img->media_name }}" alt="Professional Photo">
+        	<img src="{{ url('') }}/files/{{ $img->media_name }}" alt="Professional Photo">
         @endforeach
         </div>
   </div>
@@ -217,9 +217,9 @@ body {
         <div class="col-md-3">
             <div align="center">
             @if($user->photo)
-            <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" class="circular-logo" />
+            <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" class="circular-logo" />
             @else
-            <img src="http://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%" height="100%" />
+            <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
             @endif
             <br />
             @if($user->name)
@@ -303,7 +303,7 @@ body {
             </div>
 			@endif
             <br />
-            <p align="center">@if($user->agent_logo) <img src="http://1-800.lenoxproperty.com/uploads/avatar/{{ $user->agent_logo }}" height="40%" width="40%" /></a> @else <img src="http://1-800.lenoxproperty.com/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
+            <p align="center">@if($user->agent_logo) <img src="{{ url('') }}/uploads/avatar/{{ $user->agent_logo }}" height="40%" width="40%" /></a> @else <img src="{{ url('') }}/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%" width="40%" />
                                                                                         	@endif</p>
             </div>
         </div>
@@ -381,7 +381,7 @@ body {
                     @foreach($agent_images1 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">
@@ -406,7 +406,7 @@ body {
                     @foreach($agent_images2 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">
@@ -431,7 +431,7 @@ body {
                     @foreach($agent_images3 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">
@@ -461,7 +461,7 @@ body {
                     @foreach($agent_images4 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">
@@ -486,7 +486,7 @@ body {
                     @foreach($agent_images5 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">
@@ -511,7 +511,7 @@ body {
                     @foreach($agent_images6 as $image)
                     @if(!empty($image))
                     <div class="creating-ads-img-wrap">
-                        <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
+                        <img src="{{ url('') }}/files/{{ $image->media_name }}"  alt="" class="img-thumbnail" width="100%"></a>
                     </div>
                     @else
                     <div class="creating-ads-img-wrap">

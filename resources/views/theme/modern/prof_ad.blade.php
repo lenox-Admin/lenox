@@ -223,7 +223,7 @@ a.button-contact:hover{
     <div class="overlay-content">
 	    <div class="fotorama" data-width="100%" data-height="100%">
         @foreach($agent_images->sortBy('image_order') as $img)
-        	<img src="https://1-800.lenoxproperty.com/files/{{ $img->media_name }}" alt="Professional Photo">
+        	<img src="{{ url('') }}/files/{{ $img->media_name }}" alt="Professional Photo">
         @endforeach
         </div>
   </div>
@@ -235,9 +235,9 @@ a.button-contact:hover{
         <div class="col-md-3">
             <div align="center">
             @if($user->photo)
-            <img src="https://1-800.lenoxproperty.com/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
+            <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
             @else
-            <img src="https://1-800.lenoxproperty.com/assets/img/default-new.png" width="100%" height="100%" />
+            <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
             @endif
             <p>&nbsp;</p>
             @if($user->name)
@@ -327,7 +327,7 @@ a.button-contact:hover{
             </p>
             </div>
             <p class="details" align="center">
-                <a href="{{ $user->website }}" target="_blank" class="button-contact">Website</a>
+                <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="button-contact">Website</a>
             </p>
         </div>
         <div class="col-md-6">
@@ -412,17 +412,35 @@ a.button-contact:hover{
                     @if($user->checks)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/checks.png" width="60px" /> @endif 
                     </p>
                     @if($user->twitter or $user->facebook or $user->instagram)
-                            @if($user->twitter)
-                                <a href="{{ $user->twitter }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/twitter.png" width="40px" /></a>
-                            @endif
-                            @if($user->facebook)
-                                <a href="{{ $user->facebook }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/facebook.png" width="40px" /></a>
-                            @endif
-                            @if($user->instagram)
-                                <a href="{{ $user->instagram }}" target="_blank"><img src="http://1-800.lenoxproperty.com/assets/images/instagram.png" width="40px" /></a>
-                            @endif
+                        @if($user->twitter)
+                            <a href="{{ $user->twitter }}" target="_blank"><img src="{{ url('') }}/assets/images/twitter.png" width="35px" /></a>
                         @endif
-                <p><b>Mon:</b> {{ $user->mh }}, <b>Tues:</b> {{ $user->th }}, <b>Wed:</b> {{ $user->wh }}, <b>Thurs:</b> {{ $user->rh }}, <b>Fri:</b> {{ $user->fh }}, <b>Sat:</b> {{ $user->sh }}, <b>Sun:</b> {{ $user->uh }}</p>
+                        @if($user->facebook)
+                            <a href="{{ $user->facebook }}" target="_blank"><img src="{{ url('') }}/assets/images/facebook.png" width="40px" /></a>
+                        @endif
+                        @if($user->instagram)
+                            <a href="{{ $user->instagram }}" target="_blank"><img src="{{ url('') }}/assets/images/instagram.png" width="40px" /></a>
+                        @endif
+                    @endif
+                    @if($user->pintrest or $user->linkedin or $user->tiktok)
+                        @if($user->linkedin)
+                            <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ url('') }}/assets/images/linkedin.png" width="30px" class="ml-2"/></a>
+                        @endif
+                        @if($user->pintrest)
+                            <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ url('') }}/assets/images/pintrest.png" width="30px" class="ml-2"/></a>
+                        @endif
+                        @if($user->tiktok)
+                            <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" class="ml-2"/></a>
+                        @endif
+                    @endif
+                <p>
+                <b>Mon:</b> {{ convert24to12BusinessHours($user->mh) }},
+                <b>Tues:</b> {{ convert24to12BusinessHours($user->th) }},
+                <b>Wed:</b> {{ convert24to12BusinessHours($user->wh) }},
+                <b>Thurs:</b> {{ convert24to12BusinessHours($user->rh) }},
+                <b>Fri:</b> {{ convert24to12BusinessHours($user->fh) }},
+                <b>Sat:</b> {{ convert24to12BusinessHours($user->sh) }},
+                <b>Sun:</b> {{ convert24to12BusinessHours($user->uh) }}</p>
         </div>
     </div>
 </div>
@@ -434,7 +452,7 @@ a.button-contact:hover{
             @foreach($agent_images->sortBy('image_order') as $image)
             @if($loop->index > 2) @break @endif
             <div class="col-md-4 col-sm-6 col-xs-12">
-                <img src="https://1-800.lenoxproperty.com/files/{{ $image->media_name }}" width="auto" height="200px" />
+                <img src="{{ url('') }}/files/{{ $image->media_name }}" width="auto" height="200px" />
             </div>
             @endforeach
 			<div class="centered">

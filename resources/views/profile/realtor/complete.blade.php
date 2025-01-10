@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -68,9 +68,9 @@
                                     <div class="form-group">
                                         <div class="header-row">
                                             <h4 class="left-text">Property 1</h4>
-                                            <h4 class="right-text remove-property-btn d-none">
+                                            <div class="right-text remove-property-btn d-none">
                                                 <i class="fa fa-trash" aria-hidden="true"></i>
-                                            </h4>
+                                            </div>
                                         </div>
                                         <label for="address-input-1" class="form-label">Address</label>
                                         <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Enter address">
@@ -89,26 +89,31 @@
                                         </div>
                                         <div class="form-group mt-4 mb-0 d-flex">
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Buyer" checked> Buyer</label>
+                                                <label><input type="radio" name="property[0][representation]" value="buyer" checked>Buyer</label>
                                             </div>
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Seller"> Seller</label>
+                                                <label><input type="radio" name="property[0][representation]" value="seller">Seller</label>
                                             </div>
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="Both"> Both</label>
+                                                <label><input type="radio" name="property[0][representation]" value="Buyer & Seller">Both</label>
                                             </div>
                                         </div>                               
                                     {{-- </div> --}}
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="form-group">
-                                        <div class="col-sm-12 image-container">
+                                        <div class="col-sm-12 file-input-container">
                                             <button class="choose-image-btn">Choose an image</button>
                                             <input type="file" class="hidden-file-input" name="property[0][image]">
+                                            <span class="file-name">No file chosen</span>
+                                            <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
                                         </div>
                                     </div>
                                 </div>
-                                <hr>
+                                <div class="col-sm-12 mt-3">
+                                    <div class="img-container" id="previewImg0"></div>
+                                    <hr>
+                                </div>
                             </div>
                             <div id="appendPropertyHere"></div>
                             <div class="col-sm-12">
@@ -130,7 +135,7 @@
                     <div class="property-container">
                         <div class="col-sm-12">
                             <div class="form-group add-later-btn text-center">
-                                <a href="http://1-800.lenoxproperty.local/dashboard" class="later-btn">I'll do this later</a>
+                                <a href="{{ url('') }}/dashboard" class="later-btn">I'll do this later</a>
                             </div>
                         </div>
                     </div>
@@ -142,6 +147,36 @@
 
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
-    <script src="{{ asset('assets/js/profile-setup.js') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0') }}"></script>
+
+    <script>
+        // Update the file name when a file is selected
+        $(document).on('change', '.hidden-file-input', function(e) {
+            if(this.files[0]) {
+                const file = this.files[0];
+                const fileType = file.type;
+
+                // Check if the file is an image
+                if (!fileType.startsWith("image/")) {
+                    toastr.error("Please upload a valid image file.");
+                    $(this).val(""); // Clear the input
+                    return;
+                }
+
+                // If it's an image, display the file name and show the remove icon
+                const fileName = file.name;
+                $(this).siblings(".file-name").text(fileName);
+                $(this).siblings(".remove-file-icon").show();
+            }
+        });
+
+        $(document).on('click', '.remove-file-icon', function(e) {
+            const fileInput = $(this).siblings(".hidden-file-input");
+            const fileNameElement = $(this).siblings(".file-name");
+            fileInput.val(""); // Clear the file input
+            fileNameElement.text("No file chosen");
+            $(this).hide(); // Hide the remove icon
+        });
+    </script>
 @endsection

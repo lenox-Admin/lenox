@@ -1,8 +1,8 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
     <style>
         .form-group {
             margin-bottom: 24px !important;
@@ -25,7 +25,7 @@
                         <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                             @csrf
                             <input type="hidden" name="nextStep" value="3">
-                            <input type="hidden" name="type" value="" id="type-input">
+                            <input type="hidden" name="sale_type" value="" id="sale_type">
                             <p class="heading-line">Select your property type
                                 {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}} 
                             </p>
@@ -34,8 +34,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-1" class="property-type-radio">
-                                                <input type="radio" name="category" value="residential_rental" id="property-type-radio-1">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="residential_rental" data-sale-type="Rental" id="property-type-radio-1">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/residential-for-rent.png') }}" />
                                                 <h4>Residental Property for Rent</h4>
                                             </label>
                                         </div>
@@ -43,8 +43,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-2" class="property-type-radio">
-                                                <input type="radio" name="category" value="residential_sale" data-type="condo" id="property-type-radio-2">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="residential_sale" data-sale-type="Condo" id="property-type-radio-2">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/condo.png') }}" />
                                                 <h4>Condo For Sale</h4>
                                             </label>
                                         </div>
@@ -52,8 +52,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-3" class="property-type-radio">
-                                                <input type="radio" name="category" value="residential_sale" data-type="single-family" id="property-type-radio-3">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="residential_sale" data-sale-type="Single-Family" id="property-type-radio-3">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/residential-for-sale.png') }}" />
                                                 <h4>Single-Family Home for Sale</h4>
                                             </label>
                                         </div>
@@ -61,8 +61,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-4" class="property-type-radio">
-                                                <input type="radio" name="category" value="residential_sale" data-type="multi-family" id="property-type-radio-4">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="residential_sale" data-sale-type="Multi-Family" id="property-type-radio-4">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/multi-family.png') }}" />
                                                 <h4>Multi-Family Home for Sale</h4>
                                             </label>
                                         </div>
@@ -70,8 +70,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-6" class="property-type-radio">
-                                                <input type="radio" name="category" value="commercial_rental" id="property-type-radio-6">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="commercial_rental" data-sale-type="Commercial_Rental" id="property-type-radio-6">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/commercial-for-rent.png') }}" />
                                                 <h4>Commercial Property for Lease</h4>
                                             </label>
                                         </div>
@@ -79,8 +79,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-7" class="property-type-radio">
-                                                <input type="radio" name="category" value="commercial_sale" id="property-type-radio-7">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="commercial_sale" data-sale-type="Commercial_Sale" id="property-type-radio-7">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/commercial-for-sale.png') }}" />
                                                 <h4>Commercial Property for Sale</h4>
                                             </label>
                                         </div>
@@ -88,8 +88,8 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label for="property-type-radio-8" class="property-type-radio">
-                                                <input type="radio" name="category" value="land_sale" id="property-type-radio-8">
-                                                <img class="div-shadow" src="{{ asset('assets/images/building.png') }}" />
+                                                <input type="radio" name="category" value="land_sale" data-sale-type="land_sale"  id="property-type-radio-8">
+                                                <img class="div-shadow" src="{{ asset('assets/img/property-types/land-for-sale.png') }}" />
                                                 <h4>Land for Sale</h4>
                                             </label>
                                         </div>
@@ -115,7 +115,7 @@
         // Add the 'selected' class to the closest parent of the checked radio
         if ($(this).is(':checked')) {
             $(this).closest('.property-type-radio').addClass('selected');
-            $('#type-input').val($(this).data('type'));
+            $('#sale_type').val($(this).data('sale-type'));            
         }
     });
 

@@ -128,7 +128,7 @@ $title }} | @endif @parent @endsection
 
                                 <div class="col-sm-8">
                                     @if($ad->company_pdf)
-                                    <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf }}" target="_blank" >
+                                    <a href="{{ url('') }}/pdf/{{ $ad->company_pdf }}" target="_blank" >
                                         {{ $ad->company_pdf }}
                                     </a>
                                     @endif
@@ -153,7 +153,7 @@ $title }} | @endif @parent @endsection
 
                                 <div class="col-sm-8">
                                     @if($ad->company_pdf2)
-                                    <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf2 }}" target="_blank" >
+                                    <a href="{{ url('') }}/pdf/{{ $ad->company_pdf2 }}" target="_blank" >
                                         {{ $ad->company_pdf2 }}
                                     </a>
                                     @endif
@@ -178,7 +178,7 @@ $title }} | @endif @parent @endsection
 
                                 <div class="col-sm-8">
                                     @if($ad->company_pdf3)
-                                    <a href="https://1-800.lenoxproperty.com/pdf/{{ $ad->company_pdf3 }}" target="_blank" >
+                                    <a href="{{ url('') }}/pdf/{{ $ad->company_pdf3 }}" target="_blank" >
                                         {{ $ad->company_pdf3 }}
                                     </a>
                                     @endif

@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -30,12 +30,14 @@
                             <div class="col-sm-12">
                                 <div class="form-group">
                                     <label for="input-20-video">Upload up to 20 photos which show your work</label>
-                                    <div class="image-container">
+                                    <div class="file-input-container">
                                         <button class="choose-image-btn">Choose Files</button>
                                         <input type="file" class="hidden-file-input fileInput form-control" name="photo6[]" multiple>
                                     </div>
-                                    <ul class="fileList"></ul>
                                 </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="img-container"></div>
                             </div>
                             <div class="col-sm-12">
                                 <div class="form-group">
@@ -154,48 +156,48 @@
                                     </div>
                                     
                                     <div class="hours-selector">
-                                        <div class="day-hours" data-day="Monday">
+                                        <div class="day-hours hide" data-day="Monday">
                                             <label>Monday</label>
-                                            <input type="time" class="from-hour" name="working_hours[mh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[mh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[mh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[mh][to]">
                                         </div>
 
-                                        <div class="day-hours" data-day="Tuesday">
+                                        <div class="day-hours hide" data-day="Tuesday">
                                             <label>Tuesday</label>
-                                            <input type="time" class="from-hour" name="working_hours[th][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[th][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[th][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[th][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Wednesday">
+                                        <div class="day-hours hide" data-day="Wednesday">
                                             <label>Wednesday</label>
-                                            <input type="time" class="from-hour" name="working_hours[wh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[wh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[wh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[wh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Thurday">
+                                        <div class="day-hours hide" data-day="Thurday">
                                             <label>Thurday</label>
-                                            <input type="time" class="from-hour" name="working_hours[rh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[rh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[rh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[rh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Friday">
+                                        <div class="day-hours hide" data-day="Friday">
                                             <label>Friday</label>
-                                            <input type="time" class="from-hour" name="working_hours[fh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[fh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[fh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[fh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Saturday">
+                                        <div class="day-hours hide" data-day="Saturday">
                                             <label>Saturday</label>
-                                            <input type="time" class="from-hour" name="working_hours[sh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[sh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[sh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[sh][to]">
                                         </div>
-                                        <div class="day-hours" data-day="Friday">
+                                        <div class="day-hours hide" data-day="Friday">
                                             <label>Friday</label>
-                                            <input type="time" class="from-hour" name="working_hours[uh][from]">
+                                            <input type="time" class="from-hour" value="09:00" name="working_hours[uh][from]">
                                             <span>To</span>
-                                            <input type="time" class="to-hour" name="working_hours[uh][to]">
+                                            <input type="time" class="to-hour" value="18:00" name="working_hours[uh][to]">
                                         </div>
                                     </div>
                                 </div>
@@ -209,9 +211,9 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group add-later-btn text-center">
-                        <div class="col-sm-12">
-                            <a href="http://1-800.lenoxproperty.local/dashboard" class="later-btn">I'll do this later</a>
+                    <div class="col-sm-12">
+                        <div class="form-group add-later-btn text-center">
+                            <a href="{{ url('') }}/dashboard" class="later-btn">I'll do this later</a>
                         </div>
                     </div>
                 </div>
@@ -222,44 +224,125 @@
 
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
-    <script src="{{ asset('assets/js/profile-setup.js') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js') }}"></script>
+    <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0') }}"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
     <script>
-        document.querySelectorAll('.card-checkbox input[type="checkbox"]').forEach((checkbox) => {
-            checkbox.addEventListener('change', function() {
-                if (checkbox.checked) {
-                    checkbox.closest('.card-checkbox').classList.add('selected');
-                } else {
-                    checkbox.closest('.card-checkbox').classList.remove('selected');
-                }
-            });
-        });
 
         $(document).ready(function() {
-            $('.day-option').click(function() {
+
+            // On load page first we disable all time inputs
+            $('.day-hours').addClass('hide');
+            $('.from-hour, .to-hour').prop('disabled', true);
+
+            $('.card-checkbox input[type="checkbox"]').on('change', function() {
+                // Find the closest .card-checkbox and toggle the 'selected' class
+                $(this).closest('.card-checkbox').toggleClass('selected', this.checked);
+            });
+
+            // To show time selection on selecting day
+            $('.day-option').on('click', function() {
                 $(this).toggleClass('selected');
                 const day = $(this).data('day');
                 const hoursSelector = $('.day-hours[data-day="' + day + '"]');
+                const fromHourInput = hoursSelector.find('.from-hour');
+                const toHourInput = hoursSelector.find('.to-hour');
 
                 if ($(this).hasClass('selected')) {
-                    hoursSelector.css({"display":"flex"});
+                    hoursSelector.removeClass('hide');
+                     // Enable the inputs when the day is selected
+                    fromHourInput.prop('disabled', false);
+                    toHourInput.prop('disabled', false);
                 } else {
-                    hoursSelector.css({"display":"none"});
+                    hoursSelector.addClass('hide');
+                    // Disable the inputs when the day is not selected
+                    fromHourInput.prop('disabled', true);
+                    toHourInput.prop('disabled', true);
                 }
             });
-
+            
+            // click monday by default
             $('.monday').click();
-            $('.fileInput').on('change', function() {
+
+            const $fileInput = $('.fileInput');  // The file input element
+            const $fileList = $(".img-container"); // The container where images are shown
+            let selectedFiles = []; // Array to store selected files
+
+            // Handle file input change
+            $fileInput.on('change', function() {
                 const files = $(this)[0].files;
-                const fileList = $(this).closest('.form-group').find('.fileList');
-                
-                fileList.empty();
+                selectedFiles = Array.from(files); // Store the files in the selectedFiles array
+                $fileList.empty(); // Clear existing images
 
                 $.each(files, function(index, file) {
-                    fileList.append(`<li>${file.name}</li>`);
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const imageElement = `
+                                <div class="col-sm-4 position-relative mb-5 image-item" data-index="${index}">
+                                    <div class="image-wrap">
+                                        <button class="delete-icon">
+                                            <i class="fa fa-trash" title="Remove"></i>
+                                        </button>
+                                        <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
+                                    </div>
+                                </div>`;
+                            $fileList.append(imageElement);
+                        };
+                        reader.readAsDataURL(file); // Read the image file as a data URL
+                    } else {
+                        toastr.error(`${file.name} is not a valid image file.`);
+                    }
+                });
+
+                // Enable sorting of the images
+                $fileList.sortable({
+                    placeholder: "sortable-placeholder",
+                    cursor: "move",
+                    update: function() {
+                        updateFileInputOrder(); // Update the file input based on new order
+                    }
                 });
             });
+
+            $fileList.on('click', '.delete-icon', function() {
+                const $imageItem = $(this).closest('.image-item');
+                const indexToRemove = $imageItem.data('index'); // Get the index of the image
+
+                // Remove the file from selectedFiles array
+                selectedFiles.splice(indexToRemove, 1);
+
+                // Remove the image item from the DOM
+                $imageItem.remove();
+
+                // Recalculate the indices of the remaining images
+                $fileList.find('.image-item').each(function(index) {
+                    $(this).data('index', index); // Update the data-index to the new order
+                });
+
+                // Update the file input after deletion
+                updateFileInputOrder();
+            });
+
+
+            // Function to update selectedFiles array based on the new order and sync with the file input
+            function updateFileInputOrder() {
+                selectedFiles = [];  // Clear the selectedFiles array
+
+                // Create a new DataTransfer object to hold the reordered files
+                const newDataTransfer = new DataTransfer();
+
+                // Reorder selectedFiles based on the current order of image items in the DOM
+                $fileList.find('.image-item').each(function() {
+                    const fileIndex = $(this).data('index'); // Get the index of the image item
+                    selectedFiles.push($fileInput[0].files[fileIndex]); // Push the corresponding file in the new order
+                    newDataTransfer.items.add($fileInput[0].files[fileIndex]); // Add the file to DataTransfer in the new order
+                });
+
+                // Update the file input with the new ordered files
+                $fileInput[0].files = newDataTransfer.files;
+            }
         });
     </script>
 @endsection

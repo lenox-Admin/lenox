@@ -60,6 +60,7 @@ p span {
 /* Sub-boxes */
 .sub-box {
     border: 1px solid rgba(230, 230, 230, 1);
+    width: 100%;
     /* Light grey with opacity */
     border-radius: 20px;
     padding: 20px;
@@ -74,7 +75,7 @@ p span {
     h3 {
         font-size: 24px;
         font-weight: 600;
-        line-height: 36px;
+        line-height: 30px;
         text-align: center;
         margin-bottom: 0;
     }
@@ -176,7 +177,7 @@ p span {
     .invalid-feedback {
         display: none;
         position: absolute;
-        left: 20px;
+        left: 6px;
         /* Hide by default */
         color: #dc3545 !important;
         /* Red text color for error messages */
@@ -193,7 +194,7 @@ p span {
     border: 1px solid rgba(128, 128, 128, 0.5);
     /* Light grey with opacity */
     border-radius: 40px;
-    padding: 50px 100px;
+    padding: 30px 100px;
     text-align: center;
     margin: 100px auto;
     width: 60%;

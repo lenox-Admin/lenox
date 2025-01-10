@@ -1,9 +1,9 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -28,7 +28,7 @@
                                 @endif
                             </div>
                             <div class="col-sm-7">
-                                <a href="{{ route('v1.property.create', 1) }}" class="form-control complete-btn">Add another property</a>
+                                <a href="{{ route('v1.property.create', 'address') }}" class="form-control complete-btn">Add another property</a>
                             </div>
                         </div>
                     </div>

@@ -1,8 +1,8 @@
 @extends('layout.main')
 
 @section('page-css')
-<link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -88,7 +88,7 @@
                                     <div class="col-sm-12">
                                         <div class="checkbox-group">
                                             @foreach (\App\Constants::FINISHED_FLOOR as $key => $value)
-                                                <label for="{{ $key }}" class="checkbox-label" style="{{ (!$loop->last) ?: 'width:20% !important;' }}">
+                                                <label for="{{ $key }}" class="checkbox-label">
                                                     <input type="checkbox" id="{{ $key }}" name="{{ $key }}" value="1" @if(@$ad->{$key} == 1) checked @endif>{{ $value }}
                                                 </label>
                                             @endforeach

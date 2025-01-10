@@ -511,3 +511,114 @@ if (!function_exists('get_address')) {
         return $address;
     }
 }
+
+if (!function_exists('getAddPropertySteps')) {
+    function getAddPropertySteps($ad = null) {
+        $stepsArray = [
+            'address'       => 'Address',
+            'property-type' => 'Property Type',
+            'basic-info'    => 'Basic info'
+        ];
+        $saleType = (!empty($ad) && $ad->sale_type) ? $ad->sale_type : 'Single-Family';
+        switch ($saleType) {
+            case 'Multi-Family':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'unit-details'           => 'Unit Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'Condo':
+                $stepsArray += [
+                    'condo-details'          => 'Condo Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'Rental':
+                $stepsArray += [
+                    'residential-rental-details' => 'Residential Rental Details',
+                    'additional-information'     => 'Additional Information',
+                    'media'                      => 'Media',
+                ];
+                break;
+            case 'Commercial_Rental':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'Commercial_Sale':
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'supplementary-details'  => 'Supplementary Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            case 'land_sale':
+                $stepsArray += [
+                    'land-details'           => 'Land Details',
+                    'supplementary-details'  => 'Supplementary Details',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+            
+            default:
+                $stepsArray += [
+                    'property-details'       => 'Property Details',
+                    'ameneties'              => 'Ameneties',
+                    'interior-details'       => 'Interior details',
+                    'ameneties'              => 'Ameneties',
+                    'media'                  => 'Media',
+                    'additional-information' => 'Additional Information',
+                ];
+                break;
+        }
+        return $stepsArray;
+    }
+}
+
+if (!function_exists('convert24to12BusinessHours')) {
+    function convert24to12BusinessHours($timeRange) {
+        if(!empty($timeRange) && stripos($timeRange, 'to') !== false) {
+
+            // Extract start and end times
+            list($startTime, $endTime) = explode(" TO ", $timeRange);
+            
+            // Create DateTime objects
+            $startDatetime = DateTime::createFromFormat('H:i', $startTime);
+            $endDatetime = DateTime::createFromFormat('H:i', $endTime);
+            
+            // Format times to 12-hour format with AM/PM
+            $formatted_startTime = $startDatetime->format('h:i A');
+            $formatted_endTime = $endDatetime->format('h:i A');
+            
+            // Create the formatted time range string
+            $formatted_timeRange = $formatted_startTime . " TO " . $formatted_endTime;
+            
+            echo $formatted_timeRange; // Output: 09:00 AM TO 06:00 PM
+        }
+
+        return false;
+    }
+}
+
+if (!function_exists('getWebsiteUrl')) {
+    function getWebsiteUrl($website) {
+        if (!empty($website) && !preg_match('/^https?:\/\//i', $website)) {
+            return "https://{$website}";
+        }
+
+        return $website;
+    }
+}

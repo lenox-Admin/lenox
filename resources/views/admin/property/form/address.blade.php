@@ -1,8 +1,8 @@
 @extends('layout.main')
 
 @section('page-css')
-    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
 @section('main')
@@ -27,7 +27,7 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <div class="form-group">
-                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search" readonly>
+                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search">
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
@@ -36,22 +36,22 @@
                                     <div class="col-sm-6">
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-number-id-1" class="form-label">Street Number *</label>
-                                                <input type="text" class="form-control" id="street-number-id-1" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}">
+                                                <label for="street-number" class="form-label">Street Number *</label>
+                                                <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}" autocomplete="address-line1">
                                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-name-id-1" class="form-label">Street Name *</label>
-                                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
+                                                <label for="street-name" class="form-label">Street Name *</label>
+                                                <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required autocomplete="address-line2">
                                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="street-type-id-1" class="form-label">Street Type *</label>
-                                                <select class="form-control" id="street-type-id-1" name="street_type" required>
+                                                <label for="street-type" class="form-label">Street Type *</label>
+                                                <select class="form-control" id="street-type" name="street_type" required>
                                                     <option value="" disabled selected>Select a Street Type</option>
                                                     @foreach (\App\Constants::STREET_TYPES as $item)
                                                         <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
@@ -62,21 +62,27 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="unit-num-id-1" class="form-label">Unit No</label>
-                                                <input type="text" class="form-control" id="unit-num-id-1" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
+                                                <label for="unit-num" class="form-label">Unit No</label>
+                                                <input type="text" class="form-control" id="unit-num" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="zip-id-1" class="form-label">Zip *</label>
-                                                <input type="text" class="form-control" id="zip-id-1" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                <label for="neighborhood" class="form-label">Neighborhood</label>
+                                                <input type="text" class="form-control" id="neighborhood" name="neighborhood" placeholder="Enter Neighborhood" value="{{ $ad->neighborhood ?? '' }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label for="zip" class="form-label">Zip *</label>
+                                                <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                 <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="city-select-id-1" class="form-label">City *</label>
-                                                <select class="form-control" id="city-select-id-1" name="city_id" required>
+                                                <label for="city-select" class="form-label">City *</label>
+                                                <select class="form-control" id="city-select" name="city_id" required>
                                                     <option value="" disabled selected>Select a City</option>
                                                     @foreach (\App\City::getAllCities() as $item)
                                                         <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
@@ -85,24 +91,19 @@
                                                 <div class="invalid-feedback">Please select a city.</div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-12">
+                                        <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label for="state-select-id-1" class="form-label">State *</label>
-                                                <select class="form-control" id="state-select-id-1" name="state_id" required>
+                                                <label for="state-select" class="form-label">State *</label>
+                                                <select class="form-control" id="state-select" name="state_id" required>
                                                     <option value="" disabled selected>Select a State</option>
-                                                    <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option>
+                                                    {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
+                                                    {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
+                                                    <option value="1" {{ @$ad->state_id == 1 ? 'selected':'' }}>Rhode Island</option>
                                                 </select>
                                                 <div class="invalid-feedback">Please select a state.</div>
                                             </div>
                                         </div>
                                     </div>
-                                    {{-- <div class="col-sm-12">
-                                        <dic class="btn-container justify-content-end">
-                                            <div class="form-group">
-                                                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', 'property-type') }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
-                                            </div>
-                                        </dic>
-                                    </div> --}}
                                     @include('admin.property.include.buttons')
                                 </div>
                             </div>
@@ -115,7 +116,7 @@
 @endsection
 
 @section('page-js')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
 <script src="{{ asset('assets/js/property.js') }}"></script>
 <script>
 
@@ -124,7 +125,7 @@
     function initMap() {
         // Initialize the map
         map = new google.maps.Map(document.getElementById('map'), {
-            center: { lat: 37.7749, lng: -122.4194 }, // Default center (San Francisco)
+            center: { lat: 41.5801, lng:  -71.4774 }, // Default center (San Francisco)
             zoom: 13
         });
 
@@ -188,7 +189,7 @@
     }
 
     // Update address fields
-    function updateAddressFields(components) {
+    function updateAddressFields(components) {        
         const getAddressComponent = (type) => {
             const component = components.find(c => c.types.includes(type));
             return component ? component.long_name : '';
@@ -197,10 +198,27 @@
         // Populate fields
         $('#street-number').val(getAddressComponent('street_number'));
         $('#street-name').val(getAddressComponent('route'));
-        $('#street-type').val(''); // Street type is not directly provided
-        $('#city').val(getAddressComponent('locality'));
-        $('#state').val(getAddressComponent('administrative_area_level_1'));
+        $('#neighborhood').val(getAddressComponent('neighborhood'));
         $('#zip').val(getAddressComponent('postal_code'));
+        const cityName = getAddressComponent('locality');
+        const stateName = getAddressComponent('administrative_area_level_1');
+        
+        if(cityName) {
+            $('#city-select option').each(function () {                
+                if ($(this).text().trim().toLowerCase() === cityName.trim().toLowerCase()) {
+                    $(this).prop('selected', true); // Select the option
+                    return false; // Break the loop
+                }
+            });
+        }
+        if(stateName) {
+            $('#state-select option').each(function () {
+                if ($(this).text().trim().toLowerCase() === stateName.trim().toLowerCase()) {
+                    $(this).prop('selected', true); // Select the option
+                    return false; // Break the loop
+                }
+            });
+        }
     }
 
     // Initialize the autocomplete on window load

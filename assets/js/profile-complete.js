@@ -1,28 +1,30 @@
 $(document).ready(function() {
 
     var currentTab = 0; // Current tab is set to be the first tab (0)
+    showTab(currentTab); // Display the current tab
     let propertyIndex = 1;
+    let $hasProfileImg = $hasLogoImg =  false;
     const $profileInput = $('#profile-upload');
     const $logoFileInput = $('#logo-file-upload');
-    showTab(currentTab); // Display the current tab
-    
-    // Initialize Cropme with circular viewport
-    let profileCropper = $('#profile-cropper-container').cropme({
+    const profileCropperBinding = {
         container: { width: 150, height: 150 },
         viewport: { width: 150, height: 150, type: 'circle' },
-        // zoom: { max: 3, enable: true },
-    });
-
-    // Initialize Cropme for Logo Image
-    let logoCropper = $('#logo-cropper-container').cropme({
+    };
+    const logoCropperBinding = {
         container: { width: 150, height: 150 },
         viewport: { width: 150, height: 150, type: 'square' },
         zoom: { max: 3, enable: true },
-    });
+    };
+
+    // Initialize Cropme with circular viewport
+    let profileCropper = $('#profile-cropper-container').cropme(profileCropperBinding);
+
+    // Initialize Cropme for Logo Image
+    let logoCropper = $('#logo-cropper-container').cropme(logoCropperBinding);
 
 
     // Open file input when clicking on cropper area
-    $('.select-image-btn, .choose-image-btn').on('click', function(e) {
+    $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
         e.preventDefault();
         $(this).next('input').click();
     });
@@ -31,13 +33,7 @@ $(document).ready(function() {
     $profileInput.on('change', function(event) {
         const file = event.target.files[0];
         if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                profileCropper.cropme('bind', { url: e.target.result }).then(() => {
-                    console.log("Profile image bound successfully.");
-                });                
-            };
-            reader.readAsDataURL(file);
+            $hasProfileImg = onChangeLoadReader(file, profileCropper);
             $("#profile-cropper-container .cropme-container").css({ 'background' : 'none' });
         }
         $('#delete-icon').removeClass('d-none');
@@ -47,20 +43,28 @@ $(document).ready(function() {
     $logoFileInput.on('change', function(event) {
         const file = event.target.files[0];
         if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                logoCropper.cropme('bind', { url: e.target.result });
-            };
-            reader.readAsDataURL(file);
+            $hasLogoImg = onChangeLoadReader(file, logoCropper);
             $("#logo-cropper-container .cropme-container").css({ 'background': 'none' });
         }
         $('#delete-logo').removeClass('d-none');
     });
 
+    function onChangeLoadReader(file, cropper) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            cropper.cropme('bind', { url: e.target.result });
+        };
+        reader.readAsDataURL(file);
+
+        return true;
+    }
+
     $('#delete-icon').on('click', function(e) {
         e.preventDefault();
-        profileCropper.cropme('bind', { url: '' });
+        profileCropper.cropme('destroy');
+        profileCropper.cropme(profileCropperBinding);
         $profileInput.val('');
+        $hasProfileImg = false;
         $(this).addClass('d-none');
         $("#profile-cropper-container .cropme-container").css({ 'background' : '' });
     });
@@ -68,8 +72,10 @@ $(document).ready(function() {
 
     $('#delete-logo').on('click', function(e) {
         e.preventDefault();
-        logoCropper.cropme('bind', { url: '' });
+        logoCropper.cropme('destroy');
+        logoCropper.cropme(logoCropperBinding);
         $logoFileInput.val('');
+        $hasLogoImg = false;
         $(this).addClass('d-none');
         $("#logo-cropper-container .cropme-container").css({ 'background' : '' });
     });
@@ -80,6 +86,7 @@ $(document).ready(function() {
         let form = $('#completeProfileForm')[0];
         let formData = new FormData(form);
         let cropPromises = [];
+        $(this).prop('disabled', true);
 
         // Ensure any file input without a selected file is removed
         $('input[type="file"]').each(function() {
@@ -88,8 +95,8 @@ $(document).ready(function() {
             }
         });
 
-        // Check if profile image file input has a selected file
-        if ($profileInput[0].files && $profileInput[0].files[0]) {
+        // Check if profile image file input has a selected file or have previous file
+        if ($hasProfileImg) {
             const profilePromise = profileCropper.cropme('crop', { type: 'base64', width: 600, height: 600 })
                 .then(function(profileCroppedImg) {
                     if (profileCroppedImg) {
@@ -100,7 +107,7 @@ $(document).ready(function() {
         }
 
         // Check if logo image file input has a selected file
-        if ($logoFileInput.length && $logoFileInput[0].files && $logoFileInput[0].files[0]) {
+        if ($hasLogoImg) {
             const logoPromise = logoCropper.cropme('crop', { type: 'base64', width: 600, height: 600 })
                 .then(function(logoImage) {
                     if (logoImage) {
@@ -124,6 +131,10 @@ $(document).ready(function() {
                 success: function(data) {
                     $('#mainContainer').html(data);
                     document.body.scrollTop = document.documentElement.scrollTop = 0;
+                },
+                error: function(error) {
+                    console.error('Error during form submission', error);
+                    $(this).prop('disabled', false); // Re-enable the submit button on error
                 }
             });
         });
@@ -141,7 +152,11 @@ $(document).ready(function() {
     $('#addMoreProperty').on('click', function (e) {
         e.preventDefault();
         propertyIndex++;
-
+                
+        if (propertyIndex > 6) {
+            toastr.error("You cannot add more than 6 properties.");
+            return;
+        }
         // Clone the template
         const $newProperty = $('.addProperty').first().clone();
         $newProperty.attr('data-property-index', propertyIndex);
@@ -149,6 +164,8 @@ $(document).ready(function() {
         // Update the text and attributes
         $newProperty.find('.left-text').text(`Property ${propertyIndex}`);
         $newProperty.find('.remove-property-btn').removeClass('d-none');
+        $newProperty.find(".file-name").text("No file chosen");
+        $newProperty.find(".remove-file-icon").hide();
         $newProperty.find('input, button, label').each(function () {
             const $this = $(this);
             if ($this.attr('id')) {

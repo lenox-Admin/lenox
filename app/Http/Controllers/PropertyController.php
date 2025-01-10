@@ -13,27 +13,31 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Input;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Log;
 
 
 class PropertyController extends Controller
 {
     public function create(Request $request, $step) {
-        $user = Auth::user();
         $data['ad'] = $ad = $request->session()->get('ad');
-        // dd($ad->condo_fee);
         $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
-        return view("admin.property.form.$step", $data);
+        if(empty($ad) && $step != 'address') {
+            return redirect()->route('v1.property.create', 'address');
+        } else {
+            if($step == 'success' && isset($ad->id)) {
+                $ad->status = 1;
+                $ad->save();
+                return redirect()->route('v1.property.success');
+            }
+            return view("admin.property.form.$step", $data);
+        }
     }
 
     public function store(Request $request, $currentStep) {
     try{
         $data = $request->only(self::getOnlyArray($currentStep));
-        $redirectTo = route('v1.property.create', $currentStep);
         $ad = $this->firstOrCreateAd($request, $data);
-        // dd($data);
-        unset($ad->all_units_same);
         if($currentStep == 'unit-details' && $request->has('unit_details')) {
-            // $ad->save();
             foreach(range(1, $request->total_units) as $unitNo) {
                 $key = ($unitNo > 1) ? $unitNo : null;
                 $detailsData = ($request->all_units_same) ? $request->unit_details[1] : $request->unit_details[$unitNo];
@@ -48,33 +52,35 @@ class PropertyController extends Controller
             }
         }
 
+        if($request->has('pf1')) {
+            foreach(range(1, 6) as $index) {
+                $fieldName = "pf$index";
+                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
+            }
+        }
         $ad->fill($data);
         $request->session()->put('ad', $ad);
-        if($currentStep == 'property-type') {
-            $ad->sale_type = \App\Constants::SALE_TYPE[$request->type];
-        }
-       
-        if($currentStep == 'interior-details') {
+        if($currentStep == 'basic-info') {
             $ad->save();
         }
 
-        if($currentStep == 'additional-information' && isset($ad->id)) {
+        if($currentStep == 'additional-information') {
             self::storeUploadedPDF($request, $ad);
-            session()->forget('ad');
-            $redirectTo = route('v1.property.success');
         }
-        return response()->json(['ad' => $ad,'redirectTo' => $redirectTo], 200);
+        return response()->json(['success' => true, 'data' => $ad,], 200);
     } catch(\Exception $e) {
+        Log::error($e);
         dd($e);
     } 
     }
 
-    public function firstOrCreateAd(Request $request, $data) {
+    public function firstOrCreateAd(Request $request, &$data) {
         if(empty($request->session()->get('ad'))){
             $ad = new Ad();
             $data += [
-                'start_date' => Carbon::now(),
-                'end_date' => Carbon::now()->addDays(30)
+                'start_date' => Carbon::now()->toDateTimeString(),              // Current datetime
+                'end_date'   => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
+                'user_id'    => Auth::user()->id
             ];
         }else{
             $ad = $request->session()->get('ad');
@@ -82,6 +88,7 @@ class PropertyController extends Controller
         
         return $ad; 
     }
+
     public function getOnlyArray($currentStep) {
         $only = [];
         switch ($currentStep) {
@@ -91,6 +98,7 @@ class PropertyController extends Controller
                     'street_name',
                     'street_type',
                     'unit_no',
+                    'neighborhood',
                     'zipcode',
                     'state_id',
                     'city_id',
@@ -99,7 +107,7 @@ class PropertyController extends Controller
             case 'property-type':
                 $only = [
                     'category',
-                    'type'
+                    'sale_type'
                 ];
                 break;
             case 'basic-info':
@@ -108,6 +116,9 @@ class PropertyController extends Controller
                     'price',
                     'condo_style',
                     'style',
+                    'type',
+                    'comm_type',
+                    'land_type',
                     'description'
                 ];
                 break;
@@ -122,7 +133,11 @@ class PropertyController extends Controller
                     'leased_land',
                     'pandl',
                     'owner_exp',
-                    'owner_inc'
+                    'owner_inc',
+                    "space_available",
+                    "building_size",
+                    "lease_type",
+                    "total_units"
                 ];
                 break;
             case 'condo-details':
@@ -141,9 +156,43 @@ class PropertyController extends Controller
                     'prop_mgmt'
                 ], array_keys(\App\Constants::PETS));
                 break;
+            case 'land-details':
+                $only = array_merge_recursive([
+                    "lot_sqft",
+                    "lot_acres",
+                    "lot_frontage",
+                ], array_keys(\App\Constants::LAND_UTILITIES));
+                break;
             case 'unit-details':
                 $only = [
                     'total_units',
+                ];
+                break;
+            case 'residential-rental-details':
+                $only = [
+                    "beds",
+                    "attached_bath",
+                    "half_bath",
+                    "utilities",
+                    "square_unit_space",
+                ];
+                break;
+            case 'supplementary-details':
+                $only = [
+                    "stories",
+                    "comm_units",
+                    "res_units",
+                    "tenancy",
+                    "opercentage",
+                    "caprate",
+                    "comm_use",
+                    "building_class",
+                    "location",
+                    "land_status",
+                    "approved_lots",
+                    "prop_zoning",
+                    "road",
+                    "topography",
                 ];
                 break;
             case 'ameneties':
@@ -176,15 +225,25 @@ class PropertyController extends Controller
                 break;
 
             case 'additional-information':
-                $only = [
+                $only = array_merge_recursive([
                     'condo_style',
                     'tax_year',
                     'taxes',
                     'assessment',
                     'county',
                     'water',
-                    'sewer'
-                ];
+                    'sewer',
+                    "heat",
+                    "parking",
+                    "cats",
+                    "dogs",
+                    "laundry",
+                    "sqft_price",
+                    "comm_use",
+                    "location",
+                    "building_class",
+                    'year_built',
+                ], array_keys(\App\Constants::AMENITIES));
                 break;
         }
 
@@ -197,29 +256,26 @@ class PropertyController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function storeUploadedPDF(Request $request, $ad)
-    {
-        $user_id = Auth::user()->id;
-        
+    {        
         $uniqueFileName = "";
         $uniqueFileName2 = "";
         $uniqueFileName3 = "";
         
         if($request->company_pdf) {
             $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
-            $request->company_pdf->move(public_path().'/public/pdf/', $uniqueFileName);
+            $request->company_pdf->move(public_path().'/pdf/', $uniqueFileName);
         }
         
         if($request->company_pdf2) {
             $uniqueFileName2 = uniqid() . $request->company_pdf2->getClientOriginalName();
-            $request->company_pdf2->move(public_path().'/public/pdf/', $uniqueFileName2);
+            $request->company_pdf2->move(public_path().'/pdf/', $uniqueFileName2);
         }
         
         if($request->company_pdf3) {
             $uniqueFileName3 = uniqid() . $request->company_pdf3->getClientOriginalName();
-            $request->company_pdf3->move(public_path().'/public/pdf/', $uniqueFileName3);
+            $request->company_pdf3->move(public_path().'/pdf/', $uniqueFileName3);
         }
         
-        $ad->user_id = $user_id;
         $ad->company_pdf = $uniqueFileName;
         $ad->company_pdf2 = $uniqueFileName2;
         $ad->company_pdf3 = $uniqueFileName3;
@@ -234,9 +290,10 @@ class PropertyController extends Controller
 
     public function success(Request $request) {
         $ad = $request->session()->get('ad');
+
         if(!empty($ad)) {
             session()->forget('ad');
-            return view('admin.property.create.success', compact('ad'));
+            return view('admin.property.form.success', compact('ad'));
         }
         
         return redirect()->to('dashboard');

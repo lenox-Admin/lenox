@@ -6,7 +6,7 @@ use App\Constants;
 use Illuminate\Http\Request;
 use Auth;
 use Intervention\Image\Facades\Image;
-use Log;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Media;
 
@@ -64,7 +64,7 @@ class ProfileController extends Controller
 
                 $user->update($input);
                 $this->checkAndUploadMedia($request);
-                return view('profile.success')->render();
+                return view('profile.success', compact('user'))->render();
             }
             if($user->is_landlord()) {
                 return view('profile.landlord.complete', compact('user'));
@@ -158,31 +158,18 @@ class ProfileController extends Controller
             foreach($request->property as $key => $property) {
                 if($request->hasFile("property.$key.image")) {
                     $image = $property['image'];
-                    $columnName = ($key) ? ("photo" . ($key + 7)) : "photo7";
-                    $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-                    $resized_thumb = Image::make($image)->/*resize(300, 300)->*/stream();
-                
-                    $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.' . $image->getClientOriginalExtension();
-                
-                    $imageFileName = 'uploads/avatar/'.$image_name;
-                
-                    //Upload original image
-                    $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-                
-                    if ($is_uploaded){
-                        $previous_photo= $user->{$columnName};
-                        $previous_photo_storage= $user->photo_storage;
-                
-                        $user->{$columnName} = $image_name;
-                
-                        if ($previous_photo){
-                            $previous_photo_path = 'uploads/avatar/'.$previous_photo;
-                            $storage = Storage::disk($previous_photo_storage);
-                            if ($storage->has($previous_photo_path)){
-                                $storage->delete($previous_photo_path);
-                            }
-                        }
-                    }
+                    $name = $image->getClientOriginalName();
+                    $image->move(public_path().'/files/', $name);
+                    $index = $key+1;
+                    $input = [ 
+                        'user_id'    => $user->id,
+                        'media_name' => $name,
+                        'type'       => 'image',
+                        'storage'    => get_option('default_storage'),
+                        'ref'        => 'user',
+                        'img'.$index => 1
+                    ];
+                    Media::create($input);
                 }
             }
         }
