@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="table-responsive">
-                <table id="{{ $tableId }}" class="table table-bordered table-striped">
+                <table id="{{ $tableId }}" class="table table-striped">
                     <thead>
                         <tr>
                             <th>PHOTOS</th>
