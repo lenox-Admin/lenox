@@ -6,7 +6,7 @@
                         class="font-gendy">Estate</span></h2>
                 <h3>A straightforward Real Estate buying and selling platform with uncompromising consumer focus.</h3>
                 <div class="button">
-                    <a href="https://1-800.lenoxproperty.com/how-it-works">How it Works</a>
+                    <a href="{{ url('/how-it-works')}}">How it Works</a>
                 </div>
             </div>
             <div class="col-md-7 col-sm-12 col-xs-12 right">
@@ -30,4 +30,4 @@
             </div>
         </div>
     </div>
-</section> <?php /**PATH C:\xampp\htdocs\1-800\resources\views/components/landing-section2.blade.php ENDPATH**/ ?>
+</section>

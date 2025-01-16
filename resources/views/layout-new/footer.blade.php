@@ -748,81 +748,16 @@
     <p><?php echo app('translator')->get('app.loading'); ?>...</p>
 </div>
 
-<script src="<?php echo e(asset('assets/js/vendor/jquery-1.11.2.min.js')); ?>"></script>
-<script src="<?php echo e(asset('assets/js/vendor/bootstrap.min.js')); ?>"></script>
-<script src="<?php echo e(asset('assets/plugins/toastr/toastr.min.js')); ?>"></script>
-<script src="<?php echo e(asset('assets/select2-3.5.3/select2.min.js')); ?>"></script>
-<script src="<?php echo e(asset('assets/plugins/nprogress/nprogress.js')); ?>"></script>
-<script src="<?php echo e(asset('assets/js/jssocials.min.js')); ?>"></script>
-<script>
-    $("#shareRoundIcons").jsSocials({
-        showLabel: false,
-        showCount: false,
-        shares: ["email", "twitter", "facebook", "googleplus", "linkedin", "pinterest", "stumbleupon",
-            "whatsapp"
-        ]
-    });
-</script>
-<script type="text/javascript">
-    NProgress.start();
-    NProgress.done();
-</script>
-<!-- Conditional page load script -->
-<?php if(request()->segment(1) === 'dashboard'): ?>
-<script src="<?php echo e(asset('assets/plugins/metisMenu/dist/metisMenu.min.js')); ?>"></script>
-<script>
-    $(function() {
-        $('#side-menu').metisMenu();
-    });
-</script>
-<?php endif; ?>
+<script src="{{ asset('assets/js/vendor/jquery-1.11.2.min.js') }}"></script>
+<script src="{{ asset('assets/js/vendor/bootstrap.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
+<script src="{{ asset('assets/select2-3.5.3/select2.min.js') }}"></script>
 <script>
     var toastr_options = {
         closeButton: true
     };
 </script>
-<?php echo $__env->yieldContent('page-js'); ?> <?php if(get_option('additional_js')): ?> <?php echo get_option('additional_js'); ?>} <?php endif; ?>
-<script>
-    $(document).on('click', '.ghuranti', function() {
-        $('.themeqx-demo-chooser-wrap').toggleClass('open');
-    });
-</script>
-<script>
-    window.onscroll = function() {
-        myFunction()
-    };
-
-    var navbar = document.getElementById("navbar");
-    //var sticky = navbar.offsetTop;
-
-    function myFunction() {
-        if (window.pageYOffset >= sticky) {
-            navbar.classList.add("sticky")
-        } else {
-            navbar.classList.remove("sticky");
-        }
-    }
-    // Dropdown Menu Fade    
-    jQuery(document).ready(function() {
-        $(".dropdown").hover(
-            function() {
-                $('.dropdown-menu', this).fadeIn("fast");
-            },
-            function() {
-                $('.dropdown-menu', this).fadeOut("fast");
-            });
-    });
-</script>
-
-
-<?php if($errors->any()): ?>
-<script type="text/javascript">
-    $(window).on('load', function() {
-        $('#modal').modal('show');
-    });
-</script>
-<?php endif; ?>
-
+@yield('page-js') @if(get_option('additional_js')) {!! get_option('additional_js') !!} @endif
 <script>
     $(document).ready(function() {
         // Menu Toggle Icon Logic (on button click)
@@ -858,6 +793,7 @@
         $('#navbar-collapse').on('shown.bs.collapse', function() {
             $('#menu-icon').html('&times;');
         });
+        
     });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
@@ -915,5 +851,3 @@
 </body>
 
 </html>
-
-<?php /**PATH C:\xampp\htdocs\1-800\resources\views/layout-new/footer.blade.php ENDPATH**/ ?>

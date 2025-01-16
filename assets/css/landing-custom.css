@@ -102,6 +102,10 @@ main {
     padding: 36px 14px;
 }
 
+.navbar-default .navbar-nav>li a:hover {
+    text-decoration: none;
+}
+
 .navbar-default .navbar-nav>li>a.no-link {
     cursor: default;
     pointer-events: none;
@@ -370,9 +374,11 @@ main {
     text-align: left;
     width: 100%;
 }
+
 #footer .footer-dropdown-menu-box .dropdown-menu-custom ul li {
     margin: 0;
 }
+
 #footer .footer-dropdown-menu-box .dropdown-menu-custom ul li a {
     color: #fff;
     padding: 3px 0;

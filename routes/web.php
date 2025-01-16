@@ -217,6 +217,10 @@ Route::group(['prefix'=>'login'], function(){
 
 Route::resource('user', 'UserController');
 
+//Dashboard Route
+Route::group(['prefix'=>'new-dashboard'], function(){
+    Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
+});
 
 //Dashboard Route
 Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
