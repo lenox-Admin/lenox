@@ -13,7 +13,7 @@
                     <div class="realestate-img">
                         <a
                             href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
-                            <img src="assets/img/houses.png" alt="Houses" class="">
+                            <img src="{{ asset('assets/img/houses.png') }}" alt="Houses" class="">
                         </a>
                     </div>
                     <h3>Houses</h3>
@@ -23,7 +23,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=residential_rental&q=">
-                            <img src="assets/img/apartments.png" alt="apartments" class="">
+                            <img src="{{ asset('assets/img/apartments.png') }}" alt="apartments" class="">
                         </a>
                     </div>
                     <h3>Apartments</h3>
@@ -33,7 +33,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="https://1-800.lenoxproperty.com/brokers">
-                            <img src="assets/img/Mortgage.png" alt="Mortgage" class="">
+                            <img src="{{ asset('assets/img/Mortgage.png') }}" alt="Mortgage" class="">
                         </a>
                     </div>
                     <h3>Mortgage</h3>
@@ -43,7 +43,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=">
-                            <img src="assets/img/condos.png" alt="Condos" class="">
+                            <img src="{{ asset('assets/img/condos.png') }}" alt="Condos" class="">
                         </a>
                     </div>
                     <h3>Condos</h3>
@@ -53,7 +53,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="https://1-800.lenoxproperty.com/real-estate-professionals">
-                            <img src="assets/img/Industry-Professionals.png" alt="Industry-Professionals"
+                            <img src="{{ asset('assets/img/Industry-Professionals.png') }}" alt="Industry-Professionals"
                                 class="">
                         </a>
                     </div>
@@ -64,7 +64,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/real-estate-properties?category=commercial_sale&q=">
-                            <img src="assets/img/Commercial-Property.png" alt="Commercial-Property" class="">
+                            <img src="{{ asset('assets/img/Commercial-Property.png') }}" alt="Commercial-Property" class="">
                         </a>
                     </div>
                     <h3>Commercial Property</h3>
@@ -75,7 +75,7 @@
                     <div class="realestate-img">
                         <a
                             href="https://1-800.lenoxproperty.com/real-estate-properties?category=commercial_sale&amp;q=">
-                            <img src="assets/img/Investment-Property.png" alt="Investment-Property" class="">
+                            <img src="{{ asset('assets/img/Investment-Property.png') }}" alt="Investment-Property" class="">
                         </a>
                     </div>
                     <h3>Investment Property</h3>
@@ -85,7 +85,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a href="http://1-800.lenoxproperty.com/home-improvement">
-                            <img src="assets/img/home-improvement.png" alt="Home-Improvement" class="">
+                            <img src="{{ asset('assets/img/home-improvement.png') }}" alt="Home-Improvement" class="">
                         </a>
                     </div>
                     <h3>Home Improvement</h3>
