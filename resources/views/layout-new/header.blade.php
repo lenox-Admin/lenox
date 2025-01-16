@@ -91,7 +91,7 @@
                                         <div class="col-sm-4 mega-item">
                                             <a
                                                 href="{{ url('') }}/real-estate-properties?category=residential_sale&q=">
-                                                <img src="assets/img/icon-res-for-rent.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-res-for-rent.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
                                                     <p>Search through all types of residential real estate for sale</p>
@@ -101,7 +101,7 @@
                                         <div class="col-sm-4 mega-item">
                                             <a
                                                 href="{{ url('') }}/real-estate-properties?category=residential_rental&q=">
-                                                <img src="assets/img/icon-res-for-sale.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-res-for-sale.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
                                                     <p>Search through all types of residential property for rent</p>
@@ -110,7 +110,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/realestateagent">
-                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-agent-finder.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -119,7 +119,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/real-estate-professionals">
-                                                <img src="assets/img/icon-comm-industry-professionals.png"
+                                                <img src="{{ asset('assets/img/icon-comm-industry-professionals.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -129,7 +129,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-buyer-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-buyer-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
                                                     <p>Educate yourself about the process of buying residential real
@@ -139,7 +139,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-seller-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-seller-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
                                                     <p>Educate yourself about what it takes to sell residential property
@@ -170,7 +170,7 @@
                                         <div class="col-sm-4 mega-item">
                                             <a
                                                 href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=">
-                                                <img src="assets/img/icon-res-for-rent.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-res-for-rent.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
                                                     <p>Search through all types of commercial real estate for sale</p>
@@ -180,7 +180,7 @@
                                         <div class="col-sm-4 mega-item">
                                             <a
                                                 href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">
-                                                <img src="assets/img/icon-res-for-sale.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-res-for-sale.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
                                                     <p>Search through all types of commercial property for rent</p>
@@ -189,7 +189,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/realestateagent">
-                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-agent-finder.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading Real Estate agents in your area</p>
@@ -198,7 +198,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/real-estate-professionals">
-                                                <img src="assets/img/icon-comm-industry-professionals.png"
+                                                <img src="{{ asset('assets/img/icon-comm-industry-professionals.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -208,7 +208,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-buyer-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-buyer-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
                                                     <p>Educate yourself about the process of buying commercial real
@@ -219,7 +219,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-seller-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-seller-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
                                                     <p>Educate yourself about what it takes to sell commercial property
@@ -248,7 +248,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/login">
-                                                <img src="assets/img/icon-list-a-property.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-list-a-property.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
                                                     <p>It is free to post properties for sale or for rent on
@@ -258,7 +258,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-sale-information">
-                                                <img src="assets/img/icon-seller-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-seller-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Seller Education</h5>
                                                     <p>Educate yourself about what it takes to sell commercial property
@@ -268,7 +268,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/realestateagent">
-                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-agent-finder.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading real estate agents in your area</p>
@@ -277,7 +277,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/real-estate-professionals">
-                                                <img src="assets/img/icon-comm-industry-professionals.png"
+                                                <img src="{{ asset('assets/img/icon-comm-industry-professionals.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -287,7 +287,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-selling-tips">
-                                                <img src="assets/img/icon-home-selling-tips.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-home-selling-tips.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Home Selling Tips</h5>
                                                     <p>Industry professionals have laid out the steps needed to sell
@@ -297,7 +297,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/what-is-my-home-worth">
-                                                <img src="assets/img/icon-whats-my-property-worth.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-whats-my-property-worth.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>What’s my home worth?</h5>
                                                     <p>The most vital part of the sales process is knowing how to price
@@ -326,7 +326,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/home-buyer-information">
-                                                <img src="assets/img/icon-buyer-education.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-buyer-education.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Buyer Education</h5>
                                                     <p>Educate yourself about the buying process and put a plan together
@@ -336,7 +336,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/realestateagent">
-                                                <img src="assets/img/icon-agent-finder.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-agent-finder.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Agent Finder</h5>
                                                     <p>Research the leading real estate agents in your area</p>
@@ -345,7 +345,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/real-estate-professionals">
-                                                <img src="assets/img/icon-comm-industry-professionals.png"
+                                                <img src="{{ asset('assets/img/icon-comm-industry-professionals.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Industry Professionals</h5>
@@ -356,7 +356,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/open-houses">
-                                                <img src="assets/img/icon-open-house.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-open-house.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Open Houses</h5>
                                                     <p>Search for open houses in your area</p>
@@ -365,7 +365,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-how-to-buy.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-how-to-buy.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>How to buy a home</h5>
                                                     <p>Follow these steps and put a plan together for success</p>
@@ -374,7 +374,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-search-properties.png" alt="Icon">
+                                                <img src="{{ asset('assets/img/icon-search-properties.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>
                                                     <p>Search through properties and connect with the person advertising
@@ -397,7 +397,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/landlord-all-you-need-to-know">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Landlord Resources</h5>
@@ -407,7 +407,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/login">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
@@ -418,7 +418,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Find Contractors</h5>
@@ -430,7 +430,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Tenant Resources</h5>
@@ -440,7 +440,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>
@@ -451,7 +451,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="assets/img/icon-residental-property-for-rent.png"
+                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Save and Share Properties</h5>
@@ -470,7 +470,7 @@
                 @if (Auth::check())                    
                     <ul class="nav navbar-nav navbar-right logged-in">
                         <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="assets/img/icon-profile.svg" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="{{ asset('assets/img/icon-profile.svg') }}" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
