@@ -29,7 +29,10 @@
     <script src="{{ asset('assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js') }}"></script>
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.1') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/new-dashboard.css?version=1.0.0') }}" />
 </head>
 
 <body>

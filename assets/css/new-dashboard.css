@@ -1,0 +1,152 @@
+/* dashboard css */
+ul.nav.navbar-nav.navbar-right.logged-in li {
+    position: relative;
+    margin: 26px 5px;
+}
+ul.nav.navbar-nav.navbar-right.logged-in li a {
+    background: rgba(42, 64, 137, 0.1);
+    border: 0;
+    padding: 8px;
+    border-radius: 23px;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+ul.nav.navbar-nav.navbar-right.logged-in li a i {
+    color: #2A4089;
+    font-size: 15px;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu {
+    top: 71px;
+    width: auto;
+    box-shadow: none;
+    border: 1px solid rgba(42, 64, 137, 0.1);
+    border-radius: 14px;
+    right: 40px;
+    left: inherit;
+    background: #fff;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown:hover .dropdown-menu {
+    display: none;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li.open>.dropdown-menu, ul.nav.navbar-nav.navbar-right.logged-in .dropdown.open:hover .dropdown-menu {
+    display: block;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li {
+    margin: 0;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a{
+    color: #DB4D44;
+    background: none;
+    padding: 16px;
+    gap: 8px;
+}
+.mt-96 {
+    margin-top: 96px;
+}
+.dashboard .sidebar {
+    background-color: #fff;
+    padding: 15px;
+    border-right: 1px solid rgb(0 0 0 / 10%);
+    width: 260px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.dashboard .sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.dashboard .sidebar ul li {
+    margin: 0 0 10px 0;
+    position: relative;
+}
+
+.dashboard .sidebar ul li a {
+    color: #666;
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 12px;
+}
+
+.dashboard .sidebar ul li a.menu-toggle {
+    width: 100%;
+}
+
+.dashboard .sidebar ul li a:hover, .dashboard .sidebar ul li.active a {
+    background-color: #2A4089;
+    text-decoration: none;
+    color: #fff;
+}
+
+.dashboard .sidebar ul li a:hover img, .dashboard .sidebar ul li.active a img {
+    filter:invert(100%) brightness(200%) contrast(100%);
+}
+
+.dashboard .sidebar ul li a.menu-toggle .expand-icon {
+    font-size: 18px;
+    transition: transform 0.3s;
+    position: absolute;
+    right: 0;
+    top: 14px;
+    right: 18px;
+}
+
+.dashboard .sidebar ul li a.menu-toggle .expand-icon.rotate {
+    transform: rotate(180deg);
+}
+
+.dashboard .sidebar ul .submenu {
+    list-style: none;
+    margin-top: 10px;
+    margin-left: 24px;
+    padding-left: 15px;
+    display: block;
+}
+
+.dashboard .main-content {
+    margin-left: 260px;
+    padding: 80px;
+    min-height: 100vh;
+}
+.signup-welcome-text p.welcome-text {
+    font-weight: 500;
+    color: #000;
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 25px;
+}
+.signup-welcome-text p.welcome-text span{
+    color: #0DB3C5;
+}
+.signup-welcome-text h2 {
+    font-size: 30px;
+    line-height: 45px;
+    color: #000;
+    font-weight: 700;
+    margin: 0;
+}
+.signup-welcome-text p{
+    color: #2A4089;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+}
+.signup-text {
+    margin: 30px 80px 0 0;
+}
+.signup-text p{
+    margin-bottom: 20px;
+    color: #000;
+    font-size: 16px;
+    line-height: 24px;
+}
