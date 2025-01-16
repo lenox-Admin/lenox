@@ -30,6 +30,7 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.1') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/new-dashboard.css?version=1.0.0') }}" />
 </head>
 
 <body>
