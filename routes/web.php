@@ -534,7 +534,8 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
     Route::get('logout', ['as'=>'logout', 'uses' => 'DashboardController@logout']);
 });
 
-Route::get('/how-it-works', 'HomeController@howitworks');
+// Route::get('/how-it-works', 'HomeController@howitworks');
+Route::get('/how-it-works', 'HomeController@howitworksNew');
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
 Route::get('/home-sale-information', 'HomeController@homesellerinformation');
