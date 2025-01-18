@@ -9,7 +9,7 @@ use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Media;
-
+use App\User;
 
 class ProfileController extends Controller
 {
@@ -193,4 +193,49 @@ class ProfileController extends Controller
 
         return true;
     }
+
+    public function showProfile(Request $request)
+    {
+        $userSessionId = session('user_id');
+        if (!$userSessionId) {
+            return redirect()->route('login')->with('error', 'Please log in first.');
+        }
+        $userData = User::find($userSessionId);
+        
+        if (!$userData) {
+            return redirect()->route('login')->with('error', 'User not found.');
+        }
+        return view('dashboard.profile',compact('userData'));
+    }
+    
+    public function updateProfile(Request $request,$id) {
+
+        $rules = [
+            'firstName' => 'required',
+            'lastName'  => 'required',
+            'email'     => 'required|email', // Exclude current user's email from uniqueness check
+            'mobile'    => 'required',
+            'image'     => 'image|mimes:jpeg,png,jpg,gif|max:2048', // Max size 2MB
+
+        ];
+        $this->validate($request, $rules);
+        $user = User::find($id);
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/avatar/'), $filename);
+            
+            $user->photo = $filename;            
+        }
+        $fullName = $request->firstName . " " . $request->lastName;
+        $user->name = $fullName;
+        $user->first_name = $request->firstName;
+        $user->last_name = $request->lastName; 
+        $user->mobile = $request->mobile;
+        $user->save();
+
+        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+    }
+
 }
