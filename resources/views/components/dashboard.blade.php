@@ -11,6 +11,7 @@
                 anyone else that you think may be interested.</p>
             <p>We encourage you to also research professionals such as local real estate agents, mortgage people, real
                 estate attorneys, or home improvement pro’s who may be guide you through the process.</p>
+                <a class="light-blue-button" href="#">Start Searching<span class="menu-icon"><img src="{{ asset('assets/img/arrow-white.svg') }}" alt="Icon Arrow"></span></a>
             </div>
         </div>
         <div class="col-md-6 col-xs-12">
