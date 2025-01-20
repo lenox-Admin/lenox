@@ -1,0 +1,87 @@
+.align-items-center {
+    display: flex;
+    align-items: center;
+}
+.sell_buy-property-inner h2 {
+    font-size: 60px;
+    line-height: 70px;
+    font-weight: 800;
+    color: #000;
+}
+.sell_buy-property-inner h2 .text-blue {
+    color: #2A4089;
+}
+.innerpage.sell_buy-property-inner section p {
+    color: #000;
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+.sell-buy-top-banner {
+    padding: 50px 0 100px;
+}
+.sell-buy-top-banner .left {
+    z-index: 9;
+}
+.sell-buy-top-banner h1 {
+    width: 150%;
+    font-size: 76px;
+    line-height: 96px;
+    font-weight: 800;
+    color: #000;
+    margin: 50px 0;
+}
+.sell-buy-top-banner h1 span {
+    font-size: 86px;
+    line-height: 96px;
+}
+.sell-buy-prop-section2 {
+    background: #021A47;
+    padding: 100px 0;
+}
+.sell_buy-property-inner .sell-buy-prop-section2 .col-md-12 p {
+    color: #fff;
+    font-size: 36px;
+    line-height: 54px;
+    font-weight: 400;
+    margin-bottom: 70px;
+}
+.sell_buy-property-inner .sell-buy-prop-section2 .right p {
+    color: #fff;
+    font-size: 32px;
+    line-height: 48px;
+    font-weight: 400;
+    margin: 0 0 0 15px;
+}
+.sell-buy-prop-section3 .blue-section {
+    border-radius: 12px;
+    background: rgba(13, 179, 197, 0.1);
+    margin-bottom: 160px;
+}
+.sell-buy-prop-section3 .blue-section .left {
+    padding: 60px 70px 30px;
+}
+.sell-buy-prop-section3 .blue-section .left p {
+    margin-bottom: 25px;
+}
+.sell-buy-prop-section3 .blue-section .right img {
+    width: 120%;
+    border-radius: 0 12px 12px 0;
+    margin-right: -15px;
+    max-width: calc(100% + 15px);
+}
+.sell-buy-prop-section3 .row2 {
+    margin-bottom: 150px;
+}
+.innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .blue-text {
+    font-size: 24px;
+    line-height: 36px;
+}
+.sell-buy-prop-section4 {
+    background: #021A47;
+    padding: 150px 0;
+}
+.innerpage .sell-buy-prop-section4 h2 {
+    color: #fff;
+}

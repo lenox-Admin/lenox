@@ -10,4 +10,12 @@ class PagesController extends Controller
     public function howitworks(){
         return view('inner-pages.how-it-works');
     }
+
+    public function needAgentToSellProperty(){
+        return view('inner-pages.agent-to-sell-property');
+    }
+
+    public function needAgentToBuyProperty(){
+        return view('inner-pages.agent-to-buy-property');
+    }
 }
