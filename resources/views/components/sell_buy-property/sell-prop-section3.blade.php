@@ -13,7 +13,7 @@
         </div>
         <div class="row align-items-center row2">
             <div class="col-md-4 col-sm-12 col-xs-12">
-                <img src="{{ asset('/assets/img/sell-a-property-img1.png') }}" alt="People who decide to sell a house on their own actually make less money">
+                <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img1.png') }}" alt="People who decide to sell a house on their own actually make less money">
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12 right">
                 <h2>People who decide to sell a house on their own <span class="text-blue">actually make less money</span></h2>
@@ -26,7 +26,7 @@
                 <p>Below is a list of pro's and con's of working with a real estate agent. <span class="blue-text">1-800<span class="blue-text font-gendy">RealEstate</span>.com</span> has lots of resources and information to help you find a great agent or guide you through the process alone if you feel you can do better yourself</p>
             </div>
             <div class="col-md-4 col-sm-12 col-xs-12">
-                <img src="{{ asset('/assets/img/sell-a-property-img2.png') }}" alt="Let our resources and information help you">
+                <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img2.png') }}" alt="Let our resources and information help you">
             </div>
         </div>
     </div>

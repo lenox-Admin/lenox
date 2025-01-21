@@ -10,6 +10,9 @@
         @include('components.sell_buy-property.sell-top-banner')
         @include('components.sell_buy-property.sell-prop-section2')
         @include('components.sell_buy-property.sell-prop-section3')
+        @include('components.sell_buy-property.sell-prop-section4')
+        @include('components.sell_buy-property.sell-prop-section5')
+        @include('components.sell_buy-property.sell-prop-bottom')
     </main>
 @endsection
 
