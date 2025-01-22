@@ -538,7 +538,7 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
 });
 
 // Route::get('/how-it-works', 'HomeController@howitworks');
-Route::get('/how-it-works', 'HomeController@howitworksNew');
+Route::get('/how-it-works', 'PagesController@howitworks');
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
 Route::get('/home-sale-information', 'HomeController@homesellerinformation');
