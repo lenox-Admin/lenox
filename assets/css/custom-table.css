@@ -1,0 +1,74 @@
+.table{
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+
+    tbody tr:hover {
+        cursor: pointer;
+        background-color: #eee;
+    }
+    tbody tr td {
+        padding: 10px;
+        vertical-align: middle;
+        border-top-color: #eee;
+    }
+    tbody tr.selected td {
+        background-color: #eee;
+    }
+    tr td:first-child {
+        width: 38px;
+    }
+    th {
+        text-align: center;
+    }
+    img {
+        width: auto;
+        object-fit: contain;
+        max-height: 100px;
+        max-width: 400px;
+        border-radius: 13px;
+    }
+}
+
+div.dataTables_paginate {text-align: left!important}
+.pagination>li a, .pagination>li span, .pagination>li>a:hover, .pagination>li>span:hover, .pagination>li>a:focus, .pagination>li>span:focus {
+    border: none;
+    background: none;
+}
+
+.pagination>.active>a, .pagination>.active>span, .pagination>.active>a:hover, .pagination>.active>span:hover, .pagination>.active>a:focus, .pagination>.active>span:focus{
+    background-color: #2A4089;
+    border-color: #2A4089;
+    border-radius: 25%;
+    outline: 0;
+}
+
+.paginate_button:not(.disabled) .glyphicon {
+    color: #2A4089;
+}
+
+.dataTables_empty {
+    text-align: center;
+    padding: 30px !important;
+    border-bottom: none !important;
+}
+
+.status-active {
+    background: #0db3c5;
+}
+.status-pending {
+    background: #E3B730;
+}
+.status-disabled {
+    background: #666666;
+}
+.status-sold {
+    background: #DB4D44;
+}
+
+.grey-text {
+    color: #666666;
+}
+
+.blue-text {
+    color: #2A4089;
+}

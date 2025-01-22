@@ -220,8 +220,16 @@ Route::group(['prefix'=>'login'], function(){
 Route::resource('user', 'UserController');
 
 //New Dashboard Route
-Route::group(['prefix'=>'new-dashboard'], function(){
+Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function(){
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
+    Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
+        Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
+        Route::get('/properties/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']); 
+    });
+    Route::group(['prefix'=>'leads','as' => 'new-dashboard.leads.'], function() {
+        Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
+        Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
+    });
     Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
     Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
@@ -538,7 +546,7 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
 });
 
 // Route::get('/how-it-works', 'HomeController@howitworks');
-Route::get('/how-it-works', 'HomeController@howitworksNew');
+Route::get('/how-it-works', 'PagesController@howitworks');
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
 Route::get('/home-sale-information', 'HomeController@homesellerinformation');

@@ -27,13 +27,6 @@
 </div>
 <div class="col-sm-6">
     <div class="form-group">
-        <label for="year_built">Year Built</label>
-        <input type="number" class="form-control" name="year_built" id="year_built" 
-            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
-    </div>
-</div>
-<div class="col-sm-6">
-    <div class="form-group">
         <label for="lease_type" class="form-label">Lease Type</label>
         <select class="form-control" id="lease_type" name="lease_type">
             <option value="" disabled selected>Select Lease Type</option>
