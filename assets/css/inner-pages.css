@@ -70,6 +70,10 @@
     margin: 0 0 0 15px;
 }
 
+.sell-buy-prop-section3 {
+    margin: 70px 0;
+}
+
 .sell-buy-prop-section3 .blue-section {
     border-radius: 12px;
     background: rgba(13, 179, 197, 0.1);
@@ -98,6 +102,12 @@
 .innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .blue-text {
     font-size: 24px;
     line-height: 36px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .font-gendy {
+    font-weight: 400;
 }
 
 .innerpage .sell-buy-prop-section4 {
@@ -192,5 +202,110 @@
 @media only screen and (max-width: 992px) {
     .sell-buy-top-banner h1 {
         width: 100%;
+    }
+
+    .innerpage .sell-buy-prop-section4,
+    .innerpage .sell-buy-prop-section5 {
+        padding: 70px 0 0;
+    }
+
+    .sell-buy-prop-section4 .row,
+    .sell-buy-prop-section5 .row {
+        margin: 0 -15px -50px;
+        display: flex;
+        gap: 50px;
+        flex-direction: column;
+    }
+
+    .sell-buy-prop-section4 .row:first-child,
+    .sell-buy-prop-section5 .row:first-child {
+        gap: 0;
+    }
+
+    .sell-buy-prop-section4 .row:last-child,
+    .sell-buy-prop-section5 .row:last-child {
+        margin: 0 -15px 0;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .align-items-center {
+        flex-direction: column;
+    }
+
+    .sell-buy-top-banner {
+        padding: 50px 0 70px;
+    }
+
+    .sell-buy-top-banner h1 {
+        font-size: 52px;
+        line-height: 68px;
+    }
+
+    .sell-buy-top-banner h1 .font-gendy {
+        font-size: 56px;
+        line-height: 68px;
+    }
+
+    .sell_buy-property-inner h2 {
+        font-size: 48px;
+        line-height: 56px;
+    }
+
+    .sell_buy-property-inner .sell-buy-prop-section2 .col-md-12 p {
+        font-size: 28px;
+        line-height: 40px;
+    }
+
+    .sell_buy-property-inner .sell-buy-prop-section2 .right p {
+        margin: 0;
+    }
+
+    .sell-buy-prop-section2,
+    .innerpage .sell-buy-prop-section4,
+    .innerpage .sell-buy-prop-section5 {
+        margin: 0 -15px;
+    }
+
+    .sell-buy-prop-section2 .row {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .sell-buy-prop-section3 .blue-section .left {
+        padding: 30px;
+    }
+
+    .sell-buy-prop-section2 .row .right,
+    .sell-buy-prop-section3 .row .right,
+    .sell-buy-prop-bottom-section .right {
+        margin-top: 30px;
+    }
+
+    .sell-buy-prop-section3 .blue-section .right img {
+        width: 130%;
+        border-radius: 0 0 12px 12px;
+        margin-right: -15px;
+        max-width: calc(100% + 30px);
+        margin-left: -15px;
+    }
+
+    .img-text-box img {
+        width: 50px;
+    }
+
+    .img-text-box h3 {
+        font-size: 32px;
+        line-height: 42px;
+    }
+
+    .innerpage.sell_buy-property-inner section p {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .sell-buy-prop-section3 .blue-section,
+    .sell-buy-prop-section3 .row2 {
+        margin-bottom: 70px;
     }
 }
