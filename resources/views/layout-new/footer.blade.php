@@ -757,6 +757,12 @@
     var toastr_options = {
         closeButton: true
     };
+    @if(session('success'))
+        toastr.success('{{ session('success') }}', '{{ trans('app.success') }}', toastr_options);
+    @endif
+    @if(session('error'))
+        toastr.error('{{ session('error') }}', '{{ trans('app.success') }}', toastr_options);
+    @endif
 </script>
 @yield('page-js') 
 @if(get_option('additional_js')) {!! get_option('additional_js') !!} @endif

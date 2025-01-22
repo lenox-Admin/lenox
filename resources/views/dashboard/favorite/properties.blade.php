@@ -2,69 +2,8 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
-    
-    <style>
-        .table {
-            background-color: #fff;
-            border-bottom: 1px solid #eee;
-        }
-        .table tbody tr:hover {
-            cursor: pointer;
-            background-color: #eee;
-        }
-        .table tbody tr td {
-            padding: 10px;
-            vertical-align: middle;
-            border-top-color: #eee;
-        }
-        .table tbody tr.selected td {
-            background-color: #eee;
-        }
-        .table tr td:first-child {
-            width: 38px;
-        }
-        .table tr td:nth-child(2) {
-            width: 35px;
-        }
-        .table .media-photo {
-            width: 35px;
-        }
-        .table .media-body {
-            display: block;
-            /* Had to use this style to force the div to expand (wasn't necessary with my bootstrap version 3.3.6) */
-        }
-        .table .media-meta {
-            font-size: 11px;
-            color: #999;
-        }
-        .table .media .title {
-            color: #2BBCDE;
-            font-size: 14px;
-            font-weight: bold;
-            line-height: normal;
-            margin: 0;
-        }
-        .table .media .title span {
-            font-size: .8em;
-            margin-right: 20px;
-        }
-        .table .media .title span.pagado {
-            color: #5cb85c;
-        }
-        .table .media .title span.pendiente {
-            color: #f0ad4e;
-        }
-        .table .media .title span.cancelado {
-            color: #d9534f;
-        }
-        .table .media .summary {
-            font-size: 14px;
-        }
-        .status-active {
-            background: rgba(13, 179, 197, 1);
-        }
-    </style>
-@endsection
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css') }}">
+    @endsection
 @section('main')
     <main class="dashboard">
         <div class="container-fluid mt-96">
@@ -74,14 +13,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             <table id="propertiesId" class=" table-responsive table display table-striped">
-                                <thead>
+                                <thead class="grey-text">
                                     <tr>
                                         <th>PHOTOS</th>
                                         <th>NAME</th>
                                         <th>ADDRESS</th>
-                                        <th>PRICE</th>
-                                        <th>STATUS</th>
-                                        {{-- <th>ACTION</th> --}}
+                                        <th style="text-align: right">PRICE</th>
+                                        <th style="text-align: right">STATUS</th>
+                                        <th style="text-align: right">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -93,32 +32,31 @@
                                                 </a>
                                             </td>
                                             <td>
-                                                <p class="text-muted">
-                                                    {{ $ad->title }}
+                                                <h5 class="blue-text">{{ $ad->title }}</h5>
+                                                <p class="grey-text">
+                                                    {{ $ad->category_text }}
                                                 </p>
                                             </td>
                                             <td>
-                                                <p class="text-muted">
-                                                    {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }} {{ $ad->new_city }}, {{ $ad->new_state }}
+                                                <p class="text-center">
+                                                    {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }},
+                                                    <br>{{ $ad->city_text }}, {{ $ad->state_text }}
                                                 </p>
                                             </td>
-                                            <td>
+                                            <td class="text-center blue-text">
                                                 @if($ad->price != 0)
                                                     ${{ number_format($ad->price) }}
                                                 @elseif($ad->sqft_price)
                                                     ${{ number_format($ad->sqft_price) }}/SQFT
                                                 @endif
                                             </td>
-                                            <td>
-                                                {{-- <p class="text-muted">
-                                                    {{ $ad->status }}
-                                                </p> --}}
-                                                <span class="badge badge-pill status-active">Active</span>
+                                            <td class="text-center">
+                                                <span class="badge badge-pill status-{{ strtolower($ad->ad_status_badge) }}">{{ $ad->ad_status_badge }}</span>
                                             </td>
-                                            <td>
-                                                <p class="text-primary">
+                                            <td class="text-center">
+                                                <a class="blue-text" href="{{ route('new-dashboard.favorite.property.remove', $ad->id) }}">
                                                     Remove
-                                                </p>
+                                                </a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -142,7 +80,12 @@
         // var $j = jQuery.noConflict();
         $(document).ready(function() {
 
-            $('#propertiesId').DataTable({});
+            $('#propertiesId').DataTable({
+                "bLengthChange": false,
+                "bFilter": false,
+                "bInfo": false,
+                "bSort": false
+            });
         });
     </script>
 @endsection

@@ -1,0 +1,50 @@
+.table{
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+
+    tbody tr:hover {
+        cursor: pointer;
+        background-color: #eee;
+    }
+    tbody tr td {
+        padding: 10px;
+        vertical-align: middle;
+        border-top-color: #eee;
+    }
+    tbody tr.selected td {
+        background-color: #eee;
+    }
+    tr td:first-child {
+        width: 38px;
+    }
+    th {
+        text-align: center;
+    }
+    img {
+        width: auto;
+        object-fit: contain;
+        max-height: 100px;
+        max-width: 400px;
+        border-radius: 13px;
+    }
+}
+.status-active {
+    background: #0db3c5;
+}
+.status-pending {
+    background: #E3B730;
+}
+.status-disabled {
+    background: #666666;
+}
+.status-sold {
+    background: #DB4D44;
+}
+
+.grey-text {
+    color: #666666;
+}
+
+.blue-text {
+    color: #2A4089;
+}
