@@ -12,15 +12,15 @@
                 <div class="main-content">
                     <div class="row">
                         <div class="col-md-12">
-                            <table id="propertiesId" class=" table-responsive table display table-striped">
+                            <table id="propertiesId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
-                                        <th>PHOTOS</th>
-                                        <th>NAME</th>
-                                        <th>ADDRESS</th>
-                                        <th style="text-align: right">PRICE</th>
-                                        <th style="text-align: right">STATUS</th>
-                                        <th style="text-align: right">ACTION</th>
+                                        <th style="width: 15%">PHOTOS</th>
+                                        <th style="width: 20%">NAME</th>
+                                        <th style="width: 25%">ADDRESS</th>
+                                        <th style="width: 12%; text-align: right">PRICE</th>
+                                        <th style="width: 10%; text-align: right">STATUS</th>
+                                        <th style="width: 10%; text-align: right">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -38,12 +38,13 @@
                                                 </p>
                                             </td>
                                             <td>
-                                                <p class="text-center">
+                                                <p class="text-left">
                                                     {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }},
                                                     <br>{{ $ad->city_text }}, {{ $ad->state_text }}
+                                                    <br>{{ $ad->zipcode }}
                                                 </p>
                                             </td>
-                                            <td class="text-center blue-text">
+                                            <td class="text-right blue-text fw-500">
                                                 @if($ad->price != 0)
                                                     ${{ number_format($ad->price) }}
                                                 @elseif($ad->sqft_price)
@@ -84,7 +85,13 @@
                 "bLengthChange": false,
                 "bFilter": false,
                 "bInfo": false,
-                "bSort": false
+                "bSort": false,
+                language: {
+                    paginate: {
+                        previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
+                        next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // Right arrow
+                    }
+                }
             });
         });
     </script>
