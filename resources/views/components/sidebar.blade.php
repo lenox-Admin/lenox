@@ -1,7 +1,7 @@
 <div class="sidebar">
   <ul>
-      <li class="active">
-          <a href="#">
+      <li class="@if (Request::is('new-dashboard')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard') }}">
               <span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dashboard" /></span>
               Dashboard
           </a>
@@ -19,7 +19,7 @@
               Favorites
           </a>
           <ul class="submenu">
-              <li>
+              <li class="@if (Request::is('new-dashboard/favorite/properties')) {{'active'}} @endif">
                   <a href="{{ route('new-dashboard.favorite.properties') }}">
                       <span class="menu-icon"><img src="{{ asset('assets/img/icon-properties.svg') }}"
                               alt="Icon Properties" /></span>
@@ -64,8 +64,8 @@
               Shared Properties
           </a>
       </li>
-      <li>
-          <a href="#">
+      <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard.leads.list') }}">
               <span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}" alt="Icon Inbox" /></span>
               Inbox
           </a>
