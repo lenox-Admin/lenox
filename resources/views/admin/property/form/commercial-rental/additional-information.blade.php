@@ -25,3 +25,10 @@
             placeholder="Enter Building Class" value="{{ $ad->building_class ?? null }}">
     </div>
 </div>
+<div class="col-sm-6">
+    <div class="form-group">
+        <label for="year_built">Year Built</label>
+        <input type="number" class="form-control" name="year_built" id="year_built" 
+            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
+    </div>
+</div>

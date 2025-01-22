@@ -20,7 +20,7 @@
           </a>
           <ul class="submenu">
               <li>
-                  <a href="#">
+                  <a href="{{ route('new-dashboard.favorite.properties') }}">
                       <span class="menu-icon"><img src="{{ asset('assets/img/icon-properties.svg') }}"
                               alt="Icon Properties" /></span>
                       Properties
