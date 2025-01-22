@@ -219,9 +219,13 @@ Route::group(['prefix'=>'login'], function(){
 
 Route::resource('user', 'UserController');
 
-//Dashboard Route
+//New Dashboard Route
 Route::group(['prefix'=>'new-dashboard'], function(){
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
+    Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
+    Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
+    Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
+    Route::delete('/delete-media/{id}', [ProfileController::class, 'deleteMedia'])->name('delete.media');
 });
 
 //Dashboard Route
@@ -245,11 +249,6 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
     
     Route::get('agent_dashboard', ['as'=>'agent_dashboard', 'uses' => 'DashboardController@agentDashboard']);
     Route::get('landlord_dashboard', ['as'=>'landlord_dashboard', 'uses' => 'DashboardController@landlordDashboard']);
-    
-    // ---------------------------
-    Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
-    Route::post('profile/update/{id}',[ProfileController::class, 'updateProfile'])->name('profile.update');
-    // ---------------------------
     
     Route::get('storyboard', ['as'=>'storyboard', 'uses' => 'DashboardController@storyboard']);
     Route::get('profile/setup', 'ProfileController@setup');

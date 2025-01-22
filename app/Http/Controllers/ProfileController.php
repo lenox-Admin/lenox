@@ -200,42 +200,166 @@ class ProfileController extends Controller
         if (!$userSessionId) {
             return redirect()->route('login')->with('error', 'Please log in first.');
         }
-        $userData = User::find($userSessionId);
-        
+
+        $userData = User::with('media')
+        ->find($userSessionId);
+
         if (!$userData) {
             return redirect()->route('login')->with('error', 'User not found.');
         }
-        return view('dashboard.profile',compact('userData'));
+
+        return view('dashboard.profile', compact('userData'));
     }
-    
-    public function updateProfile(Request $request,$id) {
 
-        $rules = [
-            'firstName' => 'required',
-            'lastName'  => 'required',
-            'email'     => 'required|email', // Exclude current user's email from uniqueness check
-            'mobile'    => 'required',
-            'image'     => 'image|mimes:jpeg,png,jpg,gif|max:2048', // Max size 2MB
+    public function updateOwnerProfile(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
 
-        ];
-        $this->validate($request, $rules);
-        $user = User::find($id);
+        if ($request->input('profile-type') === 'buyer') {
+            $validatedData = $request->validate([
+                'first_name' => 'required|string|max:50',
+                'last_name' => 'required|string|max:50',
+                'mobile' => 'required|string|max:20',
+            ]);
+
+            $user->update($validatedData);
+
+        } else {
+
+        $validatedData = $request->validate([
+            'first_name' => 'required|string|max:50',
+            'last_name' => 'nullable|string|max:50',
+            'category' => 'nullable|string|max:100',
+            'company' => 'nullable|string|max:100',
+            'title' => 'nullable|string|max:255',
+            'street_number' => 'nullable|string|max:50',
+            'street_name' => 'nullable|string|max:100',
+            'street_type' => 'nullable|string|max:100',
+            'unit_no' => 'nullable|string|max:50',
+            'state' => 'nullable|string|max:50',
+            'city' => 'nullable|string|max:50',
+            'zip_code' => 'nullable|string|max:20',
+            'mobile' => 'nullable|string|max:20',
+            'office_phone' => 'nullable|string|max:20',
+            'description' => 'nullable|string|max:500',
+            'twitter' => 'nullable|url|max:255',
+            'facebook' => 'nullable|url|max:255',
+            'instagram' => 'nullable|url|max:255',
+            'video' => 'nullable|url|max:255',
+            'video2' => 'nullable|url|max:255',
+            'video3' => 'nullable|url|max:255',
+            'video4' => 'nullable|url|max:255',
+            'work_photos.*' => 'nullable|image|max:2048',
+        ]);
+
+            // Save user data
+            $user = $user->update([
+                'first_name' => $validatedData['first_name'],
+                'last_name' => $validatedData['last_name'],
+                'category' => $validatedData['category'] ?? null,
+                'company' => $validatedData['company'] ?? null,
+                'title' => $validatedData['title'] ?? null,
+                'street_num' => $validatedData['street_number'] ?? null,
+                'street_name' => $validatedData['street_name'] ?? null,
+                'street_type' => $validatedData['street_type'] ?? null,
+                'unit_no' => $validatedData['unit_no'] ?? null,
+                'state' => $validatedData['state'] ?? null,
+                'city' => $validatedData['city'] ?? null,
+                'zip' => $validatedData['zip_code'] ?? null,
+                'mobile' => $validatedData['mobile'] ?? null,
+                'office' => $validatedData['office_phone'] ?? null,
+                'description' => $validatedData['description'] ?? null,
+                'twitter' => $validatedData['twitter'] ?? null,
+                'facebook' => $validatedData['facebook'] ?? null,
+                'instagram' => $validatedData['instagram'] ?? null,
+                'video' => $validatedData['video'] ?? null,
+                'video2' => $validatedData['video2'] ?? null,
+                'video3' => $validatedData['video3'] ?? null,
+                'video4' => $validatedData['video4'] ?? null,
+            ]);
+
+            // Save media (work photos)
+            if ($request->hasFile('work_photos')) {
+                foreach ($request->file('work_photos') as $photo) {
+                    $path = $photo->store('uploads/ads', 'public');
+                    $fileName = basename($path);
+
+                    Media::create([
+                        'user_id' => $id,
+                        'media_name' => $fileName,
+                        'type' => 'image',
+                    ]);
+                }
+            }
+        }
+        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+    }
+
+    public function uploadProfileImage(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'type' => 'required|in:company-logo,profile-photo',
+        ]);
 
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/avatar/'), $filename);
-            
-            $user->photo = $filename;            
-        }
-        $fullName = $request->firstName . " " . $request->lastName;
-        $user->name = $fullName;
-        $user->first_name = $request->firstName;
-        $user->last_name = $request->lastName; 
-        $user->mobile = $request->mobile;
-        $user->save();
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('uploads/avatar'), $imageName);
 
-        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+            $user = Auth::user();
+            if ($request->type === 'company-logo') {
+                $user->agent_logo = $imageName;
+            } else {
+                $user->photo = $imageName;
+            }
+            $user->save();
+
+            return response()->json([
+                'success' => true,
+                'image_url' => asset('uploads/avatar/' . $imageName)
+            ]);
+        }
+
+        return response()->json(['success' => false], 400);
+    }
+
+    public function deleteMedia($id)
+    {
+        try {
+            // Find the media record
+            $media = Media::findOrFail($id);
+
+            // Check if the authenticated user owns the media
+            if ($media->user_id !== Auth::id()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You do not have permission to delete this media.',
+                ], 403);
+            }
+
+            // Construct the file path
+            $filePath = 'public/uploads/ads/' . $media->media_name;
+
+            // Check if the file exists before deleting
+            if (Storage::exists($filePath)) {
+                Storage::delete($filePath);
+            } else {
+                Log::warning("File not found: $filePath");
+            }
+
+            // Delete the record from the database
+            $media->delete();
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            Log::error('Error deleting media: ' . $e->getMessage());
+
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while deleting the media.',
+            ], 500);
+        }
     }
 
 }
