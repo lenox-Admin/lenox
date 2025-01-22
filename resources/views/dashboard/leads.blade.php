@@ -18,9 +18,9 @@
                                     <tr>
                                         <th style="width: 5%">Name</th>
                                         <th style="width: 5%">Email</th>
-                                        <th style="width: 10%">Phone</th>
-                                        <th style="width: 25%">Message</th>
                                         <th style="width: 10%">Property</th>
+                                        <th style="width: 10%">address</th>
+                                        <th style="width: 25%">Message</th>
                                         <th style="width: 10%">Created At</th>
                                         <th style="width: 5%">Action</th>
                                     </tr>
@@ -30,14 +30,26 @@
                                         <tr>
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->email }}</td>
-                                            <td>{{ $item->phone_number }}</td>
-                                            <td>{{ $item->message }}</td>
                                             <td>
                                                 <a href="{{ route('single_ad', $item->slug ?? '') }}" target="_blank">
                                                     @if (!empty($item->ad))
                                                         {{ $item->ad->title }}
+                                                    @else
+                                                        -
                                                     @endif
-                                                </a></td>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                @if (!empty($item->ad))
+                                                    <p class="text-left">
+                                                        {{ $item->ad->street_num }} {{ $item->ad->street_name }} {{ $item->ad->street_type }},
+                                                        <br>{{ $item->ad->city_text }}, {{ $item->ad->state_text }}
+                                                    </p>
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
+                                            <td>{{ $item->message }}</td>
                                             <td>{{ \Carbon\Carbon::parse($item->created_at)->toDayDateTimeString() }}</td>
                                             <td class="text-center">
                                                 <a class="blue-text" href="{{ route('new-dashboard.leads.remove', $item->id) }}">
