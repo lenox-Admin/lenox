@@ -300,36 +300,40 @@ class PropertyController extends Controller
     }
 
 	public function uploadMedia(Request $request) {
-        $ad = $request->session()->get('ad');
-        if(!empty($ad)) {
-            $uploadedImages = [];
-            $files = $request->file('images');
-            $order = $request->input('order');
-            foreach ($files as $index => $livefile) {
-                $name = Carbon::now()->valueOf() ."-". $livefile->getClientOriginalName();
-                $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
-                $imageThumbName = 'public/uploads/images/thumbs/' . $name;
-                $livefile->move(public_path().'/public/uploads/images/', $name);
-                current_disk()->put($imageThumbName, $resized_thumb->__toString (), 'public');
-                $media = Media::create([
-                    'user_id' => Auth::user()->id,
-                    'ad_id' => $ad->id,
-                    'media_name' => $name,
-                    'type' => 'image',
-                    'storage' => get_option ( 'default_storage' ),
-                    'ref' => 'ad',
-                    'image_order' => $order[$index]
-                ]);
-
-                // Push the saved image details (id, image_url) into the response array
-                $uploadedImages[] = [
-                    'id' => $media->id,
-                    'image_url' => media_url($media, true)
-                ];
+        try {
+            $ad = $request->session()->get('ad');
+            if(!empty($ad)) {
+                $uploadedImages = [];
+                $files = $request->file('images');
+                $order = $request->input('order');
+                foreach ($files as $index => $livefile) {
+                    $name = Carbon::now()->valueOf() ."-". $livefile->getClientOriginalName();
+                    $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
+                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
+                    $livefile->move(public_path().'/public/uploads/images/', $name);
+                    current_disk()->put($imageThumbName, $resized_thumb->__toString (), 'public');
+                    $media = Media::create([
+                        'user_id' => Auth::user()->id,
+                        'ad_id' => $ad->id,
+                        'media_name' => $name,
+                        'type' => 'image',
+                        'storage' => get_option ( 'default_storage' ),
+                        'ref' => 'ad',
+                        'image_order' => $order[$index]
+                    ]);
+    
+                    // Push the saved image details (id, image_url) into the response array
+                    $uploadedImages[] = [
+                        'id' => $media->id,
+                        'image_url' => media_url($media, true)
+                    ];
+                }
             }
-        }
-
-        return response()->json($uploadedImages);
+    
+            return response()->json($uploadedImages);
+        } catch(\Exception $e) {
+            Log::error($e);
+        } 
     }
 
     public function updateMediaOrder(Request $request)

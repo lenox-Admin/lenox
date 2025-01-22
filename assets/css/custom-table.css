@@ -39,6 +39,7 @@ div.dataTables_paginate {text-align: left!important}
     background-color: #2A4089;
     border-color: #2A4089;
     border-radius: 25%;
+    outline: 0;
 }
 
 .paginate_button:not(.disabled) .glyphicon {
