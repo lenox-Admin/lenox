@@ -224,6 +224,10 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
         Route::get('/properties/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']); 
     });
+    Route::group(['prefix'=>'leads','as' => 'new-dashboard.leads.'], function() {
+        Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
+        Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
+    });
 });
 
 //Dashboard Route
