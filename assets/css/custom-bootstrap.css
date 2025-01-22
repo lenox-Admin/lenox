@@ -143,3 +143,5 @@
 .fs-4 { font-size: 1.5rem !important; }
 .fs-5 { font-size: 1.25rem !important; }
 .fs-6 { font-size: 1rem !important; }
+
+a:hover, a:focus { outline:0 }
