@@ -46,6 +46,12 @@ div.dataTables_paginate {text-align: left!important}
     color: #2A4089;
 }
 
+.dataTables_empty {
+    text-align: center;
+    padding: 30px !important;
+    border-bottom: none !important;
+}
+
 .status-active {
     background: #0db3c5;
 }

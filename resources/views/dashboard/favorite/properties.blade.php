@@ -90,6 +90,17 @@
                     paginate: {
                         previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
                         next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // Right arrow
+                    },
+                    emptyTable: "You do not have any favorite property" // Message for no data
+                },
+                drawCallback: function (settings) {
+                    const api = this.api();
+                    const pagination = $(this).closest('.dataTables_wrapper').find('.dataTables_paginate');
+                    // Check if the table has rows
+                    if (api.rows().data().length === 0) {
+                        pagination.hide(); // Hide pagination if no data
+                    } else {
+                        pagination.show(); // Show pagination if data is present
                     }
                 }
             });

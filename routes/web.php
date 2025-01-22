@@ -220,9 +220,9 @@ Route::resource('user', 'UserController');
 //Dashboard Route
 Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function(){
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
-        Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
-            Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
-            Route::get('/properties/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']); 
+    Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
+        Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
+        Route::get('/properties/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']); 
     });
 });
 
