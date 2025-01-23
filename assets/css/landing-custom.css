@@ -70,6 +70,8 @@ input::placeholder {
 
 main {
     margin-top: 96px;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .navbar-default {
