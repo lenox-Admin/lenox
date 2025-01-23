@@ -15,9 +15,9 @@ Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeContr
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
 Route::get('what-is-my-home-worth', ['as' => 'what_is_my_home_worth', 'uses'=>'HomeController@homeWorth']);
 Route::get('real-estate-professionals', ['as' => 'real_estate_professionals', 'uses'=>'HomeController@realEstateProfessionals']);
-Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses'=>'HomeController@realEstateAgent']);
+// Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses'=>'HomeController@realEstateAgent']);
 Route::get('landlord-tenant-information', ['as' => 'landlord_tenant_information', 'uses'=>'HomeController@landlordTenantInformation']);
-Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses'=>'HomeController@realEstateAgentSell']);
+// Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses'=>'HomeController@realEstateAgentSell']);
 Route::get('landlord-information', ['as' => 'landlord_information', 'uses'=>'HomeController@landlordInformation']);
 Route::get('tenant-information', ['as' => 'tenant_information', 'uses'=>'HomeController@tenantInformation']);
 Route::get('landlord-all-you-need-to-know', ['as' => 'landlord_all_you_need_to_know', 'uses'=>'HomeController@landlordAll']);
@@ -543,6 +543,9 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
 
 // Route::get('/how-it-works', 'HomeController@howitworks');
 Route::get('/how-it-works', 'PagesController@howitworks');
+Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses'=>'PagesController@needAgentToSellProperty']);
+Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses'=>'PagesController@needAgentToBuyProperty']);
+
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
 Route::get('/home-sale-information', 'HomeController@homesellerinformation');
