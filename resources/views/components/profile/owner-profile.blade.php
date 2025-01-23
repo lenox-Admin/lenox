@@ -170,7 +170,7 @@
         </div>
 
         <!-- Videos Section -->
-        <!-- <div class="card mb-4">
+        <div class="card mb-4">
         <div class="card-body">
             <h2 class="card-title mb-4">My Videos</h2>
             <div class="row g-4  mb-3">
@@ -198,7 +198,7 @@
                 </div>
             </div>
         </div>
-        </div> -->
+        </div>
 
         <!-- Work Photos Section -->
         <div class="card">
