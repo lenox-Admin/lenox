@@ -26,14 +26,6 @@
             placeholder="Enter Total Units" value="{{ $ad->total_units ?? null }}">
     </div>
 </div>
-<div class="col-sm-6">
-    <div class="form-group">
-        <label for="year_built">Year Built *</label>
-        <input type="number" class="form-control" name="year_built" id="year_built" 
-            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
-        <div class="invalid-feedback">Please enter a valid year</div>
-    </div>
-</div>
 
 <div class="col-sm-12">
     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Property Features</p>

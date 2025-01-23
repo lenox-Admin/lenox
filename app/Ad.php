@@ -172,4 +172,25 @@ class Ad extends Model
         return ""; // Default or fallback prefix
     }
 
+    public function getCategoryTextAttribute() {
+        return ucwords(str_replace('_', ' ', $this->category));
+    }
+
+    public function getAdStatusBadgeAttribute() {
+        $status = (!empty($this->ad_status)) 
+            ? $this->ad_status 
+            : (($this->status == 1) ? 'Active' : 'Disabled');
+
+        return $status;
+    }
+
+    public function getCityTextAttribute(){
+        return (!empty($this->new_city) ? $this->new_city 
+            : (!empty($this->city->city_name) ? $this->city->city_name : ''));
+    }
+
+    public function getStateTextAttribute(){
+        return !empty($this->new_state) ? $this->new_state 
+            : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
+    }
 }

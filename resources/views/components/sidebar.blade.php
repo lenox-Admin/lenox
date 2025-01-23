@@ -1,34 +1,88 @@
 <div class="sidebar">
-    <ul>
-        <li class="active"><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}"
-                        alt="Icon Dashboard" /></span>Dashboard</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-user.svg') }}"
-                        alt="Icon My Profile" /></span>My Profile</a></li>
-        <li>
-            <a href="#" class="menu-toggle">
-                <span class="menu-icon"><img src="{{ asset('assets/img/icon-heart.svg') }}"
-                        alt="Icon Favorites" /></span>Favorites
-            </a>
-            <ul class="submenu">
-                <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-properties.svg') }}"
-                  alt="Icon Properties" /></span>Properties</a></li>
-                <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-professionals.svg') }}"
-                  alt="Icon Professionals" /></span>Professionals</a></li>
-                <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-agents.svg') }}"
-                  alt="Icon Agents" /></span>Agents</a></li>
-            </ul>
-        </li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-add-search.svg') }}"
-                        alt="Icon Add New Search to be Saved" /></span>Add New Search to be Saved</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-bookmark.svg') }}"
-                        alt="Icon Saved Searches" /></span>Saved Searches</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-shared-properties.svg') }}"
-                        alt="Icon Shared Properties" /></span>Shared Properties</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}"
-                        alt="Icon Inbox" /></span>Inbox</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
-                        alt="Icon Change Password" /></span>Change Password</a></li>
-        <li><a href="#"><span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out.svg') }}"
-                        alt="Icon Logout" /></span>Logout</a></li>
-    </ul>
+  <ul>
+      <li class="@if (Request::is('new-dashboard')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard') }}">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dashboard" /></span>
+              Dashboard
+          </a>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-user.svg') }}" alt="Icon My Profile" /></span>
+              My Profile
+          </a>
+      </li>
+      <li>
+          <a href="#" class="menu-toggle">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-heart.svg') }}"
+                      alt="Icon Favorites" /></span>
+              Favorites
+          </a>
+          <ul class="submenu">
+              <li class="@if (Request::is('new-dashboard/favorite/properties')) {{'active'}} @endif">
+                  <a href="{{ route('new-dashboard.favorite.properties') }}">
+                      <span class="menu-icon"><img src="{{ asset('assets/img/icon-properties.svg') }}"
+                              alt="Icon Properties" /></span>
+                      Properties
+                  </a>
+              </li>
+              <li>
+                  <a href="#">
+                      <span class="menu-icon"><img src="{{ asset('assets/img/icon-professionals.svg') }}"
+                              alt="Icon Professionals" /></span>
+                      Professionals
+                  </a>
+              </li>
+              <li>
+                  <a href="#">
+                      <span class="menu-icon"><img src="{{ asset('assets/img/icon-agents.svg') }}"
+                              alt="Icon Agents" /></span>
+                      Agents
+                  </a>
+              </li>
+          </ul>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-add-search.svg') }}"
+                      alt="Icon Add New Search to be Saved" /></span>
+              Add New Search to be Saved
+          </a>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-bookmark.svg') }}"
+                      alt="Icon Saved Searches" /></span>
+              Saved
+              Searches
+          </a>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-shared-properties.svg') }}"
+                      alt="Icon Shared Properties" /></span>
+              Shared Properties
+          </a>
+      </li>
+      <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard.leads.list') }}">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}" alt="Icon Inbox" /></span>
+              Inbox
+          </a>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
+                      alt="Icon Change Password" /></span>
+              Change Password
+          </a>
+      </li>
+      <li>
+          <a href="#">
+              <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out.svg') }}"
+                      alt="Icon Logout" /></span>
+              Logout
+          </a>
+      </li>
+  </ul>
 </div>

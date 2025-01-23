@@ -12,6 +12,13 @@
 </div>
 <div class="col-sm-6">
     <div class="form-group">
+        <label for="year_built">Year Built</label>
+        <input type="number" class="form-control" name="year_built" id="year_built" 
+            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="form-group">
         <label for="parking" class="form-label">Parking *</label>
         <select class="form-control" id="parking" name="parking" required>
             <option value="" disabled selected>Select parking</option>

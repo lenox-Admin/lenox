@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap-theme.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-bootstrap.css') }}">
 
     <link rel="stylesheet" href="{{ asset('assets/font-awesome-4.7.0/css/font-awesome.min.css') }}">
 
@@ -397,7 +398,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/landlord-all-you-need-to-know">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-landlord-resources.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Landlord Resources</h5>
@@ -407,7 +408,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/login">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-list-a-property.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>List your Property</h5>
@@ -418,7 +419,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-find-contractors.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Find Contractors</h5>
@@ -430,7 +431,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-tenant-resources.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Tenant Resources</h5>
@@ -440,7 +441,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-search-properties.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>
@@ -451,7 +452,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a href="#">
-                                                <img src="{{ asset('assets/img/icon-residental-property-for-rent.png') }}"
+                                                <img src="{{ asset('assets/img/icon-save-and-share-properties.png') }}"
                                                     alt="Icon">
                                                 <div>
                                                     <h5>Save and Share Properties</h5>
