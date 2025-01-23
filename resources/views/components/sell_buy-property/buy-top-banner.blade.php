@@ -6,8 +6,8 @@
                     Agent in order to buy a property?</h1>
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12 right">
-                <img src="{{ asset('/assets/img/sell-prop-img.jpg') }}"
-                    alt="So do I need a RealEstate Agent in order to sell a property?">
+                <img src="{{ asset('/assets/img/buy-prop-img.jpg') }}"
+                    alt="So do I need a RealEstate Agent in order to buy a property?">
             </div>
         </div>
     </div>

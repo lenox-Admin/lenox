@@ -1,10 +1,10 @@
 <section class="sell-buy-prop-section5">
     <div class="container">
         <div class="row">
-            <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
+            <div class="col-md-7 col-sm-12 col-xs-12 img-text-box">
                 <h2>Pros of not working with a real estate agent</h2>
             </div>
-            <div class="col-md-6 col-sm-12 col-xs-12 right">
+            <div class="col-md-5 col-sm-12 col-xs-12 right">
             </div>
         </div>
         <div class="row">
