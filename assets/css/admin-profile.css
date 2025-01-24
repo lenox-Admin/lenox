@@ -1,0 +1,330 @@
+.card {
+    border: 1px solid #d1d1d1;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #ffffff;
+    margin-bottom: 30px;
+}
+
+.card-body {
+    padding: 30px;
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.card-body h2 {
+    color: #5ab4bd;
+    margin-top: 0;
+}
+
+.card-body h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.card-body p {
+    margin-bottom: 10px;
+    color: #303030;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.card-body label {
+    color: #6a6a6a;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.mb-3 {
+    margin-bottom: 30px;
+}
+
+.mb-4 {
+    margin-bottom: 40px;
+}
+
+.profile-images p {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #5ab4bd;
+}
+
+.edit-button {
+    position: absolute;
+    right: 88px;
+    top: 213px;
+    background-color: #2A4089;
+    text-decoration: none;
+    color: #fff;
+}
+
+.edit-button:hover {
+    color: #fff;
+}
+
+.gallery-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.ratio {
+    position: relative;
+    width: 100%;
+    /* Ensures the container takes up the full width of its parent */
+    height: 0;
+    /* Initial height is set to 0 to maintain the aspect ratio */
+}
+
+.ratio-16x9 {
+    padding-top: 56.25%;
+    /* Aspect ratio = (9 / 16) * 100 */
+}
+
+.ratio>iframe,
+.ratio>video,
+.ratio>embed,
+.ratio>object {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.drag-drop-zone {
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.drag-drop-zone.dragover {
+    background: #e9ecef;
+    border-color: #6c757d;
+}
+
+.uploaded-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(194px, 1fr));
+    gap: 31px;
+    margin-top: 20px;
+}
+
+.image-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.image-container.selected::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 123, 255, 0.3);
+    border: 3px solid #007bff;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.image-container.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    z-index: 2;
+}
+
+.image-container img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #dddddd;
+}
+
+.invalid-feedback {
+    display: none;
+}
+
+.was-validated .form-control:invalid~.invalid-feedback {
+    display: block;
+}
+
+.image-container .delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.image-container:hover .delete-btn {
+    opacity: 1;
+}
+
+.form-label {
+    font-size: 16px;
+    color: #343434;
+}
+
+.form-control {
+    padding: 25px;
+    border: 1px solid #1c3880;
+    border-radius: 14px;
+    font-size: 16px;
+    outline: none;
+    color: #1c3880;
+
+}
+
+.form-control-select {
+    padding: 13px;
+    border: 1px solid #1c3880;
+    border-radius: 14px;
+    font-size: 16px;
+    outline: none;
+    color: #1c3880;
+    width: 100%;
+    background: #fff;
+}
+
+.d-none {
+    display: none !important;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid #46348C;
+    color: #46348C;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.btn-cancel:hover {
+    background: #2A4089;
+    color: white;
+}
+
+.btn-save {
+    background: #2A4089;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid #46348C;
+    float: right;
+}
+
+.btn-save:hover {
+    background: transparent;
+    border: 1px solid #46348C;
+    color: #2A4089;
+}
+
+.profile-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.profile-images {
+    display: flex;
+    justify-content: space-around;
+}
+
+.image-wrapper {
+    text-align: center;
+    position: relative;
+}
+
+.image-wrapper img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.edit-icon {
+    position: absolute;
+    bottom: 34%;
+    right: 10%;
+    background-color: #767171;
+    border: 1px solid #767171;
+    border-radius: 51%;
+    padding: 3px 5px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.file-input {
+    display: none !important;
+}
+
+.delete-image {
+    position: absolute;
+    top: 4px;
+    right: 20px;
+}
+
+.invalid-feedback {
+    color: red;
+    font-size: 14px;
+}

@@ -11,6 +11,8 @@
 |
 */
 
+use App\Http\Controllers\ProfileController;
+
 Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeController@buyerInformation']);
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
 Route::get('what-is-my-home-worth', ['as' => 'what_is_my_home_worth', 'uses'=>'HomeController@homeWorth']);
@@ -217,7 +219,7 @@ Route::group(['prefix'=>'login'], function(){
 
 Route::resource('user', 'UserController');
 
-//Dashboard Route
+//New Dashboard Route
 Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function(){
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
     Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
@@ -228,6 +230,10 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
         Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
     });
+    Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
+    Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
+    Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
+    Route::delete('/delete-media/{id}', [ProfileController::class, 'deleteMedia'])->name('delete.media');
 });
 
 //Dashboard Route
@@ -242,8 +248,6 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
         Route::POST('/uploadMedia', 'PropertyController@uploadMedia')->name('v1.property.uploadMedia');
         Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('v1.property.updateMediaOrder');
     });
-    
-    
     Route::post('register_user', ['as'=>'register_user', 'uses' => 'UserController@registerUser']);
     
     Route::get('leasor_dashboard', ['as'=>'leasor_dashboard', 'uses' => 'DashboardController@leasorDashboard']);
@@ -483,7 +487,7 @@ Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
             Route::post('checkout/{transaction_id}/payment-success', ['as'=>'payment_success_url','uses' => 'PaymentController@paymentSuccess']);
             Route::post('checkout/{transaction_id}/paypal-notify', ['as'=>'paypal_notify_url','uses' => 'PaymentController@paypalNotify']);
             Route::get('reports-by/{slug}', ['as'=>'reports_by_ads', 'uses' => 'AdsController@reportsByAds']);
-            Route::get('profile', ['as'=>'profile', 'uses' => 'UserController@profile']);
+            Route::get('profile', ['as'=>'profile', 'uses' => 'UserController@showProfile']);
             Route::get('profile/edit', ['as'=>'profile_edit', 'uses' => 'UserController@profileEdit']);
             Route::post('profile/edit', ['uses' => 'UserController@profileEditPost']);
             Route::get('profile/change-avatar', ['as'=>'change_avatar', 'uses' => 'UserController@changeAvatar']);

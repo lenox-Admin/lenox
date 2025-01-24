@@ -341,5 +341,10 @@ class User extends Authenticatable
         $this->email_token = null;
         $this->save();
     }
+
+    public function media()
+    {
+        return $this->hasMany(Media::class); // Ensure this points to your Media model
+    }
     
 }

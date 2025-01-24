@@ -1079,6 +1079,7 @@ class UserController extends Controller
         if (Auth::attempt(['email' => $email, 'password' => $password, 'active_status' => '1'])) {
             $user = Auth::user();
             $user->last_login = Carbon::now();
+            session()->put('user_id', $user->id);
             $user->save();
             //dd("In loop!");
             if($user->is_basic()) {
