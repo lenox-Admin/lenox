@@ -234,6 +234,8 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
     Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
     Route::delete('/delete-media/{id}', [ProfileController::class, 'deleteMedia'])->name('delete.media');
+    Route::get('change-password', ['as' => 'new-dashboard.change-password', 'uses' => 'ProfileController@changePassword']);
+    Route::post('change-password', ['uses' => 'ProfileController@changePasswordPost']);
 });
 
 //Dashboard Route
