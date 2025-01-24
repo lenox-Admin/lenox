@@ -13,7 +13,7 @@
     line-height: 1.6;
 }
 
-.card-body h2 {
+.card-body h2,h3,h4 {
     color: #5ab4bd;
     margin-top: 0;
 }
@@ -327,4 +327,9 @@
 .invalid-feedback {
     color: red;
     font-size: 14px;
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+    /* Red border for invalid inputs */
 }

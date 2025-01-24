@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Media;
 use App\User;
+use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
@@ -362,4 +363,34 @@ class ProfileController extends Controller
         }
     }
 
+    public function changePassword(Request $request) {
+        return view('dashboard.change-password');
+    }
+
+    public function changePasswordPost(Request $request)
+    {
+        $request->validate([
+            'old_password' => 'required',
+            'new_password_confirmation' => 'required|same:old_password',
+            'new_password' => 'required|min:6',
+        ]);
+    
+        // Assuming you have a logged-in user
+        $user = auth()->user();
+    
+        // Check if the old password matches the user's current password
+        if (!Hash::check($request->old_password, $user->password)) {
+            return response()->json([
+                'errors' => ['old_password' => ['The old password is incorrect.']],
+            ], 422);
+        }
+    
+        // Update the user's password
+        $user->password = Hash::make($request->new_password);
+        $user->save();
+    
+        return response()->json([
+            'message' => 'Password changed successfully!',
+        ]);
+    }
 }
