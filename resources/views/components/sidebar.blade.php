@@ -12,6 +12,14 @@
               My Profile
           </a>
       </li>
+      @if (!auth()->user()->is_saveuser())    
+        <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
+            <a href="{{ route('new-dashboard.leads.list') }}">
+                <span class="menu-icon"><img src="{{ asset('assets/img/icon-leads.svg') }}" alt="Icon Leads" /></span>
+                Leads
+            </a>
+        </li>
+      @endif
       <li>
           <a href="#" class="menu-toggle">
               <span class="menu-icon"><img src="{{ asset('assets/img/icon-heart.svg') }}"
