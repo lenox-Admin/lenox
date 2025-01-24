@@ -64,12 +64,12 @@
               Shared Properties
           </a>
       </li>
-      <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
+      {{-- <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
           <a href="{{ route('new-dashboard.leads.list') }}">
               <span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}" alt="Icon Inbox" /></span>
               Inbox
           </a>
-      </li>
+      </li> --}}
       <li>
           <a href="#">
               <span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
