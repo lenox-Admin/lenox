@@ -37,24 +37,6 @@
 </head>
 
 <body>
-    <div class="container" style="text-align:center;padding:0 5px;">
-        <div class="col-md-12 col-sm-12">
-            @if (Auth::check())
-                <i class="fa fa-user"></i>
-                {{ __('app.hi') }} {{ $logged_user->first_name }}! ({{ $logged_user->user_type }})
-                &nbsp;
-                <a href="{{ route('dashboard') }}">
-                    <i class="fa fa-dashboard"></i>
-                    Dashboard
-                </a>&nbsp;
-                <a href="{{ route('logout') }}">
-                    <i class="fa fa-sign-out"></i>
-                    {{ __('app.logout') }}
-                </a>
-            @endif
-        </div>
-    </div>
-
     <nav class="navbar navbar-default navbar-fixed-top">
         <div class="container-fluid">
             <div class="navbar-header">
