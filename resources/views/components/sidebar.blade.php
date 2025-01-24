@@ -1,6 +1,6 @@
 <div class="sidebar">
   <ul>
-    <li class="@if (Request::is('new-dashboard')) {{'active'}} @endif">
+    <li class="@if (Request::routeIs('new-dashboard')) {{'active'}} @endif">
       <a href="{{ route('new-dashboard') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dashboard" /></span>
         Dashboard
@@ -19,7 +19,7 @@
         Favorites
       </a>
       <ul class="submenu">
-        <li class="@if (Request::is('new-dashboard/favorite/properties')) {{'active'}} @endif">
+        <li class="@if (Request::routeIs('new-dashboard.favorite.properties')) {{'active'}} @endif">
           <a href="{{ route('new-dashboard.favorite.properties') }}">
             <span class="menu-icon"><img src="{{ asset('assets/img/icon-properties.svg') }}"
                 alt="Icon Properties" /></span>
@@ -64,13 +64,13 @@
         Shared Properties
       </a>
     </li>
-    <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
+    <li class="@if (Request::routeIs('new-dashboard.leads.list')) {{'active'}} @endif">
       <a href="{{ route('new-dashboard.leads.list') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}" alt="Icon Inbox" /></span>
         Inbox
       </a>
     </li>
-    <li>
+    <li class="@if (Request::routeIs('new-dashboard.change-password')) {{'active'}} @endif">
       <a href="{{ route('new-dashboard.change-password') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
             alt="Icon Change Password" /></span>
