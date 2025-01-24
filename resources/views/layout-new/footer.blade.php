@@ -1,5 +1,3 @@
-</div>
-</div>
 <!-- begin:footer -->
 <footer id="footer" class="footer footer-standard pt10 pb10">
     <div class="container">
@@ -742,12 +740,6 @@
     </div>
 </footer><!--/footer-->
 
-
-<div id="loadingOverlay" style="display: none;">
-    <div class="circleLoader"></div>
-    <p><?php echo app('translator')->get('app.loading'); ?>...</p>
-</div>
-
 <script src="{{ asset('assets/js/vendor/jquery-1.11.2.min.js') }}"></script>
 <script src="{{ asset('assets/js/vendor/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
@@ -857,5 +849,4 @@
 </script>
 
 </body>
-
 </html>

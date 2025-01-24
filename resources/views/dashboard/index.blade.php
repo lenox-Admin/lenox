@@ -4,7 +4,7 @@
 @endsection
 @section('main')
     <main class="dashboard">
-        <div class="container-fluid mt-96">
+        <div class="container-fluid">
             <div class="row">
                 @include('components.sidebar')
                 @include('components.dashboard')
