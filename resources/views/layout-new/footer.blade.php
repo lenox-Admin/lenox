@@ -1,4 +1,5 @@
 <!-- begin:footer -->
+@if (!request()->is('new-dashboard') && !request()->is('new-dashboard/*'))
 <footer id="footer" class="footer footer-standard pt10 pb10">
     <div class="container">
         <div class="row">
@@ -739,6 +740,7 @@
         </div>
     </div>
 </footer><!--/footer-->
+@endif
 
 <script src="{{ asset('assets/js/vendor/jquery-1.11.2.min.js') }}"></script>
 <script src="{{ asset('assets/js/vendor/bootstrap.min.js') }}"></script>

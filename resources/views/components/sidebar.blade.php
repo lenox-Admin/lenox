@@ -71,7 +71,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('new-dashboard.change-password') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
             alt="Icon Change Password" /></span>
         Change Password
