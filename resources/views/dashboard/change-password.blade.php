@@ -21,17 +21,15 @@
                                             <input type="password" class="form-control" required placeholder="@lang('app.old_password')" name="old_password" id="old_password" value="">
                                             <div class="invalid-feedback">{{ $errors->first('old_password') }}</div>
                                         </div>
-    
-                                        <div class="col-md-12 mb-5">
-                                            <label class="form-label">@lang('app.old_password_confirmation') *</label>
-                                            <input type="password" class="form-control" required placeholder="@lang('app.old_password_confirmation')" name="new_password_confirmation" id="new_password_confirmation" value="">
-                                            <div class="invalid-feedback">{{ $errors->first('new_password_confirmation') }}</div>
-                                        </div>
-    
                                         <div class="col-md-12 mb-5">
                                             <label class="form-label">@lang('app.new_password') *</label>
                                             <input type="password" class="form-control" required placeholder="@lang('app.new_password')" name="new_password" id="new_password" value="">
                                             <div class="invalid-feedback">{{ $errors->first('new_password') }}</div>
+                                        </div>
+                                        <div class="col-md-12 mb-5">
+                                            <label class="form-label">@lang('appOLD.confirm_new_password') *</label>
+                                            <input type="password" class="form-control" required placeholder="@lang('appOLD.confirm_new_password')" name="new_password_confirmation" id="new_password_confirmation" value="">
+                                            <div class="invalid-feedback">{{ $errors->first('new_password_confirmation') }}</div>
                                         </div>
                                     </div>
                                 </div>
