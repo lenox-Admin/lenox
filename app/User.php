@@ -35,9 +35,10 @@ class User extends Authenticatable
             public function get_photo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
             
             	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
+            	// $url = 'http://www.gravatar.com/avatar/';
+            	// $url .= md5( strtolower( trim( $email ) ) );
+            	// $url .= "?s=$s&d=$d&r=$r";
+                $url = asset('assets/img/icon-profile.svg');
             
             	if( ! empty($this->photo)) {
             		$url = avatar_img_url($this->photo, $this->photo_storage);
@@ -161,9 +162,10 @@ class User extends Authenticatable
             public function get_agent_logo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
             
             	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
+            	// $url = 'http://www.gravatar.com/avatar/';
+            	// $url .= md5( strtolower( trim( $email ) ) );
+            	// $url .= "?s=$s&d=$d&r=$r";
+                $url = asset('assets/img/icon-profile.svg');
             
             	if( ! empty($this->agent_logo)) {
             		$url = avatar_img_url($this->agent_logo, $this->photo_storage);
@@ -347,4 +349,19 @@ class User extends Authenticatable
         return $this->hasMany(Media::class); // Ensure this points to your Media model
     }
     
+    public function getWelcomeImg() {
+        if($this->is_saveuser() || $this->is_landlord()) {
+            return $this->get_photo();
+        } else {
+            return $this->get_agent_logo();
+        }
+    }
+
+    public function getAdsCounts() {
+        return [
+            'total_properties'  => $this->ads()->count(),
+            'active_properties' => $this->ads()->where('status', 1)->count(),
+            'inactive_properties' => $this->ads()->whereIn('status', [0,2])->count(),
+        ];
+    }
 }

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Media;
 use App\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class ProfileController extends Controller
 {
@@ -23,6 +24,7 @@ class ProfileController extends Controller
             $input = $request->except(['_token']);
             $input['user_temp'] = $input['user_type'];
             $user->update($input);
+            Session::put('signupCompleted', true);
             return view('profile.setup-success')->render();
         }
         return view('profile.setup', compact('user'));

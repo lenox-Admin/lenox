@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Auth;
 class NewDashboardController extends Controller
 {
     public function index(Request $request) {
-        return view('dashboard.index');
+        $user = Auth::user();
+        return view('dashboard.index', compact('user'));
     }
 
     public function favoriteProperties() {
