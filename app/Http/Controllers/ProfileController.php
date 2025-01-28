@@ -371,8 +371,8 @@ class ProfileController extends Controller
     {
         $request->validate([
             'old_password' => 'required',
-            'new_password_confirmation' => 'required|same:old_password',
             'new_password' => 'required|min:6',
+            'new_password_confirmation' => 'required|same:new_password',
         ]);
     
         // Assuming you have a logged-in user
