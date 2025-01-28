@@ -175,8 +175,8 @@
                                             <span>To</span>
                                             <input type="time" class="to-hour" value="18:00" name="working_hours[wh][to]">
                                         </div>
-                                        <div class="day-hours hide" data-day="Thurday">
-                                            <label>Thurday</label>
+                                        <div class="day-hours hide" data-day="Thursday">
+                                            <label>Thursday</label>
                                             <input type="time" class="from-hour" value="09:00" name="working_hours[rh][from]">
                                             <span>To</span>
                                             <input type="time" class="to-hour" value="18:00" name="working_hours[rh][to]">
@@ -193,8 +193,8 @@
                                             <span>To</span>
                                             <input type="time" class="to-hour" value="18:00" name="working_hours[sh][to]">
                                         </div>
-                                        <div class="day-hours hide" data-day="Friday">
-                                            <label>Friday</label>
+                                        <div class="day-hours hide" data-day="Sunday">
+                                            <label>Sunday</label>
                                             <input type="time" class="from-hour" value="09:00" name="working_hours[uh][from]">
                                             <span>To</span>
                                             <input type="time" class="to-hour" value="18:00" name="working_hours[uh][to]">

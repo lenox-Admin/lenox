@@ -453,7 +453,11 @@
                 @if (Auth::check())                    
                     <ul class="nav navbar-nav navbar-right logged-in">
                         <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="profile-icon"><img src="{{ asset('assets/img/icon-profile.svg') }}" alt="Icon Profile"></span><i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                            <a href="#" class="dropdown-toggle" class="w-auto" data-toggle="dropdown">
+                                <span class="profile-icon">
+                                    <img src="{{ $user->getWelcomeImg() }}" style="width:25px;" alt="Icon Profile">
+                                </span><i class="fa fa-angle-down" aria-hidden="true"></i>
+                            </a>
                             <ul class="dropdown-menu">
                                 <li><a href="{{ route('logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
@@ -466,7 +470,8 @@
                         @if (Auth::check())
                             <li><a href="{{ route('logout') }}">
                                     <p class="nav-header">Logout</p>
-                                </a></li>
+                                </a>
+                            </li>
                         @else
                             <li>
                                 <a href="{{ route('login') }}">Login</a>
@@ -478,4 +483,5 @@
                     </ul>
                 @endif
             </div>
+        </div>
     </nav>
