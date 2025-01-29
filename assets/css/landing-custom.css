@@ -490,7 +490,7 @@ main {
     padding: 18px 15px;
     border-radius: 8px;
     display: flex;
-    width: 118%;
+    width: 140%;
     overflow: visible;
     z-index: 999;
     position: absolute;
@@ -511,7 +511,7 @@ main {
     border: 1px solid #00C8D7;
     border-radius: 8px 0 0 8px;
     padding: 18px 25px 18px 20px;
-    width: 130px;
+    width: 250px;
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -527,7 +527,7 @@ main {
     content: ' ';
     position: absolute;
     top: 52%;
-    right: 10px;
+    right: 12px;
     transform: translateY(-50%);
     display: block;
     height: 6px;
@@ -561,6 +561,10 @@ main {
     position: absolute;
     top: 35%;
     right: 5%;
+}
+
+.ui-widget-content {
+    z-index: 999;
 }
 
 /* landing section 2*/
@@ -1490,6 +1494,13 @@ section.footer-banner-section img {
     main {
         padding: 0 15px;
     }
+    .landing-banner form.form-inline select.form-control {
+        width: 130px;
+        font-size: 16px;
+    }
+    .landing-banner form.form-inline .form-group .form-control {
+        font-size: 16px;
+    }
     .landing-section3, .landing-section6, #footer .footer-dropdown-menu-box, #footer .footer-custom, .inner-top-banner, .footer-banner-section {
         margin: 0 -15px;
     }
@@ -1651,4 +1662,5 @@ section.footer-banner-section img {
     .property-slider .slick-track {
         left: 0;
     }
+    
 }
