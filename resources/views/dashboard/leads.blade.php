@@ -19,7 +19,7 @@
                                         <th style="width: 5%">Name</th>
                                         <th style="width: 5%">Email</th>
                                         <th style="width: 10%">Property</th>
-                                        <th style="width: 10%">address</th>
+                                        <th style="width: 10%">Address</th>
                                         <th style="width: 25%">Message</th>
                                         <th style="width: 10%">Created At</th>
                                         <th style="width: 5%">Action</th>
