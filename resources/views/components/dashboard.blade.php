@@ -37,6 +37,9 @@
             <div class="col-md-6 col-xs-12">
                 <div class="signup-welcome-text">
                     {{-- <img src="{{ $user->get_agent_logo() }}" alt=""> --}}
+                    <span class="profile-icon-full">
+                        <img src="{{ asset('assets/img/icon-profile.svg') }}" alt="Icon Profile">
+                    </span>
                     <p class="welcome-text">Welcome, <span class="text-blue">{{ $user->first_name }}!</span></p>
                     @if(session('signupCompleted'))                    
                         <h2>Congratulations!</h2>

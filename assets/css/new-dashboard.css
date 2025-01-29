@@ -64,6 +64,14 @@ ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a{
     padding: 16px;
     gap: 8px;
 }
+ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon {
+    width: 30px;
+    height: 30px;
+}
+ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
+    width: 100%;
+    height: auto;
+}
 .mt-96 {
     margin-top: 96px;
 }
@@ -163,6 +171,16 @@ ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a{
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
+}
+.profile-icon-full {
+    height: 100px;
+    width: 100px;
+    display: block;
+    margin-bottom: 20px;
+}
+.profile-icon-full img {
+    width: 100%;
+    height: auto;
 }
 .signup-text {
     margin: 30px 80px 0 0;
