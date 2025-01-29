@@ -146,8 +146,11 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
 
 .dashboard .main-content {
     margin-left: 260px;
-    padding: 80px;
+    padding: 30px;
     min-height: 100vh;
+}
+.dashboard .dashboard-main-content {
+    padding: 80px;
 }
 .signup-welcome-text p.welcome-text {
     font-weight: 500;
