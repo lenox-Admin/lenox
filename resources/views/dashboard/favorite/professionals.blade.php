@@ -41,27 +41,29 @@
                                                 <p class="text-left">{{ \App\Constants::PROF_CATEGORY[$user->category] }}</p>
                                             </td>
                                             <td class="text-center">
-                                                <!-- Remove Icon -->
-                                                <a href="{{ route('new-dashboard.favorite.user.remove', $user->id) }}" class="remove-icon" title="Remove">
-                                                    <i class="glyphicon glyphicon-trash"></i>
-                                                </a>
-                                                
-                                                <!-- Share Icon with Dropdown -->
-                                                <div class="btn-group share-dropdown">
-                                                    <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="glyphicon glyphicon-share"></i>
-                                                    </button>
-                                                    <ul class="dropdown-menu">
-                                                        <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ route('agent_ad', $user->id) }}" target="_blank">
-                                                            <i class="fa fa-facebook"></i>&nbsp;&nbsp; Facebook
-                                                        </a></li>
-                                                        <li><a href="https://twitter.com/intent/tweet?url={{ route('agent_ad', $user->id) }}" target="_blank">
-                                                            <i class="fa fa-twitter"></i> Twitter
-                                                        </a></li>
-                                                        <li><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ route('agent_ad', $user->id) }}" target="_blank">
-                                                            <i class="fa fa-linkedin"></i> &nbsp;&nbsp; Linkedin
-                                                        </a></li>
-                                                    </ul>
+                                                <div class="d-inline">
+                                                    <!-- Remove Icon -->
+                                                    <a href="{{ route('new-dashboard.favorite.user.remove', $user->id) }}" class="remove-icon" title="Remove">
+                                                        <i class="glyphicon glyphicon-trash"></i>
+                                                    </a>
+                                                    
+                                                    <!-- Share Icon with Dropdown -->
+                                                    <div class="btn-group share-dropdown">
+                                                        <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                            <i class="glyphicon glyphicon-share"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ route('agent_ad', $user->id) }}" target="_blank">
+                                                                <i class="fa fa-facebook"></i>&nbsp;&nbsp; Facebook
+                                                            </a></li>
+                                                            <li><a href="https://twitter.com/intent/tweet?url={{ route('agent_ad', $user->id) }}" target="_blank">
+                                                                <i class="fa fa-twitter"></i> Twitter
+                                                            </a></li>
+                                                            <li><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ route('agent_ad', $user->id) }}" target="_blank">
+                                                                <i class="fa fa-linkedin"></i> &nbsp;&nbsp; Linkedin
+                                                            </a></li>
+                                                        </ul>
+                                                    </div>
                                                 </div>
                                             </td>
                                         </tr>

@@ -39,60 +39,65 @@
         font-size: 18px;
     }
     /* Ensure the dropdown button and share icon stay aligned in DataTable */
-.btn-group.share-dropdown {
-    display: inline-block;  /* Keeps the button and dropdown inline */
-    position: relative;  /* Ensure the dropdown is properly positioned */
-    vertical-align: middle;  /* Align elements vertically */
-    margin-left: 5px; /* Add some space between the "Remove" and "Share" buttons */
-}
+    .btn-group.share-dropdown {
+        display: inline-block;  /* Keeps the button and dropdown inline */
+        position: relative;  /* Ensure the dropdown is properly positioned */
+        vertical-align: middle;  /* Align elements vertically */
+        margin-left: 5px; /* Add some space between the "Remove" and "Share" buttons */
+    }
 
-.btn-group .dropdown-menu {
-    max-width: 160px;  /* Ensure dropdown has a reasonable width */
-    background-color: #fff;  /* White background */
-    border-radius: 4px;  /* Rounded corners */
-    box-shadow: 0 6px 12px rgba(0,0,0,.175);  /* Shadow for dropdown */
-    border: 1px solid #ccc;  /* Border for dropdown */
-    padding: 0;  /* Remove padding */
-    margin-top: 5px;  /* Ensure there’s space above the dropdown */
-}
+    .btn-group .dropdown-menu {
+        max-width: 160px;  /* Ensure dropdown has a reasonable width */
+        background-color: #fff;  /* White background */
+        border-radius: 4px;  /* Rounded corners */
+        box-shadow: 0 6px 12px rgba(0,0,0,.175);  /* Shadow for dropdown */
+        border: 1px solid #ccc;  /* Border for dropdown */
+        padding: 0;  /* Remove padding */
+        margin-top: 5px;  /* Ensure there’s space above the dropdown */
+    }
 
-/* Style dropdown menu items */
-.btn-group .dropdown-menu li a {
-    padding: 8px 16px;  /* Add padding around menu items */
-    font-size: 14px;  /* Adjust font size */
-    color: #333;  /* Set color for items */
-}
+    /* Style dropdown menu items */
+    .btn-group .dropdown-menu li a {
+        padding: 8px 16px;  /* Add padding around menu items */
+        font-size: 14px;  /* Adjust font size */
+        color: #333;  /* Set color for items */
+    }
 
-/* Hover effect on menu items */
-.btn-group .dropdown-menu li a:hover {
-    background-color: #f8f8f8;  /* Light background on hover */
-    color: #007bff;  /* Blue color on hover */
-}
+    /* Hover effect on menu items */
+    .btn-group .dropdown-menu li a:hover {
+        background-color: #f8f8f8;  /* Light background on hover */
+        color: #007bff;  /* Blue color on hover */
+    }
 
-/* Make sure the dropdown toggle button is aligned */
-.btn-group .dropdown-toggle {
-    padding: 5px 10px;  /* Padding around the icon */
-    display: inline-block;  /* Keep the button inline */
-    vertical-align: middle;  /* Align with other elements */
-}
+    /* Make sure the dropdown toggle button is aligned */
+    .btn-group .dropdown-toggle {
+        padding: 5px 10px;  /* Padding around the icon */
+        display: inline-block;  /* Keep the button inline */
+        vertical-align: middle;  /* Align with other elements */
+    }
 
-/* Prevent dropdown from disrupting table layout */
-table.dataTable tbody td.text-center {
-    padding-left: 10px;  /* Add space between icons */
-    padding-right: 10px;  /* Add space between icons */
-}
+    /* Prevent dropdown from disrupting table layout */
+    table.dataTable tbody td.text-center {
+        padding-left: 10px;  /* Add space between icons */
+        padding-right: 10px;  /* Add space between icons */
+    }
 
-/* Ensure dropdown appears correctly on top of other elements */
-.btn-group .dropdown-menu {
-    z-index: 9999;  /* Ensure the dropdown appears on top */
-}
+    /* Ensure dropdown appears correctly on top of other elements */
+    .btn-group .dropdown-menu {
+        z-index: 9999;  /* Ensure the dropdown appears on top */
+    }
 
-/* Specific adjustments for Bootstrap DataTable responsiveness */
-table.dataTable td {
-    white-space: nowrap;  /* Prevent text from wrapping inside cells */
-}
+    /* Specific adjustments for Bootstrap DataTable responsiveness */
+    table.dataTable td {
+        white-space: nowrap;  /* Prevent text from wrapping inside cells */
+    }
 
-
+    div .share-dropdown.btn-group .dropdown-toggle {
+        margin: -7px 0 0;
+    }
+    .share-dropdown.show {
+        display: inline-block !important;
+    }
 }
     
 
