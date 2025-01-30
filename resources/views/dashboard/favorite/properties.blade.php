@@ -16,12 +16,12 @@
                             <table id="propertiesId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
-                                        <th style="width: 15%">PHOTOS</th>
-                                        <th style="width: 20%">NAME</th>
-                                        <th style="width: 25%">ADDRESS</th>
-                                        <th style="width: 12%; text-align: right">PRICE</th>
-                                        <th style="width: 10%; text-align: right">STATUS</th>
-                                        <th style="width: 10%; text-align: right">ACTION</th>
+                                        <th>PHOTOS</th>
+                                        <th style="text-align: left">NAME</th>
+                                        <th style="text-align: left">ADDRESS</th>
+                                        <th style="text-align: right">PRICE</th>
+                                        <th style="text-align: right">STATUS</th>
+                                        <th style="text-align: right">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -56,9 +56,30 @@
                                                 <span class="badge badge-pill status-{{ strtolower($ad->ad_status_badge) }}">{{ $ad->ad_status_badge }}</span>
                                             </td>
                                             <td class="text-center">
-                                                <a class="blue-text" href="{{ route('new-dashboard.favorite.property.remove', $ad->id) }}">
-                                                    Remove
-                                                </a>
+                                                <div class="d-inline">
+                                                    <!-- Remove Icon -->
+                                                    <a href="{{ route('new-dashboard.favorite.property.remove', $ad->id) }}" class="remove-icon" title="Remove">
+                                                        <i class="glyphicon glyphicon-trash"></i>
+                                                    </a>
+                                                    
+                                                    <!-- Share Icon with Dropdown -->
+                                                    <div class="btn-group share-dropdown">
+                                                        <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                            <i class="glyphicon glyphicon-share"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                <i class="fa fa-facebook"></i>&nbsp;&nbsp; Facebook
+                                                            </a></li>
+                                                            <li><a href="https://twitter.com/intent/tweet?url={{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                <i class="fa fa-twitter"></i> Twitter
+                                                            </a></li>
+                                                            <li><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                <i class="fa fa-linkedin"></i> &nbsp;&nbsp; Linkedin
+                                                            </a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach

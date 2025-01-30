@@ -27,17 +27,6 @@
         max-width: 400px;
         border-radius: 13px;
     }
-}
-#usersTableId {
-    th {
-        text-align: left;
-    }
-    img {
-        width: 100px;
-    }
-    i {
-        font-size: 18px;
-    }
     /* Ensure the dropdown button and share icon stay aligned in DataTable */
     .btn-group.share-dropdown {
         display: inline-block;  /* Keeps the button and dropdown inline */
@@ -77,7 +66,7 @@
     }
 
     /* Prevent dropdown from disrupting table layout */
-    table.dataTable tbody td.text-center {
+    .dataTable tbody td.text-center {
         padding-left: 10px;  /* Add space between icons */
         padding-right: 10px;  /* Add space between icons */
     }
@@ -88,7 +77,7 @@
     }
 
     /* Specific adjustments for Bootstrap DataTable responsiveness */
-    table.dataTable td {
+    .dataTable td {
         white-space: nowrap;  /* Prevent text from wrapping inside cells */
     }
 
@@ -97,6 +86,17 @@
     }
     .share-dropdown.show {
         display: inline-block !important;
+    }
+}
+#usersTableId {
+    th {
+        text-align: left;
+    }
+    img {
+        width: 100px;
+    }
+    i {
+        font-size: 18px;
     }
 }
     
