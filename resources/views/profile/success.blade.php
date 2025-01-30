@@ -25,7 +25,7 @@
             @else
                 <div class="col-sm-4">
                     <div class="form-group">
-                        <a href="{{ route('dashboard') }}" class="form-control later-btn">I'll do it later</a>
+                        <a href="{{ route('new-dashboard') }}" class="form-control later-btn">I'll do it later</a>
                     </div>
                 </div>
                 <div class="form-group">

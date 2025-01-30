@@ -522,7 +522,7 @@
                 },
                 success: function (data) {
                     if ($('input[name="user_type"]:checked').val() === "saveuser") {
-                        window.location.href = "{{ route('dashboard') }}";
+                        window.location.href = "{{ route('new-dashboard') }}";
                     } else {
                         $('#mainContainer').html(data);
                         document.body.scrollTop = document.documentElement.scrollTop = 0;
