@@ -98,7 +98,7 @@
                         previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
                         next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // Right arrow
                     },
-                    emptyTable: "You do not have any favorite property" // Message for no data
+                    emptyTable: "You do not have any favorite professionals" // Message for no data
                 },
                 drawCallback: function (settings) {
                     const api = this.api();
