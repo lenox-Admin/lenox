@@ -107,7 +107,7 @@
                 "bLengthChange": false,
                 "bFilter": false,
                 "bInfo": false,
-                "bSort": false,
+                "bSort": true,
                 language: {
                     paginate: {
                         previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
