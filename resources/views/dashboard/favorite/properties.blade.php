@@ -16,12 +16,12 @@
                             <table id="propertiesId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
-                                        <th style="width: 15%">PHOTOS</th>
-                                        <th style="width: 20%">NAME</th>
-                                        <th style="width: 25%">ADDRESS</th>
-                                        <th style="width: 12%; text-align: right">PRICE</th>
-                                        <th style="width: 10%; text-align: right">STATUS</th>
-                                        <th style="width: 10%; text-align: right">ACTION</th>
+                                        <th>PHOTOS</th>
+                                        <th style="text-align: left">NAME</th>
+                                        <th style="text-align: left">ADDRESS</th>
+                                        <th style="text-align: right">PRICE</th>
+                                        <th style="text-align: right">STATUS</th>
+                                        <th style="text-align: right">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
