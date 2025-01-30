@@ -66,6 +66,19 @@ body {
                     <div class="col-md-3 col-sm-6 col-xs-6">
                         <div class="top-rectangle">
         					<div class="ads-thumbnail">
+                                <div class="parent">
+                                    <a href="javascript:;" class="save_as_favorite" data-id="{{ $user->id }}">
+                                        <span class="modern-save-indicator"> 
+                                            <font color="#fff"> 
+                                                @if(!$user->is_my_favorite()) 
+                                                    <i class="fa fa-star-o fa-2x"></i> 
+                                                @else 
+                                                    <i class="fa fa-star fa-2x"></i> 
+                                                @endif
+                                            </font>
+                                        </span>
+                                    </a>
+                                </div>
                         		<a href="{{ url('/') }}/professional/{{ $user->id }}">
                                     <p class="colorline">
                                         @if($user->photo)

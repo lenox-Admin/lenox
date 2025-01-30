@@ -629,7 +629,29 @@ $(document).ready( function() {
     });
 </script>
 @endif
-
+<script>
+    $(function(){
+        $(".save_as_favorite").click(function(){
+            var selector = $(this);
+            var id = selector.data('id');
+    
+            $.ajax({
+                type : 'POST',
+                url : '{{ route('save_user_as_favorite') }}',
+                data : { id : id, action: 'add',  _token : '{{ csrf_token() }}' },
+                success : function (data) {
+                    if (data.status == 1){
+                        selector.html(data.msg);
+                    }else {
+                        if (data.redirect_url){
+                            location.href= data.redirect_url;
+                        }
+                    }
+                }
+            });
+        });
+    });
+</script>
 </body>
 </html>
 

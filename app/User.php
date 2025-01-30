@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-
+use Illuminate\Support\Facades\Auth;
 use willvincent\Rateable\Rateable;
 
 class User extends Authenticatable
@@ -32,175 +32,154 @@ class User extends Authenticatable
         return $this->belongsTo(Country::class);
     }
             
-            public function get_photo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	// $url = 'http://www.gravatar.com/avatar/';
-            	// $url .= md5( strtolower( trim( $email ) ) );
-            	// $url .= "?s=$s&d=$d&r=$r";
-                $url = asset('assets/img/icon-profile.svg');
-            
-            	if( ! empty($this->photo)) {
-            		$url = avatar_img_url($this->photo, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_photo2( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
-            
-            	if( ! empty($this->photo2)) {
-            		$url = avatar_img_url($this->photo2, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_photo3( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
-            
-            	if( ! empty($this->photo3)) {
-            		$url = avatar_img_url($this->photo3, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_photo4( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
-            
-            	if( ! empty($this->photo4)) {
-            		$url = avatar_img_url($this->photo4, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_photo5( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
-            
-            	if( ! empty($this->photo5)) {
-            		$url = avatar_img_url($this->photo5, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_photo6( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	$url = 'http://www.gravatar.com/avatar/';
-            	$url .= md5( strtolower( trim( $email ) ) );
-            	$url .= "?s=$s&d=$d&r=$r";
-            
-            	if( ! empty($this->photo6)) {
-            		$url = avatar_img_url($this->photo6, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
-            
-            public function get_agent_logo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-            
-            	$email = $this->email;
-            	// $url = 'http://www.gravatar.com/avatar/';
-            	// $url .= md5( strtolower( trim( $email ) ) );
-            	// $url .= "?s=$s&d=$d&r=$r";
-                $url = asset('assets/img/icon-profile.svg');
-            
-            	if( ! empty($this->agent_logo)) {
-            		$url = avatar_img_url($this->agent_logo, $this->photo_storage);
-            	}
-            
-            	if ( $img ) {
-            		$url = '<img src="' . $url . '"';
-            		foreach ( $atts as $key => $val )
-            			$url .= ' ' . $key . '="' . $val . '"';
-            			$url .= ' />';
-            	}
-            
-            	return $url;
-            }
+    public function get_photo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
     
-    /*public function get_agent_logo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+        $email = $this->email;
+        // $url = 'http://www.gravatar.com/avatar/';
+        // $url .= md5( strtolower( trim( $email ) ) );
+        // $url .= "?s=$s&d=$d&r=$r";
+        $url = asset('assets/img/icon-profile.svg');
     
-    	$email = $this->email;
-    	$url = 'http://www.gravatar.com/avatar/';
-    	$url .= md5( strtolower( trim( $email ) ) );
-    	$url .= "?s=$s&d=$d&r=$r";
+        if( ! empty($this->photo)) {
+            $url = avatar_img_url($this->photo, $this->photo_storage);
+        }
     
-    	if( ! empty($this->agent_logo)) {
-    		$url = avatar_img_url($this->agent_logo, $this->photo_storage);
-    	}
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
     
-    	if ( $img ) {
-    		$url = '<img src="' . $url . '"';
-    		foreach ( $atts as $key => $val )
-    			$url .= ' ' . $key . '="' . $val . '"';
-    			$url .= ' />';
-    	}
+        return $url;
+    }
     
-    	return $url;
-    }*/
+    public function get_photo2( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        $url = 'http://www.gravatar.com/avatar/';
+        $url .= md5( strtolower( trim( $email ) ) );
+        $url .= "?s=$s&d=$d&r=$r";
+    
+        if( ! empty($this->photo2)) {
+            $url = avatar_img_url($this->photo2, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
+    
+    public function get_photo3( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        $url = 'http://www.gravatar.com/avatar/';
+        $url .= md5( strtolower( trim( $email ) ) );
+        $url .= "?s=$s&d=$d&r=$r";
+    
+        if( ! empty($this->photo3)) {
+            $url = avatar_img_url($this->photo3, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
+    
+    public function get_photo4( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        $url = 'http://www.gravatar.com/avatar/';
+        $url .= md5( strtolower( trim( $email ) ) );
+        $url .= "?s=$s&d=$d&r=$r";
+    
+        if( ! empty($this->photo4)) {
+            $url = avatar_img_url($this->photo4, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
+    
+    public function get_photo5( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        $url = 'http://www.gravatar.com/avatar/';
+        $url .= md5( strtolower( trim( $email ) ) );
+        $url .= "?s=$s&d=$d&r=$r";
+    
+        if( ! empty($this->photo5)) {
+            $url = avatar_img_url($this->photo5, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
+    
+    public function get_photo6( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        $url = 'http://www.gravatar.com/avatar/';
+        $url .= md5( strtolower( trim( $email ) ) );
+        $url .= "?s=$s&d=$d&r=$r";
+    
+        if( ! empty($this->photo6)) {
+            $url = avatar_img_url($this->photo6, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
+    
+    public function get_agent_logo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
+    
+        $email = $this->email;
+        // $url = 'http://www.gravatar.com/avatar/';
+        // $url .= md5( strtolower( trim( $email ) ) );
+        // $url .= "?s=$s&d=$d&r=$r";
+        $url = asset('assets/img/icon-profile.svg');
+    
+        if( ! empty($this->agent_logo)) {
+            $url = avatar_img_url($this->agent_logo, $this->photo_storage);
+        }
+    
+        if ( $img ) {
+            $url = '<img src="' . $url . '"';
+            foreach ( $atts as $key => $val )
+                $url .= ' ' . $key . '="' . $val . '"';
+                $url .= ' />';
+        }
+    
+        return $url;
+    }
 
     public function get_address(){
         $address = '';
@@ -220,6 +199,17 @@ class User extends Authenticatable
     }
     public function favourite_ads(){
         return $this->belongsToMany(Ad::class, 'favorites');
+    }
+
+    public function favoriteUsers(){
+        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id');
+    }
+    public function favoriteAgents(){
+        return $this->favoriteUsers()->where('user_type', 'agent')->orWhere('user_temp', 'agent');
+    }
+
+    public function favoriteProfessionals(){
+        return $this->favoriteUsers()->where('user_type', 'prof')->orWhere('user_temp', 'prof');
     }
 
     public function signed_up_datetime(){
@@ -348,6 +338,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Media::class); // Ensure this points to your Media model
     }
+
+    public function is_my_favorite(){
+        if (! Auth::check())
+            return false;
+        $user = Auth::user();
+
+        $favorite = Favorite::whereUserId($user->id)->where('favorite_user_id', $this->id)->first();
+        if ($favorite){
+            return true;
+        }else{
+            return false;
+        }
+    }
     
     public function getWelcomeImg() {
         if($this->is_saveuser() || $this->is_landlord()) {
@@ -363,5 +366,15 @@ class User extends Authenticatable
             'active_properties' => $this->ads()->where('status', 1)->count(),
             'inactive_properties' => $this->ads()->whereIn('status', [0,2])->count(),
         ];
+    }
+
+    public function getCityTextAttribute(){
+        return (!empty($this->new_city) ? $this->new_city 
+            : (!empty($this->city->city_name) ? $this->city->city_name : ''));
+    }
+
+    public function getStateTextAttribute(){
+        return !empty($this->new_state) ? $this->new_state 
+            : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
     }
 }

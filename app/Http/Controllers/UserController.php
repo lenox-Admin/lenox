@@ -1085,7 +1085,7 @@ class UserController extends Controller
             if($user->is_basic()) {
                 return redirect(route('profile.setup'));
             }
-            return redirect(route('dashboard'));
+            return redirect(route('new-dashboard'));
             //return redirect()->intended(route('dashboard'));
             //return redirect($request->session()->get('url.intended'));
         }else{
@@ -1188,6 +1188,34 @@ class UserController extends Controller
         }
         return ['status'=>0, 'msg'=> trans('app.error_msg')];
     }
+    
+    /**
+     * @param Request $request
+     * @return array
+     */
+
+    public function saveUserAsFavorite(Request $request){
+        if ( ! Auth::check())
+            return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login')];
+
+        $user = Auth::user();
+
+        $id = $request->id;
+        $favUser = User::whereId($id)->first();
+        
+        if ($favUser){
+            $get_previous_favorite = Favorite::whereUserId($user->id)
+                ->where('favorite_user_id', $favUser->id)->first();
+            if ( ! $get_previous_favorite){
+                Favorite::create(['user_id'=>$user->id, 'favorite_user_id'=>$favUser->id]);
+                return ['status'=>1, 'action'=>'added', 'msg'=>'<i class="fa fa-star fa-2x"></i> '];
+            }else{
+                $get_previous_favorite->delete();
+                return ['status'=>1, 'action'=>'removed', 'msg'=>'<i class="fa fa-star-o fa-2x"></i> '];
+            }
+        }
+        return ['status'=>0, 'msg'=> trans('app.error_msg')];
+    }
 
     public function replyByEmailPost(Request $request){
         $data = $request->all();
@@ -1269,6 +1297,7 @@ class UserController extends Controller
 	 * Real Estate Agent Listing
 	 */
 	public function professionallisting(Request $request) {
+        $title = "Professionals Listing";
                 if ($request->q) {
                         $users = User::select('id','name','email','mobile','address','website','office','photo','agent_logo','description','city','state','zip','fax','company','title','years_bus','video','asp','asp2','asp3','asp4','asp5','mh','th','wh','rh','fh')->whereUserType('agent')->where ( 'name', 'LIKE', "%{$request->q}%" );
                     if ($request->city) {

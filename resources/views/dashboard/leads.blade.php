@@ -2,7 +2,7 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.0') }}">
 @endsection
 @section('main')
     <main class="dashboard">

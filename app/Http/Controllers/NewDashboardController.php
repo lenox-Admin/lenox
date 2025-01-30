@@ -30,6 +30,23 @@ class NewDashboardController extends Controller
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
 
+    public function favoriteAgents() {
+        $user = Auth::user();
+		$favUsers = $user->favoriteAgents()
+            ->orderBy ('id', 'desc')
+            ->paginate (20);
+		// dd($favUsers);
+		return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
+    }
+    
+    public function favoriteProfessionals() {
+        $user = Auth::user();
+		$favUsers = $user->favoriteProfessionals()
+            ->orderBy ('id', 'desc')
+            ->paginate (20);
+		return view('dashboard.favorite.professionals', ['favUsers' => $favUsers]);
+    }
+
     public function removeFavoriteProperties(Ad $ad) {
 		$user = Auth::user();
         $user->favourite_ads()->detach($ad);
@@ -53,5 +70,12 @@ class NewDashboardController extends Controller
         $lead->delete();
         return redirect()->route('new-dashboard.leads.list')
             ->with('success', "Your lead has been removed!");
+    }
+
+    public function removeFavoriteUser(User $favUser) {
+        $user = Auth::user();
+        $userType = ($favUser->user_type == 'agent') ? 'Agent' : 'Professional';
+        $user->favoriteUsers()->detach($favUser);
+        return redirect()->back()->with('success', "$userType removed from favorites.");
     }
 }
