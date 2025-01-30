@@ -455,7 +455,7 @@
                         <li class="dropdown">
                             <a href="#" class="dropdown-toggle" class="w-auto" data-toggle="dropdown">
                                 <span class="profile-icon">
-                                    <img src="{{ Auth::user()->getWelcomeImg() }}" style="width:25px;" alt="Icon Profile">
+                                    <img src="{{ Auth::user()->getWelcomeImg() }}" alt="Icon Profile">
                                 </span><i class="fa fa-angle-down" aria-hidden="true"></i>
                             </a>
                             <ul class="dropdown-menu">

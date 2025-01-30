@@ -1,13 +1,14 @@
-<div class="main-content">
-    <div class="row">
-        @if ($user->is_agent() || $user->is_landlord())
-            @php
-                $adsCounts = $user->getAdsCounts();
-            @endphp
+@if ($user->is_agent() || $user->is_landlord())
+    @php
+        $adsCounts = $user->getAdsCounts();
+    @endphp
+    <div class="main-content">
+        <div class="row">
             <div class="col-md-12 col-xs-12 owner-welcome-container">
                 <div class="signup-welcome-text text-center">
                     {{-- <img src="{{ $user->get_agent_logo() }}" alt=""> --}}
-                    <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span></p>
+                    <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span>
+                    </p>
                 </div>
                 <div class="mt-4">
                     <h4>Account Summary</h4>
@@ -33,30 +34,42 @@
                     </div>
                 </div>
             </div>
-        @else
+        </div>
+    </div>
+@else
+    <div class="main-content dashboard-main-content">
+        <div class="row">
             <div class="col-md-6 col-xs-12">
                 <div class="signup-welcome-text">
                     {{-- <img src="{{ $user->get_agent_logo() }}" alt=""> --}}
+                    <span class="profile-icon-full">
+                        <img src="{{ asset('assets/img/icon-profile.svg') }}" alt="Icon Profile">
+                    </span>
                     <p class="welcome-text">Welcome, <span class="text-blue">{{ $user->first_name }}!</span></p>
-                    @if(session('signupCompleted'))                    
+                    @if (session('signupCompleted'))
                         <h2>Congratulations!</h2>
                         <p>Your sign up is complete!</p>
                         {{ session()->forget('signupCompleted') }}
                     @endif
                 </div>
                 <div class="signup-text">
-                <p>You can now save properties to your dashboard and share them with your spouse, parents loved ones or
-                    anyone else that you think may be interested.</p>
-                <p>We encourage you to also research professionals such as local real estate agents, mortgage people, real
-                    estate attorneys, or home improvement pro’s who may be guide you through the process.</p>
+                    <p>You can now save properties to your dashboard and share them with your spouse, parents
+                        loved ones or
+                        anyone else that you think may be interested.</p>
+                    <p>We encourage you to also research professionals such as local real estate agents,
+                        mortgage people, real
+                        estate attorneys, or home improvement pro’s who may be guide you through the process.
+                    </p>
                     @if ($user->is_saveuser())
-                        <a class="light-blue-button" href="#">Start Searching<span class="menu-icon"><img src="{{ asset('assets/img/arrow-white.svg') }}" alt="Icon Arrow"></span></a>
+                        <a class="light-blue-button" href="#">Start Searching<span class="menu-icon"><img
+                                    src="{{ asset('assets/img/arrow-white.svg') }}" alt="Icon Arrow"></span></a>
                     @endif
                 </div>
             </div>
             <div class="col-md-6 col-xs-12">
-                <img class="w-100" src="{{ asset('assets/img/dashboard-img.png') }}" alt="The Future of RealEstate is Here" />
+                <img class="w-100" src="{{ asset('assets/img/dashboard-img.png') }}"
+                    alt="The Future of RealEstate is Here" />
             </div>
-        @endif
+        </div>
     </div>
-</div>
+@endif
