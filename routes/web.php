@@ -182,6 +182,7 @@ Route::get('directory_ad', ['as' => 'directory_ad', 'uses'=>'DirectoryController
 Route::get('slider', ['as' => 'slider', 'uses'=>'AdsController@slider']);
 
 Route::post('save-ad-as-favorite', ['as' => 'save_ad_as_favorite', 'uses'=>'UserController@saveAdAsFavorite']);
+Route::post('save-user-as-favorite', ['as' => 'save_user_as_favorite', 'uses'=>'UserController@saveUserAsFavorite']);
 Route::post('report-post', ['as' => 'report_ads_pos', 'uses'=>'AdsController@reportAds']);
 Route::post('reply-by-email', ['as' => 'reply_by_email_post', 'uses'=>'UserController@replyByEmailPost']);
 Route::post('recommend', ['as' => 'recommend_post', 'uses'=>'UserController@recommendPost']);
@@ -224,7 +225,12 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
     Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
     Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
         Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
-        Route::get('/properties/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']); 
+        Route::get('/property/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']);
+        
+        Route::get('/agents', ['as'=>'agents', 'uses' => 'NewDashboardController@favoriteAgents']);
+        Route::get('/professionals', ['as'=>'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
+        Route::get('/user/delete/{favUser}', ['as'=>'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
+
     });
     Route::group(['prefix'=>'leads','as' => 'new-dashboard.leads.'], function() {
         Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);

@@ -34,15 +34,15 @@
             Properties
           </a>
         </li>
-        <li>
-          <a href="#">
+        <li class="@if (Request::routeIs('new-dashboard.favorite.professionals')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard.favorite.professionals') }}">
             <span class="menu-icon"><img src="{{ asset('assets/img/icon-professionals.svg') }}"
                 alt="Icon Professionals" /></span>
             Professionals
           </a>
         </li>
-        <li>
-          <a href="#">
+        <li class="@if (Request::routeIs('new-dashboard.favorite.agents')) {{'active'}} @endif">
+          <a href="{{ route('new-dashboard.favorite.agents') }}">
             <span class="menu-icon"><img src="{{ asset('assets/img/icon-agents.svg') }}"
                 alt="Icon Agents" /></span>
             Agents
