@@ -131,7 +131,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="zip-id" class="form-label">Zip *</label>
-                                <input type="text" class="form-control" id="zip-id" name="zip" placeholder="ex: 10001" required>
+                                <input type="number" class="form-control" id="zip-id" name="zip" placeholder="ex: 10001" required>
                                 <div class="invalid-feedback">Please enter a valid zip code.</div>
                             </div>
                         </div>
@@ -218,7 +218,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="zip-id-1" class="form-label">Zip</label>
-                                <input type="text" class="form-control" id="zip-id-1" name="zip" placeholder="ex: 10001">
+                                <input type="number" class="form-control" id="zip-id-1" name="zip" placeholder="ex: 10001">
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -353,7 +353,7 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="zip-id-2" class="form-label">Zip *</label>
-                                <input type="text" class="form-control" id="zip-id-2" name="zip" placeholder="ex: 10001" required>
+                                <input type="number" class="form-control" id="zip-id-2" name="zip" placeholder="ex: 10001" required>
                                 <div class="invalid-feedback">Please enter a valid zip code.</div>
                             </div>
                         </div>
