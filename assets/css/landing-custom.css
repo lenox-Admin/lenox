@@ -1111,6 +1111,7 @@ section.footer-banner-section img {
     .landing-banner form.form-inline .form-group .form-control {
         width: 100%;
     }
+
     .inner-top-banner .box {
         margin: 80px 0 0;
     }
@@ -1138,7 +1139,7 @@ section.footer-banner-section img {
         left: 100px;
     }
 
-    .property img { 
+    .property img {
         height: auto;
     }
 }
@@ -1210,6 +1211,7 @@ section.footer-banner-section img {
     #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a {
         font-size: 18px;
     }
+
     .property-slider .slick-track {
         left: 80px;
     }
@@ -1390,7 +1392,7 @@ section.footer-banner-section img {
 @media only screen and (max-width: 992px) {
 
     .row.reverce-row {
-        display: flex    ;
+        display: flex;
         flex-direction: column-reverse;
     }
 
@@ -1443,10 +1445,16 @@ section.footer-banner-section img {
     .innerpage section {
         padding: 40px 0;
     }
-    .collection-of-ads-section .right, .connect-directly-section .center {
+
+    .collection-of-ads-section .right,
+    .connect-directly-section .center {
         text-align: left;
     }
-    .collection-of-ads-section img, .connect-directly-section img, .professionals-available-section img, .attractive-information-section img {
+
+    .collection-of-ads-section img,
+    .connect-directly-section img,
+    .professionals-available-section img,
+    .attractive-information-section img {
         width: 100%;
         height: auto;
     }
@@ -1494,16 +1502,25 @@ section.footer-banner-section img {
     main {
         padding: 0 15px;
     }
+
     .landing-banner form.form-inline select.form-control {
         width: 130px;
         font-size: 16px;
     }
+
     .landing-banner form.form-inline .form-group .form-control {
         font-size: 16px;
     }
-    .landing-section3, .landing-section6, #footer .footer-dropdown-menu-box, #footer .footer-custom, .inner-top-banner, .footer-banner-section {
+
+    .landing-section3,
+    .landing-section6,
+    #footer .footer-dropdown-menu-box,
+    #footer .footer-custom,
+    .inner-top-banner,
+    .footer-banner-section {
         margin: 0 -15px;
     }
+
     .landing-banner h1 {
         font-size: 52px;
         line-height: 68px;
@@ -1645,12 +1662,14 @@ section.footer-banner-section img {
         justify-content: left;
     }
 
-    .inner-top-banner .box p, .innerpage section p {
+    .inner-top-banner .box p,
+    .innerpage section p {
         font-size: 24px;
         line-height: 34px;
     }
 
-    .inner-top-banner .box p span, .innerpage section p span {
+    .inner-top-banner .box p span,
+    .innerpage section p span {
         font-size: 27px;
         line-height: 34px;
     }
@@ -1662,5 +1681,5 @@ section.footer-banner-section img {
     .property-slider .slick-track {
         left: 0;
     }
-    
+
 }
