@@ -222,4 +222,8 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     .inactive-properties {
         background-color: #f9f1d4;
     }
+    .profile-icon-full {
+        display: block;
+        margin: 25px auto;
+    }
 }

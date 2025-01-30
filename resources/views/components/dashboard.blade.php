@@ -1,3 +1,7 @@
+@php
+    $profileImage = ($user->is_landlord() || $user->is_saveuser())
+        ? $user->get_photo() : $user->get_agent_logo();
+@endphp
 @if ($user->is_agent() || $user->is_landlord())
     @php
         $adsCounts = $user->getAdsCounts();
@@ -6,7 +10,9 @@
         <div class="row">
             <div class="col-md-12 col-xs-12 owner-welcome-container">
                 <div class="signup-welcome-text text-center">
-                    {{-- <img src="{{ $user->get_agent_logo() }}" alt=""> --}}
+                    <span class="profile-icon-full">
+                        <img src="{{ $profileImage }}" alt="Icon Profile">
+                    </span>
                     <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span>
                     </p>
                 </div>
@@ -41,9 +47,8 @@
         <div class="row">
             <div class="col-md-6 col-xs-12">
                 <div class="signup-welcome-text">
-                    {{-- <img src="{{ $user->get_agent_logo() }}" alt=""> --}}
                     <span class="profile-icon-full">
-                        <img src="{{ asset('assets/img/icon-profile.svg') }}" alt="Icon Profile">
+                        <img src="{{ $profileImage }}" alt="Icon Profile">
                     </span>
                     <p class="welcome-text">Welcome, <span class="text-blue">{{ $user->first_name }}!</span></p>
                     @if (session('signupCompleted'))
@@ -61,8 +66,9 @@
                         estate attorneys, or home improvement pro’s who may be guide you through the process.
                     </p>
                     @if ($user->is_saveuser())
-                        <a class="light-blue-button" href="#">Start Searching<span class="menu-icon"><img
-                                    src="{{ asset('assets/img/arrow-white.svg') }}" alt="Icon Arrow"></span></a>
+                        <a class="light-blue-button" href="{{ route('home') }}" target="_blank">
+                            Start Searching<span class="menu-icon">
+                            <img src="{{ asset('assets/img/arrow-white.svg') }}" alt="Icon Arrow"></span></a>
                     @endif
                 </div>
             </div>

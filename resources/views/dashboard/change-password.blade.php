@@ -35,7 +35,7 @@
                                 </div>
                             </div>
                         </div>           
-                        <button type="button" class="btn btn-lg btn-default btn-cancel">Cancel</button>
+                        <button type="button" onclick="$('form').trigger('reset');" class="btn btn-lg btn-default btn-cancel">Cancel</button>
                         <button type="submit" class="btn btn-lg btn-primary btn-save">Save Changes</button>
                     </form>
                 </div>
