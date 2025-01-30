@@ -52,8 +52,9 @@
                                             <td>{{ $item->message }}</td>
                                             <td>{{ \Carbon\Carbon::parse($item->created_at)->toDayDateTimeString() }}</td>
                                             <td class="text-center">
-                                                <a class="blue-text" href="{{ route('new-dashboard.leads.remove', $item->id) }}">
-                                                    Remove
+                                                <!-- Remove Icon -->
+                                                <a href="{{ route('new-dashboard.leads.remove', $item->id) }}" class="remove-icon" title="Remove">
+                                                    <i class="glyphicon glyphicon-trash"></i>
                                                 </a>
                                             </td>
                                         </tr>
