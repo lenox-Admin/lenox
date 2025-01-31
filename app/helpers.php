@@ -62,7 +62,7 @@ if (!function_exists('avatar_img_url')) {
     function avatar_img_url($img = '', $source){
         $url_path = '';
         if ($img){
-            if ($source == 'public'){
+            if (empty($source) || $source == 'public'){
                 $url_path = asset('uploads/avatar/'.$img);
             }elseif ($source == 's3'){
                 $url_path = \Illuminate\Support\Facades\Storage::disk('s3')->url('uploads/avatar/'.$img);
