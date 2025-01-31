@@ -39,7 +39,6 @@ class User extends Authenticatable
         // $url .= md5( strtolower( trim( $email ) ) );
         // $url .= "?s=$s&d=$d&r=$r";
         $url = asset('assets/img/icon-profile.svg');
-    
         if( ! empty($this->photo)) {
             $url = avatar_img_url($this->photo, $this->photo_storage);
         }
