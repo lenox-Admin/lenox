@@ -29,6 +29,16 @@ class NewDashboardController extends Controller
 		
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
+    
+    public function myProperties() {
+		$user = Auth::user();
+		$ads = $user->ads()
+            ->with('city', 'country', 'state')
+            ->orderBy ('id', 'desc')
+            ->paginate ( 20 );
+		
+		return view('dashboard.property-list', ['ads' => $ads]);
+    }
 
     public function favoriteAgents() {
         $user = Auth::user();

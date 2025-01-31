@@ -236,6 +236,7 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
         Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
     });
+    Route::get('/property/list', ['as'=>'property.list', 'uses' => 'NewDashboardController@myProperties']);
     Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
     Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
