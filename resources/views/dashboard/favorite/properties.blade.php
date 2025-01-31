@@ -2,7 +2,7 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.0') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.1') }}">
     @endsection
 @section('main')
     <main class="dashboard">
@@ -17,11 +17,11 @@
                                 <thead class="grey-text">
                                     <tr>
                                         <th>PHOTOS</th>
-                                        <th style="text-align: left">NAME</th>
-                                        <th style="text-align: left">ADDRESS</th>
-                                        <th style="text-align: right">PRICE</th>
-                                        <th style="text-align: right">STATUS</th>
-                                        <th style="text-align: right">ACTION</th>
+                                        <th>NAME</th>
+                                        <th>ADDRESS</th>
+                                        <th>PRICE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -47,17 +47,17 @@
                                                     <br>{{ $ad->zipcode }}
                                                 </p>
                                             </td>
-                                            <td class="text-right blue-text fw-500">
+                                            <td class="text-left blue-text fw-500">
                                                 @if($ad->price != 0)
                                                     ${{ number_format($ad->price) }}
                                                 @elseif($ad->sqft_price)
                                                     ${{ number_format($ad->sqft_price) }}/SQFT
                                                 @endif
                                             </td>
-                                            <td class="text-center">
+                                            <td class="text-left">
                                                 <span class="badge badge-pill status-{{ strtolower($ad->ad_status_badge) }}">{{ $ad->ad_status_badge }}</span>
                                             </td>
-                                            <td class="text-center" data-share-url="{{ route('single_ad', $ad->slug) }}">
+                                            <td class="text-left" data-share-url="{{ route('single_ad', $ad->slug) }}">
                                                 <div class="d-inline">
                                                     <!-- Remove Icon -->
                                                     <a href="{{ route('new-dashboard.favorite.property.remove', $ad->id) }}" class="remove-icon" title="Remove">
@@ -120,13 +120,13 @@
                 "columnDefs": [
                     {
                         orderable: false,
-                        targets: [0, -1] // Disable sorting for the first and second columns
+                        targets: [-1,0] // Disable sorting for the first and second columns
                     }
                 ],
                 language: {
                     paginate: {
                         previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
-                        next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // Right arrow
+                        next: '<i class="glyphicon glyphicon-chevron-left"></i>'   // left arrow
                     },
                     emptyTable: "You do not have any favorite property" // Message for no data
                 },
@@ -150,8 +150,7 @@
                 var row = $(this).closest('td');
                 var shareUrl = row.data('share-url'); // Retrieve ad slug from row's data attribute
 
-                // Construct the current URL for the ad (replace with your route logic if needed)
-                var shareText = "Check out this amazing ad!"; // Customize share text as needed
+                var shareText = "Check out this amazing property!"; // Customize share text as needed
 
                 var platform = $(this).data('platform');
                 
