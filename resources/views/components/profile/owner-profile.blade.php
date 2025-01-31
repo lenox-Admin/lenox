@@ -173,29 +173,35 @@
         <div class="card mb-4">
             <div class="card-body">
                 <h2 class="card-title mb-4">My Videos</h2>
-                <div class="row g-4  mb-3">
-                    <div class="col-md-6">
+                <div class="row g-4">
+                    @if(!empty($userData->video))
+                    <div class="col-md-6 mb-3">
                         <div class="ratio ratio-16x9">
                             <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    @endif
+                    @if(!empty($userData->video2))
+                    <div class="col-md-6 mb-3">
                         <div class="ratio ratio-16x9">
                             <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
                         </div>
                     </div>
-                </div>
-                <div class="row g-4">
+                    @endif
+                    @if(!empty($userData->video3))
                     <div class="col-md-6">
                         <div class="ratio ratio-16x9">
                             <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
                         </div>
                     </div>
+                    @endif
+                    @if(!empty($userData->video4))
                     <div class="col-md-6">
                         <div class="ratio ratio-16x9">
                             <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -254,7 +260,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Title</label>
-                            <input type="text" class="form-control" placeholder="Enter tags" name="title" id="title" value="{{ $userData->title }}">
+                            <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number</label>
@@ -364,12 +370,13 @@
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile</label>
-                            <input type="tel" class="form-control" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Office Phone</label>
-                            <input type="tel" class="form-control" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Description</label>
@@ -435,6 +442,8 @@
                         <button type="button" class="btn btn-secondary mt-2"
                             onclick="document.getElementById('fileInput').click()">Browse</button>
                     </div>
+                    <div class="alerts-container mt-3"></div>
+
                     <div class="uploaded-images mb-3" id="imagePreview">
                         <!-- Images will be added here -->
                     </div>
