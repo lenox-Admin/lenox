@@ -86,7 +86,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('logout') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out.svg') }}"
             alt="Icon Logout" /></span>
         Logout
