@@ -202,14 +202,20 @@ class User extends Authenticatable
     }
 
     public function favoriteUsers(){
-        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id');
+        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id', 'id');
     }
     public function favoriteAgents(){
-        return $this->favoriteUsers()->where('user_type', 'agent')->orWhere('user_temp', 'agent');
+        return $this->favoriteUsers()->where(function ($query) {
+            $query->where('user_type', 'agent')
+                  ->orWhere('user_temp', 'agent');
+        });
     }
 
     public function favoriteProfessionals(){
-        return $this->favoriteUsers()->where('user_type', 'prof')->orWhere('user_temp', 'prof');
+        return $this->favoriteUsers()->where(function ($query) {
+            $query->where('user_type', 'prof')
+                  ->orWhere('user_temp', 'prof');
+        });
     }
 
     public function signed_up_datetime(){
