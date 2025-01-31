@@ -6,7 +6,7 @@
 
          <div class="profile-images">
              <div class="image-wrapper">
-                 <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Profile Photo">
+                 <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
                  <label for="profile-photo-input" class="edit-icon">
                      <i class="fas fa-pencil"></i>
                  </label>

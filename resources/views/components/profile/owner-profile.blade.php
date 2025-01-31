@@ -7,7 +7,7 @@
 
         <div class="profile-images">
             <div class="image-wrapper">
-                <img id="company-logo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->agent_logo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Company Logo">
+                <img id="company-logo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}" alt="Company Logo">
                 <label for="company-logo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
@@ -16,7 +16,7 @@
             </div>
 
             <div class="image-wrapper">
-                <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Profile Photo">
+                <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
                 <label for="profile-photo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="col-md-12">
-                        <div class="mt-3">
+                        <div class="mb-3">
                             <label class="text-muted small">Title</label>
                             <p class="text-muted small mt-2">
                                 {{ $userData->title }}
@@ -171,33 +171,33 @@
 
         <!-- Videos Section -->
         <div class="card mb-4">
-        <div class="card-body">
-            <h2 class="card-title mb-4">My Videos</h2>
-            <div class="row g-4  mb-3">
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
+            <div class="card-body">
+                <h2 class="card-title mb-4">My Videos</h2>
+                <div class="row g-4  mb-3">
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
         </div>
 
         <!-- Work Photos Section -->
