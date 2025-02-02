@@ -45,7 +45,6 @@ class NewDashboardController extends Controller
 		$favUsers = $user->favoriteAgents()
             ->orderBy ('id', 'desc')
             ->paginate (20);
-		// dd($favUsers);
 		return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
     }
     

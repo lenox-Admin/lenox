@@ -12,17 +12,17 @@
                 <form class="form-inline" action="{{ route('listing') }}" method="get">
                     <div class="select-option">
                         <select class="form-control" name="category" id="main-category">
-                            <option value="">For Sale</option>
+                            <option value="">All for sale</option>
                             <option value="">Property Type</option>
-                            <option name="residential_rental" id="category_residential" value="residential_rental">
-                                Residential Properties for Rent</option>
                             <option name="residential_sale" id="category_residential_sale" value="residential_sale">
-                                Residential Properties for Sale</option>
-                            <option name="commercial_rental" id="category_commercial" value="commercial_rental">
-                                Commercial Properties for Rent</option>
+                                Residential for sale</option>
                             <option name="commercial_sale" id="category_commercial_sale" value="commercial_sale">
-                                Commercial Properties for Sale</option>
-                            <option name="land_sale" id="category_land_sale" value="land_sale">Land for Sale</option>
+                                Commercial for sale</option>
+                            <option name="residential_rental" id="category_residential" value="residential_rental">
+                                Residential for rent</option>
+                            <option name="commercial_rental" id="category_commercial" value="commercial_rental">
+                                Commercial for rent</option>                            
+                            <option name="land_sale" id="category_land_sale" value="land_sale">Land for sale</option>
                         </select>
                     </div>
                     <div class="form-group">

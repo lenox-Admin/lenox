@@ -1220,21 +1220,31 @@ class UserController extends Controller
     public function replyByEmailPost(Request $request){
         $data = $request->all();
         //$data['email'];
-        $ad_id = $request->ad_id;
-        $ad = Ad::find($ad_id);
-        $user_id = $ad->user->id;
-        $slug = $ad->slug;
+        if(!empty($request->ad_id)) {
+            $ad_id = $request->ad_id;
+            $ad = Ad::find($ad_id);
+            $user_id = $ad->user->id;
+            $slug = $ad->slug;
+            $emailTo = $ad->user->email;
+            $subject = 'Contact regarding: '.$ad->title . ' ' .$ad->slug;
+        } else if(!empty($request->agent_id)) {
+            $user_id = $request->agent_id;
+            $slug = null;
+            $emailTo = User::find($request->agent_id)->email;
+            $subject = 'Contact regarding: Professional Service';
+        }
+
         $request->request->add(['user_id' => $user_id, 'slug' => $slug]);
                 
-        if ($ad){
+        if (!empty($user_id)){
             //$to_email = $ad->user->email;
-            $to_email = "ronmellojr@gmail.com";
+            // $to_email = "ronmellojr@gmail.com";
             Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug']));
-            if ($to_email){
+            if ($emailTo){
                 try{
-                    Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $ad) {
+                    Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
                         $m->from(get_option('email_address'), get_option('site_name'));
-                        $m->to($ad->user->email, $ad->user->name)->subject('Contact regarding: '.$ad->title . ' ' .$ad->slug);
+                        $m->to($emailTo)->subject($subject);
                         $m->replyTo($data['email'], $data['name']);
                     });
                 }catch (\Exception $e){

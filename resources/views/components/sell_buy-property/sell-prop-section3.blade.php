@@ -19,12 +19,12 @@
         <div class="row align-items-center row2">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img1.png') }}"
-                    alt="People who decide to sell a house on their own actually make less money">
+                    alt="People who decide to sell a house on their own Usually make less money">
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12 right">
-                <h2>People who decide to sell a house on their own <span class="text-blue">actually make less
+                <h2>People who decide to sell a house on their own <span class="text-blue">Usually make less
                         money</span></h2>
-                <p>Also understand that many people who decide to sell a house on their own actually make less money
+                <p>Also understand that many people who decide to sell a house on their own often times make less money
                     because they don't fully understand the market. The biggest tip we can give anyone who is thinking
                     about selling on their own is to do as much research about the process as you can and put a great
                     team around you to make you successful.</p>
@@ -34,7 +34,7 @@
             <div class="col-md-8 col-sm-12 col-xs-12 right">
                 <h2>Let <span class="text-blue">our resources</span> and information help you</h2>
                 <p>Below is a list of pro's and con's of working with a real estate agent. <span
-                        class="blue-text">1-800<span class="blue-text font-gendy">RealEstate</span>.com</span> has lots
+                        class="logo-text">1-800<span class="blue-text font-gendy">RealEstate</span>.com</span> has lots
                     of resources and information to help you find a great agent or guide you through the process alone
                     if you feel you can do better yourself</p>
             </div>

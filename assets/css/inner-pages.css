@@ -99,15 +99,16 @@
     margin-bottom: 150px;
 }
 
-.innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .blue-text {
+.innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .logo-text {
     font-size: 24px;
     line-height: 36px;
     white-space: nowrap;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .innerpage.sell_buy-property-inner .sell-buy-prop-section3 p .font-gendy {
     font-weight: 400;
+    font-size: 26px;
 }
 
 .innerpage .sell-buy-prop-section4 {

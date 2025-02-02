@@ -39,7 +39,6 @@ class User extends Authenticatable
         // $url .= md5( strtolower( trim( $email ) ) );
         // $url .= "?s=$s&d=$d&r=$r";
         $url = asset('assets/img/icon-profile.svg');
-    
         if( ! empty($this->photo)) {
             $url = avatar_img_url($this->photo, $this->photo_storage);
         }
@@ -202,14 +201,20 @@ class User extends Authenticatable
     }
 
     public function favoriteUsers(){
-        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id');
+        return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id', 'id');
     }
     public function favoriteAgents(){
-        return $this->favoriteUsers()->where('user_type', 'agent')->orWhere('user_temp', 'agent');
+        return $this->favoriteUsers()->where(function ($query) {
+            $query->where('user_type', 'agent')
+                  ->orWhere('user_temp', 'agent');
+        });
     }
 
     public function favoriteProfessionals(){
-        return $this->favoriteUsers()->where('user_type', 'prof')->orWhere('user_temp', 'prof');
+        return $this->favoriteUsers()->where(function ($query) {
+            $query->where('user_type', 'prof')
+                  ->orWhere('user_temp', 'prof');
+        });
     }
 
     public function signed_up_datetime(){
