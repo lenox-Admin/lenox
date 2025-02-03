@@ -13,8 +13,8 @@
     line-height: 1.6;
 }
 
-.card-body h2 {
-    color: #0DB3C5;
+.card-body h2,h3,h4 {
+    color: #5ab4bd;
     margin-top: 0;
 }
 
