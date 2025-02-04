@@ -855,57 +855,60 @@
         const tabContainer = document.querySelector(".tabs");
         const contentItems = document.querySelectorAll(".tab-content .content");
 
-        let autoChangeInterval; // Variable for auto-change interval
-        let tabChangeIntervalTime = 3000; // 3 seconds
-        let isMobileView = window.innerWidth <= 767; // Detect initial screen size
+        let autoChangeInterval;
+        let tabChangeIntervalTime = 3000;
+        let isMobileView = window.innerWidth <= 767;
+        let resizeTimeout;
+        let lastActiveTabIndex = 0;
+        let lastSwitchTime = Date.now(); // Track last switch time
 
         if (!tabContainer || contentItems.length === 0) return;
 
         function setupTabsAndAccordions() {
-            // Clear previous tabs before adding new ones
             tabContainer.innerHTML = "";
 
             contentItems.forEach((content, index) => {
-                const formattedIndex = index < 9 ? `0${index + 1}` : `${index + 1}`; // Format index
+                const formattedIndex = index < 9 ? `0${index + 1}` : `${index + 1}`;
 
                 // Create Tab Button (Desktop)
                 const tab = document.createElement("button");
                 tab.textContent = formattedIndex;
                 tab.setAttribute("data-index", index);
 
-                // Tab click event
                 tab.addEventListener("click", function() {
+                    lastActiveTabIndex = index;
+                    lastSwitchTime = Date.now(); // Update last switch time
                     activateTab(index);
-                    restartAutoChange();
                 });
 
-                tab.addEventListener("mouseenter", function() {
-                    stopAutoChange();
-                });
-
-                tab.addEventListener("mouseleave", function() {
-                    restartAutoChange();
-                });
+                // ✅ Stop auto-change on tab hover
+                tab.addEventListener("mouseenter", stopAutoChange);
+                tab.addEventListener("mouseleave", resumeAutoChange);
 
                 tabContainer.appendChild(tab);
 
                 // Create Accordion Title (Mobile)
                 const accordionTitle = document.createElement("div");
                 accordionTitle.classList.add("accordion-title");
-                accordionTitle.textContent = `${formattedIndex}`;
+                accordionTitle.textContent = `Section ${formattedIndex}`;
                 accordionTitle.addEventListener("click", function() {
                     toggleAccordion(content);
                 });
 
-                // Add Accordion Title to the content div (for mobile view)
                 content.insertBefore(accordionTitle, content.firstChild);
+
+                // ✅ Stop auto-change on content hover
+                content.addEventListener("mouseenter", stopAutoChange);
+                content.addEventListener("mouseleave", resumeAutoChange);
             });
 
             updateViewMode();
         }
 
         function activateTab(index) {
-            if (!isMobileView) { // Only apply tab logic for desktop
+            if (!isMobileView) {
+                lastActiveTabIndex = index;
+
                 document.querySelectorAll(".tabs button").forEach((tab, i) => {
                     tab.classList.toggle("active", i === index);
                 });
@@ -918,27 +921,25 @@
 
         function toggleAccordion(selectedContent) {
             if (isMobileView) {
-                // Close all accordions except the clicked one
                 contentItems.forEach((content) => {
-                    if (content !== selectedContent) {
-                        content.classList.remove("active");
-                    }
+                    if (content !== selectedContent) content.classList.remove("active");
                 });
-
-                // Toggle the clicked accordion
                 selectedContent.classList.toggle("active");
             }
         }
 
         function startAutoChange() {
-            if (!isMobileView) { // Only enable auto-switch in desktop view
+            if (!isMobileView) {
+                stopAutoChange(); // Ensure no duplicate intervals
                 autoChangeInterval = setInterval(() => {
-                    let activeTabIndex = [...document.querySelectorAll(".tabs button")].findIndex((
-                        tab) => tab.classList.contains("active"));
-                    const nextTabIndex = (activeTabIndex + 1) % contentItems
-                    .length; // Loop back to the first tab
-                    activateTab(nextTabIndex);
-                }, tabChangeIntervalTime);
+                    let elapsedTime = Date.now() - lastSwitchTime;
+
+                    if (elapsedTime >= tabChangeIntervalTime) {
+                        lastActiveTabIndex = (lastActiveTabIndex + 1) % contentItems.length;
+                        lastSwitchTime = Date.now(); // Update last switch time
+                        activateTab(lastActiveTabIndex);
+                    }
+                }, 100); // Check every 100ms without resetting interval
             }
         }
 
@@ -946,31 +947,30 @@
             clearInterval(autoChangeInterval);
         }
 
-        function restartAutoChange() {
-            stopAutoChange(); // Stop current interval
-            startAutoChange(); // Restart interval
+        function resumeAutoChange() {
+            lastSwitchTime = Date.now(); // Resume from current state
+            startAutoChange();
         }
 
         function updateViewMode() {
-            isMobileView = window.innerWidth <= 767; // Update screen size check
+            isMobileView = window.innerWidth <= 767;
 
             if (isMobileView) {
-                stopAutoChange(); // Disable auto-switch on mobile
-                activateTab(-1); // Deactivate all tabs
-                contentItems[0].classList.add("active"); // Activate first accordion
+                stopAutoChange();
+                contentItems[0].classList.add("active");
             } else {
-                activateTab(0); // Activate first tab in desktop
-                startAutoChange(); // Start auto-switching for desktop
+                activateTab(lastActiveTabIndex); // Keep last active tab
+                startAutoChange(); // Continue without resetting counter
             }
         }
 
-        // ✅ Setup tabs and accordions on page load
-        setupTabsAndAccordions();
+        function handleResize() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(updateViewMode, 200);
+        }
 
-        // ✅ Detect screen resize dynamically
-        window.addEventListener("resize", function() {
-            updateViewMode();
-        });
+        setupTabsAndAccordions();
+        window.addEventListener("resize", handleResize);
     });
 </script>
 
