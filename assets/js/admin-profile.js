@@ -279,8 +279,11 @@ $(document).ready(function () {
                 },
                 success: function (response) {
                     if (response.success) {
-                        var imgElement = imageType === 'company-logo' ? $('#company-logo') : $('#profile-photo');
-                        imgElement.attr('src', response.image_url);
+                        if (imageType === 'company-logo') {
+                            $('#company-logo').attr('src', response.image_url);
+                        } else {
+                            $('#profile-photo, #icon-profile').attr('src', response.image_url);
+                        }
                         showAlert('Image uploaded successfully!', 'success');
                     } else {
                         showAlert('Error uploading image. Please try again.', 'danger');

@@ -7,7 +7,7 @@
 
         <div class="profile-images">
             <div class="image-wrapper">
-                <img id="company-logo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}" alt="Company Logo">
+                <img id="company-logo" src="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}" alt="Company Logo">
                 <label for="company-logo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
@@ -22,9 +23,9 @@
     @yield('page-css')
 
     @if (get_option('additional_css'))
-        <style type="text/css">
-            {{ get_option('additional_css') }}
-        </style>
+    <style type="text/css">
+    {{ get_option('additional_css') }}
+    </style>
     @endif
 
     <script src="{{ asset('assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js') }}"></script>
@@ -450,37 +451,39 @@
                         </ul>
                     </li>
                 </ul>
-                @if (Auth::check())                    
-                    <ul class="nav navbar-nav navbar-right logged-in">
-                        <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" class="w-auto" data-toggle="dropdown">
-                                <span class="profile-icon">
-                                    <img src="{{ Auth::user()->getWelcomeImg() }}" alt="Icon Profile">
-                                </span><i class="fa fa-angle-down" aria-hidden="true"></i>
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a href="{{ route('logout') }}">
+                @if (Auth::check())
+                <ul class="nav navbar-nav navbar-right logged-in">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" class="w-auto" data-toggle="dropdown">
+                            <span class="profile-icon">
+                                <img src="{{ Auth::user()->getWelcomeImg() }}" alt="Icon Profile" id="icon-profile">
+                            </span><i class="fa fa-angle-down" aria-hidden="true"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{{ route('logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
                                 </a></li>
-                            </ul>
-                        </li>
-                    </ul>
+                            <!-- <li><a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
+                            </li> -->
+                        </ul>
+                    </li>
+                </ul>
                 @else
-                    <ul class="nav navbar-nav navbar-right">
-                        @if (Auth::check())
-                            <li><a href="{{ route('logout') }}">
-                                    <p class="nav-header">Logout</p>
-                                </a>
-                            </li>
-                        @else
-                            <li>
-                                <a href="{{ route('login') }}">Login</a>
-                                </li>
-                            <li><a href="{{ url('') }}/user/create">
-                                    <p class="nav-header">Sign Up</p>
-                                </a></li>
-                        @endif
-                    </ul>
+                <ul class="nav navbar-nav navbar-right">
+                    @if (Auth::check())
+                    <li><a href="{{ route('logout') }}">
+                            <p class="nav-header">Logout</p>
+                        </a>
+                    </li>
+                    @else
+                    <li>
+                        <a href="{{ route('login') }}">Login</a>
+                    </li>
+                    <li><a href="{{ url('') }}/user/create">
+                            <p class="nav-header">Sign Up</p>
+                        </a></li>
+                    @endif
+                </ul>
                 @endif
             </div>
         </div>
