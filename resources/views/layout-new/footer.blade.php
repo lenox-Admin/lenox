@@ -850,5 +850,129 @@
     });
 </script>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const tabContainer = document.querySelector(".tabs");
+        const contentItems = document.querySelectorAll(".tab-content .content");
+
+        let autoChangeInterval;
+        let tabChangeIntervalTime = 3000;
+        let isMobileView = window.innerWidth <= 767;
+        let resizeTimeout;
+        let lastActiveTabIndex = 0;
+        let lastSwitchTime = Date.now(); // Track last switch time
+
+        if (!tabContainer || contentItems.length === 0) return;
+
+        function setupTabsAndAccordions() {
+            tabContainer.innerHTML = "";
+
+            contentItems.forEach((content, index) => {
+                const formattedIndex = index < 9 ? `0${index + 1}` : `${index + 1}`;
+
+                // Create Tab Button (Desktop)
+                const tab = document.createElement("button");
+                tab.textContent = formattedIndex;
+                tab.setAttribute("data-index", index);
+
+                tab.addEventListener("click", function() {
+                    lastActiveTabIndex = index;
+                    lastSwitchTime = Date.now(); // Update last switch time
+                    activateTab(index);
+                });
+
+                // ✅ Stop auto-change on tab hover
+                tab.addEventListener("mouseenter", stopAutoChange);
+                tab.addEventListener("mouseleave", resumeAutoChange);
+
+                tabContainer.appendChild(tab);
+
+                // Create Accordion Title (Mobile)
+                const accordionTitle = document.createElement("div");
+                accordionTitle.classList.add("accordion-title");
+                accordionTitle.textContent = `Section ${formattedIndex}`;
+                accordionTitle.addEventListener("click", function() {
+                    toggleAccordion(content);
+                });
+
+                content.insertBefore(accordionTitle, content.firstChild);
+
+                // ✅ Stop auto-change on content hover
+                content.addEventListener("mouseenter", stopAutoChange);
+                content.addEventListener("mouseleave", resumeAutoChange);
+            });
+
+            updateViewMode();
+        }
+
+        function activateTab(index) {
+            if (!isMobileView) {
+                lastActiveTabIndex = index;
+
+                document.querySelectorAll(".tabs button").forEach((tab, i) => {
+                    tab.classList.toggle("active", i === index);
+                });
+
+                contentItems.forEach((content, i) => {
+                    content.classList.toggle("active", i === index);
+                });
+            }
+        }
+
+        function toggleAccordion(selectedContent) {
+            if (isMobileView) {
+                contentItems.forEach((content) => {
+                    if (content !== selectedContent) content.classList.remove("active");
+                });
+                selectedContent.classList.toggle("active");
+            }
+        }
+
+        function startAutoChange() {
+            if (!isMobileView) {
+                stopAutoChange(); // Ensure no duplicate intervals
+                autoChangeInterval = setInterval(() => {
+                    let elapsedTime = Date.now() - lastSwitchTime;
+
+                    if (elapsedTime >= tabChangeIntervalTime) {
+                        lastActiveTabIndex = (lastActiveTabIndex + 1) % contentItems.length;
+                        lastSwitchTime = Date.now(); // Update last switch time
+                        activateTab(lastActiveTabIndex);
+                    }
+                }, 100); // Check every 100ms without resetting interval
+            }
+        }
+
+        function stopAutoChange() {
+            clearInterval(autoChangeInterval);
+        }
+
+        function resumeAutoChange() {
+            lastSwitchTime = Date.now(); // Resume from current state
+            startAutoChange();
+        }
+
+        function updateViewMode() {
+            isMobileView = window.innerWidth <= 767;
+
+            if (isMobileView) {
+                stopAutoChange();
+                contentItems[0].classList.add("active");
+            } else {
+                activateTab(lastActiveTabIndex); // Keep last active tab
+                startAutoChange(); // Continue without resetting counter
+            }
+        }
+
+        function handleResize() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(updateViewMode, 200);
+        }
+
+        setupTabsAndAccordions();
+        window.addEventListener("resize", handleResize);
+    });
+</script>
+
 </body>
 </html>

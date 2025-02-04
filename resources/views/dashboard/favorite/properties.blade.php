@@ -149,6 +149,7 @@
 <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
 <script src="https://cdn.datatables.net/1.10.8/js/jquery.dataTables.min.js" defer="defer"></script>
 <script src="https://cdn.datatables.net/1.10.8/js/dataTables.bootstrap.min.js" defer="defer"></script>
+    <script src="{{ asset('assets/js/favorite.js') }}"></script>
 
 <script>
     // var $j = jQuery.noConflict();
