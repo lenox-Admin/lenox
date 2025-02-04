@@ -850,5 +850,129 @@
     });
 </script>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const tabContainer = document.querySelector(".tabs");
+        const contentItems = document.querySelectorAll(".tab-content .content");
+
+        let autoChangeInterval; // Variable for auto-change interval
+        let tabChangeIntervalTime = 3000; // 3 seconds
+        let isMobileView = window.innerWidth <= 767; // Detect initial screen size
+
+        if (!tabContainer || contentItems.length === 0) return;
+
+        function setupTabsAndAccordions() {
+            // Clear previous tabs before adding new ones
+            tabContainer.innerHTML = "";
+
+            contentItems.forEach((content, index) => {
+                const formattedIndex = index < 9 ? `0${index + 1}` : `${index + 1}`; // Format index
+
+                // Create Tab Button (Desktop)
+                const tab = document.createElement("button");
+                tab.textContent = formattedIndex;
+                tab.setAttribute("data-index", index);
+
+                // Tab click event
+                tab.addEventListener("click", function() {
+                    activateTab(index);
+                    restartAutoChange();
+                });
+
+                tab.addEventListener("mouseenter", function() {
+                    stopAutoChange();
+                });
+
+                tab.addEventListener("mouseleave", function() {
+                    restartAutoChange();
+                });
+
+                tabContainer.appendChild(tab);
+
+                // Create Accordion Title (Mobile)
+                const accordionTitle = document.createElement("div");
+                accordionTitle.classList.add("accordion-title");
+                accordionTitle.textContent = `${formattedIndex}`;
+                accordionTitle.addEventListener("click", function() {
+                    toggleAccordion(content);
+                });
+
+                // Add Accordion Title to the content div (for mobile view)
+                content.insertBefore(accordionTitle, content.firstChild);
+            });
+
+            updateViewMode();
+        }
+
+        function activateTab(index) {
+            if (!isMobileView) { // Only apply tab logic for desktop
+                document.querySelectorAll(".tabs button").forEach((tab, i) => {
+                    tab.classList.toggle("active", i === index);
+                });
+
+                contentItems.forEach((content, i) => {
+                    content.classList.toggle("active", i === index);
+                });
+            }
+        }
+
+        function toggleAccordion(selectedContent) {
+            if (isMobileView) {
+                // Close all accordions except the clicked one
+                contentItems.forEach((content) => {
+                    if (content !== selectedContent) {
+                        content.classList.remove("active");
+                    }
+                });
+
+                // Toggle the clicked accordion
+                selectedContent.classList.toggle("active");
+            }
+        }
+
+        function startAutoChange() {
+            if (!isMobileView) { // Only enable auto-switch in desktop view
+                autoChangeInterval = setInterval(() => {
+                    let activeTabIndex = [...document.querySelectorAll(".tabs button")].findIndex((
+                        tab) => tab.classList.contains("active"));
+                    const nextTabIndex = (activeTabIndex + 1) % contentItems
+                    .length; // Loop back to the first tab
+                    activateTab(nextTabIndex);
+                }, tabChangeIntervalTime);
+            }
+        }
+
+        function stopAutoChange() {
+            clearInterval(autoChangeInterval);
+        }
+
+        function restartAutoChange() {
+            stopAutoChange(); // Stop current interval
+            startAutoChange(); // Restart interval
+        }
+
+        function updateViewMode() {
+            isMobileView = window.innerWidth <= 767; // Update screen size check
+
+            if (isMobileView) {
+                stopAutoChange(); // Disable auto-switch on mobile
+                activateTab(-1); // Deactivate all tabs
+                contentItems[0].classList.add("active"); // Activate first accordion
+            } else {
+                activateTab(0); // Activate first tab in desktop
+                startAutoChange(); // Start auto-switching for desktop
+            }
+        }
+
+        // ✅ Setup tabs and accordions on page load
+        setupTabsAndAccordions();
+
+        // ✅ Detect screen resize dynamically
+        window.addEventListener("resize", function() {
+            updateViewMode();
+        });
+    });
+</script>
+
 </body>
 </html>

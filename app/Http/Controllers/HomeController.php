@@ -171,27 +171,28 @@ class HomeController extends Controller
     }
     
     public function homebuyerinformation(){
-        return view('theme.modern.home-buyer-information');
+        // return view('theme.modern.home-buyer-information');
+        return view('inner-pages.home-buyer-information');
     }
     
     public function homesellerinformation(){
-        return view('theme.modern.home-sale-information');
+        return view('inner-pages.home-sale-information');
     }
     
     public function buyerInformation(){
-        return view('theme.modern.buyer-information');
+        return view('inner-pages.buyer-information');
     }
     
     public function sellerInformation(){
-        return view('theme.modern.home-selling-tips');
+        return view('inner-pages.home-selling-tips');
     }
     
     public function homeWorth(){
-        return view('theme.modern.what-is-my-home-worth');
+        return view('inner-pages.what-is-my-home-worth');
     }
     
     public function realEstateProfessionals(){
-        return view('theme.modern.real-estate-professionals');
+        return view('inner-pages.real-estate-professionals');
     }
     
     public function realEstateAgent(){
