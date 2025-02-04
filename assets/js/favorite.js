@@ -7,7 +7,7 @@ $(document).on('click', '.share-option', function(e) {
     var shareUrl = row.data('share-url'); // Retrieve ad slug from row's data attribute
 
     // Construct the current URL for the ad (replace with your route logic if needed)
-    var shareText = "Check out this amazing property!"; // Customize share text as needed
+    var shareText = "Check out this amazing Ad!"; // Customize share text as needed
 
     var platform = $(this).data('platform');
     
