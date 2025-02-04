@@ -99,7 +99,9 @@
         font-size: 18px;
     }
 }
-    
+.share-option i {
+    margin-right: 12px;
+}
 
 div.dataTables_paginate {text-align: left!important}
 .pagination>li a, .pagination>li span, .pagination>li>a:hover, .pagination>li>span:hover, .pagination>li>a:focus, .pagination>li>span:focus {
