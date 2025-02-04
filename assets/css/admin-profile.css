@@ -33,7 +33,7 @@
     letter-spacing: 0.5px;
 }
 
-.card-body label {
+.card-body label, .form-group label {
     color: #5c5c5c;
     font-size: 16px;
     font-weight: normal;
@@ -334,4 +334,22 @@
 .is-invalid {
     border-color: #dc3545 !important;
     /* Red border for invalid inputs */
+}
+
+.btn-primary{
+    background: #2A4089;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid #46348C;
+}
+
+p.p-warning {
+    background: #f7d9a2;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin: 18px 0px;
 }
