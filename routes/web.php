@@ -221,28 +221,32 @@ Route::group(['prefix'=>'login'], function(){
 Route::resource('user', 'UserController');
 
 //New Dashboard Route
-Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function(){
-    Route::get('/', ['as'=>'new-dashboard', 'uses' => 'NewDashboardController@index']);
-    Route::group(['prefix'=>'favorite','as' => 'new-dashboard.favorite.'], function() {
-        Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
-        Route::get('/property/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']);
-        
-        Route::get('/agents', ['as'=>'agents', 'uses' => 'NewDashboardController@favoriteAgents']);
-        Route::get('/professionals', ['as'=>'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
-        Route::get('/user/delete/{favUser}', ['as'=>'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
+Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard', 'as' => ''], function(){
+    Route::get('/', ['as' => 'new-dashboard', 'uses' => 'NewDashboardController@index']);
+    
+    Route::group(['as' => 'new-dashboard.'], function() {
+        Route::group(['prefix'=>'favorite','as' => 'favorite.'], function() {
+            Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
+            Route::get('/property/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']);
+            
+            Route::get('/agents', ['as'=>'agents', 'uses' => 'NewDashboardController@favoriteAgents']);
+            Route::get('/professionals', ['as'=>'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
+            Route::get('/user/delete/{favUser}', ['as'=>'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
 
+        });
+        Route::group(['prefix'=>'leads','as' => 'leads.'], function() {
+            Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
+            Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
+        });
+
+        Route::get('/property/list', ['as'=>'property.list', 'uses' => 'NewDashboardController@myProperties']);
+        Route::post('change-password', ['uses' => 'ProfileController@changePasswordPost']);
+        Route::get('change-password', ['as' => 'change-password', 'uses' => 'ProfileController@changePassword']);
     });
-    Route::group(['prefix'=>'leads','as' => 'new-dashboard.leads.'], function() {
-        Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
-        Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
-    });
-    Route::get('/property/list', ['as'=>'property.list', 'uses' => 'NewDashboardController@myProperties']);
     Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
     Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');;
     Route::delete('/delete-media/{id}', [ProfileController::class, 'deleteMedia'])->name('delete.media');
-    Route::get('change-password', ['as' => 'new-dashboard.change-password', 'uses' => 'ProfileController@changePassword']);
-    Route::post('change-password', ['uses' => 'ProfileController@changePasswordPost']);
 });
 
 //Dashboard Route

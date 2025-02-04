@@ -2,6 +2,7 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.1') }}">
     @endsection
 @section('main')
@@ -13,7 +14,7 @@
                     <h3 class="fw-600">Favorite Properties</h3>
                     <div class="row mt-5">
                         <div class="col-md-12">
-                            <table id="propertiesId" class="table-responsive table display">
+                            <table id="propertiesTableId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
                                         <th>PHOTOS</th>
@@ -109,9 +110,10 @@
 
     <script>
         // var $j = jQuery.noConflict();
-        $(document).ready(function() {
+        $(document).on("ready", function() {
+            console.log("Document Ready"); // Debugging
 
-            $('#propertiesId').DataTable({
+            $('#propertiesTableId').DataTable({
                 "bLengthChange": false,
                 "bFilter": false,
                 "bInfo": false,
@@ -143,7 +145,7 @@
             });
 
             // Handle social media share actions
-            $('#propertiesId').on('click', '.share-option', function(e) {
+            $('#propertiesTableId').on('click', '.share-option', function(e) {
                 e.preventDefault();
 
                 // Get the ad slug from the parent row
@@ -195,6 +197,33 @@
                         break;
                 }
             });
+            
+            $(document).on("click", ".submenu-toggle", function(e) {
+                console.log('asdasd');
+                
+                var submenu = $(this).next(".dropdown-menu");
+                $(".dropdown-menu").not(submenu).hide(); // Hide other dropdowns
+                submenu.toggle(); // Toggle submenu visibility
+                e.stopPropagation(); // Stop event from closing menu
+                e.preventDefault();
+            });
+
+            // $(document).on("show.bs.dropdown", ".btn-group", function () {
+            //     var $dropdown = $(this).find(".dropdown-menu");
+            //     var dropdownWidth = $dropdown.outerWidth();
+            //     var windowWidth = $(window).width();
+            //     var offset = $(this).offset().left;
+
+            //     // If dropdown goes beyond screen, align it to the left
+            //     if (offset + dropdownWidth > windowWidth) {
+            //         $dropdown.addClass("dropdown-menu-right");
+            //     } else {
+            //         $dropdown.removeClass("dropdown-menu-right");
+            //     }
+            // });
+
         });
+
+
     </script>
 @endsection

@@ -4,13 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Ad;
 use App\Contact_query;
-use App\Payment;
-use App\Report_ad;
 use App\User;
 use Illuminate\Http\Request;
-use Session;
-use App\Http\Requests;
 use Illuminate\Support\Facades\Auth;
+use Yajra\Datatables\Datatables;
+
 
 class NewDashboardController extends Controller
 {
@@ -30,14 +28,30 @@ class NewDashboardController extends Controller
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
     
-    public function myProperties() {
+    public function myProperties(Request $request) {
 		$user = Auth::user();
-		$ads = $user->ads()
-            ->with('city', 'country', 'state')
-            ->orderBy ('id', 'desc')
-            ->paginate ( 20 );
+        if($request->ajax()) {
+            $userAdsBuilder = $user->ads()
+                ->with('city', 'country', 'state')
+                ->orderBy ('id', 'desc');
+                // ->paginate ( 20 );
+            if ($request->has('search') && !empty($request->search)) {
+                $userAdsBuilder->where('title', 'like', '%' . $request->search . '%');
+            }
+        
+            if ($request->has('status') && !empty($request->status)) {
+                $userAdsBuilder->where('status', $request->status);
+            }
+        
+            return DataTables::of($userAdsBuilder)
+                    ->addColumn('row_html', function ($ad) {
+                        return view('components.dashboard.property-list-items', compact('ad'))->render();
+                    })
+                    ->rawColumns(['row_html'])
+                    ->make(true);
+        }
 		
-		return view('dashboard.property-list', ['ads' => $ads]);
+		return view('dashboard.property-list');
     }
 
     public function favoriteAgents() {
