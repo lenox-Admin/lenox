@@ -353,3 +353,9 @@ p.p-warning {
     font-size: 14px;
     margin: 18px 0px;
 }
+
+label.error {
+    width: 100%;
+    color: red;
+    font-size: 14px;
+}
