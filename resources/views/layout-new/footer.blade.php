@@ -705,7 +705,7 @@
     <div class="footer-custom">
         <div class="container">
             <ul class="list-inline">
-                <li><a href="{{ url('') }}/page/about-us">About</a></li>
+                <li><a href="{{ url('') }}/about-us">About</a></li>
                 <li><a href="{{ url('') }}/page/terms-and-conditions">Terms & Conditions</a></li>
                 <li><a href="{{ url('') }}/page/privacy-policy">Privacy Policy</a></li>
                 <li><a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms & Conditions</a></li>
