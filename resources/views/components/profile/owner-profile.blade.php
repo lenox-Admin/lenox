@@ -64,6 +64,8 @@
                             </p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Number</label>
@@ -88,7 +90,8 @@
                             <p class="mb-0">{{ $userData->unit_no }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">City</label>
@@ -107,7 +110,8 @@
                             <p class="mb-0">{{ $userData->zip }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Email</label>
@@ -126,6 +130,8 @@
                             <p class="mb-0">{{ $userData->office }}</p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>
@@ -216,7 +222,7 @@
                 <div class="row g-3">
                     @foreach($chunk as $media)
                     <div class="col-md-2" id="{{ $media->id }}">
-                        <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                        <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
                     </div>
                     @endforeach
@@ -453,7 +459,7 @@
                     <div class="row g-3">
                         @foreach($chunk as $media)
                         <div class="col-md-2 position-relative">
-                            <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                            <img src="{{ asset('files/' . $media->media_name) }}"
                                 class="img-fluid rounded gallery-img" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">
