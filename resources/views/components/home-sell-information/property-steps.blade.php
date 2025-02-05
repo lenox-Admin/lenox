@@ -5,7 +5,7 @@
                 <h2>Tips to sell a property</h2>
             </div>
         </div>
-        <div class="row">
+        <div class="row d-flex col5">
             <div class="col-md-3 col-sm-12 col-xs-12">
                 <div class="entry-card-img">
                     <a href="{{ url('/home-selling-tips')}}" class="entry-thumb">

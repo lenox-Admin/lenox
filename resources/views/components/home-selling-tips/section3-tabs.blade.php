@@ -19,7 +19,7 @@
                                     in a reasonable time frame, as buyers will ask themselves "what is wrong with it"?
                                     You also have to remember that the bank has to give the buyer a loan and will do
                                     their own appraisal on the house and buyers very rarely will pay above the appraised
-                                    value for a property.</p>
+                                    value for a property.<a href="{{ url('/what-is-my-home-worth')}}">click here</a></p>
                             </div>
                         </div>
                         <div class="content">

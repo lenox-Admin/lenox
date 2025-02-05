@@ -14,7 +14,7 @@
                             <li><a href="{{ url('') }}/realestateagent">Real Estate Agents</a></li>
                             <li><a href="{{ url('') }}/buyer-information">Buyer Information</a></li>
                             <li><a href="{{ url('') }}/home-selling-tips">Seller Information</a></li>
-                            <li><a href="#">Pick your team</a></li>
+                            <li><a href="{{ url('') }}/open-houses">Open house</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
@@ -25,6 +25,7 @@
                             <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Find
                                     or Lease Properties</a></li>
                             <li><a href="{{ url('') }}/login">List your property</a></li>
+                            <li><a href="#">Pick your team</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
@@ -719,7 +720,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-8 col-sm-6 col-xs-12">
                 <div class="copyright-text">
-                    <p>&copy;2024. 1-800 Real Estate.com. All rights reserved.</p>
+                    <p>&copy;2025. 1-800 Real Estate.com. All rights reserved.</p>
                 </div>
             </div>
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">

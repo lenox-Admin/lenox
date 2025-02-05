@@ -70,7 +70,9 @@ Route::get('LanguageSwitch/{lang}', ['as' => 'switch_language', 'uses'=>'HomeCon
 Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
 Route::post('contact-us', ['uses'=>'HomeController@contactUsPost']);
 
-Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
+//Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
+Route::get('/about-us', 'PagesController@aboutUs');
+
 
 Route::get('page/{slug}', ['as' => 'single_page', 'uses'=>'PostController@showPage']);
 
@@ -100,7 +102,8 @@ Route::get('cat-listing', ['as' => 'cat-listing', 'uses'=>'AdsController@catList
 
 Route::get('home-improvement', ['as' => 'homeimprovement', 'uses'=>'AdsController@homeimprovement']);
 
-Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
+//Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
+Route::get('/realestateagent', 'PagesController@realestateagent');
 Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=>'AdsController@realestateagentlisting']);
 
 Route::get('professionals', ['as' => 'professionals', 'uses'=>'UserController@professionals']);
