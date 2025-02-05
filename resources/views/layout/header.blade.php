@@ -342,7 +342,7 @@
             <i class="fa fa-user"></i>
             @lang('app.hi') {{ $logged_user->first_name }}! ({{$logged_user->user_type }})
         &nbsp;
-        <a href="{{ route('dashboard') }}">
+        <a href="{{ route('new-dashboard') }}">
             <i class="fa fa-dashboard"></i>
             Dashboard
         </a>&nbsp;

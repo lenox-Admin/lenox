@@ -19,7 +19,7 @@
                 </div>
                 <div class="col-sm-7">
                     <div class="form-group">
-                        <a href="{{ route('profile_edit') }}" class="form-control complete-btn">Edit your page</a>
+                        <a href="{{ route('profile.main') }}" class="form-control complete-btn">Edit your page</a>
                     </div>
                 </div>
             @else

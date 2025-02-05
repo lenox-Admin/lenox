@@ -237,5 +237,13 @@ p span {
         font-weight: 600;
         line-height: 30px;
         height: auto;
+        outline: 0;
+        box-shadow: none;
     }
+
+    .later-btn:focus, .later-btn:hover {
+        outline: 0;
+        box-shadow: none;
+    }
+
 }

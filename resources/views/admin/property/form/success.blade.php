@@ -7,6 +7,7 @@
 @endsection
 
 @section('main')
+<main class="dashboard">
     <div class="container-fluid">
         <div class="row">
             <!-- Main Content -->
@@ -21,7 +22,7 @@
                                     Congratulations. <br> Your property has been added. </h4>
                             </div>
                             <div class="col-sm-5">
-                                @if ($ad)
+                                @if (!empty($ad))
                                     <a href="{{ route('single_ad', $ad->slug) }}" class="form-control later-btn">View property</a>
                                 @else
                                     <a href="{{ route('my_ads')}}" class="form-control later-btn">View property</a>
@@ -36,6 +37,7 @@
             </div>
         </div>
     </div>
+</main>
 @endsection
 
 @section('page-js')
