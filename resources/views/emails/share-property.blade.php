@@ -38,14 +38,14 @@
                                 <td style="padding:20px 30px">
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;font-weight: bold;padding-bottom: 40px;color: #000000;">
-                                        Lenox Property listing from {{ $user->name }}</div>
+                                        Lenox Property listing from {{ $ad->pivot->pivotParent->name }}</div>
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;padding-bottom: 10px;color: #000000;">
-                                        <strong>{{ $user->name }}</strong> ({{ $user->email }}) sent you general listing
+                                        <strong>{{ $ad->pivot->pivotParent->ame }}</strong> ({{ $ad->pivot->pivotParent->email }}) sent you general listing
                                     </div>
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;padding-bottom: 10px;color: #000000;">
-                                        <p>{{ $user->name }} Wrote:</p>
+                                        <p>{{ $ad->pivot->pivotParent->ame }} Wrote:</p>
                                         <p>Please take a look at {{ $ad->title }}</p>
                                     </div>
                                     <div style="width: 30%; float: left; padding: 5px;"><img src="uploads/images/thumbs/{{ $ad->image_url }}"

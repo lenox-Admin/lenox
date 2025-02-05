@@ -231,9 +231,9 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::get('/agents', ['as'=>'agents', 'uses' => 'NewDashboardController@favoriteAgents']);
         Route::get('/professionals', ['as'=>'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
         Route::get('/user/delete/{favUser}', ['as'=>'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
-        //Route::post('/share-property', ['as' => 'share-property', 'uses' => 'NewDashboardController@shareProperty']);
+        Route::post('/share-property', ['as' => 'share-property', 'uses' => 'NewDashboardController@shareProperty']);
 
-       Route::post('/share-property', [NewDashboardController::class, 'shareProperty'])->name('share.property');
+        //Route::post('/share-property', [NewDashboardController::class, 'shareProperty'])->name('share.property');
 
     });
     Route::group(['prefix'=>'leads','as' => 'new-dashboard.leads.'], function() {
