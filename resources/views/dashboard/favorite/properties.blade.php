@@ -160,15 +160,17 @@
             "bFilter": false,
             "bInfo": false,
             "bSort": true,
-            "order": [], // Prevent any default sorting on load
-            "columnDefs": [{
-                orderable: false,
-                targets: [-1, 0] // Disable sorting for the first and second columns
-            }],
+            "order": [],  // Prevent any default sorting on load
+            "columnDefs": [
+                {
+                    orderable: false,
+                    targets: [-1,0] // Disable sorting for the first and second columns
+                }
+            ],
             language: {
                 paginate: {
                     previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
-                    next: '<i class="glyphicon glyphicon-chevron-left"></i>' // left arrow
+                    next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // left arrow
                 },
                 emptyTable: "You do not have any favorite property" // Message for no data
             },
