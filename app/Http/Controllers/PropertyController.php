@@ -326,15 +326,15 @@ class PropertyController extends Controller
 	public function uploadMedia(Request $request) {
         try {
             $ad = $request->session()->get('ad');
+            $uploadedImages = [];
             if(!empty($ad)) {
-                $uploadedImages = [];
                 $files = $request->file('images');
                 $order = $request->input('order');
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() ."-". $livefile->getClientOriginalName();
                     $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
-                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
-                    $livefile->move(public_path().'/public/uploads/images/', $name);
+                    $imageThumbName = 'uploads/images/thumbs/' . $name;
+                    $livefile->move(public_path().'/uploads/images/', $name);
                     current_disk()->put($imageThumbName, $resized_thumb->__toString (), 'public');
                     $media = Media::create([
                         'user_id' => Auth::user()->id,
