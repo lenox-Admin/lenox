@@ -15,7 +15,7 @@
                 <h3 class="fw-600">Favorite Properties</h3>
                 <div class="row mt-5">
                     <div class="col-md-12">
-                        <table id="propertiesId" class="table-responsive table display">
+                        <table id="propertiesTableId" class="table-responsive table display">
                             <thead class="grey-text">
                                 <tr>
                                     <th>PHOTOS</th>
@@ -155,7 +155,7 @@
     // var $j = jQuery.noConflict();
     $(document).ready(function() {
 
-        $('#propertiesId').DataTable({
+        $('#propertiesTableId').DataTable({
             "bLengthChange": false,
             "bFilter": false,
             "bInfo": false,
