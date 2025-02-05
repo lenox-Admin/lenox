@@ -221,10 +221,20 @@ Route::group(['prefix'=>'login'], function(){
 Route::resource('user', 'UserController');
 
 //New Dashboard Route
-Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard', 'as' => ''], function(){
+Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function(){
     Route::get('/', ['as' => 'new-dashboard', 'uses' => 'NewDashboardController@index']);
     
     Route::group(['as' => 'new-dashboard.'], function() {
+        Route::group(['prefix' => 'property', 'as' => 'property.'], function() {
+            Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
+            Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
+            Route::get('/create/{step}/{ad?}', 'PropertyController@create')->name('create');
+            Route::post('/create/{step}/{ad?}', 'PropertyController@store')->name('store');
+            Route::get('/success', 'PropertyController@success')->name('success');
+            Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('deleteMedia');
+            Route::POST('/uploadMedia', 'PropertyController@uploadMedia')->name('uploadMedia');
+            Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('updateMediaOrder');
+        });
         Route::group(['prefix'=>'favorite','as' => 'favorite.'], function() {
             Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
             Route::get('/property/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']);
@@ -239,7 +249,6 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard', 'as' => '']
             Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
         });
 
-        Route::get('/property/list', ['as'=>'property.list', 'uses' => 'NewDashboardController@myProperties']);
         Route::post('change-password', ['uses' => 'ProfileController@changePasswordPost']);
         Route::get('change-password', ['as' => 'change-password', 'uses' => 'ProfileController@changePassword']);
     });
@@ -252,15 +261,6 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard', 'as' => '']
 //Dashboard Route
 Route::group(['prefix'=>'dashboard', 'middleware' => 'dashboard'], function(){
     Route::get('/', ['as'=>'dashboard', 'uses' => 'DashboardController@dashboard']);
-
-    Route::group(['prefix' => 'property'], function() {
-        Route::get('/create/{step}', 'PropertyController@create')->name('v1.property.create');
-        Route::post('/create/{step}', 'PropertyController@store')->name('v1.property.store');
-        Route::get('/success', 'PropertyController@success')->name('v1.property.success');
-        Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('v1.property.deleteMedia');
-        Route::POST('/uploadMedia', 'PropertyController@uploadMedia')->name('v1.property.uploadMedia');
-        Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('v1.property.updateMediaOrder');
-    });
     Route::post('register_user', ['as'=>'register_user', 'uses' => 'UserController@registerUser']);
     
     Route::get('leasor_dashboard', ['as'=>'leasor_dashboard', 'uses' => 'DashboardController@leasorDashboard']);

@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -6,125 +6,131 @@
 @endsection
 
 @section('main')
-    @if (!$lUser->is_basic())
-        @include('admin.sidebar_menu')
-    @endif
-
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                @include('admin.property.include.sidebar')
-                <!-- Main Content -->
-                <div class="col-sm-10">
-                    <div class="custom-box">
-                        <form action="{{ url()->current() }}" method="POST" id="propertyForm">
-                            @csrf
-                            <input type="hidden" name="nextStep" value="4">
-                            <p class="heading-line">Basic Info
-                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                            </p>
-                            <div class="property-container">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label for="title-input-id" class="form-label">Property Title * 
-                                                <i class="fa fa-info-circle" title="This is how this property will be shown on your dashboard but not on the website."></i>
-                                            </label>
-                                            <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter Your Title" value="{{ $ad->title ?? null }}" required>
-                                            <div class="invalid-feedback">Please enter property title.</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            @php
-                                                $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
-                                            @endphp
-                                            <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
-                                            <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
-                                            <div class="invalid-feedback">Please enter price.</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            @php
-                                                $typeArray = \App\Constants::PROPERTY_STYLE['Single-Family'];
-                                                $fieldName = 'style';
-                                                $label = "Property Style";
-                                            @endphp
-                                            @switch(@$ad->sale_type)
-                                                @case("Condo")
-                                                    @php
-                                                        $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
-                                                        $fieldName = 'condo_style';
-                                                        $label = "Property Style";
-                                                    @endphp
-                                                    @break
-                                                @case("Rental")
-                                                @case("Multi-Family")
-                                                @case("Commercial_Rental")
-                                                    @php
-                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
-                                                        $fieldName = 'type';
-                                                        $label = "Property Type";
-                                                    @endphp
-                                                    @break
-                                                @case("Commercial_Sale")
-                                                    @php
-                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
-                                                        $fieldName = 'comm_type';
-                                                        $label = "Property Type";
-                                                    @endphp
-                                                    @break
-                                                @case("land_sale")
-                                                    @php
-                                                        $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
-                                                        $fieldName = 'land_type';
-                                                        $label = "Property Type";
-                                                    @endphp
-                                                    @break                                                  
-                                            @endswitch
-                                            <label for="{{ $fieldName }}" class="form-label"> {{ $label }}* </label>
-                                            <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}" required>
-                                                <option value="" disabled selected>Please Select {{ $label }}</option>
-                                                @foreach ($typeArray as $key => $value)
-                                                    <option value="{{ $key }}" @if ($ad->$fieldName == $key) selected @endif>{{ $value }}</option>
-                                                @endforeach
-                                            </select>
-                                            <div class="invalid-feedback">Please select {{ strtolower($label) }}.</div>
-                                        </div>
-                                    </div>
-                                    @if ($ad->sale_type == 'Commercial_Sale')
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="comm_sub" class="form-label">Property Subtype</label>
-                                                <select class="form-control" id="comm_sub" name="comm_sub">
-                                                    <option value="" disabled selected>Please select property subtype</option>
-                                                    @foreach (\App\Constants::COMMERCIAL_SALE_SUB_TYPE as $key => $value)
+<main class="dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            @include('components.sidebar')
+            <div class="main-content pt-3">
+                <div id="page-wrapper">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @include('admin.property.include.sidebar')
+                            <!-- Main Content -->
+                            <div class="col-sm-10">
+                                <div class="custom-box">
+                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                        @csrf
+                                        <input type="hidden" name="nextStep" value="4">
+                                        <p class="heading-line">Basic Info
+                                            {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                        </p>
+                                        <div class="property-container">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="title-input-id" class="form-label">Property Title * 
+                                                            <i class="fa fa-info-circle" title="This is how this property will be shown on your dashboard but not on the website."></i>
+                                                        </label>
+                                                        <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter Your Title" value="{{ $ad->title ?? null }}" required>
+                                                        <div class="invalid-feedback">Please enter property title.</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
                                                         @php
-                                                            $isSelected = (@$ad->comm_sub != $key) ?: 'selected';
+                                                            $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
                                                         @endphp
-                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
+                                                        <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
+                                                        <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
+                                                        <div class="invalid-feedback">Please enter price.</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        @php
+                                                            $typeArray = \App\Constants::PROPERTY_STYLE['Single-Family'];
+                                                            $fieldName = 'style';
+                                                            $label = "Property Style";
+                                                        @endphp
+                                                        @switch(@$ad->sale_type)
+                                                            @case("Condo")
+                                                                @php
+                                                                    $typeArray = \App\Constants::PROPERTY_STYLE[$ad->sale_type];
+                                                                    $fieldName = 'condo_style';
+                                                                    $label = "Property Style";
+                                                                @endphp
+                                                                @break
+                                                            @case("Rental")
+                                                            @case("Multi-Family")
+                                                            @case("Commercial_Rental")
+                                                                @php
+                                                                    $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                                    $fieldName = 'type';
+                                                                    $label = "Property Type";
+                                                                @endphp
+                                                                @break
+                                                            @case("Commercial_Sale")
+                                                                @php
+                                                                    $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                                    $fieldName = 'comm_type';
+                                                                    $label = "Property Type";
+                                                                @endphp
+                                                                @break
+                                                            @case("land_sale")
+                                                                @php
+                                                                    $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
+                                                                    $fieldName = 'land_type';
+                                                                    $label = "Property Type";
+                                                                @endphp
+                                                                @break                                                  
+                                                        @endswitch
+                                                        <label for="{{ $fieldName }}" class="form-label"> {{ $label }}* </label>
+                                                        <select class="form-control" id="{{ $fieldName }}" name="{{ $fieldName }}" required>
+                                                            <option value="" disabled selected>Please Select {{ $label }}</option>
+                                                            @foreach ($typeArray as $key => $value)
+                                                                <option value="{{ $key }}" @if ($ad->$fieldName == $key) selected @endif>{{ $value }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select {{ strtolower($label) }}.</div>
+                                                    </div>
+                                                </div>
+                                                @if ($ad->sale_type == 'Commercial_Sale')
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="comm_sub" class="form-label">Property Subtype</label>
+                                                            <select class="form-control" id="comm_sub" name="comm_sub">
+                                                                <option value="" disabled selected>Please select property subtype</option>
+                                                                @foreach (\App\Constants::COMMERCIAL_SALE_SUB_TYPE as $key => $value)
+                                                                    @php
+                                                                        $isSelected = (@$ad->comm_sub != $key) ?: 'selected';
+                                                                    @endphp
+                                                                    <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title=""></i></label>
+                                                        <textarea name="description" class="form-control" id="description-textarea" cols="30" rows="10" required>{{ $ad->description ?? null }}</textarea>
+                                                        <div class="invalid-feedback">Please enter property description.</div>
+                                                    </div>
+                                                </div>
+                                                @include('admin.property.include.buttons')
                                             </div>
                                         </div>
-                                    @endif
-                                    <div class="col-sm-12">
-                                        <div class="form-group">
-                                            <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title=""></i></label>
-                                            <textarea name="description" class="form-control" id="description-textarea" cols="30" rows="10" required>{{ $ad->description ?? null }}</textarea>
-                                            <div class="invalid-feedback">Please enter property description.</div>
-                                        </div>
-                                    </div>
-                                    @include('admin.property.include.buttons')
+                                    </form>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</main>
+
 @endsection
 
 @section('page-js')

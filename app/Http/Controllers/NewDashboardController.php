@@ -27,7 +27,13 @@ class NewDashboardController extends Controller
 		
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
-    
+        
+    /**
+     * myProperties
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function myProperties(Request $request) {
 		$user = Auth::user();
         if($request->ajax()) {
@@ -36,7 +42,15 @@ class NewDashboardController extends Controller
                 ->orderBy ('id', 'desc');
                 // ->paginate ( 20 );
             if ($request->has('search') && !empty($request->search)) {
-                $userAdsBuilder->where('title', 'like', '%' . $request->search . '%');
+                $userAdsBuilder->where(function($subQuery) use ($request) {
+                    $subQuery->where('title', 'like', '%' . $request->search . '%')
+                        ->orWhere('street_num', 'like', '%' . $request->search . '%')
+                        ->orWhere('street_name', 'like', '%' . $request->search . '%');
+                });
+            }
+
+            if(!empty($request->sale_type)) {
+                $userAdsBuilder->where('sale_type', $request->sale_type);
             }
         
             if ($request->has('status') && !empty($request->status)) {
@@ -52,6 +66,19 @@ class NewDashboardController extends Controller
         }
 		
 		return view('dashboard.property-list');
+    }
+    
+    /**
+     * changePropertyStatus
+     *
+     * @param  mixed $request
+     * @param  mixed $ad
+     * @return void
+     */
+    public function changePropertyStatus(Request $request, Ad $ad) {
+        $ad->status = $request->status ?? 0;
+        $ad->save();
+        return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
     }
 
     public function favoriteAgents() {

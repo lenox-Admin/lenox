@@ -292,6 +292,16 @@ class Constants
         ],
     ];
 
+    const SALE_TYPE = [
+        "Rental"            => "Residental Property for Rent",
+        "Condo"             => "Condo For Sale",
+        "Single-Family"     => "Single-Family Home for Sale",
+        "Multi-Family"      => "Multi-Family Home for Sale",
+        "Commercial_Rental" => "Commercial Property for Lease",
+        "Commercial_Sale"   => "Commercial Property for Sale",
+        "land_sale"         => "Land for Sale"
+    ];
+
     const WATER = [
         "Available"        => "Available",
         "Cistern"          => "Cistern",
@@ -330,12 +340,6 @@ class Constants
         "pets_norestrict" => "No Restrictions",
         "pets_negotiable" => "Negotiable",
         "pets_small"      => "Small Dogs (under 25 lbs)",
-    ];
-
-    const SALE_TYPE = [
-        'condo' =>  'Condo',
-        'single-family' =>  'Single-Family',
-        'multi-family' =>  'Multi-Family',
     ];
 
     const UTILITIES = [
@@ -477,5 +481,13 @@ class Constants
         "Multi Family Garden Low Rise"             => "Multi Family Garden Low Rise",
         "Multi Family Mid/ High Rise"              => "Multi Family Mid/ High Rise",
         "Multi Family Mobile Home"                 => "Multi Family Mobile Home"
+    ];
+
+    const AD_STATUS = [
+        1 => 'Active',
+        0 => 'Pending',
+        2 => 'Sold',
+        3 => 'Disabled',
+        4 => 'Draft'
     ];
 }

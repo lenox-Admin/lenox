@@ -151,7 +151,6 @@
     .dropdown-submenu:hover .dropdown-menu {
         display: block;
     }
-    
 
     .status-indicator {
         display: inline-block;
@@ -211,6 +210,18 @@ div.dataTables_paginate {text-align: left!important}
     color: #2A4089;
 }
 
+.red-text {
+    color: #DB4D44;
+}
+
+.yellow-text {
+    color: #E5AD05;
+}
+
+.green-text {
+    color: #00AF35;
+}
+
 .form-label {
     font-size: 16px;
     color: #343434;
@@ -246,4 +257,8 @@ div.dataTables_paginate {text-align: left!important}
     font-weight: 500;
     border: 1px solid #46348C;
     float: right;
+}
+
+.gap-15 {
+    gap: 15px;
 }

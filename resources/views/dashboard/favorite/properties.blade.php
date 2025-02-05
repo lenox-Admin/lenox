@@ -111,8 +111,6 @@
     <script>
         // var $j = jQuery.noConflict();
         $(document).on("ready", function() {
-            console.log("Document Ready"); // Debugging
-
             $('#propertiesTableId').DataTable({
                 "bLengthChange": false,
                 "bFilter": false,
@@ -128,7 +126,7 @@
                 language: {
                     paginate: {
                         previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
-                        next: '<i class="glyphicon glyphicon-chevron-left"></i>'   // left arrow
+                        next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // left arrow
                     },
                     emptyTable: "You do not have any favorite property" // Message for no data
                 },
@@ -207,23 +205,6 @@
                 e.stopPropagation(); // Stop event from closing menu
                 e.preventDefault();
             });
-
-            // $(document).on("show.bs.dropdown", ".btn-group", function () {
-            //     var $dropdown = $(this).find(".dropdown-menu");
-            //     var dropdownWidth = $dropdown.outerWidth();
-            //     var windowWidth = $(window).width();
-            //     var offset = $(this).offset().left;
-
-            //     // If dropdown goes beyond screen, align it to the left
-            //     if (offset + dropdownWidth > windowWidth) {
-            //         $dropdown.addClass("dropdown-menu-right");
-            //     } else {
-            //         $dropdown.removeClass("dropdown-menu-right");
-            //     }
-            // });
-
         });
-
-
     </script>
 @endsection

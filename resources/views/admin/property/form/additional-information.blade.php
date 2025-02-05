@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -7,176 +7,181 @@
 @endsection
 
 @section('main')
-    @if (!$lUser->is_basic())
-        @include('admin.sidebar_menu')
-    @endif
-
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                @include('admin.property.include.sidebar')
-                <!-- Main Content -->
-                <div class="col-sm-10">
-                    <div class="custom-box">
-                        <form action="{{ url()->current() }}" method="POST" id="propertyForm">
-                            @csrf
-                            <input type="hidden" name="nextStep" value="success">
-                            <p class="heading-line">Additional Information
-                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                            </p>
-                            <div class="property-container">
-                                <div class="row">
-                                    @if (@$ad->sale_type == 'Rental')
-                                        @include('admin.property.form.rental.additional-information')
-                                    @elseif (@$ad->sale_type == 'Commercial_Rental')
-                                        @include('admin.property.form.commercial-rental.additional-information')
-                                    @else
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="taxes">Taxes *</label>
-                                                <input type="number" class="form-control" name="taxes" id="taxes" 
-                                                    placeholder="Enter Property Tax Year" value="{{ $ad->taxes ?? null }}" required>
-                                                <div class="invalid-feedback">Please enter taxes.</div>
+<main class="dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            @include('components.sidebar')
+            <div class="main-content pt-3">
+                <div id="page-wrapper">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @include('admin.property.include.sidebar')
+                            <!-- Main Content -->
+                            <div class="col-sm-10">
+                                <div class="custom-box">
+                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                        @csrf
+                                        <input type="hidden" name="nextStep" value="success">
+                                        <p class="heading-line">Additional Information
+                                            {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                        </p>
+                                        <div class="property-container">
+                                            <div class="row">
+                                                @if (@$ad->sale_type == 'Rental')
+                                                    @include('admin.property.form.rental.additional-information')
+                                                @elseif (@$ad->sale_type == 'Commercial_Rental')
+                                                    @include('admin.property.form.commercial-rental.additional-information')
+                                                @else
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="taxes">Taxes *</label>
+                                                            <input type="number" class="form-control" name="taxes" id="taxes" 
+                                                                placeholder="Enter Property Tax Year" value="{{ $ad->taxes ?? null }}" required>
+                                                            <div class="invalid-feedback">Please enter taxes.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="tax_year">Tax Year</label>
+                                                            <input type="text" class="form-control" name="tax_year" id="tax_year" 
+                                                                placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
+                                                        </div>
+                                                    </div>
+                                                    @if (@$ad->sale_type != 'land_sale')
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label for="year_built">Year Built *</label>
+                                                                <input type="number" class="form-control" name="year_built" id="year_built" 
+                                                                    placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
+                                                                <div class="invalid-feedback">Please enter year built.</div>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="assessment">Assessment *</label>
+                                                            <input type="number" class="form-control" name="assessment" id="assessment" 
+                                                                placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
+                                                            <div class="invalid-feedback">Please enter assesment</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="county">County</label>
+                                                            <input type="text" class="form-control" name="county" id="county" 
+                                                                placeholder="Enter County" value="{{ $ad->county ?? null }}">
+                                                        </div>
+                                                    </div>
+                                                    @if ($ad->sale_type != 'Commercial_Sale')
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label for="water" class="form-label">Water *</label>
+                                                                <select class="form-control" id="water" name="water" required>
+                                                                    <option value="" disabled selected>Please select water</option>
+                                                                    @foreach (\App\Constants::WATER as $key => $value)
+                                                                        @php
+                                                                            $isSelected = (@$ad->water != $key) ?: 'selected';
+                                                                        @endphp
+                                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <div class="invalid-feedback">Please select water.</div>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label for="sewer" class="form-label">Sewer *</label>
+                                                                <select class="form-control" id="sewer" name="sewer" required>
+                                                                    <option value="" disabled selected>Please select sewer</option>
+                                                                    @foreach (\App\Constants::SEWER as $key => $value)
+                                                                        @php
+                                                                            $isSelected = (@$ad->sewer != $key) ?: 'selected';
+                                                                        @endphp
+                                                                        <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <div class="invalid-feedback">Please select sewer.</div>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    <div class="col-sm-12">
+                                                        <p class="heading-line mb-5" style="font-size: 24px; margin-bottom:14px;">Supporting Documents
+                                                            <span style="font-size: 20px;">Add upto three additional documents such as Disclosures, Property Tax Cards, Lot Layouts which you feel will help perspective buyers want to buy your house.</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title2">PDF 1</label>
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                <span class="file-name">No file chosen</span>
+                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title">PDF Title</label>
+                                                            <input type="text" class="form-control" name="pdf_title" id="pdf_title" 
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title ?? null }}">
+                                                            <div class="invalid-feedback">Please enter PDF title.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title2">PDF 2</label>
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                <span class="file-name">No file chosen</span>
+                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title2" name="company_pdf2">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title2">PDF Title</label>
+                                                            <input type="text" class="form-control" name="pdf_title2" id="pdf_title2" 
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title2 ?? null }}">
+                                                            <div class="invalid-feedback">Please enter PDF title.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title2">PDF 3</label>
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                <span class="file-name">No file chosen</span>
+                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title3" name="company_pdf3">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="pdf_title3">PDF Title</label>
+                                                            <input type="text" class="form-control" name="pdf_title3" id="pdf_title3" 
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title3 ?? null }}">
+                                                            <div class="invalid-feedback">Please enter PDF title.</div>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                                @include('admin.property.include.buttons')
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="tax_year">Tax Year</label>
-                                                <input type="text" class="form-control" name="tax_year" id="tax_year" 
-                                                    placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
-                                            </div>
-                                        </div>
-                                        @if (@$ad->sale_type != 'land_sale')
-                                            <div class="col-sm-6">
-                                                <div class="form-group">
-                                                    <label for="year_built">Year Built *</label>
-                                                    <input type="number" class="form-control" name="year_built" id="year_built" 
-                                                        placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
-                                                    <div class="invalid-feedback">Please enter year built.</div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="assessment">Assessment *</label>
-                                                <input type="number" class="form-control" name="assessment" id="assessment" 
-                                                    placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
-                                                <div class="invalid-feedback">Please enter assesment</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="county">County</label>
-                                                <input type="text" class="form-control" name="county" id="county" 
-                                                    placeholder="Enter County" value="{{ $ad->county ?? null }}">
-                                            </div>
-                                        </div>
-                                        @if ($ad->sale_type != 'Commercial_Sale')
-                                            <div class="col-sm-6">
-                                                <div class="form-group">
-                                                    <label for="water" class="form-label">Water *</label>
-                                                    <select class="form-control" id="water" name="water" required>
-                                                        <option value="" disabled selected>Please select water</option>
-                                                        @foreach (\App\Constants::WATER as $key => $value)
-                                                            @php
-                                                                $isSelected = (@$ad->water != $key) ?: 'selected';
-                                                            @endphp
-                                                            <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    <div class="invalid-feedback">Please select water.</div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                        @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
-                                            <div class="col-sm-6">
-                                                <div class="form-group">
-                                                    <label for="sewer" class="form-label">Sewer *</label>
-                                                    <select class="form-control" id="sewer" name="sewer" required>
-                                                        <option value="" disabled selected>Please select sewer</option>
-                                                        @foreach (\App\Constants::SEWER as $key => $value)
-                                                            @php
-                                                                $isSelected = (@$ad->sewer != $key) ?: 'selected';
-                                                            @endphp
-                                                            <option value="{{ $key }}" {{ $isSelected }}>{{ $value }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    <div class="invalid-feedback">Please select sewer.</div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                        <div class="col-sm-12">
-                                            <p class="heading-line mb-5" style="font-size: 24px; margin-bottom:14px;">Supporting Documents
-                                                <span style="font-size: 20px;">Add upto three additional documents such as Disclosures, Property Tax Cards, Lot Layouts which you feel will help perspective buyers want to buy your house.</span>
-                                            </p>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title2">PDF 1</label>
-                                                <div class="file-input-container">
-                                                    <button class="choose-pdf-btn">Select File</button>
-                                                    <span class="file-name">No file chosen</span>
-                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                    <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title">PDF Title</label>
-                                                <input type="text" class="form-control" name="pdf_title" id="pdf_title" 
-                                                    placeholder="Enter PDF Title" value="{{ $ad->pdf_title ?? null }}">
-                                                <div class="invalid-feedback">Please enter PDF title.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title2">PDF 2</label>
-                                                <div class="file-input-container">
-                                                    <button class="choose-pdf-btn">Select File</button>
-                                                    <span class="file-name">No file chosen</span>
-                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                    <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title2" name="company_pdf2">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title2">PDF Title</label>
-                                                <input type="text" class="form-control" name="pdf_title2" id="pdf_title2" 
-                                                    placeholder="Enter PDF Title" value="{{ $ad->pdf_title2 ?? null }}">
-                                                <div class="invalid-feedback">Please enter PDF title.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title2">PDF 3</label>
-                                                <div class="file-input-container">
-                                                    <button class="choose-pdf-btn">Select File</button>
-                                                    <span class="file-name">No file chosen</span>
-                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                    <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title3" name="company_pdf3">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="pdf_title3">PDF Title</label>
-                                                <input type="text" class="form-control" name="pdf_title3" id="pdf_title3" 
-                                                    placeholder="Enter PDF Title" value="{{ $ad->pdf_title3 ?? null }}">
-                                                <div class="invalid-feedback">Please enter PDF title.</div>
-                                            </div>
-                                        </div>
-                                    @endif
-                                    @include('admin.property.include.buttons')
+                                    </form>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
-                </div>
+                </div>        
             </div>
         </div>
     </div>
+</main>
 @endsection
 
 @section('page-js')

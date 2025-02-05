@@ -1,6 +1,6 @@
 @extends('layout-new.main')
 @section('page-css')
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+    {{-- <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.1') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.css" integrity="sha512-gp+RQIipEa1X7Sq1vYXnuOW96C4704yI1n0YB9T/KqdvqaEgL6nAuTSrKufUX3VBONq/TPuKiXGLVgBKicZ0KA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -15,33 +15,27 @@
                     <h3 class="fw-600">My Property</h3>
                     <!-- Filters -->
                     <div class="row mt-5 mb-4" id="search-filter">
-                        {{-- <div class="col-md-12 mb-5">
-                            <input type="password" class="form-control" required placeholder="@lang('app.old_password')" name="old_password" id="old_password" value="">
-                            <div class="invalid-feedback">{{ $errors->first('old_password') }}</div>
-                        </div> --}}
                         <div class="col-md-3">
                             <input type="text" id="search" class="form-control" placeholder="Search">
                         </div>
-                        <div class="col-md-3 col-md-offset-2">
-                            <select id="property_type" class="form-control">
-                                <option value="">All Property Types</option>
-                                <option value="residential">Residential</option>
-                                <option value="commercial">Commercial</option>
+                        <div class="col-md-6 col-md-offset-3 d-flex gap-15">
+                            <select id="sale_type" class="form-control-select" name="sale_type">
+                                <option value="0" selected>Select Property Type</option>
+                                @foreach (\App\Constants::SALE_TYPE as $key => $value)
+                                    <option value="{{ $key }}">{{ $value }}</option>
+                                @endforeach
                             </select>
-                        </div>
-                        <div class="col-md-2">
-                            <select id="status" class="form-control">
-                                <option value="">All Status</option>
-                                <option value="active">Active</option>
-                                <option value="pending">Pending</option>
-                                <option value="sold">Sold</option>
-                                <option value="disabled">Disabled</option>
-                                <option value="draft">Draft</option>
+                            <select id="status" class="form-control-select" style="width: 250px;">
+                                <option value="" selected>All Status</option>
+                                @foreach (\App\Constants::AD_STATUS as $key => $status)
+                                    <option value="{{ $key }}">{{ $status }}</option>
+                                @endforeach
                             </select>
+                            <a href="{{ route('new-dashboard.property.create', 'address') }}" class="btn btn-primary btn-save">Add Property</a>
                         </div>
-                        <div class="col-md-1 d-flex">
-                            <a href="{{ route('v1.property.create', 'address') }}" class="btn btn-primary btn-save">Add Property</a>
-                        </div>
+                        {{-- <div class="col-md-2">
+                            <a href="{{ route('new-dashboard.property.create', 'address') }}" class="btn btn-primary btn-save">Add Property</a>
+                        </div> --}}
                     </div>
 
                     <div class="row">
@@ -83,8 +77,6 @@
     <script>
         // var $j = jQuery.noConflict();
         $(document).ready(function() {
-            console.log(typeof $.fn.daterangepicker);
-
             let table = $('#propertiesTableId').DataTable({
                 processing: true,
                 serverSide: true,
@@ -95,77 +87,74 @@
                     url: '{{ route('new-dashboard.property.list') }}',
                     data: function(d) {
                         d.search = $('#search').val();
-                        d.property_type = $('#property_type').val();
+                        d.sale_type = $('#sale_type').val();
                         d.status = $('#status').val();
                     }
                 },
-                 columns: [
+                columns: [
                     { data: 'row_html', orderable: false, searchable: false }
                 ],
                 createdRow: function(row, data, dataIndex) {
                     $(row).html(data.row_html);
                 },
-                "initComplete": function(settings, json) {
-                    initializeDatePickers();
+                language: {
+                    paginate: {
+                        previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
+                        next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // left arrow
+                    },
+                    emptyTable: "You do not have any property" // Message for no data
+                },
+                fnDrawCallback: function(oSettings) {
+                    if (oSettings._iRecordsTotal === 0) {
+                        $('.dataTables_paginate').hide(); // Hide pagination if no records
+                        
+                        // Get the number of columns in the table
+                        let columnCount = $('#propertiesTableId thead th').length;
+                        
+                        // Set colspan dynamically
+                        $('#propertiesTableId tbody tr td.dataTables_empty').attr('colspan', columnCount);
+                    } else {
+                        $('.dataTables_paginate').show(); // Show pagination otherwise
+                    }
                 }
             });
 
-            $('#search-filter input, #search-filter input').on('change keyup', function() {
+            $('#search-filter input, #search-filter select').on('change keyup', function() {
                 table.ajax.reload();
             });
 
-            // Handle social media share actions
-            $('#propertiesTableId').on('click', '.share-option', function(e) {
-                e.preventDefault();
+            $(document).on("click", ".change-status" , function(e) {
+                $.ajax({
+                    url: $(this).closest('ul').data('url'),
+                    type: "POST",
+                    data: {'status': $(this).data('status')},
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        toastr.success(data.message)
+                        table.ajax.reload();
+                    }
+                });
+            });
 
-                // Get the ad slug from the parent row
-                var row = $(this).closest('td');
-                var shareUrl = row.data('share-url'); // Retrieve ad slug from row's data attribute
-
-                var shareText = "Check out this amazing property!"; // Customize share text as needed
-
-                var platform = $(this).data('platform');
-                
-                switch(platform) {
-                    case 'facebook':
-                        window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl), '_blank');
-                        break;
-                    case 'twitter':
-                        window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText), '_blank');
-                        break;
-                    case 'linkedin':
-                        window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(shareText), '_blank');
-                        break;
-                    case 'pinterest':
-                        window.open('https://pinterest.com/pin/create/button/?url=' + encodeURIComponent(shareUrl), '_blank');
-                        break;
-                    case 'copy-url':
-                        // Attempt to copy URL to clipboard with fallback for unsupported browsers
-                        if (navigator.clipboard && navigator.clipboard.writeText) {
-                            navigator.clipboard.writeText(shareUrl).then(function() {
-                                alert("URL copied to clipboard!");
-                            }).catch(function(err) {
-                                alert("Failed to copy URL: " + err);
-                            });
-                        } else {
-                            // Fallback for browsers that don't support Clipboard API
-                            var textArea = document.createElement('textarea');
-                            textArea.value = shareUrl;
-                            document.body.appendChild(textArea);
-                            textArea.select();
-                            try {
-                                var successful = document.execCommand('copy');
-                                alert("URL copied to clipboard!");
-                            } catch (err) {
-                                alert('Fallback: Unable to copy URL');
-                            }
-                            document.body.removeChild(textArea);
-                        }
-                        break;
-                    default:
-                        console.log("Unknown platform");
-                        break;
+            $(document).on("click", ".deleteAds" , function(e) {
+                if (!confirm('{{ trans('app.are_you_sure') }}')) {
+                    return '';
                 }
+                var selector = $(this);
+                var slug = selector.data('slug');
+                $.ajax({
+                    url: '{{ route('delete_ads') }}',
+                    type: "POST",
+                    data: {slug: slug, _token: '{{ csrf_token() }}'},
+                    success: function (data) {
+                        if (data.success == 1) {
+                            table.ajax.reload();
+                            toastr.success(data.msg, '@lang('app.success')', toastr_options);
+                        }
+                    }
+                });
             });
 
             $(document).on("click", ".submenu-toggle", function(e) {
@@ -178,28 +167,30 @@
                 // Toggle the clicked submenu
                 submenu.toggle();
             });
+
             // Prevent hiding when clicking inside the submenus
             $(document).on("click", ".dropdown-menu", function(e) {
                 e.stopPropagation();
             });
-            // Close submenus when clicking outside
-    $(document).on("click", function(e) {
-        if (!$(e.target).closest('.dropdown-submenu').length) {
-            $('.dropdown-menu').hide();
-        }
-    });
 
-            function initializeDatePickers() {
-                $('.open-house-date').daterangepicker({
-                    singleDatePicker: true,
-                    timePicker: true,
-                    timePicker24Hour: false,
-                    timePickerIncrement: 15,
-                    locale: {
-                        format: 'M/DD hh:mm A'
-                    }
-                });
-            }
+            // Close submenus when clicking outside
+            $(document).on("click", function(e) {
+                if (!$(e.target).closest('.dropdown-submenu').length) {
+                    $('.dropdown-menu').hide();
+                }
+            });
+
+            // function initializeDatePickers() {
+            //     $('.open-house-date').daterangepicker({
+            //         singleDatePicker: true,
+            //         timePicker: true,
+            //         timePicker24Hour: false,
+            //         timePickerIncrement: 15,
+            //         locale: {
+            //             format: 'M/DD hh:mm A'
+            //         }
+            //     });
+            // }
         });
     </script>
 @endsection

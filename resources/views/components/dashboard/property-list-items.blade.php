@@ -34,7 +34,15 @@
     @endif
 </td>
 
-<td>{{ $dayLeft }}</td>
+<td>
+    @if ($dayLeft >= 10)
+        <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
+    @elseif ($dayLeft < 10 && $dayLeft > 0)
+        <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
+    @else
+        <span class="fw-500 red-text">Expired</span>
+    @endif
+</td>
 
 <td>
     <span class="badge badge-pill status-{{ strtolower($ad->ad_status_badge) }}">{{ $ad->ad_status_badge }}</span>
@@ -47,9 +55,10 @@
                 <i class="fa fa-ellipsis-v"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
-                <li><a href="#"><i class="fa fa-eye"></i> View Listing</a></li>
-                <li><a href="#"><i class="fa fa-edit"></i> Edit</a></li>
-                <li class="dropdown-submenu">
+                <li><a href="{{ route('single_ad', $ad->slug) }}" target="_blank"><i class="fa fa-eye"></i> View Listing</a></li>
+                <li><a href="{{ route('new-dashboard.property.create', ['step' => 'address', 'ad' => $ad->id]) }}"><i class="fa fa-edit"></i> Edit</a></li>
+                <li><a href="#"><i class="fa fa-calendar-plus-o"></i> Add Open House &raquo;</a></li>
+                {{-- <li class="dropdown-submenu">
                     <a href="#" class="submenu-toggle"><i class="fa fa-calendar-plus-o"></i> Add Open House &raquo;</a>
                     <ul class="dropdown-menu submenu">
                         <li>
@@ -57,20 +66,18 @@
                             <input type="text" id="open-house-date" class="open-house-date form-control">
                         </li>
                     </ul>
-                </li>            
+                </li>             --}}
                 <li><a href="#"><i class="fa fa-share"></i> Share</a></li>
                 <li>
                     <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change Status</a>
-                    <ul class="dropdown-menu submenu">
-                        <li><a href="#" class="change-status" data-status="active"><span class="status-indicator status-active"></span> Active</a></li>
-                        <li><a href="#" class="change-status" data-status="pending"><span class="status-indicator status-pending"></span> Pending</a></li>
-                        <li><a href="#" class="change-status" data-status="sold"><span class="status-indicator status-sold"></span> Sold</a></li>
-                        <li><a href="#" class="change-status" data-status="disabled"><span class="status-indicator status-disabled"></span> Disabled</a></li>
-                        <li><a href="#" class="change-status" data-status="draft"><span class="status-indicator status-draft"></span> Draft</a></li>
+                    <ul class="dropdown-menu submenu" data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
+                        @foreach (\App\Constants::AD_STATUS as $key => $status)
+                            <li><a href="#" class="change-status" data-status="{{ $key }}"><span class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}</a></li>
+                        @endforeach
                     </ul>
                 </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
-                <li><a href="#"><i class="fa fa-trash"></i> Delete</a></li>
+                <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i> Delete</a></li>
             </ul>
             
         </div>

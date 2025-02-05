@@ -175,12 +175,14 @@ class Ad extends Model
     public function getCategoryTextAttribute() {
         return ucwords(str_replace('_', ' ', $this->category));
     }
-
+    
+    /**
+     * getAdStatusBadgeAttribute
+     *
+     * @return String $status
+     */
     public function getAdStatusBadgeAttribute() {
-        $status = (!empty($this->ad_status)) 
-            ? $this->ad_status 
-            : (($this->status == 1) ? 'Active' : 'Disabled');
-
+        $status = \App\Constants::AD_STATUS[$this->status] ?? 'Pending';
         return $status;
     }
 
