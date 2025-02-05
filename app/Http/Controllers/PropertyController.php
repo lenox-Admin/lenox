@@ -58,6 +58,7 @@ class PropertyController extends Controller
 
         if(!empty($ad) || $currentStep == 'basic-info') {
             $newAdd->save();
+            $request->session()->put('ad', $newAdd);
         }
 
         if($currentStep == 'additional-information') {
