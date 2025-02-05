@@ -64,6 +64,8 @@
                             </p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Number</label>
@@ -88,7 +90,8 @@
                             <p class="mb-0">{{ $userData->unit_no }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">City</label>
@@ -107,7 +110,8 @@
                             <p class="mb-0">{{ $userData->zip }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Email</label>
@@ -126,6 +130,8 @@
                             <p class="mb-0">{{ $userData->office }}</p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>

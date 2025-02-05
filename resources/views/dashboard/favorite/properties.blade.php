@@ -183,60 +183,6 @@
                 }
             }
         });
-
-        // Handle social media share actions
-        $('#propertiesId').on('click', '.share-option', function(e) {
-            e.preventDefault();
-
-            // Get the ad slug from the parent row
-            var row = $(this).closest('td');
-            var shareUrl = row.data('share-url'); // Retrieve ad slug from row's data attribute
-
-            var shareText = "Check out this amazing property!"; // Customize share text as needed
-
-            var platform = $(this).data('platform');
-
-            switch (platform) {
-                case 'facebook':
-                    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl), '_blank');
-                    break;
-                case 'twitter':
-                    window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText), '_blank');
-                    break;
-                case 'linkedin':
-                    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(shareText), '_blank');
-                    break;
-                case 'pinterest':
-                    window.open('https://pinterest.com/pin/create/button/?url=' + encodeURIComponent(shareUrl), '_blank');
-                    break;
-                case 'copy-url':
-                    // Attempt to copy URL to clipboard with fallback for unsupported browsers
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(shareUrl).then(function() {
-                            alert("URL copied to clipboard!");
-                        }).catch(function(err) {
-                            alert("Failed to copy URL: " + err);
-                        });
-                    } else {
-                        // Fallback for browsers that don't support Clipboard API
-                        var textArea = document.createElement('textarea');
-                        textArea.value = shareUrl;
-                        document.body.appendChild(textArea);
-                        textArea.select();
-                        try {
-                            var successful = document.execCommand('copy');
-                            alert("URL copied to clipboard!");
-                        } catch (err) {
-                            alert('Fallback: Unable to copy URL');
-                        }
-                        document.body.removeChild(textArea);
-                    }
-                    break;
-                default:
-                    console.log("Unknown platform");
-                    break;
-            }
-        });
     });
 </script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
