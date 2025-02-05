@@ -41,23 +41,30 @@
                                         Lenox Property listing from {{ $ad->pivot->pivotParent->name }}</div>
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;padding-bottom: 10px;color: #000000;">
-                                        <strong>{{ $ad->pivot->pivotParent->ame }}</strong> ({{ $ad->pivot->pivotParent->email }}) sent you general listing
+                                        <strong>{{ $ad->pivot->pivotParent->name }}</strong> ({{ $ad->pivot->pivotParent->email }}) sent you general listing
                                     </div>
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;padding-bottom: 10px;color: #000000;">
                                         <p>{{ $ad->pivot->pivotParent->ame }} Wrote:</p>
                                         <p>Please take a look at {{ $ad->title }}</p>
                                     </div>
-                                    <div style="width: 30%; float: left; padding: 5px;"><img src="uploads/images/thumbs/{{ $ad->image_url }}"
+                                    <div style="width: 30%; float: left; padding: 5px;"><img src="{{ media_url($ad->feature_img) }}"
                                             alt="Property Image" style="max-width: 100%;"></div>
                                     <div style="float: right; width: 65%; text-align: left; padding: 0px 0px;">
                                         <h3 style="color: #d32f2f; text-decoration: none; margin: 0px;">{{ $ad->title }}
                                         </h3>
-                                        <p>{{ $ad->city }}, {{ $ad->state }}, {{ $ad->country }}</p>
-                                        <p><strong>${{ number_format($ad->price, 2) }}</strong></p>
-                                        <p>Property Type: {{ $ad->property_type }}</p>
-                                        <p>Property Size: {{ $ad->size }} SF</p>
-                                        <a href="{{ $ad->slug }}"
+                                        <p>{{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }},
+                                            <br>{{ $ad->city_text }}, {{ $ad->state_text }}
+                                            <br>{{ $ad->zipcode }}
+                                        </p>
+                                        <p><strong> @if($ad->price != 0)
+                                                ${{ number_format($ad->price) }}
+                                                @elseif($ad->sqft_price)
+                                                ${{ number_format($ad->sqft_price) }}/SQFT
+                                                @endif</strong></p>
+                                        <p>Property Type: {{ $ad->type }}</p>
+                                        <p>Property Size: {{ number_format($ad->lot_size) }} SQFT</p>
+                                        <a href="{{ route('single_ad', $ad->slug) }}"
                                             style="display: inline-block; background-color: #2A4089; color: #fff; padding: 10px 20px; text-decoration: none;">View
                                             Listing Details</a>
                                     </div>

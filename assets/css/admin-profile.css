@@ -359,3 +359,9 @@ label.error {
     color: red;
     font-size: 14px;
 }
+
+h2.card-title {
+    font-size: 24px;
+    margin-bottom: 35px !important;
+    color: #0DB3C5 !important;
+}

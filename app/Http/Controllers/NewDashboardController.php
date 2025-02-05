@@ -104,12 +104,6 @@ class NewDashboardController extends Controller
             ->orderBy('id', 'desc')
             ->first();
 
-        if ($ad) {
-            $ad->image_url = DB::table('media')->where('ad_id', $ad->id)->value('media_name');
-        } else {
-            $ad = null;
-        }
-
         $emails = array_map('trim', explode(';', $validatedData['email']));
 
         foreach ($emails as $email) {
