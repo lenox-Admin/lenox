@@ -30,7 +30,6 @@
                                         <p class="heading-line">Select your property type
                                             {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}} 
                                         </p>
-                                        {{ $ad }}
                                         <div class="property-container">
                                             <div class="row">
                                                 <div class="col-sm-6">
