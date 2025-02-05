@@ -12,12 +12,14 @@
         My Profile
       </a>
     </li>
-    <li class="{{ (Request::routeIs('new-dashboard.property.list') || Request::routeIs('new-dashboard.property.create')) ? 'active' : '' }}">
-      <a href="{{route('new-dashboard.property.list')}}">
-        <span class="menu-icon"><img src="{{ asset('assets/img/icon-list.svg') }}" alt="Icon My Profile" /></span>
-        My Property List
-      </a>
-    </li>
+    @if (auth()->user()->is_agent() || auth()->user()->is_landlord())
+      <li class="{{ (Request::routeIs('new-dashboard.property.list') || Request::routeIs('new-dashboard.property.create')) ? 'active' : '' }}">
+        <a href="{{route('new-dashboard.property.list')}}">
+          <span class="menu-icon"><img src="{{ asset('assets/img/icon-list.svg') }}" alt="Icon My Profile" /></span>
+          My Property List
+        </a>
+      </li>
+    @endif
     @if (!auth()->user()->is_saveuser())    
       <li class="@if (Request::is('new-dashboard/leads')) {{'active'}} @endif">
           <a href="{{ route('new-dashboard.leads.list') }}">
