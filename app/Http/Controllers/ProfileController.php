@@ -207,6 +207,11 @@ class ProfileController extends Controller
         $userData = User::with('media')
         ->find($userSessionId);
 
+        $userData->video = $this->convertToEmbedUrl($userData->video);
+        $userData->video2 = $this->convertToEmbedUrl($userData->video2);
+        $userData->video3 = $this->convertToEmbedUrl($userData->video3);
+        $userData->video4 = $this->convertToEmbedUrl($userData->video4);
+
         if (!$userData) {
             return redirect()->route('login')->with('error', 'User not found.');
         }
@@ -394,5 +399,34 @@ class ProfileController extends Controller
         return response()->json([
             'message' => 'Password changed successfully!',
         ]);
+    }
+
+    // Function to convert YouTube, Dailymotion, Vimeo, TikTok, and Instagram URLs to embed links
+    private function convertToEmbedUrl($url)
+    {
+        if (strpos($url, 'youtube.com') !== false || strpos($url, 'youtu.be') !== false) {
+            preg_match('/(?:youtube\.com\/(?:[^\/]+\/[^\/]+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $url, $matches);
+            return isset($matches[1]) ? "https://www.youtube.com/embed/" . $matches[1] : $url;
+        }
+
+        if (strpos($url, 'dailymotion.com') !== false) {
+            preg_match('/video\/([a-zA-Z0-9]+)/', $url, $matches);
+            return isset($matches[1]) ? "https://www.dailymotion.com/embed/video/" . $matches[1] : $url;
+        }
+
+        if (strpos($url, 'vimeo.com') !== false) {
+            preg_match('/vimeo\.com\/(\d+)/', $url, $matches);
+            return isset($matches[1]) ? "https://player.vimeo.com/video/" . $matches[1] : $url;
+        }
+
+        if (strpos($url, 'tiktok.com') !== false) {
+            return str_replace("www.tiktok.com/", "www.tiktok.com/embed/", $url);
+        }
+
+        if (strpos($url, 'instagram.com') !== false) {
+            return rtrim($url, '/') . "/embed/";
+        }
+
+        return $url; // Return the original URL if no match is found
     }
 }
