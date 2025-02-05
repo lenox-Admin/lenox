@@ -14,7 +14,7 @@
     </li>
     <li class="{{ (Request::routeIs('new-dashboard.property.list') || Request::routeIs('new-dashboard.property.create')) ? 'active' : '' }}">
       <a href="{{route('new-dashboard.property.list')}}">
-        <span class="menu-icon"><img src="{{ asset('assets/img/icon-user.svg') }}" alt="Icon My Profile" /></span>
+        <span class="menu-icon"><img src="{{ asset('assets/img/icon-list.svg') }}" alt="Icon My Profile" /></span>
         My Property List
       </a>
     </li>
