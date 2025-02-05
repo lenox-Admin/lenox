@@ -222,7 +222,7 @@
                 <div class="row g-3">
                     @foreach($chunk as $media)
                     <div class="col-md-2" id="{{ $media->id }}">
-                        <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                        <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
                     </div>
                     @endforeach
@@ -459,7 +459,7 @@
                     <div class="row g-3">
                         @foreach($chunk as $media)
                         <div class="col-md-2 position-relative">
-                            <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                            <img src="{{ asset('files/' . $media->media_name) }}"
                                 class="img-fluid rounded gallery-img" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">

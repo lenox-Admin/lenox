@@ -80,6 +80,15 @@ class NewDashboardController extends Controller
         return redirect()->back()->with('success', "$userType removed from favorites.");
     }
 
+    /**
+     * Share a property via email.
+     *
+     * This function allows a user to share a favorite property with multiple email recipients.
+     * The user can also request to receive a copy of the email.
+     *
+     * @param Request $request The HTTP request containing ad ID, recipient email(s), description, and optional copy request.
+     * @return \Illuminate\Http\JsonResponse JSON response indicating success or failure.
+     */
     public function shareProperty(Request $request)
     {
         $validatedData = $request->validate([
@@ -88,23 +97,21 @@ class NewDashboardController extends Controller
             'description' => 'required|string',
             'send_me_copy' => 'sometimes|accepted',
         ]);
-
-
         $user = Auth::user();
         $ad = $user->favourite_ads()
-        ->with('city', 'country', 'state')
-        ->where('ads.id', $validatedData['adId'])
-        ->orderBy('id', 'desc')
-        ->first();
+            ->with('city', 'country', 'state')
+            ->where('ads.id', $validatedData['adId'])
+            ->orderBy('id', 'desc')
+            ->first();
 
         if ($ad) {
             $ad->image_url = DB::table('media')->where('ad_id', $ad->id)->value('media_name');
         } else {
-            $ad = null; 
+            $ad = null;
         }
 
         $emails = array_map('trim', explode(';', $validatedData['email']));
-       
+
         foreach ($emails as $email) {
             if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 Mail::send('emails.share-property', [
