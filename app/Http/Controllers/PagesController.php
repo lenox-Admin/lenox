@@ -18,4 +18,12 @@ class PagesController extends Controller
     public function needAgentToBuyProperty(){
         return view('inner-pages.agent-to-buy-property');
     }
+
+    public function aboutUs(){
+        return view('inner-pages.about-us');
+    }
+
+    public function realestateagent(){
+        return view('inner-pages.realestateagent');
+    }
 }

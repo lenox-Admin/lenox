@@ -1086,10 +1086,6 @@ section.footer-banner-section img {
         margin-right: 10px;
     }
 
-    .navbar-default .navbar-nav>li {
-        margin: 0 10px;
-    }
-
     .navbar-default .navbar-right li {
         margin: 24px 5px;
     }
@@ -1145,16 +1141,12 @@ section.footer-banner-section img {
         padding: 0 20px;
     }
 
-    .navbar-default .navbar-nav>li {
-        margin: 0 5px;
-    }
-
     .navbar-default .navbar-right li {
         margin: 24px 5px;
     }
 
     .navbar-default .navbar-nav>li>a {
-        padding: 36px 7px;
+        padding: 36px 10px;
     }
 
     .navbar-default .navbar-right li>a,

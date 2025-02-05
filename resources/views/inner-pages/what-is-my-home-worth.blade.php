@@ -8,6 +8,9 @@
 @section('main')
     <main class="innerpage innerpage-content">
         @include('components.what-is-my-home-worth.top-banner')
+        @include('components.what-is-my-home-worth.section2')
+        @include('components.what-is-my-home-worth.section3')
+        @include('components.what-is-my-home-worth.section4')
     </main>
 @endsection
 
