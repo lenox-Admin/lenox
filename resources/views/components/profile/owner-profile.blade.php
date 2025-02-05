@@ -7,7 +7,7 @@
 
         <div class="profile-images">
             <div class="image-wrapper">
-                <img id="company-logo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->agent_logo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Company Logo">
+                <img id="company-logo" src="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}" alt="Company Logo">
                 <label for="company-logo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
@@ -16,7 +16,7 @@
             </div>
 
             <div class="image-wrapper">
-                <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Profile Photo">
+                <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
                 <label for="profile-photo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
@@ -57,13 +57,15 @@
                     </div>
 
                     <div class="col-md-12">
-                        <div class="mt-3">
+                        <div class="mb-3">
                             <label class="text-muted small">Title</label>
                             <p class="text-muted small mt-2">
                                 {{ $userData->title }}
                             </p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Number</label>
@@ -88,7 +90,8 @@
                             <p class="mb-0">{{ $userData->unit_no }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">City</label>
@@ -107,7 +110,8 @@
                             <p class="mb-0">{{ $userData->zip }}</p>
                         </div>
                     </div>
-
+                </div>
+                <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Email</label>
@@ -126,6 +130,8 @@
                             <p class="mb-0">{{ $userData->office }}</p>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>
@@ -171,33 +177,39 @@
 
         <!-- Videos Section -->
         <div class="card mb-4">
-        <div class="card-body">
-            <h2 class="card-title mb-4">My Videos</h2>
-            <div class="row g-4  mb-3">
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
+            <div class="card-body">
+                <h2 class="card-title mb-4">My Videos</h2>
+                <div class="row g-4">
+                    @if(!empty($userData->video))
+                    <div class="col-md-6 mb-3">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                    @endif
+                    @if(!empty($userData->video2))
+                    <div class="col-md-6 mb-3">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                        </div>
                     </div>
+                    @endif
+                    @if(!empty($userData->video3))
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    @endif
+                    @if(!empty($userData->video4))
+                    <div class="col-md-6">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="ratio ratio-16x9">
-                        <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
         </div>
 
         <!-- Work Photos Section -->
@@ -210,7 +222,7 @@
                 <div class="row g-3">
                     @foreach($chunk as $media)
                     <div class="col-md-2" id="{{ $media->id }}">
-                        <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                        <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
                     </div>
                     @endforeach
@@ -254,7 +266,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Title</label>
-                            <input type="text" class="form-control" placeholder="Enter tags" name="title" id="title" value="{{ $userData->title }}">
+                            <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number</label>
@@ -364,12 +376,13 @@
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile</label>
-                            <input type="tel" class="form-control" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Office Phone</label>
-                            <input type="tel" class="form-control" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Description</label>
@@ -435,6 +448,8 @@
                         <button type="button" class="btn btn-secondary mt-2"
                             onclick="document.getElementById('fileInput').click()">Browse</button>
                     </div>
+                    <div class="alerts-container mt-3"></div>
+
                     <div class="uploaded-images mb-3" id="imagePreview">
                         <!-- Images will be added here -->
                     </div>
@@ -444,7 +459,7 @@
                     <div class="row g-3">
                         @foreach($chunk as $media)
                         <div class="col-md-2 position-relative">
-                            <img src="{{ asset('uploads/ads/' . $media->media_name) }}"
+                            <img src="{{ asset('files/' . $media->media_name) }}"
                                 class="img-fluid rounded gallery-img" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">

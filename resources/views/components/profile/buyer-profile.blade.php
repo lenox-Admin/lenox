@@ -6,7 +6,7 @@
 
          <div class="profile-images">
              <div class="image-wrapper">
-                 <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	'http://laravel-app.local/assets/images/profile-avatar.svg' }}" alt="Profile Photo">
+                 <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
                  <label for="profile-photo-input" class="edit-icon">
                      <i class="fas fa-pencil"></i>
                  </label>
@@ -86,8 +86,9 @@
                              <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                          </div>
                          <div class="col-md-6 mb-3">
-                             <label class="form-label">Mobile</label>
-                             <input type="tel" class="form-control" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                             <label class="form-label">Mobile*</label>
+                             <input type="tel" class="form-control" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                          </div>
                      </div>
                  </div>

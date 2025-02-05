@@ -284,7 +284,7 @@ class ProfileController extends Controller
             // Save media (work photos)
             if ($request->hasFile('work_photos')) {
                 foreach ($request->file('work_photos') as $photo) {
-                    $path = $photo->store('uploads/ads', 'public');
+                    $path = $photo->store('files', 'public');
                     $fileName = basename($path);
 
                     Media::create([
@@ -342,7 +342,7 @@ class ProfileController extends Controller
             }
 
             // Construct the file path
-            $filePath = 'public/uploads/ads/' . $media->media_name;
+            $filePath = 'public/files/' . $media->media_name;
 
             // Check if the file exists before deleting
             if (Storage::exists($filePath)) {

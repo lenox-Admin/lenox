@@ -82,6 +82,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+
+    // Function to display Bootstrap-styled alert
+    function showAlert(message, type) {
+        var alertHtml = `
+    <div class="alert alert-${type} alert-dismissible" role="alert">
+        ${message}
+    </div>
+    `;
+        $('.alerts-container').html(alertHtml);
+
+        // Auto-dismiss alert after 5 seconds
+        setTimeout(function () {
+            $('.alert').alert('close');
+        }, 5000);
+    }
+
     // Drag and Drop Functionality
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
@@ -135,6 +151,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function previewFile(file) {
         if (!file.type.startsWith('image/')) return;
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+
+        // Validate file type
+        if (!validTypes.includes(file.type)) {
+            //alert('Invalid file type. Please upload JPG, JPEG, PNG, or GIF images only.');
+            showAlert('Invalid file type. Please upload JPG, JPEG, PNG, or GIF images only.', 'danger');
+
+            return;
+        }
+
+        // Validate file size (2MB max)
+        if (file.size > 2 * 1024 * 1024) {
+            //alert('File size exceeds 2MB. Please select a smaller image.');
+            showAlert('File size exceeds 2MB. Please select a smaller image.', 'danger');
+
+            return;
+        }
 
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -208,6 +241,28 @@ document.addEventListener('DOMContentLoaded', () => {
 $(document).ready(function () {
         $('.file-input').on('change', function () {
             var file = this.files[0];
+
+            // Check if file exists
+            if (!file) {
+                showAlert('No file selected.', 'warning');
+                return;
+            }
+
+            // Validate file size (2MB max)
+            if (file.size > 2 * 1024 * 1024) {
+                showAlert('File size exceeds 2MB. Please select a smaller image.', 'danger');
+                $(this).val(''); // Reset input field
+                return;
+            }
+
+            // Validate file type (JPG, JPEG, PNG, GIF)
+            var allowedExtensions = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+            if (!allowedExtensions.includes(file.type)) {
+                showAlert('Invalid file type. Only JPG, JPEG, PNG, and GIF are allowed.', 'danger');
+                $(this).val(''); // Reset input field
+                return;
+            }
+
             var imageType = $(this).data('type');
             var formData = new FormData();
             formData.append('image', file);
@@ -224,8 +279,11 @@ $(document).ready(function () {
                 },
                 success: function (response) {
                     if (response.success) {
-                        var imgElement = imageType === 'company-logo' ? $('#company-logo') : $('#profile-photo');
-                        imgElement.attr('src', response.image_url);
+                        if (imageType === 'company-logo') {
+                            $('#company-logo').attr('src', response.image_url);
+                        } else {
+                            $('#profile-photo, #icon-profile').attr('src', response.image_url);
+                        }
                         showAlert('Image uploaded successfully!', 'success');
                     } else {
                         showAlert('Error uploading image. Please try again.', 'danger');

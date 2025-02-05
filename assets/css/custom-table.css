@@ -99,6 +99,9 @@
         font-size: 18px;
     }
 }
+.share-option i {
+    margin-right: 12px;
+}
 
 #propertiesTableId{
     /* Ensure the dropdown stays inside the screen */

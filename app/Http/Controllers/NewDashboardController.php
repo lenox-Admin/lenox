@@ -7,6 +7,8 @@ use App\Contact_query;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
 use Yajra\Datatables\Datatables;
 
 
@@ -127,5 +129,56 @@ class NewDashboardController extends Controller
         $userType = ($favUser->user_type == 'agent') ? 'Agent' : 'Professional';
         $user->favoriteUsers()->detach($favUser);
         return redirect()->back()->with('success', "$userType removed from favorites.");
+    }
+
+    /**
+     * Share a property via email.
+     *
+     * This function allows a user to share a favorite property with multiple email recipients.
+     * The user can also request to receive a copy of the email.
+     *
+     * @param Request $request The HTTP request containing ad ID, recipient email(s), description, and optional copy request.
+     * @return \Illuminate\Http\JsonResponse JSON response indicating success or failure.
+     */
+    public function shareProperty(Request $request)
+    {
+        $validatedData = $request->validate([
+            'adId' => 'required|exists:ads,id',
+            'email' => 'required|string',
+            'description' => 'required|string',
+            'send_me_copy' => 'sometimes|accepted',
+        ]);
+        $user = Auth::user();
+        $ad = $user->favourite_ads()
+            ->with('city', 'country', 'state')
+            ->where('ads.id', $validatedData['adId'])
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $emails = array_map('trim', explode(';', $validatedData['email']));
+
+        foreach ($emails as $email) {
+            if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                Mail::send('emails.share-property', [
+                    'ad' => $ad,
+                    'description' => $validatedData['description'],
+                ], function ($message) use ($email, $ad) {
+                    $message->to($email)
+                        ->subject('Property Shared: ' . $ad->title);
+                });
+            }
+        }
+
+        if ($request->has('send_me_copy')) {
+            Mail::send('emails.share-property', [
+                'ad' => $ad,
+                'description' => $validatedData['description'],
+            ], function ($message) use ($request, $ad) {
+                $message->to(auth()->user()->email)
+                    ->subject('Property Shared: ' . $ad->title);
+            });
+        }
+
+        return response()->json(['success' => true]);
     }
 }
