@@ -137,6 +137,12 @@
                     </div>
                     <p class="p-warning">Lenox Properties has taken a strong stance against the practice of sending unsolicited commercial emails, also known as "spam". Please send these emails only to people you know who would be interested in this property. If someone asks you not to send these emails to them, please comply.</p>
                     <button type="submit" class="btn btn-primary">Submit</button>
+                    <!-- Loader -->
+                    <div id="loader" class="loader" style="display: none;"></div>
+
+                    <!-- Message Box -->
+                    <div id="messageBox" class="alert" style="display: none;"></div>
+
                 </form>
             </div>
         </div>
@@ -149,7 +155,7 @@
 <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
 <script src="https://cdn.datatables.net/1.10.8/js/jquery.dataTables.min.js" defer="defer"></script>
 <script src="https://cdn.datatables.net/1.10.8/js/dataTables.bootstrap.min.js" defer="defer"></script>
-    <script src="{{ asset('assets/js/favorite.js') }}"></script>
+<script src="{{ asset('assets/js/favorite.js') }}"></script>
 
 <script>
     // var $j = jQuery.noConflict();
@@ -193,6 +199,9 @@
     $(document).ready(function() {
         var shareButtons = $('.share-dropdown button');
         var adIdInput = $('#adId');
+        var loader = $('#loader');
+        var messageBox = $('#messageBox');
+        var formElements = $('#shareForm :input');
 
         shareButtons.on('click', function() {
             adIdInput.val($(this).attr('id'));
@@ -229,23 +238,53 @@
             submitHandler: function(form) {
                 var formData = $(form).serialize();
 
+                // Show loader and disable form elements
+                loader.show();
+                formElements.prop('disabled', true);
+                messageBox.hide(); // Hide previous messages
+
                 $.ajax({
                     url: "{{ url('/new-dashboard/favorite/share-property') }}",
                     type: 'POST',
                     data: formData,
                     dataType: 'json',
                     success: function(response) {
+                        loader.hide();
+                        formElements.prop('disabled', false);
+
                         if (response.success) {
-                            alert('Property shared successfully!');
-                            $('#shareModal').modal('hide');
-                            form.reset();
+                            messageBox
+                                .removeClass('alert-danger')
+                                .addClass('alert-success')
+                                .text('Property shared successfully!')
+                                .fadeIn();
+
+                            // Clear form fields
+                            $('#email').val('');
+                            $('#description').val('');
+                            $('#send_me_copy').prop('checked', false);
+
+                            setTimeout(function() {
+                                $('#shareModal').modal('hide');
+                                messageBox.hide();
+                            }, 2000); // Hide modal after 2 sec
                         } else {
-                            alert('Error sharing property. Please try again.');
+                            messageBox
+                                .removeClass('alert-success')
+                                .addClass('alert-danger')
+                                .text('Error sharing property. Please try again.')
+                                .fadeIn();
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error('Error:', error);
-                        alert('An error occurred. Please try again.');
+                        loader.hide();
+                        formElements.prop('disabled', false);
+
+                        messageBox
+                            .removeClass('alert-success')
+                            .addClass('alert-danger')
+                            .text('An error occurred. Please try again.')
+                            .fadeIn();
                     }
                 });
             }
