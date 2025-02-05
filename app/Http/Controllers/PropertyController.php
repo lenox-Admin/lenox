@@ -19,17 +19,17 @@ use Illuminate\Support\Facades\Log;
 class PropertyController extends Controller
 {
     public function create(Request $request, $step, Ad $ad) {
-        $ad = !empty($ad) ? $ad : $request->session()->get('ad');
-        if(empty($ad) && $step != 'address') {
+        $newAd = !empty($ad->id) ? $ad : $request->session()->get('ad');
+        if(empty($newAd) && $step != 'address') {
             return redirect()->route('new-dashboard.property.create', 'address');
         } else {
-            if($step == 'success' && isset($ad->id)) {
-                $ad->status = 1;
-                $ad->save();
+            if($step == 'success' && isset($newAd->id)) {
+                $newAd->status = 1;
+                $newAd->save();
                 return redirect()->route('new-dashboard.property.success');
             }
-            $data['ad'] = $ad;
-            $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
+            $data['ad'] = $newAd;
+            $data['images']  = !empty($newAd->id) ? $newAd->load('media_img') : [];
             return view("admin.property.form.$step", $data);
         }
     }
@@ -46,7 +46,7 @@ class PropertyController extends Controller
     try{
         $data = $request->only(self::getOnlyArray($currentStep));
         $data = $this->setUnitDetailsData($currentStep, $request, $data);
-        $newAdd = !empty($ad) ? $ad : $this->firstOrCreateAd($request, $data);
+        $newAdd = !empty($ad->id) ? $ad : $this->firstOrCreateAd($request, $data);
 
         if($request->has('pf1')) {
             foreach(range(1, 6) as $index) {
@@ -55,16 +55,16 @@ class PropertyController extends Controller
             }
         }
         $newAdd->fill($data);
+        $request->session()->put('ad', $newAdd);
 
         if(!empty($ad) || $currentStep == 'basic-info') {
             $newAdd->save();
-            $request->session()->put('ad', $newAdd);
         }
 
         if($currentStep == 'additional-information') {
             self::storeUploadedPDF($request, $newAdd);
         }
-        return response()->json(['success' => true, 'data' => $newAdd,], 200);
+        return response()->json(['success' => true, 'data' => $newAdd], 200);
     } catch(\Exception $e) {
         Log::error($e);
     } 
@@ -106,7 +106,7 @@ class PropertyController extends Controller
                 'user_id'    => Auth::user()->id
             ];
             $ad->fill($data);
-            $request->session()->put('ad', $newAdd);
+            $request->session()->put('ad', $ad);
         }else{
             $ad = $request->session()->get('ad');
         }
@@ -334,8 +334,8 @@ class PropertyController extends Controller
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() ."-". $livefile->getClientOriginalName();
                     $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
-                    $imageThumbName = 'uploads/images/thumbs/' . $name;
-                    $livefile->move(public_path().'/uploads/images/', $name);
+                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
+                    $livefile->move(public_path().'/public/uploads/images/', $name);
                     current_disk()->put($imageThumbName, $resized_thumb->__toString (), 'public');
                     $media = Media::create([
                         'user_id' => Auth::user()->id,

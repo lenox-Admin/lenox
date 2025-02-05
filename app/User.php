@@ -358,10 +358,10 @@ class User extends Authenticatable
     }
     
     public function getWelcomeImg() {
-        if($this->is_saveuser() || $this->is_landlord()) {
-            return $this->get_photo();
-        } else {
+        if($this->is_prof()) {
             return $this->get_agent_logo();
+        } else {
+            return $this->get_photo();
         }
     }
 

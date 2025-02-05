@@ -99,14 +99,14 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id" class="form-label">Street Number *</label>
-                                <input type="text" class="form-control" id="street-number-id" name="street_num" placeholder="ex: 94" required>
+                                <input type="text" class="form-control" id="street-number-id" name="street_num" autocomplete="address-line1" placeholder="ex: 94" required>
                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id" class="form-label">Street Name *</label>
-                                <input type="text" class="form-control" id="street-name-id" name="street_name" placeholder="ex: Washington St" required>
+                                <input type="text" class="form-control" id="street-name-id" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>
@@ -189,13 +189,13 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id-1" class="form-label">Street Number</label>
-                                <input type="text" class="form-control" id="street-number-id-1" name="street_num" placeholder="ex: 94">
+                                <input type="text" class="form-control" id="street-number-id-1" name="street_num" autocomplete="address-line1" placeholder="ex: 94">
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id-1" class="form-label">Street Name</label>
-                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St">
+                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St">
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -321,14 +321,14 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id-2" class="form-label">Street Number *</label>
-                                <input type="text" class="form-control" id="street-number-id-2" name="street_num" placeholder="ex: 94" required>
+                                <input type="text" class="form-control" id="street-number-id-2" name="street_num" autocomplete="address-line1" placeholder="ex: 94" required>
                                 <div class="invalid-feedback">Please enter a valid street number.</div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id-2" class="form-label">Street Name *</label>
-                                <input type="text" class="form-control" id="street-name-id-2" name="street_name" placeholder="ex: Washington St" required>
+                                <input type="text" class="form-control" id="street-name-id-2" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>

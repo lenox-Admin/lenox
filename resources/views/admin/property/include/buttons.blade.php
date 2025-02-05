@@ -9,7 +9,7 @@
         @if ($currentIndex > 0)                
             <div class="btn-container">
                 <div class="form-group">
-                    <button class="form-control next-btn" id="back-btn" data-redirect-url="{{ route('new-dashboard.property.create', $stepsArray[$currentIndex-1]) }}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Back</button>
+                    <button class="form-control next-btn" id="back-btn" data-redirect-url="{{ route('new-dashboard.property.create', ['step' => $stepsArray[$currentIndex-1], 'ad' => @$ad->id]) }}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Back</button>
                 </div>
         @else
             <div class="btn-container justify-content-end">
@@ -20,7 +20,7 @@
             </div>
         @else
             <div class="form-group">
-                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('new-dashboard.property.create', $stepsArray[$currentIndex+1]) }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('new-dashboard.property.create', ['step' => $stepsArray[$currentIndex+1], 'ad' => @$ad->id]) }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         @endif
         </div>
