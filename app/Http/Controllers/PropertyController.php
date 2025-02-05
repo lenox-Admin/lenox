@@ -18,25 +18,66 @@ use Illuminate\Support\Facades\Log;
 
 class PropertyController extends Controller
 {
-    public function create(Request $request, $step) {
-        $data['ad'] = $ad = $request->session()->get('ad');
-        $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
+    public function create(Request $request, $step, Ad $ad) {
+        $ad = !empty($ad) ? $ad : $request->session()->get('ad');
         if(empty($ad) && $step != 'address') {
-            return redirect()->route('v1.property.create', 'address');
+            return redirect()->route('new-dashboard.property.create', 'address');
         } else {
             if($step == 'success' && isset($ad->id)) {
                 $ad->status = 1;
                 $ad->save();
-                return redirect()->route('v1.property.success');
+                return redirect()->route('new-dashboard.property.success');
             }
+            $data['ad'] = $ad;
+            $data['images']  = !empty($ad->id) ? $ad->load('media_img') : [];
             return view("admin.property.form.$step", $data);
         }
     }
-
-    public function store(Request $request, $currentStep) {
+    
+    /**
+     * store
+     *
+     * @param  mixed $request
+     * @param  mixed $currentStep
+     * @param  mixed $ad
+     * @return void
+     */
+    public function store(Request $request, $currentStep, Ad $ad) {
     try{
         $data = $request->only(self::getOnlyArray($currentStep));
-        $ad = $this->firstOrCreateAd($request, $data);
+        $data = $this->setUnitDetailsData($currentStep, $request, $data);
+        $newAdd = !empty($ad) ? $ad : $this->firstOrCreateAd($request, $data);
+
+        if($request->has('pf1')) {
+            foreach(range(1, 6) as $index) {
+                $fieldName = "pf$index";
+                $newAdd->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
+            }
+        }
+        $newAdd->fill($data);
+
+        if(!empty($ad) || $currentStep == 'basic-info') {
+            $newAdd->save();
+        }
+
+        if($currentStep == 'additional-information') {
+            self::storeUploadedPDF($request, $newAdd);
+        }
+        return response()->json(['success' => true, 'data' => $newAdd,], 200);
+    } catch(\Exception $e) {
+        Log::error($e);
+    } 
+    }
+    
+    /**
+     * setUnitDetailsData
+     *
+     * @param  mixed $currentStep
+     * @param  mixed $request
+     * @param  mixed $data
+     * @return mixed $data
+     */
+    public function setUnitDetailsData($currentStep, $request, $data) {
         if($currentStep == 'unit-details' && $request->has('unit_details')) {
             foreach(range(1, $request->total_units) as $unitNo) {
                 $key = ($unitNo > 1) ? $unitNo : null;
@@ -52,26 +93,7 @@ class PropertyController extends Controller
             }
         }
 
-        if($request->has('pf1')) {
-            foreach(range(1, 6) as $index) {
-                $fieldName = "pf$index";
-                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
-            }
-        }
-        $ad->fill($data);
-        $request->session()->put('ad', $ad);
-        if($currentStep == 'basic-info') {
-            $ad->save();
-        }
-
-        if($currentStep == 'additional-information') {
-            self::storeUploadedPDF($request, $ad);
-        }
-        return response()->json(['success' => true, 'data' => $ad,], 200);
-    } catch(\Exception $e) {
-        Log::error($e);
-        dd($e);
-    } 
+        return $data;
     }
 
     public function firstOrCreateAd(Request $request, &$data) {
@@ -82,6 +104,8 @@ class PropertyController extends Controller
                 'end_date'   => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
                 'user_id'    => Auth::user()->id
             ];
+            $ad->fill($data);
+            $request->session()->put('ad', $newAdd);
         }else{
             $ad = $request->session()->get('ad');
         }

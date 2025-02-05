@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -6,113 +6,118 @@
 @endsection
 
 @section('main')
-    @if (!$lUser->is_basic())
-        @include('admin.sidebar_menu')
-    @endif
-
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                @include('admin.property.include.sidebar')
-                <!-- Main Content -->
-                <div class="col-sm-10">
-                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
-                        @csrf
-                        <input type="hidden" name="nextStep" value="2">
-                        <div class="custom-box">
-                            <p class="heading-line">Enter your property address
-                                <span>Use the search bar to fill in your address quickly.</span>
-                            </p>
-                            <div class="property-container">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search">
+<main class="dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            @include('components.sidebar')
+            <div class="main-content pt-3">
+                <div id="page-wrapper">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @include('admin.property.include.sidebar')
+                            <!-- Main Content -->
+                            <div class="col-sm-10">
+                                <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                    @csrf
+                                    <input type="hidden" name="nextStep" value="2">
+                                    <div class="custom-box">
+                                        <p class="heading-line">Enter your property address
+                                            <span>Use the search bar to fill in your address quickly.</span>
+                                        </p>
+                                        <div class="property-container">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" id="autocomplete" name="autocomplete" placeholder="Enter your search">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div id="map" style="width: 100%; height: 400px; margin-bottom: 20px;"></div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="street-number" class="form-label">Street Number *</label>
+                                                            <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}" autocomplete="address-line1">
+                                                            <div class="invalid-feedback">Please enter a valid street number.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="street-name" class="form-label">Street Name *</label>
+                                                            <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required autocomplete="address-line2">
+                                                            <div class="invalid-feedback">Please enter a valid street name.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="street-type" class="form-label">Street Type *</label>
+                                                            <select class="form-control" id="street-type" name="street_type" required>
+                                                                <option value="" disabled selected>Select a Street Type</option>
+                                                                @foreach (\App\Constants::STREET_TYPES as $item)
+                                                                    <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <div class="invalid-feedback">Please enter a valid street type.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="unit-num" class="form-label">Unit No</label>
+                                                            <input type="text" class="form-control" id="unit-num" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="neighborhood" class="form-label">Neighborhood</label>
+                                                            <input type="text" class="form-control" id="neighborhood" name="neighborhood" placeholder="Enter Neighborhood" value="{{ $ad->neighborhood ?? '' }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="zip" class="form-label">Zip *</label>
+                                                            <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                            <div class="invalid-feedback">Please enter a valid zipcode.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="city-select" class="form-label">City *</label>
+                                                            <select class="form-control" id="city-select" name="city_id" required>
+                                                                <option value="" disabled selected>Select a City</option>
+                                                                @foreach (\App\City::getAllCities() as $item)
+                                                                    <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <div class="invalid-feedback">Please select a city.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="state-select" class="form-label">State *</label>
+                                                            <select class="form-control" id="state-select" name="state_id" required>
+                                                                <option value="" disabled selected>Select a State</option>
+                                                                {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
+                                                                {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
+                                                                <option value="1" {{ @$ad->state_id == 1 ? 'selected':'' }}>Rhode Island</option>
+                                                            </select>
+                                                            <div class="invalid-feedback">Please select a state.</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @include('admin.property.include.buttons')
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div id="map" style="width: 100%; height: 400px; margin-bottom: 20px;"></div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="street-number" class="form-label">Street Number *</label>
-                                                <input type="text" class="form-control" id="street-number" name="street_num" placeholder="ex: 94" required value="{{ $ad->street_num ?? '' }}" autocomplete="address-line1">
-                                                <div class="invalid-feedback">Please enter a valid street number.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="street-name" class="form-label">Street Name *</label>
-                                                <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required autocomplete="address-line2">
-                                                <div class="invalid-feedback">Please enter a valid street name.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="street-type" class="form-label">Street Type *</label>
-                                                <select class="form-control" id="street-type" name="street_type" required>
-                                                    <option value="" disabled selected>Select a Street Type</option>
-                                                    @foreach (\App\Constants::STREET_TYPES as $item)
-                                                        <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <div class="invalid-feedback">Please enter a valid street type.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="unit-num" class="form-label">Unit No</label>
-                                                <input type="text" class="form-control" id="unit-num" name="unit_no" placeholder="Enter Unit Number" value="{{ $ad->unit_no ?? '' }}">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="neighborhood" class="form-label">Neighborhood</label>
-                                                <input type="text" class="form-control" id="neighborhood" name="neighborhood" placeholder="Enter Neighborhood" value="{{ $ad->neighborhood ?? '' }}">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="zip" class="form-label">Zip *</label>
-                                                <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
-                                                <div class="invalid-feedback">Please enter a valid zipcode.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="city-select" class="form-label">City *</label>
-                                                <select class="form-control" id="city-select" name="city_id" required>
-                                                    <option value="" disabled selected>Select a City</option>
-                                                    @foreach (\App\City::getAllCities() as $item)
-                                                        <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <div class="invalid-feedback">Please select a city.</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label for="state-select" class="form-label">State *</label>
-                                                <select class="form-control" id="state-select" name="state_id" required>
-                                                    <option value="" disabled selected>Select a State</option>
-                                                    {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
-                                                    {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
-                                                    <option value="1" {{ @$ad->state_id == 1 ? 'selected':'' }}>Rhode Island</option>
-                                                </select>
-                                                <div class="invalid-feedback">Please select a state.</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @include('admin.property.include.buttons')
-                                </div>
+                                </form>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</main>
 @endsection
 
 @section('page-js')

@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -6,71 +6,77 @@
 @endsection
 
 @section('main')
-    @if (!$lUser->is_basic())
-        @include('admin.sidebar_menu')
-    @endif
-
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                @include('admin.property.include.sidebar')
-                <!-- Main Content -->
-                <div class="col-sm-10">
-                    <div class="custom-box">
-                        <form action="{{ url()->current() }}" method="POST" id="propertyForm">
-                            @csrf
-                            <p class="heading-line">Land Details
-                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                            </p>
-                            <div class="property-container">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Size</p>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label for="lot_sqft">Lot Square Footage</label>
-                                            <input type="number" class="form-control" name="lot_sqft" id="lot_sqft" 
-                                                placeholder="Enter Lot Square Footage" value="{{ $ad->lot_sqft ?? null }}">
-                                            <div class="invalid-feedback">Please Enter Lot Square Footage</div>
+<main class="dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            @include('components.sidebar')
+            <div class="main-content pt-3">
+                <div id="page-wrapper">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @include('admin.property.include.sidebar')
+                            <!-- Main Content -->
+                            <div class="col-sm-10">
+                                <div class="custom-box">
+                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                        @csrf
+                                        <p class="heading-line">Land Details
+                                            {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                        </p>
+                                        <div class="property-container">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Size</p>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="lot_sqft">Lot Square Footage</label>
+                                                        <input type="number" class="form-control" name="lot_sqft" id="lot_sqft" 
+                                                            placeholder="Enter Lot Square Footage" value="{{ $ad->lot_sqft ?? null }}">
+                                                        <div class="invalid-feedback">Please Enter Lot Square Footage</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="lot_acres">Lot Acres</label>
+                                                        <input type="number" class="form-control" name="lot_acres" id="lot_acres" 
+                                                            placeholder="Enter Lot Acres" value="{{ $ad->lot_acres ?? null }}">
+                                                        <div class="invalid-feedback">Please Enter Lot Acres</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="lot_frontage">Frontage</label>
+                                                        <input type="number" class="form-control" name="lot_frontage" id="lot_frontage" 
+                                                            placeholder="Enter Frontage" value="{{ $ad->lot_frontage ?? null }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Utilities Available</p>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="checkbox-group">
+                                                        @foreach (\App\Constants::LAND_UTILITIES as $key => $value)
+                                                            <label for="{{ $key }}" class="checkbox-label">
+                                                                <input type="checkbox" id="{{ $key }}" name="{{ $key }}" value="1" @if(@$ad->{$key} == 1) checked @endif>{{ $value }}
+                                                            </label>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                                @include('admin.property.include.buttons')
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label for="lot_acres">Lot Acres</label>
-                                            <input type="number" class="form-control" name="lot_acres" id="lot_acres" 
-                                                placeholder="Enter Lot Acres" value="{{ $ad->lot_acres ?? null }}">
-                                            <div class="invalid-feedback">Please Enter Lot Acres</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="form-group">
-                                            <label for="lot_frontage">Frontage</label>
-                                            <input type="number" class="form-control" name="lot_frontage" id="lot_frontage" 
-                                                placeholder="Enter Frontage" value="{{ $ad->lot_frontage ?? null }}">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Utilities Available</p>
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <div class="checkbox-group">
-                                            @foreach (\App\Constants::LAND_UTILITIES as $key => $value)
-                                                <label for="{{ $key }}" class="checkbox-label">
-                                                    <input type="checkbox" id="{{ $key }}" name="{{ $key }}" value="1" @if(@$ad->{$key} == 1) checked @endif>{{ $value }}
-                                                </label>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                    @include('admin.property.include.buttons')
+                                    </form>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</main>
+
 @endsection
 
 @section('page-js')

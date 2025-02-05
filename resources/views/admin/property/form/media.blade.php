@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -7,84 +7,90 @@
 @endsection
 
 @section('main')
-    @if (!$lUser->is_basic())
-        @include('admin.sidebar_menu')
-    @endif
-
-    <div id="page-wrapper">
-        <div class="container-fluid">
-            <div class="row">
-                @include('admin.property.include.sidebar')
-                <!-- Main Content -->
-                <div class="col-sm-10">
-                    <div class="custom-box">
-                        <form action="{{ url()->current() }}" method="POST" id="propertyForm">
-                            @csrf
-                            <input type="hidden" name="nextStep" value="8">
-                            <p class="heading-line">Media
-                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                            </p>
-                            <div class="property-container">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <div class="drag-box">
-                                            <span class="loader" style="display: none;"></span>
-                                            <div class="drag-box-inner">
-                                                <p>Drag & Drop here to upload images
-                                                    {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
-                                                </p>
-                                                <div class="d-flex justify-content-center mt-6">
-                                                    <div class="form-group mb-0">
-                                                        <button class="form-control next-btn select-image-btn">Browse</i></button>
-                                                            <input type="file" name="property_images" id="profile-upload" class="hidden-file-input" accept="image/*"
-                                                                style="display: none;" multiple>
+<main class="dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            @include('components.sidebar')
+            <div class="main-content pt-3">
+                <div id="page-wrapper">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @include('admin.property.include.sidebar')
+                            <!-- Main Content -->
+                            <div class="col-sm-10">
+                                <div class="custom-box">
+                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                        @csrf
+                                        <input type="hidden" name="nextStep" value="8">
+                                        <p class="heading-line">Media
+                                            {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                        </p>
+                                        <div class="property-container">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div class="drag-box">
+                                                        <span class="loader" style="display: none;"></span>
+                                                        <div class="drag-box-inner">
+                                                            <p>Drag & Drop here to upload images
+                                                                {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
+                                                            </p>
+                                                            <div class="d-flex justify-content-center mt-6">
+                                                                <div class="form-group mb-0">
+                                                                    <button class="form-control next-btn select-image-btn">Browse</i></button>
+                                                                        <input type="file" name="property_images" id="profile-upload" class="hidden-file-input" accept="image/*"
+                                                                            style="display: none;" multiple>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
+                                                <div class="col-sm-12 row">
+                                                    <div class="img-container row">
+                                                        @foreach($ad->media_img->sortBy('image_order') as $img)
+                                                            <div class="col-sm-3 position-relative mb-5">
+                                                                <div class="image-wrap" data-id="{{ $img->id }}">
+                                                                    <button class="delete-icon">
+                                                                        <i class="fa fa-trash" data-file-name="{{ $img->media_name }}" title="Remove"></i>
+                                                                    </button>
+                                                                    <img src="{{ media_url($img, true) }}" class="img-fluid" alt="Uploaded Image">
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Videos</p>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="property_video_url">Property Video URL</label>
+                                                        <input type="text" class="form-control url-input" name="property_video_url" id="property_video_url" 
+                                                            placeholder="Enter Property Video URL" value="{{ $ad->property_video_url ?? null }}">
+                                                        <div class="invalid-feedback">Please enter a valid url</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="neighborhood_video_url">Neighborhood Video URL</label>
+                                                        <input type="text" class="form-control url-input" name="neighborhood_video_url" id="neighborhood_video_url" 
+                                                            placeholder="Enter Neighborhood Video URL" value="{{ $ad->neighborhood_video_url ?? null }}">
+                                                        <div class="invalid-feedback">Please enter a valid url</div>
+                                                    </div>
+                                                </div>
+                                                @include('admin.property.include.buttons')
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-sm-12 row">
-                                        <div class="img-container row">
-                                            @foreach($ad->media_img->sortBy('image_order') as $img)
-                                                <div class="col-sm-3 position-relative mb-5">
-                                                    <div class="image-wrap" data-id="{{ $img->id }}">
-                                                        <button class="delete-icon">
-                                                            <i class="fa fa-trash" data-file-name="{{ $img->media_name }}" title="Remove"></i>
-                                                        </button>
-                                                        <img src="{{ media_url($img, true) }}" class="img-fluid" alt="Uploaded Image">
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Videos</p>
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <div class="form-group">
-                                            <label for="property_video_url">Property Video URL</label>
-                                            <input type="text" class="form-control url-input" name="property_video_url" id="property_video_url" 
-                                                placeholder="Enter Property Video URL" value="{{ $ad->property_video_url ?? null }}">
-                                            <div class="invalid-feedback">Please enter a valid url</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <div class="form-group">
-                                            <label for="neighborhood_video_url">Neighborhood Video URL</label>
-                                            <input type="text" class="form-control url-input" name="neighborhood_video_url" id="neighborhood_video_url" 
-                                                placeholder="Enter Neighborhood Video URL" value="{{ $ad->neighborhood_video_url ?? null }}">
-                                            <div class="invalid-feedback">Please enter a valid url</div>
-                                        </div>
-                                    </div>
-                                    @include('admin.property.include.buttons')
+                                    </form>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</main>
+
 @endsection
 
 @section('page-js')
@@ -94,9 +100,9 @@
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
 <script>
-    let uploadUrl = "{{ route('v1.property.uploadMedia') }}";
-    let deleteUrl = "{{ route('v1.property.deleteMedia') }}";
-    let updateMediaOrder = "{{ route('v1.property.updateMediaOrder') }}";
+    let uploadUrl = "{{ route('new-dashboard.property.uploadMedia') }}";
+    let deleteUrl = "{{ route('new-dashboard.property.deleteMedia') }}";
+    let updateMediaOrder = "{{ route('new-dashboard.property.updateMediaOrder') }}";
 </script>
 
 @endsection

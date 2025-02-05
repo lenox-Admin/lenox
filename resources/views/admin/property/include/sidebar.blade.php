@@ -13,7 +13,7 @@
                 $class = (request()->step == $key) ? 'active' : $class;
             @endphp
             <li class="step {{ $class }}">
-                {{-- <a href="{{ route('v1.property.create', $index) }}" style="color: inherit"> --}}
+                {{-- <a href="{{ route('new-dashboard.property.create', $index) }}" style="color: inherit"> --}}
                     <div class="step-content">
                         <span class="step-number">{{ $index }}</span>
                         <span class="step-label">{{ $step }}</span>

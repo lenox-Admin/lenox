@@ -9,18 +9,18 @@
         @if ($currentIndex > 0)                
             <div class="btn-container">
                 <div class="form-group">
-                    <button class="form-control next-btn" id="back-btn" data-redirect-url="{{ route('v1.property.create', $stepsArray[$currentIndex-1]) }}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Back</button>
+                    <button class="form-control next-btn" id="back-btn" data-redirect-url="{{ route('new-dashboard.property.create', $stepsArray[$currentIndex-1]) }}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Back</button>
                 </div>
         @else
             <div class="btn-container justify-content-end">
         @endif
         @if (count($stepsArray) == $currentIndex+1)
             <div class="form-group">
-                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', 'success') }}">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('new-dashboard.property.create', 'success') }}">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         @else
             <div class="form-group">
-                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('v1.property.create', $stepsArray[$currentIndex+1]) }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                <button class="form-control next-btn" id="submit-btn" data-redirect-url="{{ route('new-dashboard.property.create', $stepsArray[$currentIndex+1]) }}">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         @endif
         </div>

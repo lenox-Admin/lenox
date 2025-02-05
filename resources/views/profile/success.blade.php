@@ -30,7 +30,7 @@
                 </div>
                 <div class="form-group">
                     <div class="col-sm-8">
-                        <a href="{{ route('v1.property.create', 'address') }}" class="form-control complete-btn">Add your first property</a>
+                        <a href="{{ route('new-dashboard.property.create', 'address') }}" class="form-control complete-btn">Add your first property</a>
                     </div>
                 </div>
             @endif

@@ -111,6 +111,7 @@
 .fw-800 { font-weight: 800 !important; }
 .fw-900 { font-weight: 900 !important; }
 .fw-1000 { font-weight: 1000 !important; }
+.fw-bold { font-weight: bold !important; }
 
 /* ==================== TEXT ALIGNMENT ==================== */
 .text-start { text-align: left !important; }

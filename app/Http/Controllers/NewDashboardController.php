@@ -4,15 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Ad;
 use App\Contact_query;
-use App\Payment;
-use App\Report_ad;
 use App\User;
 use Illuminate\Http\Request;
-use Session;
-use App\Http\Requests;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
+use Yajra\Datatables\Datatables;
+
 
 class NewDashboardController extends Controller
 {
@@ -30,6 +28,59 @@ class NewDashboardController extends Controller
             ->paginate ( 20 );
 		
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
+    }
+        
+    /**
+     * myProperties
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function myProperties(Request $request) {
+		$user = Auth::user();
+        if($request->ajax()) {
+            $userAdsBuilder = $user->ads()
+                ->with('city', 'country', 'state')
+                ->orderBy ('id', 'desc');
+                // ->paginate ( 20 );
+            if ($request->has('search') && !empty($request->search)) {
+                $userAdsBuilder->where(function($subQuery) use ($request) {
+                    $subQuery->where('title', 'like', '%' . $request->search . '%')
+                        ->orWhere('street_num', 'like', '%' . $request->search . '%')
+                        ->orWhere('street_name', 'like', '%' . $request->search . '%');
+                });
+            }
+
+            if(!empty($request->sale_type)) {
+                $userAdsBuilder->where('sale_type', $request->sale_type);
+            }
+        
+            if ($request->has('status') && !empty($request->status)) {
+                $userAdsBuilder->where('status', $request->status);
+            }
+        
+            return DataTables::of($userAdsBuilder)
+                    ->addColumn('row_html', function ($ad) {
+                        return view('components.dashboard.property-list-items', compact('ad'))->render();
+                    })
+                    ->rawColumns(['row_html'])
+                    ->make(true);
+        }
+		
+		return view('dashboard.property-list');
+    }
+    
+    /**
+     * changePropertyStatus
+     *
+     * @param  mixed $request
+     * @param  mixed $ad
+     * @return void
+     */
+    public function changePropertyStatus(Request $request, Ad $ad) {
+        $ad->status = $request->status ?? 0;
+        $ad->save();
+        return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
     }
 
     public function favoriteAgents() {

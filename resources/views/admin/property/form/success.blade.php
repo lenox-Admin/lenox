@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -28,7 +28,7 @@
                                 @endif
                             </div>
                             <div class="col-sm-7">
-                                <a href="{{ route('v1.property.create', 'address') }}" class="form-control complete-btn">Add another property</a>
+                                <a href="{{ route('new-dashboard.property.create', 'address') }}" class="form-control complete-btn">Add another property</a>
                             </div>
                         </div>
                     </div>
