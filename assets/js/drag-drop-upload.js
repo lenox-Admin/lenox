@@ -75,7 +75,7 @@ $(document).on('ready', function() {
 
         // AJAX call to upload images
         $.ajax({
-            url: uploadUrl, // Replace with your server endpoint
+            url: uploadUrl,
             type: 'POST',
             data: formData,
             contentType: false,

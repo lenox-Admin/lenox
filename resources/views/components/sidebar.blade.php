@@ -13,7 +13,9 @@
       </a>
     </li>
     @if (auth()->user()->is_agent() || auth()->user()->is_landlord())
-      <li class="{{ (Request::routeIs('new-dashboard.property.list') || Request::routeIs('new-dashboard.property.create')) ? 'active' : '' }}">
+      <li class="@if(Request::routeIs('new-dashboard.property.list') || Request::routeIs('new-dashboard.property.create') || Request::routeIs('new-dashboard.property.edit') )
+            active
+        @endif">
         <a href="{{route('new-dashboard.property.list')}}">
           <span class="menu-icon"><img src="{{ asset('assets/img/icon-list.svg') }}" alt="Icon My Profile" /></span>
           My Property List

@@ -18,20 +18,32 @@ use Illuminate\Support\Facades\Log;
 
 class PropertyController extends Controller
 {
-    public function create(Request $request, $step, Ad $ad) {
-        $newAd = !empty($ad->id) ? $ad : $request->session()->get('ad');
-        if(empty($newAd) && $step != 'address') {
+    public function create(Request $request, $step) {
+        $ad = $request->session()->get('ad');
+        if(empty($ad) && $step != 'address') {
             return redirect()->route('new-dashboard.property.create', 'address');
         } else {
-            if($step == 'success' && isset($newAd->id)) {
-                $newAd->status = 1;
-                $newAd->save();
+            if($step == 'success' && isset($ad->id)) {
+                $ad->status = 1;
+                $ad->save();
                 return redirect()->route('new-dashboard.property.success');
             }
-            $data['ad'] = $newAd;
-            $data['images']  = !empty($newAd->id) ? $newAd->load('media_img') : [];
+            $data['ad'] = $ad;
+            $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
             return view("admin.property.form.$step", $data);
         }
+    }
+
+    public function edit($step, Ad $ad) {
+        $data['ad'] = $ad;
+        $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
+        if($step == 'success') {
+            $ad->status = 1;
+            $ad->save();
+            return redirect()->route('new-dashboard.property.list')->with('success', "Propety has been updated!");
+        }
+
+        return view("admin.property.form.$step", $data);
     }
     
     /**
@@ -39,59 +51,91 @@ class PropertyController extends Controller
      *
      * @param  mixed $request
      * @param  mixed $currentStep
-     * @param  mixed $ad
      * @return void
      */
-    public function store(Request $request, $currentStep, Ad $ad) {
+    public function store(Request $request, $currentStep) {
     try{
         $data = $request->only(self::getOnlyArray($currentStep));
-        $data = $this->setUnitDetailsData($currentStep, $request, $data);
-        $newAdd = !empty($ad->id) ? $ad : $this->firstOrCreateAd($request, $data);
-
-        if($request->has('pf1')) {
-            foreach(range(1, 6) as $index) {
-                $fieldName = "pf$index";
-                $newAdd->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
-            }
-        }
-        $newAdd->fill($data);
-        $request->session()->put('ad', $newAdd);
-
-        if(!empty($ad) || $currentStep == 'basic-info') {
-            $newAdd->save();
-        }
-
-        if($currentStep == 'additional-information') {
-            self::storeUploadedPDF($request, $newAdd);
-        }
-        return response()->json(['success' => true, 'data' => $newAdd], 200);
+        $ad = $this->firstOrCreateAd($request, $data);
+        $ad = $this->storeOrUpdate($request, $currentStep, $data, $ad);
+        $request->session()->put('ad', $ad);
+        
+        return response()->json(['success' => true, 'data' => $ad], 200);
     } catch(\Exception $e) {
         Log::error($e);
     } 
+    }
+
+    /**
+     * update
+     *
+     * @param  mixed $request
+     * @param  mixed $currentStep
+     * @param  mixed $ad
+     * @return void
+     */
+    public function update(Request $request, $currentStep, Ad $ad) {
+        try{
+            $data = $request->only(self::getOnlyArray($currentStep));
+            $ad = $this->storeOrUpdate($request, $currentStep, $data, $ad);
+            
+            return response()->json(['success' => true, 'data' => $ad], 200);
+        } catch(\Exception $e) {
+            Log::error($e);
+        } 
+    }
+    
+    /**
+     * storeOrUpdate
+     *
+     * @param  Request $request
+     * @param  string $currentStep
+     * @param  array $data
+     * @param  mixed $ad
+     * @return mixed $ad
+     */
+    protected function storeOrUpdate($request, $currentStep, $data, $ad) {
+        if($currentStep == 'unit-details' && $request->has('unit_details')) {
+            $data = $this->setUnitDetailsData($request, $data);
+        }
+        if($request->has('pf1')) {
+            foreach(range(1, 6) as $index) {
+                $fieldName = "pf$index";
+                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
+            }
+        }
+        $ad->fill($data);
+
+        if(!empty($ad->id) || $currentStep == 'basic-info') {
+            $ad->save();
+        }
+
+        if($currentStep == 'additional-information') {
+            self::storeUploadedPDF($request, $ad);
+        }
+
+        return $ad;
     }
     
     /**
      * setUnitDetailsData
      *
-     * @param  mixed $currentStep
      * @param  mixed $request
      * @param  mixed $data
      * @return mixed $data
      */
-    public function setUnitDetailsData($currentStep, $request, $data) {
-        if($currentStep == 'unit-details' && $request->has('unit_details')) {
-            foreach(range(1, $request->total_units) as $unitNo) {
-                $key = ($unitNo > 1) ? $unitNo : null;
-                $detailsData = ($request->all_units_same) ? $request->unit_details[1] : $request->unit_details[$unitNo];
-                $data += [
-                    "multi_type$key"    => $detailsData['multi_type'] ?? null,
-                    "multi_beds$key"    => $detailsData['multi_beds'] ?? null,
-                    "multi_sqft$key"    => $detailsData['multi_sqft'] ?? null,
-                    "multi_baths$key"   => $detailsData['multi_baths'] ?? null,
-                    "multi_rent$key"    => $detailsData['multi_rent'] ?? null,
-                    "multi_lease$key"   => $detailsData['multi_lease'] ?? null,
-                ];
-            }
+    public function setUnitDetailsData($request, $data) {
+        foreach(range(1, $request->total_units) as $unitNo) {
+            $key = ($unitNo > 1) ? $unitNo : null;
+            $detailsData = ($request->all_units_same) ? $request->unit_details[1] : $request->unit_details[$unitNo];
+            $data += [
+                "multi_type$key"    => $detailsData['multi_type'] ?? null,
+                "multi_beds$key"    => $detailsData['multi_beds'] ?? null,
+                "multi_sqft$key"    => $detailsData['multi_sqft'] ?? null,
+                "multi_baths$key"   => $detailsData['multi_baths'] ?? null,
+                "multi_rent$key"    => $detailsData['multi_rent'] ?? null,
+                "multi_lease$key"   => $detailsData['multi_lease'] ?? null,
+            ];
         }
 
         return $data;
@@ -282,9 +326,7 @@ class PropertyController extends Controller
      */
     public function storeUploadedPDF(Request $request, $ad)
     {        
-        $uniqueFileName = "";
-        $uniqueFileName2 = "";
-        $uniqueFileName3 = "";
+        $uniqueFileName = $uniqueFileName2 = $uniqueFileName3 = null;
         
         if($request->company_pdf) {
             $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
@@ -312,7 +354,13 @@ class PropertyController extends Controller
 
         return true;
     }
-
+    
+    /**
+     * success
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function success(Request $request) {
         $ad = $request->session()->get('ad');
 
@@ -321,12 +369,17 @@ class PropertyController extends Controller
             return view('admin.property.form.success', compact('ad'));
         }
         
-        return redirect()->to('dashboard');
+        return redirect()->to('new-dashboard');
     }
-
-	public function uploadMedia(Request $request) {
+	
+	/**
+	 * uploadMedia
+	 *
+	 * @param  mixed $request
+	 * @return void
+	 */
+	public function uploadMedia(Request $request, Ad $ad) {
         try {
-            $ad = $request->session()->get('ad');
             $uploadedImages = [];
             if(!empty($ad)) {
                 $files = $request->file('images');
@@ -360,7 +413,13 @@ class PropertyController extends Controller
             Log::error($e);
         } 
     }
-
+    
+    /**
+     * updateMediaOrder
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function updateMediaOrder(Request $request)
     {
         $order = $request->input('order');
@@ -373,6 +432,7 @@ class PropertyController extends Controller
 
         return response()->json(['status' => 'success']);
     }
+
     /**
 	 *
 	 * @param Request $request        	
