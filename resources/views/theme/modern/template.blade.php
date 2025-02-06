@@ -629,14 +629,14 @@ if (isset($ad->multi_rent10)) {
                     <div class="col-md-6">
                         <div class="row">
                             <p class="small-info">Bathrooms:</p>
-                            @if ($bath_min)
+                            @if (isset($bath_min))
                                 {{ $bath_min }}
                             @endif Bath
                         </div>
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-4 col-xs-4" align="center">
-                    @if ($sqft_min)
+                    @if (isset($sqft_min))
                         <div class="col-md-6">
                             <img src="https://1-800.lenoxproperty.com/assets/images/design.png" />
                         </div>
