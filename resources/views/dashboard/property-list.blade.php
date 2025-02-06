@@ -83,6 +83,7 @@
                 bLengthChange: false,
                 bFilter: false,
                 bInfo: false,
+                bSort: false,
                 ajax: {
                     url: '{{ route('new-dashboard.property.list') }}',
                     data: function(d) {
