@@ -100,7 +100,7 @@
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
 <script>
-    let uploadUrl = "{{ route('new-dashboard.property.uploadMedia') }}";
+    let uploadUrl = "{{ route('new-dashboard.property.uploadMedia', $ad->id) }}";
     let deleteUrl = "{{ route('new-dashboard.property.deleteMedia') }}";
     let updateMediaOrder = "{{ route('new-dashboard.property.updateMediaOrder') }}";
 </script>

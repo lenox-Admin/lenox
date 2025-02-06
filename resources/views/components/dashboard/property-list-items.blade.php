@@ -56,8 +56,7 @@
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
                 <li><a href="{{ route('single_ad', $ad->slug) }}" target="_blank"><i class="fa fa-eye"></i> View Listing</a></li>
-                <li><a href="#"><i class="fa fa-edit"></i> Edit</a></li>
-                {{-- <li><a href="{{ route('new-dashboard.property.create', ['step' => 'address', 'ad' => $ad->id]) }}"><i class="fa fa-edit"></i> Edit</a></li> --}}
+                <li><a href="{{ route('new-dashboard.property.edit', ['step' => 'address', 'ad' => $ad->id]) }}"><i class="fa fa-edit"></i> Edit</a></li>
                 <li><a href="#"><i class="fa fa-calendar-plus-o"></i> Add Open House </a></li>
                 {{-- <li class="dropdown-submenu">
                     <a href="#" class="submenu-toggle"><i class="fa fa-calendar-plus-o"></i> Add Open House &raquo;</a>

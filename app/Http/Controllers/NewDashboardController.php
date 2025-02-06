@@ -54,8 +54,8 @@ class NewDashboardController extends Controller
             if(!empty($request->sale_type)) {
                 $userAdsBuilder->where('sale_type', $request->sale_type);
             }
-        
-            if ($request->has('status') && !empty($request->status)) {
+
+            if ($request->has('status') && $request->status != '') {
                 $userAdsBuilder->where('status', $request->status);
             }
         

@@ -232,11 +232,13 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::group(['prefix' => 'property', 'as' => 'property.'], function() {
             Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
             Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
-            Route::get('/create/{step}/{ad?}', 'PropertyController@create')->name('create');
-            Route::post('/create/{step}/{ad?}', 'PropertyController@store')->name('store');
+            Route::get('/create/{step}', 'PropertyController@create')->name('create');
+            Route::post('/create/{step}', 'PropertyController@store')->name('store');
+            Route::get('/edit/{step}/{ad}', 'PropertyController@edit')->name('edit');
+            Route::post('/edit/{step}/{ad}', 'PropertyController@update')->name('update');
             Route::get('/success', 'PropertyController@success')->name('success');
             Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('deleteMedia');
-            Route::POST('/uploadMedia', 'PropertyController@uploadMedia')->name('uploadMedia');
+            Route::POST('/uploadMedia/{ad}', 'PropertyController@uploadMedia')->name('uploadMedia');
             Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('updateMediaOrder');
         });
         Route::group(['prefix'=>'favorite','as' => 'favorite.'], function() {

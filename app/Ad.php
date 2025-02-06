@@ -63,10 +63,10 @@ class Ad extends Model
         return $query->whereType('personal');
     }
     public function feature_img(){
-        $feature_img = $this->hasOne(Media::class)->whereIsFeature('1');
+        $feature_img = $this->hasOne(Media::class)->whereIsFeature('1')->orderBy('image_order');
 
         if ($feature_img->count() < 1){
-            return $this->hasOne(Media::class);
+            return $this->hasOne(Media::class)->orderBy('image_order');
         }
 
         return $feature_img;

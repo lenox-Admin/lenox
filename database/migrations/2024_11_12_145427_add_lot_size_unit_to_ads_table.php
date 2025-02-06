@@ -14,7 +14,7 @@ class AddLotSizeUnitToAdsTable extends Migration
     public function up()
     {
         Schema::table('ads', function (Blueprint $table) {
-            $table->string('lot_size_unit')->after('lot_size')->nullable();
+            $table->string('lot_size_unit', 20)->after('lot_size')->nullable();
         });
     }
 
