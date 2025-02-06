@@ -489,6 +489,9 @@ a.button-contact:hover{
         				}
         				?>
                 @endif
+                @if($user->video2_title)
+                    <p>{{ $user->video2_title }}</p>
+                @endif
             </div>
             <div class="col-md-4">
                 @if($user->video3)
@@ -509,6 +512,9 @@ a.button-contact:hover{
         				}
         				?>
                 @endif
+                @if($user->video3_title)
+                    <p>{{ $user->video3_title }}</p>
+                @endif
             </div>
             <div class="col-md-4">
                 @if($user->video4)
@@ -528,6 +534,9 @@ a.button-contact:hover{
         					}
         				}
         				?>
+                @endif
+                @if($user->video3_title)
+                    <p>{{ $user->video3_title }}</p>
                 @endif
             </div>
     </div>

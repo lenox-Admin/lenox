@@ -232,6 +232,7 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::group(['prefix' => 'property', 'as' => 'property.'], function() {
             Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
             Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
+            Route::post('/store-open-house/{ad}', ['as'=>'store-open-house', 'uses' => 'NewDashboardController@storeOpenHouseDetails']);
             Route::get('/create/{step}', 'PropertyController@create')->name('create');
             Route::post('/create/{step}', 'PropertyController@store')->name('store');
             Route::get('/edit/{step}/{ad}', 'PropertyController@edit')->name('edit');

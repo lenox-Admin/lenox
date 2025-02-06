@@ -57,16 +57,16 @@
             <ul class="dropdown-menu dropdown-menu-right">
                 <li><a href="{{ route('single_ad', $ad->slug) }}" target="_blank"><i class="fa fa-eye"></i> View Listing</a></li>
                 <li><a href="{{ route('new-dashboard.property.edit', ['step' => 'address', 'ad' => $ad->id]) }}"><i class="fa fa-edit"></i> Edit</a></li>
-                <li><a href="#"><i class="fa fa-calendar-plus-o"></i> Add Open House </a></li>
-                {{-- <li class="dropdown-submenu">
-                    <a href="#" class="submenu-toggle"><i class="fa fa-calendar-plus-o"></i> Add Open House &raquo;</a>
-                    <ul class="dropdown-menu submenu">
-                        <li>
-                            <label for="open-house-date">Select Date & Time:</label>
-                            <input type="text" id="open-house-date" class="open-house-date form-control">
-                        </li>
-                    </ul>
-                </li>             --}}
+                <li>
+                    <a href="#" class="open-house-btn" 
+                        data-toggle="modal" 
+                        data-target="#openHouseModal" 
+                        data-date="@if($ad->openhouse_date) {{ \Carbon\Carbon::parse($ad->openhouse_date)->format('Y-m-d') }} @endif" 
+                        data-start="{{ $ad->openhouse_time }}" 
+                        data-end="{{ $ad->openhouse_finish }}"
+                        data-action-url="{{ route('new-dashboard.property.store-open-house', $ad->id) }}" >
+                        <i class="fa fa-calendar-plus-o"></i> Add Open House </a>
+                </li>
                 <li><a href="#"><i class="fa fa-share"></i> Share</a></li>
                 <li>
                     <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change Status</a>

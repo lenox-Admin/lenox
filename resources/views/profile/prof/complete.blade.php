@@ -39,23 +39,41 @@
                             <div class="col-md-12">
                                 <div class="img-container"></div>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label for="video2-input-id" class="form-label">Video 1 URL</label>
+                                    <label for="video2_title-input-id" class="form-label">Video 1: Title</label>
+                                    <input type="text" class="form-control" id="video2_title-input-id" name="video2_title" placeholder="Enter title your video">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="video2-input-id" class="form-label">URL</label>
                                     <input type="text" class="form-control url-input" id="video2-input-id" name="video2" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label for="video3-input-id" class="form-label">Video 2 URL</label>
+                                    <label for="video3_title-input-id" class="form-label">Video 2: Title</label>
+                                    <input type="text" class="form-control" id="video3_title-input-id" name="video3_title" placeholder="Enter title your video">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="video3-input-id" class="form-label">URL</label>
                                     <input type="text" class="form-control url-input" id="video3-input-id" name="video3" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label for="video4-input-id" class="form-label">Video 3 URL</label>
+                                    <label for="video4_title-input-id" class="form-label">Video 3: Title</label>
+                                    <input type="text" class="form-control" id="video4_title-input-id" name="video4_title" placeholder="Enter title your video">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="video4-input-id" class="form-label">URL</label>
                                     <input type="text" class="form-control url-input" id="video4-input-id" name="video4" placeholder="Enter your video">
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>

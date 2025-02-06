@@ -37,7 +37,11 @@ class ProfileController extends Controller
                 return redirect()->to('dashboard');
             }
             if($request->ajax()) {
-                $input = $request->only(['visa', 'mastercard', 'zelle', 'paypal', 'venmo', 'cashapp', 'cash', 'checks']);
+                $input = $request->only([
+                    'video', 'video2', 'video2_title', 'video3', 'video3_title', 'video4', 'video4_title',
+                    'visa', 'mastercard', 'zelle', 'paypal', 'venmo', 'cashapp', 'cash', 'checks'
+                ]);
+                $input['user_temp'] =  null;
                 if ($request->has('property')) {
                     foreach($request->property as $key => $property) {
                         $columnNumber = ($key) ? ($key+1) : '';
@@ -56,14 +60,6 @@ class ProfileController extends Controller
                     }
                     $input += $workingHours;
                 }
-
-                $input += [
-                    'video' => !empty($request->video) ? $request->video : null,
-                    'video2' => !empty($request->video2) ? $request->video2 : null,
-                    'video3' => !empty($request->video3) ? $request->video3 : null,
-                    'video4' => !empty($request->video4) ? $request->video4 : null,
-                    'user_temp' =>  null,
-                ];
 
                 $user->update($input);
                 $this->checkAndUploadMedia($request);
