@@ -4,7 +4,7 @@
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="info-with-image-block">
                     <div class="info-image">
-                        <img src="{{ asset('assets/img/mortgage-professional-image.jpg') }}" alt="mortgage-professional-image">
+                        <img src="{{ asset('assets/img/mortgage-professional-image.png') }}" alt="mortgage-professional-image">
                     </div>
                     <div class="info-container">
                         <div class="info-index">02</div>
@@ -20,7 +20,7 @@
                 </div>
                 <div class="info-with-image-block">
                     <div class="info-image">
-                        <img src="{{ asset('assets/img/real-estate-attorney-image.jpg') }}" alt="real-estate-attorney-image">
+                        <img src="{{ asset('assets/img/real-estate-attorney-image.png') }}" alt="real-estate-attorney-image">
                     </div>
                     <div class="info-container">
                         <div class="info-index">03</div>
@@ -38,7 +38,7 @@
                 </div>
                 <div class="info-with-image-block">
                     <div class="info-image">
-                        <img src="{{ asset('assets/img/home-inspectors-image.jpg') }}" alt="home-inspectors-image">
+                        <img src="{{ asset('assets/img/home-inspectors-image.png') }}" alt="home-inspectors-image">
                     </div>
                     <div class="info-container">
                         <div class="info-index">04</div>

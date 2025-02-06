@@ -109,7 +109,8 @@ Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=
 Route::get('professionals', ['as' => 'professionals', 'uses'=>'UserController@professionals']);
 Route::get('professionallisting', ['as' => 'professional-listing', 'uses'=>'UserController@professionallisting']);
 
-Route::get('appraisers', ['as' => 'appraisers', 'uses'=>'AdsController@appraisers']);
+//Route::get('appraisers', ['as' => 'appraisers', 'uses'=>'AdsController@appraisers']);
+Route::get('/appraisers', 'PagesController@appraisers');
 Route::get('appraiserlisting', ['as' => 'appraiser-listing', 'uses'=>'AdsController@appraiserlisting']);
 
 Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'AdsController@alarms']);
@@ -161,17 +162,23 @@ Route::get('tilelisting', ['as' => 'tile-listing', 'uses'=>'AdsController@tileli
 Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'AdsController@window']);
 Route::get('windowlisting', ['as' => 'window-listing', 'uses'=>'AdsController@windowlisting']);
 
-Route::get('home-inspection-companies', ['as' => 'home-inspection-companies', 'uses'=>'AdsController@inspectors']);
+//Route::get('home-inspection-companies', ['as' => 'home-inspection-companies', 'uses'=>'AdsController@inspectors']);
+Route::get('/home-inspection-companies', 'PagesController@inspectors');
 Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
-Route::get('insurance-agent', ['as' => 'insurance-agent', 'uses'=>'AdsController@agents']);
+//Route::get('insurance-agent', ['as' => 'insurance-agent', 'uses'=>'AdsController@agents']);
+Route::get('/insurance-agent', 'PagesController@insuranceAgent');
 Route::get('agentlisting', ['as' => 'agent-listing', 'uses'=>'AdsController@agentlisting']);
-Route::get('brokers', ['as' => 'brokers', 'uses'=>'AdsController@brokers']);
+//Route::get('brokers', ['as' => 'brokers', 'uses'=>'AdsController@brokers']);
+Route::get('/brokers', 'PagesController@brokers');
 Route::get('brokerlisting', ['as' => 'broker-listing', 'uses'=>'AdsController@brokerlisting']);
-Route::get('photographers', ['as' => 'photographers', 'uses'=>'AdsController@photographers']);
+//Route::get('photographers', ['as' => 'photographers', 'uses'=>'AdsController@photographers']);
+Route::get('/photographers', 'PagesController@photographers');
 Route::get('photographerlisting', ['as' => 'photographer-listing', 'uses'=>'AdsController@photographerlisting']);
-Route::get('real-estate-attorneys', ['as' => 'real-estate-attorneys', 'uses'=>'AdsController@attorneys']);
+//Route::get('real-estate-attorneys', ['as' => 'real-estate-attorneys', 'uses'=>'AdsController@attorneys']);
+Route::get('/real-estate-attorneys', 'PagesController@realEstateAttorneys');
 Route::get('attorneylisting', ['as' => 'attorney-listing', 'uses'=>'AdsController@attorneylisting']);
-Route::get('videographers', ['as' => 'videographers', 'uses'=>'AdsController@videographers']);
+//Route::get('videographers', ['as' => 'videographers', 'uses'=>'AdsController@videographers']);
+Route::get('/videographers', 'PagesController@videographers');
 Route::get('videographerlisting', ['as' => 'videographer-listing', 'uses'=>'AdsController@videographerlisting']);
 
 Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);

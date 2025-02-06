@@ -398,6 +398,10 @@ main {
     text-align: center;
 }
 
+#footer .footer-custom hr {
+    border-color: rgb(238 238 238 / 20%)
+}
+
 #footer .footer-custom ul {
     padding: 0;
     display: flex;
@@ -407,7 +411,7 @@ main {
 #footer .footer-custom ul>li {
     display: flex;
     flex: 1;
-    justify-content: center;
+    justify-content: left;
 }
 
 #footer .footer-custom ul>li a {
@@ -431,7 +435,16 @@ main {
     font-weight: 700;
 }
 
+.fair-housing-logo img {
+    width: 80px;
+    margin: 15px 0 30px;
+}
+
 /* footer Copytight */
+#footer .footer-bottom-row {
+    margin: 20px auto 7px;
+}
+
 #footer .copyright-text p {
     color: rgb(0 9 41 / 50%);
     font-size: 16px;
@@ -1648,6 +1661,17 @@ section.footer-banner-section img {
 
     #footer .footer-custom ul>li {
         justify-content: left;
+    }
+
+    #footer .copyright-text p {
+        text-align: center;
+    }
+
+    #footer .social-links {
+        margin: 10px auto 0;
+        display: flex;
+        justify-content: center;
+        float: none;
     }
 
     .inner-top-banner .box p,

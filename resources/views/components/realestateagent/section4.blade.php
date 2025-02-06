@@ -1,5 +1,5 @@
-<div class="container p-y-150">
-    <h2>Tips on <span class="blue-text">how to select</span> the<br> right Real Estate agent</h2>
+<div class="container pt-150 realestateagent-section4">
+    <h2>Tips on <span class="blue-text">how to select</span> the right Real Estate agent</h2>
     <div class="row">
         <div class="col-md-4">
             <div class="video-card">

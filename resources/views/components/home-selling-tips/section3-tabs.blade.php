@@ -12,14 +12,15 @@
                                 <p>This is the most important fact to consider when selling a property. You have to be
                                     realistic with yourself and price it properly. You can't think about what "you
                                     deserve" but rather what your property is worth in the marketplace. We have provided
-                                    links to appraisers (link to the appraiser page) and local real estate
-                                    professionals(link to the real estate page) in your area who will be able to give
+                                    links to <a href="{{ url('/appraisers') }}">appraisers</a> and local <a
+                                        href="{{ url('/real-estate-professionals') }}">real estate
+                                        professionals</a> in your area who will be able to give
                                     you an unbiased value of your property. Don't make the mistake of pricing your
                                     property too high as it can have a negative impact on your home if it doesn't sell
                                     in a reasonable time frame, as buyers will ask themselves "what is wrong with it"?
                                     You also have to remember that the bank has to give the buyer a loan and will do
                                     their own appraisal on the house and buyers very rarely will pay above the appraised
-                                    value for a property.<a href="{{ url('/what-is-my-home-worth')}}">click here</a></p>
+                                    value for a property.</p>
                             </div>
                         </div>
                         <div class="content">

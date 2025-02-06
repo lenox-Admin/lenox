@@ -5,7 +5,7 @@
             <div class="col-md-4">
                 <div class="info-container">
                     <div class="info-index">01</div>
-                    <p class="font-large font-bold m-b-0">The first question you need to ask yourself is what
+                    <p class="font-large font-bold m-b-0 equal-height">The first question you need to ask yourself is what
                         are you
                         looking to have a real estate agent do for you?</p>
                     <div class="devider"></div>
@@ -18,7 +18,7 @@
             <div class="col-md-4">
                 <div class="info-container">
                     <div class="info-index">02</div>
-                    <p class="font-large font-bold m-b-0">You need to be comfortable with the agents
+                    <p class="font-large font-bold m-b-0 equal-height">You need to be comfortable with the agents
                         personality,
                         energy level, passion, conviction and honesty.</p>
                     <div class="devider"></div>
@@ -31,7 +31,7 @@
             <div class="col-md-4">
                 <div class="info-container">
                     <div class="info-index">03</div>
-                    <p class="font-large font-bold m-b-0">Choosing a real estate agent that best suits your
+                    <p class="font-large font-bold m-b-0 equal-height">Choosing a real estate agent that best suits your
                         requirements and personality will help make the transaction a less stressful process.
                     </p>
                     <div class="devider"></div>
