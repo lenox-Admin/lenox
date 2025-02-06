@@ -1,17 +1,13 @@
-@php
-$profileImage = ($user->is_landlord() || $user->is_saveuser())
-? $user->get_photo() : $user->get_agent_logo();
-@endphp
 @if ($user->is_agent() || $user->is_landlord())
 @php
-$adsCounts = $user->getAdsCounts();
+    $adsCounts = $user->getAdsCounts();
 @endphp
 <div class="main-content">
     <div class="row">
         <div class="col-md-12 col-xs-12 owner-welcome-container">
             <div class="signup-welcome-text text-center">
                 <span class="profile-icon-full">
-                    <img src="{{ $profileImage }}" alt="Icon Profile">
+                    <img src="{{ $user->getWelcomeImg() }}" alt="Icon Profile">
                 </span>
                 <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span>
                 </p>
@@ -48,7 +44,7 @@ $adsCounts = $user->getAdsCounts();
         <div class="col-md-6 col-xs-12">
             <div class="signup-welcome-text">
                 <span class="profile-icon-full">
-                    <img src="{{ $profileImage }}" alt="Icon Profile">
+                    <img src="{{ $user->getWelcomeImg() }}" alt="Icon Profile">
                 </span>
                 <p class="welcome-text">Welcome, <span class="text-blue">{{ $user->first_name }}!</span></p>
                 @if (session('signupCompleted'))

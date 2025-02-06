@@ -213,7 +213,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="form-group add-later-btn text-center">
-                            <a href="{{ url('') }}/dashboard" class="later-btn">I'll do this later</a>
+                            <a href="{{ route('new-dashboard') }}" class="later-btn">I'll do this later</a>
                         </div>
                     </div>
                 </div>
