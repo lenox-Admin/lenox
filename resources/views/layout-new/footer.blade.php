@@ -705,18 +705,18 @@
     <div class="footer-custom">
         <div class="container">
             <ul class="list-inline">
-                <li><a href="{{ url('') }}/page/about-us">About</a></li>
+                <li><a href="{{ url('') }}/about-us">About</a></li>
                 <li><a href="{{ url('') }}/page/terms-and-conditions">Terms & Conditions</a></li>
                 <li><a href="{{ url('') }}/page/privacy-policy">Privacy Policy</a></li>
                 <li><a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms & Conditions</a></li>
-                <li><a href="{{ url('') }}/fair-housing">Fair Housing</a></li>
             </ul>
+            <hr />
+            <a class="fair-housing-logo" href="https://www.hud.gov/program_offices/fair_housing_equal_opp" target="_blank" rel="noopener nofollow"><img src="{{ asset('assets/img/bottom-logo.png') }}" alt="Logo - Equal Housing Opportunity"></a><br>
             <a href="{{ url('') }}/page/do-not-sell-my-personal-information" class="button">Do Not Sell My
                 Personal Information</a>
         </div>
     </div>
-    <hr />
-    <div class="container">
+    <div class="container footer-bottom-row">
         <div class="row">
             <div class="col-lg-8 col-md-8 col-sm-6 col-xs-12">
                 <div class="copyright-text">
@@ -973,6 +973,38 @@
         setupTabsAndAccordions();
         window.addEventListener("resize", handleResize);
     });
+    function applyEqualHeight() {
+        let $elements = $(".equal-height");
+
+        if ($elements.length === 0) return; // Exit if no elements exist on the page
+
+        if ($(window).width() >= 768) {
+            let maxHeight = 0;
+
+            // Reset height before recalculating (to handle shrinkage on resize)
+            $elements.css("height", "auto");
+
+            // Find the max height for the current page
+            $elements.each(function() {
+                maxHeight = Math.max(maxHeight, $(this).outerHeight());
+            });
+
+            // Apply the max height to all elements
+            $elements.css("height", maxHeight + "px");
+        } else {
+            // Reset height if viewport width is below 768px
+            $elements.css("height", "auto");
+        }
+    }
+
+    // Run on DOM load and resize event
+    $(document).ready(applyEqualHeight);
+    $(window).on("resize", applyEqualHeight);
+</script>
+
+<script>
+    
+
 </script>
 
 </body>

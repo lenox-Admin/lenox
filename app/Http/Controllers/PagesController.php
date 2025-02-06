@@ -26,4 +26,32 @@ class PagesController extends Controller
     public function realestateagent(){
         return view('inner-pages.realestateagent');
     }
+
+    public function brokers(){
+        return view('inner-pages.brokers');
+    }
+
+    public function realEstateAttorneys(){
+        return view('inner-pages.real-estate-attorneys');
+    }
+
+    public function inspectors(){
+        return view('inner-pages.home-inspection-companies');
+    }
+
+    public function photographers(){
+        return view('inner-pages.photographers');
+    }
+
+    public function videographers(){
+        return view('inner-pages.videographers');
+    }
+
+    public function insuranceAgent(){
+        return view('inner-pages.insurance-agent');
+    }
+
+    public function appraisers(){
+        return view('inner-pages.appraisers');
+    }
 }

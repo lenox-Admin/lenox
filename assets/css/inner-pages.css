@@ -239,10 +239,12 @@
 .col5 .entry-card-img img {
     height: 155px;
 }
+
 .col5 .entry-card-img .entry-content p {
     font-size: 20px;
     line-height: 30px;
 }
+
 .col5 .entry-card-img .entry-content .read-more-text {
     font-size: 18px;
     line-height: 28px;
@@ -371,11 +373,13 @@
     line-height: 54px;
 }
 
-.innerpage section.pt-150, .pt-150 {
+.innerpage section.pt-150,
+.pt-150 {
     padding-top: 150px;
 }
 
-.innerpage section.p-y-150, .p-y-150 {
+.innerpage section.p-y-150,
+.p-y-150 {
     padding-top: 150px;
     padding-bottom: 150px;
 }
@@ -403,13 +407,16 @@
 .info-with-image-block .info-container {
     flex: 1 1 300px;
 }
+
 .innerpage section.about-section3 {
     padding: 100px 0;
 }
+
 .innerpage section.about-section3 p {
     font-size: 36px;
     line-height: 54px;
 }
+
 .innerpage section.home-worth-section2 p {
     font-size: 32px;
     line-height: 48px;
@@ -449,12 +456,14 @@
     line-height: 48px;
     margin-bottom: 60px;
 }
+
 .highlighted-info .info-container p {
     font-size: 24px;
     line-height: 36px;
     margin-bottom: 0;
     color: #000;
 }
+
 .font-bold {
     font-weight: 700;
 }
@@ -489,6 +498,13 @@
     margin-bottom: 0;
     line-height: 48px;
     margin-top: 20px;
+    color: #000;
+}
+
+.innerpage-content .realestateagent-section4 h2 {
+    font-size: 76px;
+    line-height: 96px;
+    margin: 0 5% 0 0;
 }
 
 @media (max-width: 1200px) {
@@ -509,6 +525,10 @@
     .info-container h2 {
         font-size: 48px;
         line-height: 56px;
+    }
+
+    .innerpage-content .realestateagent-section4 h2 {
+        margin: 0;
     }
 }
 
@@ -572,6 +592,10 @@
     margin-bottom: 30px !important;
 }
 
+.realestateagent-section4 {
+    margin-bottom: 70px;
+}
+
 @media only screen and (max-width: 1400px) {
     .entry-card-img .entry-content p {
         font-size: 22px;
@@ -622,6 +646,11 @@
         width: 100% !important;
         height: 400px;
     }
+
+    .innerpage-content .realestateagent-section4 h2 {
+        font-size: 62px;
+        line-height: 75px;
+    }
 }
 
 @media only screen and (max-width: 1200px) {
@@ -633,16 +662,20 @@
     .entry-card-img img {
         height: 150px;
     }
+
     .buy-sell-info-steps {
         margin-bottom: 0;
     }
+
     .col5 .entry-card-img img {
         height: 120px;
     }
+
     .col5 .entry-card-img .entry-content p {
         font-size: 16px;
         line-height: 26px;
     }
+
     .col5 .entry-card-img .entry-content .read-more-text {
         font-size: 14px;
         line-height: 24px;
@@ -672,6 +705,7 @@
     .innerpages-top-banner {
         padding: 50px 0 50px;
     }
+
     .sell-buy-top-banner h1,
     .innerpages-top-banner h1 {
         width: 100%;
@@ -719,32 +753,51 @@
     .tab-content .content {
         margin: 50px 0;
     }
+
     .innerpage section.real-estate-professionals-section2 {
         padding: 40px 0;
     }
+
     .innerpage section.real-estate-professionals-section2 p {
         font-size: 28px;
         line-height: 40px;
     }
-    .innerpage section.pt-150, .pt-150 , .innerpage section.p-y-150, .p-y-150  {
+
+    .innerpage section.pt-150,
+    .pt-150,
+    .innerpage section.p-y-150,
+    .p-y-150 {
         padding-top: 40px;
     }
+
+    .innerpage section.p-y-150,
+    .p-y-150 {
+        padding-bottom: 40px;
+    }
+
     .row.d-flex.col5 {
         flex-wrap: wrap;
     }
-    .col5 .entry-card-img img, .entry-card-img img {
+
+    .col5 .entry-card-img img,
+    .entry-card-img img {
         height: auto;
     }
+
     .entry-card-img .entry-content p {
         min-height: inherit;
     }
-    .innerpage section.sell-buy-prop-section2, .innerpage section.about-section3 {
+
+    .innerpage section.sell-buy-prop-section2,
+    .innerpage section.about-section3 {
         padding: 50px 0;
     }
-    .innerpage section.about-section3 p{
+
+    .innerpage section.about-section3 p {
         font-size: 28px;
         line-height: 40px;
     }
+
     .sell-buy-prop-info-section2 .right p {
         margin-left: 0;
     }
@@ -773,7 +826,8 @@
     }
 
     .sell_buy-property-inner h2,
-    .innerpage-content h2 {
+    .innerpage-content h2,
+    .innerpage-content .realestateagent-section4 h2 {
         font-size: 48px;
         line-height: 56px;
     }
@@ -789,11 +843,14 @@
 
     .sell-buy-prop-section2,
     .innerpage .sell-buy-prop-section4,
-    .innerpage .sell-buy-prop-section5 {
+    .innerpage .sell-buy-prop-section5,
+    .highlighted-info {
         margin: 0 -15px;
     }
 
-    .sell-buy-prop-section2 .row {
+    .sell-buy-prop-section2 .row,
+    .highlighted-info .row,
+    .highlighted-info h2 {
         padding-left: 15px;
         padding-right: 15px;
     }
@@ -864,13 +921,19 @@
     .buy-sell-info-steps {
         margin-bottom: 30px;
     }
-    .sell-buy-tabs-section3, .innerpage section.real-estate-professionals-section2, .home-worth-section3 {
+
+    .sell-buy-tabs-section3,
+    .innerpage section.real-estate-professionals-section2,
+    .home-worth-section3 {
         margin: 0 -15px;
     }
-    .innerpage section.real-estate-professionals-section2 p {
+
+    .innerpage section.real-estate-professionals-section2 p,
+    .video-card P {
         font-size: 24px;
         line-height: 35px;
     }
+
     .tabs {
         display: none;
         /* Hide tabs in mobile view */
@@ -913,24 +976,30 @@
         display: block;
         /* Show content when active */
     }
+
     .info-container .info-index {
         font-size: 40px;
         margin: 20px 0 0;
     }
+
     .innerpage section .info-container p {
         font-size: 18px;
         line-height: 30px;
     }
+
     .innerpage section.home-selling-tips-section2 {
         padding: 40px 0;
     }
+
     .innerpage section.home-selling-tips-section2 p {
         line-height: 34px;
     }
+
     .innerpage section.about-section3 p {
         font-size: 24px;
         line-height: 34px;
     }
+
     .home-worth-section3 {
         padding: 20px !important;
     }
