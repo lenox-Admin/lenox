@@ -18,24 +18,25 @@
                         <div class="col-md-3">
                             <input type="text" id="search" class="form-control" placeholder="Search">
                         </div>
-                        <div class="col-md-6 col-md-offset-3 d-flex gap-15">
-                            <select id="sale_type" class="form-control-select" name="sale_type">
-                                <option value="0" selected>Select Property Type</option>
-                                @foreach (\App\Constants::SALE_TYPE as $key => $value)
-                                    <option value="{{ $key }}">{{ $value }}</option>
-                                @endforeach
-                            </select>
-                            <select id="status" class="form-control-select" style="width: 250px;">
-                                <option value="" selected>All Status</option>
-                                @foreach (\App\Constants::AD_STATUS as $key => $status)
-                                    <option value="{{ $key }}">{{ $status }}</option>
-                                @endforeach
-                            </select>
+                        <div class="col-md-6 col-md-offset-3 d-flex gap-15 form-group">
+                            <div class="select-wrapper">
+                                <select id="sale_type" class="form-control-select" name="sale_type">
+                                    <option value="0" selected>Select Property Type</option>
+                                    @foreach (\App\Constants::SALE_TYPE as $key => $value)
+                                        <option value="{{ $key }}">{{ $value }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="select-wrapper" style="width: 250px;">
+                                <select id="status" class="form-control-select">
+                                    <option value="" selected>All Status</option>
+                                    @foreach (\App\Constants::AD_STATUS as $key => $status)
+                                        <option value="{{ $key }}">{{ $status }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <a href="{{ route('new-dashboard.property.create', 'address') }}" class="btn btn-primary btn-save">Add Property</a>
                         </div>
-                        {{-- <div class="col-md-2">
-                            <a href="{{ route('new-dashboard.property.create', 'address') }}" class="btn btn-primary btn-save">Add Property</a>
-                        </div> --}}
                     </div>
 
                     <div class="row">
