@@ -19,7 +19,6 @@
                             <div class="col-sm-10">
                                 <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                     @csrf
-                                    <input type="hidden" name="nextStep" value="2">
                                     <div class="custom-box">
                                         <p class="heading-line">Enter your property address
                                             <span>Use the search bar to fill in your address quickly.</span>

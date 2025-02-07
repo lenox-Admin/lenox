@@ -20,7 +20,6 @@
                                 <div class="custom-box">
                                     <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                         @csrf
-                                        <input type="hidden" name="nextStep" value="6">
                                         <p class="heading-line">Ameneties
                                             {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
                                         </p>

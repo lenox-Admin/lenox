@@ -257,8 +257,8 @@ class Constants
             "Up/Down" => "Up/Down",
         ],
         "land_sale" => [
-            "Residential" => "Residential",
-            "Commercial"  => "Commercial",
+            "residential" => "Residential",
+            "commercial"  => "Commercial",
         ],
         "Commercial_Rental" => [
             "Commercial" => "Commercial",
@@ -489,5 +489,9 @@ class Constants
         2 => 'Sold',
         3 => 'Disabled',
         4 => 'Draft'
+    ];
+
+    const SALE_TYPE_BY_CATEGORY = [
+        'residential_rental' => 'Rental'
     ];
 }

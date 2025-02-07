@@ -2,7 +2,6 @@
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.1') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
@@ -16,12 +15,14 @@
                     <div class="container-fluid">
                         <div class="row">
                             @include('admin.property.include.sidebar')
+                            @php
+                                $yearDropDownArray = range(now()->year, now()->year - 55);
+                            @endphp
                             <!-- Main Content -->
                             <div class="col-sm-10">
                                 <div class="custom-box">
                                     <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                         @csrf
-                                        <input type="hidden" name="nextStep" value="success">
                                         <p class="heading-line">Additional Information
                                             {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
                                         </p>
@@ -36,24 +37,32 @@
                                                         <div class="form-group">
                                                             <label for="taxes">Taxes *</label>
                                                             <input type="number" class="form-control" name="taxes" id="taxes" 
-                                                                placeholder="Enter Property Tax Year" value="{{ $ad->taxes ?? null }}" required>
+                                                                placeholder="Enter Taxes" value="{{ $ad->taxes ?? null }}" required>
                                                             <div class="invalid-feedback">Please enter taxes.</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="tax_year">Tax Year</label>
-                                                            <input type="text" class="form-control" name="tax_year" id="tax_year" 
-                                                                placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
+                                                            <select class="form-control" name="tax_year" id="tax_year">
+                                                                <option value="" selected disabled>Please select a year</option>
+                                                                @foreach ($yearDropDownArray as $year)
+                                                                    <option value="{{ $year }}" @if($ad->tax_year == $year) selected @endif>{{ $year }}</option>
+                                                                @endforeach
+                                                            </select>
                                                         </div>
                                                     </div>
                                                     @if (@$ad->sale_type != 'land_sale')
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
                                                                 <label for="year_built">Year Built *</label>
-                                                                <input type="number" class="form-control" name="year_built" id="year_built" 
-                                                                    placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
-                                                                <div class="invalid-feedback">Please enter year built.</div>
+                                                                <select class="form-control" name="year_built" id="year_built" required>
+                                                                    <option value="" selected disabled>Please select a year built</option>
+                                                                    @foreach ($yearDropDownArray as $year)
+                                                                        <option value="{{ $year }}" @if($ad->year_built == $year) selected @endif>{{ $year }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <div class="invalid-feedback">Please select enter year built.</div>
                                                             </div>
                                                         </div>
                                                     @endif

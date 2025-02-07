@@ -20,7 +20,6 @@
                                 <div class="custom-box">
                                     <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                         @csrf
-                                        <input type="hidden" name="nextStep" value="4">
                                         <p class="heading-line">Basic Info
                                             {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
                                         </p>
@@ -80,7 +79,7 @@
                                                                 @php
                                                                     $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
                                                                     $fieldName = 'land_type';
-                                                                    $label = "Property Type";
+                                                                    $label = "Land Type";
                                                                 @endphp
                                                                 @break                                                  
                                                         @endswitch
