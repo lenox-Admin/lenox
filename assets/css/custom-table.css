@@ -248,7 +248,35 @@ div.dataTables_paginate {text-align: left!important}
 
 }
 
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.select-wrapper::after {
+    content: "\f107"; /* Font Awesome caret-down */
+    font-family: "FontAwesome";
+    position: absolute;
+    right: 15px;
+    font-size:20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none; /* Prevent interaction */
+}
+
+.select-wrapper select:valid + ::after {
+    color: #aaa;
+}
+.select-wrapper select:not(:invalid) + ::after {
+    color: #aaa;
+}
+
 .form-control-select {
+    appearance: none; /* Removes default arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
     padding: 13px;
     border: 1px solid #1c3880;
     border-radius: 14px;
@@ -257,6 +285,7 @@ div.dataTables_paginate {text-align: left!important}
     color: #1c3880;
     width: 100%;
     background: #fff;
+    padding-right: 40px; /* Space for the caret */
 }
 
 .btn-save {
