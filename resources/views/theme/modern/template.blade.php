@@ -4337,23 +4337,41 @@ if (isset($ad->multi_rent10)) {
                                     aria-hidden="true"></i>&nbsp;{{ @$ad->user->mobile }}</p>
                         </a>
                     </p>
-                    @if (@$ad->user->twitter or @$ad->user->facebook or @$ad->user->instagram)
-                        <div class="col-md-12 col-sm-6" align="center">
-                            <div class="col-md-4 col-sm-4">
-                                <a href="{{ @$ad->user->twitter }}" target="_blank"><i
-                                        class="fa fa-twitter fa-2x"></i></a>
-                            </div>
-                            <div class="col-md-4 col-sm-4">
-                                <a href="{{ @$ad->user->facebook }}" target="_blank"><i
-                                        class="fa fa-facebook fa-2x"></i></a>
-                            </div>
-                            <div class="col-md-4 col-sm-4">
-                                <a href="{{ @$ad->user->instagram }}" target="_blank"><i
-                                        class="fa fa-instagram fa-2x"></i></a>
-                            </div>
+                    @if (@$ad->user)
+                        <div class="col-md-12 col-sm-6 text-center mb-5">
+                            @if (!empty($ad->user->twitter))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->twitter }}" target="_blank"><i class="fa fa-twitter fa-2x"></i></a>
+                                </div>
+                            @endif
+                            @if (!empty($ad->user->facebook))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->facebook }}" target="_blank"><i class="fa fa-facebook fa-2x"></i></a>
+                                </div>
+                            @endif
+                            @if (!empty($ad->user->instagram))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->instagram }}" target="_blank"><i class="fa fa-instagram fa-2x"></i></a>
+                                </div>
+                            @endif
+                            @if (!empty($ad->user->linkedin))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->linkedin }}" target="_blank"><i class="fa fa-linkedin fa-2x"></i></a>
+                                </div>
+                            @endif
+                            @if (!empty($ad->user->pintrest))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->pintrest }}" target="_blank"><i class="fa fa-pinterest fa-2x"></i></a>
+                                </div>
+                            @endif
+                            @if (!empty($ad->user->tiktok))
+                                <div class="col-md-4 col-sm-4">
+                                    <a href="{{ $ad->user->tiktok }}" target="_blank"><i class="fa fa-tiktok fa-2x"></i></a>
+                                </div>
+                            @endif
                         </div>
-                        &nbsp;
                     @endif
+
                     <div class="row" align="center">
                         <a href="#" class="button-contact" data-toggle="modal"
                             data-target="#replyByEmail">Contact {{ @$ad->user->first_name }}</a>

@@ -68,6 +68,10 @@ $('.next-btn-click').on('click', function(e) {
 });
 
 function validateCurrentTab($this) {
+    $('input, select').each(function() {
+        $(this).removeClass('is-invalid');
+        $(this).next('.invalid-feedback').hide();
+    });
     let valid = true;        
     $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {    
         if (!$(this).val()) {

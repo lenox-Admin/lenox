@@ -29,7 +29,7 @@
                             </div>
                             <div class="select-wrapper" style="width: 250px;">
                                 <select id="status" class="form-control-select">
-                                    <option value="" selected>All Status</option>
+                                    <option value="" selected>Status</option>
                                     @foreach (\App\Constants::AD_STATUS as $key => $status)
                                         <option value="{{ $key }}">{{ $status }}</option>
                                     @endforeach
@@ -128,6 +128,10 @@
                         d.search = $('#search').val();
                         d.sale_type = $('#sale_type').val();
                         d.status = $('#status').val();
+                    },
+                    error: function(xhr, error, thrown) {
+                        console.error("Error loading data:", error, thrown);
+                        location.reload(); // Reload the page on error
                     }
                 },
                 columns: [
