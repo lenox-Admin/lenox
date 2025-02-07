@@ -10,6 +10,7 @@
         @include('components.about-us.top-banner')
         @include('components.about-us.section2')
         @include('components.about-us.section3')
+        @include('components.about-us.section4')
     </main>
 @endsection
 

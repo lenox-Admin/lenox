@@ -22,6 +22,10 @@ class PagesController extends Controller
     public function aboutUs(){
         return view('inner-pages.about-us');
     }
+    
+    public function contactUs(){
+        return view('inner-pages.contact-us');
+    }
 
     public function realestateagent(){
         return view('inner-pages.realestateagent');
