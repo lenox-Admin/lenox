@@ -2,6 +2,7 @@
 
 @section('page-css')
 <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/profile-complete.css?version=1.0.0') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/property.css?version=1.0.1') }}">
 @endsection
 
@@ -19,7 +20,7 @@
                                 $yearDropDownArray = range(now()->year, now()->year - 55);
                             @endphp
                             <!-- Main Content -->
-                            <div class="col-sm-10">
+                            <div class="col-md-10">
                                 <div class="custom-box">
                                     <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                         @csrf
@@ -33,7 +34,7 @@
                                                 @elseif (@$ad->sale_type == 'Commercial_Rental')
                                                     @include('admin.property.form.commercial-rental.additional-information')
                                                 @else
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="taxes">Taxes *</label>
                                                             <input type="number" class="form-control" name="taxes" id="taxes" 
@@ -41,7 +42,7 @@
                                                             <div class="invalid-feedback">Please enter taxes.</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="tax_year">Tax Year</label>
                                                             <select class="form-control" name="tax_year" id="tax_year">
@@ -53,7 +54,7 @@
                                                         </div>
                                                     </div>
                                                     @if (@$ad->sale_type != 'land_sale')
-                                                        <div class="col-sm-6">
+                                                        <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="year_built">Year Built *</label>
                                                                 <select class="form-control" name="year_built" id="year_built" required>
@@ -66,7 +67,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="assessment">Assessment *</label>
                                                             <input type="number" class="form-control" name="assessment" id="assessment" 
@@ -74,7 +75,7 @@
                                                             <div class="invalid-feedback">Please enter assesment</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="county">County</label>
                                                             <input type="text" class="form-control" name="county" id="county" 
@@ -82,7 +83,7 @@
                                                         </div>
                                                     </div>
                                                     @if ($ad->sale_type != 'Commercial_Sale')
-                                                        <div class="col-sm-6">
+                                                        <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="water" class="form-label">Water *</label>
                                                                 <select class="form-control" id="water" name="water" required>
@@ -99,7 +100,7 @@
                                                         </div>
                                                     @endif
                                                     @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
-                                                        <div class="col-sm-6">
+                                                        <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="sewer" class="form-label">Sewer *</label>
                                                                 <select class="form-control" id="sewer" name="sewer" required>
@@ -115,12 +116,12 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <div class="col-sm-12">
+                                                    <div class="col-md-12">
                                                         <p class="heading-line mb-5" style="font-size: 24px; margin-bottom:14px;">Supporting Documents
                                                             <span style="font-size: 20px;">Add upto three additional documents such as Disclosures, Property Tax Cards, Lot Layouts which you feel will help perspective buyers want to buy your house.</span>
                                                         </p>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 1</label>
                                                             <div class="file-input-container">
@@ -131,7 +132,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title" id="pdf_title" 
@@ -139,7 +140,7 @@
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 2</label>
                                                             <div class="file-input-container">
@@ -150,7 +151,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title2" id="pdf_title2" 
@@ -158,7 +159,7 @@
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 3</label>
                                                             <div class="file-input-container">
@@ -169,7 +170,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title3">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title3" id="pdf_title3" 

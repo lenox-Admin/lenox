@@ -1,4 +1,4 @@
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="heat" class="form-label">Heat</label>
         <select class="form-control" id="heat" name="heat">
@@ -10,7 +10,7 @@
         <div class="invalid-feedback">Please select heating type.</div>
     </div>
 </div>
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="year_built">Year Built</label>
         <select class="form-control" name="year_built" id="year_built">
@@ -21,7 +21,7 @@
         </select>
     </div>
 </div>
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="parking" class="form-label">Parking *</label>
         <select class="form-control" id="parking" name="parking" required>
@@ -33,7 +33,7 @@
         <div class="invalid-feedback">Please select parking.</div>
     </div>
 </div>
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="cats" class="form-label">Cats *</label>
         <select class="form-control" id="cats" name="cats" required>
@@ -45,7 +45,7 @@
         <div class="invalid-feedback">Please select cats.</div>
     </div>
 </div>
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="dogs" class="form-label">Dogs *</label>
         <select class="form-control" id="dogs" name="dogs" required>
@@ -57,7 +57,7 @@
         <div class="invalid-feedback">Please select dogs.</div>
     </div>
 </div>
-<div class="col-sm-6">
+<div class="col-md-6">
     <div class="form-group">
         <label for="laundry" class="form-label">Laundry *</label>
         <select class="form-control" id="laundry" name="laundry" required>
@@ -70,10 +70,10 @@
     </div>
 </div>
 
-<div class="col-sm-12">
+<div class="col-md-12">
     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Amenities</p>
 </div>
-<div class="col-sm-12">
+<div class="col-md-12">
     <div class="checkbox-group">
         @foreach (\App\Constants::AMENITIES as $key => $value)
             <label for="{{ $key }}" class="checkbox-label">
