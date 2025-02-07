@@ -177,7 +177,9 @@ function copyUnitData(element) {
     const targetId = $(element).data('target');
     const $source = $(`.unit-section[data-unit="${sourceId}"]`);
     const $target = $(`.unit-section[data-unit="${targetId}"]`);
-    
+    // Uncheck all other checkboxes except the one clicked
+    $('.copy-unit-data').not(element).prop('checked', false);
+
     $target.find('select, input').each(function () {
         const $this = $(this);
         const name = $this.attr('name');
@@ -201,9 +203,9 @@ function appendUnitSection(unitNumber) {
             <span>Copy</span>`;
         for (let i = 1; i < unitNumber; i++) {
             checkboxTemplate += `<div class="checkbox-group mt-3">
-                    <label for="copy-unit-data-${i}" class="checkbox-label" style="width:100% !important">
+                    <label for="copy-unit-data-${i}-${unitNumber}" class="checkbox-label" style="width:100% !important">
                         <input type="checkbox" class="copy-unit-data" onclick="copyUnitData(this)" data-source="${i}" data-target="${unitNumber}" 
-                        id="copy-unit-data-${i}">Unit ${i}
+                        id="copy-unit-data-${i}-${unitNumber}">Unit ${i}
                     </label>
                 </div>`;
         }
