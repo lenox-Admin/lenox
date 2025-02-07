@@ -189,6 +189,11 @@ div.dataTables_paginate {text-align: left!important}
     border-bottom: none !important;
 }
 
+.badge{
+    padding: 7px 13px;
+    font-weight: 500;
+    border-radius: 16px;
+}
 .status-active {
     background: #0db3c5;
 }
@@ -209,6 +214,9 @@ div.dataTables_paginate {text-align: left!important}
     color: #666666;
 }
 
+.fs-20{
+    font-size: 20px;
+}
 .blue-text {
     color: #2A4089;
 }

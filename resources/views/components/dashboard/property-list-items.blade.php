@@ -12,7 +12,7 @@
 </td>
 <td>
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-        <h5 class="blue-text">{{ $ad->title }}</h5>
+        <h5 class="blue-text fs-20">{{ $ad->title }}</h5>
     </a>
     <p class="grey-text">{{ $ad->category_text }}</p>
 </td>

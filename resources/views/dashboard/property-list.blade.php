@@ -43,15 +43,15 @@
                             <table id="propertiesTableId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
-                                        <th>PHOTOS</th>
-                                        <th style="width:20%">NAME</th>
-                                        <th>ADDRESS</th>
-                                        <th>DAYS OF MARKET</th>
-                                        <th>PRICE</th>
-                                        <th>MARKET ONLINE</th>
-                                        <th>STATUS</th>
-                                        <th>ACTION</th>
-                                    </tr>
+                                        <th style="width:10%">PHOTOS</th>
+                                        <th style="width:15%">NAME</th>
+                                        <th style="width:20%">ADDRESS</th>
+                                        <th style="width:15%">DAYS OF MARKET</th>
+                                        <th style="width:10%">PRICE</th>
+                                        <th style="width:15%">MARKETING ONLINE</th>
+                                        <th style="width:10%">STATUS</th>
+                                        <th style="width:5%">ACTIONS</th>
+                                    </tr>                                    
                                 </thead>
                                 <tbody>
                                 </tbody>
