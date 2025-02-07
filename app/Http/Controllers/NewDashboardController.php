@@ -83,6 +83,45 @@ class NewDashboardController extends Controller
         return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
     }
 
+    /**
+     * storeOpenHouseDetails
+     *
+     * @param  mixed $request
+     * @param  mixed $ad
+     * @return void
+     */
+    public function storeOpenHouseDetails(Request $request, Ad $ad) {
+        $today = now()->format('Y-m-d'); // Get today's date
+    
+        // Validate input fields
+        $validatedData = $request->validate([
+            'openhouse_date' => ['required', 'date', "after_or_equal:$today"], // Date must be today or future
+            'openhouse_time' => ['required', 'date_format:H:i', 'not_in:00:00'], // Time must not be 00:00
+            'openhouse_finish' => ['required', 'date_format:H:i', 'not_in:00:00'], // Finish time must not be 00:00
+        ], [
+            'openhouse_date.required' => 'The open house date is required.',
+            'openhouse_date.date' => 'Please provide a valid date.',
+            'openhouse_date.after_or_equal' => 'The open house date cannot be in the past.',
+            
+            'openhouse_time.required' => 'The start time is required.',
+            'openhouse_time.date_format' => 'Invalid time format. Use HH:MM.',
+            'openhouse_time.not_in' => 'The start time cannot be 00:00.',
+    
+            'openhouse_finish.required' => 'The finish time is required.',
+            'openhouse_finish.date_format' => 'Invalid time format. Use HH:MM.',
+            'openhouse_finish.not_in' => 'The finish time cannot be 00:00.',
+        ]);
+    
+        // Update Ad model with validated data
+        $ad->update([
+            'openhouse_date' => $validatedData['openhouse_date'],
+            'openhouse_time' => $validatedData['openhouse_time'],
+            'openhouse_finish' => $validatedData['openhouse_finish'],
+        ]);
+    
+        return response()->json(['success' => true, 'message' => 'Open house details updated successfully!']);
+    }    
+
     public function favoriteAgents() {
         $user = Auth::user();
 		$favUsers = $user->favoriteAgents()

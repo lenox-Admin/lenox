@@ -1,6 +1,6 @@
 @extends('layout-new.main')
 @section('page-css')
-    {{-- <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css"> --}}
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.1') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.css" integrity="sha512-gp+RQIipEa1X7Sq1vYXnuOW96C4704yI1n0YB9T/KqdvqaEgL6nAuTSrKufUX3VBONq/TPuKiXGLVgBKicZ0KA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -43,15 +43,15 @@
                             <table id="propertiesTableId" class="table-responsive table display">
                                 <thead class="grey-text">
                                     <tr>
-                                        <th>PHOTOS</th>
-                                        <th style="width:20%">NAME</th>
-                                        <th>ADDRESS</th>
-                                        <th>DAYS OF MARKET</th>
-                                        <th>PRICE</th>
-                                        <th>MARKET ONLINE</th>
-                                        <th>STATUS</th>
-                                        <th>ACTION</th>
-                                    </tr>
+                                        <th style="width:10%">PHOTOS</th>
+                                        <th style="width:15%">NAME</th>
+                                        <th style="width:20%">ADDRESS</th>
+                                        <th style="width:15%">DAYS OF MARKET</th>
+                                        <th style="width:10%">PRICE</th>
+                                        <th style="width:15%">MARKETING ONLINE</th>
+                                        <th style="width:10%">STATUS</th>
+                                        <th style="width:5%">ACTIONS</th>
+                                    </tr>                                    
                                 </thead>
                                 <tbody>
                                 </tbody>
@@ -62,6 +62,43 @@
             </div>
         </div>
     </main>
+
+    <!-- Modal -->
+    <div class="modal fade" id="openHouseModal" tabindex="-1" role="dialog" aria-labelledby="openHouseModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="openHouseModalLabel">Add Open House</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="openHouseModalForm">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="openhouse_date">Date:</label>
+                                    <input type="text" class="form-control" id="openhouse_date" name="openhouse_date" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Start Time</label>
+                                    <input type="time" class="form-control" value="09:00" name="openhouse_time" id="openhouse_time">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Finish Time</label>
+                                    <input type="time" class="form-control" value="18:00" name="openhouse_finish" id="openhouse_finish">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('page-js')
@@ -70,9 +107,9 @@
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.8/js/jquery.dataTables.min.js" defer="defer"></script>
     <script src="https://cdn.datatables.net/1.10.8/js/dataTables.bootstrap.min.js" defer="defer"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 
     <script>
         // var $j = jQuery.noConflict();
@@ -122,6 +159,60 @@
 
             $('#search-filter input, #search-filter select').on('change keyup', function() {
                 table.ajax.reload();
+            });
+
+            $("#openhouse_date").datepicker({
+                dateFormat: "yy-mm-dd", // Customize date format if needed
+                changeMonth: true, // Allow month selection
+                changeYear: true  // Allow year selection
+            });
+
+            $(document).on('click', '.open-house-btn', function() {
+                var date = $(this).data('date') || '';
+                var start = $(this).data('start') || '09:00';
+                var end = $(this).data('end') || '18:00';
+                var actionUrl = $(this).data('actionUrl');
+                $('#openHouseModalForm').attr('action', actionUrl);                
+
+                // Set the values inside the modal
+                $('#openhouse_date').val(date);
+                $('#openhouse_time').val(start);
+                $('#openhouse_finish').val(end);
+            });
+
+            // If you are using a submit handler
+            $('#openHouseModalForm').submit(function(event) {
+                event.preventDefault(); // Prevent default form submission
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: "POST",
+                    data: $(this).serialize(),
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        if(data.success) {
+                            toastr.success(data.message);
+                            $('#openHouseModal').modal('hide');
+                        }
+                    }, 
+                    error: function(xhr) {
+                        if (xhr.status === 422) { // Laravel validation error
+                            let errors = xhr.responseJSON.errors;
+                            $.each(errors, function(key, value) {
+                                toastr.error(value[0]); // Show each error as a Toastr message
+                            });
+                        } else {
+                            toastr.error("Something went wrong. Please try again.");
+                        }
+                    }
+                });
+            });
+
+            $('#openHouseModal').on('hidden.bs.modal', function () {
+                console.log("ca;;ed");
+                
+                $(this).removeAttr('aria-hidden'); 
             });
 
             $(document).on("click", ".change-status" , function(e) {
@@ -180,18 +271,6 @@
                     $('.dropdown-menu').hide();
                 }
             });
-
-            // function initializeDatePickers() {
-            //     $('.open-house-date').daterangepicker({
-            //         singleDatePicker: true,
-            //         timePicker: true,
-            //         timePicker24Hour: false,
-            //         timePickerIncrement: 15,
-            //         locale: {
-            //             format: 'M/DD hh:mm A'
-            //         }
-            //     });
-            // }
         });
     </script>
 @endsection

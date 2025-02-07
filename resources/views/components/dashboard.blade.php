@@ -57,10 +57,7 @@
                 <p>You can now save properties to your dashboard and share them with your spouse, parents
                     loved ones or
                     anyone else that you think may be interested.</p>
-                <p> We encourage you to also research professionals such as local real estate agents, 
-                    mortgage people, real 
-                    estate attorneys, or home improvement pro's who may be able to guid you through the process. 
-                    You can save these individuals on your dashboard as well and share them as well.
+                <p> We encourage you to also research professionals such as local real estate agents, mortgage people, real estate attorneys, or home improvement pro’s who may be guide you through the process. You can save these individuals on your dashboard as well and share them as well.
                 </p>
                 @if ($user->is_saveuser())
                 <a class="light-blue-button" href="{{ route('home') }}" target="_blank">
