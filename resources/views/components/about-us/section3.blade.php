@@ -1,16 +1,17 @@
-<section class="about-section3">
+<section class="about-section3 p-y-150">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12 right">
-                <p class="text-center">We are constantly looking for the latest technology or trend which will give our
-                    clients the best opportunity to achieve their real estate goals. Quite frankly, there is no one in
-                    Rhode Island that can match our knowledge, commitment and expertise. At Lenox Realty Group our
-                    customers are respected as our own business partners. We won’t treat your transaction as just
-                    another sale, but as our most important sale. We will handle your property as if it were our own.
-                    Our job is not finished until you are satisfied. We are trying to “Raise the Standard in Rhode
-                    Island Real Estate”. If you are looking for a team of professionals who will treat your property
-                    like you would then give us a call. We are small enough to care and large enough to tackle any
-                    project.</p>
+                <h2 class="text-center">We have a <span class="blue-text">commitment to changing</span> the Status Quo
+                </h2>
+                <p class="text-center">From the outset we believed there had to be a better way to buy and sell real
+                    estate. We have designed a straightforward buying and selling platform, which we believe benefits
+                    real estate professionals as well as the buying and selling public. Our commitment to excellence
+                    includes a transparent process where buyers and sellers can easily connect and educate themselves to
+                    make the best decision for their real estate needs.</p>
+                <div class="blue-button text-center">
+                    <a href="{{ url('/how-it-works') }}">How it Works</a>
+                </div>
             </div>
         </div>
     </div>

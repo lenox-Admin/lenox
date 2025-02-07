@@ -7,7 +7,8 @@
                 <p class="blue-text">- Amit Kalantri</p>
             </div>
             <div class="col-md-7 col-sm-12 col-xs-12 right">
-                <img src="{{ asset('assets/img/what-is-my-home-worth-top-banner.jpg') }}" alt="Buyer Information" class="w-100">
+                <img src="{{ asset('assets/img/real-estate-professionals-banner.png') }}"
+                    alt="Research Your Real Estate Team" class="w-100">
             </div>
         </div>
     </div>

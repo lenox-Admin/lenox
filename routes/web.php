@@ -67,7 +67,8 @@ Route::get('LanguageSwitch/{lang}', ['as' => 'switch_language', 'uses'=>'HomeCon
 
 //Listing Page Routes
 
-Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
+//Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
+Route::get('/contact-us', 'PagesController@contactUs');
 Route::post('contact-us', ['uses'=>'HomeController@contactUsPost']);
 
 //Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
