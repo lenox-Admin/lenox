@@ -330,7 +330,7 @@ body {
 								</div>
 								@if ($ad->openhouse_date)
 								<div class="top-left">
-                                    <b>Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }} from {{ $ad->openhouse_time }} - {{ $ad->openhouse_finish }}</b>
+                                    <b>Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }} from {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</b>
                                 </div>
                                 @endif
 								</div>

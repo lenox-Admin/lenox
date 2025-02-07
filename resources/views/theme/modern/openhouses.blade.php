@@ -263,7 +263,7 @@ fieldset {
 								</div>
 								@if ($ad->openhouse_date)
 								<div class="top-left">
-                                    <b>Open House: {{ $ad->openhouse_date }} {{ $ad->openhouse_time }}</b>
+                                    <b>Open House: {{ formatTimeString($ad->openhouse_date) }} {{ formatTimeString($ad->openhouse_time) }}</b>
                                 </div>
                                 @endif
 								</div>

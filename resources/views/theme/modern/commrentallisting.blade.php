@@ -466,7 +466,7 @@ p {
 								</div>
 								@if ($ad->is_openhouse())
 								<div class="top-left">
-                                    <b>Open House: {{ $ad-> openhouse_date }} {{ $ad->openhouse_time }}</b>
+                                    <b>Open House: {{ $ad->openhouse_date }} {{ $ad->openhouse_time }}</b>
                                 </div>
                                 @endif
 								</div>

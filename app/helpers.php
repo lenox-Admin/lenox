@@ -622,3 +622,20 @@ if (!function_exists('getWebsiteUrl')) {
         return $website;
     }
 }
+
+if (!function_exists('formatTimeString')) {
+
+    function formatTimeString($string) {
+        // Check if the string contains a time pattern (HH:MM)
+        if (preg_match('/\b([01]?\d|2[0-3]):([0-5]\d)\b/', $string, $matches)) {
+            try {
+                // Convert the matched time to DateTime and format it
+                $time = DateTime::createFromFormat('H:i', $matches[0])->format('h:i A');
+                return str_replace($matches[0], $time, $string); // Replace time with formatted time
+            } catch (Exception $e) {
+                return $string; // Return original string if conversion fails
+            }
+        }
+        return $string; // Return original string if no time is found
+    }
+}

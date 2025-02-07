@@ -1190,7 +1190,7 @@ if (isset($ad->multi_rent10)) {
                     <div style="color:red";>
                         @if ($ad->openhouse_date > Carbon\Carbon::today())
                             Open House Date: {{ date('F jS, Y', strtotime($ad->openhouse_date)) }} @if ($ad->openhouse_time)
-                                from {{ $ad->openhouse_time }} - {{ $ad->openhouse_finish }}
+                                from {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}
                             @endif
                         @endif
                     </div>
