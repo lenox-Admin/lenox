@@ -25,7 +25,7 @@
                             <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Find
                                     or Lease Properties</a></li>
                             <li><a href="{{ url('') }}/login">List your property</a></li>
-                            <li><a href="#">Pick your team</a></li>
+                            <li><a href="{{ url('') }}/real-estate-professionals">Pick your team</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
