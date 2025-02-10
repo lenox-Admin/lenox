@@ -9,13 +9,14 @@
         <div class="row">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <h2>What city are you looking in?</h2>
-                <form class="form-inline" action="https://dev.lenoxproperty.com/real-estate-properties"
+                <form class="form-inline" action="{{ url('/realestateagentlisting')}}"
                     method="get">
-
+                    <input type="hidden" name="city" />
                     <div class="form-group">
                         <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q"
                             value="" placeholder="Address, City or Zip" autocomplete="off">
-                        <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon">
+                        <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}"
+                            alt="Search Icon">
                     </div>
                 </form>
             </div>
