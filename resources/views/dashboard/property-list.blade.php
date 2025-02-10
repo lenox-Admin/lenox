@@ -199,7 +199,8 @@
                     success: function(data) {
                         if(data.success) {
                             toastr.success(data.message);
-                            $('#openHouseModal').modal('hide');
+                            $("#openHouseModal").modal('hide');
+                            $("#openHouseModal").removeAttr('aria-hidden').removeClass('in'); 
                         }
                     }, 
                     error: function(xhr) {
@@ -215,9 +216,9 @@
                 });
             });
 
-            $('#openHouseModal').on('hidden.bs.modal', function () {
-                console.log("ca;;ed");
-                
+            $('#openHouseModal').on('hidden.bs.modal', function () {       
+                console.log('callled');
+                         
                 $(this).removeAttr('aria-hidden'); 
             });
 

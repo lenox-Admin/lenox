@@ -19,4 +19,5 @@
 
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script src="{{ asset('assets/js/submit-form.js') }}"></script>
 @endsection

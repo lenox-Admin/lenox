@@ -27,6 +27,21 @@ class PagesController extends Controller
         return view('inner-pages.contact-us');
     }
 
+    public function contactUsPost(Request $request){
+        $rules = [
+            'name'  => 'required',
+            'email'  => 'required|email',
+            'phone'  => 'required',
+            'message'  => 'required',
+            'captcha' => 'required|captcha'
+        ];
+        $this->validate($request, $rules);
+        dd($request);
+        Contact_query::create(array_only($request->input(), ['name', 'email', 'phone', 'message']));
+        // mail("ronmellojr@gmail.com","Contact Query", $request->message);
+        return redirect()->back()->with('success', trans('app.your_message_has_been_sent'));
+    }
+
     public function realestateagent(){
         return view('inner-pages.realestateagent');
     }

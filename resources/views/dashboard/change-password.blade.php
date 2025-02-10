@@ -8,7 +8,7 @@
             <div class="row">
                 @include('components.sidebar')
                 <div class="main-content pt-3">
-                    <form id="changePasswordForm" class="needs-validation" novalidate action="{{ route('new-dashboard.change-password') }}" method="post">
+                    <form id="submitForm" class="needs-validation" novalidate action="{{ route('new-dashboard.change-password') }}" method="post">
                         @csrf
                         <!-- Basic Info Section -->
                         <div class="card mt-5 mb-4">
@@ -19,17 +19,17 @@
                                         <div class="col-md-12 mb-5">
                                             <label class="form-label">@lang('app.old_password') *</label>
                                             <input type="password" class="form-control" required placeholder="@lang('app.old_password')" name="old_password" id="old_password" value="">
-                                            <div class="invalid-feedback">{{ $errors->first('old_password') }}</div>
+                                            <div class="invalid-feedback"></div>
                                         </div>
                                         <div class="col-md-12 mb-5">
                                             <label class="form-label">@lang('app.new_password') *</label>
                                             <input type="password" class="form-control" required placeholder="@lang('app.new_password')" name="new_password" id="new_password" value="">
-                                            <div class="invalid-feedback">{{ $errors->first('new_password') }}</div>
+                                            <div class="invalid-feedback"></div>
                                         </div>
                                         <div class="col-md-12 mb-5">
                                             <label class="form-label">@lang('appOLD.confirm_new_password') *</label>
                                             <input type="password" class="form-control" required placeholder="@lang('appOLD.confirm_new_password')" name="new_password_confirmation" id="new_password_confirmation" value="">
-                                            <div class="invalid-feedback">{{ $errors->first('new_password_confirmation') }}</div>
+                                            <div class="invalid-feedback"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -50,78 +50,5 @@
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
     <script src="{{ asset('assets/js/admin-profile.js') }}"></script>
-
-    <script>
-        const form = document.getElementById('changePasswordForm');
-        let formHasErrors = false; // Track if the form has errors
-        if (form) {
-            form.addEventListener('submit', function (event) {
-                event.preventDefault(); // Prevent default form submission
-
-                const formData = new FormData(form); // Collect form data
-                const submitButton = form.querySelector('.btn-save');
-                submitButton.disabled = true; // Disable submit button to prevent multiple submissions
-
-                // Clear previous error messages
-                form.querySelectorAll('.invalid-feedback').forEach((feedback) => {
-                    feedback.innerText = '';
-                });
-                form.querySelectorAll('.form-control').forEach((input) => {
-                    input.classList.remove('is-invalid');
-                });
-
-                // Send AJAX request
-                fetch(form.action, {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                        'Accept': 'application/json',
-                    },
-                    body: formData,
-                })
-                .then((response) => {
-                    if (!response.ok) {
-                        return response.json().then((data) => Promise.reject(data));
-                    }
-                    return response.json();
-                })
-                .then((data) => {
-                   // Show success message
-                    if (data.message) {
-                        formHasErrors = false; // Mark form as having errors
-                        toastr.success(data.message, 'Success');
-                    }
-                })
-                .catch((error) => {
-                    formHasErrors = true; // Mark form as having errors
-                    if (error.errors) {
-                        // Display validation errors
-                        for (const [field, messages] of Object.entries(error.errors)) {
-                            const input = document.querySelector(`[name="${field}"]`);
-                            if (input) {
-                                // Add invalid styles and show error message
-                                input.classList.add('is-invalid');
-                                const feedback = input.closest('.col-md-12').querySelector('.invalid-feedback');
-                                if (feedback) {
-                                    feedback.innerText = messages[0]; // Show the first error message
-                                    feedback.classList.add('d-block'); // Make it visible
-                                }
-                            }
-                        }
-                    } else {
-                        // Handle non-validation-related errors
-                        toastr.error('An unexpected error occurred. Please try again.', 'Error');
-                    }
-                })
-                .finally(() => {
-                    submitButton.disabled = false; // Re-enable submit button
-                    if (!formHasErrors) {
-                        form.reset(); // Clear form only if it was successfully submitted
-                        form.classList.remove('was-validated'); // Reset validation state
-                    }
-                });
-            });
-        }
-
-    </script>
+    <script src="{{ asset('assets/js/submit-form.js') }}"></script>
 @endsection
