@@ -23,7 +23,7 @@ class OnlySellerAccess
         $user = Auth::user();
 
         if ( ! $user->is_agent() && !$user->is_landlord())
-            return redirect(route('new-dashboard'))->with('error', trans('app.access_restricted'));
+            return redirect(route('new-dashboard'));
 
         return $next($request);
     }
