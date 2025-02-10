@@ -13,6 +13,8 @@
             @include('components.sidebar')
             @if($userData->user_type == "saveuser")
             @include('components.profile.buyer-profile')
+            @elseif ($userData->user_type == "prof")
+            @include('components.profile.professional-profile')
             @else
             @include('components.profile.owner-profile')
             @endif
