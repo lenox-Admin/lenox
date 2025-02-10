@@ -228,7 +228,116 @@ class ProfileController extends Controller
 
             $user->update($validatedData);
 
-        } else {
+        } elseif ($request->input('profile-type') === 'professional')
+        { 
+            $validatedData = $request->validate([
+                'first_name' => 'required|string|max:50',
+                'last_name' => 'nullable|string|max:50',
+                'category' => 'nullable|string|max:100',
+                'company' => 'nullable|string|max:100',
+                'title' => 'nullable|string|max:255',
+                'street_number' => 'nullable|string|max:50',
+                'street_name' => 'nullable|string|max:100',
+                'street_type' => 'nullable|string|max:100',
+                'unit_no' => 'nullable|string|max:50',
+                'state' => 'nullable|string|max:50',
+                'city' => 'nullable|string|max:50',
+                'zip_code' => 'nullable|string|max:20',
+                'mobile' => 'nullable|string|max:20',
+                'office_phone' => 'nullable|string|max:20',
+                'description' => 'nullable|string|max:500',
+                'twitter' => 'nullable|url|max:255',
+                'facebook' => 'nullable|url|max:255',
+                'instagram' => 'nullable|url|max:255',
+                'video' => 'nullable|url|max:255',
+                'video2' => 'nullable|url|max:255',
+                'video3' => 'nullable|url|max:255',
+                'video4' => 'nullable|url|max:255',
+                'work_photos.*' => 'nullable|image|max:2048',
+                'asp' => 'nullable|max:255',
+                'asp2' => 'nullable|max:255',
+                'asp3' => 'nullable|max:255',
+                'asp4' => 'nullable|max:255',
+                'asp5' => 'nullable|max:255',
+                'mh' => 'nullable|max:255',
+                'th' => 'nullable|max:255',
+                'wh' => 'nullable|max:255',
+                'rh' => 'nullable|max:255',
+                'fh' => 'nullable|max:255',
+                'sh' => 'nullable|max:255',
+                'uh' => 'nullable|max:255',
+                'visa' => 'nullable|in:1',
+                'mastercard' => 'nullable|in:1',
+                'zelle' => 'nullable|in:1',
+                'paypal' => 'nullable|in:1',
+                'venmo' => 'nullable|in:1',
+                'cashapp' => 'nullable|in:1',
+                'cash' => 'nullable|in:1',
+                'checks' => 'nullable|in:1',
+            ]);
+
+            // Save user data
+            $user = $user->update([
+                'first_name' => $validatedData['first_name'],
+                'last_name' => $validatedData['last_name'],
+                'category' => $validatedData['category'] ?? null,
+                'company' => $validatedData['company'] ?? null,
+                'title' => $validatedData['title'] ?? null,
+                'street_num' => $validatedData['street_number'] ?? null,
+                'street_name' => $validatedData['street_name'] ?? null,
+                'street_type' => $validatedData['street_type'] ?? null,
+                'unit_no' => $validatedData['unit_no'] ?? null,
+                'state' => $validatedData['state'] ?? null,
+                'city' => $validatedData['city'] ?? null,
+                'zip' => $validatedData['zip_code'] ?? null,
+                'mobile' => $validatedData['mobile'] ?? null,
+                'office' => $validatedData['office_phone'] ?? null,
+                'description' => $validatedData['description'] ?? null,
+                'twitter' => $validatedData['twitter'] ?? null,
+                'facebook' => $validatedData['facebook'] ?? null,
+                'instagram' => $validatedData['instagram'] ?? null,
+                'video' => $validatedData['video'] ?? null,
+                'video2' => $validatedData['video2'] ?? null,
+                'video3' => $validatedData['video3'] ?? null,
+                'video4' => $validatedData['video4'] ?? null,
+                'asp' => $validatedData['asp'] ?? null,
+                'asp2' => $validatedData['asp2'] ?? null,
+                'asp3' => $validatedData['asp3'] ?? null,
+                'asp4' => $validatedData['asp4'] ?? null,
+                'asp5' => $validatedData['asp5'] ?? null,
+                'mh' => $validatedData['mh'] ?? null,
+                'th' => $validatedData['th'] ?? null,
+                'wh' => $validatedData['wh'] ?? null,
+                'rh' => $validatedData['rh'] ?? null,
+                'fh' => $validatedData['fh'] ?? null,
+                'sh' => $validatedData['sh'] ?? null,
+                'uh' => $validatedData['uh'] ?? null,
+                'visa' => $validatedData['visa'] ?? null,
+                'mastercard' => $validatedData['mastercard'] ?? null,
+                'zelle' => $validatedData['zelle'] ?? null,
+                'paypal' => $validatedData['paypal'] ?? null,
+                'venmo' => $validatedData['venmo'] ?? null,
+                'cashapp' => $validatedData['cashapp'] ?? null,
+                'cash' => $validatedData['cash'] ?? null,
+                'checks' => $validatedData['checks'] ?? null,
+            ]);
+
+            // Save media (work photos)
+            if ($request->hasFile('work_photos')) {
+                foreach ($request->file('work_photos') as $photo) {
+                    $path = $photo->store('files', 'public');
+                    $fileName = basename($path);
+
+                    Media::create([
+                        'user_id' => $id,
+                        'media_name' => $fileName,
+                        'type' => 'image',
+                    ]);
+                }
+            }
+        
+        }
+        else {
 
         $validatedData = $request->validate([
             'first_name' => 'required|string|max:50',
