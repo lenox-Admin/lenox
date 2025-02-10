@@ -798,7 +798,6 @@ class AdsController extends Controller {
 	* Videographer Listing
 	*/
    public function videographerlisting(Request $request) {
-	   dd($request);
 
 		   if ($request->city) {
 		   $users = User::select('*')->whereCategory('videographers')->where ( 'city', 'LIKE', "%{$request->city}%" );
