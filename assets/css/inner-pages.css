@@ -7,6 +7,61 @@
     color: #0DB3C5;
 }
 
+.btn {
+    font-size: 20px;
+    padding: 16px 12px;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    border: 1px solid #0DB3C5;
+    background: #2A4089;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus {
+    background: #0DB3C5;
+    border-color: #0DB3C5;
+    box-shadow: none;
+    outline: none;
+}
+
+.btn-secondary {
+    border: 2px solid #fff;
+    background: #0DB3C5;
+    transition: background 0.3s ease;
+    color: #fff;
+}
+
+.btn-secondary:hover,
+.btn-secondary:active,
+.btn-secondary:focus {
+    background: #fff;
+    border-color: #0DB3C5;
+    color: #0DB3C5;
+    box-shadow: none;
+    outline: none;
+}
+
+.btn-secondary-bordered {
+    border: 2px solid #fff;
+    background: transparent;
+    transition: background 0.3s ease;
+    color: #fff;
+}
+
+.btn-secondary-bordered:hover,
+.btn-secondary-bordered:active,
+.btn-secondary-bordered:focus {
+    background: #fff;
+    border-color: #0DB3C5;
+    color: #0DB3C5;
+    box-shadow: none;
+    outline: none;
+}
+
 .sell_buy-property-inner h2,
 .innerpage-content h2 {
     font-size: 60px;
@@ -608,25 +663,27 @@ textarea::placeholder {
     opacity: 0.5;
 }
 
-.btn {
-    font-size: 20px;
-    padding: 16px 12px;
-    border-radius: 8px;
+.innerpage .footer-banner {
+    background: url(../img/footer-banner-img.jpg) no-repeat;
+    background-size: cover;
+    padding: 100px 0 110px;
 }
-
-.btn-primary {
-    border: 1px solid #0DB3C5;
-    background: #2A4089;
-    transition: background 0.3s ease;
+.innerpage .footer-banner p {
+    font-size: 36px;
+    line-height: 54px;
+    font-weight: 700;
 }
-
-.btn-primary:hover,
-.btn-primary:active,
-.btn-primary:focus {
-    background: #0DB3C5;
-    border-color: #0DB3C5;
-    box-shadow: none;
-    outline: none;
+.innerpage .footer-banner h2 {
+    color: #fff;
+    margin: 20px 0 50px;
+}
+.footer-btns {
+    display: flex;
+    gap: 20px;
+}
+.footer-btns .btn {
+    font-weight: 700;
+    padding: 15px 24px;
 }
 
 @media (max-width: 1200px) {

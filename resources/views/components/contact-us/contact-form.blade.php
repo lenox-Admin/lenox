@@ -3,7 +3,6 @@
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="contact-form-container">
-                    <h2>Enter your details</h2>
                     <form role="form">
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -15,9 +14,9 @@
                                 placeholder="Enter Email">
                         </div>
                         <div class="form-group">
-                            <label for="email">Phone<span>*</span></label>
+                            <label for="email">Briefly summarize your question<span>*</span></label>
                             <input type="phone" class="form-control" id="email"
-                                placeholder="ex. (555) 555-1234">
+                                placeholder="Enter a question here">
                         </div>
                         <div class="form-group">
                             <label for="email">Message</label>

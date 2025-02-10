@@ -11,6 +11,7 @@
         @include('components.what-is-my-home-worth.section2')
         @include('components.what-is-my-home-worth.section3')
         @include('components.what-is-my-home-worth.section4')
+        @include('components.what-is-my-home-worth.footer-banner')
     </main>
 @endsection
 

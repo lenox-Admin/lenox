@@ -2,15 +2,14 @@
     <div class="container">
         <div class="row align-items-center row2">
             <div class="col-md-4 col-sm-12 col-xs-12">
-                <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img1.png') }}"
+                <img class="w-100" src="{{ asset('/assets/img/buy-a-property-img1.png') }}"
                     alt="People who decide to sell a house on their own actually make less money">
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12 right">
                 <h2>What If <span class="text-blue">It Is My First Time?</span></h2>
-                <p>Also understand that many people who decide to sell a house on their own actually make less money
-                    because they don't fully understand the market. The biggest tip we can give anyone who is thinking
-                    about selling on their own is to do as much research about the process as you can and put a great
-                    team around you to make you successful.</p>
+                <p>If you are a first time home buyer it is recommended highly that you at least talk with a couple of
+                    real estate agents to see if you feel that they can provide value to your search and the ultimate
+                    goal of securing a property.</p>
             </div>
         </div>
         <div class="row align-items-center">

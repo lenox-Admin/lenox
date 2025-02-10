@@ -4,7 +4,8 @@
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="info-with-image-block">
                     <div class="info-image">
-                        <img src="{{ asset('assets/img/mortgage-professional-image.png') }}" alt="mortgage-professional-image">
+                        <img src="{{ asset('assets/img/mortgage-professional-image.png') }}"
+                            alt="mortgage-professional-image">
                     </div>
                     <div class="info-container">
                         <div class="info-index">02</div>
@@ -20,7 +21,8 @@
                 </div>
                 <div class="info-with-image-block">
                     <div class="info-image">
-                        <img src="{{ asset('assets/img/real-estate-attorney-image.png') }}" alt="real-estate-attorney-image">
+                        <img src="{{ asset('assets/img/real-estate-attorney-image.png') }}"
+                            alt="real-estate-attorney-image">
                     </div>
                     <div class="info-container">
                         <div class="info-index">03</div>
@@ -56,8 +58,8 @@
                         </div>
                         <div class="list-info">
                             <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
-                            <p>If you start advertising and do not get a call in the first month, you have probably
-                                made the mistake of overpricing your house.</p>
+                            <p>If you are advertising your house and have 10 people walk through it but receive no
+                                offers you have probably overpriced your house.</p>
                         </div>
                     </div>
                 </div>
