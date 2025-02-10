@@ -355,10 +355,10 @@
 
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Company Name</label>
-                            <select class="form-control-select" id="category" name="category" required>
-                                <option value="" disabled selected>Select a category</option>
+                            <select class="form-control-select" id="category" name="category">
+                                <option value="" disabled>Select a category</option>
                                 @foreach (\App\Constants::PROF_CATEGORY as $key => $value)
-                                <option value="{{ $key }}">{{ $value }}</option>
+                                <option value="{{ $key }}" {{ $userData->category == $value ? 'selected':'' }}>{{ $value }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -590,23 +590,23 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 1</label>
-                            <input type="url" class="form-control" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
+                            <input type="text" class="form-control" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 2</label>
-                            <input type="url" class="form-control" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
+                            <input type="text" class="form-control" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 3</label>
-                            <input type="url" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
+                            <input type="text" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 4</label>
-                            <input type="url" class="form-control" placeholder="Specialty 4" name="asp4" id="asp4" value="{{ $userData->asp4 }}">
+                            <input type="text" class="form-control" placeholder="Specialty 4" name="asp4" id="asp4" value="{{ $userData->asp4 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 5</label>
-                            <input type="url" class="form-control" placeholder="Specialty 5" name="asp5" id="asp5" value="{{ $userData->asp5 }}">
+                            <input type="text" class="form-control" placeholder="Specialty 5" name="asp5" id="asp5" value="{{ $userData->asp5 }}">
                         </div>
                     </div>
 
@@ -614,47 +614,46 @@
                         <div class="col-md-12">
                             <div class="">
                                 <label class="sub-heading">Accepted Payments</label>
-                            
                             </div>
 
                             <div class="payment-methods mb-3">
                                 <div class="payment-option">
-                                    <input type="checkbox" id="visa" name="visa" {{ isset($userData->visa) && $userData->visa == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="visa" name="visa" value="1" {{ isset($userData->visa) && $userData->visa == '1' ? 'checked' : '' }}>
                                     <label for="visa">Visa</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="mastercard" name="mastercard" {{ isset($userData->mastercard) && $userData->mastercard == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="mastercard" name="mastercard" value="1" {{ isset($userData->mastercard) && $userData->mastercard == '1' ? 'checked' : '' }}>
                                     <label for="mastercard">Mastercard</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="zelle" name="zelle" {{ isset($userData->zelle) && $userData->zelle == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="zelle" name="zelle" value="1" {{ isset($userData->zelle) && $userData->zelle == '1' ? 'checked' : '' }}>
                                     <label for="zelle">Zelle</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="paypal" name="paypal" {{ isset($userData->paypal) && $userData->paypal == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="paypal" name="paypal" value="1" {{ isset($userData->paypal) && $userData->paypal == '1' ? 'checked' : '' }}>
                                     <label for="paypal">PayPal</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="venmo" name="venmo" {{ isset($userData->venmo) && $userData->venmo == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="venmo" name="venmo" value="1" {{ isset($userData->venmo) && $userData->venmo == '1' ? 'checked' : '' }}>
                                     <label for="venmo">Venmo</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="cashapp" name="cashapp" {{ isset($userData->cashapp) && $userData->cashapp == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="cashapp" name="cashapp" value="1" {{ isset($userData->cashapp) && $userData->cashapp == '1' ? 'checked' : '' }}>
                                     <label for="cashapp">CashApp</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="cash" name="cash" {{ isset($userData->cash) && $userData->cash == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="cash" name="cash" value="1" {{ isset($userData->cash) && $userData->cash == '1' ? 'checked' : '' }}>
                                     <label for="cash">Cash</label>
                                 </div>
 
                                 <div class="payment-option">
-                                    <input type="checkbox" id="checks" name="checks" {{ isset($userData->checks) && $userData->checks == '1' ? 'checked' : '' }}>
+                                    <input type="checkbox" id="checks" name="checks" value="1" {{ isset($userData->checks) && $userData->checks == '1' ? 'checked' : '' }}>
                                     <label for="checks">Checks</label>
                                 </div>
                             </div>
@@ -670,38 +669,38 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Monday</label>
-                            <input type="url" class="form-control" placeholder="Monday Hours" name="asp" id="asp" value="{{ $userData->mh }}">
+                            <input type="text" class="form-control" placeholder="Monday Hours" name="mh" id="mh" value="{{ $userData->mh }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Tuesday</label>
-                            <input type="url" class="form-control" placeholder="Tuesday Hours" name="asp2" id="asp2" value="{{ $userData->th }}">
+                            <input type="text" class="form-control" placeholder="Tuesday Hours" name="th" id="th" value="{{ $userData->th }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Wednesday</label>
-                            <input type="url" class="form-control" placeholder="Wednesday Hours" name="asp3" id="asp3" value="{{ $userData->wh }}">
+                            <input type="text" class="form-control" placeholder="Wednesday Hours" name="wh" id="wh" value="{{ $userData->wh }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Thursday</label>
-                            <input type="url" class="form-control" placeholder="Thursday Hours" name="asp4" id="asp4" value="{{ $userData->rh }}">
+                            <input type="text" class="form-control" placeholder="Thursday Hours" name="rh" id="rh" value="{{ $userData->rh }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Friday</label>
-                            <input type="url" class="form-control" placeholder="Friday Hours" name="asp5" id="asp5" value="{{ $userData->fh }}">
+                            <input type="text" class="form-control" placeholder="Friday Hours" name="fh" id="fh" value="{{ $userData->fh }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Saturday</label>
-                            <input type="url" class="form-control" placeholder="Saturday Hours" name="asp5" id="asp5" value="{{ $userData->sh }}">
+                            <input type="text" class="form-control" placeholder="Saturday Hours" name="sh" id="sh" value="{{ $userData->sh }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Sunday</label>
-                            <input type="url" class="form-control" placeholder="Sunday Hours" name="asp5" id="asp5" value="{{ $userData->uh }}">
+                            <input type="text" class="form-control" placeholder="Sunday Hours" name="uh" id="uh" value="{{ $userData->uh }}">
                         </div>
                     </div>
 
                 </div>
             </div>
 
-            <input type="hidden" name="profile-type" id="profile-type" value="owner" />
+            <input type="hidden" name="profile-type" id="profile-type" value="professional" />
 
             <button type="button" class="btn btn-lg btn-default btn-cancel">Cancel</button>
             <button type="submit" class="btn btn-lg btn-primary btn-save">Save Changes</button>
