@@ -39,7 +39,7 @@
                     if you feel you can do better yourself</p>
             </div>
             <div class="col-md-4 col-sm-12 col-xs-12">
-                <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img2.png') }}"
+                <img class="w-100" src="{{ asset('/assets/img/sell-a-property-img3.png') }}"
                     alt="Let our resources and information help you">
             </div>
         </div>

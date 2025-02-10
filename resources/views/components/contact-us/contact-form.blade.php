@@ -18,9 +18,8 @@
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-group">
-                            <label for="email">Phone<span>*</span></label>
-                            <input type="phone" class="form-control" id="email"
-                                placeholder="ex. (555) 555-1234">
+                            <label for="email">Briefly summarize your question<span>*</span></label>
+                            <input type="text" class="form-control" id="phone" placeholder="Enter a question here">
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-group">
