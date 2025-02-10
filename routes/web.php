@@ -68,7 +68,7 @@ Route::get('LanguageSwitch/{lang}', ['as' => 'switch_language', 'uses'=>'HomeCon
 //Listing Page Routes
 
 //Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
-Route::get('/contact-us', 'PagesController@contactUs');
+Route::get('/contact-us', ['uses' => 'PagesController@contactUs', 'as' => 'contact_us']);
 Route::post('contact-us', ['uses'=>'HomeController@contactUsPost']);
 
 //Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
@@ -237,7 +237,7 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
     Route::get('/', ['as' => 'new-dashboard', 'uses' => 'NewDashboardController@index']);
     
     Route::group(['as' => 'new-dashboard.'], function() {
-        Route::group(['prefix' => 'property', 'as' => 'property.'], function() {
+        Route::group(['prefix' => 'property', 'as' => 'property.', 'middleware' => 'only_seller_access'], function() {
             Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
             Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
             Route::post('/store-open-house/{ad}', ['as'=>'store-open-house', 'uses' => 'NewDashboardController@storeOpenHouseDetails']);

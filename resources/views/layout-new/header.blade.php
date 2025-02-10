@@ -67,7 +67,7 @@
                                     <p>It is free to post properties for sale or for rent on 1-800RealEstate.com. You
                                         can also post personal pages about your business. We want to help you promote
                                         your listings.</p>
-                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
+                                    <a class="blue-button" href="{{ route('new-dashboard.property.list') }}">List property</a>
                                 </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">

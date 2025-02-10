@@ -169,6 +169,7 @@
             $("#openhouse_date").datepicker({
                 dateFormat: "yy-mm-dd", // Customize date format if needed
                 changeMonth: true, // Allow month selection
+                minDate: new Date(),
                 changeYear: true  // Allow year selection
             });
 

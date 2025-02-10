@@ -262,10 +262,11 @@ fieldset {
     								</a>
 								</div>
 								@if ($ad->openhouse_date)
-								<div class="top-left">
-                                    <b>Open House: {{ formatTimeString($ad->openhouse_date) }} {{ formatTimeString($ad->openhouse_time) }}</b>
-                                </div>
-                                @endif
+								  <div class="top-left">
+                    <b>Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }} from {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</b>
+
+                  </div>
+                @endif
 								</div>
     							<span class="modern-img-indicator"> 
                                     <i class="fa fa-file-image-o fa-2x"> {{ $ad->media_img->count() }}</i>
