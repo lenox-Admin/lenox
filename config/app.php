@@ -187,6 +187,7 @@ return [
         Laravel\Socialite\SocialiteServiceProvider::class,
 	    Yajra\Datatables\DataTablesServiceProvider::class,
 	    Maatwebsite\Excel\ExcelServiceProvider::class,
+        Mews\Captcha\CaptchaServiceProvider::class,
     ],
 
     /*
@@ -235,6 +236,7 @@ return [
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
         'Constants' => App\Facades\ConstantsFacade::class,
+        'Captcha' => Mews\Captcha\Facades\Captcha::class,
 
         //Debugbar
         'Debugbar' => Barryvdh\Debugbar\Facade::class,

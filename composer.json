@@ -19,6 +19,7 @@
         "laravelcollective/html": "^6.2",
         "league/flysystem-aws-s3-v3": "^1.0",
         "maatwebsite/excel": "^3.1",
+        "mews/captcha": "^3.3",
         "stripe/stripe-php": "^7.2",
         "symfony/polyfill-iconv": "^1.20",
         "willvincent/laravel-rateable": "^2.3",

@@ -19,4 +19,18 @@
 
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script src="{{ asset('assets/js/submit-form.js') }}"></script>
+    <script>
+        const reloadCaptcha = () => {
+            $.ajax({
+                type: 'GET',
+                url: "{{ route('reload_captcha') }}",
+                success: function(data) {
+                    $("#captchaSpan").html(data.captcha);
+                }
+            });
+        }
+        $('#reload').on('click', reloadCaptcha);
+</script>
+   
 @endsection

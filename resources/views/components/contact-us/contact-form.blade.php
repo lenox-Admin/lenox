@@ -1,12 +1,15 @@
+{{-- {{ dd() }} --}}
 <section class="contact-form-section">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="contact-form-container">
-                    <form role="form">
+                    <h2>Enter your details</h2>
+                    <form id="submitForm" role="form" type="POST" action="{{ route('contact_us') }}">
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" class="form-control" id="name" placeholder="Enter Name">
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name">
+                            <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-group">
                             <label for="email">Email<span>*</span></label>
@@ -20,7 +23,15 @@
                             <label for="email">Message</label>
                             <textarea placeholder="Writer message" class="form-control" rows="3"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                        <div class="form-group text-center">
+                            <span id="captchaSpan">
+                                <img src="{{ captcha_src('flat') }}" alt="captcha">
+                            </span>
+                            <a href="javascript:;" id="reload" class="refresh-captcha"><i class="fa fa-refresh"></i></a>
+                            <input type="text" name="captcha" class="form-control mt-4" placeholder="Please Insert Captcha">
+                                <div class="invalid-feedback"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-save btn-block">Send Message</button>
                     </form>
                 </div>
             </div>
