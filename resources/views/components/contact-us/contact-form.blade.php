@@ -13,15 +13,15 @@
                         </div>
                         <div class="form-group">
                             <label for="email">Email<span>*</span></label>
-                            <input type="email" class="form-control" id="email" placeholder="Enter Email">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email">
                         </div>
                         <div class="form-group">
                             <label for="email">Briefly summarize your question<span>*</span></label>
-                            <textarea placeholder="Enter a question here" class="form-control" rows="3"></textarea>
+                            <textarea placeholder="Enter a question here" name="question" class="form-control" rows="3"></textarea>
                         </div>
                         <div class="form-group">
                             <label for="email">Message</label>
-                            <textarea placeholder="Writer message" class="form-control" rows="3"></textarea>
+                            <textarea placeholder="Writer message" class="form-control" name="message" rows="3"></textarea>
                         </div>
                         <div class="form-group text-center">
                             <span id="captchaSpan">
