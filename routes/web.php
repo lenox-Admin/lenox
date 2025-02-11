@@ -69,7 +69,9 @@ Route::get('LanguageSwitch/{lang}', ['as' => 'switch_language', 'uses'=>'HomeCon
 
 //Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
 Route::get('/contact-us', ['uses' => 'PagesController@contactUs', 'as' => 'contact_us']);
-Route::post('contact-us', ['uses'=>'HomeController@contactUsPost']);
+Route::post('/contact-us', ['uses'=>'PagesController@contactUsPost']);
+Route::get('/reload-captcha', ['uses' => 'PagesController@reloadCaptcha', 'as' => 'reload_captcha']);
+
 
 //Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
 Route::get('/about-us', 'PagesController@aboutUs');

@@ -1,3 +1,4 @@
+
 const form = document.getElementById('submitForm');
 let formHasErrors = false; // Track if the form has errors
 if (form) {
@@ -47,7 +48,7 @@ if (form) {
                     if (input) {
                         // Add invalid styles and show error message
                         input.classList.add('is-invalid');
-                        const feedback = input.closest('.col-md-12').querySelector('.invalid-feedback');
+                        const feedback = input.closest('div').querySelector('.invalid-feedback');
                         if (feedback) {
                             feedback.innerText = messages[0]; // Show the first error message
                             feedback.classList.add('d-block'); // Make it visible
@@ -58,6 +59,11 @@ if (form) {
                 // Handle non-validation-related errors
                 toastr.error('An unexpected error occurred. Please try again.', 'Error');
             }
+            console.log(typeof reloadCaptcha);
+            
+            if (typeof reloadCaptcha === "function") {
+                reloadCaptcha();
+            }            
         })
         .finally(() => {
             submitButton.disabled = false; // Re-enable submit button
