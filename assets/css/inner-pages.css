@@ -992,6 +992,15 @@ textarea::placeholder {
     .sell-buy-prop-info-section2 .right p {
         margin-left: 0;
     }
+
+    .innerpage section.real-estate-professionals-section2 p b {
+        font-size: 34px;
+    }
+
+    .innerpage section.real-estate-professionals-section2 p b .font-gendy {
+        font-size: 38px;
+        line-height: 44px;
+    }
 }
 
 @media only screen and (max-width: 767px) {
@@ -1219,5 +1228,14 @@ textarea::placeholder {
 
     .footer-btns {
         flex-direction: column;
+    }
+
+    .innerpage section.real-estate-professionals-section2 p b {
+        font-size: 26px;
+    }
+
+    .innerpage section.real-estate-professionals-section2 p b .font-gendy {
+        font-size: 28px;
+        line-height: 32px;
     }
 }
