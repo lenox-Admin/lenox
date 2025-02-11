@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Contact_query;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 
 
@@ -37,23 +38,22 @@ class PagesController extends Controller
             'email'  => 'required|email',
             'question'  => 'required',
             'message'  => 'required',
-            // 'captcha' => 'required|captcha'
+            'captcha' => 'required|captcha'
         ];
         $messages = [
             'captcha.captcha' => 'The CAPTCHA code is incorrect. Please try again.',
         ];
         $this->validate($request, $rules, $messages);
-        // dd($request->all());
-        Contact_query::create(array_only($request->input(), ['name', 'email', 'phone', 'message']));
+        Contact_query::create(array_only($request->input(), ['name', 'email', 'question', 'message']));
         try{
             Mail::send('emails.reply_by_email', ['data' => $request->all()], function ($m) {
                 // $m->from(get_option('email_address'), get_option('site_name'));
                 $m->to('karan.jadav@growexx.com')->subject('Testing');
             });
         }catch (\Exception $e){
-            dd($e);
+            Log::error($e);
         }
-        return response()->json(['success' => trans('app.your_message_has_been_sent')]);
+        return response()->json(['message' => trans('app.your_message_has_been_sent')]);
     }
 
     public function reloadCaptcha()

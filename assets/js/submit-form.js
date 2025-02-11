@@ -58,18 +58,19 @@ if (form) {
             } else {
                 // Handle non-validation-related errors
                 toastr.error('An unexpected error occurred. Please try again.', 'Error');
-            }
-            console.log(typeof reloadCaptcha);
-            
+            }            
             if (typeof reloadCaptcha === "function") {
                 reloadCaptcha();
             }            
         })
-        .finally(() => {
-            submitButton.disabled = false; // Re-enable submit button
+        .finally((success) => {
+            submitButton.disabled = false; // Re-enable submit button            
             if (!formHasErrors) {
                 form.reset(); // Clear form only if it was successfully submitted
                 form.classList.remove('was-validated'); // Reset validation state
+                if (typeof reloadCaptcha === "function") {
+                    reloadCaptcha();
+                }
             }
         });
     });
