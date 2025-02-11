@@ -10,17 +10,15 @@
                         </div>
                         <div class="form-group">
                             <label for="email">Email<span>*</span></label>
-                            <input type="email" class="form-control" id="email"
-                                placeholder="Enter Email">
+                            <input type="email" class="form-control" id="email" placeholder="Enter Email">
                         </div>
                         <div class="form-group">
                             <label for="email">Briefly summarize your question<span>*</span></label>
-                            <input type="phone" class="form-control" id="email"
-                                placeholder="Enter a question here">
+                            <textarea placeholder="Enter a question here" class="form-control" rows="3"></textarea>
                         </div>
                         <div class="form-group">
                             <label for="email">Message</label>
-                            <textarea class="form-control" rows="3" placeholder="Writer message"></textarea>
+                            <textarea placeholder="Writer message" class="form-control" rows="3"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block">Send Message</button>
                     </form>

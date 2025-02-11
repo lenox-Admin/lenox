@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
-                <h2>Benefits to using<br>1-800<span class="blue-text font-gendy">Real</span><span
+                <h2>Benefits to using 1-800<span class="blue-text font-gendy">Real</span><span
                         class="font-gendy">Estate</span>.com</h2>
             </div>
         </div>
