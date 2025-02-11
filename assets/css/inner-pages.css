@@ -428,6 +428,15 @@
     line-height: 54px;
 }
 
+.innerpage section.real-estate-professionals-section2 p b {
+    font-size: 45px;
+}
+
+.innerpage section.real-estate-professionals-section2 p b .font-gendy {
+    font-size: 47px;
+    line-height: 54px;
+}
+
 .innerpage section.pt-150,
 .pt-150 {
     padding-top: 150px;
@@ -659,7 +668,6 @@ input[type="text"]::placeholder,
 input[type="email"]::placeholder,
 input[type="phone"]::placeholder,
 textarea::placeholder {
-    color: #2A4089;
     opacity: 0.5;
 }
 
@@ -668,19 +676,23 @@ textarea::placeholder {
     background-size: cover;
     padding: 100px 0 110px;
 }
+
 .innerpage .footer-banner p {
     font-size: 36px;
     line-height: 54px;
     font-weight: 700;
 }
+
 .innerpage .footer-banner h2 {
     color: #fff;
     margin: 20px 0 50px;
 }
+
 .footer-btns {
     display: flex;
     gap: 20px;
 }
+
 .footer-btns .btn {
     font-weight: 700;
     padding: 15px 24px;
@@ -1025,14 +1037,16 @@ textarea::placeholder {
     .innerpage .sell-buy-prop-section4,
     .innerpage .sell-buy-prop-section5,
     .highlighted-info,
-    .about-section4 {
+    .about-section4,
+    .innerpage .footer-banner {
         margin: 0 -15px;
     }
 
     .sell-buy-prop-section2 .row,
     .highlighted-info .row,
     .highlighted-info h2,
-    .about-section4 .row {
+    .about-section4 .row,
+    .innerpage .footer-banner .row {
         padding-left: 15px;
         padding-right: 15px;
     }
@@ -1197,5 +1211,13 @@ textarea::placeholder {
 
     .innerpage section.about-section4 h3 {
         margin: 40px 0;
+    }
+
+    .innerpage .footer-banner {
+        padding: 50px 0;
+    }
+
+    .footer-btns {
+        flex-direction: column;
     }
 }
