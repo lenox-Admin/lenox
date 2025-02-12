@@ -406,12 +406,7 @@ main {
     padding: 0;
     display: flex;
     flex-direction: row;
-}
-
-#footer .footer-custom ul>li {
-    display: flex;
-    flex: 1;
-    justify-content: left;
+    justify-content: space-between;
 }
 
 #footer .footer-custom ul>li a {
@@ -421,8 +416,6 @@ main {
     font-weight: 700;
     padding: 0;
     text-transform: uppercase;
-    width: 80%;
-    text-align: left;
 }
 
 #footer .footer-custom ul>li a:hover {
