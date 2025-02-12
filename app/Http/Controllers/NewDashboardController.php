@@ -203,6 +203,7 @@ class NewDashboardController extends Controller
                     'description' => $validatedData['description'],
                 ], function ($message) use ($email, $ad) {
                     $message->to($email)
+                        ->from(get_option('email_address'), get_option('site_name'))
                         ->subject('Property Shared: ' . $ad->title);
                 });
             }
@@ -214,6 +215,7 @@ class NewDashboardController extends Controller
                 'description' => $validatedData['description'],
             ], function ($message) use ($request, $ad) {
                 $message->to(auth()->user()->email)
+                    ->from(get_option('email_address'), get_option('site_name'))
                     ->subject('Property Shared: ' . $ad->title);
             });
         }

@@ -1245,12 +1245,11 @@ class UserController extends Controller
             Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug']));
             if ($emailTo){
                 try{
-                    $response = Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+                    Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
                         $m->from(get_option('email_address'), get_option('site_name'));
                         $m->to($emailTo)->subject($subject);
                         $m->replyTo($data['email'], $data['name']);
                     });
-                    Log::error($response);
 
                 }catch (\Exception $e){
                     Log::error($e);
