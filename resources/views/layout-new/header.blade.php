@@ -33,8 +33,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.2') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/new-dashboard.css?version=1.0.2') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/landing-custom.css?version=1.0.3') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/new-dashboard.css?version=1.0.3') }}" />
 </head>
 
 <body>
