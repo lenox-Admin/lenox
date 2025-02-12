@@ -163,6 +163,8 @@ class PropertyController extends Controller
         switch ($currentStep) {
             case 'address':
                 $only = [
+                    'latitude',
+                    'longitude',
                     'street_num',
                     'street_name',
                     'street_type',

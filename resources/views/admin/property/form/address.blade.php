@@ -17,8 +17,13 @@
                             @include('admin.property.include.sidebar')
                             <!-- Main Content -->
                             <div class="col-sm-10">
+                                <input type="hidden" class="form-control" id="street-full" name="street_full" placeholder="ex: Washington Avenue" autocomplete="address-line2">
+
                                 <form action="{{ url()->current() }}" method="POST" id="propertyForm">
                                     @csrf
+                                    <input type="hidden" name="latitude" id="latitude" value="{{ $ad->latitude ?? null }}">
+                                    <input type="hidden" name="longitude" id="longitude" value="{{ $ad->longitude ?? null}}">
+
                                     <div class="custom-box">
                                         <p class="heading-line">Enter your property address
                                             <span>Use the search bar to fill in your address quickly.</span>
@@ -44,20 +49,14 @@
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="street-name" class="form-label">Street Name *</label>
-                                                            <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required autocomplete="address-line2">
+                                                            <input type="text" class="form-control" id="street-name" name="street_name" placeholder="ex: Washington St" value="{{ $ad->street_name ?? '' }}" required>
                                                             <div class="invalid-feedback">Please enter a valid street name.</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="street-type" class="form-label">Street Type *</label>
-                                                            <select class="form-control" id="street-type" name="street_type" required>
-                                                                <option value="" disabled selected>Select a Street Type</option>
-                                                                @foreach (\App\Constants::STREET_TYPES as $item)
-                                                                    <option value="{{ $item }}" {{ (@$ad->street_type != $item) ?: 'selected' }} >{{ $item }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            <div class="invalid-feedback">Please enter a valid street type.</div>
+                                                            <label for="street-type" class="form-label">Street Type</label>
+                                                            <input type="text" class="form-control" id="street-type" name="street_type" value="{{ $ad->street_type ?? '' }}" placeholder="ex: Avenue">
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
@@ -127,15 +126,26 @@
     let map, marker, autocomplete;
 
     function initMap() {
+        // Get latitude and longitude from input fields
+        let lat = parseFloat($('#latitude').val());
+        let lng = parseFloat($('#longitude').val());
+
+        // Check if coordinates are valid, otherwise use a default location
+        if (isNaN(lat) || isNaN(lng)) {
+            lat = 41.5801; // Default: Rhode Island
+            lng = -71.4774;
+        }
+
         // Initialize the map
         map = new google.maps.Map(document.getElementById('map'), {
-            center: { lat: 41.5801, lng:  -71.4774 }, // Default center (San Francisco)
+            center: { lat: lat, lng: lng },
             zoom: 13
         });
 
         // Initialize a marker
         marker = new google.maps.Marker({
             map: map,
+            position: { lat: lat, lng: lng },
             draggable: true
         });
 
@@ -152,10 +162,14 @@
             const place = autocomplete.getPlace();
 
             if (place.geometry) {
-                // Update map
+                // Update map and marker
                 map.setCenter(place.geometry.location);
                 map.setZoom(15);
                 marker.setPosition(place.geometry.location);
+
+                // Update lat/lng fields
+                $('#latitude').val(place.geometry.location.lat());
+                $('#longitude').val(place.geometry.location.lng());
             }
 
             updateAddressFields(place.address_components);
@@ -164,6 +178,10 @@
         // Add event listener to marker for manual drag
         google.maps.event.addListener(marker, 'dragend', function () {
             const position = marker.getPosition();
+
+            // Update lat/lng fields
+            $('#latitude').val(position.lat());
+            $('#longitude').val(position.lng());
 
             // Geocode the dragged position
             const geocoder = new google.maps.Geocoder();
@@ -182,6 +200,10 @@
             marker.setPosition(event.latLng);
             map.panTo(event.latLng);
 
+            // Update lat/lng fields
+            $('#latitude').val(event.latLng.lat());
+            $('#longitude').val(event.latLng.lng());
+
             const geocoder = new google.maps.Geocoder();
             geocoder.geocode({ location: event.latLng }, function (results, status) {
                 if (status === 'OK' && results[0]) {
@@ -192,30 +214,49 @@
         });
     }
 
+
     // Update address fields
-    function updateAddressFields(components) {        
+    function updateAddressFields(components) {
+        console.log('callledd');
+        
         const getAddressComponent = (type) => {
             const component = components.find(c => c.types.includes(type));
             return component ? component.long_name : '';
         };
 
+        // Extract street name and street type separately
+        const fullRoute = getAddressComponent('route'); // e.g., "Amphitheatre Parkway"
+        let streetName = fullRoute;
+        let streetType = '';
+
+        if (fullRoute) {
+            const words = fullRoute.split(" ");
+            if (words.length > 1) {
+                streetType = words.pop(); // Last word (e.g., "Parkway")
+                streetName = words.join(" "); // Remaining words (e.g., "Amphitheatre")
+            }
+        }
+
         // Populate fields
         $('#street-number').val(getAddressComponent('street_number'));
-        $('#street-name').val(getAddressComponent('route'));
+        $('#street-name').val(streetName); // Only the name
+        $('#street-type').val(streetType); // Street type (new field)
         $('#neighborhood').val(getAddressComponent('neighborhood'));
         $('#zip').val(getAddressComponent('postal_code'));
+
         const cityName = getAddressComponent('locality');
         const stateName = getAddressComponent('administrative_area_level_1');
-        
-        if(cityName) {
-            $('#city-select option').each(function () {                
+
+        if (cityName) {
+            $('#city-select option').each(function () {
                 if ($(this).text().trim().toLowerCase() === cityName.trim().toLowerCase()) {
                     $(this).prop('selected', true); // Select the option
                     return false; // Break the loop
                 }
             });
         }
-        if(stateName) {
+
+        if (stateName) {
             $('#state-select option').each(function () {
                 if ($(this).text().trim().toLowerCase() === stateName.trim().toLowerCase()) {
                     $(this).prop('selected', true); // Select the option
@@ -224,6 +265,19 @@
             });
         }
     }
+
+    document.getElementById('street-full').addEventListener('change', function () {
+        const fullStreet = this.value.trim();
+        const words = fullStreet.split(' ');
+
+        if (words.length > 1) {
+            document.getElementById('street-name').value = words.slice(0, -1).join(' '); // Everything except last word
+            document.getElementById('street-type').value = words[words.length - 1]; // Last word as street type
+        } else {
+            document.getElementById('street-name').value = fullStreet;
+            document.getElementById('street-type').value = ''; // No street type found
+        }
+    });
 
     // Initialize the autocomplete on window load
     $(document).on('ready', function () {
