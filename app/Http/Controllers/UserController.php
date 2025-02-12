@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Intervention\Image\Facades\Image;
 use Yajra\Datatables\Datatables;
+use Illuminate\Support\Facades\Log;
+
 
 use willvincent\Rateable\Rating;
 
