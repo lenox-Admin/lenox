@@ -49,11 +49,11 @@ class PagesController extends Controller
             Log::info("Started");
 
             $response = Mail::send('emails.reply_by_email', ['data' => $request->all()], function ($m) {
-                // $m->from(get_option('email_address'), get_option('site_name'));
+                $m->from(get_option('email_address'), get_option('site_name'));
                 $m->to('karan.jadav@growexx.com')->subject('Testing');
             });
             Log::info($response);
-        }catch (\Exception $e){
+        }catch (\Exception $e)  {
             Log::error($e);
             dd($e);
         }
