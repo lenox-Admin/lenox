@@ -64,42 +64,45 @@
         </div>
     </main>
 
-    <!-- Modal -->
-    <div class="modal fade" id="openHouseModal" tabindex="-1" role="dialog" aria-labelledby="openHouseModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="openHouseModalLabel">Add Open House</h4>
-                </div>
-                <div class="modal-body">
-                    <form id="openHouseModalForm">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="form-group">
-                                    <label for="openhouse_date">Date:</label>
-                                    <input type="text" class="form-control" id="openhouse_date" name="openhouse_date" autocomplete="off">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <label>Start Time</label>
-                                    <input type="time" class="form-control" value="09:00" name="openhouse_time" id="openhouse_time">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <label>Finish Time</label>
-                                    <input type="time" class="form-control" value="18:00" name="openhouse_finish" id="openhouse_finish">
-                                </div>
+<!-- Modal -->
+<div class="modal fade" id="openHouseModal" tabindex="-1" role="dialog" aria-labelledby="openHouseModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="openHouseModalLabel">Add Open House</h4>
+            </div>
+            <div class="modal-body">
+                <form id="openHouseModalForm">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="openhouse_date">Date:</label>
+                                <input type="text" class="form-control" id="openhouse_date" name="openhouse_date" autocomplete="off">
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">Submit</button>
-                    </form>
-                </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Start Time</label>
+                                <input type="time" class="form-control" value="09:00" name="openhouse_time" id="openhouse_time">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Finish Time</label>
+                                <input type="time" class="form-control" value="18:00" name="openhouse_finish" id="openhouse_finish">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
             </div>
         </div>
     </div>
+</div>
+
+@include('components.dashboard.share-property-modal')
+
 @endsection
 
 @section('page-js')
@@ -111,6 +114,8 @@
     <script src="https://cdn.datatables.net/1.10.8/js/jquery.dataTables.min.js" defer="defer"></script>
     <script src="https://cdn.datatables.net/1.10.8/js/dataTables.bootstrap.min.js" defer="defer"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+    <script src="{{ asset('assets/js/share-property.js') }}"></script>
 
     <script>
         // var $j = jQuery.noConflict();

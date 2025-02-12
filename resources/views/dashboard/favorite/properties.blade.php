@@ -68,7 +68,7 @@
 
                                             <!-- Share Icon with Dropdown -->
                                             <div class="btn-group share-dropdown">
-                                                <button type="button" class="btn btn-link dropdown-toggle" data-toggle="modal" data-target="#shareModal" aria-haspopup="true" aria-expanded="false" id="{{ $ad->id }}">
+                                                <button type="button" class="btn btn-link dropdown-toggle share-button" data-toggle="modal" data-target="#shareModal" aria-haspopup="true" aria-expanded="false" id="{{ $ad->id }}">
                                                     <i class="glyphicon glyphicon-share"></i>
                                                 </button>
                                             </div>
@@ -108,46 +108,7 @@
     </div>
 </main>
 
-<!-- Modal -->
-<div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title" id="shareModalLabel">SHARE THIS LISTING</h4>
-            </div>
-            <div class="modal-body">
-                <form id="shareForm">
-                    @csrf
-                    <input type="hidden" id="adId" name="adId">
-                    <div class="form-group">
-                        <label for="email">Email address*</label>
-                        <input type="text" class="form-control" id="email" name="email" placeholder="Enter email" required>
-                        <small id="emailHelp" class="form-text text-muted">Note: to send this property to multiple individuals, insert a semi-colon between each recipient's email address.</small>
-                    </div>
-                    <div class="form-group">
-                        <label for="description">Description</label>
-                        <textarea class="form-control" id="description" name="description" rows="3" placeholder="Enter description" required></textarea>
-                    </div>
-                    <div class="checkbox">
-                        <label>
-                            <input type="checkbox" id="send_me_copy" name="send_me_copy">
-                            Send me copy
-                        </label>
-                    </div>
-                    <p class="p-warning">Lenox Properties has taken a strong stance against the practice of sending unsolicited commercial emails, also known as "spam". Please send these emails only to people you know who would be interested in this property. If someone asks you not to send these emails to them, please comply.</p>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <!-- Loader -->
-                    <div id="loader" class="loader" style="display: none;"></div>
-
-                    <!-- Message Box -->
-                    <div id="messageBox" class="alert" style="display: none;"></div>
-
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+@include('components.dashboard.share-property-modal')
 @endsection
 
 @section('page-js')
@@ -195,101 +156,6 @@
 </script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
-<script>
-    $(document).ready(function() {
-        var shareButtons = $('.share-dropdown button');
-        var adIdInput = $('#adId');
-        var loader = $('#loader');
-        var messageBox = $('#messageBox');
-        var formElements = $('#shareForm :input');
-
-        shareButtons.on('click', function() {
-            adIdInput.val($(this).attr('id'));
-        });
-
-        $.validator.addMethod("multipleMails", function(value, element) {
-            if (this.optional(element)) {
-                return true;
-            }
-            var emails = value.split(';');
-            var valid = true;
-            for (var i = 0; i < emails.length; i++) {
-                value = emails[i].trim();
-                valid = valid && $.validator.methods.email.call(this, value, element);
-            }
-            return valid;
-        }, "Please enter valid email addresses separated by semicolons");
-
-        $("#shareForm").validate({
-            rules: {
-                email: {
-                    required: true,
-                    multipleMails: true
-                },
-                description: "required"
-            },
-            messages: {
-                email: {
-                    required: "Please enter at least one email address",
-                    multipleMails: "Please enter valid email addresses separated by semicolons"
-                },
-                description: "Please enter a description"
-            },
-            submitHandler: function(form) {
-                var formData = $(form).serialize();
-
-                // Show loader and disable form elements
-                loader.show();
-                formElements.prop('disabled', true);
-                messageBox.hide(); // Hide previous messages
-
-                $.ajax({
-                    url: "{{ url('/new-dashboard/favorite/share-property') }}",
-                    type: 'POST',
-                    data: formData,
-                    dataType: 'json',
-                    success: function(response) {
-                        loader.hide();
-                        formElements.prop('disabled', false);
-
-                        if (response.success) {
-                            messageBox
-                                .removeClass('alert-danger')
-                                .addClass('alert-success')
-                                .text('Property shared successfully!')
-                                .fadeIn();
-
-                            // Clear form fields
-                            $('#email').val('');
-                            $('#description').val('');
-                            $('#send_me_copy').prop('checked', false);
-
-                            setTimeout(function() {
-                                $('#shareModal').modal('hide');
-                                messageBox.hide();
-                            }, 2000); // Hide modal after 2 sec
-                        } else {
-                            messageBox
-                                .removeClass('alert-success')
-                                .addClass('alert-danger')
-                                .text('Error sharing property. Please try again.')
-                                .fadeIn();
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        loader.hide();
-                        formElements.prop('disabled', false);
-
-                        messageBox
-                            .removeClass('alert-success')
-                            .addClass('alert-danger')
-                            .text('An error occurred. Please try again.')
-                            .fadeIn();
-                    }
-                });
-            }
-        });
-    });
-</script>
+<script src="{{ asset('assets/js/share-property.js') }}"></script>
 
 @endsection

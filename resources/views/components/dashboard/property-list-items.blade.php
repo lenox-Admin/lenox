@@ -67,7 +67,11 @@
                         data-action-url="{{ route('new-dashboard.property.store-open-house', $ad->id) }}" >
                         <i class="fa fa-calendar-plus-o"></i> Add Open House </a>
                 </li>
-                <li><a href="#"><i class="fa fa-share"></i> Share</a></li>
+                <li class="share-dropdown">
+                    <a href="#" class="btn-link share-button" data-toggle="modal" data-target="#shareModal" id="{{ $ad->id }}">
+                        <i class="fa fa-share"></i> Share
+                    </a>
+                </li>
                 <li>
                     <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change Status</a>
                     <ul class="dropdown-menu submenu" data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>

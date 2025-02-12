@@ -188,38 +188,40 @@ class NewDashboardController extends Controller
             'send_me_copy' => 'sometimes|accepted',
         ]);
         $user = Auth::user();
-        $ad = $user->favourite_ads()
-            ->with('city', 'country', 'state')
-            ->where('ads.id', $validatedData['adId'])
-            ->orderBy('id', 'desc')
+        $ad = Ad::with('city', 'country', 'state')
+            ->where('id', $validatedData['adId'])
             ->first();
-
-        $emails = array_map('trim', explode(';', $validatedData['email']));
-
-        foreach ($emails as $email) {
-            if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if(!empty($ad)) {
+            $emails = array_map('trim', explode(';', $validatedData['email']));
+    
+            foreach ($emails as $email) {
+                if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    Mail::send('emails.share-property', [
+                        'ad' => $ad,
+                        'description' => $validatedData['description'],
+                        'user' => $user
+                    ], function ($message) use ($email, $ad) {
+                        $message->to($email)
+                            ->from(get_option('email_address'), get_option('site_name'))
+                            ->subject('Property Shared: ' . $ad->title);
+                    });
+                }
+            }
+    
+            if ($request->has('send_me_copy')) {
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
                     'description' => $validatedData['description'],
-                ], function ($message) use ($email, $ad) {
-                    $message->to($email)
+                    'user' => $user
+                ], function ($message) use ($request, $ad) {
+                    $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
                         ->subject('Property Shared: ' . $ad->title);
                 });
             }
+    
+            return response()->json(['success' => true]);
         }
-
-        if ($request->has('send_me_copy')) {
-            Mail::send('emails.share-property', [
-                'ad' => $ad,
-                'description' => $validatedData['description'],
-            ], function ($message) use ($request, $ad) {
-                $message->to(auth()->user()->email)
-                    ->from(get_option('email_address'), get_option('site_name'))
-                    ->subject('Property Shared: ' . $ad->title);
-            });
-        }
-
-        return response()->json(['success' => true]);
+        return response()->json(['success' => false]);
     }
 }
