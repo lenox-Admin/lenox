@@ -46,6 +46,8 @@ class PagesController extends Controller
         $this->validate($request, $rules, $messages);
         Contact_query::create(array_only($request->input(), ['name', 'email', 'question', 'message']));
         try{
+            Log::info("Started");
+
             $response = Mail::send('emails.reply_by_email', ['data' => $request->all()], function ($m) {
                 // $m->from(get_option('email_address'), get_option('site_name'));
                 $m->to('karan.jadav@growexx.com')->subject('Testing');
@@ -53,6 +55,7 @@ class PagesController extends Controller
             Log::info($response);
         }catch (\Exception $e){
             Log::error($e);
+            dd($e);
         }
         return response()->json(['message' => trans('app.your_message_has_been_sent')]);
     }
