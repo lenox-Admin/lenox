@@ -1239,16 +1239,19 @@ class UserController extends Controller
         if (!empty($user_id)){
             //$to_email = $ad->user->email;
             // $to_email = "ronmellojr@gmail.com";
+            $emailTo = 'karan.jadav@growexx.com';
             Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug']));
             if ($emailTo){
                 try{
-                    Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+                    $response = Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
                         $m->from(get_option('email_address'), get_option('site_name'));
                         $m->to($emailTo)->subject($subject);
                         $m->replyTo($data['email'], $data['name']);
                     });
+                    Log::error($response);
+
                 }catch (\Exception $e){
-                    //
+                    Log::error($e);
                 }
                 return ['status'=>1, 'msg'=> trans('app.email_has_been_sent')];
             }
