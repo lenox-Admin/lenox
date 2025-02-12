@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="contact-form-container">
-                    <h2>Enter your details</h2>
+                    <img src="{{ asset('assets/img/contactus-banner.png') }}" alt="Contactus Banner" class="w-100 banner-img">
                     <form id="submitForm" role="form" type="POST" action="{{ route('contact_us') }}">
                         <div class="form-group">
                             <label for="name">Name</label>

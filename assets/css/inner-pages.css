@@ -647,6 +647,11 @@ section.about-section4 .list-info p {
     margin-bottom: 30px;
 }
 
+.contact-form-container img.banner-img {
+    margin: -40px -40px 40px;
+    width: calc(100% + 80px);
+}
+
 .form-group {
     margin-bottom: 30px;
 }
