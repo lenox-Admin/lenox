@@ -1,4 +1,3 @@
-{{-- {{ dd() }} --}}
 <section class="contact-form-section">
     <div class="container">
         <div class="row">
@@ -7,7 +6,7 @@
                     <img src="{{ asset('assets/img/contactus-banner.png') }}" alt="Contactus Banner" class="w-100 banner-img">
                     <form id="submitForm" role="form" type="POST" action="{{ route('contact_us') }}">
                         <div class="form-group">
-                            <label for="name">Name</label>
+                            <label for="name">Name*</label>
                             <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name">
                             <div class="invalid-feedback"></div>
                         </div>
@@ -22,8 +21,8 @@
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-group">
-                            <label for="email">Message</label>
-                            <textarea placeholder="Writer message" class="form-control" name="message" rows="3"></textarea>
+                            <label for="email">Message<span>*</span> </label>
+                            <textarea placeholder="Write message" class="form-control" name="message" rows="3"></textarea>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-group text-center">
