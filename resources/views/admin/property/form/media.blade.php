@@ -76,6 +76,16 @@
                                                         <div class="invalid-feedback">Please enter a valid url</div>
                                                     </div>
                                                 </div>
+                                                <div class="col-sm-12">
+                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Matterport</p>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="matterport">Matterport Key</label>
+                                                        <input type="text" class="form-control url-input" name="matterport" id="matterport" 
+                                                            placeholder="Ex: hku7BWZ4g8A" value="{{ $ad->matterport ?? null }}">
+                                                    </div>
+                                                </div>
                                                 @include('admin.property.include.buttons')
                                             </div>
                                         </div>

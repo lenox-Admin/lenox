@@ -30,7 +30,7 @@
                                 <img src="{{ captcha_src('flat') }}" alt="captcha">
                             </span>
                             <a href="javascript:;" id="reload" class="refresh-captcha"><i class="fa fa-refresh"></i></a>
-                            <input type="text" name="captcha" class="form-control mt-4" placeholder="Please Insert Captcha">
+                            <input type="text" name="captcha" class="form-control mt-4" placeholder="Enter the text from the image">
                                 <div class="invalid-feedback"></div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-save btn-block">Send Message</button>

@@ -292,6 +292,7 @@ class PropertyController extends Controller
                 $only = [
                     'property_video_url',
                     'neighborhood_video_url',
+                    'matterport'
                 ];
                 break;
 
