@@ -13,12 +13,9 @@
 <div class="col-md-6">
     <div class="form-group">
         <label for="year_built">Year Built</label>
-        <select class="form-control" name="year_built" id="year_built">
-            <option value="" selected disabled>Please select a year built</option>
-            @foreach ($yearDropDownArray as $year)
-                <option value="{{ $year }}" @if($ad->year_built == $year) selected @endif>{{ $year }}</option>
-            @endforeach
-        </select>
+        <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
+            placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
+        <div class="invalid-feedback">Please enter a valid year built.</div>
     </div>
 </div>
 <div class="col-md-6">

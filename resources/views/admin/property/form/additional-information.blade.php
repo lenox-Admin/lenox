@@ -16,9 +16,6 @@
                     <div class="container-fluid">
                         <div class="row">
                             @include('admin.property.include.sidebar')
-                            @php
-                                $yearDropDownArray = range(now()->year, now()->year - 55);
-                            @endphp
                             <!-- Main Content -->
                             <div class="col-md-10">
                                 <div class="custom-box">
@@ -42,28 +39,21 @@
                                                             <div class="invalid-feedback">Please enter taxes.</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
+                                                    <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="tax_year">Tax Year</label>
-                                                            <select class="form-control" name="tax_year" id="tax_year">
-                                                                <option value="" selected disabled>Please select a year</option>
-                                                                @foreach ($yearDropDownArray as $year)
-                                                                    <option value="{{ $year }}" @if($ad->tax_year == $year) selected @endif>{{ $year }}</option>
-                                                                @endforeach
-                                                            </select>
+                                                            <input type="number" class="form-control validate-year" min="0" maxlength="4" name="tax_year" id="tax_year" 
+                                                                placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
+                                                            <div class="invalid-feedback">Please enter a valid tax year.</div>
                                                         </div>
                                                     </div>
                                                     @if (@$ad->sale_type != 'land_sale')
-                                                        <div class="col-md-6">
+                                                        <div class="col-sm-6">
                                                             <div class="form-group">
                                                                 <label for="year_built">Year Built *</label>
-                                                                <select class="form-control" name="year_built" id="year_built" required>
-                                                                    <option value="" selected disabled>Please select a year built</option>
-                                                                    @foreach ($yearDropDownArray as $year)
-                                                                        <option value="{{ $year }}" @if($ad->year_built == $year) selected @endif>{{ $year }}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                                <div class="invalid-feedback">Please select enter year built.</div>
+                                                                <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
+                                                                    placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
+                                                                <div class="invalid-feedback">Please enter a valid year built.</div>
                                                             </div>
                                                         </div>
                                                     @endif

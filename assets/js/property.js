@@ -86,6 +86,27 @@ $(document).on('ready', function() {
                 $(this).next('.invalid-feedback').hide();
             }
         });
+
+        // Validate Year fields if needed
+        $(form).find('.validate-year').each(function() {
+            const year = $(this).val().trim();
+            const currentYear = new Date().getFullYear();
+            const yearPattern = /^(19|20)\d{2}$/; // Matches years from 1900-2099
+            
+            if(year || $(this).prop('required')) {
+                if (!yearPattern.test(year) || parseInt(year) > currentYear) {
+                    $(this).addClass('is-invalid');
+                    $(this).next('.invalid-feedback').show();
+                    valid = false;
+                } else {
+                    $(this).removeClass('is-invalid');
+                    $(this).next('.invalid-feedback').hide();
+                }
+            }else {
+                $(this).removeClass('is-invalid');
+                $(this).next('.invalid-feedback').hide();
+            }
+        });
     
         return valid;
     }
