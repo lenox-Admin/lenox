@@ -82,7 +82,7 @@
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
                                                         <label for="matterport">Matterport Key</label>
-                                                        <input type="text" class="form-control url-input" name="matterport" id="matterport" 
+                                                        <input type="text" class="form-control" name="matterport" id="matterport" 
                                                             placeholder="Ex: hku7BWZ4g8A" value="{{ $ad->matterport ?? null }}">
                                                     </div>
                                                 </div>
