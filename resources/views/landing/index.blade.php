@@ -21,142 +21,54 @@
     @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-
-    <script>
-        $("#searchTerms").autocomplete({
-            source: ["providence",
-                "cranston",
-                "central falls",
-                "newport",
-                "barrington",
-                "bristol",
-                "burrillville",
-                "charlestown",
-                "coventry",
-                "cumberland",
-                "east greenwich",
-                "east providence",
-                "attleboro",
-                "exeter",
-                "hopkinton",
-                "jamestown",
-                "johnston",
-                "lincoln",
-                "little compton",
-                "narragansett",
-                "north kingstown",
-                "pawtucket",
-                "north providence",
-                "north smithfield",
-                "portsmouth",
-                "Richmond",
-                "scituate",
-                "smithfield",
-                "south kingstown",
-                "tiverton",
-                "warren",
-                "warwick",
-                "west warwick",
-                "westerly",
-                "woonsocket",
-                "taunton",
-                "abington",
-                "webster",
-                "whitinsville",
-                "grafton",
-                "fall river",
-                "swansea",
-                "westport",
-                "dartmouth",
-                "new bedford",
-                "freetown",
-                "seekonk",
-                "Rehoboth",
-                "Raynham",
-                "lakeville",
-                "middleborough",
-                "norton",
-                "plainville",
-                "wrentham",
-                "foxboro",
-                "bridgewater",
-                "east bridgewater",
-                "west bridgewater",
-                "brockton",
-                "whitman",
-                "easton",
-                "hanson",
-                "halifax",
-                "oxford",
-                "southbridge",
-                "millbury",
-                "medfield",
-                "medway",
-                "millis",
-                "walpole",
-                "canton",
-                "stoughton",
-                "Randolph",
-                "holbrook",
-                "avon",
-                "Rockland",
-                "hanover",
-                "plympton",
-                "plymouth",
-                "carver",
-                "Rochester",
-                "fairhaven",
-                "marion",
-                "mattapoisett",
-                "norwood",
-                "bellingham",
-                "milford",
-                "hopedale",
-                "mendon",
-                "uxbridge",
-                "upton",
-                "hopkinton",
-                "holliston",
-                "dover",
-                "north attleboro",
-                "millville",
-                "blackstone",
-                "wakefield",
-                "quincy",
-                "braintree",
-                "boston",
-                "mansfield",
-                "cambridge",
-                "south boston",
-                "somerville",
-                "dorchester",
-                "brookline",
-                "jamaica plain",
-                "newton",
-                "chestnut hill",
-                "waltham",
-                "watertown",
-                "belmont",
-                "weymouth",
-                "needham",
-                "wellesley",
-                "dedham",
-                "somerset",
-                "salem",
-                "marblehead",
-                "beverly",
-                "swampscott",
-                "franklin",
-                "brimfield",
-                "middletown",
-                "lowell",
-                "south dartmouth",
-                "foster",
-                "gloucester",
-                "melrose"
-            ]
-        });
-    </script>
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&callback=initAutocomplete" async defer></script>
+    <script>
+        function initAutocomplete() {
+            var input = document.getElementById('searchTerms');
+            var autocomplete = new google.maps.places.Autocomplete(input);
+
+            autocomplete.addListener('place_changed', function() {
+                var place = autocomplete.getPlace();
+                
+                if (!place.geometry) {
+                    console.log("No details available for input: " + place.name);
+                    return;
+                }
+
+                // Get address components
+                var address_components = place.address_components;
+
+                // Loop through components and populate the hidden fields
+                address_components.forEach(function(component) {
+                    var types = component.types;
+                    if (types.includes("street_number")) {
+                        document.getElementById('street_number').value = component.long_name;
+                    }
+                    if (types.includes("route")) {
+                        document.getElementById('street_name').value = component.long_name;
+                    }
+                    if (types.includes("street_address")) {
+                        document.getElementById('street_type').value = component.long_name;
+                    }
+                    if (types.includes("locality")) {
+                        document.getElementById('city').value = component.long_name;
+                    }
+                    if (types.includes("administrative_area_level_1")) {
+                        document.getElementById('state').value = component.long_name;
+                    }
+                    if (types.includes("postal_code")) {
+                        document.getElementById('zipcode').value = component.long_name;
+                    }
+                });
+
+                // // Set hidden address field for full address
+                // document.getElementById('address_hidden').value = place.formatted_address;
+
+                // Submit the form
+                // document.getElementById('real-estate-form').submit();
+            });
+        }
+    </script>
 @endsection

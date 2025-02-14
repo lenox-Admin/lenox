@@ -9,7 +9,13 @@
         <div class="row">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <h2>Advertise all types of Real Estate for FREE!</h2>
-                <form class="form-inline" action="{{ route('listing') }}" method="get">
+                <form class="form-inline" action="{{ route('search.results') }}" method="get">
+                    <input type="hidden" name="street_number" id="street_number">
+                    <input type="hidden" name="street_name" id="street_name">
+                    <input type="hidden" name="street_type" id="street_type">
+                    <input type="hidden" name="city" id="city">
+                    <input type="hidden" name="state" id="state">
+                    <input type="hidden" name="zipcode" id="zipcode">
                     <div class="select-option">
                         <select class="form-control" name="category" id="main-category">
                             <option value="">For sale</option>
@@ -26,8 +32,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="searchTerms" class="form-control" name="q"
-                            value="{{ request('q') }}" placeholder="Address, City or Zip" />
+                        <input type="text" id="searchTerms" name="searchTerms" class="form-control" placeholder="Address, City or Zip" />
                         <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon" />
                     </div>
                 </form>

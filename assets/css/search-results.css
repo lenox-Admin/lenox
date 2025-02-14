@@ -1,0 +1,844 @@
+/*Custom dropdown*/
+
+.w-100{
+    width: 100%;
+}
+.search-filter{
+    padding: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+ /* Wrapper to keep dropdowns in one line */
+ .dropdown-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.filter-container{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Dropdown Container */
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Button */
+.custom-dropdown-toggle {
+    color: #2A4089;
+    padding: 11px 12px;
+    height: 46px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    gap: 12px;
+}
+
+.custom-dropdown-toggle:hover,
+.custom-dropdown.open .custom-dropdown-toggle {
+    border-color: #2A4089;
+}
+
+/* Dropdown Menu */
+.custom-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    min-width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    margin-top: 8px;
+    z-index: 9999;
+}
+
+/* Show dropdown with fade effect */
+.custom-dropdown.open .custom-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Input fields */
+.dropdown-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Dropdown Items */
+.dropdown-item {
+    padding: 8px;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-align: center;
+    border-radius: 4px;
+    background: #f8f9fa;
+}
+
+.dropdown-item:hover {
+    background: #007bff;
+    color: white;
+}
+
+/* Outline Caret Icon */
+.custom-caret {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-left: 1.5px solid #2A4089;
+    border-bottom: 1.5px solid #2A4089;
+    transform: rotate(-45deg);
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+    margin-top: -3px;
+}
+
+/* Rotate caret when open */
+.custom-dropdown.open .custom-caret {
+    transform: rotate(135deg);
+    margin-bottom: -10px;
+}
+
+.dropdown-title {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 700;
+    line-height: 24px;
+    margin-bottom: 20px;
+}
+.search-filter .blue-button{
+    padding: 6px 24px;
+    font-size: 16px;
+    text-align: center;
+    flex: 0 0 144px;
+}
+.Price-dropdown{
+    width: 384px;
+}
+.bed-bath{
+    width: 594px;
+}
+.property-type{
+    width: 260px;
+}
+.more-filter{
+    width: 528px;
+}
+.filtered{
+    width: 400px;
+}
+.form-control{
+    height: 46px;
+    padding: 11px 12px;
+}
+/* Container for radio buttons */
+.radio-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* Hide the default radio button */
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+/* Label as a clickable block */
+.radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    color: #2a4089;
+    transition: all 0.3s ease;
+    width: 87px;
+    text-align: center;
+    flex: 1 0 0;
+    flex-wrap: wrap;
+    overflow-x: unset !important;
+}
+
+/* Change background when selected */
+.radio-group input[type="radio"]:checked + .radio-label {
+    background: #2a4089;
+    color: white;
+    border-color: #0DB3C5;
+}
+
+/* Hover effect */
+.radio-label:hover {
+    background: rgba(42, 64, 137, 0.1);
+}
+
+/* Container for checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Hide the default checkbox */
+.checkbox-group input[type="checkbox"] {
+    display: none;
+}
+
+/* Label as a clickable block */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+/* Checkbox Custom Square */
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid #1C3880;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Icon Placeholder (Can be replaced with actual icons) */
+.checkbox-icon {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Change styles when checkbox is checked */
+.cinput[type="checkbox"]:checked + .checkbox-label {
+    background: #d0f0f3;
+    border-color: #2A4089;
+}
+
+.checkbox-group input[type="checkbox"]:checked + .checkbox-label .checkbox-custom {
+    background: #1C3880;
+    border-color: #1C3880;
+}
+
+/* Checkmark inside the custom checkbox */
+.checkbox-group input[type="checkbox"]:checked + .checkbox-label .checkbox-custom::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+.flex-btn{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Search Box Container */
+.search-box {
+    position: relative;
+    width: 290px; /* Adjust width as needed */
+    float: left;
+    padding: 24px 0;
+}
+
+/* Search Input */
+.search-input {
+    width: 100%;
+    height: 46px;
+    padding: 10px 40px 10px 15px;
+    font-size: 16px;
+    font-weight: 400;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    outline: none;
+    text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Search Icon */
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    
+}
+.search-icon svg{
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    fill: #0DB3C5; /* Icon color */
+}
+.navbar-collapse{
+    float: right;
+}
+.navbar-default .search-box + .navbar-collapse .navbar-nav>li>a{
+    padding: 36px 14px;
+}
+.navbar-default .search-box + .navbar-collapse .navbar-right li>a{
+    padding: 10px 16px;
+}
+.filtered .radio-label{
+    width: 110px;
+}
+
+.bx-wrapper img {
+    width: 100% !important;
+    height: 190px !important;
+}
+
+.bx-wrapper {
+    margin-bottom: 0px !important;
+}
+
+@media screen and (max-width: 767px) {
+    .bx-wrapper img {
+        width: 300px !important;
+        height: 200px !important;
+    }
+}
+
+.bx-controls-direction {
+    display: none !important;
+}
+
+/*
+* Row with equal height columns
+* --------------------------------------------------
+*/
+.row-eq-height {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+[class*="col-"] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/*
+* Callout styles copied from Bootstrap's main docs.
+*/
+/* Common styles for all types */
+.bs-callout {
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 3px solid #eee;
+}
+
+.bs-callout h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.bs-callout p:last-child {
+    margin-bottom: 0;
+}
+
+.bs-callout code {
+    background-color: #fff;
+    border-radius: 3px;
+}
+
+/* Variations */
+.bs-callout-danger {
+    background-color: #fdf7f7;
+    border-color: #d9534f;
+}
+
+.bs-callout-danger h4 {
+    color: #d9534f;
+}
+
+.bs-callout-warning {
+    background-color: #fcf8f2;
+    border-color: #f0ad4e;
+}
+
+.bs-callout-warning h4 {
+    color: #f0ad4e;
+}
+
+.bs-callout-info {
+    background-color: #f4f8fa;
+    border-color: #5bc0de;
+}
+
+.bs-callout-info h4 {
+    color: #5bc0de;
+}
+
+.img-logo {
+    max-width: 100%;
+    height: 40px;
+}
+
+.top-bar {
+    width: 100%;
+}
+
+#map {
+    height: 130vh !important;
+}
+
+#pollSlider-button {
+    position: fixed;
+    width: 100px;
+    height: 50px;
+    right: 0px;
+    background: black;
+    top: 300px;
+    z-index: 9999;
+}
+
+.app {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+.sidebar {
+    flex-basis: 50%;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: auto;
+    padding: 10px;
+}
+
+.sidebar2 {
+    flex-basis: 100%;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: auto;
+    padding: 10px;
+}
+
+.map-area {
+    flex-basis: 50%;
+    background-size: cover;
+}
+
+.wrap {
+    display: flex;
+}
+
+.left {
+    flex-basis: 60%;
+
+    height: 100vh;
+    overflow: auto;
+    overflow-x: hidden;
+}
+
+.right {
+    flex-basis: 40%;
+}
+
+.checkbox-container {
+    width: 180px;
+    height: 150px;
+    overflow-y: scroll;
+}
+
+.search-container {
+    padding: 10px;
+}
+
+@media(min-width: 900px) {
+    .hide-from-desktop {
+        display: none;
+    }
+}
+
+@media(max-width: 800px) {
+    .hide-from-mobile {
+        display: none;
+    }
+}
+
+.title-header {
+    font-family: Roboto;
+    font-size: 20px;
+    font-weight: bold;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: #000000;
+}
+
+.primary-color {
+    background-color: #23326a !important;
+    width: 144px;
+    height: 42px;
+    font-family: Roboto;
+    font-size: 16px;
+    font-weight: bold;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: #ffffff;
+}
+
+.details {
+    font-family: Roboto;
+    font-size: 16px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.88;
+    letter-spacing: normal;
+    color: #000000;
+}
+
+.bottom-text {
+    text-align: center;
+    padding-top: 3px;
+    padding-top: 3px;
+    font-size: 10px;
+}
+
+#property-icon {
+    text-align: center;
+}
+
+.type_checkbox {
+    text-align: center;
+}
+
+.nopadding {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Point-zoom Container */
+.img-hover-zoom--point-zoom img {
+    transform-origin: 65% 75%;
+    transition: transform 1s, filter .5s ease-out;
+}
+
+/* The Transformation */
+.img-hover-zoom--point-zoom:hover img {
+    transform: scale(1.2);
+}
+
+.kNBbhi {
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.lcNNgu {
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: left;
+    color: #666666;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+}
+
+.top-left {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(6, 66, 136, 0.5);
+    color: white;
+    padding: 5px;
+}
+
+.form-control {
+    margin-bottom: 0;
+    padding: 0 30px 0 10px;
+    width: 100%;
+    height: 42px;
+    line-height: 42px;
+}
+
+label {
+    font-family: Hind, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 23px;
+    color: #5b5a5a;
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.bottom-text {
+    font-family: Hind, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 23px;
+    color: #5b5a5a;
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-solid {
+    border-radius: 60px;
+    width: 251px;
+    height: 68px;
+}
+
+.mkdf-btn.mkdf-btn-outline {
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid #25357F;
+}
+
+.mkdf-btn {
+    font-family: "Josefin Sans", sans-serif;
+    position: relative;
+    width: auto;
+    outline: 0;
+    font-size: 11px;
+    line-height: 2em;
+    letter-spacing: .15em;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-sizing: border-box;
+    margin: 0;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out;
+    -moz-transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out;
+    transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out;
+    padding: 11px 53px 7px;
+    cursor: pointer;
+}
+
+.mkdf-btn,
+.mkdf-btn.mkdf-btn-simple .mkdf-btn-text {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+button {
+    -webkit-appearance: button;
+    -webkit-writing-mode: horizontal-tb !important;
+    text-rendering: auto;
+    color: buttontext;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-transform: none;
+    text-indent: 0px;
+    text-shadow: none;
+    display: inline-block;
+    text-align: center;
+    align-items: flex-start;
+    cursor: default;
+    background-color: buttonface;
+    box-sizing: border-box;
+    margin: 0em;
+    font: 400 13.3333px Arial;
+    padding: 1px 6px;
+    border-width: 2px;
+    border-style: outset;
+    border-color: buttonface;
+    border-image: initial;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    display: block;
+    padding: 0 15px;
+    color: inherit;
+    line-height: inherit;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #444;
+    line-height: 28px;
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+    display: block;
+    padding-left: 8px;
+    padding-right: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select2-container--default .select2-selection--single {
+    display: block;
+    height: 42px;
+    line-height: 42px;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 1px solid #e1e1e1;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.select2-container .select2-selection--single {
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+    height: 28px;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.select2-container--default {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: auto;
+    margin: 0 0 14px;
+    border: 0;
+    border-radius: 0;
+    text-align: initial;
+    box-sizing: border-box;
+}
+
+.nopadding {
+    padding: 2px !important;
+    margin: 0 !important;
+}
+
+div.parent {
+    position: relative;
+    height: 98%;
+    width: 98%;
+    border: 1px solid #cccccc;
+}
+
+div.absolute {
+    position: absolute;
+    width: 100%;
+    bottom: 0px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1 10 23%;
+}
+
+.alignleft {
+    float: left;
+    padding-left: 5px;
+}
+
+.alignright {
+    float: right;
+    padding-right: 15px;
+}
+
+.js-click-store {
+    cursor: pointer;
+}
+.modern-save-indicator {
+    background: rgba(6, 66, 136, 0.4);
+    color: #fff;
+    font-size: 12px;
+    top: 0px;
+    padding: 4px;
+    position: absolute;
+    right: 0;
+    z-index: 999;
+}
+.modern-img-indicator {
+    background: rgba(6, 66, 136, 0.4);
+    color: #fff;
+    font-size: 12px;
+    margin-top: -30px;
+    padding: 4px;
+    position: absolute;
+    right: 0;
+}
+@media only screen and (max-width: 1439px) {
+    .search-box{
+        width: 190px;
+    }
+    .navbar-default .search-box + .navbar-collapse .navbar-nav>li>a{
+        padding: 36px 10px;
+    }
+    .navbar-default .search-box + .navbar-collapse .navbar-right li>a{
+        padding: 10px 16px;
+    }
+}
+@media only screen and (max-width: 1169px) {
+    .more-filter{
+        left: unset;
+        right: 0;
+    }
+}
+@media only screen and (max-width: 870px) {
+    .filter-container{
+        position: relative;
+    }
+    .custom-dropdown{
+        position: unset;
+    }
+    .custom-dropdown-menu{
+        width: 100%;
+        min-width: unset;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .dropdown-wrapper{
+        flex-direction: column-reverse;
+        align-items:center ;
+    }
+    .search-filter .blue-button{
+        flex: auto;
+    }
+}

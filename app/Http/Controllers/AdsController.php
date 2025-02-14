@@ -2163,6 +2163,7 @@ public function upload(Request $request) {
 	public function listing(Request $request) {
 	    $currentDate = date('Y-m-d');
 	    $ads = Ad::active ()
+			->with('city')
 	        ->where([
                 ['start_date', '<=', "$currentDate"],
                 ['end_date','>=', "$currentDate"]
@@ -2197,10 +2198,16 @@ public function upload(Request $request) {
 			$ads = $ads->whereAddress ( $request->street_name )->orWhere('street_num', 'LIKE', $request->street_name);
 		}
 		if ($request->state) {
-			$ads = $ads->whereStateId ( $request->state );
+			// $ads = $ads->whereStateId ( $request->state );
+			// $ads = $ads->whereHas('state', function ($query) use ($request) {
+			// 	$query->where('state_name', $request->city);
+			// });
 		}
 		if ($request->city) {
-			$ads = $ads->whereIn('new_city', $request->city);
+			// $ads = $ads->whereIn('new_city', $request->city);
+			$ads = $ads->whereHas('city', function ($query) use ($request) {
+				$query->where('city_name','LIKE', "%$request->city%");
+			});
 		}
 		if ($request->beds) {
 			$ads = $ads->where ( 'beds', '>=', $request->beds );
@@ -2219,6 +2226,9 @@ public function upload(Request $request) {
 		}
 		if ($request->max_sqft) {
 			$ads = $ads->where ( 'square_unit_space', '<=', $request->max_sqft );
+		}
+		if ($request->zipcode) {
+			$ads = $ads->where('zipcode', $request->zipcode );
 		}
 		
 		if ( $request->category == 'residential_rental' ) {

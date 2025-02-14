@@ -85,6 +85,7 @@ Route::get('blog/author/{id}', ['as' => 'author_blog_posts', 'uses'=>'PostContro
 
 Route::get('new-listing', ['as' => 'new-listing', 'uses'=>"AdsController@newListing"]);
 Route::get('real-estate-properties', ['as' => 'listing', 'uses'=>'AdsController@listing']);
+Route::get('search-results', ['as' => 'search.results', 'uses'=>'SearchController@index']);
 Route::get('residential-rentals', ['as' => 'resrentallisting', 'uses'=>'AdsController@resRentalListing']);
 Route::get('residential-sales', ['as' => 'ressalelisting', 'uses'=>'AdsController@resSaleListing']);
 Route::get('commercial-rentals', ['as' => 'commrentallisting', 'uses'=>'AdsController@commRentalListing']);
