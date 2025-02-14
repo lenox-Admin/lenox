@@ -5,12 +5,21 @@
 <div class="main-content">
     <div class="row">
         <div class="col-md-12 col-xs-12 owner-welcome-container">
-            <div class="signup-welcome-text text-center">
-                <span class="profile-icon-full">
-                    <img src="{{ $user->getWelcomeImg() }}" alt="Icon Profile">
-                </span>
-                <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span>
-                </p>
+            <div class="row align-center">
+                <div class="col-md-4 col-xs-12">
+                </div>
+                <div class="col-md-4 col-xs-12">
+                    <div class="signup-welcome-text text-center">
+                        <span class="profile-icon-full">
+                            <img src="{{ $user->getWelcomeImg() }}" alt="Icon Profile">
+                        </span>
+                        <p class="welcome-text">Welcome Back, <span class="text-blue">{{ $user->first_name }}!</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-12">
+                    <a style="float: right; margin: 70px 0 0;" href="{{ route('new-dashboard.property.create', 'address') }}" class="btn btn-primary light-blue-button">Add Property</a>
+                </div>
             </div>
             <div class="mt-4">
                 <h4>Account Summary</h4>

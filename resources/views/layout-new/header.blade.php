@@ -460,11 +460,12 @@
                             </span><i class="fa fa-angle-down" aria-hidden="true"></i>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a href="{{ route('logout') }}">
+                            <li>
+                                <a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
+                            </li> 
+                            <li><a class="text-red" href="{{ route('logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
                                 </a></li>
-                            <!-- <li><a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
-                            </li> -->
                         </ul>
                     </li>
                 </ul>

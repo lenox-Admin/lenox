@@ -59,12 +59,19 @@ ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li.open>.dropdown-menu, 
 }
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li {
     margin: 0;
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li:last-child {
+    border-bottom: 0;
 }
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a{
-    color: #DB4D44;
+    color: #666;
     background: none;
     padding: 16px;
     gap: 8px;
+}
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a.text-red {
+    color: #DB4D44;
 }
 ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon {
     width: 30px;
