@@ -583,11 +583,11 @@
 
     function openMarker() {
         markers.forEach(marker => {
-            console.log(marker);
+            // console.log(marker);
         });
     }
 </script>
-<script async src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&loading=async&callback=initMap"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&loading=async&callback=initMap"></script>
 
 
 @endsection
