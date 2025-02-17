@@ -96,4 +96,10 @@ class PagesController extends Controller
     public function appraisers(){
         return view('inner-pages.appraisers');
     }
+
+    public function alarms(){
+        $data = trans('inner-pages.home-improvements.alarm-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
 }

@@ -166,7 +166,6 @@ Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'Ad
 Route::get('windowlisting', ['as' => 'window-listing', 'uses'=>'AdsController@windowlisting']);
 
 //Route::get('home-inspection-companies', ['as' => 'home-inspection-companies', 'uses'=>'AdsController@inspectors']);
-Route::get('/home-inspection-companies', 'PagesController@inspectors');
 Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
 //Route::get('insurance-agent', ['as' => 'insurance-agent', 'uses'=>'AdsController@agents']);
 Route::get('/insurance-agent', 'PagesController@insuranceAgent');
@@ -603,3 +602,5 @@ Route::get('open-house/rhode-island/{city}', 'AdsController@anotherMethod');
 
 Route::get('newsearch/{search}', ['as' => 'search', 'uses' => 'AdsController@newsearch']);
 
+Route::get('/home-inspection-companies', 'PagesController@inspectors');
+Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'PagesController@alarms']);
