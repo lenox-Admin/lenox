@@ -497,7 +497,7 @@
         const geocoder = new google.maps.Geocoder();
 
         ads.forEach(ad => {
-            const address = `${ad.street_num} ${ad.street_name} ${ad.city}, ${ad.state}`;
+            const address = `${ad.street_num} ${ad.street_name} ${ad.city?.city_name}, ${ad.state?.state_name}`;
             geocodeAddress(geocoder, map, ad, address);
         });
 
