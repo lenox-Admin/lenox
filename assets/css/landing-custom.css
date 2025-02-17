@@ -1201,18 +1201,21 @@ section.footer-banner-section img {
         line-height: 24px;
     }
 }
-
-@media only screen and (max-width: 1200px) {
-    #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a {
-        font-size: 18px;
+@media only screen and (max-width: 1270px) {
+    .has-searchbar .navbar-default{
+        height:auto;
     }
-
-    .property-slider .slick-track {
-        left: 80px;
+    .has-searchbar .navbar-header{
+        padding-bottom: 0;
     }
-}
-
-@media only screen and (max-width: 1024px) {
+    .has-searchbar .search-box{
+        padding: 0;
+        width: calc(100% + 15px);
+        margin: 0 -15px 10px;
+    }
+    .has-searchbar main{
+        margin-top: 130px;
+    }
     .navbar-default {
         z-index: 99999;
     }
@@ -1370,6 +1373,18 @@ section.footer-banner-section img {
     .mega-right {
         padding-bottom: 0;
     }
+}
+@media only screen and (max-width: 1200px) {
+    #footer .footer-dropdown-menu-box .navbar-custom .navbar-nav>li>a {
+        font-size: 18px;
+    }
+
+    .property-slider .slick-track {
+        left: 80px;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
 
     .landing-section2 .left {
         margin-bottom: 50px;
@@ -1466,6 +1481,10 @@ section.footer-banner-section img {
 
     .navbar-default {
         padding: 0 30px;
+    }
+
+    .has-searchbar .search-box{
+        width: calc(100% + 30px);
     }
 
     .navbar>.container .navbar-brand,
