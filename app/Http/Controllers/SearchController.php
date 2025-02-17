@@ -20,10 +20,19 @@ class SearchController extends Controller
                 ['end_date','>=', "$currentDate"]
 			]);
 	    
-		if ($request->q) {
+		if ($request->city) {
+			$ads = $ads->whereHas('city', function ($query) use ($request) {
+				$query->where('city_name','LIKE', "%$request->city%");
+			});
+		} else if ($request->searchTerms) {
 			$ads = $ads->where ( function ($ads) use ($request) {
-			    $ads->where ( 'new_city', 'LIKE', $request->q )->orWhere('zipcode', 'LIKE', $request->q)->orWhere ( 'street_num', 'LIKE', $request->q )->orWhere ( 'street_name', 'LIKE', $request->q )->orWhereIn( 'street_name', explode(' ', $request->q) );
-			} );
+                $ads->where('title','like', "%{$request->searchTerms}%")
+					->orWhere('description','like', "%{$request->searchTerms}%")
+                    ->orWhere('zipcode', 'LIKE', $request->searchTerms)
+                    ->orWhere ( 'street_num', 'LIKE', $request->searchTerms )
+                    ->orWhere ( 'street_name', 'LIKE', $request->searchTerms )
+                    ->orWhereIn( 'street_name', explode(' ', $request->searchTerms) );
+			});
 		}
 		if ($request->q_new){
             $ads = $ads->where(function($ads) use($request){
@@ -54,12 +63,7 @@ class SearchController extends Controller
 			// 	$query->where('state_name', $request->city);
 			// });
 		}
-		if ($request->city) {
-			// $ads = $ads->whereIn('new_city', $request->city);
-			$ads = $ads->whereHas('city', function ($query) use ($request) {
-				$query->where('city_name','LIKE', "%$request->city%");
-			});
-		}
+		
 		if ($request->beds) {
 			$ads = $ads->where ( 'beds', '>=', $request->beds );
 		}
