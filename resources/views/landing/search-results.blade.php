@@ -405,6 +405,8 @@
 
 <script src="{{ asset('assets/js/jquery.bxslider.js') }}"></script>
 <script src="{{ asset('assets/js/jquery.backstretch.js') }}"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&loading=async&callback=initMap"></script>
+
 <script>
     function toggleDropdown(clickedElement) {
         let dropdown = clickedElement.closest(".custom-dropdown");
@@ -458,6 +460,9 @@
     });
 </script>
 <script>
+    window.onload = function() {
+        initMap();
+    };
     $(document).ready(function () {
         // Initialize bxSlider
         $('.bxslider').show().bxSlider({
@@ -476,9 +481,6 @@
             const formInput = $('#listingFilterForm').serialize();
             window.location.href = '{{ route('listing') }}?' + formInput + '&sortBy=' + $(this).val();
         });
-
-        // Google Maps Initialization
-        initMap();
     });
 
     // Load ads data
@@ -587,7 +589,6 @@
         });
     }
 </script>
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&loading=async&callback=initMap"></script>
 
 
 @endsection
