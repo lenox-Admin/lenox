@@ -57,8 +57,8 @@
             </div>
             @if (request()->routeIs('search.results'))
                 <div class="search-box">
-                    <input type="text" class="search-input" placeholder="Enter Search" value="{{ @request()->searchTerms }}">
-                    <a href="{{ request()->url() }}" class="search-icon">
+                    <input type="text" class="search-input" placeholder="Enter Search" id="searchTerms" value="{{ @request()->searchTerms }}">
+                    <a href="#" class="search-icon" onclick="applyAndSubmitFilter();">
                         <svg viewBox="0 0 24 24">
                             <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.73.73l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
                         </svg>
