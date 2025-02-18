@@ -84,11 +84,15 @@ main {
     padding: 24px 0;
 }
 
+.navbar-collapse {
+    float: right;
+}
+
 .navbar-brand {
     float: left;
     height: 50px;
     padding: 0;
-    margin-right: 40px;
+    margin-right: 20px;
 }
 
 .navbar-default .navbar-nav>li>a {
@@ -100,7 +104,7 @@ main {
     padding: 36px 24px;
 }
 
-.navbar-default .navbar-nav>li a:hover {
+.navbar-default .navbar-nav>li a:hover, .navbar-default .navbar-nav>li:hover>a.no-link {
     text-decoration: none;
 }
 
@@ -109,7 +113,7 @@ main {
     pointer-events: none;
 }
 
-.navbar-default .navbar-nav>li>a:hover:after {
+.navbar-default .navbar-nav>li>a:hover:after, .navbar-default .navbar-nav>li:hover>a.no-link:after {
     border-bottom: 2px solid #0DB3C5;
     content: "";
     position: absolute;
@@ -1088,9 +1092,35 @@ section.footer-banner-section img {
 }
 
 /* responsive css */
+@media only screen and (max-width: 1620px) {
+    .navbar-default .navbar-nav>li>a {
+        padding: 36px 18px;
+    }
+    .navbar-default .navbar-right li>a, 
+    .navbar-default .navbar-right li>a:hover {
+        padding: 10px 18px;
+    }
+}
+@media only screen and (max-width: 1520px) {
+    .navbar-default .navbar-nav>li>a {
+        padding: 36px 14px;
+    }
+    .navbar-default .navbar-right li>a, 
+    .navbar-default .navbar-right li>a:hover {
+        padding: 10px 14px;
+    }
+}
 @media only screen and (max-width: 1440px) {
     .navbar-brand {
         margin-right: 10px;
+    }
+
+    .navbar-default .navbar-nav>li>a {
+        padding: 36px 10px;
+    }
+    .navbar-default .navbar-right li>a, 
+    .navbar-default .navbar-right li>a:hover {
+        padding: 10px 16px;
     }
 
     .navbar-default .navbar-right li {
@@ -1158,7 +1188,7 @@ section.footer-banner-section img {
 
     .navbar-default .navbar-right li>a,
     .navbar-default .navbar-right li>a:hover {
-        padding: 10px 18px;
+        padding: 10px 16px;
     }
 
     .landing-banner h1 {
@@ -1253,6 +1283,10 @@ section.footer-banner-section img {
         margin-right: auto;
     }
 
+    .navbar-default .search-box + .navbar-collapse .navbar-nav>li>a {
+        padding: 15px 30px;
+    } 
+
     .navbar-default .navbar-collapse {
         display: none !important;
     }
@@ -1302,6 +1336,14 @@ section.footer-banner-section img {
         background: transparent;
         box-shadow: none;
         position: relative;
+    }
+
+    .navbar-default .navbar-nav>li>a:hover:after, 
+    .navbar-default .navbar-nav>li:hover>a.no-link:after {
+        border: 0;
+    }
+    .navbar-default .navbar-nav>li.dropdown>a:after {
+        content: "";
     }
 
     .navbar-default .navbar-nav>li.dropdown>a:after {
