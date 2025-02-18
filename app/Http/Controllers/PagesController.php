@@ -96,4 +96,146 @@ class PagesController extends Controller
     public function appraisers(){
         return view('inner-pages.appraisers');
     }
+
+    public function homeimprovement(){
+        return view('inner-pages.home-improvement');
+    }
+
+    public function alarms(){
+        $data = trans('inner-pages.home-improvements.alarm-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function appliances(){
+        $data = trans('inner-pages.home-improvements.appliance-repair');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function carpets(){
+        $data = trans('inner-pages.home-improvements.carpet-install-cleaning');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function driveways(){
+        $data = trans('inner-pages.home-improvements.driveway-paving-sealing');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function electricians(){
+        $data = trans('inner-pages.home-improvements.electrical-contractors');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function fences(){
+        $data = trans('inner-pages.home-improvements.fencing-companies');
+
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function garages(){
+        $data = trans('inner-pages.home-improvements.garage-door-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function contractors(){
+        $data = trans('inner-pages.home-improvements.general-contractors');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function gutters(){
+        $data = trans('inner-pages.home-improvements.gutter-install-cleaning');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function handymen(){
+        $data = trans('inner-pages.home-improvements.handyman');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function theaters(){
+        $data = trans('inner-pages.home-improvements.home-theater');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function hvac(){
+        $data = trans('inner-pages.home-improvements.hvac-specialists');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function landscaping(){
+        $data = trans('inner-pages.home-improvements.landscaping-tree-service');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function moving(){
+        $data = trans('inner-pages.home-improvements.moving-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function painting(){
+        $data = trans('inner-pages.home-improvements.painting-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function pest(){
+        $data = trans('inner-pages.home-improvements.pest-control');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function plumbing(){
+        $data = trans('inner-pages.home-improvements.plumbing-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function pool(){
+        $data = trans('inner-pages.home-improvements.pool-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function roofing(){
+        $data = trans('inner-pages.home-improvements.roofing-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function septic(){
+        $data = trans('inner-pages.home-improvements.septic-services');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    }
+
+    public function siding(){
+        $data = trans('inner-pages.home-improvements.siding-companies');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    } 
+    
+    public function tile(){
+        $data = trans('inner-pages.home-improvements.tile-contractors');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    } 
+
+    public function window(){
+        $data = trans('inner-pages.home-improvements.window-contractors');
+        
+        return view('inner-pages.home-improvements-inner', $data);
+    } 
 }
