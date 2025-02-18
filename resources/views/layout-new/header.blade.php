@@ -385,7 +385,13 @@
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle no-link" data-toggle="dropdown">Landlord/Tenant</a>
                         <ul class="dropdown-menu">
-                            <div class="mega-menu-content no-leftbar">
+                            <div class="mega-menu-content">
+                                <!-- Left Part -->
+                                <div class="mega-left">
+                                    <h4>Landlord and Tenant Information</h4>
+                                    <p>Educate yourself about the process. “If you are not willing to learn, no one can help you. If you are determined to learn, no one can stop you.”—Zig Ziglar</p>
+                                    <a class="blue-button" href="{{ url('') }}/login">List property</a>
+                                </div>
                                 <!-- Right Part -->
                                 <div class="mega-right">
                                     <div class="row">
@@ -470,11 +476,12 @@
                             </span><i class="fa fa-angle-down" aria-hidden="true"></i>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a href="{{ route('logout') }}">
+                            <li>
+                                <a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
+                            </li> 
+                            <li><a class="text-red" href="{{ route('logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
                                 </a></li>
-                            <!-- <li><a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
-                            </li> -->
                         </ul>
                     </li>
                 </ul>

@@ -91,7 +91,7 @@ $(document).on('ready', function() {
         $(form).find('.validate-year').each(function() {
             const year = $(this).val().trim();
             const currentYear = new Date().getFullYear();
-            const yearPattern = /^(19|20)\d{2}$/; // Matches years from 1900-2099
+            const yearPattern = /^(17|20)\d{2}$/; // Matches years from 1900-2099
             
             if(year || $(this).prop('required')) {
                 if (!yearPattern.test(year) || parseInt(year) > currentYear) {
