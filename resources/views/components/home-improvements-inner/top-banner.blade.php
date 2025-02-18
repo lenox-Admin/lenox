@@ -19,8 +19,7 @@
                 </form>
             </div>
             <div class="col-md-8 col-sm-12 col-xs-12">
-                <div><img class="w-100" src="{{ asset('assets/img/home-inspection-companies-banner.jpg') }}"
-                        alt="Real estate agent banner"></div>
+                <div>{!! $topbannerUrl !!}</div>
             </div>
         </div>
     </div>

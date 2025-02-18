@@ -712,7 +712,7 @@
                 <li><a href="{{ url('/page/fair-housing') }}">Fair Housing</a></li>
             </ul>
             <hr />
-            <a class="fair-housing-logo" href="{{ url('/page/fair-housing') }}" target="_blank" rel="noopener nofollow"><img src="{{ asset('assets/img/bottom-logo.png') }}" alt="Logo - Equal Housing Opportunity"></a><br>
+            <a class="fair-housing-logo" href="{{ url('https://www.hud.gov/program_offices/fair_housing_equal_opp') }}" target="_blank" rel="noopener nofollow"><img src="{{ asset('assets/img/bottom-logo.png') }}" alt="Logo - Equal Housing Opportunity"></a><br>
             <a href="{{ url('') }}/page/do-not-sell-my-personal-information" class="button">Do Not Sell My
                 Personal Information</a>
         </div>
