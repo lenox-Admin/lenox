@@ -67,7 +67,10 @@ class SearchService
 				$query->where('user_type', $request->user_type);
 			});
 		}
-
+        // to check whether its studio
+        if (isset($request->beds) && $request->beds == 0) {
+            $ads->where('beds', $request->beds);
+        }
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
