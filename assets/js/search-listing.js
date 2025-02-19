@@ -1,17 +1,6 @@
 window.onload = function() {
     async function initializeSliderAfterFilter() {
         await applyAndSubmitFilter(); // Wait for the filter to complete
-
-        $('.bxslider').show().bxSlider({
-            minSlides: 1,
-            maxSlides: 1,
-            slideWidth: 300,
-            slideMargin: 3,
-            adaptiveHeight: true,
-            responsive: true,
-            pager: false,
-            preloadImages: 'all'
-        });
     }
 
     initializeSliderAfterFilter(); // Call the async function
@@ -30,6 +19,19 @@ window.onload = function() {
 
     watchSearchBox();
 };
+
+function initBxSlider() {
+    $('.bxslider').show().bxSlider({
+        minSlides: 1,
+        maxSlides: 1,
+        slideWidth: 300,
+        slideMargin: 3,
+        adaptiveHeight: true,
+        responsive: true,
+        pager: false,
+        preloadImages: 'all'
+    });
+}
 
 async function applyAndSubmitFilter() {
     let form = $('#submitFilter');
@@ -54,68 +56,66 @@ async function applyAndSubmitFilter() {
             $('#searchResults').html(response.html);
             $('.custom-dropdown').removeClass('open');
             initMap();
+            initBxSlider();
+            // ✅ Scroll to the top smoothly after updating content
+            $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
         }
     } catch (error) {
         console.error("AJAX request failed:", error);
     }
 }
 
-// Handle price filter submission
-$(document).on('submit', '#priceFilter', function(e) {
-    e.preventDefault();
-    $("#minPrice").val($("input[name='minPrice']").val());
-    $("#maxPrice").val($("input[name='maxPrice']").val());
-    applyAndSubmitFilter();
-});
-
-// Handle property type checkboxes
-// $(document).on("change", ".property-type .cinput", function (e) {
-//     let selectedTypes = [];
-//     $(".property-type .cinput:checked").each(function () {
-//         selectedTypes.push($(this).attr("id"));
-//     });
-
-//     $("#submitFilter").find("input[name='propertyType[]']").remove();
-//     selectedTypes.forEach(function (type) {
-//         $("#submitFilter").append('<input type="hidden" name="propertyType[]" value="' + type + '">');
-//     });
-
-//     applyAndSubmitFilter();
-// });
-
-$(document).on("submit", "#bedsNBathFilter", function (e) {
+$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters", async function (e) {
     e.preventDefault();
 
-    let beds = $(".radio-group input[name='beds']:checked").val() || 0;
-    let baths = $(".radio-group input[name='attached_bath']:checked").val() || 0;
-
-    // Update hidden input values
-    $("#submitFilter input[name='beds']").val(beds);
-    $("#submitFilter input[name='attached_bath']").val(baths);
-
+    await cloneInputToSubmitFilterForm($(this));
     applyAndSubmitFilter();
 });
 
-// Handle "More Filters" Apply Button
-$(document).on("change", ".more-filter .blue-button", function () {
-    let keyword = $("#keyword").val();
-    let listingType = $(".more-filter input[name='radio']:checked").val();
-    let minSqFt = $(".more-filter input[placeholder='No Min']").eq(0).val();
-    let maxSqFt = $(".more-filter input[placeholder='No Max']").eq(0).val();
+async function cloneInputToSubmitFilterForm($sourceForm) {
+    let $targetForm = $("#submitFilter");
 
-    $("#submitFilter").find("input[name='keyword']").remove();
-    $("#submitFilter").find("input[name='listingType']").remove();
-    $("#submitFilter").find("input[name='minSqFt']").remove();
-    $("#submitFilter").find("input[name='maxSqFt']").remove();
+    // Loop through all unique input names in the source form
+    let processedNames = new Set(); 
 
-    if (keyword) $("#submitFilter").append('<input type="hidden" name="keyword" value="' + keyword + '">');
-    if (listingType) $("#submitFilter").append('<input type="hidden" name="listingType" value="' + listingType + '">');
-    if (minSqFt) $("#submitFilter").append('<input type="hidden" name="minSqFt" value="' + minSqFt + '">');
-    if (maxSqFt) $("#submitFilter").append('<input type="hidden" name="maxSqFt" value="' + maxSqFt + '">');
+    $sourceForm.find("input").each(function () {
+        let inputName = $(this).attr("name");
+        let inputType = $(this).attr("type");
+
+        if (processedNames.has(inputName)) return; // Avoid duplicates
+        processedNames.add(inputName);
+
+        let inputValue = "";
+
+        if (inputType === "radio" || inputType === "checkbox") {
+            // Get the checked value only
+            inputValue = $sourceForm.find(`input[name='${inputName}']:checked`).val() || "";
+        } else {
+            // Get normal input value
+            inputValue = $(this).val();
+        }
+
+        // Find or create hidden input in the target form
+        let $existingInput = $targetForm.find(`input[name='${inputName}']`);
+
+        if ($existingInput.length > 0) {
+            $existingInput.val(inputValue);
+        } else {
+            $targetForm.append(
+                $("<input>").attr({ type: "hidden", name: inputName }).val(inputValue)
+            );
+        }
+    });
+}
+
+// ✅ Update the hidden input field on pagination link click
+$(document).on('click', '#paginationLinks a', function (e) {
+    e.preventDefault();
+    let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
+    $('#page').val(page);
 
     applyAndSubmitFilter();
 });
-
 
 function initMap() {
     const map = new google.maps.Map(document.getElementById('map'), {
@@ -133,8 +133,6 @@ function initMap() {
         });
     }
     initAutocomplete();
-
-    // addHoverEffects();
 }
 
 function initAutocomplete() {

@@ -62,6 +62,12 @@ class SearchService
 			});
 		}
 
+        if ($request->user_type) {
+			$ads = $ads->whereHas('user', function ($query) use ($request) {
+				$query->where('user_type', $request->user_type);
+			});
+		}
+
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
@@ -75,6 +81,10 @@ class SearchService
             'max_price' => 'price',
             'min_sqft' => 'square_unit_space',
             'max_sqft' => 'square_unit_space',
+            'min_lotsize' => 'lot_size',
+            'max_lotsize' => 'lot_size',
+            'min_year_built' => 'year_built',
+            'max_year_built' => 'year_built',
             'zipcode' => 'zipcode',
         ];
 
@@ -90,10 +100,12 @@ class SearchService
                         case 'min_sqft':
                         case 'beds':
                         case 'attached_bath':
+                        case 'min_lotsize':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
                         case 'max_sqft':
+                        case 'max_lotsize':
                             $ads->where($dbField, '<=', $value);
                             break;
                         default:
@@ -103,6 +115,17 @@ class SearchService
             }
         }
 
+        if ($request->has('keyword') && isNotEmpty($request->keyword)) {
+            $keywords = explode(',', $request->keyword);
+            $keywords = array_map('trim', $keywords); // Remove extra spaces
+        
+            $ads->where(function ($query) use ($keywords) {
+                foreach ($keywords as $word) {
+                    $query->orWhere('description', 'LIKE', "%{$word}%");
+                }
+            });
+        }
+        
         // Optimized category-based ordering
         $categoryOrder = [
             'residential_rental',

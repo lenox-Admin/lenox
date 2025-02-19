@@ -9,8 +9,7 @@
                     @foreach ($ads as $ad)
                         <article class="card js-click-store border" style="width: 18rem;">
                             <div class="parent">
-                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}"
-                                    data-slug="{{ $ad->slug }}">
+                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}" data-slug="{{ $ad->slug }}">
                                     <span class="modern-save-indicator">
                                         <font color="#fff">
                                             @if (!$ad->is_my_favorite())
@@ -21,7 +20,7 @@
                                         </font>
                                     </span>
                                 </a>
-                                <a href="{{ route('single_ad', $ad->slug) }}">
+                                <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                     <ul class="bxslider" style="display:none">
                                         @if ($ad->media_img->count() != 0)
                                             @foreach ($ad->media_img->sortBy('image_order') as $img)
@@ -128,7 +127,7 @@
                         </article>
                     @endforeach
                     <div class="container">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12" id="paginationLinks">
                             {{ $ads->links() }}
                         </div>
                     </div>

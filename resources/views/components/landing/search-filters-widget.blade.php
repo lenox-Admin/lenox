@@ -56,12 +56,12 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="min-range">Minimum</label>
-                                <input type="number" class="form-control" name="minPrice">
+                                <input type="number" class="form-control" name="min_price">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
                                 <label for="max-range">Maximum</label>
-                                <input type="number" class="form-control" name="maxPrice">
+                                <input type="number" class="form-control" name="max_price">
                             </div>
                         </div>
                     </div>
@@ -84,38 +84,19 @@
 
                             <input type="radio" id="Studio+" name="beds" value="0">
                             <label for="Studio+" class="radio-label">Studio+</label>
-
-                            <input type="radio" id="1+" name="beds" value="1">
-                            <label for="1+" class="radio-label">1+</label>
-
-                            <input type="radio" id="2+" name="beds" value="2">
-                            <label for="2+" class="radio-label">2+</label>
-
-                            <input type="radio" id="3+" name="beds" value="3">
-                            <label for="3+" class="radio-label">3+</label>
-
-                            <input type="radio" id="4+" name="beds" value="4">
-                            <label for="4+" class="radio-label">4+</label>
+                            @foreach (range(1,4) as $item)    
+                                <input type="radio" id="beds-{{ $item }}" name="beds" value="{{ $item }}">
+                                <label for="beds-{{ $item }}" class="radio-label">{{ $item }}+</label>
+                            @endforeach
                         </div>
                         <label>Bathrooms</label>
                         <div class="radio-group">
                             <input type="radio" id="bath-Any" name="attached_bath" value="0">
                             <label for="bath-Any" class="radio-label">Any</label>
-
-                            <input type="radio" id="bath-1+" name="attached_bath" value="1">
-                            <label for="bath-1+" class="radio-label">1+</label>
-
-                            <input type="radio" id="bath-2+" name="attached_bath" value="2">
-                            <label for="bath-2+" class="radio-label">2+</label>
-
-                            <input type="radio" id="bath-3+" name="attached_bath" value="3">
-                            <label for="bath-3+" class="radio-label">3+</label>
-
-                            <input type="radio" id="bath-4+" name="attached_bath" value="4">
-                            <label for="bath-4+" class="radio-label">4+</label>
-
-                            <input type="radio" id="bath-5+" name="attached_bath" value="5">
-                            <label for="bath-5+" class="radio-label">5+</label>
+                            @foreach (range(1,5) as $item)    
+                                <input type="radio" id="baths-{{ $item }}" name="attached_bath" value="{{ $item }}">
+                                <label for="baths-{{ $item }}" class="radio-label">{{ $item }}+</label>
+                            @endforeach
                         </div>
                         <div class="text-right">
                             <button type="submit" class="blue-button">Apply</button>
@@ -168,23 +149,24 @@
                 </div>
             </div>
             <div class="custom-dropdown">
+                <form action="" id="moreFilters">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">More<span class="custom-caret"></span></div>
                 <div class="custom-dropdown-menu more-filter">
                     <h3 class="dropdown-title">More filters</h3>
                     <div class="form-group">
                         <label for="keyword">Keyword (Comma separated)</label>
-                        <input type="text" class="form-control" id="keyword" placeholder="Refine your search by entering keywords such as in-law, pool">
+                        <input type="text" class="form-control" id="keyword" name="keyword" placeholder="Refine your search by entering keywords such as in-law, pool">
                     </div>
                     <div class="form-group">
                         <label for="keyword">Listing type</label>
                         <div class="radio-group">
-                            <input type="radio" id="All" name="radio" value="All">
+                            <input type="radio" id="All" name="user_type" value="">
                             <label for="All" class="radio-label">All</label>
 
-                            <input type="radio" id="agent" name="radio" value="By Agent">
+                            <input type="radio" id="agent" name="user_type" value="landlord">
                             <label for="agent" class="radio-label">By Agent</label>
 
-                            <input type="radio" id="Owner" name="radio" value="By Owner">
+                            <input type="radio" id="Owner" name="user_type" value="agent">
                             <label for="Owner" class="radio-label">By Owner</label>
                         </div>
                     </div>
@@ -192,11 +174,11 @@
                         <div class="col-md-12"><label>Square feet</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <input type="text" class="form-control" placeholder="No Min">
+                                <input type="number" class="form-control" name="min_sqft" placeholder="No Min">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                                <input type="text" class="form-control" placeholder="No Max">
+                                <input type="number" class="form-control" name="max_sqft" placeholder="No Max">
                             </div>
                         </div>
                     </div>
@@ -204,25 +186,11 @@
                         <div class="col-md-12"><label>Lot size</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                            <select class="form-control" id="min-range">
-                                <option>No Min</option>
-                                    <option>1</option>
-                                    <option>2</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                </select>
+                                <input type="number" class="form-control" name="min_lotsize" placeholder="Min Lot Size">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                            <select class="form-control" id="min-range">
-                                <option>No Max</option>
-                                    <option>1</option>
-                                    <option>2</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                </select>
+                                <input type="number" class="form-control" name="max_lotsize" placeholder="Max Lot Size">
                             </div>
                         </div>
                     </div>
@@ -230,15 +198,18 @@
                         <div class="col-md-12"><label>Year built</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <input type="text" class="form-control" placeholder="No Min">
+                                <input type="number" class="form-control" name="min_year_built" placeholder="Min Year Built">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                                <input type="text" class="form-control" placeholder="No Max">
+                                <input type="number" class="form-control" name="max_year_built" placeholder="Min Year Built">
                             </div>
                         </div>
                     </div>
-                    <div class="flex-btn"><a href="#">Reset all filters</a> <a href="#" class="blue-button">Apply</a></div>
+                    <div class="flex-btn">
+                        <a href="{{ route('search.results') }}">Reset all filters</a>
+                        <button type="submit" class="blue-button">Apply</button>
+                    </div>
                 </div>
             </div>
         </div>
