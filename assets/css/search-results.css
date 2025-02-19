@@ -62,7 +62,7 @@
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     margin-top: 8px;
-    z-index: 9999;
+    z-index: 99;
 }
 
 /* Show dropdown with fade effect */
@@ -72,6 +72,45 @@
 }
 
 /* Input fields */
+
+/* Hide the up and down arrows in a number input */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
+
+#priceFilter input[type="number"] {
+    position: relative;
+    padding-left: 25px;
+}
+
+#priceFilter input[type="number"]:before {
+    content: "$";
+    display: inline-block;
+    font-size: 14px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: red;
+    height: 25px;
+    width: 25px;
+}
+
+#priceFilter span.price-sign {
+    position: absolute;
+    left: 25px;
+    top: 48px;
+    z-index: 9;
+}
+
 .dropdown-input {
     width: 100%;
     padding: 8px;
@@ -120,7 +159,7 @@
     margin: 0;
     font-weight: 700;
     line-height: 24px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 .search-filter .blue-button{
     padding: 6px 24px;
@@ -343,6 +382,11 @@
 [class*="col-"] {
     padding-top: 10px;
     padding-bottom: 10px;
+}
+
+.more-filter [class*="col-"] {
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 /*
@@ -601,6 +645,7 @@ label {
     color: #5b5a5a;
     overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
+    margin-bottom: 0;
 }
 
 .bottom-text {
@@ -793,7 +838,7 @@ div.absolute {
     padding: 4px;
     position: absolute;
     right: 0;
-    z-index: 999;
+    z-index: 9;
 }
 .modern-img-indicator {
     background: rgba(6, 66, 136, 0.4);
