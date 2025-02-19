@@ -1003,10 +1003,5 @@
     $(window).on("resize", applyEqualHeight);
 </script>
 
-<script>
-    
-
-</script>
-
 </body>
 </html>

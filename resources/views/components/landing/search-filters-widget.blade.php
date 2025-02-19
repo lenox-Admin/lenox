@@ -56,11 +56,13 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="min-range">Minimum</label>
+                                <span class="price-sign">$ </span>
                                 <input type="number" class="form-control" name="min_price">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
                                 <label for="max-range">Maximum</label>
+                                <span class="price-sign">$ </span>
                                 <input type="number" class="form-control" name="max_price">
                             </div>
                         </div>

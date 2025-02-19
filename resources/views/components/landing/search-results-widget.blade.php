@@ -9,7 +9,7 @@
                     @foreach ($ads as $ad)
                         <article class="card js-click-store border" style="width: 18rem;">
                             <div class="parent">
-                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}" data-slug="{{ $ad->slug }}">
+                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}" class="save_as_favorite" data-slug="{{ $ad->slug }}">
                                     <span class="modern-save-indicator">
                                         <font color="#fff">
                                             @if (!$ad->is_my_favorite())
