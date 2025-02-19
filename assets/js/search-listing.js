@@ -52,16 +52,13 @@ async function applyAndSubmitFilter() {
 
         if (response.success) {
             $('#searchResults').html(response.html);
+            $('.custom-dropdown').removeClass('open');
             initMap();
         }
     } catch (error) {
         console.error("AJAX request failed:", error);
     }
 }
-
-$(document).on('submit', '#priceFilter', function(e) {
-    e.preventDefault();
-});
 
 // Handle price filter submission
 $(document).on('submit', '#priceFilter', function(e) {
@@ -89,8 +86,8 @@ $(document).on('submit', '#priceFilter', function(e) {
 $(document).on("submit", "#bedsNBathFilter", function (e) {
     e.preventDefault();
 
-    let beds = $(".radio-group input[name='beds']:checked").val() || "Any";
-    let baths = $(".radio-group input[name='attached_bath']:checked").val() || "Any";
+    let beds = $(".radio-group input[name='beds']:checked").val() || 0;
+    let baths = $(".radio-group input[name='attached_bath']:checked").val() || 0;
 
     // Update hidden input values
     $("#submitFilter input[name='beds']").val(beds);

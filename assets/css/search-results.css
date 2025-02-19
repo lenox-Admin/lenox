@@ -863,3 +863,7 @@ div.absolute {
         flex: auto;
     }
 }
+
+#searchResults {
+    min-height: 400px;
+}

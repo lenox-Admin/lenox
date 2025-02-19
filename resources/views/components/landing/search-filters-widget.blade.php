@@ -79,43 +79,43 @@
                         <h3 class="dropdown-title">Bedrooms & Bathrooms</h3>
                         <label>Bedrooms</label>
                         <div class="radio-group">
-                            <input type="radio" id="Any" name="radio" value="Any">
-                            <label for="Any" class="radio-label" name="beds" value="0">Any</label>
+                            <input type="radio" id="Any" name="beds" value="0">
+                            <label for="Any" class="radio-label">Any</label>
 
-                            <input type="radio" id="Studio+" name="radio" value="Studio+">
-                            <label for="Studio+" class="radio-label" name="beds" value="0">Studio+</label>
+                            <input type="radio" id="Studio+" name="beds" value="0">
+                            <label for="Studio+" class="radio-label">Studio+</label>
 
-                            <input type="radio" id="1+" name="radio" value="1+">
-                            <label for="1+" class="radio-label" name="beds" value="1">1+</label>
+                            <input type="radio" id="1+" name="beds" value="1">
+                            <label for="1+" class="radio-label">1+</label>
 
-                            <input type="radio" id="2+" name="radio" value="2+">
-                            <label for="2+" class="radio-label" name="beds" value="2">2+</label>
+                            <input type="radio" id="2+" name="beds" value="2">
+                            <label for="2+" class="radio-label">2+</label>
 
-                            <input type="radio" id="3+" name="radio" value="3+">
-                            <label for="3+" class="radio-label" name="beds" value="3">3+</label>
+                            <input type="radio" id="3+" name="beds" value="3">
+                            <label for="3+" class="radio-label">3+</label>
 
-                            <input type="radio" id="4+" name="radio" value="4+">
-                            <label for="4+" class="radio-label" name="beds" value="4">4+</label>
+                            <input type="radio" id="4+" name="beds" value="4">
+                            <label for="4+" class="radio-label">4+</label>
                         </div>
                         <label>Bathrooms</label>
                         <div class="radio-group">
-                            <input type="radio" id="bath-Any" name="radio" value="Any">
-                            <label for="bath-Any" class="radio-label" name="attached_bath" value="0">Any</label>
+                            <input type="radio" id="bath-Any" name="attached_bath" value="0">
+                            <label for="bath-Any" class="radio-label">Any</label>
 
-                            <input type="radio" id="bath-1+" name="radio" value="1+">
-                            <label for="bath-1+" class="radio-label" name="attached_bath" value="1">1+</label>
+                            <input type="radio" id="bath-1+" name="attached_bath" value="1">
+                            <label for="bath-1+" class="radio-label">1+</label>
 
-                            <input type="radio" id="bath-2+" name="radio" value="2+">
-                            <label for="bath-2+" class="radio-label" name="attached_bath" value="2">2+</label>
+                            <input type="radio" id="bath-2+" name="attached_bath" value="2">
+                            <label for="bath-2+" class="radio-label">2+</label>
 
-                            <input type="radio" id="bath-3+" name="radio" value="3+">
-                            <label for="bath-3+" class="radio-label" name="attached_bath" value="3">3+</label>
+                            <input type="radio" id="bath-3+" name="attached_bath" value="3">
+                            <label for="bath-3+" class="radio-label">3+</label>
 
-                            <input type="radio" id="bath-4+" name="radio" value="4+">
-                            <label for="bath-4+" class="radio-label" name="attached_bath" value="4">4+</label>
+                            <input type="radio" id="bath-4+" name="attached_bath" value="4">
+                            <label for="bath-4+" class="radio-label">4+</label>
 
-                            <input type="radio" id="bath-5+" name="radio" value="5+">
-                            <label for="bath-5+" class="radio-label" name="attached_bath" value="5">5+</label>
+                            <input type="radio" id="bath-5+" name="attached_bath" value="5">
+                            <label for="bath-5+" class="radio-label">5+</label>
                         </div>
                         <div class="text-right">
                             <button type="submit" class="blue-button">Apply</button>
