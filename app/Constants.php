@@ -251,8 +251,8 @@ class Constants
 
     const PROPERTY_TYPE = [
         "Multi-Family" => [
-            "Apartment"  => "Apartment" ,
-            "Other"  => "Other" ,
+            "apartment"  => "Apartment" ,
+            "other"  => "Other" ,
             "Side/Side" => "Side/Side",
             "Up/Down" => "Up/Down",
         ],
@@ -261,34 +261,33 @@ class Constants
             "commercial"  => "Commercial",
         ],
         "Commercial_Rental" => [
-            "Commercial" => "Commercial",
-            "Flex"       => "Flex",
-            "Industrial" => "Industrial",
-            "Medical"    => "Medical",
-            "Office"     => "Office",
-            "Other"      => "Other",
-            "Restaurant" => "Restaurant",
-            "Retail"     => "Retail",
-            "Storefront" => "Storefront",
-            "Warehouse"  => "Warehouse",
+            "commercial" => "Commercial",
+            "flex"       => "Flex",
+            "industrial" => "Industrial",
+            "medical"    => "Medical",
+            "office"     => "Office",
+            "other"      => "Other",
+            "restaurant" => "Restaurant",
+            "retail"     => "Retail",
+            "storefront" => "Storefront",
+            "warehouse"  => "Warehouse",
         ],
         "Commercial_Sale" => [
-            "Office"       => "Office",
-            "Retail"       => "Retail",
-            "Multi-Family" => "Multi-Family",
-            "Industrial"   => "Industrial",
-            "Health"       => "Health",
-            "Hotel"        => "Hotel",
-            "Special"      => "Special",
-            "Mixed Use"    => "Mixed Use",
+            "office"       => "Office",
+            "retail"       => "Retail",
+            "multi-family" => "Multi-Family",
+            "industrial"   => "Industrial",
+            "health"       => "Health",
+            "hotel"        => "Hotel",
+            "special"      => "Special",
+            "mixed use"    => "Mixed Use",
         ],
         "Rental" => [
-            "Apartment"     => "Apartment",
-            "Condo"         => "Condo",
-            "Loft"          => "Loft",
-            "PMC"           => "PMC",
-            "Single-Family" => "Single-Family",
-            // "Townhouse"     => "Townhouse",
+            "apartment"     => "Apartment",
+            "condo"         => "Condo",
+            "loft"          => "Loft",
+            "single-family" => "Single-Family",
+            "townhouse"     => "Townhouse",
         ],
     ];
 
@@ -489,9 +488,5 @@ class Constants
         2 => 'Sold',
         3 => 'Disabled',
         4 => 'Draft'
-    ];
-
-    const SALE_TYPE_BY_CATEGORY = [
-        'residential_rental' => 'Rental'
     ];
 }

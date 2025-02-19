@@ -169,6 +169,9 @@ if (isset($ad->multi_rent10)) {
     $rent_array[] = $ad->multi_rent10;
 }
 ?>
+@php
+    $residentialTypes = ['apartment', 'condo', 'loft', 'single-family', 'multi-family', 'townhouse'];
+@endphp
 
 @if ($ad->property_video_url)
     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 nopadding">
@@ -268,7 +271,7 @@ if (isset($ad->multi_rent10)) {
 <div class="container">
     <h1>{{ $ad->title }}</h1>
 </div>
-@if ($ad->type == 'apartment' or $ad->type == 'condo' or $ad->type == 'single-family' or $ad->type == 'loft')
+@if(in_array($ad->type, $residentialTypes)) 
     <div class="container">
         <div class="row top-rectangle">
             <div class="row">
@@ -1190,7 +1193,8 @@ if (isset($ad->multi_rent10)) {
                     <div style="color:red";>
                         @if ($ad->openhouse_date > Carbon\Carbon::today())
                             Open House Date: {{ date('F jS, Y', strtotime($ad->openhouse_date)) }} @if ($ad->openhouse_time)
-                                from {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}
+                                from {{ formatTimeString($ad->openhouse_time) }} -
+                                {{ formatTimeString($ad->openhouse_finish) }}
                             @endif
                         @endif
                     </div>
@@ -1243,7 +1247,7 @@ if (isset($ad->multi_rent10)) {
                         </div>
                     </div>
                     <div align="center">
-                        @if ($ad->type == 'apartment' or $ad->type == 'condo' or $ad->type == 'single-family' or $ad->type == 'loft')
+                        @if(in_array($ad->type, $residentialTypes)) 
                             <h4>Residential Real Estate for Rent</h4>
                         @elseif(
                             $ad->type == 'office' or
@@ -1279,7 +1283,7 @@ if (isset($ad->multi_rent10)) {
                                 <p class="header">Property Details</p>
                             </div>
                             <div class="col-md-9 col-sm-12">
-                                @if ($ad->type == 'apartment' or $ad->type == 'condo' or $ad->type == 'single-family' or $ad->type == 'loft')
+                                @if(in_array($ad->type, $residentialTypes)) 
                                     @if ($ad->hfloors == '1')
                                         <div class="col-md-6 col-sm-12 col-xs-12 property-details"><img
                                                 src="https://realtyri.com/assets/img/hardwoods.png" />&nbsp;Hardwood
@@ -1324,13 +1328,15 @@ if (isset($ad->multi_rent10)) {
                                                                                 <div class="col-md-6 property-details">
                                                                                     <img
                                                                                         src="https://realtyri.com/assets/img/fan.png" />&nbsp;Ceiling
-                                                                                    Fan</div>
+                                                                                    Fan
+                                                                                </div>
                                                                                 @endif @if ($ad->gourmet == '1')
                                                                                     <div
                                                                                         class="col-md-6 property-details">
                                                                                         <img
                                                                                             src="https://realtyri.com/assets/img/gourmet.png" />&nbsp;Gourmet
-                                                                                        Kitchen</div>
+                                                                                        Kitchen
+                                                                                    </div>
                                                                                 @endif
                                                                                 <div class="col-md-6 property-details">
                                                                                     &nbsp;
@@ -2242,23 +2248,23 @@ if (isset($ad->multi_rent10)) {
                                                                                                     , Parquet
                                                                                                     @endif @if ($ad->particle)
                                                                                                         , Particle
-                                                                                                        @endif
-                                                                                                        @if ($ad->pine)
-                                                                                                            , Pine
-                                                                                                            @endif
-                                                                                                            @if ($ad->plywood)
-                                                                                                                ,
-                                                                                                                Plywood
-                                                                                                                @endif
-                                                                                                                @if ($ad->vinyl)
-                                                                                                                    ,
-                                                                                                                    Vinyl
-                                                                                                                    @endif
-                                                                                                                    @if ($ad->wall)
-                                                                                                                        ,
-                                                                                                                        Wall-to-Wall
-                                                                                                                        Carpeting
-                                                                                                                    @endif
+                                                                                                    @endif
+                                                                                                    @if ($ad->pine)
+                                                                                                        , Pine
+                                                                                                    @endif
+                                                                                                    @if ($ad->plywood)
+                                                                                                        ,
+                                                                                                        Plywood
+                                                                                                    @endif
+                                                                                                    @if ($ad->vinyl)
+                                                                                                        ,
+                                                                                                        Vinyl
+                                                                                                    @endif
+                                                                                                    @if ($ad->wall)
+                                                                                                        ,
+                                                                                                        Wall-to-Wall
+                                                                                                        Carpeting
+                                                                                                    @endif
                                                                         </p>
                                                                     </div>
                                                     </div>
@@ -4320,8 +4326,8 @@ if (isset($ad->multi_rent10)) {
                     <p class="header">{{ @$ad->user->name }}</p>
                     <p>
                         @if (@$ad->user->photo)
-                            <img src="{{ url('') }}/uploads/avatar/{{ $ad->user->photo }}"
-                                width="100%" height="100%" />
+                            <img src="{{ url('') }}/uploads/avatar/{{ $ad->user->photo }}" width="100%"
+                                height="100%" />
                         @else
                             <img src="{{ url('') }}/assets/img/default-new.png" width="100%"
                                 height="100%" />
@@ -4341,32 +4347,38 @@ if (isset($ad->multi_rent10)) {
                         <div class="col-md-12 col-sm-6 text-center mb-5">
                             @if (!empty($ad->user->twitter))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->twitter }}" target="_blank"><i class="fa fa-twitter fa-2x"></i></a>
+                                    <a href="{{ $ad->user->twitter }}" target="_blank"><i
+                                            class="fa fa-twitter fa-2x"></i></a>
                                 </div>
                             @endif
                             @if (!empty($ad->user->facebook))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->facebook }}" target="_blank"><i class="fa fa-facebook fa-2x"></i></a>
+                                    <a href="{{ $ad->user->facebook }}" target="_blank"><i
+                                            class="fa fa-facebook fa-2x"></i></a>
                                 </div>
                             @endif
                             @if (!empty($ad->user->instagram))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->instagram }}" target="_blank"><i class="fa fa-instagram fa-2x"></i></a>
+                                    <a href="{{ $ad->user->instagram }}" target="_blank"><i
+                                            class="fa fa-instagram fa-2x"></i></a>
                                 </div>
                             @endif
                             @if (!empty($ad->user->linkedin))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->linkedin }}" target="_blank"><i class="fa fa-linkedin fa-2x"></i></a>
+                                    <a href="{{ $ad->user->linkedin }}" target="_blank"><i
+                                            class="fa fa-linkedin fa-2x"></i></a>
                                 </div>
                             @endif
                             @if (!empty($ad->user->pintrest))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->pintrest }}" target="_blank"><i class="fa fa-pinterest fa-2x"></i></a>
+                                    <a href="{{ $ad->user->pintrest }}" target="_blank"><i
+                                            class="fa fa-pinterest fa-2x"></i></a>
                                 </div>
                             @endif
                             @if (!empty($ad->user->tiktok))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->tiktok }}" target="_blank"><i class="fa fa-tiktok fa-2x"></i></a>
+                                    <a href="{{ $ad->user->tiktok }}" target="_blank"><i
+                                            class="fa fa-tiktok fa-2x"></i></a>
                                 </div>
                             @endif
                         </div>

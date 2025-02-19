@@ -9,10 +9,6 @@
                 <input type="hidden" name="state" id="state" value="{{ @request()->state }}">
                 <input type="hidden" name="zipcode" id="zipcode" value="{{ @request()->zipcode }}">
                 <input type="hidden" name="page" id="page" value="1">
-                <input type="hidden" name="min_price" id="minPrice" value="">
-                <input type="hidden" name="max_price" id="maxPrice" value="">
-                <input type="hidden" name="beds" id="beds" value="0">
-                <input type="hidden" name="attached_bath" id="attached_bath" value="0">
             </form>
             <div class="custom-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For sale<span class="custom-caret"></span></div>

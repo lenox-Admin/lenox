@@ -3702,7 +3702,7 @@ public function upload(Request $request) {
 		
 		$title = $ad->title;
 		$ad_agent_id = $ad->user_id;
-		
+
 		return view ( $this->theme . 'single_ad', compact ( 'ad', 'title', 'red_flag' ) );
 	}
 

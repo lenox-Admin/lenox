@@ -30,8 +30,8 @@
                                                         <label for="num-of-bedrooms" class="form-label">Number of Bedrooms * </label>
                                                         <select class="form-control" id="num-of-bedrooms" name="beds" required>
                                                             <option value="" disabled selected>Select number of bedrooms</option>
-                                                            @foreach (range(1,10) as $item)
-                                                                <option value="{{ $item }}" @if(@$ad->beds == $item) selected @endif>{{ $item }}</option>
+                                                            @foreach (range(0,10) as $item)
+                                                                <option value="{{ $item }}" @if(@$ad->beds == $item) selected @endif>{{ ($loop->first) ? 'Studio' : $item  }}</option>
                                                             @endforeach
                                                         </select>
                                                         <div class="invalid-feedback">Please select number of bedrooms.</div>

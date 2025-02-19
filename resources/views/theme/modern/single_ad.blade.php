@@ -603,7 +603,11 @@ a.button-contact:hover{
 <link rel="stylesheet" href="{{ asset('assets/plugins/fotorama-4.6.4/fotorama.css') }}">
 @endsection @section('main')
 
-            @if($ad->type == "apartment" or $ad->type == "condo" or $ad->type == "loft" or $ad->type == "single-family" or $ad->type == "multi-family")
+            @php
+              $residentialTypes = ['apartment', 'condo', 'loft', 'single-family', 'multi-family', 'townhouse'];
+            @endphp
+
+            @if(in_array($ad->type, $residentialTypes))               
                 @include('theme.modern.template')
             @elseif ($ad->type == "pmc")
                 @include('theme.modern.template')
