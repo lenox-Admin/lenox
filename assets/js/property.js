@@ -33,8 +33,8 @@ $(document).on('ready', function() {
             });
         } else {
             $('html, body').animate({
-                scrollTop: $('.is-invalid').offset().top - 200 //#DIV_ID is an example. Use the id of your destination on the page
-            }, 'slow');
+                scrollTop: $('.is-invalid').offset().top - 500
+            }, 'fast');
             $(this).prop('disabled', false);
         }
     });
@@ -91,7 +91,7 @@ $(document).on('ready', function() {
         $(form).find('.validate-year').each(function() {
             const year = $(this).val().trim();
             const currentYear = new Date().getFullYear();
-            const yearPattern = /^(17|20)\d{2}$/; // Matches years from 1900-2099
+            const yearPattern = /^\d{4}$/; // Matches years from 1900-2099
             
             if(year || $(this).prop('required')) {
                 if (!yearPattern.test(year) || parseInt(year) > currentYear) {
