@@ -184,12 +184,17 @@
                 var end = $(this).data('end') || '18:00';
                 var actionUrl = $(this).data('actionUrl');
                 $('#openHouseModalForm').attr('action', actionUrl);                
-
                 // Set the values inside the modal
                 $('#openhouse_date').val(date);
                 $('#openhouse_time').val(start);
                 $('#openhouse_finish').val(end);
             });
+
+            $(document).on('shown.bs.modal', function () {
+                // Hide all open dropdowns
+                $('.btn-group.show').removeClass('show').find('.dropdown-menu').removeClass('show');
+            });
+
 
             // If you are using a submit handler
             $('#openHouseModalForm').submit(function(event) {
