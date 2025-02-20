@@ -50,10 +50,6 @@
                                                         <input type="number" class="form-control" id="below" name="below" value="{{ $ad->below ?? null }}" placeholder="Enter below grade Sq Footage">
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-12">
-                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Basement</p>
-                                                </div>
-                
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="basement_type" class="form-label">Basement Type * </label>
