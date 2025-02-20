@@ -1,5 +1,16 @@
 <div class="col-sm-6">
     <div class="form-group">
+        <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms</label>
+        <select class="form-control" id="num-of-half-bathrooms" name="half_bath">
+            <option value="" disabled selected>Select number of half bathrooms</option>
+            @foreach (range(0,10) as $item)
+                <option value="{{ $item }}" @if(@$ad->half_bath == $item && $item) selected @endif>{{ $item }}</option>
+            @endforeach
+        </select>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="form-group">
         <label for="square_unit_space">Overall Square Footage *</label>
         <input type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
             placeholder="Enter Overall Square Footage" value="{{ $ad->square_unit_space ?? null }}" required>
