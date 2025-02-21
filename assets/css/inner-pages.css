@@ -346,6 +346,10 @@
     background: rgb(13 179 197 / 10%);
 }
 
+.tabs-container {
+    margin-top: 100px;
+}
+
 .tabs {
     border-bottom: 0;
 }
@@ -373,7 +377,7 @@
 .tab-content .content {
     display: none;
     border: 0;
-    margin: 100px 0 50px;
+    margin: 70px 0 50px;
 }
 
 .tab-content .content.active {
@@ -773,6 +777,38 @@ textarea::placeholder {
     transition: all 0.4s ease 0s;
 }
 
+.innerpage .landing-banner form.form-inline {
+    background: rgba(2, 26, 71, 0.75);
+    border: 1px solid #00E8E5;
+    padding: 18px 15px;
+    border-radius: 8px;
+    display: flex;
+    width: 140%;
+    overflow: visible;
+    z-index: 999;
+    position: absolute;
+}
+.innerpage .landing-banner form.form-inline .form-group input.search-icon {
+    position: absolute;
+    top: 35%;
+    right: 5%;
+    left: inherit;
+    width: 30px;
+    height: 30px;
+}
+.innerpage .landing-banner form.form-inline .form-group .form-control {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #00C8D7;
+    height: 66px;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 500;
+    color: #000;
+    padding-right: 55px;
+    padding-left: 16px;
+}
+
 @media (max-width: 1200px) {
     .info-with-image-block {
         gap: 30px;
@@ -1076,6 +1112,16 @@ textarea::placeholder {
         font-size: 38px;
         line-height: 44px;
     }
+
+    .tabs-container {
+        margin-top: 50px;
+    }
+
+    .innerpage .landing-banner form.form-inline {
+        width: 100%;
+        position: relative;
+        margin: 0 0 25px;
+    }
 }
 
 @media only screen and (max-width: 767px) {
@@ -1223,6 +1269,10 @@ textarea::placeholder {
     .tabs {
         display: none;
         /* Hide tabs in mobile view */
+    }
+
+    .tabs-container {
+        margin-top: 100px;
     }
 
     .tab-content .content {

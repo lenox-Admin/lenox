@@ -11,7 +11,7 @@
             <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
                 <img src="{{ asset('/assets/img/sell_buy-prop/icon-pricing.svg') }}" alt="Icon">
                 <h3>Buyer agent fees are usually reasonable!</h3>
-                <p>Oftentimes the seller will pay a portion or all of the buyer's agent's commission, so it usually
+                <p>Oftentimes the seller will pay a portion or all of the buyer agent's commission, so it usually
                     won't cost you much if anything to hire a buyer's agent. A good buyer's agent can be an invaluable
                     resource and if they are good should be worth their fee.</p>
             </div>

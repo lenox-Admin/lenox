@@ -492,82 +492,103 @@ main {
 }
 
 .landing-banner form.form-inline {
-    background: rgba(2, 26, 71, 0.75);
-    border: 1px solid #00E8E5;
-    padding: 18px 15px;
-    border-radius: 8px;
+    border: 3px solid #00E8E5;
+    border-radius: 12px;
     display: flex;
-    width: 140%;
+    width: 100%;
     overflow: visible;
     z-index: 999;
     position: absolute;
+    margin-top: 50px;
 }
 
 .landing-banner form.form-inline .form-group {
     width: 100%;
     overflow: hidden;
+    margin-bottom: 0;
 }
 
 .landing-banner form.form-inline select.form-control {
     height: 66px;
     padding: 0;
-    background: #021A47;
-    color: #fff;
+    color: #2A4089;
     font-size: 20px;
     line-height: 30px;
-    border: 1px solid #00C8D7;
-    border-radius: 8px 0 0 8px;
+    font-weight: 700;
+    border: 0;
     padding: 18px 25px 18px 20px;
-    width: 250px;
+    width: 255px;
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     position: relative;
     cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+.landing-banner form.form-inline select:hover,
+.landing-banner form.form-inline select:focus {
+    outline: 0;
+    box-shadow: none;
 }
 
 .landing-banner form.form-inline .select-option {
     position: relative;
 }
 
+.landing-banner form.form-inline .select-option:before {
+    content: "";
+    border-left: 1px solid rgb(0 0 0 / 20%);
+    z-index: 99;
+    position: absolute;
+    width: 1px;
+    top: 50%;
+    left: 0;
+    height: 30px;
+    transform: translate(0, -50%);
+}
+
 .landing-banner form.form-inline .select-option::after {
     content: ' ';
     position: absolute;
-    top: 52%;
-    right: 12px;
+    top: 55%;
+    right: 16px;
     transform: translateY(-50%);
     display: block;
-    height: 6px;
-    width: 15px;
+    height: 16px;
+    width: 16px;
     z-index: 99;
     pointer-events: none;
     display: block;
-    background: url(../img/arrow-blue-small.svg) no-repeat;
+    background: url(../img/down-arrow-dark-blue.svg) no-repeat;
     background-size: contain;
 }
 
 .landing-banner form.form-inline .form-group .form-control {
     width: 100%;
-    border-radius: 0 8px 8px 0;
-    border: 1px solid #00C8D7;
-    border-left: 0;
     height: 66px;
     font-size: 20px;
     line-height: 30px;
     font-weight: 500;
     color: #000;
-    padding-right: 55px;
+    padding-left: 56px;
+    border: 0;
+    border-radius: 8px 0 0 8px;
+    position: relative;
 }
 
-.landing-banner form.form-inline .form-group {
-    width: 100%;
-    overflow: hidden;
+.landing-banner form.form-inline .form-group .form-control:after {
+    content: "";
+    border-right: 1px solid #000;
 }
 
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
-    top: 35%;
-    right: 5%;
+    top: 22px;
+    left: 16px;
+    height: 24px;
+    width: 24px;
+    z-index: 1;
 }
 
 .ui-widget-content {
@@ -1200,13 +1221,6 @@ section.footer-banner-section img {
         line-height: 74px;
     }
 
-    .landing-banner form.form-inline .form-group input.search-icon {
-        top: 38%;
-        right: 6%;
-        height: 30px;
-        width: 30px;
-    }
-
     .landing-banner h2 {
         font-size: 34px;
         line-height: 50px;
@@ -1454,15 +1468,6 @@ section.footer-banner-section img {
         margin: 0 0 25px;
     }
 
-    .landing-banner form.form-inline .form-group,
-    .landing-banner form.form-inline .form-group .form-control {
-        width: 100%;
-    }
-
-    .landing-banner form.form-inline .form-group input.search-icon {
-        right: 4%;
-    }
-
     #footer .social-links {
         margin: 10px 0 0;
     }
@@ -1600,15 +1605,6 @@ section.footer-banner-section img {
 
     .landing-banner form.form-inline .form-group .form-control {
         font-size: 18px;
-    }
-
-    .landing-banner form.form-inline .form-group input.search-icon {
-        top: 34%;
-        right: 6%;
-    }
-
-    .landing-banner form.form-inline .select-option::after {
-        top: 40%;
     }
 
     .landing-section2 .left h2,

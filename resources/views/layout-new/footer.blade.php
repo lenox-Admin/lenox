@@ -974,6 +974,7 @@
         setupTabsAndAccordions();
         window.addEventListener("resize", handleResize);
     });
+
     function applyEqualHeight() {
         let $elements = $(".equal-height");
 

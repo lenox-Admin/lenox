@@ -20,9 +20,9 @@
         <div class="col-md-4">
             <div class="video-card">
                 <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/7tLVNWHk6aQ?si=h2f17bmJNFNoK5Jc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/mU69g6Ao47A?si=wYAnsqLGkKiWGExK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-                <p>The RI Housing $7,500 First Down Program is Back!</p>
+                <p>Home Mortgages 101</p>
             </div>
         </div>
     </div>
