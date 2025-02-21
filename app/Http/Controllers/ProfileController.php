@@ -253,6 +253,9 @@ class ProfileController extends Controller
                 'video2' => 'nullable|url|max:255',
                 'video3' => 'nullable|url|max:255',
                 'video4' => 'nullable|url|max:255',
+                'video2_title' => 'nullable|max:255',
+                'video3_title' => 'nullable|max:255',
+                'video4_title' => 'nullable|max:255',
                 'work_photos.*' => 'nullable|image|max:2048',
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
@@ -300,6 +303,9 @@ class ProfileController extends Controller
                 'video2' => $validatedData['video2'] ?? null,
                 'video3' => $validatedData['video3'] ?? null,
                 'video4' => $validatedData['video4'] ?? null,
+                'video2_title' => $validatedData['video2_title'] ?? null,
+                'video3_title' => $validatedData['video3_title'] ?? null,
+                'video4_title' => $validatedData['video4_title'] ?? null,
                 'asp' => $validatedData['asp'] ?? null,
                 'asp2' => $validatedData['asp2'] ?? null,
                 'asp3' => $validatedData['asp3'] ?? null,
@@ -362,6 +368,9 @@ class ProfileController extends Controller
             'video2' => 'nullable|url|max:255',
             'video3' => 'nullable|url|max:255',
             'video4' => 'nullable|url|max:255',
+            'video2_title' => 'nullable|max:255',
+            'video3_title' => 'nullable|max:255',
+            'video4_title' => 'nullable|max:255',
             'work_photos.*' => 'nullable|image|max:2048',
         ]);
 
@@ -389,6 +398,9 @@ class ProfileController extends Controller
                 'video2' => $validatedData['video2'] ?? null,
                 'video3' => $validatedData['video3'] ?? null,
                 'video4' => $validatedData['video4'] ?? null,
+                'video2_title' => $validatedData['video2_title'] ?? null,
+                'video3_title' => $validatedData['video3_title'] ?? null,
+                'video4_title' => $validatedData['video4_title'] ?? null,
             ]);
 
             // Save media (work photos)

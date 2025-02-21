@@ -28,7 +28,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="title-input-id" class="form-label">Property Title * 
-                                                            <i class="fa fa-info-circle" title="This is how this property will be shown on your dashboard but not on the website."></i>
+                                                            <i class="fa fa-info-circle" title="This will not show up on the website. The title is for YOU in your dashboard and how you label the property."></i>
                                                         </label>
                                                         <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter Your Title" value="{{ $ad->title ?? null }}" required>
                                                         <div class="invalid-feedback">Please enter property title.</div>

@@ -4,7 +4,6 @@ namespace App;
 
 class Constants
 {
-    // Property Types
     const CITIES = [
         "Barrington",
         "Bristol",
@@ -132,19 +131,20 @@ class Constants
 
     const COOLING_TYPE = [
         "none"       => "None",
-        "fan"        => "Attic Fan",
+        // "fan"        => "Attic Fan",
         "central"    => "Central Air",
-        "ductless"   => "Ductless AC",
-        "heat"       => "Heat Pump",
-        "individual" => "Individual Unit",
+        // "ductless"   => "Ductless AC",
+        // "heat"       => "Heat Pump",
+        // "individual" => "Individual Unit",
         "wall"       => "Wall Unit",
-        "whole"      => "Whole Hse Fan",
-        "window"     => "Window Units"
+        // "whole"      => "Whole Hse Fan",
+        "window"     => "Window Units",
+        "other"      => "Other"
     ];
 
     const HOT_WATER_FUEL = [
         "None"     => "None",
-        "Common"   => "Common",
+        // "Common"   => "Common",
         "Electric" => "Electric",
         "Gas"      => "Gas",
         "In Fee"   => "In Fee",
@@ -158,7 +158,7 @@ class Constants
         "attached" => "Attached",
         "carport"  => "Carport",
         "detached" => "Detached",
-        "integral" => "Integral",
+        // "integral" => "Integral",
     ];
 
     const BASEMENT_TYPE = [
@@ -246,15 +246,12 @@ class Constants
             "Victorian"              => "Victorian",
         ],
         "Condo" => [
-            'Below Ground Unit' => 'Below Ground Unit',
             'Co-Op'             => 'Co-Op',
-            'Dock'              => 'Dock',
             'High Rise'         => 'High Rise',
             'Loft'              => 'Loft',
             'One Level'         => 'One Level',
+            'Town House'        => 'Town House',
             'Other'             => 'Other',
-            'Slip'              => 'Slip',
-            'Town House'        => 'Town House'
         ]
     ];
 
@@ -311,34 +308,35 @@ class Constants
     ];
 
     const WATER = [
-        "Available"        => "Available",
-        "Cistern"          => "Cistern",
-        "Common Meter"     => "Common Meter",
-        "Connected"        => "Connected",
-        "In Fee"           => "In Fee",
-        "Individual Meter" => "Individual Meter",
-        "Municipal"        => "Municipal",
-        "None"             => "None",
-        "private"          => "Private",
-        "Public Available" => "Public Available",
-        "Public Connected" => "Public Connected",
-        "Well"             => "Well"
+        "Available" => "Available",
+          // "Cistern"          => "Cistern",
+          // "Common Meter"     => "Common Meter",
+          // "Connected"        => "Connected",
+        "Included in Fee"     => "Included in Fee",
+        "Individual Meter"    => "Individual Meter",
+        "Municipal Connected" => "Municipal Connected",
+          // "None"             => "None",
+          // "private"          => "Private",
+          // "Public Available" => "Public Available",
+          // "Public Connected" => "Public Connected",
+        "Well"  => "Well",
+        "Other" => "Other",
     ];
 
     const SEWER = [
         "Available"  => "Available",
         "Cesspool"  => "Cesspool",
-        "Common Meter" => "Common Meter",
-        "Connected"  => "Connected",
-        "In Fee" => "In Fee",
-        "Municipal"  => "Municipal",
-        "None"  => "None",
-        "Other"  => "Other",
-        "Pre-Treatment" => "Pre-Treatment",
-        "Public Avail" => "Public Avail",
+        // "Common Meter" => "Common Meter",
+        // "Connected"  => "Connected",
+        "Included in Fee"     => "Included in Fee",
+        "Municipal Connected" => "Municipal Connected",
+        // "None"  => "None",
         "Septic System" => "Septic System",
-        "Storm"  => "Storm",
-        "Unknown"  => "Unknown",
+        "Other"  => "Other",
+        // "Pre-Treatment" => "Pre-Treatment",
+        // "Public Avail" => "Public Avail",
+        // "Storm"  => "Storm",
+        // "Unknown"  => "Unknown",
     ];
 
     const PETS = [

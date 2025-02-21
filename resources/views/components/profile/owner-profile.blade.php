@@ -418,20 +418,32 @@
                 <div class="card-body">
                     <h2 class="card-title mb-4">My Videos</h2>
                     <div class="row g-3">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 1</label>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Main Video URL</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 2</label>
+                            <label class="form-label">Video 1: Title</label>
+                            <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Url</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 3</label>
+                            <label class="form-label">Video 2: Title</label>
+                            <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Url</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 4</label>
+                            <label class="form-label">Video 3: Title</label>
+                            <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Url</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
                         </div>
                     </div>
