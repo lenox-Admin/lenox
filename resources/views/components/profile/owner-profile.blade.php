@@ -171,6 +171,24 @@
                             <p class="mb-0">{{ $userData->instagram }}</p>
                         </a>
                     </div>
+                    <div class="col-md-4">
+                        <a href="#" class="text-decoration-none">
+                            <label class="text-muted small">Pinterest</label>
+                            <p class="mb-0">{{ $userData->pintrest }}</p>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="#" class="text-decoration-none">
+                            <label class="text-muted small">Linkedin</label>
+                            <p class="mb-0">{{ $userData->linkedin }}</p>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="#" class="text-decoration-none">
+                            <label class="text-muted small">Tiktok</label>
+                            <p class="mb-0">{{ $userData->tiktok }}</p>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -408,6 +426,18 @@
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Instagram</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Pintrest</label>
+                            <input type="url" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Linkedin</label>
+                            <input type="url" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Tiktok</label>
+                            <input type="url" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
                         </div>
                     </div>
                 </div>
