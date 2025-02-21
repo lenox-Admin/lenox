@@ -97,6 +97,10 @@ class PagesController extends Controller
         return view('inner-pages.appraisers');
     }
 
+    public function propertymanagement(){
+        return view('inner-pages.property-management');
+    }
+
     public function homeimprovement(){
         return view('inner-pages.home-improvement');
     }

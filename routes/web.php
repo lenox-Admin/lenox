@@ -115,6 +115,7 @@ Route::get('professionallisting', ['as' => 'professional-listing', 'uses'=>'User
 
 //Route::get('appraisers', ['as' => 'appraisers', 'uses'=>'AdsController@appraisers']);
 Route::get('/appraisers', 'PagesController@appraisers');
+Route::get('/property-management', 'PagesController@propertymanagement');
 Route::get('appraiserlisting', ['as' => 'appraiser-listing', 'uses'=>'AdsController@appraiserlisting']);
 
 //Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'AdsController@alarms']);
