@@ -407,7 +407,9 @@
                 <!-- Tab 3: About Me -->
                 <div class="tab row">
                     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
-                    <p class="center-line">About Me</p>
+                    <p class="center-line">About Me
+                        <span>Enter your social media accounts to share your listings with one click to help get the word out.</span>
+                    </p>
                     <div class="company-container">
                         <div class="col-sm-12">
                             <div class="form-group">
@@ -444,8 +446,8 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="pintrest-input-id" class="form-label">Pintrest</label>
-                                <input type="text" class="form-control url-input" name="pintrest" id="pintrest-input-id" placeholder="Enter Pintrest URL">
+                                <label for="pintrest-input-id" class="form-label">Pinterest</label>
+                                <input type="text" class="form-control url-input" name="pintrest" id="pintrest-input-id" placeholder="Enter Pinteerest URL">
                                 <div class="invalid-feedback">Please enter a valid URL.</div>
                             </div>
                         </div>

@@ -415,7 +415,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group {{ $errors->has('pintrest')? 'has-error':'' }}">
-                                        <label for="pintrest" class="col-sm-4 control-label">Pintrest</label>
+                                        <label for="pintrest" class="col-sm-4 control-label">Pinterest</label>
                                         <div class="col-sm-8">
                                             <input type="pintrest" class="form-control" id="pintrest" value="{{ old('pintrest')? old('pintrest') : $user->pintrest }}" name="pintrest" placeholder="Pintrest">
                                             {!! $errors->has('pintrest')? '<p class="help-block">'.$errors->first('pintrest').'</p>':'' !!}
