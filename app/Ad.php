@@ -151,7 +151,7 @@ class Ad extends Model
 
     public function generateSlug() {
         $slugPrefix = $this->getSlugPrefix();
-        return $slugPrefix . unique_slug($this->title);
+        return unique_slug($slugPrefix . $this->title);
     }
     
     protected function getSlugPrefix() {
