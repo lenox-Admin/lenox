@@ -73,28 +73,28 @@
                                                             <div class="invalid-feedback">Please select number of bathrooms.</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms * </label>
-                                                            <select class="form-control" id="num-of-half-bathrooms" name="half_bath" required>
-                                                                <option value="" disabled selected>Select number of half bathrooms</option>
-                                                                @foreach (range(0,10) as $item)
-                                                                    <option value="{{ $item }}" @if(@$ad->half_bath == $item && $item) selected @endif>{{ $item }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            <div class="invalid-feedback">Please select number of half bathrooms.</div>
-                                                        </div>
-                                                    </div>
-                
+
                                                     @if (@$ad->sale_type == "Multi-Family")
                                                     @include('admin.property.form.multi-family.property-details')
-                                                    @else                                      
+                                                    @else 
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms * </label>
+                                                                <select class="form-control" id="num-of-half-bathrooms" name="half_bath" required>
+                                                                    <option value="" disabled selected>Select number of half bathrooms</option>
+                                                                    @foreach (range(0,10) as $item)
+                                                                        <option value="{{ $item }}" @if(@$ad->half_bath == $item && $item) selected @endif>{{ $item }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <div class="invalid-feedback">Please select number of half bathrooms.</div>
+                                                            </div>
+                                                        </div>
                                                         <div class="col-sm-12">
                                                             <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Size</p>
                                                         </div>
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label for="square_unit_space">How big is the space?  *</label>
+                                                                <label for="square_unit_space">How big is the space? (Total Finished Sq. FT) *</label>
                                                                 <input type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
                                                                     placeholder="Sq. Footage" value="{{ $ad->square_unit_space ?? null }}" required>
                                                                 <div class="invalid-feedback">Please enter a valid space</div>

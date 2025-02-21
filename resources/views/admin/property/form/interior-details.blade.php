@@ -50,10 +50,6 @@
                                                         <input type="number" class="form-control" id="below" name="below" value="{{ $ad->below ?? null }}" placeholder="Enter below grade Sq Footage">
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-12">
-                                                    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Basement</p>
-                                                </div>
-                
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="basement_type" class="form-label">Basement Type * </label>
@@ -66,7 +62,7 @@
                                                         <div class="invalid-feedback">Please select basement Type.</div>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-6">
+                                                {{-- <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="base_access" class="form-label">Basement Access</label>
                                                         <select class="form-control" id="base_access" name="base_access">
@@ -80,9 +76,9 @@
                                                         </select>
                                                         <div class="invalid-feedback">Please select basement access.</div>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                 
-                                                <div class="col-sm-12">
+                                                {{-- <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Flooring Types</p>
                                                 </div>
                                                 <div class="col-sm-12">
@@ -93,7 +89,7 @@
                                                             </label>
                                                         @endforeach
                                                     </div>
-                                                </div>
+                                                </div> --}}
                 
                                                 <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Appliances</p>

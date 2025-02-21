@@ -93,20 +93,29 @@ class Constants
     ];
 
     const HEATING_TYPE = [
-        "No Heat"          => "No Heat",
         "Baseboard"        => "Baseboard",
-        "Central Heat"     => "Central Heat",
-        "Steam"            => "Steam",
         "Forced Air"       => "Forced Air",
         "Forced Water"     => "Forced Water",
-        "Gas on Gas"       => "Gas on Gas",
-        "Geothermal"       => "Geothermal",
-        "Heat Pump"        => "Heat Pump",
-        "Hydro-Air"        => "Hydro-Air",
-        "Other Heat"       => "Other Heat",
-        "Partially Heated" => "Partially Heated",
-        "Radiant Heat"     => "Radiant Heat"
+        "Radiant"          => "Radiant",
+        "Steam"            => "Steam"
     ];
+
+    // Client ask us to remove some items, So added here as backup
+    // const HEATING_TYPE = [
+    //     "No Heat"          => "No Heat",
+    //     "Baseboard"        => "Baseboard",
+    //     "Central Heat"     => "Central Heat",
+    //     "Steam"            => "Steam",
+    //     "Forced Air"       => "Forced Air",
+    //     "Forced Water"     => "Forced Water",
+    //     "Gas on Gas"       => "Gas on Gas",
+    //     "Geothermal"       => "Geothermal",
+    //     "Heat Pump"        => "Heat Pump",
+    //     "Hydro-Air"        => "Hydro-Air",
+    //     "Other Heat"       => "Other Heat",
+    //     "Partially Heated" => "Partially Heated",
+    //     "Radiant Heat"     => "Radiant Heat"
+    // ];
 
     const HEATING_FUEL = [
         "none"     => "None",

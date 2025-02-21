@@ -45,7 +45,7 @@
                                     </div>
                                     <div
                                         style="text-align:left; margin:0 auto; font-size: 16px;padding-bottom: 10px;color: #000000;">
-                                        <p>{{ $user->name }} Wrote:</p>
+                                        <p>{{ $user->name }} Wrote: {{ @$description }}</p>
                                         <p>Please take a look at {{ $ad->title }}</p>
                                     </div>
                                     <div style="width: 30%; float: left; padding: 5px;"><img src="{{ media_url($ad->feature_img) }}"
