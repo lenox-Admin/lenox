@@ -1,6 +1,9 @@
 @if ($ads->total() > 0)
     <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12">
-        <h3 class="fw-600">Rhode Island Real Estate Properties For Sale & Rentals For Rent.</h3>
+        @php
+            $rentOrSaleText = in_array(request()->category, ['residential_rental', 'commercial_rental']) ? 'Rent' : 'Sale';
+        @endphp
+        <h3 class="fw-600">Rhode Island Real Estate Properties For {{ $rentOrSaleText }}.</h3>
         <p>{{ $ads->total() }} Results</p>
         <div class="ad-box-grid-view mt-5">
             <div class="centered">
