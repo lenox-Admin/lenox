@@ -96,6 +96,12 @@
                                 <div class="invalid-feedback">Please enter a valid company name.</div>
                             </div>
                         </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="autocomplete" class="form-label">Find Your Address</label>
+                                <input id="autocomplete-realtor" class="form-control autocomplete" type="text" placeholder="Start typing an address (e.g., 1600 Amphitheatre Parkway)">
+                            </div>
+                        </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id" class="form-label">Street Number *</label>
@@ -106,19 +112,14 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id" class="form-label">Street Name *</label>
-                                <input type="text" class="form-control" id="street-name-id" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St" required>
+                                <input type="text" class="form-control" id="street-name-id" name="street_name" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-type-id" class="form-label">Street Type *</label>
-                                <select class="form-control" id="street-type-id" name="street_type" required>
-                                    <option value="" disabled selected>Select a Street Type</option>
-                                    @foreach (\App\Constants::STREET_TYPES as $item)
-                                        <option value="{{ $item }}">{{ $item }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" id="street-type-id" class="form-control" name="street_type" placeholder="ex: Avenue" required>
                                 <div class="invalid-feedback">Please select a street type.</div>
                             </div>
                         </div>
@@ -186,6 +187,12 @@
                         <span>This is your residential address and not the address of the property you want to sell/lease</span>
                     </p>
                     <div class="company-container">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="autocomplete" class="form-label">Find Your Address</label>
+                                <input id="autocomplete-landlord" class="form-control autocomplete" type="text" placeholder="Start typing an address (e.g., 1600 Amphitheatre Parkway)">
+                            </div>
+                        </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id-1" class="form-label">Street Number</label>
@@ -195,18 +202,13 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id-1" class="form-label">Street Name</label>
-                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St">
+                                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St">
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-type-id-1" class="form-label">Street Type</label>
-                                <select class="form-control" id="street-type-id-1" name="street_type">
-                                    <option value="" disabled selected>Select a Street Type</option>
-                                    @foreach (\App\Constants::STREET_TYPES as $item)
-                                        <option value="{{ $item }}">{{ $item }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" id="street-type-id-1" class="form-control" name="street_type" placeholder="ex: Avenue">
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -318,6 +320,12 @@
                                 <div class="invalid-feedback">Please enter a valid company name.</div>
                             </div>
                         </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="autocomplete" class="form-label">Find Your Address</label>
+                                <input id="autocomplete-business" class="form-control autocomplete" type="text" placeholder="Start typing an address (e.g., 1600 Amphitheatre Parkway)">
+                            </div>
+                        </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-number-id-2" class="form-label">Street Number *</label>
@@ -328,19 +336,14 @@
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-name-id-2" class="form-label">Street Name *</label>
-                                <input type="text" class="form-control" id="street-name-id-2" name="street_name" autocomplete="address-line2" placeholder="ex: Washington St" required>
+                                <input type="text" class="form-control" id="street-name-id-2" name="street_name" placeholder="ex: Washington St" required>
                                 <div class="invalid-feedback">Please enter a valid street name.</div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="street-type-id-2" class="form-label">Street Type *</label>
-                                <select class="form-control" id="street-type-id-2" name="street_type" required>
-                                    <option value="" disabled selected>Select a Street Type</option>
-                                    @foreach (\App\Constants::STREET_TYPES as $item)
-                                        <option value="{{ $item }}">{{ $item }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" id="street-type-id-2" class="form-control" name="street_type" placeholder="ex: Avenue" required>
                                 <div class="invalid-feedback">Please select a street type.</div>
                             </div>
                         </div>
@@ -478,6 +481,7 @@
 @section('page-js')
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
 <script>
     // Replace the <textarea id="editor1"> with a CKEditor
     // instance, using default configuration.
@@ -532,5 +536,91 @@
         }
     });
    
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        initAutocomplete();
+
+        // Prevent form submission when pressing Enter in autocomplete fields
+        document.querySelectorAll(".autocomplete").forEach((input) => {
+            input.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault(); // Prevent form submission
+                }
+            });
+        });
+    });
+    function initAutocomplete() {
+        document.querySelectorAll('input.autocomplete').forEach((input) => {
+            let autocomplete = new google.maps.places.Autocomplete(input, { types: ['geocode'] });
+
+            autocomplete.setFields(['address_component']);
+
+            autocomplete.addListener('place_changed', function () {
+                const place = autocomplete.getPlace();
+                if (place.address_components) {
+                    updateAddressFields(place.address_components, input);
+                }
+            });
+        });
+    }
+
+    // Update address fields based on the correct input field
+    function updateAddressFields(addressComponents, inputElement) {
+        // Determine which tab's fields to update based on the closest parent container
+        let container = inputElement.closest('.company-container');
+
+        if (!container) return;
+
+        let streetNumberField = container.querySelector('input[name="street_num"]');
+        let streetNameField = container.querySelector('input[name="street_name"]');
+        let streetTypeField = container.querySelector('input[name="street_type"]');
+        let unitNumberField = container.querySelector('input[name="unit_no"]');
+        let zipField = container.querySelector('input[name="zip"]');
+        let cityField = container.querySelector('select[name="city"]');
+        let stateField = container.querySelector('select[name="state"]');
+
+        let fullRoute = ""; // Will store the full street name (e.g., "Amphitheatre Parkway")
+
+        addressComponents.forEach(component => {
+            let componentType = component.types[0];
+
+            switch (componentType) {
+                case 'street_number':
+                    if (streetNumberField) streetNumberField.value = component.long_name;
+                    break;
+                case 'route':
+                    fullRoute = component.long_name; // Store full street name
+                    break;
+                case 'sublocality_level_1':
+                    if (unitNumberField) unitNumberField.value = component.long_name;
+                    break;
+                case 'locality':
+                    if (cityField) cityField.value = component.long_name;
+                    break;
+                case 'administrative_area_level_1':
+                    if (stateField) stateField.value = component.long_name;
+                    break;
+                case 'postal_code':
+                    if (zipField) zipField.value = component.long_name;
+                    break;
+            }
+        });
+
+        // Extract Street Name and Street Type
+        if (fullRoute) {
+            let words = fullRoute.split(" ");
+            let streetType = words.length > 1 ? words.pop() : ""; // Extract last word as street type
+            let streetName = words.join(" "); // Remaining words as street name
+
+            if (streetNameField) streetNameField.value = streetName;
+            if (streetTypeField) streetTypeField.value = streetType;
+        }
+    }
+
+    // Ensure Google Places API initializes when the document is loaded
+    document.addEventListener("DOMContentLoaded", function () {
+        initAutocomplete();
+    });
 </script>
 @endsection

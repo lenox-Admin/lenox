@@ -216,9 +216,7 @@
 
 
     // Update address fields
-    function updateAddressFields(components) {
-        console.log('callledd');
-        
+    function updateAddressFields(components) {        
         const getAddressComponent = (type) => {
             const component = components.find(c => c.types.includes(type));
             return component ? component.long_name : '';

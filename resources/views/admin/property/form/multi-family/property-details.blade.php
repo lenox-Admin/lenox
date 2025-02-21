@@ -30,7 +30,7 @@
         <div class="invalid-feedback">Please enter a valid lot size and unit.</div>
     </div>
 </div>
-<div class="col-sm-6">
+{{-- <div class="col-sm-6">
     <div class="form-group">
         <label for="leased_land" class="form-label">Leased Land</label>
         <select class="form-control" id="leased_land" name="leased_land">
@@ -40,7 +40,7 @@
             @endforeach
         </select>
     </div>
-</div>
+</div> --}}
 <div class="col-sm-6">
     <div class="form-group">
         <label for="pandl" class="form-label">P and L Statement</label>

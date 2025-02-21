@@ -14,7 +14,7 @@
         Please select your main area of interest today from the choices below.
     </p> --}}
         <div class="container">
-            <form action="{{ route('profile.complete') }}" method="POST" enctype="multipart/form-data">
+            <form method="POST" enctype="multipart/form-data" id="completeProfileForm">
                 @csrf
                 <!-- Main Box -->
                 <div class="custom-box">
