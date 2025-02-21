@@ -134,6 +134,20 @@
                             performed by a trained and licensed individual.</p>
                     </div>
                 </div>
+                <div class="info-with-image-block">
+                    <div class="info-container">
+                        <div class="info-index">10</div>
+                        <h2><a href="{{ url('/property-management') }}">Property Management</a></h2>
+                        <p>51% of rental property owners in the US hire a property manager. This shows that a
+                            significant portion of landlords find the benefits of hiring a property manager outweigh the
+                            costs.</p>
+                    </div>
+                    <div class="info-image">
+                        <a href="{{ url('/property-management') }}"><img
+                                src="{{ asset('assets/img/property-management-image.jpg') }}"
+                                alt="property-management-image"></a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

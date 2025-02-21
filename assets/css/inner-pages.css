@@ -513,6 +513,10 @@ section.about-section4 {
     word-wrap: break-word;
 }
 
+.innerpage section.about-section4 h2 span {
+    font-size: 62px;
+}
+
 .innerpage section.about-section4 h3 {
     font-size: 40px;
     line-height: 50px;
@@ -1099,8 +1103,14 @@ textarea::placeholder {
 
     .sell_buy-property-inner h2,
     .innerpage-content h2,
-    .innerpage-content .realestateagent-section4 h2 {
+    .innerpage-content .realestateagent-section4 h2,
+    .innerpage section.about-section4 h2 {
         font-size: 48px;
+        line-height: 56px;
+    }
+
+    .innerpage section.about-section4 h2 span {
+        font-size: 50px;
         line-height: 56px;
     }
 
