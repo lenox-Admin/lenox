@@ -1,7 +1,8 @@
-<section class="sell-buy-tabs-section3">
+<section class="sell-buy-tabs-section3 pt-150">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
+                <h2>The 12 Steps to Homeownership</h2>
                 <div class="tabs-container">
                     <div class="tabs"></div> <!-- Tabs will be generated dynamically here -->
                     <div class="tab-content">

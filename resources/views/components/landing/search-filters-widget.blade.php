@@ -108,6 +108,13 @@
                 <div class="custom-dropdown-menu property-type">
                     <h3 class="dropdown-title">Property type</h3>
                     <div class="checkbox-group">
+                        <input type="checkbox" id="all" class="cinput">
+                        <label for="all" class="checkbox-label">
+                            <div class="checkbox-custom"></div>
+                            <span class="checkbox-icon"></span>
+                            <span>All</span>
+                        </label>
+
                         <input type="checkbox" id="Houses" class="cinput">
                         <label for="Houses" class="checkbox-label">
                             <div class="checkbox-custom"></div>
@@ -184,11 +191,35 @@
                         <div class="col-md-12"><label>Lot size</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <input type="number" class="form-control" name="min_lotsize" placeholder="Min Lot Size">
+                                <select class="form-control" id="min-range">
+                                    <option value="">No Min</option>
+                                    <option value="">2000 Sq. Ft</option>
+                                    <option value="">4000 Sq. Ft</option>
+                                    <option value="">6000 Sq. Ft</option>
+                                    <option value="">8000 Sq. Ft</option>
+                                    <option value="">0.25 Acre</option>
+                                    <option value="">0.5 Acre</option>
+                                    <option value="">1 Acre</option>
+                                    <option value="">3 Acres</option>
+                                    <option value="">5 Acres</option>
+                                    <option value="">10 Acres</option>
+                                </select>
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                                <input type="number" class="form-control" name="max_lotsize" placeholder="Max Lot Size">
+                                <select class="form-control" id="max-range">
+                                    <option value="">No Max</option>
+                                    <option value="">2000 Sq. Ft</option>
+                                    <option value="">4000 Sq. Ft</option>
+                                    <option value="">6000 Sq. Ft</option>
+                                    <option value="">8000 Sq. Ft</option>
+                                    <option value="">0.25 Acre</option>
+                                    <option value="">0.5 Acre</option>
+                                    <option value="">1 Acre</option>
+                                    <option value="">3 Acres</option>
+                                    <option value="">5 Acres</option>
+                                    <option value="">10 Acres</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -196,11 +227,11 @@
                         <div class="col-md-12"><label>Year built</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <input type="number" class="form-control" name="min_year_built" placeholder="Min Year Built">
+                                <input type="number" class="form-control" name="min_year_built" placeholder="No Min">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                                <input type="number" class="form-control" name="max_year_built" placeholder="Min Year Built">
+                                <input type="number" class="form-control" name="max_year_built" placeholder="No Max">
                             </div>
                         </div>
                     </div>

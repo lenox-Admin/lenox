@@ -1,15 +1,19 @@
 <div class="landing-banner">
     <div class="container">
         <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="col-md-12 col-sm-12 col-xs-12 text-center">
                 <h1 class="top">The Future of <span class="blue-text font-gendy">Real</span><span
                         class="font-gendy">Estate</span> is <span class="red-text">Here</span></h1>
+                <h2>Advertise all types of Real Estate for FREE!</h2>
             </div>
         </div>
         <div class="row">
-            <div class="col-md-4 col-sm-12 col-xs-12">
-                <h2>Advertise all types of Real Estate for FREE!</h2>
+            <div class="col-md-6 col-md-offset-3 col-sm-12 col-xs-12">
                 <form class="form-inline" action="{{ route('search.results') }}" method="get">
+                    <div class="form-group">
+                        <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon" />
+                        <input type="text" id="searchTerms" name="searchTerms" class="form-control" placeholder="Address, City or Zip" />
+                    </div>
                     <input type="hidden" name="street_number" id="street_number">
                     <input type="hidden" name="street_name" id="street_name">
                     <input type="hidden" name="street_type" id="street_type">
@@ -31,13 +35,9 @@
                             <option name="land_sale" id="category_land_sale" value="land_sale">Land for sale</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <input type="text" id="searchTerms" name="searchTerms" class="form-control" placeholder="Address, City or Zip" />
-                        <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon" />
-                    </div>
                 </form>
             </div>
-            <div class="col-md-8 col-sm-12 col-xs-12">
+            <div class="col-md-12 col-sm-12 col-xs-12">
                 <div><img class="w-100" src="{{ asset('assets/img/landing-banner-right.png') }}" alt="The Future of RealEstate is Here" /></div>
             </div>
         </div>
