@@ -138,7 +138,7 @@ class Constants
         // "individual" => "Individual Unit",
         "wall"       => "Wall Unit",
         // "whole"      => "Whole Hse Fan",
-        "window"     => "Window Units",
+        "window"     => "Window Unit",
         "other"      => "Other"
     ];
 
