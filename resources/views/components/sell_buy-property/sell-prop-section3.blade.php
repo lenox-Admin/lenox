@@ -34,7 +34,8 @@
             <div class="col-md-8 col-sm-12 col-xs-12 right">
                 <h2>Let <span class="text-blue">our resources</span> and information help you</h2>
                 <p>Below is a list of pro's and con's of working with a real estate agent. <span
-                        class="logo-text">1-800<span class="blue-text font-gendy">RealEstate</span>.com</span> has lots
+                        class="logo-text">1-800<span class="blue-text font-gendy">Real</span><span
+                            class="font-gendy">Estate</span>.com</span> has lots
                     of resources and information to help you find a great agent or guide you through the process alone
                     if you feel you can do better yourself</p>
             </div>

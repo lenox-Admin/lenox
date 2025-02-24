@@ -1,6 +1,6 @@
 <div class="highlighted-info p-y-150 light-blue-bg">
     <div class="container">
-       {{-- {!! $section3Title !!} --}}
+       {!! $section3Title !!}
         <div class="row">
             <div class="col-md-4">
                 <div class="info-container">
