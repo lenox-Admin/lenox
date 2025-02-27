@@ -320,6 +320,8 @@ $(document).ready(function() {
             const formData = new FormData();
             formData.append('image', dataURLtoFile(image, 'cropped-image.png'));
             formData.append('type', imageType);
+            // Show loader inside the image-wrapper
+            $(container).closest('.image-wrapper').find('.loader').removeClass('d-none');
 
             $.ajax({
                 url: '/new-dashboard/profile/upload-profile-image',
@@ -334,6 +336,10 @@ $(document).ready(function() {
                         $(container).siblings('.action-icons').addClass('d-none');
                         $(container).siblings('.edit-icon').removeClass('d-none');
                     }
+                },
+                complete: function() {
+                    // Hide loader when request completes
+                   $(container).closest('.image-wrapper').find('.loader').addClass('d-none');         
                 }
             });
         });
