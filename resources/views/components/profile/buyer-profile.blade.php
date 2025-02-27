@@ -9,6 +9,7 @@
                 <div id="profile-photo-cropper-container" class="cropme-container" 
                      data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
+                <div class="loader d-none"></div>
                 <div class="action-icons d-none">
                     <i class="fas fa-check-circle confirm-icon text-success" data-type="profile-photo"></i>
                     <i class="fas fa-times-circle cancel-icon text-danger"></i>

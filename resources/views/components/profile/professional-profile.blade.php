@@ -10,6 +10,7 @@
                 <div id="company-logo-cropper-container" class="cropme-container" 
                      data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
+                <div class="loader d-none"></div>
                 <div class="action-icons d-none">
                     <i class="fas fa-check-circle confirm-icon text-success" data-type="company-logo"></i>
                     <i class="fas fa-times-circle cancel-icon text-danger"></i>
@@ -25,6 +26,7 @@
                 <div id="profile-photo-cropper-container" class="cropme-container" 
                      data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
+                <div class="loader d-none"></div>
                 <div class="action-icons d-none">
                     <i class="fas fa-check-circle confirm-icon text-success" data-type="profile-photo"></i>
                     <i class="fas fa-times-circle cancel-icon text-danger"></i>
