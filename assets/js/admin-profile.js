@@ -238,9 +238,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 $(document).ready(function() {
     // Cropper bindings
-    const cropperBindings = {
+    const profileCropperBinding = {
         container: { width: 150, height: 150 },
-        viewport: { width: 150, height: 150, type: 'circle' }
+        viewport: { width: 150, height: 150, type: 'circle' },
+    };
+    const logoCropperBinding = {
+        container: { width: 150, height: 150 },
+        viewport: { width: 150, height: 150, type: 'square' },
+        zoom: { max: 3, enable: true },
     };
 
     let companyLogoCropper, profilePhotoCropper;
@@ -253,11 +258,12 @@ $(document).ready(function() {
         // Store the original image URL for cancellation
         if (container === '#company-logo-cropper-container') {
             originalCompanyLogo = imageUrl;
+            cropper = $(container).cropme(logoCropperBinding);
         } else {
             originalProfilePhoto = imageUrl;
+            cropper = $(container).cropme(profileCropperBinding);
         }
 
-        cropper = $(container).cropme(cropperBindings);
         $(input).val('');
         $(input).on('change', function(event) {
             const file = event.target.files[0];
