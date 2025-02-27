@@ -3,18 +3,24 @@
      <button class="btn btn-lg edit-button editProfileBtn">Edit</button>
 
      <div class="profile-container">
-
-         <div class="profile-images">
-             <div class="image-wrapper">
-                 <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : 	asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
-                 <label for="profile-photo-input" class="edit-icon">
-                     <i class="fas fa-pencil"></i>
-                 </label>
-                 <input type="file" id="profile-photo-input" class="file-input" data-type="profile-photo">
-                 <p>My Profile Photo</p>
-             </div>
-         </div>
-     </div>
+        <div class="profile-images">
+            <!-- Profile Photo Section -->
+            <div class="image-wrapper">
+                <div id="profile-photo-cropper-container" class="cropme-container" 
+                     data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
+                </div>
+                <div class="action-icons d-none">
+                    <i class="fas fa-check-circle confirm-icon text-success" data-type="profile-photo"></i>
+                    <i class="fas fa-times-circle cancel-icon text-danger"></i>
+                </div>
+                <label for="profile-photo-input" class="edit-icon">
+                    <i class="fas fa-pencil"></i>
+                </label>
+                <input type="file" id="profile-photo-input" class="file-input" accept="image/*">
+                <p>My Profile Photo</p>
+            </div>
+        </div>
+    </div>    
 
      <div class="alerts-container"></div>
      <div class="profile-vew-section">

@@ -86,10 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to display Bootstrap-styled alert
     function showAlert(message, type) {
         var alertHtml = `
-    <div class="alert alert-${type} alert-dismissible" role="alert">
-        ${message}
-    </div>
-    `;
+            <div class="alert alert-${type} alert-dismissible" role="alert">
+                ${message}
+            </div>
+        `;
         $('.alerts-container').html(alertHtml);
 
         // Auto-dismiss alert after 5 seconds
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Validate file type
         if (!validTypes.includes(file.type)) {
             //alert('Invalid file type. Please upload JPG, JPEG, PNG, or GIF images only.');
-            showAlert('Invalid file type. Please upload JPG, JPEG, PNG, or GIF images only.', 'danger');
+            toastr.error('Invalid file type. Please upload JPG, JPEG, PNG, or GIF images only.', 'danger');
 
             return;
         }
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Validate file size (2MB max)
         if (file.size > 2 * 1024 * 1024) {
             //alert('File size exceeds 2MB. Please select a smaller image.');
-            showAlert('File size exceeds 2MB. Please select a smaller image.', 'danger');
+            toastr.error('File size exceeds 2MB. Please select a smaller image.', 'danger');
 
             return;
         }
@@ -236,107 +236,170 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+$(document).ready(function() {
+    // Cropper bindings
+    const cropperBindings = {
+        container: { width: 150, height: 150 },
+        viewport: { width: 150, height: 150, type: 'circle' }
+    };
 
+    let companyLogoCropper, profilePhotoCropper;
+    let originalCompanyLogo, originalProfilePhoto;
 
-$(document).ready(function () {
-        $('.file-input').on('change', function () {
-            var file = this.files[0];
+    function initializeCropper(input, container, cropper) {
+        const imageUrl = $(container).data('initial-image'); // Get initial image
+        $(container).css('background-image', `url(${imageUrl})`);
+        
+        // Store the original image URL for cancellation
+        if (container === '#company-logo-cropper-container') {
+            originalCompanyLogo = imageUrl;
+        } else {
+            originalProfilePhoto = imageUrl;
+        }
 
-            // Check if file exists
-            if (!file) {
-                showAlert('No file selected.', 'warning');
-                return;
+        cropper = $(container).cropme(cropperBindings);
+        $(input).val('');
+        $(input).on('change', function(event) {
+            const file = event.target.files[0];
+            if (file && validateFile(file)) {
+                onChangeLoadReader(file, cropper, container);
+                $(container).css('background-image', 'none');
+                
+                // Show confirm and cancel icons, hide pencil
+                $(container).siblings('.edit-icon').addClass('d-none');
+                $(container).siblings('.action-icons').removeClass('d-none');
             }
+        });
 
-            // Validate file size (2MB max)
-            if (file.size > 2 * 1024 * 1024) {
-                showAlert('File size exceeds 2MB. Please select a smaller image.', 'danger');
-                $(this).val(''); // Reset input field
-                return;
-            }
+        return cropper;
+    }
+    initCropperCall();
+    function initCropperCall() {
+        // Initialize croppers
+        companyLogoCropper = initializeCropper('#company-logo-input', '#company-logo-cropper-container', companyLogoCropper);
+        profilePhotoCropper = initializeCropper('#profile-photo-input', '#profile-photo-cropper-container', profilePhotoCropper);
+    }
 
-            // Validate file type (JPG, JPEG, PNG, GIF)
-            var allowedExtensions = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-            if (!allowedExtensions.includes(file.type)) {
-                showAlert('Invalid file type. Only JPG, JPEG, PNG, and GIF are allowed.', 'danger');
-                $(this).val(''); // Reset input field
-                return;
-            }
+    // Validate file
+    function validateFile(file) {
+        // Check if file exists
+        if (!file) {
+            toastr.info('No file selected.', 'Warning!');
+            return;
+        }
 
-            var imageType = $(this).data('type');
-            var formData = new FormData();
-            formData.append('image', file);
+        // Validate file size (2MB max)
+        if (file.size > 2 * 1024 * 1024) {
+            toastr.error('File size exceeds 2MB. Please select a smaller image.', 'Error!');
+            $(this).val(''); // Reset input field
+            return;
+        }
+
+        // Validate file type (JPG, JPEG, PNG, GIF)
+        var allowedExtensions = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+        if (!allowedExtensions.includes(file.type)) {
+            toastr.error('Invalid file type. Only JPG, JPEG, PNG, and GIF are allowed.', 'Error!');
+            $(this).val(''); // Reset input field
+            return;
+        }
+        return true;
+    }
+
+    // File reader for Cropme
+    function onChangeLoadReader(file, cropper, container) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            cropper.cropme('bind', { url: event.target.result });
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Upload function
+    function uploadImage(cropper, imageType, container) {
+        cropper.cropme('crop', { type: 'base64', width: 600, height: 600 }).then(image => {
+            const formData = new FormData();
+            formData.append('image', dataURLtoFile(image, 'cropped-image.png'));
             formData.append('type', imageType);
 
             $.ajax({
-                url: "/new-dashboard/profile/upload-profile-image",
+                url: '/new-dashboard/profile/upload-profile-image',
                 type: 'POST',
                 data: formData,
                 contentType: false,
                 processData: false,
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                success: function(response) {
+                    if (response.success) {
+                        $(container).css('background-image', `url(${response.image_url})`);
+                        $(container).siblings('.action-icons').addClass('d-none');
+                        $(container).siblings('.edit-icon').removeClass('d-none');
+                    }
+                }
+            });
+        });
+    }
+        
+
+    $('.delete-image').on('click', function() {
+        var mediaId = $(this).data('media-id');
+        var imageContainer = $(this).parent();
+
+        if (confirm('Are you sure you want to delete this image?')) {
+            $.ajax({
+                url: '/new-dashboard/delete-media/' + mediaId,
+                type: 'DELETE',
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
                     if (response.success) {
-                        if (imageType === 'company-logo') {
-                            $('#company-logo').attr('src', response.image_url);
-                        } else {
-                            $('#profile-photo, #icon-profile').attr('src', response.image_url);
+                        imageContainer.remove();
+                        $('#' + mediaId).remove();
+                        if ($('.gallery-img').length === 0) {
+                            $('.row.g-3').html('<p>No media found.</p>');
                         }
-                        showAlert('Image uploaded successfully!', 'success');
                     } else {
-                        showAlert('Error uploading image. Please try again.', 'danger');
+                        alert('Failed to delete the image. Please try again.');
                     }
                 },
                 error: function () {
-                    showAlert('Error uploading image. Please try again.', 'danger');
+                    alert('An error occurred. Please try again.');
                 }
             });
-        });
-
-    // Function to display Bootstrap-styled alert
-    function showAlert(message, type) {
-            var alertHtml = `
-    <div class="alert alert-${type} alert-dismissible" role="alert">
-        ${message}
-    </div>
-    `;
-    $('.alerts-container').html(alertHtml);
-
-    // Auto-dismiss alert after 5 seconds
-    setTimeout(function() {
-        $('.alert').alert('close');
-            }, 5000);
-        }
-    });
-
-    $('.delete-image').on('click', function() {
-        var mediaId = $(this).data('media-id');
-    var imageContainer = $(this).parent();
-
-    if (confirm('Are you sure you want to delete this image?')) {
-        $.ajax({
-            url: '/new-dashboard/delete-media/' + mediaId,
-            type: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function (response) {
-                if (response.success) {
-                    imageContainer.remove();
-                    $('#' + mediaId).remove();
-                    if ($('.gallery-img').length === 0) {
-                        $('.row.g-3').html('<p>No media found.</p>');
-                    }
-                } else {
-                    alert('Failed to delete the image. Please try again.');
-                }
-            },
-            error: function () {
-                alert('An error occurred. Please try again.');
             }
-        });
-        }
-    return false;
+        return false;
     });
+
+    // Convert Base64 to File
+    function dataURLtoFile(dataurl, filename) {
+        const arr = dataurl.split(',');
+        const mime = arr[0].match(/:(.*?);/)[1];
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) u8arr[n] = bstr.charCodeAt(n);
+        return new File([u8arr], filename, { type: mime });
+    }
+
+    // Confirm upload
+    $('.confirm-icon').on('click', function() {
+        const type = $(this).data('type');
+        const container = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
+        const cropper = type === 'company-logo' ? companyLogoCropper : profilePhotoCropper;
+        
+        uploadImage(cropper, type, container);
+    });
+
+    // Cancel upload
+    $('.cancel-icon').on('click', function() {
+        const type = $(this).siblings('.confirm-icon').data('type');
+        const container = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
+        const originalImage = type === 'company-logo' ? originalCompanyLogo : originalProfilePhoto;
+        const cropper = type === 'company-log' ? companyLogoCropper : profilePhotoCropper;
+        cropper.cropme('destroy');
+        initCropperCall();
+        $(container).css('background-image', `url(${originalImage})`);
+        $(container).siblings('.action-icons').addClass('d-none');
+        $(container).siblings('.edit-icon').removeClass('d-none');        
+    });
+});

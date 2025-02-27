@@ -195,13 +195,12 @@ class ProfileController extends Controller
 
     public function showProfile(Request $request)
     {
-        $userSessionId = session('user_id');
-        if (!$userSessionId) {
+        $userData = Auth::user();
+        if (!$userData) {
             return redirect()->route('login')->with('error', 'Please log in first.');
         }
 
-        $userData = User::with('media')
-        ->find($userSessionId);
+        $userData = $userData->load('media');
 
         $userData->video = $this->convertToEmbedUrl($userData->video);
         $userData->video2 = $this->convertToEmbedUrl($userData->video2);

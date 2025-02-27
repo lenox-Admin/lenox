@@ -4,27 +4,43 @@
     <button class="btn btn-lg edit-button editProfileBtn">Edit</button>
 
     <div class="profile-container">
-
         <div class="profile-images">
+            @if (!$userData->is_landlord())    
+            <!-- Company Logo Section -->
             <div class="image-wrapper">
-                <img id="company-logo" src="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}" alt="Company Logo">
+                <div id="company-logo-cropper-container" class="cropme-container" 
+                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
+                </div>
+                <div class="action-icons d-none">
+                    <i class="fas fa-check-circle confirm-icon text-success" data-type="company-logo"></i>
+                    <i class="fas fa-times-circle cancel-icon text-danger"></i>
+                </div>
                 <label for="company-logo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
-                <input type="file" id="company-logo-input" class="file-input" data-type="company-logo">
+                <input type="file" id="company-logo-input" class="file-input" accept="image/*">
                 <p>My Company Logo</p>
             </div>
-
+            @endif
+    
+            <!-- Profile Photo Section -->
             <div class="image-wrapper">
-                <img id="profile-photo" src="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}" alt="Profile Photo">
+                <div id="profile-photo-cropper-container" class="cropme-container" 
+                     data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
+                </div>
+                <div class="action-icons d-none">
+                    <i class="fas fa-check-circle confirm-icon text-success" data-type="profile-photo"></i>
+                    <i class="fas fa-times-circle cancel-icon text-danger"></i>
+                </div>
                 <label for="profile-photo-input" class="edit-icon">
                     <i class="fas fa-pencil"></i>
                 </label>
-                <input type="file" id="profile-photo-input" class="file-input" data-type="profile-photo">
+                <input type="file" id="profile-photo-input" class="file-input" accept="image/*">
                 <p>My Profile Photo</p>
             </div>
         </div>
-    </div>
+    </div>    
+    
 
     <div class="alerts-container"></div>
 
@@ -40,23 +56,23 @@
                             <label class="text-muted small">First Name</label>
                             <p class="mb-0">{{ $userData->first_name }}</p>
                         </div>
-                        <div class="mb-3">
-                            <label class="text-muted small">Category</label>
-                            <p class="mb-0">{{ $userData->category ?? '-' }}</p>
-                        </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Last Name</label>
                             <p class="mb-0">{{ $userData->last_name }}</p>
                         </div>
-                        <div class="mb-3">
-                            <label class="text-muted small">Company Name</label>
-                            <p class="mb-0">{{ $userData->company }}</p>
-                        </div>
                     </div>
+                    {{-- @if (!$userData->is_landlord()) --}}
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="text-muted small">Company Name</label>
+                                <p class="mb-0">{{ $userData->company }}</p>
+                            </div>
+                        </div>
+                    {{-- @endif --}}
 
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Title</label>
                             <p class="text-muted small mt-2">
@@ -205,53 +221,57 @@
                         </div>
                     </div>
                     @endif
-                    @if(!empty($userData->video2))
-                    <div class="col-md-6 mb-3">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                    @if (!$userData->is_landlord())
+
+                        @if(!empty($userData->video2))
+                        <div class="col-md-6 mb-3">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
+                            </div>
                         </div>
-                    </div>
-                    @endif
-                    @if(!empty($userData->video3))
-                    <div class="col-md-6">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
+                        @endif
+                        @if(!empty($userData->video3))
+                        <div class="col-md-6">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
+                            </div>
                         </div>
-                    </div>
-                    @endif
-                    @if(!empty($userData->video4))
-                    <div class="col-md-6">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
+                        @endif
+                        @if(!empty($userData->video4))
+                        <div class="col-md-6">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
+                            </div>
                         </div>
-                    </div>
+                        @endif
                     @endif
                 </div>
             </div>
         </div>
 
-        <!-- Work Photos Section -->
-        <div class="card">
-            <div class="card-body">
-                <h2 class="card-title mb-4">My Work Photos</h2>
+        @if (!$userData->is_landlord())
+            <!-- Work Photos Section -->
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title mb-4">My Work Photos</h2>
 
-                @if($userData->media->isNotEmpty())
-                @foreach($userData->media->chunk(6) as $chunk)
-                <div class="row g-3">
-                    @foreach($chunk as $media)
-                    <div class="col-md-2" id="{{ $media->id }}">
-                        <img src="{{ asset('files/' . $media->media_name) }}"
-                            class="img-fluid rounded gallery-img" alt="Work photo">
+                    @if($userData->media->isNotEmpty())
+                    @foreach($userData->media->chunk(6) as $chunk)
+                    <div class="row g-3">
+                        @foreach($chunk as $media)
+                        <div class="col-md-2" id="{{ $media->id }}">
+                            <img src="{{ asset('files/' . $media->media_name) }}"
+                                class="img-fluid rounded gallery-img" alt="Work photo">
+                        </div>
+                        @endforeach
                     </div>
                     @endforeach
+                    @else
+                    <p>No media found.</p>
+                    @endif
                 </div>
-                @endforeach
-                @else
-                <p>No media found.</p>
-                @endif
             </div>
-        </div>
-
+        @endif
     </div>
 
     <div class="profile-edit-section">
@@ -296,44 +316,7 @@
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Type</label>
-                            <select class="form-control-select" id="street_type" name="street_type">
-                                <option value="">Street Type</option>
-                                <option value="Avenue" {{ $userData->street_type == 'Avenue' ? 'selected':'' }}>Avenue</option>
-                                <option value="Beach" {{ $userData->street_type == 'Beach' ? 'selected':'' }}>Beach</option>
-                                <option value="Bend" {{ $userData->street_type == 'Bend' ? 'selected':'' }}>Bend</option>
-                                <option value="Boulevard" {{ $userData->street_type == 'blvd' ? 'selected':'' }}>Boulevard</option>
-                                <option value="Circle" {{ $userData->street_type == 'Circle' ? 'selected':'' }}>Circle</option>
-                                <option value="Court" {{ $userData->street_type == 'Court' ? 'selected':'' }}>Court</option>
-                                <option value="Cove" {{ $userData->street_type == 'Cove' ? 'selected':'' }}>Cove</option>
-                                <option value="Crossing" {{ $userData->street_type == 'Crossing' ? 'selected':'' }}>Crossing</option>
-                                <option value="Drive" {{ $userData->street_type == 'Drive' ? 'selected':'' }}>Drive</option>
-                                <option value="Green" {{ $userData->street_type == 'Green' ? 'selected':'' }}>Green</option>
-                                <option value="Highway" {{ $userData->street_type == 'Highway' ? 'selected':'' }}>Highway</option>
-                                <option value="Hill" {{ $userData->street_type == 'Hill' ? 'selected':'' }}>Hill</option>
-                                <option value="Lane" {{ $userData->street_type == 'Lane' ? 'selected':'' }}>Lane</option>
-                                <option value="Meadow" {{ $userData->street_type == 'Meadow' ? 'selected':'' }}>Meadow</option>
-                                <option value="Parkway" {{ $userData->street_type == 'Parkway' ? 'selected':'' }}>Parkway</option>
-                                <option value="Passage" {{ $userData->street_type == 'Passage' ? 'selected':'' }}>Passage</option>
-                                <option value="Path" {{ $userData->street_type == 'Path' ? 'selected':'' }}>Path</option>
-                                <option value="Pike" {{ $userData->street_type == 'Pike' ? 'selected':'' }}>Pike</option>
-                                <option value="Place" {{ $userData->street_type == 'Place' ? 'selected':'' }}>Place</option>
-                                <option value="Point" {{ $userData->street_type == 'Point' ? 'selected':'' }}>Point</option>
-                                <option value="Ridge" {{ $userData->street_type == 'Ridge' ? 'selected':'' }}>Ridge</option>
-                                <option value="River" {{ $userData->street_type == 'River' ? 'selected':'' }}>River</option>
-                                <option value="Road" {{ $userData->street_type == 'Road' ? 'selected':'' }}>Road</option>
-                                <option value="Row" {{ $userData->street_type == 'Row' ? 'selected':'' }}>Row</option>
-                                <option value="Run" {{ $userData->street_type == 'Run' ? 'selected':'' }}>Run</option>
-                                <option value="Shore" {{ $userData->street_type == 'Shore' ? 'selected':'' }}>Shore</option>
-                                <option value="Shores" {{ $userData->street_type == 'Shores' ? 'selected':'' }}>Shores</option>
-                                <option value="Square" {{ $userData->street_type == 'Square' ? 'selected':'' }}>Square</option>
-                                <option value="Street" {{ $userData->street_type == 'Street' ? 'selected':'' }}>Street</option>
-                                <option value="Terrace" {{ $userData->street_type == 'Terrace' ? 'selected':'' }}>Terrace</option>
-                                <option value="Trail" {{ $userData->street_type == 'Trail' ? 'selected':'' }}>Trail</option>
-                                <option value="Turnpike" {{ $userData->street_type == 'Turnpike' ? 'selected':'' }}>Turnpike</option>
-                                <option value="View" {{ $userData->street_type == 'View' ? 'selected':'' }}>View</option>
-                                <option value="Way" {{ $userData->street_type == 'Way' ? 'selected':'' }}>Way</option>
-                                <option value="Wharf" {{ $userData->street_type == 'Wharf' ? 'selected':'' }}>Wharf</option>
-                            </select>
+                            <input type="text" class="form-control" placeholder="ex: Avenue" name="street_type" id="street_type" value="{{ $userData->street_type }}">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Unit No.</label>
@@ -343,39 +326,9 @@
                             <label class="form-label">City</label>
                             <select class="form-control-select" id="city_select" name="city">
                                 <option value="">@lang('app.select_a_city')</option>
-                                <option value="Barrington" {{ $userData->city == 'Barrington' ? 'selected':'' }}>Barrington</option>
-                                <option value="Bristol" {{ $userData->city == 'test' ? 'selected':'' }}>Bristol</option>
-                                <option value="Burrillville" {{ $userData->city == 'Burrillville' ? 'selected':'' }}>Burrillville</option>
-                                <option value="Central Falls" {{ $userData->city == 'Central Falls' ? 'selected':'' }}>Central Falls</option>
-                                <option value="Charlestown" {{ $userData->city == 'Charlestown' ? 'selected':'' }}>Charlestown</option>
-                                <option value="Coventry" {{ $userData->city == 'Coventry' ? 'selected':'' }}>Coventry</option>
-                                <option value="Cranston" {{ $userData->city == 'Cranston' ? 'selected':'' }}>Cranston</option>
-                                <option value="Cumberland" {{ $userData->city == 'Cumberland' ? 'selected':'' }}>Cumberland</option>
-                                <option value="East Greenwich" {{ $userData->city == 'East Greenwich' ? 'selected':'' }}>East Greenwich</option>
-                                <option value="East Providence" {{ $userData->city == 'East Providence' ? 'selected':'' }}>East Providence</option>
-                                <option value="Glocester" {{ $userData->city == 'Glocester' ? 'selected':'' }}>Glocester</option>
-                                <option value="Hopkinton" {{ $userData->city == 'Hopkinton' ? 'selected':'' }}>Hopkinton</option>
-                                <option value="Johnston" {{ $userData->city == 'Johnston' ? 'selected':'' }}>Johnston</option>
-                                <option value="Lincoln" {{ $userData->city == 'Lincoln' ? 'selected':'' }}>Lincoln</option>
-                                <option value="Middletown" {{ $userData->city == 'Middletown' ? 'selected':'' }}>Middletown</option>
-                                <option value="Narragansett" {{ $userData->city == 'Narragansett' ? 'selected':'' }}>Narragansett</option>
-                                <option value="Newport" {{ $userData->city == 'Newport' ? 'selected':'' }}>Newport</option>
-                                <option value="North Kingstown" {{ $userData->city == 'North Kingstown' ? 'selected':'' }}>North Kingstown</option>
-                                <option value="North Providence" {{ $userData->city == 'North Providence' ? 'selected':'' }}>North Providence</option>
-                                <option value="North Smithfield" {{ $userData->city == 'North Smithfield' ? 'selected':'' }}>North Smithfield</option>
-                                <option value="Pawtucket" {{ $userData->city == 'Pawtucket' ? 'selected':'' }}>Pawtucket</option>
-                                <option value="Providence" {{ $userData->city == 'Providence' ? 'selected':'' }}>Providence</option>
-                                <option value="Portsmouth" {{ $userData->city == 'Portsmouth' ? 'selected':'' }}>Portsmouth</option>
-                                <option value="Richmond" {{ $userData->city == 'Richmond' ? 'selected':'' }}>Richmond</option>
-                                <option value="Scituate" {{ $userData->city == 'Scituate' ? 'selected':'' }}>Scituate</option>
-                                <option value="Smithfield" {{ $userData->city == 'Smithfield' ? 'selected':'' }}>Smithfield</option>
-                                <option value="South Kingstown" {{ $userData->city == 'South Kingstown' ? 'selected':'' }}>South Kingstown</option>
-                                <option value="Tiverton" {{ $userData->city == 'Tiverton' ? 'selected':'' }}>Tiverton</option>
-                                <option value="Warren" {{ $userData->city == 'Warren' ? 'selected':'' }}>Warren</option>
-                                <option value="Warwick" {{ $userData->city == 'Warwick' ? 'selected':'' }}>Warwick</option>
-                                <option value="West Warwick" {{ $userData->city == 'West Warwick' ? 'selected':'' }}>West Warwick</option>
-                                <option value="Westerly" {{ $userData->city == 'Westerly' ? 'selected':'' }}>Westerly</option>
-                                <option value="Woonsocket" {{ $userData->city == 'Woonsocket' ? 'selected':'' }}>Woonsocket</option>
+                                @foreach (\App\City::getAllCities() as $item)
+                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="col-md-6 mb-3">
@@ -452,80 +405,78 @@
                             <label class="form-label">Main Video URL</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 1: Title</label>
-                            <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Url</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 2: Title</label>
-                            <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Url</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 3: Title</label>
-                            <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Url</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
-                        </div>
+                        @if (!$userData->is_landlord())
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Video 1: Title</label>
+                                <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Url</label>
+                                <input type="url" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Video 2: Title</label>
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Url</label>
+                                <input type="url" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Video 3: Title</label>
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Url</label>
+                                <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
 
-            <!-- Work Photos Section -->
-            <div class="card mb-4">
-                <div class="card-body">
-                    <h2 class="card-title mb-4">My Work Photos</h2>
-                    <div class="drag-drop-zone" id="dropZone">
-                        <p class="mb-0">Drag & Drop here or Browse to upload images</p>
-                        <input type="file" id="fileInput" multiple accept="image/*" class="d-none" name="work_photos[]">
-                        <button type="button" class="btn btn-secondary mt-2"
-                            onclick="document.getElementById('fileInput').click()">Browse</button>
-                    </div>
-                    <div class="alerts-container mt-3"></div>
-
-                    <div class="uploaded-images mb-3" id="imagePreview">
-                        <!-- Images will be added here -->
-                    </div>
-
-                    @if($userData->media->isNotEmpty())
-                    @foreach($userData->media->chunk(6) as $chunk)
-                    <div class="row g-3">
-                        @foreach($chunk as $media)
-                        <div class="col-md-2 position-relative">
-                            <img src="{{ asset('files/' . $media->media_name) }}"
-                                class="img-fluid rounded gallery-img" alt="Work photo">
-                            <button class="btn btn-danger btn-sm delete-image"
-                                data-media-id="{{ $media->id }}">
-                                <i class="fas fa-trash-alt"></i>
-                            </button>
+            @if (!$userData->is_landlord())
+                <!-- Work Photos Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">My Work Photos</h2>
+                        <div class="drag-drop-zone" id="dropZone">
+                            <p class="mb-0">Drag & Drop here or Browse to upload images</p>
+                            <input type="file" id="fileInput" multiple accept="image/*" class="d-none" name="work_photos[]">
+                            <button type="button" class="btn btn-secondary mt-2"
+                                onclick="document.getElementById('fileInput').click()">Browse</button>
                         </div>
-                        @endforeach
+                        <div class="alerts-container mt-3"></div>
+
+                        <div class="uploaded-images mb-3" id="imagePreview">
+                            <!-- Images will be added here -->
+                        </div>
+
+                        @if($userData->media->isNotEmpty())
+                            @foreach($userData->media->chunk(6) as $chunk)
+                                <div class="row g-3">
+                                    @foreach($chunk as $media)
+                                    <div class="col-md-2 position-relative">
+                                        <img src="{{ asset('files/' . $media->media_name) }}"
+                                            class="img-fluid rounded gallery-img" alt="Work photo">
+                                        <button class="btn btn-danger btn-sm delete-image"
+                                            data-media-id="{{ $media->id }}">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            @endforeach
+                        @endif
                     </div>
-                    @endforeach
-                    @endif
-
-
-
                 </div>
-            </div>
+            @endif
+
             <input type="hidden" name="profile-type" id="profile-type" value="owner" />
-
             <button type="button" class="btn btn-lg btn-default btn-cancel">Cancel</button>
             <button type="submit" class="btn btn-lg btn-primary btn-save">Save Changes</button>
         </form>
-
-
     </div>
-
 </div>
 
 <!-- Lightbox -->
