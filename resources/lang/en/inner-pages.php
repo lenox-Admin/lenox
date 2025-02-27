@@ -139,7 +139,7 @@ return [
             'section4Tille1' => 'Tips on',
             'section4Tille2' => 'fence installation and maintenance',
             'section4IframeUrl1' => "https://www.youtube.com/embed/_0_6IwZPVcA?si=zG7xmChAKJbwWiXE",
-            'section4Title1' => 'Should be Wood or Vinyl?',
+            'section4Title1' => 'Wood or Vinyl?',
             'section4IframeUrl2' => "https://www.youtube.com/embed/LVNHIMyu240",
             'section4Title2' => 'The TRUE Cost Of Building A Fence',
             'section4IframeUrl3' => "https://www.youtube.com/embed/ueijn3scxz4",
