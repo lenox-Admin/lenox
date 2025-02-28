@@ -4,6 +4,7 @@ namespace App;
 
 class Constants
 {
+    const ACTIVE_STATES = [3965, 3943, 3927];
     const CITIES = [
         "Barrington",
         "Bristol",

@@ -15,4 +15,8 @@ class State extends Model
     public function cities(){
         return $this->hasMany(City::class);
     }
+
+    public static function getAllStates() {
+        return self::whereIn('id', \App\Constants::ACTIVE_STATES)->orderBy('state_name')->get();
+    }
 }
