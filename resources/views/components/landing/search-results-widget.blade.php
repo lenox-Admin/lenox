@@ -43,7 +43,7 @@
                                 <span class="modern-img-indicator">
                                     <i class="fa fa-file-image-o fa"> {{ $ad->media_img->count() }}
                                         Photos</i>
-                                    @if ($ad->user->agent_logo)
+                                    @if (!empty($ad->user->agent_logo))
                                         <img src="{{ url('') }}/uploads/avatar/{{ $ad->user->agent_logo }}"
                                             class="img-logo" />
                                     @else
@@ -124,8 +124,8 @@
                                 &nbsp;{{ $ad->comment, 0, 64 }}</p>
                                 
                                 <p style="color:#999999"; align="center">Presented
-                                    By:<br />{{ ucwords($ad->user->name) }}<br />
-                                    {{ ucwords($ad->user->company) }}
+                                    By:<br />{{ ucwords(@$ad->user->name) }}<br />
+                                    {{ ucwords(@$ad->user->company) }}
                             </div>
                         </article>
                     @endforeach

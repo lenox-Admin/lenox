@@ -97,7 +97,9 @@
                                                                 <option value="" disabled selected>Select a State</option>
                                                                 {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
                                                                 {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
-                                                                <option value="1" {{ @$ad->state_id == 1 ? 'selected':'' }}>Rhode Island</option>
+                                                                @foreach (\App\State::getAllStates() as $item)
+                                                                    <option value="1" {{ @$ad->state_id == $item->id ? 'selected':'' }}>{{ $item->state_name }}</option>
+                                                                @endforeach
                                                             </select>
                                                             <div class="invalid-feedback">Please select a state.</div>
                                                         </div>
