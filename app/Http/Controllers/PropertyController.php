@@ -193,6 +193,7 @@ class PropertyController extends Controller
                     'description',
                     'condo_fee',
                     'assoc_fee',
+                    "year_built",
                 ];
                 break;
             case 'property-details':

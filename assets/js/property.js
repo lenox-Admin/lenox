@@ -91,8 +91,7 @@ $(document).on('ready', function() {
         $(form).find('.validate-year').each(function() {
             const year = $(this).val().trim();
             const currentYear = new Date().getFullYear();
-            const yearPattern = /^\d{4}$/; // Matches years from 1900-2099
-            
+            const yearPattern = /^\d{4}$/; // Matches years from 1900-2099            
             if(year || $(this).prop('required')) {
                 if (!yearPattern.test(year) || parseInt(year) > currentYear) {
                     $(this).addClass('is-invalid');
@@ -156,10 +155,8 @@ $(document).on('ready', function() {
     function addCommaInNum() {
         $("input[data-type='number']").each(function() {
             const value = $(this).val().replace(/,/g, ''); // Remove existing commas
-            if (!isNaN(value)) {
+            if (value.length && !isNaN(value)) {
                 $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
-            } else {
-                $(this).val(0);
             }
         });
     }

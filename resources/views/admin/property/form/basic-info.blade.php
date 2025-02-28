@@ -110,6 +110,16 @@
                                                         </div>
                                                     </div>
                                                 @endif
+                                                @if ($ad->sale_type == 'Commercial_Rental')
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="year_built">Year Built</label>
+                                                            <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
+                                                                placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
+                                                            <div class="invalid-feedback">Please enter a valid year built.</div>
+                                                        </div>
+                                                    </div>
+                                                @endif
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
                                                         <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title="A well written description is crucial for attracting potential buyers."></i></label>
