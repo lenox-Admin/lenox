@@ -55,14 +55,14 @@
                                                         <div class="invalid-feedback">Please enter a valid lot size and unit.</div>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-6">
+                                                {{-- <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_acres">Lot Acres</label>
                                                         <input type="text" data-type="number" class="form-control" name="lot_acres" id="lot_acres" 
                                                             placeholder="Enter Lot Acres" value="{{ $ad->lot_acres ?? null }}">
                                                         <div class="invalid-feedback">Please Enter Lot Acres</div>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_frontage">Frontage in FT</label>

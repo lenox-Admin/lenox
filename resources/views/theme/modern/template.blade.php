@@ -979,27 +979,27 @@ if (isset($ad->multi_rent10)) {
                     @endif
                 </div>
                 <div class="col-md-2 col-sm-4 col-xs-4" align="center">
-                    @if (isset($ad->lot_sqft))
+                    @if ($ad->lot_size_unit == 'sq_ft')
                         <div class="col-md-6">
                             <img src="https://1-800.lenoxproperty.com/assets/images/lot-size.png" />
                         </div>
                         <div class="col-md-6">
                             <div class="row">
                                 <p class="small-info">Lot sqft:</p>
-                                {{ $ad->lot_sqft }} sqft
+                                {{ $ad->lot_size_unit }} sqft
                             </div>
                         </div>
                     @endif
                 </div>
                 <div class="col-md-2 col-sm-4 col-xs-4" align="center">
-                    @if ($ad->lot_acres)
+                    @if ($ad->lot_size_unit == 'acre')
                         <div class="col-md-6">
                             <img src="https://1-800.lenoxproperty.com/assets/img/acres.png" />
                         </div>
                         <div class="col-md-6">
                             <div class="row">
                                 <p class="small-info">Lot Acres:</p>
-                                {{ $ad->lot_acres }}
+                                {{ $ad->lot_size_unit }}
                             </div>
                         </div>
                     @endif
