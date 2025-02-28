@@ -6,7 +6,7 @@
 <style>
     .remove-property-btn {
         font-size: 18px;
-        width: 10px;
+        width: auto;
         border: none !important;
     }
     .remove-property-btn:hover {

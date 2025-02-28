@@ -28,32 +28,32 @@
                                                 @if (@$ad->sale_type == "Commercial_Sale")
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="stories">Number of Stories *</label>
+                                                            <label for="stories">Number of Stories</label>
                                                             <input type="text" data-type="number" class="form-control" name="stories" id="stories" 
-                                                                placeholder="Enter Number of Stories" value="{{ $ad->stories ?? null }}" required>
+                                                                placeholder="Enter Number of Stories" value="{{ $ad->stories ?? null }}">
                                                             <div class="invalid-feedback">Please enter number of stories</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="comm_units">Number of Commercial Units *</label>
+                                                            <label for="comm_units">Number of Commercial Units</label>
                                                             <input type="text" data-type="number" class="form-control" name="comm_units" id="comm_units" 
-                                                                placeholder="Enter Number of Commercial Units" value="{{ $ad->comm_units ?? null }}" required>
+                                                                placeholder="Enter Number of Commercial Units" value="{{ $ad->comm_units ?? null }}">
                                                             <div class="invalid-feedback">Please enter number of commercial units</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="res_units">Number of Residential Units *</label>
+                                                            <label for="res_units">Number of Residential Units</label>
                                                             <input type="text" data-type="number" class="form-control" name="res_units" id="res_units" 
-                                                                placeholder="Enter Number of Residential Units" value="{{ $ad->res_units ?? null }}" required>
+                                                                placeholder="Enter Number of Residential Units" value="{{ $ad->res_units ?? null }}">
                                                             <div class="invalid-feedback">Please enter number of residential units</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="tenancy" class="form-label">Tenancy * </label>
-                                                            <select class="form-control" id="tenancy" name="tenancy" required>
+                                                            <label for="tenancy" class="form-label">Tenancy</label>
+                                                            <select class="form-control" id="tenancy" name="tenancy">
                                                                 <option value="" disabled selected>Select Tenancy</option>
                                                                 @foreach (["Single", "Multiple"] as $item)
                                                                     <option value="{{ $item }}" @if(@$ad->tenancy == $item) selected @endif>{{ $item }}</option>
@@ -64,43 +64,43 @@
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="opercentage">Occupancy % *</label>
+                                                            <label for="opercentage">Occupancy %</label>
                                                             <input type="text" data-type="number" class="form-control" name="opercentage" id="opercentage" 
-                                                                placeholder="Enter Occupancy %" value="{{ $ad->opercentage ?? null }}" required>
+                                                                placeholder="Enter Occupancy %" value="{{ $ad->opercentage ?? null }}">
                                                             <div class="invalid-feedback">Please enter occupancy %</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="caprate">Cap Rate % *</label>
+                                                            <label for="caprate">Cap Rate %</label>
                                                             <input type="text" data-type="number" class="form-control" name="caprate" id="caprate" 
-                                                                placeholder="Enter Cap Rate %" value="{{ $ad->caprate ?? null }}" required>
+                                                                placeholder="Enter Cap Rate %" value="{{ $ad->caprate ?? null }}">
                                                             <div class="invalid-feedback">Please enter cap rate %</div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-6">
+                                                    {{-- <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="comm_use">Property Use *</label>
+                                                            <label for="comm_use">Property Use</label>
                                                             <input type="text" data-type="number" class="form-control" name="comm_use" id="comm_use" 
-                                                                placeholder="Enter Property Use" value="{{ $ad->comm_use ?? null }}" required>
+                                                                placeholder="Enter Property Use" value="{{ $ad->comm_use ?? null }}">
                                                             <div class="invalid-feedback">Please enter cap rate %</div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-sm-6">
+                                                    </div> --}}
+                                                    {{-- <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="building_class">Building Class *</label>
+                                                            <label for="building_class">Building Class</label>
                                                             <input type="text" data-type="number" class="form-control" name="building_class" id="building_class" 
-                                                                placeholder="Enter Building Class" value="{{ $ad->building_class ?? null }}" required>
+                                                                placeholder="Enter Building Class" value="{{ $ad->building_class ?? null }}">
                                                             <div class="invalid-feedback">Please enter cap rate %</div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-sm-6">
+                                                    </div> --}}
+                                                    {{-- <div class="col-sm-6">
                                                         <div class="form-group">
-                                                            <label for="sqft_price">Location Description *</label>
-                                                            <textarea name="location" class="form-control" id="location" cols="30" rows="4" required>{{ @$ad->location }}</textarea>
+                                                            <label for="sqft_price">Location Description</label>
+                                                            <textarea name="location" class="form-control" id="location" cols="30" rows="4">{{ @$ad->location }}</textarea>
                                                             <div class="invalid-feedback">Please enter cap rate %</div>
                                                         </div>
-                                                    </div>
+                                                    </div> --}}
                                                 @else
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
@@ -109,23 +109,6 @@
                                                                 <option value="" disabled selected>Select land status</option>
                                                                 @foreach (\App\Constants::LAND_STATUS as $key => $value)
                                                                     <option value="{{ $key }}" @if($ad->land_status == $key) selected @endif>{{ $value }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="approved_lots" class="form-label">Number of Approved Lots</label>
-                                                            <input type="text" data-type="number" class="form-control" id="approved_lots" name="approved_lots" placeholder="Enter Number of Approved Lots" value="{{ $ad->approved_lots ?? null }}">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="prop_zoning" class="form-label">Property Zoning</label>
-                                                            <select class="form-control" id="prop_zoning" name="prop_zoning">
-                                                                <option value="" disabled selected>Select property zoning</option>
-                                                                @foreach (\App\Constants::PROPERTYZONING as $key => $value)
-                                                                    <option value="{{ $key }}" @if($ad->prop_zoning == $key) selected @endif>{{ $value }}</option>
                                                                 @endforeach
                                                             </select>
                                                         </div>

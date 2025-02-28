@@ -210,7 +210,8 @@ class PropertyController extends Controller
                     "space_available",
                     "building_size",
                     "lease_type",
-                    "total_units"
+                    "total_units",
+                    'prop_zoning',
                 ];
                 break;
             case 'condo-details':
@@ -232,6 +233,10 @@ class PropertyController extends Controller
                     "lot_sqft",
                     "lot_acres",
                     "lot_frontage",
+                    "prop_zoning",
+                    "approved_lots",
+                    'lot_size',
+                    'lot_size_unit',
                 ], array_keys(\App\Constants::LAND_UTILITIES));
                 break;
             case 'unit-details':
