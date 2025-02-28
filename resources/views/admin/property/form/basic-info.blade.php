@@ -44,7 +44,7 @@
                                                         <div class="invalid-feedback">Please enter price.</div>
                                                     </div>
                                                 </div>
-                                                @if ($ad->sale_type == 'Multi-Family')
+                                                @if ($ad->sale_type != 'Multi-Family')
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         @php
