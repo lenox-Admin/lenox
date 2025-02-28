@@ -117,6 +117,30 @@
                                                         <div class="invalid-feedback">Please enter property description.</div>
                                                     </div>
                                                 </div>
+                                                @if ($ad->sale_type == 'Condo')
+                                                    <div class="col-sm-12">
+                                                        <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">HOA details</p>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="condo_fee" class="form-label">HOA Fee *</label>
+                                                            <input type="text" data-type="number" class="form-control" id="condo_fee" name="condo_fee" placeholder="Enter HOA Fee" value="{{ $ad->condo_fee ?? null }}" required>
+                                                            <div class="invalid-feedback">Please enter HOA Fee.</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="assoc_fee" class="form-label">HOA Fee Frequency * </label>
+                                                            <select class="form-control" id="assoc_fee" name="assoc_fee" required>
+                                                                <option value="" disabled selected>Select HOA Fee Frequency</option>
+                                                                @foreach (["Per Month", "Quarterly", "Annually"] as $item)
+                                                                    <option value="{{ $item }}" @if(@$ad->assoc_fee == $item) selected @endif>{{ $item }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <div class="invalid-feedback">Please select HOA Fee Frequency.</div>
+                                                        </div>
+                                                    </div>
+                                                @endif
                                                 @include('admin.property.include.buttons')
                                             </div>
                                         </div>
