@@ -37,7 +37,7 @@
                                                         <input type="text" data-type="number" class="form-control" id="num_levels" name="num_levels" value="{{ $ad->num_levels ?? null }}" placeholder="Enter number of levels">
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-6">
+                                                {{-- <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="above" class="form-label">Above Grade Sq Footage *</label>
                                                         <input type="text" data-type="number" class="form-control" id="above" name="above" value="{{ $ad->above ?? null }}" placeholder="Enter above grade Sq Footage" required>
@@ -49,7 +49,7 @@
                                                         <label for="below" class="form-label">Below Grade Sq Footage</label>
                                                         <input type="text" data-type="number" class="form-control" id="below" name="below" value="{{ $ad->below ?? null }}" placeholder="Enter below grade Sq Footage">
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="basement_type" class="form-label">Basement Type * </label>
