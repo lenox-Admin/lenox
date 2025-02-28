@@ -31,7 +31,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_sqft">Lot Square Footage</label>
-                                                        <input type="number" class="form-control" name="lot_sqft" id="lot_sqft" 
+                                                        <input type="text" data-type="number" class="form-control" name="lot_sqft" id="lot_sqft" 
                                                             placeholder="Enter Lot Square Footage" value="{{ $ad->lot_sqft ?? null }}">
                                                         <div class="invalid-feedback">Please Enter Lot Square Footage</div>
                                                     </div>
@@ -39,7 +39,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_acres">Lot Acres</label>
-                                                        <input type="number" class="form-control" name="lot_acres" id="lot_acres" 
+                                                        <input type="text" data-type="number" class="form-control" name="lot_acres" id="lot_acres" 
                                                             placeholder="Enter Lot Acres" value="{{ $ad->lot_acres ?? null }}">
                                                         <div class="invalid-feedback">Please Enter Lot Acres</div>
                                                     </div>
@@ -47,7 +47,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_frontage">Frontage</label>
-                                                        <input type="number" class="form-control" name="lot_frontage" id="lot_frontage" 
+                                                        <input type="text" data-type="number" class="form-control" name="lot_frontage" id="lot_frontage" 
                                                             placeholder="Enter Frontage" value="{{ $ad->lot_frontage ?? null }}">
                                                     </div>
                                                 </div>

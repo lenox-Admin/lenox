@@ -10,12 +10,23 @@
         <div class="invalid-feedback">Please select heating type.</div>
     </div>
 </div>
-<div class="col-md-6">
+{{-- <div class="col-md-6">
     <div class="form-group">
         <label for="year_built">Year Built</label>
-        <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
+        <input type="text" data-type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
             placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}">
         <div class="invalid-feedback">Please enter a valid year built.</div>
+    </div>
+</div> --}}
+<div class="col-sm-6">
+    <div class="form-group">
+        <label for="heating_fuel" class="form-label">Heating Fuel</label>
+        <select class="form-control" id="heating_fuel" name="heating_fuel">
+            <option value="" disabled selected>Select Heating Fuel</option>
+            @foreach (\App\Constants::HEATING_FUEL as $key => $value)
+                <option value="{{ $key }}" @if ($ad->heating_fuel == $key) selected @endif>{{ $value }}</option>
+            @endforeach
+        </select>
     </div>
 </div>
 <div class="col-md-6">

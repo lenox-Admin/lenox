@@ -315,6 +315,7 @@ class PropertyController extends Controller
                     "location",
                     "building_class",
                     'year_built',
+                    'heating_fuel'
                 ], array_keys(\App\Constants::AMENITIES));
                 break;
         }

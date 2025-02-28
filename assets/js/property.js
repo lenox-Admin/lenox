@@ -5,7 +5,7 @@ const $dragBox = $(".drag-box");
 // let originalFiles = []; // Array to track the initial files for reordering
 const $multiUnitsDropdown = $('#total_units');
 $(document).on('ready', function() {
-
+    addCommaInNum();
     // On submit button click, crop and submit the form with AJAX
     $('#submit-btn').on('click', function(e) {
         e.preventDefault();
@@ -150,6 +150,17 @@ $(document).on('ready', function() {
         $("input[data-type='number']").each(function() {
             const value = $(this).val().replace(/,/g, ''); // Remove commas
             $(this).val(value); // Set the clean value
+        });
+    }
+
+    function addCommaInNum() {
+        $("input[data-type='number']").each(function() {
+            const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+            if (!isNaN(value)) {
+                $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+            } else {
+                $(this).val(0);
+            }
         });
     }
 

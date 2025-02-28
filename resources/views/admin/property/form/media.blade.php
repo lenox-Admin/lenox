@@ -31,6 +31,7 @@
                                                         <span class="loader" style="display: none;"></span>
                                                         <div class="drag-box-inner">
                                                             <p>Drag & Drop here to upload images
+                                                                <span>Upload a JPG or PNG (Max 2MB)<br> (Recommended 1200x800px, oversized images will be resized).</span>
                                                                 {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
                                                             </p>
                                                             <div class="d-flex justify-content-center mt-6">
@@ -62,7 +63,9 @@
                                                 </div>
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label for="property_video_url">Property Video URL</label>
+                                                        <label for="property_video_url">Property Video URL
+                                                            <i class="fa fa-info-circle" title="A property Video will greatly enhance your listing. You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos."></i>
+                                                        </label>
                                                         <input type="text" class="form-control url-input" name="property_video_url" id="property_video_url" 
                                                             placeholder="Enter Property Video URL" value="{{ $ad->property_video_url ?? null }}">
                                                         <div class="invalid-feedback">Please enter a valid url</div>
@@ -70,7 +73,9 @@
                                                 </div>
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label for="neighborhood_video_url">Neighborhood Video URL</label>
+                                                        <label for="neighborhood_video_url">Neighborhood Video URL
+                                                            <i class="fa fa-info-circle" title="You can either include someone else’s neighborhood Video or create your own to help brand yourself."></i>
+                                                        </label>
                                                         <input type="text" class="form-control url-input" name="neighborhood_video_url" id="neighborhood_video_url" 
                                                             placeholder="Enter Neighborhood Video URL" value="{{ $ad->neighborhood_video_url ?? null }}">
                                                         <div class="invalid-feedback">Please enter a valid url</div>

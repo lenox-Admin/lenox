@@ -34,7 +34,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="taxes">Taxes *</label>
-                                                            <input type="number" class="form-control" name="taxes" id="taxes" 
+                                                            <input type="text" data-type="number" class="form-control" name="taxes" id="taxes" 
                                                                 placeholder="Enter Taxes" value="{{ $ad->taxes ?? null }}" required>
                                                             <div class="invalid-feedback">Please enter taxes.</div>
                                                         </div>
@@ -60,7 +60,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="assessment">Assessment *</label>
-                                                            <input type="number" class="form-control" name="assessment" id="assessment" 
+                                                            <input type="text" data-type="number" class="form-control" name="assessment" id="assessment" 
                                                                 placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
                                                             <div class="invalid-feedback">Please enter assesment</div>
                                                         </div>

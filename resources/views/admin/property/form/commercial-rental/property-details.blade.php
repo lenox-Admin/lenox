@@ -1,7 +1,7 @@
 <div class="col-sm-6">
     <div class="form-group">
         <label for="space_available">Space Available in Sq Ft *</label>
-        <input type="number" class="form-control" name="space_available" id="space_available" 
+        <input type="text" data-type="number" class="form-control" name="space_available" id="space_available" 
             placeholder="Enter space available" value="{{ $ad->space_available ?? null }}" required>
         <div class="invalid-feedback">Please enter a valid space</div>
     </div>
@@ -9,7 +9,7 @@
 <div class="col-sm-6">
     <div class="form-group">
         <label for="building_size">Building Size in Sq Ft</label>
-        <input type="number" class="form-control" name="building_size" id="building_size" 
+        <input type="text" data-type="number" class="form-control" name="building_size" id="building_size" 
             placeholder="Enter building size" value="{{ $ad->building_size ?? null }}">
     </div>
 </div>
@@ -17,7 +17,7 @@
     <div class="form-group">
         <label for="lot_size" class="form-label">Lot Size</label>
         <div class="input-group ">
-            <input type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}">
+            <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}">
             <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
                 <option value="sq_ft" selected>Sq Ft.</option>
                 <option value="acre">Acre</option>
