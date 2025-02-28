@@ -377,46 +377,61 @@ class PropertyController extends Controller
     }
 	
 	/**
-	 * uploadMedia
-	 *
-	 * @param  mixed $request
-	 * @return void
-	 */
-	public function uploadMedia(Request $request, Ad $ad) {
+     * uploadMedia
+     *
+     * @param  mixed $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function uploadMedia(Request $request, Ad $ad) {
         try {
+            // Validate the request
+            $request->validate([
+                'images.*' => 'required|mimes:jpg,png|max:2048', // Only JPG & PNG, max 2MB
+                'order.*'  => 'integer' // Ensure order is an integer
+            ]);
+
             $uploadedImages = [];
-            if(!empty($ad)) {
+
+            if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
+
                 foreach ($files as $index => $livefile) {
-                    $name = Carbon::now()->valueOf() ."-". $livefile->getClientOriginalName();
+                    $name = Carbon::now()->valueOf() . "-" . $livefile->getClientOriginalName();
                     $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
                     $imageThumbName = 'public/uploads/images/thumbs/' . $name;
-                    $livefile->move(public_path().'/public/uploads/images/', $name);
-                    current_disk()->put($imageThumbName, $resized_thumb->__toString (), 'public');
+                    
+                    // Move the main image
+                    $livefile->move(public_path() . '/public/uploads/images/', $name);
+                    current_disk()->put($imageThumbName, $resized_thumb->__toString(), 'public');
+
                     $media = Media::create([
-                        'user_id' => Auth::user()->id,
+                        'user_id' => Auth::id(),
                         'ad_id' => $ad->id,
                         'media_name' => $name,
                         'type' => 'image',
-                        'storage' => get_option ( 'default_storage' ),
+                        'storage' => get_option('default_storage'),
                         'ref' => 'ad',
-                        'image_order' => $order[$index]
+                        'image_order' => $order[$index] ?? 0
                     ]);
-    
-                    // Push the saved image details (id, image_url) into the response array
+
+                    // Push uploaded image details
                     $uploadedImages[] = [
                         'id' => $media->id,
                         'image_url' => media_url($media, true)
                     ];
                 }
             }
-    
+
             return response()->json($uploadedImages);
-        } catch(\Exception $e) {
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['error' => $e->errors()], 422);
+        } catch (\Exception $e) {
             Log::error($e);
-        } 
+            return response()->json(['error' => 'Something went wrong. Please try again.'], 500);
+        }
     }
+
     
     /**
      * updateMediaOrder
