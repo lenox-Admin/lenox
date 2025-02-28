@@ -190,7 +190,9 @@ class PropertyController extends Controller
                     'type',
                     'comm_type',
                     'land_type',
-                    'description'
+                    'description',
+                    'condo_fee',
+                    'assoc_fee',
                 ];
                 break;
             case 'property-details':
@@ -217,8 +219,6 @@ class PropertyController extends Controller
                     'attached_bath',
                     'half_bath',
                     'square_unit_space',
-                    'condo_fee',
-                    'assoc_fee',
                     'complex_name',
                     'total_units',
                     'pool_type',
