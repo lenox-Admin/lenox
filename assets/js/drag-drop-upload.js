@@ -62,29 +62,36 @@ $(document).on('ready', function() {
         uploadImages(files, hideDragLoader); // Pass `hideDragLoader` as a callback to remove the loader
     });
 
-    // Function to upload images via AJAX
+    // Function to upload images via AJAX with validation
     const uploadImages = (files, callback) => {
         const formData = new FormData();
 
-        // Add each image to FormData along with its order
         $.each(files, function (index, file) {
-            if (!file.type.startsWith("image/")) return; // Skip non-image files
-            formData.append("images[]", file); // Append the file
-            formData.append("order[]", index); // Append the file's order
+            if (!file.type.startsWith("image/")) {
+                toastr.error("Only JPG and PNG files are allowed.");
+                return; // Skip non-image files
+            }
+            
+            if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                toastr.error("File size must not exceed 2MB.");
+                return;
+            }
+
+            formData.append("images[]", file);
+            formData.append("order[]", index);
         });
 
         // AJAX call to upload images
         $.ajax({
             url: uploadUrl,
-            type: 'POST',
+            type: "POST",
             data: formData,
             contentType: false,
             processData: false,
             headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
             },
             success: function (data) {
-                // Append uploaded images to the container
                 $.each(data, function (index, image) {
                     const imgHtml = `
                         <div class="col-sm-3 position-relative mb-5">
@@ -98,15 +105,24 @@ $(document).on('ready', function() {
                     `;
                     $(".img-container").append(imgHtml);
                 });
+                toastr.success("Images uploaded successfully!");
             },
-            error: function (xhr, status, error) {
-                console.error("Upload failed: " + error);
+            error: function (xhr) {
+                if (xhr.status === 422) {
+                    let errors = xhr.responseJSON.error;
+                    $.each(errors, function (key, value) {
+                        toastr.error(value[0]); // Show first error
+                    });
+                } else {
+                    toastr.error("Upload failed. Please try again.");
+                }
             },
             complete: function () {
-                callback(); // Hide loader after AJAX completes
+                callback();
             }
         });
     };
+
 
     // Initialize sortable for the images container
     $(".img-container").sortable({
