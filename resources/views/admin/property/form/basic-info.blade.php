@@ -28,7 +28,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="title-input-id" class="form-label">Property Title * 
-                                                            <i class="fa fa-info-circle" title="This will not show up on the website. The title is for YOU in your dashboard and how you label the property."></i>
+                                                            <i class="fa fa-info-circle" title="Title will not show up on the website. This is how it will be labeled in your dashboard."></i>
                                                         </label>
                                                         <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter Your Title" value="{{ $ad->title ?? null }}" required>
                                                         <div class="invalid-feedback">Please enter property title.</div>
@@ -40,10 +40,11 @@
                                                             $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
                                                         @endphp
                                                         <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
-                                                        <input type="text" data-type='number' class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
+                                                        <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
                                                         <div class="invalid-feedback">Please enter price.</div>
                                                     </div>
                                                 </div>
+                                                @if ($ad->sale_type == 'Multi-Family')
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         @php
@@ -60,7 +61,6 @@
                                                                 @endphp
                                                                 @break
                                                             @case("Rental")
-                                                            @case("Multi-Family")
                                                             @case("Commercial_Rental")
                                                                 @php
                                                                     $typeArray = \App\Constants::PROPERTY_TYPE[$ad->sale_type];
@@ -93,6 +93,7 @@
                                                         <div class="invalid-feedback">Please select {{ strtolower($label) }}.</div>
                                                     </div>
                                                 </div>
+                                                @endif
                                                 @if ($ad->sale_type == 'Commercial_Sale')
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
@@ -111,7 +112,7 @@
                                                 @endif
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title=""></i></label>
+                                                        <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title="A well written description is crucial for attracting potential buyers."></i></label>
                                                         <textarea name="description" class="form-control" id="description-textarea" cols="30" rows="10" required>{{ $ad->description ?? null }}</textarea>
                                                         <div class="invalid-feedback">Please enter property description.</div>
                                                     </div>

@@ -12,7 +12,7 @@
 <div class="col-sm-6">
     <div class="form-group">
         <label for="square_unit_space">Overall Square Footage *</label>
-        <input type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
+        <input type="text" data-type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
             placeholder="Enter Overall Square Footage" value="{{ $ad->square_unit_space ?? null }}" required>
         <div class="invalid-feedback">Please enter a valid space</div>
     </div>
@@ -21,7 +21,7 @@
     <div class="form-group">
         <label for="lot_size" class="form-label">Lot Size *</label>
         <div class="input-group ">
-            <input type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}"  required>
+            <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}"  required>
             <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
                 <option value="sq_ft" selected>Sq Ft.</option>
                 <option value="acre">Acre</option>
@@ -41,7 +41,7 @@
         </select>
     </div>
 </div> --}}
-<div class="col-sm-6">
+{{-- <div class="col-sm-6">
     <div class="form-group">
         <label for="pandl" class="form-label">P and L Statement</label>
         <select class="form-control" id="pandl" name="pandl">
@@ -51,18 +51,18 @@
             @endforeach
         </select>
     </div>
-</div>
+</div> --}}
 <div class="col-sm-6">
     <div class="form-group">
         <label for="owner_exp">Owner Annual Expenses</label>
-        <input type="number" class="form-control" name="owner_exp" id="owner_exp" 
+        <input type="text" data-type="number" class="form-control" name="owner_exp" id="owner_exp" 
             placeholder="Enter Owner Annual Expenses" value="{{ $ad->owner_exp ?? null }}">
     </div>
 </div>
 <div class="col-sm-6">
     <div class="form-group">
         <label for="owner_inc">Owner Annual Income</label>
-        <input type="number" class="form-control" name="owner_inc" id="owner_inc" 
+        <input type="text" data-type="number" class="form-control" name="owner_inc" id="owner_inc" 
             placeholder="Enter Owner Annual Income" value="{{ $ad->owner_inc ?? null }}">
     </div>
 </div>

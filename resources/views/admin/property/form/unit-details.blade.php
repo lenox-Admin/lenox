@@ -31,8 +31,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label for="total_units" class="form-label">Number of Units</label>
-                                                        <select class="form-control" id="total_units" name="total_units">
+                                                        <label for="total_units" class="form-label">Number of Units *</label>
+                                                        <select class="form-control" id="total_units" name="total_units" required>
                                                             @foreach (range(1,4) as $item)
                                                                 <option value="{{ $item }}" @if(@$ad->total_units == $item || $loop->first) selected @endif>{{ $item }}</option>
                                                             @endforeach
@@ -105,7 +105,7 @@
                                                                 <div class="col-sm-6">
                                                                     <div class="form-group">
                                                                         <label for="multi_sqft_{{ $unitNumber }}">Square Footage</label>
-                                                                        <input type="number" class="form-control" value="{{ @$ad->{"multi_sqft$key"} }}" name="unit_details[{{ $unitNumber }}][multi_sqft]" id="multi_sqft_{{ $unitNumber }}" placeholder="Enter Sq. Footage">
+                                                                        <input type="text" data-type="number" class="form-control" value="{{ @$ad->{"multi_sqft$key"} }}" name="unit_details[{{ $unitNumber }}][multi_sqft]" id="multi_sqft_{{ $unitNumber }}" placeholder="Enter Sq. Footage">
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-6">
@@ -122,7 +122,7 @@
                                                                 <div class="col-sm-6">
                                                                     <div class="form-group">
                                                                         <label for="multi_rent_{{ $unitNumber }}">Rent</label>
-                                                                        <input type="number" class="form-control" value="{{ @$ad->{"multi_rent$key"} }}" name="unit_details[{{ $unitNumber }}][multi_rent]" id="multi_rent_{{ $unitNumber }}" placeholder="Enter Rent">
+                                                                        <input type="text" data-type="number" class="form-control" value="{{ @$ad->{"multi_rent$key"} }}" name="unit_details[{{ $unitNumber }}][multi_rent]" id="multi_rent_{{ $unitNumber }}" placeholder="Enter Rent">
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-6">

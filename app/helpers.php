@@ -528,8 +528,8 @@ if (!function_exists('getAddPropertySteps')) {
                     'ameneties'              => 'Ameneties',
                     'interior-details'       => 'Interior details',
                     'ameneties'              => 'Ameneties',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
             case 'Condo':
@@ -538,8 +538,8 @@ if (!function_exists('getAddPropertySteps')) {
                     'ameneties'              => 'Ameneties',
                     'interior-details'       => 'Interior details',
                     'ameneties'              => 'Ameneties',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
             case 'Rental':
@@ -552,24 +552,24 @@ if (!function_exists('getAddPropertySteps')) {
             case 'Commercial_Rental':
                 $stepsArray += [
                     'property-details'       => 'Property Details',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
             case 'Commercial_Sale':
                 $stepsArray += [
                     'property-details'       => 'Property Details',
                     'supplementary-details'  => 'Supplementary Details',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
             case 'land_sale':
                 $stepsArray += [
                     'land-details'           => 'Land Details',
                     'supplementary-details'  => 'Supplementary Details',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
             
@@ -579,8 +579,8 @@ if (!function_exists('getAddPropertySteps')) {
                     'ameneties'              => 'Ameneties',
                     'interior-details'       => 'Interior details',
                     'ameneties'              => 'Ameneties',
-                    'media'                  => 'Media',
                     'additional-information' => 'Additional Information',
+                    'media'                  => 'Media',
                 ];
                 break;
         }

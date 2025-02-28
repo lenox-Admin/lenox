@@ -65,7 +65,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="square_unit_space">How big is the space? (Total Finished Sq. FT) *</label>
-                                                        <input type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
+                                                        <input type="text" data-type="number" class="form-control" name="square_unit_space" id="square_unit_space" 
                                                             placeholder="Sq. Footage" value="{{ $ad->square_unit_space ?? null }}" required>
                                                         <div class="invalid-feedback">Please enter a valid space</div>
                                                     </div>
@@ -76,7 +76,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="condo_fee" class="form-label">HOA Fee *</label>
-                                                        <input type="text" data-type='number' class="form-control" id="condo_fee" name="condo_fee" placeholder="Enter HOA Fee" value="{{ $ad->condo_fee ?? null }}" required>
+                                                        <input type="text" data-type="number" class="form-control" id="condo_fee" name="condo_fee" placeholder="Enter HOA Fee" value="{{ $ad->condo_fee ?? null }}" required>
                                                         <div class="invalid-feedback">Please enter HOA Fee.</div>
                                                     </div>
                                                 </div>
