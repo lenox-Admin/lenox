@@ -21,9 +21,17 @@
 </div>
 <div class="col-sm-6">
     <div class="form-group">
-        <label for="total_units">Number of Units</label>
+        <label for="total_units">Number of Units
+            <i class="fa fa-info-circle" title="Enter up to 12 Property Features which will help set your listing apart and attract potential tenants."></i>
+        </label>
         <input type="text" data-type="number" class="form-control" name="total_units" id="total_units" 
             placeholder="Enter Total Units" value="{{ $ad->total_units ?? null }}">
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="form-group">
+        <label for="prop_zoning" class="form-label">Property Zoning</label>
+        <input type="text" class="form-control" name="prop_zoning" id="prop_zoning" placeholder="Enter Property Zoning" value="{{ $ad->prop_zoning ?? null }}">
     </div>
 </div>
 
@@ -35,7 +43,7 @@
     <button type="button" class="btn btn-default remove-property-btn ml-2" style="visibility: hidden;"><i class="fa fa-trash" aria-hidden="true"></i></button>
 </div>
 
-@foreach (range(2,6) as $item)
+@foreach (range(2,12) as $item)
     @php
         $fieldName = "pf$item";
     @endphp
@@ -63,7 +71,7 @@
         e.preventDefault();
         var currentFields = $('.addFeatures').length;
         // Only allow adding new property field if it's less than 6
-        if (currentFields < 6) {
+        if (currentFields < 12) {
             var newProperty = $('#addFeatures').clone();
             fieldCount++;
             newProperty.find('input')
@@ -77,7 +85,7 @@
                 newProperty.remove();  // Remove the clicked property input field
             });
         } else {
-            toastr.error('You cannot add more than 6 properties.');
+            toastr.error('You cannot add more than 12 properties.');
         }
     });
 

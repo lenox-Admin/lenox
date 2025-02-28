@@ -72,7 +72,7 @@
                                                                 placeholder="Enter County" value="{{ $ad->county ?? null }}">
                                                         </div>
                                                     </div>
-                                                    @if ($ad->sale_type != 'Commercial_Sale')
+                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="water" class="form-label">Water *</label>

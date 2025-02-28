@@ -559,8 +559,8 @@ if (!function_exists('getAddPropertySteps')) {
             case 'Commercial_Sale':
                 $stepsArray += [
                     'property-details'       => 'Property Details',
-                    'supplementary-details'  => 'Supplementary Details',
                     'additional-information' => 'Additional Information',
+                    'supplementary-details'  => 'Supplementary Details',
                     'media'                  => 'Media',
                 ];
                 break;

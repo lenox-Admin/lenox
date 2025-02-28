@@ -28,12 +28,31 @@
                                                 <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Size</p>
                                                 </div>
-                                                <div class="col-sm-6">
+                                                {{-- <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="lot_sqft">Lot Square Footage</label>
                                                         <input type="text" data-type="number" class="form-control" name="lot_sqft" id="lot_sqft" 
                                                             placeholder="Enter Lot Square Footage" value="{{ $ad->lot_sqft ?? null }}">
                                                         <div class="invalid-feedback">Please Enter Lot Square Footage</div>
+                                                    </div>
+                                                </div> --}}
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="prop_zoning" class="form-label">Zoning</label>
+                                                        <input type="text" class="form-control" name="prop_zoning" id="prop_zoning" placeholder="Enter Zoning" value="{{ $ad->prop_zoning ?? null }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="lot_size" class="form-label">Lot Size *</label>
+                                                        <div class="input-group ">
+                                                            <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}"  required>
+                                                            <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
+                                                                <option value="sq_ft" selected>Sq Ft.</option>
+                                                                <option value="acre" @if($ad->lot_size_unit == 'acre') selected @endif>Acre</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="invalid-feedback">Please enter a valid lot size and unit.</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
@@ -46,9 +65,15 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="lot_frontage">Frontage</label>
+                                                        <label for="lot_frontage">Frontage in FT</label>
                                                         <input type="text" data-type="number" class="form-control" name="lot_frontage" id="lot_frontage" 
                                                             placeholder="Enter Frontage" value="{{ $ad->lot_frontage ?? null }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="approved_lots" class="form-label">Number of Approved Lots</label>
+                                                        <input type="text" data-type="number" class="form-control" id="approved_lots" name="approved_lots" placeholder="Enter Number of Approved Lots" value="{{ $ad->approved_lots ?? null }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-12">
