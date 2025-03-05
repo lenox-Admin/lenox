@@ -222,10 +222,18 @@ if (isset($ad->multi_rent10)) {
                     </div>
                 @endif
             @endforeach
-            <div class="centered"><a href="javascript:void(0)" onclick="openNav()"><span
-                        class="modern-details-img-indicator">
-                        <i class="fa fa-expand"> Show All {{ $ad->media_img->count() }} Photos</i>
-            </div>
+            @if ($ad->media_img->count() == 0)
+                <div class="portfolio-item bootstrap wordpress col-xs-12 col-sm-4 col-md-12 col-lg-12 nopadding">
+                    <div class="recent-work-wrap">
+                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
+                    </div>
+                </div>
+            @else                
+                <div class="centered"><a href="javascript:void(0)" onclick="openNav()"><span
+                            class="modern-details-img-indicator">
+                            <i class="fa fa-expand"> Show All {{ $ad->media_img->count() }} Photos</i>
+                </div>
+            @endif
         </div>
     </div>
 @else
@@ -258,10 +266,18 @@ if (isset($ad->multi_rent10)) {
                     </div>
                 @endif
             @endforeach
-            <div class="centered"><a href="javascript:void(0)" onclick="openNav()"><span
-                        class="modern-details-img-indicator">
-                        <i class="fa fa-expand"> Show All {{ $ad->media_img->count() }} Photos</i>
-            </div>
+            @if ($ad->media_img->count() == 0)
+                <div class="portfolio-item bootstrap wordpress col-xs-12 col-sm-4 col-md-12 col-lg-12 nopadding">
+                    <div class="recent-work-wrap">
+                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
+                    </div>
+                </div>
+            @else                
+                <div class="centered"><a href="javascript:void(0)" onclick="openNav()"><span
+                            class="modern-details-img-indicator">
+                            <i class="fa fa-expand"> Show All {{ $ad->media_img->count() }} Photos</i>
+                </div>
+            @endif
         </div>
     </div>
 @endif
