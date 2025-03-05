@@ -34,8 +34,12 @@
                                                 </div>
                                             @endforeach
                                         @else
-                                            <img src="https://realtyri.com/assets/img/default-ri-property.png"
+                                        <div class="img-hover-zoom--point-zoom">
+                                            <li>
+                                                <img src="{{ asset('uploads/placeholder.png') }}"
                                                 alt="RI Property Rentals">
+                                            </li>
+                                        </div>
                                         @endif
                                     </ul>
                                 </a>
