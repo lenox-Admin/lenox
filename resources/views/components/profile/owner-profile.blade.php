@@ -6,22 +6,22 @@
     <div class="profile-container">
         <div class="profile-images">
             @if (!$userData->is_landlord())    
-            <!-- Company Logo Section -->
-            <div class="image-wrapper">
-                <div id="company-logo-cropper-container" class="cropme-container" 
-                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
+                <!-- Company Logo Section -->
+                <div class="image-wrapper">
+                    <div id="company-logo-cropper-container" class="cropme-container" 
+                        data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
+                    </div>
+                    <div class="loader d-none"></div>
+                    <div class="action-icons d-none">
+                        <i class="fas fa-check-circle confirm-icon text-success" data-type="company-logo"></i>
+                        <i class="fas fa-times-circle cancel-icon text-danger"></i>
+                    </div>
+                    <label for="company-logo-input" class="edit-icon">
+                        <i class="fas fa-pencil"></i>
+                    </label>
+                    <input type="file" id="company-logo-input" class="file-input" accept="image/*">
+                    <p>My Company Logo</p>
                 </div>
-                <div class="loader d-none"></div>
-                <div class="action-icons d-none">
-                    <i class="fas fa-check-circle confirm-icon text-success" data-type="company-logo"></i>
-                    <i class="fas fa-times-circle cancel-icon text-danger"></i>
-                </div>
-                <label for="company-logo-input" class="edit-icon">
-                    <i class="fas fa-pencil"></i>
-                </label>
-                <input type="file" id="company-logo-input" class="file-input" accept="image/*">
-                <p>My Company Logo</p>
-            </div>
             @endif
     
             <!-- Profile Photo Section -->
@@ -51,7 +51,13 @@
         <!-- Basic Info Section -->
         <div class="card mb-4">
             <div class="card-body">
-                <h2 class="card-title mb-4">My Basic Info</h2>
+                <h2 class="card-title mb-4">
+                    @if (!$userData->is_landlord())
+                        Real Estate Agent Information
+                    @else
+                        Owner/Landlord Information
+                    @endif
+                </h2>
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
@@ -65,14 +71,14 @@
                             <p class="mb-0">{{ $userData->last_name }}</p>
                         </div>
                     </div>
-                    {{-- @if (!$userData->is_landlord()) --}}
+                    @if (!$userData->is_landlord())
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="text-muted small">Company Name</label>
                                 <p class="mb-0">{{ $userData->company }}</p>
                             </div>
                         </div>
-                    {{-- @endif --}}
+                    @endif
 
                     <div class="col-md-6">
                         <div class="mb-3">
@@ -214,7 +220,7 @@
         <!-- Videos Section -->
         <div class="card mb-4">
             <div class="card-body">
-                <h2 class="card-title mb-4">My Videos</h2>
+                <h2 class="card-title mb-4">Optional Video</h2>
                 <div class="row g-4">
                     @if(!empty($userData->video))
                     <div class="col-md-6 mb-3">
@@ -299,15 +305,21 @@
                         </div>
                     </div>
                     <div class="row g-3">
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Company Name</label>
-                            <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Title</label>
-                            <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
-                        </div>
+                        @if (!$userData->is_landlord())
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
+                            </div>
+                        @else
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
+                            </div>
+                        @endif
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number</label>
                             <input type="text" class="form-control" placeholder="ex: 123" name="street_number" id="street_number" value="{{ $userData->street_num }}">
@@ -401,7 +413,7 @@
             <!-- Videos Section -->
             <div class="card mb-4">
                 <div class="card-body">
-                    <h2 class="card-title mb-4">My Videos</h2>
+                    <h2 class="card-title mb-4">Optional Video</h2>
                     <div class="row g-3">
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Main Video URL</label>

@@ -34,16 +34,33 @@
                                                         <div class="invalid-feedback">Please enter property title.</div>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-6">
-                                                    <div class="form-group">
-                                                        @php
-                                                            $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
-                                                        @endphp
-                                                        <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
-                                                        <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
-                                                        <div class="invalid-feedback">Please enter price.</div>
+                                               
+                                                @if ($ad->sale_type == 'Commercial_Rental')
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label for="price-input-id" class="form-label"> Rental Price * <span>(Number Only)</span> </label>
+                                                            <div class="input-group ">
+                                                                <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
+                                                                <select class="form-control lot-size-unit" id="price_unit" name="price_unit">
+                                                                    <option value="sq_ft" selected>Per Sq Ft.</option>
+                                                                    <option value="monthly" @if ($ad->price_unit == 'monthly') selected @endif>Monthly Total</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="invalid-feedback">Please enter price.</div>
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                @else
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            @php
+                                                                $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
+                                                            @endphp
+                                                            <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
+                                                            <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
+                                                            <div class="invalid-feedback">Please enter price.</div>
+                                                        </div>
+                                                    </div>
+                                                @endif
                                                 @if ($ad->sale_type != 'Multi-Family')
                                                 <div class="col-sm-6">
                                                     <div class="form-group">

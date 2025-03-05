@@ -320,5 +320,44 @@ document.addEventListener("click", function (event) {
     }
 });
 
+const allBtn = document.getElementById("all");
+const byAgentBtn = document.getElementById("byAgent");
+const byOwnerBtn = document.getElementById("byOwner");
 
+const allLabel = document.getElementById("allBtn");
+const byAgentLabel = document.getElementById("byAgentBtn");
+const byOwnerLabel = document.getElementById("byOwnerBtn");
 
+function updateSelection() {
+    if (allBtn.checked) {
+        byAgentBtn.checked = true;
+        byOwnerBtn.checked = true;
+    } 
+
+    allLabel.classList.toggle("selected", allBtn.checked);
+    byAgentLabel.classList.toggle("selected", byAgentBtn.checked);
+    byOwnerLabel.classList.toggle("selected", byOwnerBtn.checked);
+}
+
+allLabel.addEventListener("click", () => {
+    allBtn.checked = true;
+    byAgentBtn.checked = true;
+    byOwnerBtn.checked = true;
+    updateSelection();
+});
+
+byAgentLabel.addEventListener("click", () => {
+    byAgentBtn.checked = true;
+    byOwnerBtn.checked = false;
+    allBtn.checked = false;
+    updateSelection();
+});
+
+byOwnerLabel.addEventListener("click", () => {
+    byOwnerBtn.checked = true;
+    byAgentBtn.checked = false;
+    allBtn.checked = false;
+    updateSelection();
+});
+
+updateSelection();
