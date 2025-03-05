@@ -135,6 +135,7 @@ class SearchService
             'residential_sale',
             'commercial_rental',
             'commercial_sale',
+            'land_sale',
         ];
 
         if ($request->has('category') && isNotEmpty($request->category) && in_array($request->category, $categoryOrder)) {

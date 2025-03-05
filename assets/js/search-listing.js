@@ -1,3 +1,4 @@
+
 window.onload = function() {
     async function initializeSliderAfterFilter() {
         await applyAndSubmitFilter(); // Wait for the filter to complete

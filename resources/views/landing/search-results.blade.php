@@ -50,5 +50,65 @@
             }
         });
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        updateDropdownTitle();
+        updatePropertyTypeDropdown();
+    });
+
+    document.querySelectorAll('.sale-or-rent-dropdown .radio-group input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+            updateDropdownTitle();
+            updatePropertyTypeDropdown();
+        });
+    });
+
+    // Function to update dropdown title
+    function updateDropdownTitle() {
+        document.querySelectorAll('.sale-or-rent-dropdown').forEach(dropdown => {
+            let selectedRadio = dropdown.querySelector('.radio-group input[type="radio"]:checked');
+            let dropdownToggle = dropdown.querySelector('.custom-dropdown-toggle');
+            let dropdownTitle = dropdown.querySelector('.dropdown-title');
+
+            if (selectedRadio) {
+                if (selectedRadio.value.includes("sale")) {
+                    dropdownToggle.innerHTML = 'For Sale<span class="custom-caret"></span>';
+                    dropdownTitle.textContent = 'For Sale';
+                } else if (selectedRadio.value.includes("rent")) {
+                    dropdownToggle.innerHTML = 'For Rent<span class="custom-caret"></span>';
+                    dropdownTitle.textContent = 'For Rent';
+                }
+            }
+        });
+    }
+
+    // Function to show/hide property types
+    function updatePropertyTypeDropdown() {
+        let selectedCategory = document.querySelector('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked')?.value;
+        
+        let commercialGroup = document.querySelector('.property-type .commercial-options');
+        let residentialGroup = document.querySelector('.property-type .residential-options');
+
+        if (!commercialGroup || !residentialGroup) return; // Prevent errors if elements don't exist
+
+        if (selectedCategory === 'commercial_sale' || selectedCategory === 'commercial_rental') {
+            commercialGroup.style.display = 'block';
+            residentialGroup.style.display = 'none';
+        } else {
+            commercialGroup.style.display = 'none';
+            residentialGroup.style.display = 'block';
+        }
+    }
+
+    document.querySelectorAll('.checkbox-group input[type="checkbox"][id="all"]').forEach(allCheckbox => {
+        allCheckbox.addEventListener('change', function () {
+            let checkboxGroup = this.closest('.checkbox-group');
+            let checkboxes = checkboxGroup.querySelectorAll('input[type="checkbox"]:not(#all)');
+
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+    });
 </script>
 @endsection
