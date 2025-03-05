@@ -1,0 +1,6 @@
+projectKey=1-1800-realty-laravel
+serverUrl=https://quality.growexx.com
+serverVersion=8.9.10.61524
+dashboardUrl=https://quality.growexx.com/dashboard?id=1-1800-realty-laravel
+ceTaskId=AZVlxTFS1deJexsXS4NC
+ceTaskUrl=https://quality.growexx.com/api/ce/task?id=AZVlxTFS1deJexsXS4NC

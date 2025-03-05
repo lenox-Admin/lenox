@@ -76,7 +76,7 @@
         e.preventDefault();
         var currentFields = $('.addFeatures').length;
         // Only allow adding new property field if it's less than 6
-        if (currentFields < 6) {
+        if (currentFields < 12) {
             var newProperty = $('#addFeatures').clone();
             fieldCount++;
             newProperty.find('input')
