@@ -629,3 +629,4 @@ Route::get('home-improvement/septic-services', ['as' => 'septic', 'uses'=>'Pages
 Route::get('home-improvement/siding-companies', ['as' => 'siding', 'uses'=>'PagesController@siding']);
 Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses'=>'PagesController@tile']);
 Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'PagesController@window']);
+Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);

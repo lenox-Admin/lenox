@@ -41,7 +41,7 @@
             data : { slug : slug, action: 'add',  _token : '{{ csrf_token() }}' },
             success : function (data) {
                 if (data.status == 1){
-                    selector.html(data.msg);
+                    // selector.html(data.msg);
                 }else {
                     if (data.redirect_url){
                         location.href= data.redirect_url;

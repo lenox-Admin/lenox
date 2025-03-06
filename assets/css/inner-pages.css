@@ -28,6 +28,23 @@
     outline: none;
 }
 
+.btn-primary-bordered {
+    border: 2px solid #2A4089;
+    background: transparent;
+    transition: background 0.3s ease;
+    color: #2A4089;
+}
+
+.btn-primary-bordered:hover,
+.btn-primary-bordered:active,
+.btn-primary-bordered:focus {
+    background: #2A4089;
+    border-color: #2A4089;
+    color: #fff;
+    box-shadow: none;
+    outline: none;
+}
+
 .btn-secondary {
     border: 2px solid #fff;
     background: #0DB3C5;

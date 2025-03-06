@@ -523,7 +523,7 @@ main {
     -moz-appearance: none;
     position: relative;
     cursor: pointer;
-    border-radius: 0 8px 8px 0;
+    border-radius: 8px 0 0 8px;
 }
 
 .landing-banner form.form-inline select:hover,
@@ -532,11 +532,12 @@ main {
     box-shadow: none;
 }
 
-.landing-banner form.form-inline .select-option {
+.landing-banner form.form-inline .select-option,
+.landing-banner .divider {
     position: relative;
 }
 
-.landing-banner form.form-inline .select-option:before {
+.landing-banner .divider:before {
     content: "";
     border-left: 1px solid rgb(0 0 0 / 20%);
     z-index: 99;
@@ -573,19 +574,14 @@ main {
     color: #000;
     padding-left: 56px;
     border: 0;
-    border-radius: 8px 0 0 8px;
+    border-radius: 0 8px 8px 0;
     position: relative;
-}
-
-.landing-banner form.form-inline .form-group .form-control:after {
-    content: "";
-    border-right: 1px solid #000;
 }
 
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
     top: 22px;
-    left: 16px;
+    right: 16px;
     height: 24px;
     width: 24px;
     z-index: 1;
