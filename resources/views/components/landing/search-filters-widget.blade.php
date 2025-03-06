@@ -235,34 +235,34 @@
                         <div class="col-md-12"><label>Lot size</label></div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <select class="form-control" id="min-range">
+                                <select class="form-control" name="min_lot_size" id="min_lot_size">
                                     <option value="">No Min</option>
-                                    <option value="">2000 Sq. Ft</option>
-                                    <option value="">4000 Sq. Ft</option>
-                                    <option value="">6000 Sq. Ft</option>
-                                    <option value="">8000 Sq. Ft</option>
-                                    <option value="">0.25 Acre</option>
-                                    <option value="">0.5 Acre</option>
-                                    <option value="">1 Acre</option>
-                                    <option value="">3 Acres</option>
-                                    <option value="">5 Acres</option>
-                                    <option value="">10 Acres</option>
+                                    <option value="2000">2000 Sq. Ft</option>
+                                    <option value="4000">4000 Sq. Ft</option>
+                                    <option value="6000">6000 Sq. Ft</option>
+                                    <option value="8000">8000 Sq. Ft</option>
+                                    <option value="10890">0.25 Acre</option> <!-- 1 acre = 43,560 sq. ft -->
+                                    <option value="21780">0.5 Acre</option>
+                                    <option value="43560">1 Acre</option>
+                                    <option value="130680">3 Acres</option>
+                                    <option value="217800">5 Acres</option>
+                                    <option value="435600">10 Acres</option>                                    
                                 </select>
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
-                                <select class="form-control" id="max-range">
+                                <select class="form-control" name="max_lot_size" id="max_lot_size">
                                     <option value="">No Max</option>
-                                    <option value="">2000 Sq. Ft</option>
-                                    <option value="">4000 Sq. Ft</option>
-                                    <option value="">6000 Sq. Ft</option>
-                                    <option value="">8000 Sq. Ft</option>
-                                    <option value="">0.25 Acre</option>
-                                    <option value="">0.5 Acre</option>
-                                    <option value="">1 Acre</option>
-                                    <option value="">3 Acres</option>
-                                    <option value="">5 Acres</option>
-                                    <option value="">10 Acres</option>
+                                    <option value="2000">2000 Sq. Ft</option>
+                                    <option value="4000">4000 Sq. Ft</option>
+                                    <option value="6000">6000 Sq. Ft</option>
+                                    <option value="8000">8000 Sq. Ft</option>
+                                    <option value="10890">0.25 Acre</option> <!-- 1 acre = 43,560 sq. ft -->
+                                    <option value="21780">0.5 Acre</option>
+                                    <option value="43560">1 Acre</option>
+                                    <option value="130680">3 Acres</option>
+                                    <option value="217800">5 Acres</option>
+                                    <option value="435600">10 Acres</option>
                                 </select>
                             </div>
                         </div>

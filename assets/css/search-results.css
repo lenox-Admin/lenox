@@ -7,7 +7,7 @@
 .search-filter {
     padding: 8px;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    /* border-bottom: 1px solid rgba(0, 0, 0, 0.1); */
 }
 
 /* Wrapper to keep dropdowns in one line */

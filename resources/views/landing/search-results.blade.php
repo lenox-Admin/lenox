@@ -110,5 +110,22 @@
             });
         });
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let minSelect = document.querySelector("#min_lot_size");
+        let maxSelect = document.querySelector("#max_lot_size");
+
+        function disableInvalidMaxOptions() {
+            let minValue = parseFloat(minSelect.value) || 0;
+
+            maxSelect.querySelectorAll("option").forEach(option => {
+                let maxValue = parseFloat(option.value) || 0;
+                option.disabled = maxValue <= minValue;
+            });
+        }
+
+        minSelect.addEventListener("change", disableInvalidMaxOptions);
+        disableInvalidMaxOptions(); // Run on load
+    });
 </script>
 @endsection

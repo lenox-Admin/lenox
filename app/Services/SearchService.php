@@ -12,16 +12,36 @@ class SearchService
     public static function getSearchResults($request) {
     try{
         $currentDate = date('Y-m-d');
-	    $ads = Ad::active ()
-			->select(['id', 'title', 'description', 'slug' ,'street_num', 'street_name', 'city_id', 'state_id', 'user_id', 
-				'price', 'attached_bath', 'beds', 'square_unit_space'])
-			->with(['city:id,city_name', 'state:id,state_name', 'user', 'media_img'])
-	        ->where([
-                ['start_date', '<=', "$currentDate"],
-                ['end_date','>=', "$currentDate"]
-			]);
-        $ads = self::applyFilters($ads, $request);
+	    $currentDate = now()->toDateString(); // Ensures correct format (YYYY-MM-DD)
+        $ads = Ad::active()
+            ->select([
+                'id', 'title', 'description', 'slug', 'street_num', 'street_name', 'city_id', 'state_id', 'user_id',
+                'price', 'attached_bath', 'beds', 'square_unit_space',
+                \DB::raw("CASE 
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+                    ELSE lot_size 
+                END AS lot_size_in_sqft") // Alias created
+            ])
+            ->with(['city:id,city_name', 'state:id,state_name', 'user', 'media_img'])
+            ->whereDate('start_date', '<=', $currentDate)
+            ->whereDate('end_date', '>=', $currentDate)
 
+            // Use `WHERE` instead of `HAVING`
+            ->when($request->has('min_lot_size') && !empty($request->min_lot_size), function ($query) use ($request) {
+                return $query->whereRaw("(CASE 
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+                    ELSE lot_size 
+                END) >= ?", [$request->min_lot_size]);
+            })
+
+            ->when($request->has('max_lot_size') && !empty($request->max_lot_size), function ($query) use ($request) {
+                return $query->whereRaw("(CASE 
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+                    ELSE lot_size 
+                END) <= ?", [$request->max_lot_size]);
+            });
+
+        $ads = self::applyFilters($ads, $request);
 		$ads_per_page = get_option('ads_per_page');
 		$ads = $ads->orderBy ('price', 'asc');
 		$ads = $ads->paginate($ads_per_page);
@@ -84,8 +104,6 @@ class SearchService
             'max_price' => 'price',
             'min_sqft' => 'square_unit_space',
             'max_sqft' => 'square_unit_space',
-            'min_lotsize' => 'lot_size',
-            'max_lotsize' => 'lot_size',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'zipcode' => 'zipcode',
@@ -103,12 +121,10 @@ class SearchService
                         case 'min_sqft':
                         case 'beds':
                         case 'attached_bath':
-                        case 'min_lotsize':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
                         case 'max_sqft':
-                        case 'max_lotsize':
                             $ads->where($dbField, '<=', $value);
                             break;
                         default:
