@@ -384,27 +384,27 @@
                     <div class="row g-4">
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Twitter</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Facebook</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Instagram</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Pintrest</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Linkedin</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Tiktok</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
                         </div>
                     </div>
                 </div>

@@ -99,7 +99,7 @@ class PropertyController extends Controller
             $data = $this->setUnitDetailsData($request, $data);
         }
         if($request->has('pf1')) {
-            foreach(range(1, 6) as $index) {
+            foreach(range(1, 12) as $index) {
                 $fieldName = "pf$index";
                 $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
             }

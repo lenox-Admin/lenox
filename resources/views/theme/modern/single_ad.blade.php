@@ -598,9 +598,18 @@ a.button-contact:hover{
     margin:0.4em auto;
     }
 }
+.fa-tiktok {
+    background: url('https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg') no-repeat center;
+    background-size: contain;
+    display: inline-block;
+    width: 20px;  /* Adjust size */
+    height: 20px;
+}
+
 </style>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 <link rel="stylesheet" href="{{ asset('assets/plugins/fotorama-4.6.4/fotorama.css') }}">
+
 @endsection @section('main')
 
             @php

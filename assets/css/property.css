@@ -186,6 +186,9 @@ i:hover {
     flex: none; /* Prevents it from stretching */
     border-top-right-radius: 10px !important; /* Restores right rounded corner */
     border-bottom-right-radius: 10px !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .input-group input:first-child {

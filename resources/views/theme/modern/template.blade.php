@@ -4393,8 +4393,9 @@ if (isset($ad->multi_rent10)) {
                             @endif
                             @if (!empty($ad->user->tiktok))
                                 <div class="col-md-4 col-sm-4">
-                                    <a href="{{ $ad->user->tiktok }}" target="_blank"><i
-                                            class="fa fa-tiktok fa-2x"></i></a>
+                                    <a href="{{ $ad->user->tiktok }}" target="_blank">
+                                        <img src="{{ asset('assets/images/blue-tiktok-logo.png') }}" alt="TikTok" style="width: 20px; margin-top:3px">
+                                    </a>
                                 </div>
                             @endif
                         </div>

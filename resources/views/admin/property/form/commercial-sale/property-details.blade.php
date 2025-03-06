@@ -63,35 +63,4 @@
 
 @section('page-js')
 <script src="{{ asset('assets/js/property.js') }}"></script>
-
-<script>
-    let fieldCount = 1; // Start with pf1
-    // Event listener for adding a new property field
-    $('#addMoreProperty').on('click', function(e) {
-        e.preventDefault();
-        var currentFields = $('.addFeatures').length;
-        // Only allow adding new property field if it's less than 6
-        if (currentFields < 12) {
-            var newProperty = $('#addFeatures').clone();
-            fieldCount++;
-            newProperty.find('input')
-                .attr('name', 'pf' + fieldCount)
-                .val('');
-            newProperty.addClass('show-remove');
-
-            $(this).closest('.col-sm-12').before(newProperty);
-            
-            newProperty.find('.remove-property-btn').on('click', function() {
-                newProperty.remove();  // Remove the clicked property input field
-            });
-        } else {
-            toastr.error('You cannot add more than 12 properties.');
-        }
-    });
-
-    // Initial remove event listener for existing remove buttons
-    $('.remove-property-btn').on('click', function() {
-        $(this).closest('.form-group').remove();  // Remove the closest form-group (the input field and its button)
-    });
-</script>
 @endsection
