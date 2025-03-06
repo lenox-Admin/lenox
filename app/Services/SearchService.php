@@ -82,9 +82,9 @@ class SearchService
 			});
 		}
 
-        if ($request->user_type) {
+        if (!empty($request->user_type)) {
 			$ads = $ads->whereHas('user', function ($query) use ($request) {
-				$query->where('user_type', $request->user_type);
+				$query->whereIn('user_type', $request->user_type);
 			});
 		}
         // to check whether its studio
