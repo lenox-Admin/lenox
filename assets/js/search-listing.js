@@ -1,3 +1,4 @@
+
 window.onload = function() {
     async function initializeSliderAfterFilter() {
         await applyAndSubmitFilter(); // Wait for the filter to complete
@@ -57,7 +58,8 @@ async function applyAndSubmitFilter() {
             $('.custom-dropdown').removeClass('open');
             initMap();
             initBxSlider();
-            // ✅ Scroll to the top smoothly after updating content
+            initListingSlider();
+            // Scroll to the top smoothly after updating content
             $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
         }
     } catch (error) {
@@ -74,36 +76,51 @@ $(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters", async f
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
     let $targetForm = $("#submitFilter");
+    let processedNames = new Set();
 
-    // Loop through all unique input names in the source form
-    let processedNames = new Set(); 
-
+    // Process input fields (text, number, checkbox, radio)
     $sourceForm.find("input").each(function () {
-        let inputName = $(this).attr("name");
-        let inputType = $(this).attr("type");
+        let $input = $(this);
+        let inputName = $input.attr("name");
+        let inputType = $input.attr("type");
 
-        if (processedNames.has(inputName)) return; // Avoid duplicates
+        if (!inputName || processedNames.has(inputName)) return;
         processedNames.add(inputName);
 
         let inputValue = "";
-
         if (inputType === "radio" || inputType === "checkbox") {
-            // Get the checked value only
             inputValue = $sourceForm.find(`input[name='${inputName}']:checked`).val() || "";
         } else {
-            // Get normal input value
-            inputValue = $(this).val();
+            inputValue = $input.val();
         }
 
-        // Find or create hidden input in the target form
+        // Find the corresponding hidden input in the target form
         let $existingInput = $targetForm.find(`input[name='${inputName}']`);
 
         if ($existingInput.length > 0) {
-            $existingInput.val(inputValue);
+            $existingInput.val(inputValue); // Update existing input value
         } else {
-            $targetForm.append(
-                $("<input>").attr({ type: "hidden", name: inputName }).val(inputValue)
-            );
+            $targetForm.append($("<input>").attr({ type: "hidden", name: inputName }).val(inputValue));
+        }
+    });
+
+    // Process select elements
+    $sourceForm.find("select").each(function () {
+        let $select = $(this);
+        let selectName = $select.attr("name");
+
+        if (!selectName || processedNames.has(selectName)) return;
+        processedNames.add(selectName);
+
+        let selectedValue = $select.val();
+
+        // Find or update the corresponding hidden input
+        let $existingSelect = $targetForm.find(`input[name='${selectName}']`);
+
+        if ($existingSelect.length > 0) {
+            $existingSelect.val(selectedValue); // Update existing input value
+        } else {
+            $targetForm.append($("<input>").attr({ type: "hidden", name: selectName }).val(selectedValue));
         }
     });
 }
@@ -361,3 +378,41 @@ byOwnerLabel.addEventListener("click", () => {
 });
 
 updateSelection();
+
+function initListingSlider() {
+    $(".slider-container").each(function() {
+        let $container = $(this);
+        let $slider = $container.find(".slider");
+        let $slides = $container.find(".slide");
+        let slideCount = $slides.length;
+        let currentIndex = 0;
+    
+        // Function to update slider position
+        function updateSlider() {
+            $slider.css("transform", `translateX(-${currentIndex * 100}%)`);
+    
+            // Hide prev button on first slide, next button on last slide
+            $container.find(".slide-prev").toggle(currentIndex > 0);
+            $container.find(".slide-next").toggle(currentIndex < slideCount - 1);
+        }
+    
+        // Next Button (Stops at last slide)
+        $container.find(".slide-next").click(function() {
+            if (currentIndex < slideCount - 1) {
+                currentIndex++;
+                updateSlider();
+            }
+        });
+    
+        // Prev Button (Stops at first slide)
+        $container.find(".slide-prev").click(function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+    
+        // Hide prev button initially
+        $container.find(".slide-prev").hide();
+    });
+}

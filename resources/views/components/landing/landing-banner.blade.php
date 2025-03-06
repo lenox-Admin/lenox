@@ -23,7 +23,6 @@
                     <div class="select-option">
                         <select class="form-control" name="category" id="main-category">
                             <option value="">For sale</option>
-                            <option value="">Property Type</option>
                             <option name="residential_sale" id="category_residential_sale" value="residential_sale">
                                 Residential for sale</option>
                             <option name="commercial_sale" id="category_commercial_sale" value="commercial_sale">
