@@ -76,54 +76,34 @@ $(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters", async f
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
     let $targetForm = $("#submitFilter");
-    let processedNames = new Set();
 
-    // Process input fields (text, number, checkbox, radio)
-    $sourceForm.find("input").each(function () {
+    $sourceForm.find("input, select").each(function () {
         let $input = $(this);
-        let inputName = $input.attr("name");
-        let inputType = $input.attr("type");
+        let name = $input.attr("name");
+        if (!name) return;
 
-        if (!inputName || processedNames.has(inputName)) return;
-        processedNames.add(inputName);
+        let value = ($input.is(":checkbox") || $input.is(":radio")) ? 
+                    ($input.is(":checked") ? $input.val() : null) : 
+                    $input.val();
 
-        let inputValue = "";
-        if (inputType === "radio" || inputType === "checkbox") {
-            inputValue = $sourceForm.find(`input[name='${inputName}']:checked`).val() || "";
-        } else {
-            inputValue = $input.val();
-        }
+        if (value !== null) {
+            let selector = `input[name='${name}']`;
+            let $existing = $targetForm.find(selector);
 
-        // Find the corresponding hidden input in the target form
-        let $existingInput = $targetForm.find(`input[name='${inputName}']`);
-
-        if ($existingInput.length > 0) {
-            $existingInput.val(inputValue); // Update existing input value
-        } else {
-            $targetForm.append($("<input>").attr({ type: "hidden", name: inputName }).val(inputValue));
-        }
-    });
-
-    // Process select elements
-    $sourceForm.find("select").each(function () {
-        let $select = $(this);
-        let selectName = $select.attr("name");
-
-        if (!selectName || processedNames.has(selectName)) return;
-        processedNames.add(selectName);
-
-        let selectedValue = $select.val();
-
-        // Find or update the corresponding hidden input
-        let $existingSelect = $targetForm.find(`input[name='${selectName}']`);
-
-        if ($existingSelect.length > 0) {
-            $existingSelect.val(selectedValue); // Update existing input value
-        } else {
-            $targetForm.append($("<input>").attr({ type: "hidden", name: selectName }).val(selectedValue));
+            if ($input.is(":checkbox") && name.endsWith("[]")) {
+                if (!$existing.filter(`[value='${value}']`).length) {
+                    $targetForm.append($("<input>", { type: "hidden", name, value }));
+                }
+            } else if ($existing.length) {
+                $existing.val(value);
+            } else {
+                $targetForm.append($("<input>", { type: "hidden", name, value }));
+            }
         }
     });
 }
+
+
 
 // ✅ Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
@@ -337,7 +317,7 @@ document.addEventListener("click", function (event) {
     }
 });
 
-const allBtn = document.getElementById("all");
+const allBtn = document.getElementById("allUser");
 const byAgentBtn = document.getElementById("byAgent");
 const byOwnerBtn = document.getElementById("byOwner");
 
@@ -346,38 +326,30 @@ const byAgentLabel = document.getElementById("byAgentBtn");
 const byOwnerLabel = document.getElementById("byOwnerBtn");
 
 function updateSelection() {
-    if (allBtn.checked) {
-        byAgentBtn.checked = true;
-        byOwnerBtn.checked = true;
-    } 
-
     allLabel.classList.toggle("selected", allBtn.checked);
     byAgentLabel.classList.toggle("selected", byAgentBtn.checked);
     byOwnerLabel.classList.toggle("selected", byOwnerBtn.checked);
 }
 
 allLabel.addEventListener("click", () => {
-    allBtn.checked = true;
-    byAgentBtn.checked = true;
-    byOwnerBtn.checked = true;
+    allBtn.checked = byAgentBtn.checked = byOwnerBtn.checked = true;
     updateSelection();
 });
 
 byAgentLabel.addEventListener("click", () => {
     byAgentBtn.checked = true;
-    byOwnerBtn.checked = false;
-    allBtn.checked = false;
+    byOwnerBtn.checked = allBtn.checked = false;
     updateSelection();
 });
 
 byOwnerLabel.addEventListener("click", () => {
     byOwnerBtn.checked = true;
-    byAgentBtn.checked = false;
-    allBtn.checked = false;
+    byAgentBtn.checked = allBtn.checked = false;
     updateSelection();
 });
 
-updateSelection();
+updateSelection(); // Initialize selection state
+
 
 function initListingSlider() {
     $(".slider-container").each(function() {

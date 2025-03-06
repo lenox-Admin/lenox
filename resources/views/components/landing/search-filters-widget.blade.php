@@ -209,13 +209,13 @@
                         <label for="keyword">Listing type</label>
                         <div class="btn-group">
                             <label class="btn selected" id="allBtn">
-                                <input type="checkbox" id="all" checked> All
+                                <input type="checkbox" id="allUser" checked> All
                             </label>
                             <label class="btn selected" id="byAgentBtn">
-                                <input type="checkbox" id="byAgent" checked> By Agent
+                                <input type="checkbox" name="user_type[]" value="agent" id="byAgent" checked> By Agent
                             </label>
                             <label class="btn selected" id="byOwnerBtn">
-                                <input type="checkbox" id="byOwner" checked> By Owner
+                                <input type="checkbox" name="user_type[]" value="landlord" id="byOwner" checked> By Owner
                             </label>
                         </div>
                     </div>
