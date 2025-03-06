@@ -58,7 +58,8 @@ async function applyAndSubmitFilter() {
             $('.custom-dropdown').removeClass('open');
             initMap();
             initBxSlider();
-            // ✅ Scroll to the top smoothly after updating content
+            initListingSlider();
+            // Scroll to the top smoothly after updating content
             $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
         }
     } catch (error) {
@@ -321,5 +322,82 @@ document.addEventListener("click", function (event) {
     }
 });
 
+const allBtn = document.getElementById("all");
+const byAgentBtn = document.getElementById("byAgent");
+const byOwnerBtn = document.getElementById("byOwner");
 
+const allLabel = document.getElementById("allBtn");
+const byAgentLabel = document.getElementById("byAgentBtn");
+const byOwnerLabel = document.getElementById("byOwnerBtn");
 
+function updateSelection() {
+    if (allBtn.checked) {
+        byAgentBtn.checked = true;
+        byOwnerBtn.checked = true;
+    } 
+
+    allLabel.classList.toggle("selected", allBtn.checked);
+    byAgentLabel.classList.toggle("selected", byAgentBtn.checked);
+    byOwnerLabel.classList.toggle("selected", byOwnerBtn.checked);
+}
+
+allLabel.addEventListener("click", () => {
+    allBtn.checked = true;
+    byAgentBtn.checked = true;
+    byOwnerBtn.checked = true;
+    updateSelection();
+});
+
+byAgentLabel.addEventListener("click", () => {
+    byAgentBtn.checked = true;
+    byOwnerBtn.checked = false;
+    allBtn.checked = false;
+    updateSelection();
+});
+
+byOwnerLabel.addEventListener("click", () => {
+    byOwnerBtn.checked = true;
+    byAgentBtn.checked = false;
+    allBtn.checked = false;
+    updateSelection();
+});
+
+updateSelection();
+
+function initListingSlider() {
+    $(".slider-container").each(function() {
+        let $container = $(this);
+        let $slider = $container.find(".slider");
+        let $slides = $container.find(".slide");
+        let slideCount = $slides.length;
+        let currentIndex = 0;
+    
+        // Function to update slider position
+        function updateSlider() {
+            $slider.css("transform", `translateX(-${currentIndex * 100}%)`);
+    
+            // Hide prev button on first slide, next button on last slide
+            $container.find(".slide-prev").toggle(currentIndex > 0);
+            $container.find(".slide-next").toggle(currentIndex < slideCount - 1);
+        }
+    
+        // Next Button (Stops at last slide)
+        $container.find(".slide-next").click(function() {
+            if (currentIndex < slideCount - 1) {
+                currentIndex++;
+                updateSlider();
+            }
+        });
+    
+        // Prev Button (Stops at first slide)
+        $container.find(".slide-prev").click(function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+    
+        // Hide prev button initially
+        $container.find(".slide-prev").hide();
+    });
+}

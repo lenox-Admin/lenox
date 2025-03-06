@@ -207,15 +207,16 @@
                     </div>
                     <div class="form-group">
                         <label for="keyword">Listing type</label>
-                        <div class="radio-group">
-                            <input type="radio" id="All" name="user_type" value="">
-                            <label for="All" class="radio-label">All</label>
-
-                            <input type="radio" id="agent" name="user_type" value="landlord">
-                            <label for="agent" class="radio-label">By Agent</label>
-
-                            <input type="radio" id="Owner" name="user_type" value="agent">
-                            <label for="Owner" class="radio-label">By Owner</label>
+                        <div class="btn-group">
+                            <label class="btn selected" id="allBtn">
+                                <input type="checkbox" id="all" checked> All
+                            </label>
+                            <label class="btn selected" id="byAgentBtn">
+                                <input type="checkbox" id="byAgent" checked> By Agent
+                            </label>
+                            <label class="btn selected" id="byOwnerBtn">
+                                <input type="checkbox" id="byOwner" checked> By Owner
+                            </label>
                         </div>
                     </div>
                     <div class="row">

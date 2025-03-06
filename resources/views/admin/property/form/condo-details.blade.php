@@ -107,7 +107,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-6">
+                                                {{-- <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="timeshare" class="form-label">Timeshare</label>
                                                         <select class="form-control" id="timeshare" name="timeshare">
@@ -128,7 +128,7 @@
                                                             @endforeach
                                                         </select>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                                 
                                                 <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Pets</p>

@@ -41,7 +41,9 @@
 </div>
 
 <div class="col-sm-12">
-    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Property Features</p>
+    <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Property Features
+        <i class="fa fa-info-circle" title="Enter up to 12 Property Features which will help set your listing apart and attract potential tenants."></i>
+    </p>
 </div>
 <div class="col-sm-12 d-flex align-items-center form-group mb-5 addFeatures" id="addFeatures">
     <input type="text" class="form-control flex-grow-1" name="pf1" placeholder="Enter Feature" value="{{ $ad->pf1 ?? null }}">
