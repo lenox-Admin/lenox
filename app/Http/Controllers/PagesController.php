@@ -246,6 +246,6 @@ class PagesController extends Controller
     public function propDetail(){
         $data = trans('inner-pages.home-improvements.window-contractors');
         
-        return view('inner-pages.prop-detail', $data);
+        return view('inner-pages.property-detail', $data);
     } 
 }

@@ -98,6 +98,7 @@ Route::get('filter', ['as' => 'filter', 'uses'=>'AdsController@filter']);
 Route::get('pmclisting', ['as' => 'pmc-listing', 'uses'=>'AdsController@pmclisting']);
 Route::get('commlisting', ['as' => 'comm-listing', 'uses'=>'AdsController@commlisting']);
 // Route::get('real-estate/{slug}', ['as' => 'single_ad', 'uses'=>'AdsController@singleAd']);
+Route::get('real-estate/{slug}', ['as' => 'single_ad', 'uses'=>'PropertyController@detailPage']);
 Route::get('embedded/{slug}', ['as' => 'embedded_ad', 'uses'=>'AdsController@embeddedAd']);
 Route::get('real-estate/{category}', ['as' => 'real-estate', 'uses'=>'AdsController@catListing']);
 Route::get('cat-listing', ['as' => 'cat-listing', 'uses'=>'AdsController@catListing']);
@@ -630,4 +631,3 @@ Route::get('home-improvement/siding-companies', ['as' => 'siding', 'uses'=>'Page
 Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses'=>'PagesController@tile']);
 Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'PagesController@window']);
 Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);
-Route::get('real-estate/{slug}', ['as' => 'single_ad', 'uses'=>'PropertyController@detailPage']);
