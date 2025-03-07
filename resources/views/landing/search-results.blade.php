@@ -51,54 +51,51 @@
         });
     });
 
-    document.addEventListener("DOMContentLoaded", function () {
+    $(document).ready(function () {
         updateDropdownTitle();
         updatePropertyTypeDropdown();
     });
 
-    document.querySelectorAll('.sale-or-rent-dropdown .radio-group input[type="radio"]').forEach(radio => {
-        radio.addEventListener('change', function () {
-            updateDropdownTitle();
-            updatePropertyTypeDropdown();
-        });
+
+    $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', function () {
+        let selectedValue = $(this).val();
+        $('#category').val(selectedValue); // Update category input
+        updateDropdownTitle();
+        updatePropertyTypeDropdown();
+        applyAndSubmitFilter(); // Apply and submit the filter
     });
 
-    // Function to update dropdown title
     function updateDropdownTitle() {
-        document.querySelectorAll('.sale-or-rent-dropdown').forEach(dropdown => {
-            let selectedRadio = dropdown.querySelector('.radio-group input[type="radio"]:checked');
-            let dropdownToggle = dropdown.querySelector('.custom-dropdown-toggle');
-            let dropdownTitle = dropdown.querySelector('.dropdown-title');
+        $('.sale-or-rent-dropdown').each(function () {
+            let $dropdown = $(this);
+            let $selectedRadio = $dropdown.find('.radio-group input[type="radio"]:checked');
+            let $dropdownToggle = $dropdown.find('.custom-dropdown-toggle');
+            let $dropdownTitle = $dropdown.find('.dropdown-title');
 
-            if (selectedRadio) {
-                if (selectedRadio.value.includes("sale")) {
-                    dropdownToggle.innerHTML = 'For Sale<span class="custom-caret"></span>';
-                    dropdownTitle.textContent = 'For Sale';
-                } else if (selectedRadio.value.includes("rent")) {
-                    dropdownToggle.innerHTML = 'For Rent<span class="custom-caret"></span>';
-                    dropdownTitle.textContent = 'For Rent';
-                }
+            if ($selectedRadio.length) {
+                let text = $selectedRadio.val().includes("sale") ? "For Sale" : "For Rent";
+                $dropdownToggle.html(text + '<span class="custom-caret"></span>');
+                $dropdownTitle.text(text);
             }
         });
     }
 
-    // Function to show/hide property types
     function updatePropertyTypeDropdown() {
-        let selectedCategory = document.querySelector('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked')?.value;
-        
-        let commercialGroup = document.querySelector('.property-type .commercial-options');
-        let residentialGroup = document.querySelector('.property-type .residential-options');
+        let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+        let $commercialGroup = $('.property-type .commercial-options');
+        let $residentialGroup = $('.property-type .residential-options');
 
-        if (!commercialGroup || !residentialGroup) return; // Prevent errors if elements don't exist
+        if (!$commercialGroup.length || !$residentialGroup.length) return;
 
         if (selectedCategory === 'commercial_sale' || selectedCategory === 'commercial_rental') {
-            commercialGroup.style.display = 'block';
-            residentialGroup.style.display = 'none';
+            $commercialGroup.show();
+            $residentialGroup.hide();
         } else {
-            commercialGroup.style.display = 'none';
-            residentialGroup.style.display = 'block';
+            $commercialGroup.hide();
+            $residentialGroup.show();
         }
     }
+
 
     document.querySelectorAll('.checkbox-group input[type="checkbox"][id="all"]').forEach(allCheckbox => {
         allCheckbox.addEventListener('change', function () {

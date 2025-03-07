@@ -8,9 +8,9 @@
         <h3>Rhode Island Real Estate Properties For {{ $rentOrSaleText }}.</h3>
         <div class="record-filter-block">
             <div class="sort-block">Sort
-                <select class="form-control">
-                    <option>Newest</option>
-                    <option>Oldest</option>
+                <select class="form-control" name="sortBy" id="sortByDropdown">
+                    <option value="desc" @if(request()->sortBy != 'asc') selected @endif>Newest</option>
+                    <option value="asc" @if(request()->sortBy == 'asc') selected @endif>Oldest</option>
                 </select>
             </div>
             <span class="total-result">{{ $ads->total() }} results</span>
