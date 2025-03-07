@@ -39,17 +39,19 @@
                                 <div>
                                     <div class="slider-container">
                                         <div class="slider">
-                                            @if ($ad->media_img->count() != 0)
-                                                @foreach ($ad->media_img->sortBy('image_order') as $img)
+                                            <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                @if ($ad->media_img->count() != 0)
+                                                    @foreach ($ad->media_img->sortBy('image_order') as $img)
+                                                        <div class="slide">
+                                                            <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                                                        </div>
+                                                    @endforeach
+                                                @else
                                                     <div class="slide">
-                                                        <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                                                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
                                                     </div>
-                                                @endforeach
-                                            @else
-                                                <div class="slide">
-                                                    <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
-                                                </div>
-                                            @endif
+                                                @endif
+                                            </a>
                                         </div>
                                         <button type="button" class="slide-prev">
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
@@ -85,38 +87,40 @@
                                         </div>
                                     </div> 
                                 </div>
-                                <div class="inline-details">
-                                    <h3 class="property-price">
-                                        @if ($ad->price)
-                                            ${{ number_format($ad->price) }}
-                                        @else
-                                            Call for price.
-                                        @endif
-                                    </h3>
-                                    <div class="property-info">
-                                        @if ($ad->beds)
-                                            <div class="additional-info">
-                                                <div class="info-value">{{ $ad->beds }}</div>
-                                                <p>bed</p>
-                                            </div>
-                                        @endif
-                                        @php
-                                            $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
-                                        @endphp
-                                        @if ($baths)
-                                            <div class="additional-info">
-                                                <div class="info-value">{{ $baths }}</div>
-                                                <p>bath</p>
-                                            </div>
-                                        @endif
-                                        @if ($ad->square_unit_space)
-                                            <div class="additional-info">
-                                                <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-                                                <p>sq.ft.</p>
-                                            </div>
-                                        @endif
+                                <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                    <div class="inline-details">
+                                        <h3 class="property-price">
+                                            @if ($ad->price)
+                                                ${{ number_format($ad->price) }}
+                                            @else
+                                                Call for price.
+                                            @endif
+                                        </h3>
+                                        <div class="property-info">
+                                            @if ($ad->beds)
+                                                <div class="additional-info">
+                                                    <div class="info-value">{{ $ad->beds }}</div>
+                                                    <p>bed</p>
+                                                </div>
+                                            @endif
+                                            @php
+                                                $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                            @endphp
+                                            @if ($baths)
+                                                <div class="additional-info">
+                                                    <div class="info-value">{{ $baths }}</div>
+                                                    <p>bath</p>
+                                                </div>
+                                            @endif
+                                            @if ($ad->square_unit_space)
+                                                <div class="additional-info">
+                                                    <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
+                                                    <p>sq.ft.</p>
+                                                </div>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
+                                </a>
                                 <div class="inline-details sub-details">
                                     <div class="additional-info address-info">
                                         {{ $ad->street_num }}{{ $ad->street_num2 ? ' - ' . $ad->street_num2 : '' }} {{ $ad->street_name }} {{ $ad->street_type }}<br />
