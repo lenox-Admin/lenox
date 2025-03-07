@@ -74,7 +74,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="zip" class="form-label">Zip *</label>
-                                                            <input type="text" data-type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                            <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                             <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                                         </div>
                                                     </div>
@@ -98,7 +98,7 @@
                                                                 {{-- <option value="3965"  {{ (@$ad->state_id != 3965) ?: 'selected' }}>Rhode Island</option> --}}
                                                                 {{-- TODO needs to make this dynamic as of now on edit page it stored as 1 state_id --}}
                                                                 @foreach (\App\State::getAllStates() as $item)
-                                                                    <option value="1" {{ @$ad->state_id == $item->id ? 'selected':'' }}>{{ $item->state_name }}</option>
+                                                                    <option value="{{ $item->id }}" {{ @$ad->state_id == $item->id ? 'selected':'' }}>{{ $item->state_name }}</option>
                                                                 @endforeach
                                                             </select>
                                                             <div class="invalid-feedback">Please select a state.</div>
