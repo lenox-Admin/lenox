@@ -2,18 +2,25 @@
     <div class="user-details">
         <div class="img-container">
             <div class="owner-image">
-                <img src="{{ asset('assets/img/user-img.svg') }}" alt="user image">
+                <img src="{{ $ad->user->get_photo() }}"
+                    alt="user image">
             </div>
-            <div class="owner-company">
-                <img src="{{ asset('assets/img/logo-user.svg') }}" alt="logo">
-            </div>
+            @if (!empty($ad->user->agent_logo))
+                <div class="owner-company">
+                    <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
+                        alt="logo">
+                </div>
+            @endif
         </div>
         <div class="agent-section">
-            <p>For Sale By Owner</p>
-            <h4>Omar Valerio</h4>
-            <p>Premier Sotheby’s</p>
-            <p>781-974-4117</p>
-            <button class="btn btn-small btn-primary-bordered">Contact Owner</button>
+            @php
+                $userType = (@$ad->user->is_landlord()) ? 'Owner' : 'Agent';
+            @endphp
+            <p>For Sale By {{ $userType }}</p>
+            <h4>{{ ucwords(@$ad->user->name) }}</h4>
+            <p>{{ ucwords(@$ad->user->company) }}</p>
+            <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
+            <button class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</button>
         </div>
     </div>
 </div>

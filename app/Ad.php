@@ -179,6 +179,10 @@ class Ad extends Model
     public function getSaleTypeTextAttribute() {
         return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
     }
+
+    public function getLotSizeUnitTextAttribute() {
+        return ($this->lot_size_unit == 'acre') ? 'Acre' : 'Sq Ft.';
+    }
     
     /**
      * getAdStatusBadgeAttribute

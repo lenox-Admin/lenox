@@ -19,13 +19,24 @@
                         @include('components.detail-page.agent-widget')
 
                         <div class="col-md-6 col-sm-12 prop-detail-boxes">
-                            <div class="prop-detail-box w-100">Neighborhood: Federal Hill/ West Side</div>
-                            <div class="prop-detail-box w-50">Built 1870</div>
-                            <div class="prop-detail-box w-50"></div>
-                            <div class="prop-detail-box w-50">Taxes $25,000/yr</div>
-                            <div class="prop-detail-box w-50">Single Family</div>
-                            <div class="prop-detail-box w-50">.6 Acres Lot</div>
-                            <div class="prop-detail-box w-50">Colonial</div>
+                            @if (!empty($ad->neighborhood))
+                                <div class="prop-detail-box w-100">Neighborhood: {{ $ad->neighborhood }}</div>
+                            @endif
+                            @if (!empty($ad->year_built))
+                                <div class="prop-detail-box w-50">Built {{ $ad->year_built }}</div>
+                            @endif
+                            @if (!empty($ad->taxes))
+                                <div class="prop-detail-box w-50">Taxes ${{ number_format($ad->year_built) }}/yr</div>
+                            @endif
+                            @if (!empty($ad->sale_type_text))
+                                <div class="prop-detail-box w-50">{{ $ad->sale_type_text }}</div>
+                            @endif
+                            @if (!empty($ad->lot_size))
+                                <div class="prop-detail-box w-50">{{ "$ad->lot_size $ad->lot_size_unit_text" }} Lot</div>
+                            @endif
+                            @if (!empty($ad->style))
+                                <div class="prop-detail-box w-50">{{ $ad->style }}</div>
+                            @endif
                         </div>
                     </div>
 
@@ -41,6 +52,8 @@
             </div>
             
             @include('components.detail-page.additional-attachments')
+
+            @include('components.detail-page.property-details')
 
             @include('components.detail-page.neighborhood-video')
             
