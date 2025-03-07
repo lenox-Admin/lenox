@@ -15,8 +15,8 @@ class SearchService
 	    $currentDate = now()->toDateString(); // Ensures correct format (YYYY-MM-DD)
         $ads = Ad::active()
             ->select([
-                'id', 'title', 'description', 'slug', 'street_num', 'street_name', 'city_id', 'state_id', 'user_id',
-                'price', 'attached_bath', 'beds', 'square_unit_space',
+                'id', 'title', 'description', 'slug', 'street_num', 'street_name', 'city_id', 'state_id', 'zipcode', 'user_id',
+                'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type',
                 \DB::raw("CASE 
                     WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
                     ELSE lot_size 

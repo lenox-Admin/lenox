@@ -61,13 +61,15 @@
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
-                                                        <img src="{{ asset('assets/img/user-img.jpg') }}"
+                                                        <img src="{{ $ad->user->get_photo() }}"
                                                             alt="user image">
                                                     </div>
-                                                    <div class="owner-company">
-                                                        <img src="{{ asset('assets/img/logo-user.jpg') }}"
-                                                            alt="logo">
-                                                    </div>
+                                                    @if (!empty($ad->user->agent_logo))
+                                                        <div class="owner-company">
+                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
+                                                                alt="logo">
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <div class="owner-info">
                                                     <h4>{{ ucwords(@$ad->user->name) }}</h4>
@@ -77,7 +79,6 @@
                                             @if ($ad->openhouse_date)
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
-                                                    {{-- <div class="open-house">Open House: 2/12, 12-2pm</div> --}}
                                                     <div class="open-house">Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }}, {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</div>
                                                 </div>
                                             @endif
@@ -122,7 +123,7 @@
                                         &nbsp;{{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}                                        
                                     </div>
                                     <div class="additional-info">
-                                        Single Family
+                                        {{ $ad->sale_type_text }}
                                     </div>
                                 </div>
                             </div>

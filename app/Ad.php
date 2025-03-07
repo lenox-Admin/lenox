@@ -175,6 +175,10 @@ class Ad extends Model
     public function getCategoryTextAttribute() {
         return ucwords(str_replace('_', ' ', $this->category));
     }
+
+    public function getSaleTypeTextAttribute() {
+        return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
+    }
     
     /**
      * getAdStatusBadgeAttribute
