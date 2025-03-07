@@ -484,6 +484,7 @@ class PropertyController extends Controller
 
     public function detailPage(Request $request, Ad $ad) {
         $data['ad'] = $ad;
+
         return view('inner-pages.property-detail', $data);
     }
 }

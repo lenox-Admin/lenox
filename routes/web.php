@@ -97,8 +97,8 @@ Route::get('advanced-search', ['as' => 'advanced-search', 'uses'=>'AdsController
 Route::get('filter', ['as' => 'filter', 'uses'=>'AdsController@filter']);
 Route::get('pmclisting', ['as' => 'pmc-listing', 'uses'=>'AdsController@pmclisting']);
 Route::get('commlisting', ['as' => 'comm-listing', 'uses'=>'AdsController@commlisting']);
-// Route::get('real-estate/{slug}', ['as' => 'single_ad', 'uses'=>'AdsController@singleAd']);
-Route::get('real-estate/{slug}', ['as' => 'single_ad', 'uses'=>'PropertyController@detailPage']);
+Route::get('real-estate-old/{slug}', ['as' => 'single_ad', 'uses'=>'AdsController@singleAd']);
+Route::get('real-estate/{ad}', ['as' => 'single_ad', 'uses'=>'PropertyController@detailPage']);
 Route::get('embedded/{slug}', ['as' => 'embedded_ad', 'uses'=>'AdsController@embeddedAd']);
 Route::get('real-estate/{category}', ['as' => 'real-estate', 'uses'=>'AdsController@catListing']);
 Route::get('cat-listing', ['as' => 'cat-listing', 'uses'=>'AdsController@catListing']);
