@@ -97,7 +97,6 @@ class SearchService
             'sale_type' => 'sale_type',
             'comm_type' => 'comm_type',
             'land_type' => 'land_type',
-            'category' => 'category',
             'beds' => 'beds',
             'attached_bath' => 'attached_bath',
             'min_price' => 'price',
@@ -154,10 +153,11 @@ class SearchService
             'land_sale',
         ];
 
+        $orderBy = !empty($request->sortBy) ? $request->sortBy : 'desc';
         if ($request->has('category') && isNotEmpty($request->category) && in_array($request->category, $categoryOrder)) {
-            $ads->orderBy('price', 'asc')->where('category', $request->category);
+            $ads->orderBy('id', $orderBy)->where('category', $request->category);
         } else {
-            $ads->orderBy('price', 'asc'); // Default ordering
+            $ads->orderBy('id', $orderBy); // Default ordering
         }
 
         return $ads;

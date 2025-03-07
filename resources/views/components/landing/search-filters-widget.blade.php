@@ -10,6 +10,7 @@
                 <input type="hidden" name="zipcode" id="zipcode" value="{{ @request()->zipcode }}">
                 <input type="hidden" name="category" id="category" value="{{ @request()->category }}">
                 <input type="hidden" name="page" id="page" value="1">
+                <input type="hidden" name="sortBy" id="sortBy" value="desc">
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For sale<span class="custom-caret"></span></div>
@@ -18,7 +19,7 @@
                     <div class="radio-group">
                         @php
                             $options = [
-                                '' => 'For sale',
+                                'for_sale' => 'For sale',
                                 'residential_sale' => 'Residential for sale',
                                 'commercial_sale' => 'Commercial for sale',
                                 'residential_rental' => 'Residential for rent',
@@ -30,8 +31,8 @@
                         @endphp
 
                         @foreach($options as $value => $label)
-                            <input type="radio" id="{{ $value }}" name="sale_type" value="{{ $value }}" 
-                                {{ $selectedCategory == $value ? 'checked' : '' }}>
+                            <input type="radio" id="{{ $value }}" name="sale_type" id="saleType" value="{{ $value }}" 
+                                {{ ($loop->first || $selectedCategory == $value) ? 'checked' : '' }}>
                             <label for="{{ $value }}" class="radio-label">{{ $label }}</label>
                         @endforeach
                     </div>
@@ -48,13 +49,13 @@
                             <div class="form-group">
                                 <label for="min-range">Minimum</label>
                                 <span class="price-sign">$ </span>
-                                <input type="number" class="form-control" name="min_price">
+                                <input type="text" class="form-control" data-type='number' name="min_price">
                             </div>
                         </div><div class="col-md-6">
                             <div class="form-group">
                                 <label for="max-range">Maximum</label>
                                 <span class="price-sign">$ </span>
-                                <input type="number" class="form-control" name="max_price">
+                                <input type="text" class="form-control" data-type='number' name="max_price">
                             </div>
                         </div>
                     </div>

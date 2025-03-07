@@ -88,12 +88,12 @@ input[type="number"] {
     /* Firefox */
 }
 
-#priceFilter input[type="number"] {
+#priceFilter input[type="text"] {
     position: relative;
     padding-left: 25px;
 }
 
-#priceFilter input[type="number"]:before {
+#priceFilter input[type="text"]:before {
     content: "$";
     display: inline-block;
     font-size: 14px;

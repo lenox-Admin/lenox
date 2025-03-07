@@ -40,6 +40,7 @@ async function applyAndSubmitFilter() {
         console.error("Form not found");
         return;
     }
+    removeCommaInNum();
     let formData = form.serialize(); // Convert form fields into URL-encoded string
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
@@ -67,10 +68,15 @@ async function applyAndSubmitFilter() {
     }
 }
 
-$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters", async function (e) {
+$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters, #sortBy", async function (e) {
     e.preventDefault();
 
     await cloneInputToSubmitFilterForm($(this));
+    applyAndSubmitFilter();
+});
+
+$(document).on("change", "#sortByDropdown", async function (e) {
+    $('#sortBy').val($(this).val());
     applyAndSubmitFilter();
 });
 
@@ -386,5 +392,31 @@ function initListingSlider() {
     
         // Hide prev button initially
         $container.find(".slide-prev").hide();
+    });
+}
+
+// Format number with commas while typing
+$(document).on('input', "input[data-type='number']", function() {
+    const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+    if (!isNaN(value)) {
+        $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+    } else {
+        $(this).val(0);
+    }
+});
+
+function removeCommaInNum() {
+    $("input[data-type='number']").each(function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove commas
+        $(this).val(value); // Set the clean value
+    });
+}
+
+function addCommaInNum() {
+    $("input[data-type='number']").each(function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (value.length && !isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        }
     });
 }
