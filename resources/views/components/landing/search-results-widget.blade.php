@@ -39,19 +39,21 @@
                                 <div>
                                     <div class="slider-container">
                                         <div class="slider">
-                                            <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                                @if ($ad->media_img->count() != 0)
-                                                    @foreach ($ad->media_img->sortBy('image_order') as $img)
-                                                        <div class="slide">
-                                                            <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
-                                                        </div>
-                                                    @endforeach
-                                                @else
+                                            @if ($ad->media_img->count() != 0)
+                                                @foreach ($ad->media_img->sortBy('image_order') as $img)
                                                     <div class="slide">
-                                                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
+                                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                            <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                                                        </a>
                                                     </div>
-                                                @endif
-                                            </a>
+                                                @endforeach
+                                            @else
+                                                <div class="slide">
+                                                    <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
+                                                    </a>
+                                                </div>
+                                            @endif
                                         </div>
                                         <button type="button" class="slide-prev">
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
