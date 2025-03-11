@@ -242,4 +242,10 @@ class PagesController extends Controller
         
         return view('inner-pages.home-improvements-inner', $data);
     } 
+
+    public function propDetail(){
+        $data = trans('inner-pages.home-improvements.window-contractors');
+        
+        return view('inner-pages.property-detail', $data);
+    } 
 }

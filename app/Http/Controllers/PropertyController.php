@@ -481,4 +481,10 @@ class PropertyController extends Controller
 		$media->delete();
         return response()->json(['success' => true], 200);
 	}
+
+    public function detailPage(Request $request, Ad $ad) {
+        $data['ad'] = $ad;
+
+        return view('inner-pages.property-detail', $data);
+    }
 }

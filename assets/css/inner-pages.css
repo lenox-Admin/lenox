@@ -25,7 +25,24 @@
     background: #0DB3C5;
     border-color: #0DB3C5;
     box-shadow: none;
-    outline: none;
+    outline: none !important;
+}
+
+.btn-primary-bordered {
+    border: 2px solid #2A4089;
+    background: transparent;
+    transition: background 0.3s ease;
+    color: #2A4089;
+}
+
+.btn-primary-bordered:hover,
+.btn-primary-bordered:active,
+.btn-primary-bordered:focus {
+    background: #2A4089;
+    border-color: #2A4089;
+    color: #fff;
+    box-shadow: none;
+    outline: none !important;
 }
 
 .btn-secondary {
@@ -42,7 +59,7 @@
     border-color: #0DB3C5;
     color: #0DB3C5;
     box-shadow: none;
-    outline: none;
+    outline: none !important;
 }
 
 .btn-secondary-bordered {
@@ -59,7 +76,7 @@
     border-color: #0DB3C5;
     color: #0DB3C5;
     box-shadow: none;
-    outline: none;
+    outline: none !important;
 }
 
 .is-invalid {

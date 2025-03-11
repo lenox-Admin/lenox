@@ -16,7 +16,7 @@ class SearchService
         $ads = Ad::active()
             ->select([
                 'id', 'title', 'description', 'slug', 'street_num', 'street_name', 'city_id', 'state_id', 'zipcode', 'user_id',
-                'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type',
+                'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type', 'openhouse_date', 'openhouse_time', 'openhouse_finish',
                 \DB::raw("CASE 
                     WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
                     ELSE lot_size 

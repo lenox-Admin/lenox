@@ -638,3 +638,43 @@ if (!function_exists('formatTimeString')) {
         return $string; // Return original string if no time is found
     }
 }
+if (!function_exists('formatPhoneNumber')) {
+
+    function formatPhoneNumber($number) {
+        // Remove all non-numeric characters except '+'
+        $cleaned = preg_replace('/[^\d+]/', '', $number);
+
+        // Handle different phone number formats
+        if (preg_match('/^\+?1?(\d{3})(\d{3})(\d{4})$/', $cleaned, $matches)) {
+            return "{$matches[1]}-{$matches[2]}-{$matches[3]}"; // Format as XXX-XXX-XXXX
+        } elseif (preg_match('/^(\d{3})(\d{3})(\d{4})$/', $cleaned, $matches)) {
+            return "{$matches[1]}-{$matches[2]}-{$matches[3]}"; // Format as XXX-XXX-XXXX
+        }
+
+        return $number; // Return as is if it doesn't match expected formats
+    }
+}
+
+if (!function_exists('getEmbeddedVideoUrl')) {
+
+    function getEmbeddedVideoUrl($url)
+    {
+        if (!$url) {
+            return '';
+        }
+
+        // Check for YouTube URL
+        if (strpos($url, 'youtube') !== false || strpos($url, 'youtu.be') !== false) {
+            preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $url, $matches);
+            return !empty($matches[1]) ? "https://www.youtube.com/embed/{$matches[1]}" : '';
+        }
+
+        // Check for Vimeo URL
+        if (strpos($url, 'vimeo') !== false) {
+            preg_match('%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $url, $regs);
+            return !empty($regs[3]) ? "https://player.vimeo.com/video/{$regs[3]}" : '';
+        }
+
+        return '';
+    }
+}
