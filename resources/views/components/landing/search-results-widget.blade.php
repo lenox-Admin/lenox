@@ -68,19 +68,20 @@
                                                         <img src="{{ $ad->user->get_photo() }}"
                                                             alt="user image">
                                                     </div>
-                                                    @if (!empty($ad->user->agent_logo))
-                                                        <div class="owner-company">
-                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
-                                                                alt="logo">
-                                                        </div>
-                                                    @endif
+                                                    <div class="owner-company">
+                                                        @if (!empty($ad->user->agent_logo))
+                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                                        @else
+                                                            <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                                        @endif
+                                                    </div>
                                                 </div>
                                                 <div class="owner-info">
                                                     <h4>{{ ucwords(@$ad->user->name) }}</h4>
                                                     <p>{{ ucwords(@$ad->user->company) }}</p>
                                                 </div>
                                             </div>
-                                            @if ($ad->openhouse_date)
+                                            @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
                                                     <div class="open-house">Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }}, {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</div>
