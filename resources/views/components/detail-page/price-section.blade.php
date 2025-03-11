@@ -50,8 +50,10 @@
                     <span class="tooltiptext">Save your location</span>
                 </div>
                 <div class="share">
-                    <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Share</span>
+                    <a href="#" data-toggle="modal" data-target="#shareByEmail">
+                        <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Icon" class="tooltip" />
+                        <span class="tooltiptext">Share</span>
+                    </a>
                 </div>
             </div>
         </div>

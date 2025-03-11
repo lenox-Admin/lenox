@@ -63,6 +63,8 @@
 
         </div>
     </main>
+
+    @include('components.detail-page.modal')
 @endsection
 
 @section('page-js')
