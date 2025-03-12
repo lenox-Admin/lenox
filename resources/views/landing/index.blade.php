@@ -26,16 +26,19 @@
     <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&callback=initAutocomplete"></script>
     <script>
         function initAutocomplete() {
-            var input = document.getElementById('searchTerms');
+            var input = $('#searchTerms')[0]; // Get the input field
             var autocomplete = new google.maps.places.Autocomplete(input);
+            var placeSelected = false; // Track if a valid place was selected
 
             autocomplete.addListener('place_changed', function() {
                 var place = autocomplete.getPlace();
-                
+
                 if (!place.geometry) {
                     console.log("No details available for input: " + place.name);
                     return;
                 }
+
+                placeSelected = true; // Mark that a place has been selected
 
                 // Get address components
                 var address_components = place.address_components;
@@ -44,31 +47,39 @@
                 address_components.forEach(function(component) {
                     var types = component.types;
                     if (types.includes("street_number")) {
-                        document.getElementById('street_number').value = component.long_name;
+                        $('#street_number').val(component.long_name);
                     }
                     if (types.includes("route")) {
-                        document.getElementById('street_name').value = component.long_name;
+                        $('#street_name').val(component.long_name);
                     }
                     if (types.includes("street_address")) {
-                        document.getElementById('street_type').value = component.long_name;
+                        $('#street_type').val(component.long_name);
                     }
                     if (types.includes("locality")) {
-                        document.getElementById('city').value = component.long_name;
+                        $('#city').val(component.long_name);
                     }
                     if (types.includes("administrative_area_level_1")) {
-                        document.getElementById('state').value = component.long_name;
+                        $('#state').val(component.long_name);
                     }
                     if (types.includes("postal_code")) {
-                        document.getElementById('zipcode').value = component.long_name;
+                        $('#zipcode').val(component.long_name);
                     }
                 });
 
-                // // Set hidden address field for full address
-                // document.getElementById('address_hidden').value = place.formatted_address;
+                // Optional: Set hidden address field for full address
+                // $('#address_hidden').val(place.formatted_address);
+                
+                // Optional: Auto-submit the form after selecting a place
+                // $('#real-estate-form').submit();
+            });
 
-                // Submit the form
-                // document.getElementById('real-estate-form').submit();
+            // Prevent form submission on Enter **unless** a place was selected
+            $('#searchTerms').on('keydown', function(event) {
+                if (event.key === 'Enter' && !placeSelected) {
+                    event.preventDefault();
+                }
             });
         }
+
     </script>
 @endsection

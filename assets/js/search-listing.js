@@ -40,7 +40,7 @@ async function applyAndSubmitFilter() {
         console.error("Form not found");
         return;
     }
-    removeCommaInNum();
+    // removeCommaInNum();
     let formData = form.serialize(); // Convert form fields into URL-encoded string
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
@@ -68,7 +68,7 @@ async function applyAndSubmitFilter() {
     }
 }
 
-$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters, #sortBy", async function (e) {
+$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters, #sortBy, #propertyTypeFilter", async function (e) {
     e.preventDefault();
 
     await cloneInputToSubmitFilterForm($(this));
@@ -82,7 +82,7 @@ $(document).on("change", "#sortByDropdown", async function (e) {
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
     let $targetForm = $("#submitFilter");
-
+    $('#page').val(1);
     $sourceForm.find("input, select").each(function () {
         let $input = $(this);
         let name = $input.attr("name");
@@ -105,13 +105,15 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
             } else {
                 $targetForm.append($("<input>", { type: "hidden", name, value }));
             }
+        } else if ($input.is(":checkbox") && name.endsWith("[]")) {
+            // Ensure unchecked checkboxes are cleared properly
+            $targetForm.find(`input[name='${name}'][value='${$input.val()}']`).remove();
         }
     });
 }
 
 
-
-// ✅ Update the hidden input field on pagination link click
+// Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
     e.preventDefault();
     let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
@@ -135,13 +137,11 @@ function initMap() {
             geocodeAddress(geocoder, map, ad, address);
         });
     }
-    initAutocomplete();
 }
 
 function initAutocomplete() {
-    var input = document.getElementById('searchTerms');
+    var input = $('#searchTerms')[0]; // Get the input field
     var autocomplete = new google.maps.places.Autocomplete(input);
-
     function resetAddressFields() {
         document.getElementById('street_number').value = '';
         document.getElementById('street_name').value = '';
