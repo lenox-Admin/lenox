@@ -75,6 +75,7 @@
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
                                         </button>
                                         <div class="slider-bottom">
+                                            <a href="#" target="_blank">
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
@@ -94,6 +95,7 @@
                                                     <p>{{ ucwords(@$ad->user->company) }}</p>
                                                 </div>
                                             </div>
+                                            </a>
                                             @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
@@ -101,6 +103,7 @@
                                                 </div>
                                             @endif
                                         </div>
+                                        
                                     </div> 
                                 </div>
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
