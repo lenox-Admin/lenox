@@ -105,13 +105,15 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
             } else {
                 $targetForm.append($("<input>", { type: "hidden", name, value }));
             }
+        } else if ($input.is(":checkbox") && name.endsWith("[]")) {
+            // Ensure unchecked checkboxes are cleared properly
+            $targetForm.find(`input[name='${name}'][value='${$input.val()}']`).remove();
         }
     });
 }
 
 
-
-// ✅ Update the hidden input field on pagination link click
+// Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
     e.preventDefault();
     let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
