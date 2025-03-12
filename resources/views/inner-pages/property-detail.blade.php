@@ -93,7 +93,26 @@
         }
     </script>
     <script>
-         $(document).ready(function () {
+        $('#replyByEmailForm').submit(function(e) {
+            e.preventDefault();
+            var reply_email_form_data = $(this).serialize();
+            
+            $.ajax({
+                type: 'POST',
+                url: '{{ route('reply_by_email_post') }}',
+                data: reply_email_form_data,
+                success: function(data) {
+                    if (data.status == 1) {
+                        toastr.success(data.msg, '@lang('app.success')', toastr_options);
+                        $('#replyByEmailForm')[0].reset();  // Reset the form on success
+                    } else {
+                        toastr.error(data.msg, '@lang('app.error')', toastr_options);
+                    }
+                }
+            });
+        });
+
+        $(document).ready(function () {
             let $bannerSlider = $(".banner-slider");
             let $slides = $(".slide");
             let totalSlides = $slides.length;
