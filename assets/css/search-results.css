@@ -985,6 +985,7 @@ h3.property-price {
 
 .inline-details.sub-details .additional-info.address-info {
     color: #2A4089;
+    max-width: 60%;
 }
 
 .additional-info .info-value {
@@ -1078,8 +1079,10 @@ h3.property-price {
 }
 
 .property-card-map .slide img {
-    width: 100%;
     border-radius: 8px;
+    width: 100%;
+    height: 375px;
+    object-fit: cover;
 }
 
 /* Navigation Buttons */
@@ -1098,11 +1101,13 @@ h3.property-price {
     display: flex;
     align-items: center;
     justify-content: center;
+    display: none;
 }
 
 .property-card-map .slide-prev {
     left: 10px;
     transform: rotate(180deg);
+    top: 42%;
 }
 
 .property-card-map .slide-next {
@@ -1112,6 +1117,11 @@ h3.property-price {
 .property-card-map .slide-prev:hover,
 .property-card-map .slide-next:hover {
     background: rgba(255, 255, 255, 0.6);
+}
+
+.slider-container:hover .slide-prev,
+.slider-container:hover .slide-next {
+    display: block;
 }
 
 /* Dots Navigation */
@@ -1128,6 +1138,15 @@ h3.property-price {
     align-items: end;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, #000 100%);
     border-radius: 0 0 16px 16px;
+    pointer-events: none;
+}
+
+.slider-bottom > a {
+    pointer-events: visible;
+}
+
+.save_as_favorite {
+    pointer-events: visible;
 }
 
 .owner-details {
@@ -1689,6 +1708,12 @@ h3.property-price {
     .custom-banner-slider-container .slide {
         flex: 0 0 100%;
       }
+}
+
+@media only screen and (max-width: 1650px) {
+    .search-box {
+        width: 305px;
+    }
 }
 
 @media only screen and (max-width: 1620px) {

@@ -356,24 +356,31 @@ byOwnerLabel.addEventListener("click", () => {
 
 updateSelection(); // Initialize selection state
 
+/* listing page js */
 
 function initListingSlider() {
-    $(".slider-container").each(function() {
+        $(".slider-container").each(function() {
         let $container = $(this);
         let $slider = $container.find(".slider");
         let $slides = $container.find(".slide");
         let slideCount = $slides.length;
         let currentIndex = 0;
-    
+     
+        // Hide navigation if only one slide exists
+        if (slideCount <= 1) {
+            $container.find(".slide-prev, .slide-next").hide();
+            return; // Stop execution for this slider
+        }
+     
         // Function to update slider position
         function updateSlider() {
             $slider.css("transform", `translateX(-${currentIndex * 100}%)`);
-    
+     
             // Hide prev button on first slide, next button on last slide
             $container.find(".slide-prev").toggle(currentIndex > 0);
             $container.find(".slide-next").toggle(currentIndex < slideCount - 1);
         }
-    
+     
         // Next Button (Stops at last slide)
         $container.find(".slide-next").click(function() {
             if (currentIndex < slideCount - 1) {
@@ -381,7 +388,7 @@ function initListingSlider() {
                 updateSlider();
             }
         });
-    
+     
         // Prev Button (Stops at first slide)
         $container.find(".slide-prev").click(function() {
             if (currentIndex > 0) {
@@ -389,10 +396,11 @@ function initListingSlider() {
                 updateSlider();
             }
         });
-    
+     
         // Hide prev button initially
         $container.find(".slide-prev").hide();
     });
+
 }
 
 // Format number with commas while typing
