@@ -21,7 +21,9 @@
 
 <script src="{{ asset('assets/js/jquery.bxslider.js') }}"></script>
 <script src="{{ asset('assets/js/jquery.backstretch.js') }}"></script>
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&loading=async"></script>
+{{-- <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&loading=async"></script> --}}
+<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&callback=initAutocomplete"></script>
+
 <script>
     // Load ads data
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
@@ -37,11 +39,11 @@
  
         $.ajax({
             type : 'POST',
-            url : '{{ route('save_ad_as_favorite') }}',
+            url : '{{ route('save_favorite_ad') }}',
             data : { slug : slug, action: 'add',  _token : '{{ csrf_token() }}' },
             success : function (data) {
                 if (data.status == 1){
-                    // selector.html(data.msg);
+                    selector.find('.modern-save-indicator').html(data.msg);
                 }else {
                     if (data.redirect_url){
                         location.href= data.redirect_url;
