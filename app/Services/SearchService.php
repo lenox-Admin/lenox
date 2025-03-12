@@ -2,8 +2,9 @@
 
 namespace App\Services;
 
-use Illuminate\Http\Request;
 use App\Ad;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Builder;
 
 
@@ -42,12 +43,13 @@ class SearchService
             });
 
         $ads = self::applyFilters($ads, $request);
-		$ads_per_page = get_option('ads_per_page');
-		$ads = $ads->orderBy ('price', 'asc');
-		$ads = $ads->paginate($ads_per_page);
+        // TODO change in DB and then use
+		// $ads_per_page = get_option('ads_per_page');
+		$ads = $ads->paginate(10);
 
         return $ads;
     } catch (\Exception $e) {
+        Log::error($e);
         dd($e);
     }
     }
@@ -55,11 +57,11 @@ class SearchService
     /**
      * Apply filters to the Ad query builder.
      *
-     * @param Builder $ads The initial Ad query builder instance.
+     * @param Ad $ads The initial Ad query builder instance.
      * @param Request $request The request object containing filter parameters.
-     * @return Builder The filtered Ad query builder instance.
+     * @return Ad The filtered Ad query builder instance.
      */
-    public static function applyFilters(Builder $ads, Request $request): Builder
+    public static function applyFilters($ads, Request $request)
     {
         // Helper function to check if a value is not empty
         function isNotEmpty($value): bool
@@ -115,6 +117,7 @@ class SearchService
                 if (is_array($value)) {
                     $ads->whereIn($dbField, $value);
                 } else {
+                    $value = str_replace(',', '', $value);
                     switch ($requestField) { // Use a switch for cleaner range checks
                         case 'min_price':
                         case 'min_sqft':
@@ -152,12 +155,29 @@ class SearchService
             'commercial_sale',
             'land_sale',
         ];
-
-        $orderBy = !empty($request->sortBy) ? $request->sortBy : 'desc';
         if ($request->has('category') && isNotEmpty($request->category) && in_array($request->category, $categoryOrder)) {
-            $ads->orderBy('id', $orderBy)->where('category', $request->category);
+            $ads->where('category', $request->category);
+        }
+
+       // Validate and sanitize the sortBy parameter
+        $validSortOptions = [
+            'desc' => ['id', 'desc'],            // Newest
+            'priceHL' => ['price', 'desc'],      // Price High to Low
+            'priceLH' => ['price', 'asc'],       // Price Low to High
+            'square_unit_space' => ['square_unit_space', 'desc'], // Sq. Footage
+        ];
+
+        // Default to 'desc' if sortBy is invalid
+        $sortBy = $request->get('sortBy', 'desc');
+        // Handle lot_size separately due to the alias
+        if ($sortBy === 'lot_size') {
+            $ads = $ads->orderByRaw("(CASE 
+                WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+                ELSE lot_size 
+            END) DESC");
         } else {
-            $ads->orderBy('id', $orderBy); // Default ordering
+            $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
+            $ads = $ads->orderBy($orderBy[0], $orderBy[1]);
         }
 
         return $ads;

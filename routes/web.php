@@ -198,6 +198,8 @@ Route::get('directory_ad', ['as' => 'directory_ad', 'uses'=>'DirectoryController
 Route::get('slider', ['as' => 'slider', 'uses'=>'AdsController@slider']);
 
 Route::post('save-ad-as-favorite', ['as' => 'save_ad_as_favorite', 'uses'=>'UserController@saveAdAsFavorite']);
+// New 
+Route::post('save-favorite-ad', ['as' => 'save_favorite_ad', 'uses'=>'SearchController@saveAdAsFavorite']);
 Route::post('save-user-as-favorite', ['as' => 'save_user_as_favorite', 'uses'=>'UserController@saveUserAsFavorite']);
 Route::post('report-post', ['as' => 'report_ads_pos', 'uses'=>'AdsController@reportAds']);
 Route::post('reply-by-email', ['as' => 'reply_by_email_post', 'uses'=>'UserController@replyByEmailPost']);

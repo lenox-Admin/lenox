@@ -5,12 +5,13 @@
                 <img src="{{ $ad->user->get_photo() }}"
                     alt="user image">
             </div>
-            @if (!empty($ad->user->agent_logo))
-                <div class="owner-company">
-                    <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
-                        alt="logo">
-                </div>
-            @endif
+            <div class="owner-company">
+                @if (!empty($ad->user->agent_logo))
+                    <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                @else
+                    <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                @endif
+            </div>
         </div>
         <div class="agent-section">
             @php

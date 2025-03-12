@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Ad;
+use App\Favorite;
+use Illuminate\Http\Request;
 use App\Services\SearchService;
+use Illuminate\Support\Facades\Auth;
 
 class SearchController extends Controller
 {
@@ -18,4 +20,31 @@ class SearchController extends Controller
 		}
         return view('landing.search-results');
 	}
+
+	/**
+     * @param Request $request
+     * @return array
+     */
+
+	 public function saveAdAsFavorite(Request $request){
+        if ( ! Auth::check())
+            return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login')];
+
+        $user = Auth::user();
+
+        $slug = $request->slug;
+        $ad = Ad::whereSlug($slug)->first();
+
+        if ($ad){
+            $get_previous_favorite = Favorite::whereUserId($user->id)->whereAdId($ad->id)->first();
+            if ( ! $get_previous_favorite){
+                Favorite::create(['user_id'=>$user->id, 'ad_id'=>$ad->id]);
+                return ['status'=>1, 'action'=>'added', 'msg'=>"<img src='". asset('assets/img/heart-rounded-checked.svg') ."' alt='heart icon'>"];
+            }else{
+                $get_previous_favorite->delete();
+                return ['status'=>1, 'action'=>'removed', 'msg'=> "<img src='". asset('assets/img/heart-rounded.svg') ."' alt='heart icon'>"];
+            }
+        }
+        return ['status'=>0, 'msg'=> trans('app.error_msg')];
+    }
 }

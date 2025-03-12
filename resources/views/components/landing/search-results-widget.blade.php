@@ -9,13 +9,27 @@
         <div class="record-filter-block">
             <div class="sort-block">Sort
                 <select class="form-control" name="sortBy" id="sortByDropdown">
-                    <option value="desc" @if(request()->sortBy != 'asc') selected @endif>Newest</option>
-                    <option value="asc" @if(request()->sortBy == 'asc') selected @endif>Oldest</option>
+                    @php
+                        $sortOptions = [
+                            'desc' => 'Newest',
+                            'priceHL' => 'Price (High to Low)',
+                            'priceLH' => 'Price (Low to High)',
+                            'lot_size' => 'Lot Size',
+                            'square_unit_space' => 'Sq. Footage'
+                        ];
+                        $selectedSort = request('sortBy', 'desc');
+                    @endphp
+        
+                    @foreach ($sortOptions as $key => $label)
+                        <option value="{{ $key }}" {{ $selectedSort === $key ? 'selected' : '' }}>
+                            {{ $label }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
             <span class="total-result">{{ $ads->total() }} results</span>
         </div>
-
+        
         <div class="ad-box-grid-view mt-3">
             <div class="centered">
                 <section class="cards">
@@ -30,8 +44,7 @@
                                         @if (!$ad->is_my_favorite())
                                             <img src="{{ asset('assets/img/heart-rounded.svg') }}" alt="heart icon">
                                         @else
-                                            <img src="{{ asset('assets/img/heart-rounded-checked.svg') }}"
-                                                alt="heart icon">
+                                            <img src="{{ asset('assets/img/heart-rounded-checked.svg') }}" alt="heart icon">
                                         @endif
                                     </span>
                                 </a>
@@ -43,7 +56,7 @@
                                                 @foreach ($ad->media_img->sortBy('image_order') as $img)
                                                     <div class="slide">
                                                         <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                                            <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                                                            <img src="{{ media_url($img) }}" alt="{{ $ad->title }}">
                                                         </a>
                                                     </div>
                                                 @endforeach
@@ -62,31 +75,35 @@
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
                                         </button>
                                         <div class="slider-bottom">
+                                            <a href="#" target="_blank">
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
                                                         <img src="{{ $ad->user->get_photo() }}"
                                                             alt="user image">
                                                     </div>
-                                                    @if (!empty($ad->user->agent_logo))
-                                                        <div class="owner-company">
-                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
-                                                                alt="logo">
-                                                        </div>
-                                                    @endif
+                                                    <div class="owner-company">
+                                                        @if (!empty($ad->user->agent_logo))
+                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                                        @else
+                                                            <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                                        @endif
+                                                    </div>
                                                 </div>
                                                 <div class="owner-info">
                                                     <h4>{{ ucwords(@$ad->user->name) }}</h4>
                                                     <p>{{ ucwords(@$ad->user->company) }}</p>
                                                 </div>
                                             </div>
-                                            @if ($ad->openhouse_date)
+                                            </a>
+                                            @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
                                                     <div class="open-house">Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }}, {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</div>
                                                 </div>
                                             @endif
                                         </div>
+                                        
                                     </div> 
                                 </div>
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
