@@ -74,9 +74,9 @@ class SearchService
 				$query->where('city_name','LIKE', "%$request->city%");
 			});
         if ($request->state) {
-            $ads = $ads->whereHas('state', function ($query) use ($request) {
-                $query->where('state_name','LIKE', "%$request->state%");
-            });
+            // $ads = $ads->whereHas('state', function ($query) use ($request) {
+            //     $query->where('state_name','LIKE', "%$request->state%");
+            // });
 		} else if ($request->searchTerms) {
 			$ads = $ads->where ( function ($ads) use ($request) {
                 $ads->where('title','like', "%{$request->searchTerms}%")
