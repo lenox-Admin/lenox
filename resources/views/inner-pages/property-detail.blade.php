@@ -26,7 +26,7 @@
                                 <div class="prop-detail-box w-50">Built {{ $ad->year_built }}</div>
                             @endif
                             @if (!empty($ad->taxes))
-                                <div class="prop-detail-box w-50">Taxes ${{ number_format($ad->year_built) }}/yr</div>
+                                <div class="prop-detail-box w-50">Taxes ${{ number_format($ad->taxes) }}</div>
                             @endif
                             @if (!empty($ad->sale_type_text))
                                 <div class="prop-detail-box w-50">{{ $ad->sale_type_text }}</div>
