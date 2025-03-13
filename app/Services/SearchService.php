@@ -94,9 +94,10 @@ class SearchService
 			});
 		}
         // to check whether its studio
-        if (isset($request->beds) && $request->beds == 0) {
+        if (isset($request->beds) && $request->beds === "0") {
             $ads->where('beds', $request->beds);
         }
+        
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
@@ -104,7 +105,7 @@ class SearchService
             'comm_type' => 'comm_type',
             'land_type' => 'land_type',
             'beds' => 'beds',
-            'attached_bath' => 'attached_bath',
+            'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
             'min_sqft' => 'square_unit_space',
@@ -115,18 +116,20 @@ class SearchService
         ];
 
         foreach ($filterableFields as $requestField => $dbField) {
-            if ($request->has($requestField) && isNotEmpty($request->$requestField)) {  // Use $request->has()
+            if ($request->has($requestField) && isNotEmpty($request->$requestField)) {
                 $value = $request->$requestField;
 
-                if (is_array($value)) {
+                if ($requestField === 'attached_bath') {
+                    // Apply half bath logic in the query: attached_bath + (half_bath * 0.5)
+                    $ads->whereRaw("(`attached_bath` + `half_bath` * 0.5) >= ?", [$value]);
+                } elseif (is_array($value)) {
                     $ads->whereIn($dbField, $value);
                 } else {
                     $value = str_replace(',', '', $value);
-                    switch ($requestField) { // Use a switch for cleaner range checks
+                    switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
                         case 'beds':
-                        case 'attached_bath':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
