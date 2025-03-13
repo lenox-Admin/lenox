@@ -4,6 +4,11 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+    <style>
+        #detailPageMap {
+            height: 50vh;
+        }
+    </style>
 @endsection
 
 @section('main')
@@ -18,33 +23,16 @@
                         
                         @include('components.detail-page.agent-widget')
 
-                        <div class="col-md-6 col-sm-12 prop-detail-boxes">
-                            @if (!empty($ad->neighborhood))
-                                <div class="prop-detail-box w-100">Neighborhood: {{ $ad->neighborhood }}</div>
-                            @endif
-                            @if (!empty($ad->year_built))
-                                <div class="prop-detail-box w-50">Built {{ $ad->year_built }}</div>
-                            @endif
-                            @if (!empty($ad->taxes))
-                                <div class="prop-detail-box w-50">Taxes ${{ number_format($ad->taxes) }}</div>
-                            @endif
-                            @if (!empty($ad->sale_type_text))
-                                <div class="prop-detail-box w-50">{{ $ad->sale_type_text }}</div>
-                            @endif
-                            @if (!empty($ad->lot_size))
-                                <div class="prop-detail-box w-50">{{ "$ad->lot_size $ad->lot_size_unit_text" }} Lot</div>
-                            @endif
-                            @if (!empty($ad->style))
-                                <div class="prop-detail-box w-50">{{ $ad->style }}</div>
-                            @endif
-                        </div>
+                        @include('components.detail-page.top-property-details')
+
                     </div>
 
                     @include('components.detail-page.description')
 
                     <div class="row">
                         <div class="col-md-12">
-                            <img class="w-100" src="{{ asset('assets/img/ma.jpg') }}" alt="map">
+                            {{-- <img class="w-100" src="{{ asset('assets/img/ma.jpg') }}" alt="map"> --}}
+                            <div id="detailPageMap"></div>
                         </div>
                     </div>
                 </div>
@@ -57,8 +45,10 @@
 
             @include('components.detail-page.neighborhood-video')
             
-            @include('components.detail-page.mortgage-calculator')
-            
+            @if ($ad->sale_type != 'Rental')
+                @include('components.detail-page.mortgage-calculator')
+            @endif
+
             @include('components.detail-page.contact-us')
 
         </div>
@@ -74,6 +64,31 @@
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
     {{-- <script src="{{ asset('assets/js/search-listing.js') }}"></script> --}}
+    <script>
+        function initMap() {
+            var map = new google.maps.Map(document.getElementById('detailPageMap'), {
+                zoom: 18
+            });
+            var geocoder = new google.maps.Geocoder();
+            geocodeAddress(geocoder, map);
+        }
+
+        function geocodeAddress(geocoder, resultsMap) {
+            var address =
+                '{{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }} {{ $ad->new_state }} {{ $ad->new_city }}';
+            geocoder.geocode({
+                'address': address
+            }, function(results, status) {
+                resultsMap.setCenter(results[0].geometry.location);
+                var marker = new google.maps.Marker({
+                    map: resultsMap,
+                    position: results[0].geometry.location
+                });
+            });
+        }
+    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&callback=initMap"></script>
     <script>
         function expandText(event) {
             event.preventDefault();
