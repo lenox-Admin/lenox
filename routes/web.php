@@ -23,7 +23,8 @@ Route::get('landlord-tenant-information', ['as' => 'landlord_tenant_information'
 // Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses'=>'HomeController@realEstateAgentSell']);
 Route::get('landlord-information', ['as' => 'landlord_information', 'uses'=>'HomeController@landlordInformation']);
 Route::get('tenant-information', ['as' => 'tenant_information', 'uses'=>'HomeController@tenantInformation']);
-Route::get('landlord-all-you-need-to-know', ['as' => 'landlord_all_you_need_to_know', 'uses'=>'HomeController@landlordAll']);
+//Route::get('landlord-all-you-need-to-know', ['as' => 'landlord_all_you_need_to_know', 'uses'=>'HomeController@landlordAll']);
+Route::get('/landlord-all-you-need-to-know', 'PagesController@landlordAll');
 
 Route::get('tenant-all-you-need-to-know', ['as' => 'tenant_all_you_need_to_know', 'uses'=>'HomeController@tenantAll']);
 Route::get('ri-city-and-town-info', ['as' => 'ri_city_and_town_info', 'uses'=>'HomeController@riCityTownInfo']);

@@ -247,5 +247,10 @@ class PagesController extends Controller
         $data = trans('inner-pages.home-improvements.window-contractors');
         
         return view('inner-pages.property-detail', $data);
-    } 
+    }
+
+    public function landlordAll(){
+        return view('inner-pages.landlord-all-you-need-to-know');
+    }
+    
 }
