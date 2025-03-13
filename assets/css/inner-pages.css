@@ -805,6 +805,7 @@ textarea::placeholder {
     z-index: 999;
     position: absolute;
 }
+
 .innerpage .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
     top: 35%;
@@ -813,6 +814,7 @@ textarea::placeholder {
     width: 30px;
     height: 30px;
 }
+
 .innerpage .landing-banner form.form-inline .form-group .form-control {
     width: 100%;
     border-radius: 8px;
@@ -825,6 +827,153 @@ textarea::placeholder {
     padding-right: 55px;
     padding-left: 16px;
 }
+
+.innerpage .landlord-section3 h2,
+.innerpage .landlord-section9 h2 {
+    font-weight: 800;
+
+}
+
+.innerpage .landlord-section3 h2,
+.innerpage .landlord-section7 h2,
+.innerpage .landlord-section9 h2,
+.innerpage .landlord-section13 h2 {
+    color: #2A4089;
+    font-weight: 800;
+}
+
+.innerpage .landlord-section3 p {
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 400;
+}
+
+.innerpage .landlord-section4 h2 {
+    font-weight: 800;
+    color: #2A4089;
+    margin: 0 0 60px;
+}
+
+.innerpage .landlord-section4 p,
+.innerpage .landlord-section13 p {
+    font-size: 24px;
+    line-height: 36px;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.innerpage .blue-bg {
+    background: #2A4089;
+}
+
+.innerpage .blue-bg h2 {
+    color: #fff;
+    font-weight: 800;
+    margin: 0 0 60px;
+}
+
+.innerpage .blue-bg p {
+    color: #fff;
+    font-size: 24px;
+    line-height: 36px;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.landlord-section5 .custom-listing1 li {
+    color: #fff;
+}
+
+.innerpage .landlord-section7 p {
+    font-size: 24px;
+    line-height: 36px;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.innerpage .landlord-section7 .row {
+    margin-bottom: 60px;
+}
+
+.innerpage .landlord-section7 .row:last-child {
+    margin-bottom: 0;
+}
+
+.innerpage .landlord-section8 h2 {
+    font-weight: 800;
+    margin: 0 15px;
+}
+
+.innerpage .landlord-section8 p {
+    color: #fff;
+    font-size: 24px;
+    line-height: 36px;
+    margin: 0 15px 25px;
+    font-weight: 400;
+}
+
+.innerpage section.landlord-section9 {
+    background: #0DB3C5;
+    padding: 100px 0;
+}
+
+.innerpage .landlord-section9 p {
+    color: #fff;
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.innerpage .landlord-section10 h2 {
+    color: #2A4089;
+    font-weight: 800;
+}
+
+.innerpage .landlord-section10 p {
+    font-size: 24px;
+    line-height: 36px;
+}
+
+.m-b-100 {
+    margin-bottom: 100px;
+}
+
+.custom-listing1 {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.custom-listing1 li {
+    background: url(../img/rectangle.png) no-repeat top 10px left;
+    color: #000;
+    font-size: 24px;
+    line-height: 36px;
+    padding: 0 10px 0 36px;
+    margin: 0 0 10px;
+}
+
+.custom-listing2 {
+    list-style: none;
+    padding: 30px 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.custom-listing2 li {
+    background: url(../img/Check-circle.svg) no-repeat top 6px left;
+    background-size: 30px auto;
+    color: #fff;
+    font-size: 24px;
+    line-height: 36px;
+    padding: 0 10px 0 46px;
+    margin: 0 0 20px;
+    width: 33.33%;
+}
+
 
 @media (max-width: 1200px) {
     .info-with-image-block {
@@ -1139,6 +1288,18 @@ textarea::placeholder {
         position: relative;
         margin: 0 0 25px;
     }
+
+    .landlord-section10 ul.custom-listing1 {
+        margin: 30px 0;
+    }
+
+    .innerpage .landlord-section13 h2 {
+        margin-top: 20px;
+    }
+
+    .custom-listing2 li {
+        width: 100%;
+    }
 }
 
 @media only screen and (max-width: 767px) {
@@ -1191,7 +1352,13 @@ textarea::placeholder {
     .innerpage .sell-buy-prop-section5,
     .highlighted-info,
     .about-section4,
-    .innerpage .footer-banner {
+    .innerpage .footer-banner,
+    .light-blue-bg,
+    .innerpage .blue-bg,
+    .innerpage section.landlord-section9,
+    .sell-buy-tabs-section3,
+    .innerpage section.real-estate-professionals-section2,
+    .home-worth-section3 {
         margin: 0 -15px;
     }
 
@@ -1199,7 +1366,13 @@ textarea::placeholder {
     .highlighted-info .row,
     .highlighted-info h2,
     .about-section4 .row,
-    .innerpage .footer-banner .row {
+    .innerpage .footer-banner .row,
+    .light-blue-bg .row,
+    .innerpage .blue-bg .row,
+    .innerpage section.landlord-section9 .row,
+    .sell-buy-tabs-section3 .row,
+    .innerpage section.real-estate-professionals-section2 .row,
+    .home-worth-section3 .row {
         padding-left: 15px;
         padding-right: 15px;
     }
@@ -1269,12 +1442,6 @@ textarea::placeholder {
 
     .buy-sell-info-steps {
         margin-bottom: 30px;
-    }
-
-    .sell-buy-tabs-section3,
-    .innerpage section.real-estate-professionals-section2,
-    .home-worth-section3 {
-        margin: 0 -15px;
     }
 
     .innerpage section.real-estate-professionals-section2 p,
@@ -1354,7 +1521,12 @@ textarea::placeholder {
     }
 
     .home-worth-section3 {
-        padding: 20px !important;
+        padding: 60px 20px !important;
+    }
+
+    .innerpage section.highlighted-info .info-container p.font-large {
+        font-size: 22px;
+        line-height: 30px;
     }
 
     .innerpage section.about-section3 h2 {
@@ -1385,5 +1557,22 @@ textarea::placeholder {
     .innerpage section.real-estate-professionals-section2 p b .font-gendy {
         font-size: 28px;
         line-height: 32px;
+    }
+
+    .innerpage .landlord-section7 .row {
+        margin-bottom: 30px;
+    }
+
+    .home-worth-section1 img {
+        margin-top: 30px;
+    }
+
+    .innerpage .landlord-section8 h2 {
+        margin-bottom: 20px;
+    }
+
+    .innerpage section.landlord-section9 {
+        padding-top: 50px;
+        padding-bottom: 50px;
     }
 }
