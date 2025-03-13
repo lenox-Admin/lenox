@@ -92,7 +92,7 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="total_units" class="form-label">Total Units in Complex</label>
-                                                        <input type="text" class="form-control" id="total_units" name="total_units" placeholder="Enter Total Units in Complex" value="{{ $ad->total_units ?? null }}">
+                                                        <input type="number" class="form-control" id="total_units" name="total_units" placeholder="Enter Total Units in Complex" value="{{ $ad->total_units ?? null }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
