@@ -116,7 +116,7 @@
                                             @endif
                                         </h3>
                                         <div class="property-info">
-                                            @if ($ad->beds)
+                                            @if (isset($ad->beds) && $ad->beds != '')
                                                 <div class="additional-info">
                                                     <div class="info-value">{{ $ad->beds }}</div>
                                                     <p>bed</p>
