@@ -8,7 +8,7 @@
         <h3>Rhode Island Real Estate Properties For {{ $rentOrSaleText }}.</h3>
         <div class="record-filter-block">
             <div class="sort-block">Sort
-                <select class="form-control" name="sortBy" id="sortByDropdown">
+                <select class="form-control" name="sortBy" id="sortByDropdown" onchange="adjustWidth(this)">
                     @php
                         $sortOptions = [
                             'desc' => 'Newest',
@@ -170,3 +170,27 @@
         <h2><i class="fa fa-info-circle"></i> @lang('app.search_not_found') </h2>
     </div>
 @endif
+
+<script>
+    /* select auto width */
+    function adjustWidth($select) {
+        let temp = $("<span>").css({
+            "visibility": "hidden",
+            "position": "absolute",
+            "white-space": "nowrap",
+            "font": $select.css("font")
+        }).text($select.find(":selected").text()).appendTo("body");
+
+        $select.width(temp.width() + 25); // Add some padding
+        temp.remove();
+    }
+
+    $(document).ready(function() {
+        let $dropdown = $("#sortByDropdown");
+        adjustWidth($dropdown);
+
+        $dropdown.on("change", function() {
+            adjustWidth($(this));
+        });
+    });
+</script>
