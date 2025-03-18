@@ -23,7 +23,7 @@
                     <!-- Tab 2: videos about me -->
                     <div class="tab row" id="aboutVideosID">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 2 of 4 </button>
-                        <p class="center-line">Add up to 3 videos where you can - Optional<br> give helpful tips to customers
+                        <p class="center-line">Add up to 3 videos where you can <br> give helpful tips to customers
                             <span>We allow you to put up to three videos which you believe will help buyers know what to look for when either buying or selling a home. These videos will help brand you by letting people know your areas of expertise and why they need to call you! You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos</span>
                         </p>
                         <div class="company-container">
@@ -77,7 +77,7 @@
                     <!-- Tab 3: About Me -->
                     <div class="tab row">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 4 </button>
-                        <p class="center-line">Add details about the properties - Optional<br> you’ve sold
+                        <p class="center-line">Add details about the properties <br> you’ve sold
                             <span>Enter up to 6 Properties which you have sold to show potential clients the types of properties <br> you have closed on in the past</span>
                         </p>
                         <div class="property-container">
@@ -152,7 +152,7 @@
                     <!-- Tab 4: Your Areas of Expertise -->
                     <div class="tab row">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 4 of 4 </button>
-                        <p class="center-line">Your Areas of Expertise – all optional</p>
+                        <p class="center-line">Your Areas of Expertise</p>
                         <div class="property-container">
                             <div class="col-md-6">
                                 <div class="form-group">
