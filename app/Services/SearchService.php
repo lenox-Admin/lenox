@@ -163,8 +163,12 @@ class SearchService
             'commercial_sale',
             'land_sale',
         ];
-        if ($request->has('category') && isNotEmpty($request->category) && in_array($request->category, $categoryOrder)) {
-            $ads->where('category', $request->category);
+        if ($request->has('category') && isNotEmpty($request->category)) {
+            if(in_array($request->category, $categoryOrder)) {
+                $ads->where('category', $request->category);
+            } else {
+                $ads->whereIn('category', ['residential_sale', 'commercial_sale', 'land_sale']);
+            }
         }
 
        // Validate and sanitize the sortBy parameter
