@@ -1,7 +1,9 @@
 var currentTab = 0; // Current tab is set to be the first tab (0)
+let userType = false;
 showTab(currentTab); // Display the current tab
 
 $('input[name="user_type"]').on('click', function() {
+    userType = $(this).val();
     if($(this).val() == 'seller_select') {
         showTab(1);  // Assuming showTab handles switching to the seller tab
     } else if($(this).val() == 'prof') {
@@ -60,9 +62,22 @@ $('.back-btn').on('click', function(e) {
 
 
 $('.next-btn-click').on('click', function(e) {
-    e.preventDefault()
-          
+    e.preventDefault();
+    $('#titleContainer label').html('Title');
+    $('#titleContainer input').attr('placeholder', 'Enter your title ex. Owner, Property Manager, Friend of the owner');
+
+    let text = "Are you an owner or a Landlord or some other type of owner looking to sell or lease property? Enter a brief description about yourself so people feel comfortable buying or renting from you. Enter your social media accounts to share your listings with one click to help get the word out. This will also allow potential clients to access all of your social media directly from your page.";
     if(validateCurrentTab($(this))) {
+        if(userType == 'agent') {
+            text = "Enter a brief description about yourself so people feel comfortable buying or renting with you. Remember to focus on your brand and why people should use you over your competition. Enter your social media accounts to share your listings with one click to help get the word out. This will also allow potential clients to access all of your social media directly from your page.";
+            $('#titleContainer input').attr('placeholder', 'Enter your title ex. Salesperson, Broker, Associate broker ect');
+        } else if (userType == 'prof') {
+            text = "Tell us about your company. Craft a compelling narrative that showcases your unique identity, mission, and values. Focus on what sets you apart, the problems you solve, and the benefits you offer to your customers. Be clear, concise, and let your company's personality shine through. Remember, this is your opportunity to make a strong first impression.";
+
+            $('#titleContainer label').html('Slogan');
+            $('#titleContainer input').attr('placeholder', 'Enter a memorable phrase used to capture the essence of your brand, products, or service');
+        }
+        $('#aboutMeHeading span').html(text);
         showTab(++currentTab);
     }
 });
