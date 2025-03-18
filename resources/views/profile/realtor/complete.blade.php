@@ -78,7 +78,7 @@
                     <div class="tab row">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 4 </button>
                         <p class="center-line">Add details about the properties - Optional<br> you’ve sold
-                            <span>Enter up to 6 Properties which you have sold to show potential clients the types of properties you have closed on in the past</span>
+                            <span>Enter up to 6 Properties which you have sold to <br> show potential clients the types of properties you have closed on in the past</span>
                         </p>
                         <div class="property-container">
                             <div class="addProperty" data-property-index="1">

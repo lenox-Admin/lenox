@@ -1241,7 +1241,6 @@ class UserController extends Controller
         if (!empty($user_id)){
             //$to_email = $ad->user->email;
             // $to_email = "ronmellojr@gmail.com";
-            $emailTo = 'karan.jadav@growexx.com';
             Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug']));
             if ($emailTo){
                 try{
