@@ -80,7 +80,7 @@
                 <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
-                            <label class="text-muted small">Title</label>
+                            <label class="text-muted small">Slogan</label>
                             <p class="text-muted small mt-2">
                                 {{ $userData->title }}
                             </p>
@@ -399,8 +399,8 @@
                             <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}">
                         </div>
                         <div class="col-md-12 mb-3">
-                            <label class="form-label">Title</label>
-                            <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
+                            <label class="form-label">Slogan</label>
+                            <input type="text" class="form-control" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number</label>

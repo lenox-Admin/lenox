@@ -237,4 +237,35 @@ $(document).ready(function() {
 
         return { blob, extension }; // Return both the Blob and extension
     }
+
 });
+
+function addField(containerId, namePrefix, maxFields) {
+    const container = document.getElementById(containerId);
+    const fieldCount = container.children.length + 1;
+    if (fieldCount <= maxFields) {
+        const inputGroup = document.createElement('div');
+        inputGroup.className = 'input-group mb-2';
+        inputGroup.innerHTML = `
+            <input type="text" class="form-control" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+            <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
+        `;
+        container.appendChild(inputGroup);
+    }
+    updateIcons(containerId, namePrefix, maxFields);
+}
+
+function updateIcons(containerId, namePrefix, maxFields) {
+    const container = document.getElementById(containerId);
+    const children = container.children;
+    for (let i = 0; i < children.length; i++) {
+        const button = children[i].querySelector('button');
+        if (i === children.length - 1 && children.length < maxFields) {
+            button.textContent = '+';
+            button.onclick = () => addField(containerId, namePrefix, maxFields);
+        } else {
+            button.textContent = '-';
+            button.onclick = function () { this.parentNode.remove(); updateIcons(containerId, namePrefix, maxFields); };
+        }
+    }
+}

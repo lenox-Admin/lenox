@@ -23,8 +23,9 @@
                     <!-- Tab 2: videos about me -->
                     <div class="tab row" id="aboutVideosID">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 2 of 3 </button>
-                        <p class="center-line">Your work
-                            <span>Additional info about this section can be added here</span>
+                        <p class="center-line">Your work & helpfult tips
+                            <span>Enter up to 20 pictures of either your work or <br> 
+                                your company which will give people an understanding of your work or culture</span>
                         </p>
                         <div class="company-container">
                             <div class="col-sm-12">
@@ -38,6 +39,11 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="img-container"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <p class="center-line">
+                                    <span>Put up to three videos which you believe will help consumers know what to look for when thinking about your industry. These educational videos will help brand you by letting people know your areas of expertise and why they need to call you! You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos</span>
+                                </p>
                             </div>
                             <div class="col-sm-6">
                                 <div class="form-group">
@@ -156,6 +162,35 @@
                                                 <i class="fa fa-check"></i>
                                                 <img src="{{ asset('assets/images/cheque.svg') }}" alt="">
                                             </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Years in business</label>
+                                    <input type="number" class="form-control" name="years_bus" placeholder="Enter Year">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Specialties <span>(Enter up to 3 Areas of your business which you specialize in)</span></label>
+                                    <div id="specialties-container">
+                                        <div class="input-group mb-2">
+                                            <input type="text" class="form-control" name="asp" placeholder="Enter Value">
+                                            <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Areas served <span>(Enter up to 6 towns you primarily serve)</span></label>
+                                    <div id="areas-container">
+                                        <div class="input-group mb-2">
+                                            <input type="text" class="form-control" name="tsa" placeholder="Enter Value">
+                                            <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
                                     </div>
                                 </div>

@@ -402,10 +402,18 @@ class PropertyController extends Controller
             if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
+                $width = 320 * 1.5;
+                $height = 213 * 1.5;
 
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() . "-" . $livefile->getClientOriginalName();
-                    $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
+                    $resized_thumb = Image::make($livefile)
+                        ->resize($width, $height, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        })
+                        ->sharpen(10)  // Adjust this value if needed
+                        ->stream();
                     $imageThumbName = 'public/uploads/images/thumbs/' . $name;
                     
                     // Move the main image
