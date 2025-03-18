@@ -32,6 +32,7 @@
     // var ads = {};
 </script>
 <script src="{{ asset('assets/js/search-listing.js') }}"></script>
+<script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 <script>
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);

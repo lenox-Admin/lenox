@@ -70,6 +70,16 @@ class SearchService
             return !empty($value);
         }
 
+        if($request->street_number) {
+            $ads = $ads->where ( function ($ads) use ($request) {
+                $ads->where('street_num', $request->street_number)
+                    ->Where('street_name','LIKE', "%$request->street_name%")
+                    // ->Where('zipcode', $request->zipcode)
+                    ->whereHas('city', function ($query) use ($request) {
+                        // $query->where('city_name','LIKE', "%$request->city%");
+                    });
+			});
+        }
         if ($request->city) {
 			$ads = $ads->whereHas('city', function ($query) use ($request) {
 				$query->where('city_name','LIKE', "%$request->city%");

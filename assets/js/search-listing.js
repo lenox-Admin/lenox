@@ -164,28 +164,7 @@ function initAutocomplete() {
         resetAddressFields(); // Reset before populating with new data
 
         var address_components = place.address_components;
-
-        address_components.forEach(function(component) {
-            var types = component.types;
-            if (types.includes("street_number")) {
-                document.getElementById('street_number').value = component.long_name;
-            }
-            if (types.includes("route")) {
-                document.getElementById('street_name').value = component.long_name;
-            }
-            if (types.includes("street_address")) { // Check for street_address
-                document.getElementById('street_type').value = component.long_name;
-            }
-            if (types.includes("locality")) {
-                document.getElementById('city').value = component.long_name;
-            }
-            if (types.includes("administrative_area_level_1")) {
-                document.getElementById('state').value = component.long_name;
-            }
-            if (types.includes("postal_code")) {
-                document.getElementById('zipcode').value = component.long_name;
-            }
-        });
+        updateAddressFields(place.address_components)
     });
 
     // Event listener for input change (for clearing/editing)
@@ -194,14 +173,55 @@ function initAutocomplete() {
         resetAddressFields();
       }
     });
-
-    // Optional: Event listener for focusout (blur) if you want to reset when the user clicks away
-    // input.addEventListener('focusout', function() {
-    //     if (this.value === '') {
-    //         resetAddressFields();
-    //     }
-    // });
 }
+
+// Update address fields based on the correct input field
+function updateAddressFields(addressComponents) {
+    let streetNumberField = document.querySelector('input[name="street_number"]');
+    let streetNameField = document.querySelector('input[name="street_name"]');
+    let streetTypeField = document.querySelector('input[name="street_type"]');
+    let zipField = document.querySelector('input[name="zipcode"]');
+    let cityField = document.querySelector('select[name="city"]');
+    let stateField = document.querySelector('select[name="state"]');
+
+    let fullRoute = ""; // Will store the full street name (e.g., "Amphitheatre Parkway")
+
+    addressComponents.forEach(component => {
+        let componentType = component.types[0];
+
+        switch (componentType) {
+            case 'street_number':
+                if (streetNumberField) streetNumberField.value = component.long_name;
+                break;
+            case 'route':
+                fullRoute = component.long_name; // Store full street name
+                break;
+            case 'sublocality_level_1':
+                if (unitNumberField) unitNumberField.value = component.long_name;
+                break;
+            case 'locality':
+                if (cityField) cityField.value = component.long_name;
+                break;
+            case 'administrative_area_level_1':
+                if (stateField) stateField.value = component.long_name;
+                break;
+            case 'postal_code':
+                if (zipField) zipField.value = component.long_name;
+                break;
+        }
+    });
+
+    // Extract Street Name and Street Type
+    if (fullRoute) {
+        let words = fullRoute.split(" ");
+        let streetType = words.length > 1 ? words.pop() : ""; // Extract last word as street type
+        let streetName = words.join(" "); // Remaining words as street name
+
+        if (streetNameField) streetNameField.value = streetName;
+        if (streetTypeField) streetTypeField.value = streetType;
+    }
+}
+
 
 function geocodeAddress(geocoder, map, ad, address) {
     geocoder.geocode({ 'address': address }, function (results, status) {
