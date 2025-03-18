@@ -304,3 +304,30 @@ input[type='file'] {
         position: relative;
     }
 }
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.input-group input {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+}
+.input-group button {
+    padding: 8px 12px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: grey;
+    border: 1px solid #ccc;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 4px;
+    min-width: 40px;
+}
