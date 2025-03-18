@@ -55,6 +55,9 @@ async function applyAndSubmitFilter() {
         });
 
         if (response.success) {
+            if (response.redirectTo) {
+                window.location.href = response.redirectTo;
+            }
             $('#searchResults').html(response.html);
             $('.custom-dropdown').removeClass('open');
             initMap();
@@ -139,90 +142,6 @@ function initMap() {
     }
 }
 
-function initAutocomplete() {
-    var input = $('#searchTerms')[0]; // Get the input field
-    var autocomplete = new google.maps.places.Autocomplete(input);
-    function resetAddressFields() {
-        document.getElementById('street_number').value = '';
-        document.getElementById('street_name').value = '';
-        document.getElementById('street_type').value = '';
-        document.getElementById('city').value = '';
-        document.getElementById('state').value = '';
-        document.getElementById('zipcode').value = '';
-    }
-
-    // Event listener for place_changed (Google Places API)
-    autocomplete.addListener('place_changed', function() {
-        var place = autocomplete.getPlace();
-
-        if (!place.geometry) {
-            console.log("No details available for input: " + place.name);
-            resetAddressFields(); // Reset if no details
-            return;
-        }
-
-        resetAddressFields(); // Reset before populating with new data
-
-        var address_components = place.address_components;
-        updateAddressFields(place.address_components)
-    });
-
-    // Event listener for input change (for clearing/editing)
-    input.addEventListener('input', function() {
-      if (this.value === '') { // Check if the input is empty
-        resetAddressFields();
-      }
-    });
-}
-
-// Update address fields based on the correct input field
-function updateAddressFields(addressComponents) {
-    let streetNumberField = document.querySelector('input[name="street_number"]');
-    let streetNameField = document.querySelector('input[name="street_name"]');
-    let streetTypeField = document.querySelector('input[name="street_type"]');
-    let zipField = document.querySelector('input[name="zipcode"]');
-    let cityField = document.querySelector('select[name="city"]');
-    let stateField = document.querySelector('select[name="state"]');
-
-    let fullRoute = ""; // Will store the full street name (e.g., "Amphitheatre Parkway")
-
-    addressComponents.forEach(component => {
-        let componentType = component.types[0];
-
-        switch (componentType) {
-            case 'street_number':
-                if (streetNumberField) streetNumberField.value = component.long_name;
-                break;
-            case 'route':
-                fullRoute = component.long_name; // Store full street name
-                break;
-            case 'sublocality_level_1':
-                if (unitNumberField) unitNumberField.value = component.long_name;
-                break;
-            case 'locality':
-                if (cityField) cityField.value = component.long_name;
-                break;
-            case 'administrative_area_level_1':
-                if (stateField) stateField.value = component.long_name;
-                break;
-            case 'postal_code':
-                if (zipField) zipField.value = component.long_name;
-                break;
-        }
-    });
-
-    // Extract Street Name and Street Type
-    if (fullRoute) {
-        let words = fullRoute.split(" ");
-        let streetType = words.length > 1 ? words.pop() : ""; // Extract last word as street type
-        let streetName = words.join(" "); // Remaining words as street name
-
-        if (streetNameField) streetNameField.value = streetName;
-        if (streetTypeField) streetTypeField.value = streetType;
-    }
-}
-
-
 function geocodeAddress(geocoder, map, ad, address) {
     geocoder.geocode({ 'address': address }, function (results, status) {
         if (status === 'OK') {
@@ -262,17 +181,17 @@ function geocodeAddress(geocoder, map, ad, address) {
     });
 }
 
-function getInfoWindowContent(ad) {    
+function getInfoWindowContent(ad) {
     return `
         <div style="float:left">
-            <img src="${imageUrl}/${ad.media_img[0]?.media_name}" width="250" height="165">
+            <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://1-800.lenoxproperty.local/uploads/placeholder.png'}" width="250" height="165">
         </div>
         <br />$${formatNumber(ad.price)}
         <br />${ad.beds}bd | ${ad.attached_bath}ba
-        <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city}, ${ad.state}
+        <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
         <br />${ad.square_unit_space} sqft
         <br /><br />
-        <a target="_blank" href="https://1-800.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
+        <a target="_blank" href="https://dev.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
     `;
 }
 

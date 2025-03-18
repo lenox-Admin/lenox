@@ -201,7 +201,7 @@ class Ad extends Model
                 return ucwords($this->type) . " For Rent";
                 break;        
             case 'Multi-Family':
-                return ($totalUnits[$this->total_units ?? 1]) . " Family Home";
+                return ($totalUnits[$this->total_units ?? 1]) . "-Family for Sale";
                 break;
         }
     }
@@ -228,5 +228,39 @@ class Ad extends Model
     public function getStateTextAttribute(){
         return !empty($this->new_state) ? $this->new_state 
             : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
+    }
+
+    // Accessor for Street Type Abbreviations
+    public function getStreetTypeTextAttribute()
+    {
+        $abbreviations = [
+            'Avenue'     => 'Ave',
+            'Boulevard'  => 'Blvd',
+            'Circle'     => 'Cir',
+            'Court'      => 'Ct',
+            'Crossing'   => 'Xing',
+            'Drive'      => 'Dr',
+            'Highway'    => 'Hwy',
+            'Parkway'    => 'Pkwy',
+            'Lane'       => 'Ln',
+            'Place'      => 'Pl',
+            'Point'      => 'Pt',
+            'Green'      => 'Grn',
+            'Road'       => 'Rd',
+            'Square'     => 'Sq',
+            'Street'     => 'St',
+            'Terrace'    => 'Terr',
+            'Trail'      => 'Tr',
+            'Turnpike'   => 'Tnpk',
+        ];
+
+        return $abbreviations[$this->street_type] ?? $this->street_type;
+    }
+
+    public function getRentOrSaleByTextAttribute() {
+        $rentOrSaleText = in_array($this->category, ['residential_rental', 'commercial_rental'])
+                ? 'Rent'
+                : 'Sale';
+        return "For $rentOrSaleText By " . (@$this->user->is_landlord() ? 'Owner' : 'Agent');
     }
 }
