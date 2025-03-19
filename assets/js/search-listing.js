@@ -190,7 +190,7 @@ function geocodeAddress(geocoder, map, ad, address) {
 function getInfoWindowContent(ad) {
     return `
         <div style="float:left">
-            <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://1-800.lenoxproperty.local/uploads/placeholder.png'}" width="250" height="165">
+            <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://dev.lenoxproperty.com/uploads/placeholder.png'}" width="250" height="165">
         </div>
         <br />$${formatNumber(ad.price)}
         <br />${ad.beds}bd | ${ad.attached_bath}ba
