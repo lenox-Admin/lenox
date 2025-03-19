@@ -402,9 +402,9 @@ class PropertyController extends Controller
             if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
-                $width = 320 * 1.5;
-                $height = 213 * 1.5;
-
+                $width = 432 * 2;
+                $height = 288 * 2;
+                $quality = 90;
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() . "-" . $livefile->getClientOriginalName();
                     $resized_thumb = Image::make($livefile)
@@ -412,8 +412,8 @@ class PropertyController extends Controller
                             $constraint->aspectRatio();
                             $constraint->upsize();
                         })
-                        ->sharpen(10)  // Adjust this value if needed
-                        ->stream();
+                        ->sharpen(8)  // Adjust this value if needed
+                        ->encode('jpg', $quality);
                     $imageThumbName = 'public/uploads/images/thumbs/' . $name;
                     
                     // Move the main image
