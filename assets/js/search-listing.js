@@ -40,15 +40,17 @@ async function applyAndSubmitFilter() {
         console.error("Form not found");
         return;
     }
-    // removeCommaInNum();
-    let formData = form.serialize(); // Convert form fields into URL-encoded string
+
+    // Serialize only enabled inputs
+    let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+
     try {
         let response = await $.ajax({
             url: form.attr('action'),
             type: "GET",
-            data: formData, // Use serialized + manually appended data
+            data: formData,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
@@ -63,7 +65,6 @@ async function applyAndSubmitFilter() {
             initMap();
             initBxSlider();
             initListingSlider();
-            // Scroll to the top smoothly after updating content
             $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
         }
     } catch (error) {
@@ -71,7 +72,7 @@ async function applyAndSubmitFilter() {
     }
 }
 
-$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters, #sortBy, #propertyTypeFilter", async function (e) {
+$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter", async function (e) {
     e.preventDefault();
 
     await cloneInputToSubmitFilterForm($(this));
@@ -86,8 +87,13 @@ $(document).on("change", "#sortByDropdown", async function (e) {
 async function cloneInputToSubmitFilterForm($sourceForm) {
     let $targetForm = $("#submitFilter");
     $('#page').val(1);
+
     $sourceForm.find("input, select").each(function () {
         let $input = $(this);
+
+        // Skip disabled inputs
+        if ($input.prop("disabled")) return;
+
         let name = $input.attr("name");
         if (!name) return;
 

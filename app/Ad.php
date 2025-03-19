@@ -187,7 +187,7 @@ class Ad extends Model
         switch ($this->sale_type) {
             case 'Single-Family':
             case 'Condo':
-                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
+                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . " For Sale";
                 break;
             case 'Commercial_Rental':
                 return Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] . " For Rent";

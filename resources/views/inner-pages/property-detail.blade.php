@@ -8,6 +8,11 @@
         #detailPageMap {
             height: 50vh;
         }
+        .custom-banner-slider-container .slide .property-type-details img {
+            width: auto;
+            display: inline;
+            
+        }
     </style>
 @endsection
 

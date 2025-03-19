@@ -60,11 +60,11 @@
     });
 
 
-    $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', function () {
+    $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function () {
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
         updateDropdownTitle();
-        showHideFiltersOnCategory();
+        await showHideFiltersOnCategory();
         applyAndSubmitFilter(); // Apply and submit the filter
     });
 
@@ -83,24 +83,35 @@
         });
     }
 
-    function showHideFiltersOnCategory() {
+    async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-        let $commercialGroup = $('.property-type .commercial-options');
-        let $residentialGroup = $('.property-type .residential-options');
+        let $targetForm = $("#submitFilter");
 
-        if (!$commercialGroup.length || !$residentialGroup.length) return;
-
-        if (selectedCategory === 'commercial_sale' || selectedCategory === 'commercial_rental') {
-            $commercialGroup.show();
-            $residentialGroup.hide();
+        // Hide and remove inputs for price and beds when "land_sale" is selected
+        if (selectedCategory === 'land_sale') {
+            $('.price-filter-container, .beds-filter-container')
+                .addClass('hide')
+                .find('input')
+                .each(function () {
+                    $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
+                });
         } else {
-            $commercialGroup.hide();
-            $residentialGroup.show();
+            $('.price-filter-container, .beds-filter-container').removeClass('hide');
         }
+
+        // Hide all property type containers and remove their inputs from the target form
+        $('.propertyType-filter-container')
+            .addClass('hide')
+            .find('input')
+            .each(function () {
+                $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
+            });
+
+        // Show selected category and keep its inputs in the target form
+        $('.propertyType-filter-container.' + selectedCategory).removeClass('hide');
     }
 
-
-    document.querySelectorAll('.checkbox-group input[type="checkbox"][id="all"]').forEach(allCheckbox => {
+    document.querySelectorAll('.checkbox-group input[type="checkbox"][value="all"]').forEach(allCheckbox => {
         allCheckbox.addEventListener('change', function () {
             let checkboxGroup = this.closest('.checkbox-group');
             let checkboxes = checkboxGroup.querySelectorAll('input[type="checkbox"]:not(#all)');

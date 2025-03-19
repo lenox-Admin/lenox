@@ -78,7 +78,7 @@ function updateAddressFields(addressComponents) {
                 if (cityField) cityField.value = component.long_name;
                 break;
             case 'administrative_area_level_1':
-                if (stateField) stateField.value = component.short_name;  // Short name for states
+                if (stateField) stateField.value = component.long_name;  // Short name for states
                 break;
             case 'postal_code':
                 if (zipField) zipField.value = component.long_name;

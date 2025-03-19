@@ -88,12 +88,12 @@ input[type="number"] {
     /* Firefox */
 }
 
-#priceFilter input[type="text"] {
+.priceFilter input[type="text"] {
     position: relative;
     padding-left: 25px;
 }
 
-#priceFilter input[type="text"]:before {
+.priceFilter input[type="text"]:before {
     content: "$";
     display: inline-block;
     font-size: 14px;
@@ -108,7 +108,7 @@ input[type="number"] {
     width: 25px;
 }
 
-#priceFilter span.price-sign {
+.priceFilter span.price-sign {
     position: absolute;
     left: 25px;
     top: 50px;
@@ -948,7 +948,7 @@ h3.property-price {
 .inline-details {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px;
+    /* gap: 20px; */
     align-items: center;
     justify-content: space-between;
 }
