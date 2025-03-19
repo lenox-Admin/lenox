@@ -177,7 +177,7 @@
                                     <label class="form-label">Specialties <span>(Enter up to 3 Areas of your business which you specialize in)</span></label>
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control" name="asp" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="asp" placeholder="Enter Value">
                                             <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
                                     </div>
@@ -189,7 +189,7 @@
                                     <label class="form-label">Areas served <span>(Enter up to 6 towns you primarily serve)</span></label>
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control" name="tsa" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value">
                                             <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
                                     </div>

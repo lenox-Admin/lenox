@@ -171,7 +171,7 @@
                                     <label class="form-label">Education <span>(Enter up to three degrees or certificates which you hold)</span></label>
                                     <div id="education-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control" name="education[]" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="education[]" placeholder="Enter Value">
                                             <button type="button" onclick="addField('education-container', 'education', 3)">+</button>
                                         </div>
                                     </div>
@@ -183,7 +183,7 @@
                                     <label class="form-label">Specialties <span>(Enter up to 3 Areas of real estate which you specialize in. These are text boxes)</span></label>
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control" name="asp" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="asp" placeholder="Enter Value">
                                             <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@
                                     <label class="form-label">Areas <span>(Enter up to 6 Towns where you mainly focus your business. This is a text box)</span></label>
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control" name="tsa" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value">
                                             <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
                                     </div>

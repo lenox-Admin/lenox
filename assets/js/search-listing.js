@@ -40,27 +40,31 @@ async function applyAndSubmitFilter() {
         console.error("Form not found");
         return;
     }
-    // removeCommaInNum();
-    let formData = form.serialize(); // Convert form fields into URL-encoded string
+
+    // Serialize only enabled inputs
+    let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+
     try {
         let response = await $.ajax({
             url: form.attr('action'),
             type: "GET",
-            data: formData, // Use serialized + manually appended data
+            data: formData,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
 
         if (response.success) {
+            if (response.redirectTo) {
+                window.location.href = response.redirectTo;
+            }
             $('#searchResults').html(response.html);
             $('.custom-dropdown').removeClass('open');
             initMap();
             initBxSlider();
             initListingSlider();
-            // Scroll to the top smoothly after updating content
             $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
         }
     } catch (error) {
@@ -68,7 +72,7 @@ async function applyAndSubmitFilter() {
     }
 }
 
-$(document).on("submit", "#priceFilter, #bedsNBathFilter, #moreFilters, #sortBy, #propertyTypeFilter", async function (e) {
+$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter", async function (e) {
     e.preventDefault();
 
     await cloneInputToSubmitFilterForm($(this));
@@ -83,8 +87,13 @@ $(document).on("change", "#sortByDropdown", async function (e) {
 async function cloneInputToSubmitFilterForm($sourceForm) {
     let $targetForm = $("#submitFilter");
     $('#page').val(1);
+
     $sourceForm.find("input, select").each(function () {
         let $input = $(this);
+
+        // Skip disabled inputs
+        if ($input.prop("disabled")) return;
+
         let name = $input.attr("name");
         if (!name) return;
 
@@ -139,70 +148,6 @@ function initMap() {
     }
 }
 
-function initAutocomplete() {
-    var input = $('#searchTerms')[0]; // Get the input field
-    var autocomplete = new google.maps.places.Autocomplete(input);
-    function resetAddressFields() {
-        document.getElementById('street_number').value = '';
-        document.getElementById('street_name').value = '';
-        document.getElementById('street_type').value = '';
-        document.getElementById('city').value = '';
-        document.getElementById('state').value = '';
-        document.getElementById('zipcode').value = '';
-    }
-
-    // Event listener for place_changed (Google Places API)
-    autocomplete.addListener('place_changed', function() {
-        var place = autocomplete.getPlace();
-
-        if (!place.geometry) {
-            console.log("No details available for input: " + place.name);
-            resetAddressFields(); // Reset if no details
-            return;
-        }
-
-        resetAddressFields(); // Reset before populating with new data
-
-        var address_components = place.address_components;
-
-        address_components.forEach(function(component) {
-            var types = component.types;
-            if (types.includes("street_number")) {
-                document.getElementById('street_number').value = component.long_name;
-            }
-            if (types.includes("route")) {
-                document.getElementById('street_name').value = component.long_name;
-            }
-            if (types.includes("street_address")) { // Check for street_address
-                document.getElementById('street_type').value = component.long_name;
-            }
-            if (types.includes("locality")) {
-                document.getElementById('city').value = component.long_name;
-            }
-            if (types.includes("administrative_area_level_1")) {
-                document.getElementById('state').value = component.long_name;
-            }
-            if (types.includes("postal_code")) {
-                document.getElementById('zipcode').value = component.long_name;
-            }
-        });
-    });
-
-    // Event listener for input change (for clearing/editing)
-    input.addEventListener('input', function() {
-      if (this.value === '') { // Check if the input is empty
-        resetAddressFields();
-      }
-    });
-
-    // Optional: Event listener for focusout (blur) if you want to reset when the user clicks away
-    // input.addEventListener('focusout', function() {
-    //     if (this.value === '') {
-    //         resetAddressFields();
-    //     }
-    // });
-}
-
 function geocodeAddress(geocoder, map, ad, address) {
     geocoder.geocode({ 'address': address }, function (results, status) {
         if (status === 'OK') {
@@ -242,17 +187,17 @@ function geocodeAddress(geocoder, map, ad, address) {
     });
 }
 
-function getInfoWindowContent(ad) {    
+function getInfoWindowContent(ad) {
     return `
         <div style="float:left">
-            <img src="${imageUrl}/${ad.media_img[0]?.media_name}" width="250" height="165">
+            <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://1-800.lenoxproperty.local/uploads/placeholder.png'}" width="250" height="165">
         </div>
         <br />$${formatNumber(ad.price)}
         <br />${ad.beds}bd | ${ad.attached_bath}ba
-        <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city}, ${ad.state}
+        <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
         <br />${ad.square_unit_space} sqft
         <br /><br />
-        <a target="_blank" href="https://1-800.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
+        <a target="_blank" href="https://dev.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
     `;
 }
 

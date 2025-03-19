@@ -144,7 +144,7 @@ label span {
         input,
         select,
         button {
-            border-radius: 10px !important;
+            border-radius: 10px;
             border: 1px solid #1c3880;
             height: 4.5rem;
         }
@@ -255,4 +255,7 @@ label span {
         box-shadow: none;
     }
 
+}
+.input-group .form-control.border-radius-100 {
+    border-radius: 10px;
 }

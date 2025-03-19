@@ -13,7 +13,7 @@
                     <div class="select-option">
                         <select class="form-control" name="category" id="main-category" onmouseover="showTooltip()"
                             onmouseout="hideTooltip()">
-                            <option value="">For sale</option>
+                            <option value="for_sale">For sale</option>
                             <option name="residential_sale" id="category_residential_sale" value="residential_sale">
                                 Residential for sale</option>
                             <option name="commercial_sale" id="category_commercial_sale" value="commercial_sale">

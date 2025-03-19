@@ -39,10 +39,10 @@
                 </div>
             </div>
 
-            <div class="custom-dropdown">
+            <div class="custom-dropdown price-filter-container">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Price<span class="custom-caret"></span></div>
                 <div class="custom-dropdown-menu Price-dropdown">
-                <form action="" id="priceFilter">
+                <form action="" class="priceFilter">
                     <h3 class="dropdown-title">Price range</h3>
                     <div class="row">
                         <div class="col-md-6">
@@ -66,9 +66,9 @@
                 </div>
             </div>
 
-            <div class="custom-dropdown">
+            <div class="custom-dropdown beds-filter-container">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Beds/Baths<span class="custom-caret"></span></div>
-                <form action="" id="bedsNBathFilter">
+                <form action="" class="bedsNBathFilter">
                     <div class="custom-dropdown-menu bed-bath">
                         <h3 class="dropdown-title">Bedrooms & Bathrooms</h3>
                         <label>Bedrooms</label>
@@ -98,111 +98,87 @@
                     </div>
                 </form>
             </div>
-
-            <div class="custom-dropdown">
-                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span class="custom-caret"></span></div>
-                <form action="" id="propertyTypeFilter">
-                    <div class="custom-dropdown-menu property-type">
-                        <h3 class="dropdown-title">Property type</h3>
-                
-                        <!-- Commercial Property Types -->
-                        <div class="checkbox-group commercial-options" style="display: none;">
-                            <input type="checkbox" id="all" class="cinput">
-                            <label for="all" class="checkbox-label"><div class="checkbox-custom"></div><span>All</span></label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="healthcare" id="Healthcare">
-                            <label for="Healthcare" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/healthcare-icon.svg') }}" alt="Healthcare"></span>
-                                <span>Healthcare</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="industrial" id="Industrial">
-                            <label for="Industrial" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/industrial-icon.svg') }}" alt="Industrial"></span>
-                                <span>Industrial</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="office" id="Office">
-                            <label for="Office" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/office-icon.svg') }}" alt="Office"></span>
-                                <span>Office</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="restaurant" id="Restaurant">
-                            <label for="Restaurant" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/restaurant-icon.svg') }}" alt="Restaurant"></span>
-                                <span>Restaurant</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="retail" id="Retail">
-                            <label for="Retail" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/retail-icon.svg') }}" alt="Retail"></span>
-                                <span>Retail</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" name="comm_type[]" value="multi-family" id="multi-family">
-                            <label for="multi-family" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/multi-family.svg') }}" alt="Multi Family"></span>
-                                <span>Multi Family</span>
-                            </label>
-                
-                            <input type="checkbox" id="other" class="cinput">
-                            <label for="other" class="checkbox-label"><div class="checkbox-custom"></div><span>Other</span></label>
+            @php
+                $propertyTypes = [
+                    'for_sale' => [
+                        ['id' => 'Houses', 'value' => 'Single-Family', 'icon' => 'houses-icon.svg', 'label' => 'Houses'],
+                        ['id' => 'Condos', 'value' => 'Condo', 'icon' => 'condos-icon.svg', 'label' => 'Condos'],
+                        ['id' => 'multi-family-1', 'value' => 'Multi-Family', 'icon' => 'multi-family.svg', 'label' => 'Multi Family'],
+                        ['id' => 'Land', 'value' => 'land_sale', 'icon' => 'land-sale.svg', 'label' => 'Land'],
+                        ['id' => 'Commercial', 'value' => 'Commercial_Sale', 'icon' => 'commercial-icon.svg', 'label' => 'Commercial'],
+                    ],
+                    'residential_sale' => [
+                        ['id' => 'SingleFamily', 'value' => 'single-family', 'icon' => 'houses-icon.svg', 'label' => 'Single Family'],
+                        ['id' => 'Condos-1', 'value' => 'condo', 'icon' => 'condos-icon.svg', 'label' => 'Condo'],
+                        ['id' => 'multi-family-2', 'value' => 'multi-family', 'icon' => 'multi-family.svg', 'label' => 'Multi Family'],
+                    ],
+                    'residential_rental' => [
+                        ['id' => 'apartment', 'value' => 'apartment', 'icon' => 'apartments-icon.png', 'label' => 'Apartment'],
+                        ['id' => 'Condos-2', 'value' => 'condo', 'icon' => 'condos-icon.svg', 'label' => 'Condo'],
+                        ['id' => 'loft', 'value' => 'loft', 'icon' => 'houses-icon.svg', 'label' => 'Loft'],
+                        ['id' => 'single-family-3', 'value' => 'single-family', 'icon' => 'houses-icon.svg', 'label' => 'Single Family'],
+                        ['id' => 'townhouse', 'value' => 'townhouse', 'icon' => 'multi-family.svg', 'label' => 'Townhouse'],
+                    ],
+                    'commercial_sale' => [
+                        ['id' => 'Industrial', 'value' => 'industrial', 'icon' => 'industrial-icon.svg', 'label' => 'Industrial'],
+                        ['id' => 'Healthcare', 'value' => 'healthcare', 'icon' => 'healthcare-icon.svg', 'label' => 'Healthcare'],
+                        ['id' => 'Restaurant', 'value' => 'restaurant', 'icon' => 'restaurant-icon.svg', 'label' => 'Restaurant'],
+                        ['id' => 'multi-family-4', 'value' => 'multi-family', 'icon' => 'multi-family.svg', 'label' => 'Multi Family'],
+                        ['id' => 'Office', 'value' => 'office', 'icon' => 'office-icon.svg', 'label' => 'Office'],
+                        ['id' => 'Retail', 'value' => 'retail', 'icon' => 'retail-icon.svg', 'label' => 'Retail'],
+                        ['id' => 'Other', 'value' => 'other', 'label' => 'Other'],
+                    ],
+                    'commercial_rental' => [
+                        ['id' => 'Industrial-1', 'value' => 'industrial', 'icon' => 'industrial-icon.svg', 'label' => 'Industrial'],
+                        ['id' => 'Healthcare-1', 'value' => 'healthcare', 'icon' => 'healthcare-icon.svg', 'label' => 'Healthcare'],
+                        ['id' => 'Restaurant-1', 'value' => 'restaurant', 'icon' => 'restaurant-icon.svg', 'label' => 'Restaurant'],
+                        ['id' => 'Office-1', 'value' => 'office', 'icon' => 'office-icon.svg', 'label' => 'Office'],
+                        ['id' => 'Retail-1', 'value' => 'retail', 'icon' => 'retail-icon.svg', 'label' => 'Retail'],
+                        ['id' => 'Other-1', 'value' => 'other', 'label' => 'Other'],
+                    ],
+                ];
+            @endphp
+            
+            @foreach ($propertyTypes as $category => $types)
+                @php
+                    $name = ($category == 'for_sale') 
+                        ? 'sale_type' : (($category == 'commercial_sale') ? 'comm_type' : 'type')
+                @endphp
+                <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
+                    <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span class="custom-caret"></span></div>
+                    <form action="" class="propertyTypeFilter">
+                        <div class="custom-dropdown-menu property-type">
+                            <h3 class="dropdown-title">Property type</h3>
+                            <div class="checkbox-group">
+                                <input type="checkbox" class="cinput" name="allBtn" value="all" id="{{ $category . '-all' }}">
+                                <label for="{{ $category . '-all' }}" class="checkbox-label">
+                                    <div class="checkbox-custom"></div>
+                                    <span>All</span>
+                                </label>
+                                @foreach ($types as $type)
+                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}" 
+                                        name="{{ $name }}[]" 
+                                        value="{{ $type['value'] }}">
+                                    <label for="{{ $type['id'] }}" class="checkbox-label">
+                                        <div class="checkbox-custom"></div>
+                                        @if (isset($type['icon']))
+                                            <span class="checkbox-icon"><img src="{{ asset('assets/img/' . $type['icon']) }}" alt="{{ $type['label'] }}"></span>
+                                        @endif
+                                        <span>{{ $type['label'] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            <div class="text-right">
+                                <button type="submit" class="blue-button">Apply</button>
+                            </div>
                         </div>
-                
-                        <!-- Residential Property Types -->
-                        <div class="checkbox-group residential-options" style="display: none;">
-                            <input type="checkbox" class="cinput" id="Houses" name="property_type[]" value="houses">
-                            <label for="Houses" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/houses-icon.svg') }}" alt="Houses"></span>
-                                <span>Houses</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" id="Condos" name="property_type[]" value="condos">
-                            <label for="Condos" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/condos-icon.svg') }}" alt="Condos"></span>
-                                <span>Condos</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" id="multi-family-1" name="property_type[]" value="multi-family">
-                            <label for="multi-family-1" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/multi-family.svg') }}" alt="Multi Family"></span>
-                                <span>Multi Family</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" id="Land" name="property_type[]" value="land">
-                            <label for="Land" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/land-sale.svg') }}" alt="Land"></span>
-                                <span>Land</span>
-                            </label>
-                
-                            <input class="cinput" type="checkbox" id="Commercial" name="property_type[]" value="commercial">
-                            <label for="Commercial" class="checkbox-label">
-                                <div class="checkbox-custom"></div>
-                                <span class="checkbox-icon"><img src="{{ asset('assets/img/commercial-icon.svg') }}" alt="Commercial"></span>
-                                <span>Commercial</span>
-                            </label>
-                        </div>
-                
-                        <div class="text-right">
-                            <button type="submit" class="blue-button">Apply</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
+                    </form>
+                </div>
+            @endforeach
+        
             
             <div class="custom-dropdown">
-                <form action="" id="moreFilters">
+                <form action="" class="moreFilters">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">More<span class="custom-caret"></span></div>
                 <div class="custom-dropdown-menu more-filter">
                     <h3 class="dropdown-title">More filters</h3>

@@ -187,7 +187,7 @@ class Ad extends Model
         switch ($this->sale_type) {
             case 'Single-Family':
             case 'Condo':
-                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
+                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . " For Sale";
                 break;
             case 'Commercial_Rental':
                 return Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] . " For Rent";
@@ -202,7 +202,7 @@ class Ad extends Model
                 return Constants::PROPERTY_TYPE['Rental'][$this->type] . " For Rent";
                 break;        
             case 'Multi-Family':
-                return ($totalUnits[$this->total_units ?? 1]) . " Family Home";
+                return ($totalUnits[$this->total_units ?? 1]) . "-Family for Sale";
                 break;
         }
     }
@@ -229,5 +229,39 @@ class Ad extends Model
     public function getStateTextAttribute(){
         return !empty($this->new_state) ? $this->new_state 
             : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
+    }
+
+    // Accessor for Street Type Abbreviations
+    public function getStreetTypeTextAttribute()
+    {
+        $abbreviations = [
+            'Avenue'     => 'Ave',
+            'Boulevard'  => 'Blvd',
+            'Circle'     => 'Cir',
+            'Court'      => 'Ct',
+            'Crossing'   => 'Xing',
+            'Drive'      => 'Dr',
+            'Highway'    => 'Hwy',
+            'Parkway'    => 'Pkwy',
+            'Lane'       => 'Ln',
+            'Place'      => 'Pl',
+            'Point'      => 'Pt',
+            'Green'      => 'Grn',
+            'Road'       => 'Rd',
+            'Square'     => 'Sq',
+            'Street'     => 'St',
+            'Terrace'    => 'Terr',
+            'Trail'      => 'Tr',
+            'Turnpike'   => 'Tnpk',
+        ];
+
+        return $abbreviations[$this->street_type] ?? $this->street_type;
+    }
+
+    public function getRentOrSaleByTextAttribute() {
+        $rentOrSaleText = in_array($this->category, ['residential_rental', 'commercial_rental'])
+                ? 'Rent'
+                : 'Sale';
+        return "For $rentOrSaleText By " . (@$this->user->is_landlord() ? 'Owner' : 'Agent');
     }
 }
