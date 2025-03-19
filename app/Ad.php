@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use \App\Constants;
 
 class Ad extends Model
 {
@@ -189,16 +190,16 @@ class Ad extends Model
                 return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
                 break;
             case 'Commercial_Rental':
-                return $this->comm_type . " For Rent";
+                return Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] . " For Rent";
                 break;
             case 'Commercial_Sale':
-                return $this->comm_type . " For Sale";
+                return Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] . " For Sale";
                 break;  
             case 'land_sale':
                 return "Land For Sale";
                 break;  
             case 'Rental':
-                return ucwords($this->type) . " For Rent";
+                return Constants::PROPERTY_TYPE['Rental'][$this->type] . " For Rent";
                 break;        
             case 'Multi-Family':
                 return ($totalUnits[$this->total_units ?? 1]) . " Family Home";
