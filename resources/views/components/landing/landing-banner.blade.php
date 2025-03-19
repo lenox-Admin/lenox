@@ -7,9 +7,7 @@
                 <h2>Advertise all types of Real Estate for FREE!</h2>
             </div>
         </div>
-    </div>
         <div class="row">
-            <div class="container">
             <div class="col-md-6 col-md-offset-3 col-sm-12 col-xs-12">
                 <form class="form-inline" action="{{ route('search.results') }}" method="get">
                     <div class="select-option">
@@ -45,8 +43,8 @@
             </div>
             </div>
             <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="p-60-l-r"><img class="w-100" src="{{ asset('assets/img/landing-banner-right.png') }}"
-                        alt="The Future of RealEstate is Here" /></div>
+                <img class="w-100" src="{{ asset('assets/img/landing-banner-right.png') }}"
+                        alt="The Future of RealEstate is Here" />
             </div>
         </div>
     </div>

@@ -429,7 +429,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('') }}/tenant-information">
                                                 <img src="{{ asset('assets/img/icon-tenant-resources.png') }}"
                                                     alt="Icon">
                                                 <div>
