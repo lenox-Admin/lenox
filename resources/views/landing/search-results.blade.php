@@ -56,7 +56,7 @@
 
     $(document).ready(function () {
         updateDropdownTitle();
-        updatePropertyTypeDropdown();
+        showHideFiltersOnCategory();
     });
 
 
@@ -64,7 +64,7 @@
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
         updateDropdownTitle();
-        updatePropertyTypeDropdown();
+        showHideFiltersOnCategory();
         applyAndSubmitFilter(); // Apply and submit the filter
     });
 
@@ -83,7 +83,7 @@
         });
     }
 
-    function updatePropertyTypeDropdown() {
+    function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
         let $commercialGroup = $('.property-type .commercial-options');
         let $residentialGroup = $('.property-type .residential-options');

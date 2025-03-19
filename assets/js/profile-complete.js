@@ -247,7 +247,7 @@ function addField(containerId, namePrefix, maxFields) {
         const inputGroup = document.createElement('div');
         inputGroup.className = 'input-group mb-2';
         inputGroup.innerHTML = `
-            <input type="text" class="form-control" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+            <input type="text" class="form-control border-radius-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
         container.appendChild(inputGroup);

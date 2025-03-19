@@ -128,26 +128,38 @@
                                             @endif
                                         </h3>
                                         <div class="property-info">
-                                            @if (isset($ad->beds) && $ad->beds != '')
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ $ad->beds }}</div>
-                                                    <p>bed</p>
-                                                </div>
-                                            @endif
-                                            @php
-                                                $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
-                                            @endphp
-                                            @if ($baths)
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ $baths }}</div>
-                                                    <p>bath</p>
-                                                </div>
-                                            @endif
-                                            @if ($ad->square_unit_space)
+                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale']) && $ad->square_unit_space)
                                                 <div class="additional-info">
                                                     <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
                                                     <p>sq.ft.</p>
                                                 </div>
+                                            @elseif (in_array($ad->category, ['land_sale']) && $ad->lot_size)
+                                                <div class="additional-info">
+                                                    <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+                                                    <p>{{ $ad->lot_size_unit_text }}</p>
+                                                </div>
+                                            @else
+                                                @if (isset($ad->beds) && $ad->beds != '')
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ $ad->beds }}</div>
+                                                        <p>bed</p>
+                                                    </div>
+                                                @endif
+                                                @php
+                                                    $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                @endphp
+                                                @if ($baths)
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ $baths }}</div>
+                                                        <p>bath</p>
+                                                    </div>
+                                                @endif
+                                                @if ($ad->square_unit_space)
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
+                                                        <p>sq.ft.</p>
+                                                    </div>
+                                                @endif
                                             @endif
                                         </div>
                                     </div>
