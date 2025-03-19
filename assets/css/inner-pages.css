@@ -973,7 +973,45 @@ textarea::placeholder {
     margin: 0 0 20px;
     width: 33.33%;
 }
-
+.tenant-information-section3 h2 {
+    color: #000;
+    font-weight: 800;
+}
+.tenant-information-section4 .row.first h2 {
+    margin-bottom: 30px;
+}
+.tenant-information-section4 .number {
+    color: #0DB3C5;
+    font-size: 36px;
+}
+.tenant-information-section4 h3 {
+    color: #fff;
+    font-size: 40px;
+    font-weight: 700;
+    margin: 15px 0 25px;
+}
+.tenant-information-section4 .custom-listing1 li {
+    color: #fff;
+}
+.innerpage .tenant-information-section5 h2 {
+    margin: 0 auto 100px;
+    color: #000;
+}
+.tenant-information-section5 p {
+    margin-bottom: 25px;
+}
+.question-circle {
+    margin-bottom: 16px;
+}
+.tenant-information-section6 .five-boxes h3 {
+    font-weight: 700;
+    color: #0DB3C5;
+    font-size: 24px;
+    margin: 0 0 20px;
+}
+.tenant-information-section6 .five-boxes .row {
+    margin-bottom: 0px;
+}
 
 @media (max-width: 1200px) {
     .info-with-image-block {
