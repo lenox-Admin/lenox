@@ -1,6 +1,6 @@
 <div class="col-md-6 col-sm-12 prop-detail-boxes">
     @if (!blank($ad->neighborhood))
-        <div class="prop-detail-box w-100">Neighborhood: {{ $ad->neighborhood }}</div>
+        <div class="prop-detail-box w-100">{{ $ad->neighborhood }} Neighborhood</div>
     @endif
 
     @php

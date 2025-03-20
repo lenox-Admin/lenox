@@ -189,6 +189,7 @@ class PropertyController extends Controller
                     'style',
                     'type',
                     'comm_type',
+                    'comm_sub',
                     'land_type',
                     'description',
                     'condo_fee',
