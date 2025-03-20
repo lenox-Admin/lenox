@@ -187,6 +187,8 @@ input[type="number"] {
 
 .more-filter {
     width: 528px;
+    max-height: 500px;
+    overflow-y: scroll;
 }
 
 .filtered {
@@ -1644,6 +1646,40 @@ h3.property-price {
 .prop-detail-box.w-25 {
     flex: 1 1 calc(25% - 10px);
     /* Default: half width */
+}
+
+.unit-info {
+    padding: 30px;
+    background: #f9f9f9;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+.unit-info h3, 
+.included-appliances h3 {
+    padding: 0;
+    margin: 0;
+}
+.unit-info .unit-box {
+    background: #fff;
+    padding: 12px 16px;
+}
+.unit-info .unit-box h3 {
+    margin: 0;
+    font-size: 20px;
+}
+.unit-info .unit-box p, .included-appliances p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #2A4089;
+}
+
+.included-appliances {
+    padding: 10px;
+    background: #f9f9f9;
+}
+.included-appliances p {
+    margin: 3px 0 0;
 }
 
 .additional-attachments-section .col-md-12 {
