@@ -275,9 +275,9 @@
                             <input type="text" class="form-control" id="keyword" name="keyword"
                                 placeholder="Refine your search by entering keywords such as in-law, pool">
                         </div>
-                        <div class="form-group">
+                        <div class="form-group residentialMoreFilters hide">
                             <div class="checkbox-group first">
-                                <input type="checkbox" class="cinput" id="checkbox1">
+                                <input type="checkbox" class="cinput" id="checkbox1" name="openhouse" value="true">
                                 <label for="checkbox1" class="checkbox-label">
                                     <div class="checkbox-custom"></div>
                                     <span>Show only properties with Open Houses</span>
@@ -300,73 +300,30 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="row">
+
+                        <div class="row residentialMoreFilters hide">
                             <div class="col-md-12"><label style="margin-bottom: 5px;">Parking</label></div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox2">
-                                        <label for="checkbox2" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>Off-street</span>
-                                        </label>
+                            @foreach (\App\Constants::PARKING as $key => $value)
+                                <div class="col-md-4 col-sm-12">
+                                    <div class="form-group">
+                                        <div class="checkbox-group others">
+                                            <input type="checkbox" class="cinput" name="parking[]" id='{{ "parkingCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <label for='{{ "parkingCheckbox-$loop->index" }}' class="checkbox-label">
+                                                <div class="checkbox-custom"></div>
+                                                <span>{{ $value }}</span>
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox3">
-                                        <label for="checkbox3" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>Garage</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox4">
-                                        <label for="checkbox4" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>No Parking</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
-                        <div class="row">
-                            <div class="col-md-12"><label style="margin-bottom: 5px;">Laundry</label></div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox5">
-                                        <label for="checkbox5" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>On-site</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox6">
-                                        <label for="checkbox6" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>In-unit</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
+
+                        <div class="row residentialMoreFilters hide">
                             <div class="col-md-12"><label style="margin-bottom: 5px;">Pets</label></div>
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox7">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets[]" value="no">
                                         <label for="checkbox7" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>No pets</span>
@@ -377,7 +334,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox8">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets[]" value="dogs">
                                         <label for="checkbox8" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Dogs allowed</span>
@@ -388,7 +345,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox9">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets[]" value="cats">
                                         <label for="checkbox9" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats allowed</span>
@@ -399,7 +356,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox10">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets[]" value="both">
                                         <label for="checkbox10" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats and Dogs allowed</span>
@@ -408,53 +365,24 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+
+                        <div class="row residentialMoreFilters hide">
                             <div class="col-md-12"><label style="margin-bottom: 5px;">Utilities</label></div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox11">
-                                        <label for="checkbox11" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>No utilities included</span>
-                                        </label>
+                            @foreach (\App\Constants::UTILITIES as $key => $value)
+                                <div class="col-md-4 col-sm-12">
+                                    <div class="form-group">
+                                        <div class="checkbox-group others">
+                                            <input type="checkbox" class="cinput utilities" name="utilities[]" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <label for='{{ "utilitiesCheckbox-$loop->index" }}' class="checkbox-label">
+                                                <div class="checkbox-custom"></div>
+                                                <span>{{ $value }}</span>
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox12">
-                                        <label for="checkbox12" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>Heat included</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox13">
-                                        <label for="checkbox13" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>Electricity included</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput" id="checkbox14">
-                                        <label for="checkbox14" class="checkbox-label">
-                                            <div class="checkbox-custom"></div>
-                                            <span>Heat and Electric included</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
+
                         <div class="row">
                             <div class="col-md-12"><label>Square feet</label></div>
                             <div class="col-md-6">

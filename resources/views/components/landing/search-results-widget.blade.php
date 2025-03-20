@@ -124,7 +124,9 @@
                                             @if ($ad->price)
                                                 ${{ number_format($ad->price) }}
                                                 @if ($ad->category == 'commercial_rental')
+                                                <span style="font-size:14px;">
                                                     {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                                                </span>
                                                 @endif
                                             @else
                                                 Call for price.
