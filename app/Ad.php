@@ -190,11 +190,13 @@ class Ad extends Model
                 return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . " For Sale";
                 break;
             case 'Commercial_Rental':
-                return Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] . " For Rent";
+                return (isset(Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type])
+                    ? Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] : 'Commercial') . " For Rent";
                 break;
             case 'Commercial_Sale':
-                return Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] . " For Sale";
-                break;  
+                return (isset(Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type])
+                    ? Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] : 'Commercial') . " For Sale";
+                break;
             case 'land_sale':
                 return "Land For Sale";
                 break;  

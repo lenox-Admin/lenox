@@ -252,5 +252,9 @@ class PagesController extends Controller
     public function landlordAll(){
         return view('inner-pages.landlord-all-you-need-to-know');
     }
+
+    public function tenantInformation(){
+        return view('inner-pages.tenant-information');
+    }
     
 }

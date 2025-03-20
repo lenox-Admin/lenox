@@ -153,8 +153,8 @@ $(document).ready(function() {
         e.preventDefault();
         propertyIndex++;
                 
-        if (propertyIndex > 6) {
-            toastr.error("You cannot add more than 6 properties.");
+        if (propertyIndex > 9) {
+            toastr.error("You cannot add more than 9 properties.");
             return;
         }
         // Clone the template

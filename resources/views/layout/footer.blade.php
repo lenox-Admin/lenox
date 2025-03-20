@@ -651,6 +651,15 @@ $(document).ready( function() {
             });
         });
     });
+    document.addEventListener('input', function (e) {
+        if (e.target.type === 'number') {
+            const value = e.target.value;
+            if (value < 0) {
+                e.target.value = Math.abs(value);
+            }
+        }
+    });
+
 </script>
 </body>
 </html>
