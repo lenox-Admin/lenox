@@ -13,7 +13,8 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'sale_type_text' => $ad->sale_type_text,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
-                'style' => $ad->style,
+                'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
+                    ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
             ];
         } elseif ($ad->sale_type == 'Rental') {
             $properties = [
@@ -25,6 +26,26 @@
                     ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] : null,
                 'cats' => $ad->cats,
                 'dogs' => $ad->dogs,
+            ];
+        } elseif ($ad->sale_type == 'Multi-Family') {
+            $properties = [
+                'year_built' => 'Built ' . $ad->year_built,
+                'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
+                'taxes' => 'Taxes $' . number_format($ad->taxes),
+                'type' => !empty(\App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type])
+                    ? \App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type] : null,
+                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
+                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+            ];
+        } elseif ($ad->sale_type == 'land_sale') {
+            $properties = [
+                'year_built' => 'Built ' . $ad->year_built,
+                'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
+                'taxes' => 'Taxes $' . number_format($ad->taxes),
+                'type' => !empty(\App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type])
+                    ? \App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type] : null,
+                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
+                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
             ];
         } elseif ($ad->sale_type == 'Condo') {
             $properties = [

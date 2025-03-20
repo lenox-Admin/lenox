@@ -45,10 +45,10 @@
             </div>
             
             @include('components.detail-page.additional-attachments')
-
-            @include('components.detail-page.property-details')
-
             
+            @if ($ad->sale_type != 'land_sale')
+                @include('components.detail-page.property-details')
+            @endif
 
             @include('components.detail-page.neighborhood-video')
             
