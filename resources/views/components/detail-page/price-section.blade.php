@@ -16,18 +16,9 @@
             @include('components.detail-page.top-property-info')
 
             <div class="prop-right-icons">
-                <div class="folder">
-                    <img src="{{ asset('assets/img/icon-prop-folder.svg') }}" alt="Icon"
-                        class="tooltip" />
-                    <span class="tooltiptext">Save your work</span>
-                </div>
                 <div class="fav">
                     <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="Icon" class="tooltip" />
                     <span class="tooltiptext">Save your favorite</span>
-                </div>
-                <div class="location">
-                    <img src="{{ asset('assets/img/icon-prop-location_on.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Save your location</span>
                 </div>
                 <div class="share">
                     <a href="#" data-toggle="modal" data-target="#shareByEmail">
@@ -35,6 +26,16 @@
                         <span class="tooltiptext">Share</span>
                     </a>
                 </div>
+                <div class="contact-email">
+                    <img src="{{ asset('assets/img/icon-prop-email.svg') }}" alt="Icon"
+                        class="tooltip" />
+                    <span class="tooltiptext">Send Email</span>
+                </div>                
+                <div class="report">
+                    <img src="{{ asset('assets/img/icon-prop-report.svg') }}" alt="Icon" class="tooltip" />
+                    <span class="tooltiptext">Report</span>
+                </div>
+                
             </div>
         </div>
     </div>

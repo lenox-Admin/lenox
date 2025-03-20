@@ -48,7 +48,86 @@
 
             @include('components.detail-page.property-details')
 
-            
+            <div class="row unit-info">
+                <div class="col-md-12">
+                    <h3>Unit Information</h3>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 2</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 2</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 3</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 4</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 5</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="unit-box">
+                        <h3>Unit 6</h3>
+                        <p>5 bed, 2 bath, 2000 sq. ft.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-b-50 included-appliances">
+                <div class="col-lg-3 col-md-4 col-sm-12">
+                    <h3>Included Appliances</h3>
+                </div>
+                <div class="col-lg-9 col-md-8 col-sm-12">
+                    <p>Oven, Microwave, Washer, Dryer, Fridge, Solar Panels</p>
+                </div>
+            </div>
+
+            <div class="row m-b-50">
+                <div class="col-md-6 col-sm-12">
+                    <div class="user-details">
+                        <div class="img-container">
+                            <div class="owner-image">
+                                <img src="{{ $ad->user->get_photo() }}"
+                                    alt="user image">
+                            </div>
+                            <div class="owner-company">
+                                @if (!empty($ad->user->agent_logo))
+                                    <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                @else
+                                    <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                @endif
+                            </div>
+                        </div>
+                        <div class="agent-section">
+                            @php
+                                $userType = (@$ad->user->is_landlord()) ? 'Owner' : 'Agent';
+                            @endphp
+                            <p>{{ $ad->rent_or_sale_by_text }}</p>
+                            <h4>{{ ucwords(@$ad->user->name) }}</h4>
+                            <p>{{ ucwords(@$ad->user->company) }}</p>
+                            <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
+                            <a href="#replyByEmailForm" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             @include('components.detail-page.neighborhood-video')
             
