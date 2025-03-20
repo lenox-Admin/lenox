@@ -85,30 +85,41 @@
 
     async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-        let $targetForm = $("#submitFilter");
 
         // Hide and remove inputs for price and beds when "land_sale" is selected
         if (selectedCategory === 'land_sale') {
-            $('.price-filter-container, .beds-filter-container')
-                .addClass('hide')
-                .find('input')
-                .each(function () {
-                    $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
-                });
+            hideAndRemoveValue($('.price-filter-container, .beds-filter-container'))
         } else {
             $('.price-filter-container, .beds-filter-container').removeClass('hide');
         }
 
+        if (selectedCategory === 'residential_rental') {
+            $('.residentialMoreFilters').removeClass('hide');
+        } else {
+            // Hide all property type containers and remove their inputs from the target form
+            hideAndRemoveValue($('.residentialMoreFilters'));
+        }
+
         // Hide all property type containers and remove their inputs from the target form
-        $('.propertyType-filter-container')
-            .addClass('hide')
-            .find('input')
-            .each(function () {
-                $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
-            });
+        hideAndRemoveValue($('.propertyType-filter-container'));
 
         // Show selected category and keep its inputs in the target form
         $('.propertyType-filter-container.' + selectedCategory).removeClass('hide');
+    }
+
+    function hideAndRemoveValue(element) {
+        let $targetForm = $("#submitFilter");
+        element.addClass('hide')
+            .find('input')
+            .each(function () {
+                // Uncheck checkboxes, clear other inputs, and remove hidden values
+                if ($(this).is(':checkbox') || $(this).is(':radio')) {
+                    $(this).prop('checked', false);
+                } else {
+                    $(this).val('');
+                }
+                $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
+            });
     }
 
     document.querySelectorAll('.checkbox-group input[type="checkbox"][value="all"]').forEach(allCheckbox => {

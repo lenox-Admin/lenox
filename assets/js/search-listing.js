@@ -101,26 +101,32 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
                     ($input.is(":checked") ? $input.val() : null) : 
                     $input.val();
 
-        if (value !== null) {
-            let selector = `input[name='${name}']`;
-            let $existing = $targetForm.find(selector);
+        let selector = name.endsWith("[]") ? `input[name='${name}'][value='${$input.val()}']` : `input[name='${name}']`;
+        let $existing = $targetForm.find(selector);
 
-            if ($input.is(":checkbox") && name.endsWith("[]")) {
-                if (!$existing.filter(`[value='${value}']`).length) {
+        if ($input.is(":checkbox") || $input.is(":radio")) {
+            console.log(name, value);
+            if (name.endsWith("[]")) {
+                // Handle checkboxes with [] (multiple values)
+                if (value === null) {
+                    $targetForm.find(`input[name='${name}'][value='${$input.val()}']`).remove();
+                } else if (!$existing.length) {
                     $targetForm.append($("<input>", { type: "hidden", name, value }));
                 }
-            } else if ($existing.length) {
-                $existing.val(value);
             } else {
-                $targetForm.append($("<input>", { type: "hidden", name, value }));
+                // Handle checkboxes/radios without [] (single value)
+                $targetForm.find(`input[name='${name}']`).remove();
+                if (value !== null) {
+                    $targetForm.append($("<input>", { type: "hidden", name, value }));
+                }
             }
-        } else if ($input.is(":checkbox") && name.endsWith("[]")) {
-            // Ensure unchecked checkboxes are cleared properly
-            $targetForm.find(`input[name='${name}'][value='${$input.val()}']`).remove();
+        } else if ($existing.length) {
+            $existing.val(value);
+        } else if (value !== null) {
+            $targetForm.append($("<input>", { type: "hidden", name, value }));
         }
     });
 }
-
 
 // Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
@@ -374,3 +380,10 @@ function addCommaInNum() {
     });
 }
 
+$(document).on('change', '.cinput.utilities', function () {
+    $('.cinput.utilities').not(this).prop('checked', false);
+});
+
+$(document).on('change', '.cinput.pets-checkbox', function () {
+    $('.cinput.pets-checkbox').not(this).prop('checked', false);
+});

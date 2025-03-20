@@ -357,7 +357,7 @@ class Constants
         "Heat Included"              => "Heat Included",
         "Electricity Included"       => "Electricity Included",
         "Heat and Electric Included" => "Heat and Electric Included",
-        "See Description"            => "See Description"
+        // "See Description"            => "See Description"
     ];
 
     const LAND_UTILITIES = [
