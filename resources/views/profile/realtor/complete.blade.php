@@ -78,7 +78,7 @@
                     <div class="tab row">
                         <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 4 </button>
                         <p class="center-line">Add details about the properties <br> you’ve sold
-                            <span>Enter up to 6 Properties which you have sold to show potential clients the types of properties <br> you have closed on in the past</span>
+                            <span>Enter up to 9 Properties which you have sold to show potential clients the types of properties <br> you have closed on in the past</span>
                         </p>
                         <div class="property-container">
                             <div class="addProperty" data-property-index="1">
@@ -168,7 +168,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label class="form-label">Education <span>(Enter up to three degrees or certificates which you hold)</span></label>
+                                    <label class="form-label">Education <span>(Enter up to 3 degrees or certificates which you hold)</span></label>
                                     <div id="education-container">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control border-radius-100" name="education[]" placeholder="Enter Value">
