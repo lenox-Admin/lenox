@@ -148,6 +148,7 @@
 .innerpages-top-banner h1 {
     width: 100%;
     margin: 0 0 30px 0;
+    word-wrap: break-word;
 }
 
 .sell-buy-top-banner h1 span,
@@ -973,47 +974,140 @@ textarea::placeholder {
     margin: 0 0 20px;
     width: 33.33%;
 }
+
 .tenant-information-section3 h2 {
     color: #000;
     font-weight: 800;
 }
+
 .tenant-information-section4 .row.first h2 {
     margin-bottom: 30px;
 }
+
 .tenant-information-section4 .number {
     color: #0DB3C5;
     font-size: 36px;
 }
+
 .tenant-information-section4 h3 {
     color: #fff;
     font-size: 40px;
     font-weight: 700;
     margin: 15px 0 25px;
 }
+
 .tenant-information-section4 .custom-listing1 li {
     color: #fff;
 }
+
 .innerpage .tenant-information-section5 h2 {
     margin: 0 auto 100px;
     color: #000;
 }
+
 .tenant-information-section5 p {
     margin-bottom: 25px;
 }
+
 .question-circle {
     margin-bottom: 16px;
 }
+
 .tenant-information-section6 .five-boxes h3 {
     font-weight: 700;
     color: #0DB3C5;
     font-size: 24px;
     margin: 0 0 20px;
 }
+
 .tenant-information-section6 .five-boxes .row {
     margin-bottom: 0px;
 }
+
 .m-b-50 {
     margin-bottom: 50px;
+}
+
+.landlord-tenant-information-section2 a h3 {
+    color: #fff;
+    font-size: 40px;
+}
+
+.innerpage section.landlord-tenant-information-section2 a p {
+    color: #0DB3C5;
+    font-size: 24px;
+    line-height: normal;
+    margin: 0;
+}
+
+.mb-60 {
+    margin-bottom: 60px !important;
+}
+
+.landlord-section-highlight {
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.landlord-section-highlight h4 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0DB3C5;
+    margin-bottom: 30px;
+}
+
+.Signing-lease-section h3 {
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: #2A4089;
+    margin: 0;
+}
+
+.question-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.question-block {
+    flex: 0 0 calc(50% - 30px);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 30px;
+}
+
+.question-block:hover {
+    box-shadow: 0 4px 8px 0 rgba(35, 50, 106, 0.4), 0 6px 20px 0 rgba(35, 50, 106, 0.19);
+}
+
+.question-block h4 {
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+    color: #2A4089;
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+.question-block p {
+    margin-bottom: 0 !important;
+}
+
+.reminder-section .reminder-counter {
+    font-size: 36px;
+    color: #0DB3C5;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 54px;
+    margin-bottom: 30px;
+}
+
+.innerpage .blue-bg.reminder-section h2 {
+    margin-bottom: 30px;
 }
 
 @media (max-width: 1200px) {
