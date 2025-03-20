@@ -918,6 +918,37 @@ div.absolute {
     display: none;
 }
 
+.more-filter .checkbox-group.first .checkbox-label {
+    border: 0;
+    padding: 20px 0;
+}
+.more-filter .checkbox-group.others .checkbox-label {
+    border: 0;
+    padding: 0;
+    font-weight: 400;
+    color: #666666;
+    display: flex;
+    align-items: flex-start;
+    font-size: 14px;
+}
+.more-filter .checkbox-group.others .checkbox-custom {
+    margin: 2px 0 0;
+    display: inline-block;
+    max-width: 20px;
+    width: 100%;
+}
+.more-filter .checkbox-group.others input[type="checkbox"]:checked+.checkbox-label .checkbox-custom:after {
+    margin: 0 3px;
+    padding: 0;
+    position: relative;
+    top: -3px;
+}
+.more-filter .checkbox-group.first .cinput[type="checkbox"]:checked+.checkbox-label,
+.more-filter .checkbox-group.others .cinput[type="checkbox"]:checked+.checkbox-label {
+    background: transparent;
+    overflow: hidden;
+}
+
 /* search result */
 .property-card-map .card {
     flex: 0 50%;

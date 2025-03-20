@@ -48,6 +48,8 @@
 
             @include('components.detail-page.property-details')
 
+            
+
             @include('components.detail-page.neighborhood-video')
             
             @if ($ad->sale_type != 'Rental')
