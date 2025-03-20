@@ -1012,6 +1012,9 @@ textarea::placeholder {
 .tenant-information-section6 .five-boxes .row {
     margin-bottom: 0px;
 }
+.m-b-50 {
+    margin-bottom: 50px;
+}
 
 @media (max-width: 1200px) {
     .info-with-image-block {

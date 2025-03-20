@@ -18,7 +18,7 @@ class SearchService
             ->select([
                 'id', 'title', 'description', 'slug', 'street_num', 'street_name','street_type', 'city_id', 'state_id', 'zipcode', 'user_id',
                 'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type', 'openhouse_date', 'openhouse_time', 'openhouse_finish',
-                'type', 'comm_type', 'category', 'total_units', 'lot_size_unit',
+                'type', 'comm_type', 'category', 'total_units', 'lot_size', 'lot_size_unit',
                 \DB::raw("CASE 
                     WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
                     ELSE lot_size 
@@ -108,7 +108,36 @@ class SearchService
         if (isset($request->beds) && $request->beds === "0") {
             $ads->where('beds', $request->beds);
         }
+
+        //Check Pets
+        if(!empty($request->pets)) {
+            $pets = $request->pets[0];
+            switch ($pets) {
+                case 'dogs':
+                    $ads->where('dogs', 'Dogs Allowed');
+                    break;
+                case 'cats':
+                    $ads->where('cats', 'Cats Allowed');
+                    break;
+                case 'both':
+                    $ads->where(function($subQuery){
+                        $subQuery->where('dogs', 'Dogs Allowed')
+                            ->orWhere('cats', 'Cats Allowed');
+                    });
+                    break;
+                case 'no':
+                    $ads->where(function($subQuery){
+                        $subQuery->where('dogs', 'Dogs NOT Allowed')
+                            ->orWhere('cats', 'Cats NOT Allowed');
+                    });
+                    break;
+            }
+        }
         
+        if(!empty($request->openhouse)) {
+            $currentDate = date('Y-m-d');
+            $ads->where('openhouse_date', '>=', $currentDate);
+        }
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
@@ -124,6 +153,8 @@ class SearchService
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'zipcode' => 'zipcode',
+            'parking' => 'parking',
+            'utilities' => 'utilities'
         ];
 
         foreach ($filterableFields as $requestField => $dbField) {

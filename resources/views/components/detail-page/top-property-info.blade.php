@@ -29,7 +29,7 @@
         @endif
         @if ($ad->condo_fee)
             <div class="additional-info">
-                <div class="info-value">${{ number_format($ad->condo_fee) }}</div>
+                <div class="info-value">${{ number_format((int) $ad->condo_fee) }}</div>
                 <p>{{ $ad->assoc_fee }} HOA</p>
             </div>
         @endif
