@@ -18,7 +18,7 @@ class SearchService
             ->select([
                 'id', 'title', 'description', 'slug', 'street_num', 'street_name','street_type', 'city_id', 'state_id', 'zipcode', 'user_id',
                 'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type', 'openhouse_date', 'openhouse_time', 'openhouse_finish',
-                'type', 'comm_type', 'category', 'total_units', 'lot_size_unit',
+                'type', 'comm_type', 'category', 'total_units', 'lot_size', 'lot_size_unit',
                 \DB::raw("CASE 
                     WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
                     ELSE lot_size 

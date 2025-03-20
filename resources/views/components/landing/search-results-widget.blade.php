@@ -123,20 +123,18 @@
                                         <h3 class="property-price">
                                             @if ($ad->price)
                                                 ${{ number_format($ad->price) }}
+                                                @if ($ad->category == 'commercial_rental')
+                                                    {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                                                @endif
                                             @else
                                                 Call for price.
                                             @endif
                                         </h3>
                                         <div class="property-info">
-                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale']) && $ad->square_unit_space)
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-                                                    <p>sq.ft.</p>
-                                                </div>
-                                            @elseif (in_array($ad->category, ['land_sale']) && $ad->lot_size)
+                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']) && $ad->lot_size)
                                                 <div class="additional-info">
                                                     <div class="info-value">{{ number_format($ad->lot_size) }}</div>
-                                                    <p>{{ $ad->lot_size_unit_text }}</p>
+                                                    <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
                                                 </div>
                                             @else
                                                 @if (isset($ad->beds) && $ad->beds != '')
