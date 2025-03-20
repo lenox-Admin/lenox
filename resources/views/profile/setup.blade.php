@@ -186,13 +186,13 @@
         });
     }
 
-    // Update address fields based on the correct input field
     function updateAddressFields(addressComponents, inputElement) {
         // Determine which tab's fields to update based on the closest parent container
         let container = inputElement.closest('.company-container');
 
         if (!container) return;
 
+        // Get all fields
         let streetNumberField = container.querySelector('input[name="street_num"]');
         let streetNameField = container.querySelector('input[name="street_name"]');
         let streetTypeField = container.querySelector('input[name="street_type"]');
@@ -200,6 +200,15 @@
         let zipField = container.querySelector('input[name="zip"]');
         let cityField = container.querySelector('select[name="city"]');
         let stateField = container.querySelector('select[name="state"]');
+
+        // Clear all fields
+        if (streetNumberField) streetNumberField.value = "";
+        if (streetNameField) streetNameField.value = "";
+        if (streetTypeField) streetTypeField.value = "";
+        if (unitNumberField) unitNumberField.value = "";
+        if (zipField) zipField.value = "";
+        if (cityField) cityField.value = "";
+        if (stateField) stateField.value = "";
 
         let fullRoute = ""; // Will store the full street name (e.g., "Amphitheatre Parkway")
 

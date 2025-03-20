@@ -1002,6 +1002,14 @@
     // Run on DOM load and resize event
     $(document).ready(applyEqualHeight);
     $(window).on("resize", applyEqualHeight);
+    document.addEventListener('input', function (e) {
+        if (e.target.type === 'number') {
+            const value = e.target.value;
+            if (value < 0) {
+                e.target.value = Math.abs(value);
+            }
+        }
+    });
 </script>
 
 </body>
