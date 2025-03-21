@@ -121,7 +121,7 @@
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="office-phone-id-2" class="form-label">Office Phone</label>
-                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234">
+                <input type="tel" class="form-control input-phone" id="office-phone-id-2" name="office" placeholder="ex: (555) 555-1234">
                 <div class="invalid-feedback">Please enter a valid phone number.</div>
             </div>
         </div>
