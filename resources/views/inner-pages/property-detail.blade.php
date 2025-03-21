@@ -122,6 +122,14 @@
     <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&callback=initMap"></script>
     <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const textBlock = document.getElementById("read-more-text");
+            const readMoreLink = document.getElementById("readMore");
+
+            if (textBlock.scrollHeight > textBlock.clientHeight) {
+                readMoreLink.style.display = "block";
+            }
+        });
         function expandText(event) {
             event.preventDefault();
             let textBlock = document.getElementById("read-more-text");

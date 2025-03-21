@@ -5,6 +5,6 @@
 <div class="row">
     <div class="col-md-12 col-sm-12">
         <div id="read-more-text">{!! $description !!}</div>
-        <a href="#" id="readMore" onclick="expandText(event)">Read more</a>
+        <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
     </div>
 </div>
