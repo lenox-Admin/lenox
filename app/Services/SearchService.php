@@ -105,7 +105,7 @@ class SearchService
 			});
 		}
         // to check whether its studio
-        if (isset($request->beds) && $request->beds === "0") {
+        if (isset($request->beds) && $request->beds == "0") {
             $ads->where('beds', $request->beds);
         }
 
