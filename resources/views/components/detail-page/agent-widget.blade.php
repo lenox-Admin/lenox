@@ -21,7 +21,7 @@
             <h4>{{ ucwords(@$ad->user->name) }}</h4>
             <p>{{ ucwords(@$ad->user->company) }}</p>
             <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
-            <a href="#replyByEmailForm" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
+            <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
         </div>
     </div>
 </div>

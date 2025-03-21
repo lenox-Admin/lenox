@@ -5,6 +5,11 @@
                 @if (isset($ad->price))
                     <h3 class="property-price">
                         ${{ number_format($ad->price) }}
+                        @if ($ad->category == 'commercial_rental')
+                        <span style="font-size:14px;">
+                            {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                        </span>
+                        @endif
                     </h3>
                 @endif
                 <p class="additional-info address-info">
@@ -17,8 +22,17 @@
 
             <div class="prop-right-icons">
                 <div class="fav">
-                    <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Save your favorite</span>
+                    <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}"
+                        class="save_as_favorite" data-slug="{{ $ad->slug }}">
+                        <span class="new-modern-save-indicator">
+                            @if (!$ad->is_my_favorite())
+                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                            @else
+                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                            @endif
+                        </span>
+                        <span class="tooltiptext">Save your favorite</span>
+                    </a>
                 </div>
                 <div class="share">
                     <a href="#" data-toggle="modal" data-target="#shareByEmail">
@@ -27,13 +41,17 @@
                     </a>
                 </div>
                 <div class="contact-email">
-                    <img src="{{ asset('assets/img/icon-prop-email.svg') }}" alt="Icon"
-                        class="tooltip" />
-                    <span class="tooltiptext">Send Email</span>
+                    <a href="#" data-toggle="modal" data-target="#replyByEmail">
+                        <img src="{{ asset('assets/img/icon-prop-email.svg') }}" alt="Icon"
+                            class="tooltip" />
+                        <span class="tooltiptext">Send Email</span>
+                    </a>
                 </div>                
                 <div class="report">
-                    <img src="{{ asset('assets/img/icon-prop-report.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Report</span>
+                    <a href="#" data-toggle="modal" data-target="#reportAdModal">
+                        <img src="{{ asset('assets/img/icon-prop-report.svg') }}" alt="Icon" class="tooltip" />
+                        <span class="tooltiptext">Report</span>
+                    </a>
                 </div>
                 
             </div>

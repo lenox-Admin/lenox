@@ -209,6 +209,21 @@ class Ad extends Model
         }
     }
 
+    public function getPropertyTypeTextAttribute() {
+        $type = '';
+        if($this->sale_type == 'Condo') {
+            $type = Constants::PROPERTY_STYLE[$this->sale_type][$this->condo_style];
+        } else if(in_array($this->sale_type, ['Rental', 'Commercial_Rental'])) {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->type];
+        } else if($this->sale_type == 'Commercial_Sale') {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->comm_type];
+        } else if($this->sale_type == 'land_sale') {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->land_type];
+        }
+
+        return $type;
+    }
+
     public function getLotSizeUnitTextAttribute() {
         return ($this->lot_size_unit == 'acre') ? 'Acre' : 'Sq Ft.';
     }
@@ -266,4 +281,6 @@ class Ad extends Model
                 : 'Sale';
         return "For $rentOrSaleText By " . (@$this->user->is_landlord() ? 'Owner' : 'Agent');
     }
+
+    // public function get
 }

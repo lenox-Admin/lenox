@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-md-12 col-sm-12 right-tenant-pane">
         <h3>Contact Now</h3>
-        <form class="well contact-form" action="" id="replyByEmailForm" method="post"> 
+        <form class="well contact-form" action="" id="replyByEmailNewForm" method="post"> 
             @csrf
             <div class="modal-body">
                 <div class="form-group">
