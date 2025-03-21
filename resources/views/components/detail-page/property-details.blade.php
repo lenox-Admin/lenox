@@ -1,6 +1,14 @@
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
-        <h3>Property Details</h3>
+        <h3>
+            @if ($ad->sale_type == 'Rental')
+                Amenities
+            @elseif ($ad->sale_type == 'land_sale')
+                Available Utilities
+            @else
+                Property Details
+            @endif
+        </h3>
         <div class="prop-detail-boxes">
             @php
             // For Condo For Sale
@@ -76,6 +84,18 @@
                         'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
                     ];
                 }
+            } else if ($ad->sale_type == 'Rental') {
+                foreach (\App\Constants::AMENITIES as $key => $value) {
+                    if($ad->{$key}) {
+                        $features[$key] = $value;
+                    }
+                }
+            } else if ($ad->sale_type == 'land_sale') {
+                foreach (\App\Constants::LAND_UTILITIES as $key => $value) {
+                    if($ad->{$key}) {
+                        $features[$key] = $value;
+                    }
+                }
             } else {
                 $features = [
                     'beds' => $ad->beds ? "{$ad->beds} Rooms" : null,
@@ -113,3 +133,7 @@
         </div>
     </div>
 </div>
+
+@if ($ad->sale_type == 'Multi-Family')
+    @include('components.detail-page.unit-details')
+@endif

@@ -32,28 +32,42 @@
                 'year_built' => 'Built ' . $ad->year_built,
                 'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
-                'type' => !empty(\App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type])
-                    ? \App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type] : null,
+                'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
             ];
         } elseif ($ad->sale_type == 'land_sale') {
             $properties = [
-                'year_built' => 'Built ' . $ad->year_built,
-                'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
-                'type' => !empty(\App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type])
-                    ? \App\Constants::PROPERTY_TYPE['Single-Family'][$ad->type] : null,
+                'county' => $ad->county ? "{$ad->county} County" : null,
+                'tax_year' => $ad->tax_year ? "$ad->tax_year Tax Year": null,
+                'approved_lots' => $ad->approved_lots ? "$ad->approved_lots Approved Lots": null,
+                'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
+                'prop_zoning' => ($ad->prop_zoning ? $ad->prop_zoning : "No") . " Zoning",
+            ];
+        } elseif ($ad->sale_type == 'Commercial_Rental') {
+            $properties = [
+                'lease_type' => $ad->lease_type ? "{$ad->lease_type} Lease" : null,
+                'building_size' => $ad->building_size ? $ad->building_size . ' sq. ft.' : null,
+                'year_built' => 'Built ' . $ad->year_built,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
-                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+            ];
+        } elseif ($ad->sale_type == 'Commercial_Sale') {
+            $properties = [
+                'year_built' => 'Built ' . $ad->year_built,
+                'stories' => $ad->stories ? "{$ad->stories} Stories" : null,
+                'taxes' => 'Taxes $' . number_format($ad->taxes),
+                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
+                'tax_year' => $ad->tax_year ? "$ad->tax_year Tax Year": null,
+                'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             ];
         } elseif ($ad->sale_type == 'Condo') {
             $properties = [
                 'year_built' => 'Built ' . $ad->year_built,
                 'Condominium' => 'Condominium',
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
-                'style' => $ad->style,
-                'total_units' => $ad->total_units ? $ad->total_units . " Units" : null,
+                'style' => $ad->condo_style,
+                'total_units' => ($ad->total_units ? $ad->total_units : 0) . " Units",
                 'condo_fee' => ($ad->condo_fee && $ad->assoc_fee)? "$ad->condo_fee $ad->assoc_fee" : null,
             ];
         }
