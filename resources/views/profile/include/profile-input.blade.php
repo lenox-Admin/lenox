@@ -3,12 +3,16 @@
     @if ($user_type != 'landlord')
         <button class="back-btn" disabled>
             @if (($user_type == 'prof'))
-                Step 1 of 3            
+                Step 1 of 3
+            </button>
+            <p class="center-line">Add your profile image, company logo, and video
+                <span>Please look at one of our professional pages as your company image will be the picture location and the logo will be in the logo location</span>
+            </p>
             @else
                 Step 1 of 4 
+            </button>
+            <p class="center-line">Add your profile image, company logo, and video</p>
             @endif
-        </button>
-        <p class="center-line">Add your profile image, company logo, and video</p>
     @else
         <p class="center-line">Add your profile image and video
             <span>Add an optional picture so people know who they are dealing with.</span>

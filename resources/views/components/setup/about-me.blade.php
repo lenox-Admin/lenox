@@ -17,6 +17,9 @@
                 <textarea name="description" class="form-control" id="description-textarea" name="description" cols="30" rows="10"></textarea>
             </div>
         </div>
+        <div class="col-sm-12 mt-3 mb-3 hide" id="socialMediaDescription">
+            <p><span>Enter your social media accounts to share your listings with one click to help get the word out. This will also allow potential clients to access all of your social media directly from your page.</span></p>
+        </div>
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="fb-input-id" class="form-label">Facebook</label>

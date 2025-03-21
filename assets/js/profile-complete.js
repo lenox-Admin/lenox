@@ -94,6 +94,8 @@ $(document).ready(function() {
                 $(this).remove();
             }
         });
+        // Remove the 'upto20photos' input to prevent direct submission
+        $('.fileInput[name="upto20photos[]"]').prop('disabled', true);
 
         // Check if profile image file input has a selected file or have previous file
         if ($hasProfileImg) {
@@ -116,6 +118,10 @@ $(document).ready(function() {
                 });
             cropPromises.push(logoPromise);
         }
+        // Handle additional selected images
+        selectedFiles.forEach((file) => {
+            formData.append('photo6[]', file);
+        });
 
         // Wait for all cropping to complete, then make the AJAX call
         Promise.all(cropPromises).then(function() {
