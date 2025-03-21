@@ -36,7 +36,9 @@
         .modal-title {
             color: #000;
         }
-
+        #read-more-text hr {
+            margin: 0;
+        }
     </style>
 @endsection
 
