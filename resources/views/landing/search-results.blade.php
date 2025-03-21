@@ -37,7 +37,7 @@
     const imageUrl = "{{ url('public/uploads/images') }}";
     // var ads = {};
 </script>
-<script src="{{ asset('assets/js/search-listing.js') }}"></script>
+<script src="{{ asset('assets/js/search-listing.js?version=1.0.0') }}"></script>
 <script>
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);

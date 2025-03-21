@@ -25,7 +25,7 @@
             </form>
         </div>
         <p align="center">
-            <a href="https://1-800.lenoxproperty.com/page/mortgage-information">Click here for more mortgage
+            <a href="https://1-800.lenoxproperty.com/page/mortgage-information" target="_blank">Click here for more mortgage
                 information.</a>
         </p>
     </div>

@@ -143,7 +143,7 @@
                                             @else
                                                 @if (isset($ad->beds) && $ad->beds != '')
                                                     <div class="additional-info">
-                                                        <div class="info-value">{{ $ad->beds }}</div>
+                                                        <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</div>
                                                         <p>bed</p>
                                                     </div>
                                                 @endif
