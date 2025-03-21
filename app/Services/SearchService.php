@@ -105,8 +105,12 @@ class SearchService
 			});
 		}
         // to check whether its studio
-        if (isset($request->beds) && $request->beds == "0") {
-            $ads->where('beds', $request->beds);
+        if (isset($request->beds)) {
+            if($request->beds == "0") {
+                $ads->where('beds', $request->beds);
+            } else {
+                $ads->where('beds', '>=', $request->beds);
+            }
         }
 
         //Check Pets
@@ -143,7 +147,6 @@ class SearchService
             'sale_type' => 'sale_type',
             'comm_type' => 'comm_type',
             'land_type' => 'land_type',
-            'beds' => 'beds',
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
@@ -168,7 +171,6 @@ class SearchService
                     switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
-                        case 'beds':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
