@@ -10,7 +10,8 @@
             @endif
         </h3>
         <div class="prop-detail-boxes">
-            @php
+        @php
+            $features = [];
             // For Condo For Sale
             if ($ad->sale_type == 'Condo') {
                 $features = [
@@ -123,8 +124,7 @@
                     // 'pool' => $ad->pool_type ? (($ad->pool_type == 'None') ? 'No' : $ad->pool_type) . " Pool" : null,
                 ];
             }
-            @endphp
-
+        @endphp
             @foreach ($features as $feature)
                 @if ($feature)
                     <div class="prop-detail-box w-25">{{ $feature }}</div>
