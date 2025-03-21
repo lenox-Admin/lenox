@@ -11,7 +11,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-5 col-sm-12 col-xs-12 left">
-                        <h1>Landlord/Tenant <span class="blue-text">Information</span></h1>
+                        <h1>Landlord/<br>Tenant <span class="blue-text">Information</span></h1>
                         <p>Whether you are a landlord or a tenant we have loads of information for you!</p>
                     </div>
                     <div class="col-md-7 col-sm-12 col-xs-12 right">
