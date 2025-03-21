@@ -260,5 +260,13 @@ class PagesController extends Controller
     public function landlordTenantInformation(){
         return view('inner-pages.landlord-tenant-information');
     }
+
+    public function landlordInformation(){
+        return view('inner-pages.landlord-information');
+    }
+
+    public function tenantInformation(){
+        return view('inner-pages.tenant-information');
+    }
     
 }

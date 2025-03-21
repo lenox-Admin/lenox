@@ -23,8 +23,9 @@ Route::get('real-estate-professionals', ['as' => 'real_estate_professionals', 'u
 // Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses'=>'HomeController@realEstateAgentSell']);
 //Route::get('landlord-information', ['as' => 'landlord_information', 'uses'=>'HomeController@landlordInformation']);
 //Route::get('tenant-information', ['as' => 'tenant_information', 'uses'=>'HomeController@tenantInformation']);
-//Route::get('/tenant-information', 'PagesController@tenantInformation');
 //Route::get('landlord-all-you-need-to-know', ['as' => 'landlord_all_you_need_to_know', 'uses'=>'HomeController@landlordAll']);
+Route::get('/landlord-information', 'PagesController@landlordInformation');
+Route::get('/tenant-information', 'PagesController@tenantInformation');
 Route::get('/landlord-tenant-information', 'PagesController@landlordTenantInformation');
 Route::get('/landlord-all-you-need-to-know', 'PagesController@landlordAll');
 
