@@ -84,7 +84,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a
-                                                href="{{ url('') }}/real-estate-properties?category=residential_sale&q=">
+                                                href="{{ url('') }}/search-results?category=residential_sale&q=">
                                                 <img src="{{ asset('assets/img/icon-res-for-rent.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
@@ -94,7 +94,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a
-                                                href="{{ url('') }}/real-estate-properties?category=residential_rental&q=">
+                                                href="{{ url('') }}/search-results?category=residential_rental&q=">
                                                 <img src="{{ asset('assets/img/icon-res-for-sale.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
@@ -163,7 +163,7 @@
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
                                             <a
-                                                href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=">
+                                                href="{{ url('') }}/search-results?category=commercial_sale&q=">
                                                 <img src="{{ asset('assets/img/icon-res-for-rent.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Sale</h5>
@@ -173,7 +173,7 @@
                                         </div>
                                         <div class="col-sm-4 mega-item">
                                             <a
-                                                href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">
+                                                href="{{ url('') }}/search-results?category=commercial_rental&q=">
                                                 <img src="{{ asset('assets/img/icon-res-for-sale.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Properties for Rent</h5>
@@ -417,7 +417,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('home-improvement') }}">
                                                 <img src="{{ asset('assets/img/icon-find-contractors.png') }}"
                                                     alt="Icon">
                                                 <div>
