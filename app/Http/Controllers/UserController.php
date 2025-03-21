@@ -1087,8 +1087,8 @@ class UserController extends Controller
             if($user->is_basic()) {
                 return redirect(route('profile.setup'));
             }
-            return redirect(route('new-dashboard'));
-            //return redirect()->intended(route('dashboard'));
+            // return redirect(route('new-dashboard'));
+            return redirect()->intended(route('new-dashboard'));
             //return redirect($request->session()->get('url.intended'));
         }else{
             return redirect(route('login'))->with('error', trans('app.email_password_error'));

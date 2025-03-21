@@ -24,6 +24,8 @@
 
                             <form action="" class="loginForm" method="post" autocomplete="off"> @csrf
 
+                                <input type="hidden" name="previous_url" value="{{ url()->previous() }}">
+
                                 <div class="input-group {{ $errors->has('email')? 'has-error':'' }}">
                                     <span class="input-group-addon"><i class="fa fa-user"></i></span>
                                     <input type="email" class="form-control" name="email" value="{{ old('email') }}" placeholder="email address">
