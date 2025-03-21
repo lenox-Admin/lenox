@@ -2,6 +2,12 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+    <style>
+        .pac-container {
+    z-index: 9999 !important;
+    position: absolute !important;
+}
+    </style>
 @endsection 
 @section('main')
 <main>
@@ -21,8 +27,8 @@
 
 <script src="{{ asset('assets/js/jquery.bxslider.js') }}"></script>
 <script src="{{ asset('assets/js/jquery.backstretch.js') }}"></script>
-{{-- <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&loading=async"></script> --}}
 <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&callback=initAutocomplete"></script>
+<script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 
 <script>
     // Load ads data
@@ -32,7 +38,6 @@
     // var ads = {};
 </script>
 <script src="{{ asset('assets/js/search-listing.js') }}"></script>
-<script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 <script>
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);

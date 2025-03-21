@@ -44,6 +44,7 @@ class SearchService
             });
 
         $ads = self::applyFilters($ads, $request);
+
         // TODO change in DB and then use
 		// $ads_per_page = get_option('ads_per_page');
 		$ads = $ads->paginate(10);
@@ -79,8 +80,7 @@ class SearchService
                         $query->where('city_name','LIKE', "%$request->city%");
                     });
 			});
-        }
-        if ($request->city) {
+        }elseif ($request->city) {
 			$ads = $ads->whereHas('city', function ($query) use ($request) {
 				$query->where('city_name','LIKE', "%$request->city%");
 			});
@@ -111,8 +111,7 @@ class SearchService
 
         //Check Pets
         if(!empty($request->pets)) {
-            $pets = $request->pets[0];
-            switch ($pets) {
+            switch ($request->pets) {
                 case 'dogs':
                     $ads->where('dogs', 'Dogs Allowed');
                     break;
@@ -152,7 +151,6 @@ class SearchService
             'max_sqft' => 'square_unit_space',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
-            'zipcode' => 'zipcode',
             'parking' => 'parking',
             'utilities' => 'utilities'
         ];
@@ -160,7 +158,6 @@ class SearchService
         foreach ($filterableFields as $requestField => $dbField) {
             if ($request->has($requestField) && isNotEmpty($request->$requestField)) {
                 $value = $request->$requestField;
-
                 if ($requestField === 'attached_bath') {
                     // Apply half bath logic in the query: attached_bath + (half_bath * 0.5)
                     $ads->whereRaw("(`attached_bath` + `half_bath` * 0.5) >= ?", [$value]);

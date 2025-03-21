@@ -1,7 +1,8 @@
 function initAutocomplete() {
     var input = $('#searchTerms')[0]; // Get the input field
-    var autocomplete = new google.maps.places.Autocomplete(input);
-
+    let autocomplete = new google.maps.places.Autocomplete(input, {
+        types: ['geocode']  // Allows broader results, including states and addresses
+    });
     function resetAddressFields() {
         document.getElementById('street_number').value = '';
         document.getElementById('street_name').value = '';

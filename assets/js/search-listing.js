@@ -34,13 +34,15 @@ function initBxSlider() {
     });
 }
 
-async function applyAndSubmitFilter() {
+async function applyAndSubmitFilter(page = false) {
     let form = $('#submitFilter');
     if (!form.length) {
         console.error("Form not found");
         return;
     }
-
+    if(page) {
+        $('#page').val(page);
+    }
     // Serialize only enabled inputs
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
@@ -105,7 +107,6 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
         let $existing = $targetForm.find(selector);
 
         if ($input.is(":checkbox") || $input.is(":radio")) {
-            console.log(name, value);
             if (name.endsWith("[]")) {
                 // Handle checkboxes with [] (multiple values)
                 if (value === null) {
@@ -115,9 +116,17 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
                 }
             } else {
                 // Handle checkboxes/radios without [] (single value)
-                $targetForm.find(`input[name='${name}']`).remove();
-                if (value !== null) {
-                    $targetForm.append($("<input>", { type: "hidden", name, value }));
+                if ($input.is(":checked")) {
+                    if (!$existing.length) {
+                        $targetForm.append($("<input>", { type: 'hidden', name, value }));
+                    } else {
+                        $existing.val(value);
+                    }
+                } else {
+                    // Remove only if no checkboxes/radios with the same name are checked
+                    if (!$sourceForm.find(`input[name='${name}']:checked`).length) {
+                        $targetForm.find(`input[name='${name}']`).remove();
+                    }
                 }
             }
         } else if ($existing.length) {

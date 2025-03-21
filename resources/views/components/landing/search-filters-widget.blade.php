@@ -323,7 +323,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets[]" value="no">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets" value="no">
                                         <label for="checkbox7" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>No pets</span>
@@ -334,7 +334,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets[]" value="dogs">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets" value="dogs">
                                         <label for="checkbox8" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Dogs allowed</span>
@@ -345,7 +345,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets[]" value="cats">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets" value="cats">
                                         <label for="checkbox9" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats allowed</span>
@@ -356,7 +356,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets[]" value="both">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets" value="both">
                                         <label for="checkbox10" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats and Dogs allowed</span>
@@ -372,7 +372,7 @@
                                 <div class="col-md-4 col-sm-12">
                                     <div class="form-group">
                                         <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput utilities" name="utilities[]" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <input type="checkbox" class="cinput utilities" name="utilities" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
                                             <label for='{{ "utilitiesCheckbox-$loop->index" }}' class="checkbox-label">
                                                 <div class="checkbox-custom"></div>
                                                 <span>{{ $value }}</span>
