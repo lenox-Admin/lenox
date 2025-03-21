@@ -33,13 +33,13 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-paint.svg') }}" alt="Icon">
+                        <span class="number">01</span>
                         <h3>Location</h3>
                         <p>The location that you want. Real Estate is all about the three L's: location, location, and
                             location.</p>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-blinds.svg') }}" alt="Icon">
+                        <span class="number">02</span>
                         <h3>Money</h3>
                         <p>The amount of money that you can afford. This includes rent as well as utilities, but also
                             consider deposits that are going to be required.</p>
@@ -47,25 +47,25 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-lighting.svg') }}" alt="Icon">
+                        <span class="number">03</span>
                         <h3>Your Needs</h3>
                         <p>The number of bedrooms and bathrooms that you want for your own needs.
                         </p>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-bathroom.svg') }}" alt="Icon">
+                        <span class="number">04</span>
                         <h3>Type</h3>
                         <p>The type of rental that you would like. i.e. complex, single family house, duplex, etc.</p>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-kitchen.svg') }}" alt="Icon">
+                        <span class="number">05</span>
                         <h3>Lease</h3>
                         <p>What type of lease you are looking for. Look for leases specific to your time periods.</p>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-heating-systems.svg') }}" alt="Icon">
+                        <span class="number">06</span>
                         <h3>Convenience</h3>
                         <p>Access to public transportation, stores, medical facilities, or anything else that may be of
                             importance during your stay.</p>
@@ -73,19 +73,19 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-window.svg') }}" alt="Icon">
+                        <span class="number">07</span>
                         <h3>Condition</h3>
                         <p>The condition of the unit that you are going to rent.</p>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-window.svg') }}" alt="Icon">
+                        <span class="number">08</span>
                         <h3>Safety</h3>
                         <p>The safety and appearance of the neighborhood around.</p>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12 img-text-box">
-                        <img src="{{ asset('assets/img/icon-window.svg') }}" alt="Icon">
+                        <span class="number">09</span>
                         <h3>Others</h3>
                         <p>Any other special requirements that you or family members may have, such as handicap access.</p>
                     </div>
