@@ -275,7 +275,7 @@
                             <input type="text" class="form-control" id="keyword" name="keyword"
                                 placeholder="Refine your search by entering keywords such as in-law, pool">
                         </div>
-                        <div class="form-group residentialMoreFilters hide">
+                        <div class="form-group residentialSaleMoreFilters hide">
                             <div class="checkbox-group first">
                                 <input type="checkbox" class="cinput" id="checkbox1" name="openhouse" value="true">
                                 <label for="checkbox1" class="checkbox-label">
@@ -299,6 +299,23 @@
                                         checked> By Owner
                                 </label>
                             </div>
+                        </div>
+
+                        <div class="row residentialMoreFilters hide">
+                            <div class="col-md-12"><label style="margin-bottom: 5px;">Parking</label></div>
+                            @foreach (\App\Constants::PARKING as $key => $value)
+                                <div class="col-md-4 col-sm-12">
+                                    <div class="form-group">
+                                        <div class="checkbox-group others">
+                                            <input type="checkbox" class="cinput" name="parking[]" id='{{ "parkingCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <label for='{{ "parkingCheckbox-$loop->index" }}' class="checkbox-label">
+                                                <div class="checkbox-custom"></div>
+                                                <span>{{ $value }}</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
 
                         <div class="row residentialMoreFilters hide">

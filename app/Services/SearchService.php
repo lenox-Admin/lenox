@@ -125,10 +125,8 @@ class SearchService
                     });
                     break;
                 case 'no':
-                    $ads->where(function($subQuery){
-                        $subQuery->where('dogs', 'Dogs NOT Allowed')
-                            ->orWhere('cats', 'Cats NOT Allowed');
-                    });
+                    $ads->where('dogs', 'Dogs NOT Allowed')
+                        ->orWhere('cats', 'Cats NOT Allowed');
                     break;
             }
         }

@@ -133,11 +133,13 @@
                                             @endif
                                         </h3>
                                         <div class="property-info">
-                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']) && $ad->lot_size)
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ number_format($ad->lot_size) }}</div>
-                                                    <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
-                                                </div>
+                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']))
+                                                @if ($ad->lot_size)                                                    
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+                                                        <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
+                                                    </div>
+                                                @endif
                                             @else
                                                 @if (isset($ad->beds) && $ad->beds != '')
                                                     <div class="additional-info">

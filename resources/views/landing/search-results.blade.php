@@ -105,6 +105,13 @@
             hideAndRemoveValue($('.residentialMoreFilters'));
         }
 
+        if (selectedCategory === 'residential_sale') {
+            $('.residentialSaleMoreFilters').removeClass('hide');
+        } else {
+            // Hide all property type containers and remove their inputs from the target form
+            hideAndRemoveValue($('.residentialSaleMoreFilters'));
+        }
+
         // Hide all property type containers and remove their inputs from the target form
         hideAndRemoveValue($('.propertyType-filter-container'));
 
