@@ -2,7 +2,7 @@
 @if ($ad->sale_type == 'Condo')
     @if (isset($ad->beds))
         <div class="additional-info">
-            <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</div>
+            <div class="info-value">{{ $ad->beds }}</div>
             <p>bed</p>
         </div>
     @endif
@@ -68,7 +68,7 @@
 @else
     @if (isset($ad->beds))
         <div class="additional-info">
-            <div class="info-value">{{ $ad->beds }}</div>
+            <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</div>
             <p>bed</p>
         </div>
     @endif
