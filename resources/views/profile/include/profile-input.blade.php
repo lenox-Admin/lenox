@@ -1,10 +1,22 @@
 <!-- Tab 1 -->
 <div class="tab row">
     @if ($user_type != 'landlord')
-        <button class="back-btn" disabled>Step 1 of 3 </button>
-        <p class="center-line">Add your profile image, company logo, and video</p>
+        <button class="back-btn" disabled>
+            @if (($user_type == 'prof'))
+                Step 1 of 3
+            </button>
+            <p class="center-line">Add your profile image, company logo, and video
+                <span>Please look at one of our professional pages as your company image will be the picture location and the logo will be in the logo location</span>
+            </p>
+            @else
+                Step 1 of 4 
+            </button>
+            <p class="center-line">Add your profile image, company logo, and video</p>
+            @endif
     @else
-        <p class="center-line">Add your profile image and video</p>
+        <p class="center-line">Add your profile image and video
+            <span>Add an optional picture so people know who they are dealing with.</span>
+        </p>
     @endif
     <div class="about-container">
         <div class="form-group">
@@ -24,6 +36,9 @@
                     </div>
                 </div>
             @else 
+                <div class="col-md-12">
+                    <p class="text-center"><span>You can use the rollerball on your mouse to adjust the size and drag the image so it shows properly.</span></p>
+                </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <!-- Cropper Container -->
@@ -56,8 +71,18 @@
         </div>
         <div class="col-md-12">
             <div class="form-group">
-                <label for="vid-url-input-id" class="form-label">Main Video URL (need more description here about what this video is for)</label>
-                <input type="text" class="form-control url-input" name="video" id="vid-url-input-id" placeholder="Enter a YouTube URL (might need more description here)">
+                <label for="vid-url-input-id" class="form-label">Main Video URL 
+                    <p>
+                <span>
+                    @if ($user_type == 'agent')
+                        (Video is a great way to attract new clients. Add an optional video to tell people about you to get them acquainted with you. You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos)
+                    @elseif ($user_type == 'prof')
+                        (Video is a great way to attract new clients. Video is the best way to brand yourself and set show people your expertise. You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos)
+                    @else 
+                        (Add an optional video to tell people about your property or properties to get them acquainted with you. You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos)
+                    @endif
+                </span></p></label>
+                <input type="text" class="form-control url-input" name="video" id="vid-url-input-id" placeholder="Enter video URL">
                 <div class="invalid-feedback">Please enter a valid URL.</div>
             </div>
         </div>

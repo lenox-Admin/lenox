@@ -22,9 +22,9 @@
 
                     <!-- Tab 2: videos about me -->
                     <div class="tab row" id="aboutVideosID">
-                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 2 of 3 </button>
+                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 2 of 4 </button>
                         <p class="center-line">Add up to 3 videos where you can <br> give helpful tips to customers
-                            <span>Additional info about this section can be added here</span>
+                            <span>We allow you to put up to three videos which you believe will help buyers know what to look for when either buying or selling a home. These videos will help brand you by letting people know your areas of expertise and why they need to call you! You can upload Youtube, Facebook, tiktok, Instagram or Vimeo videos</span>
                         </p>
                         <div class="company-container">
                             <div class="col-sm-6">
@@ -76,9 +76,9 @@
 
                     <!-- Tab 3: About Me -->
                     <div class="tab row">
-                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 3 </button>
+                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 3 of 4 </button>
                         <p class="center-line">Add details about the properties <br> you’ve sold
-                            <span>Additional info about this section can be added here</span>
+                            <span>Enter up to 9 Properties which you have sold to show potential clients the types of properties <br> you have closed on in the past</span>
                         </p>
                         <div class="property-container">
                             <div class="addProperty" data-property-index="1">
@@ -141,6 +141,67 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-sm-12"> 
+                                <div class="form-group">
+                                    <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Your Areas of Expertise -->
+                    <div class="tab row">
+                        <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Step 4 of 4 </button>
+                        <p class="center-line">Your Areas of Expertise</p>
+                        <div class="property-container">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Years Experience</label>
+                                    <input type="number" class="form-control" name="years_bus" placeholder="Enter Year">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">License Number</label>
+                                    <input type="text" class="form-control" name="license_number" placeholder="Enter License Number">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Education <span>(Enter up to 3 degrees or certificates which you hold)</span></label>
+                                    <div id="education-container">
+                                        <div class="input-group mb-2">
+                                            <input type="text" class="form-control border-radius-100" name="education[]" placeholder="Enter Value">
+                                            <button type="button" onclick="addField('education-container', 'education', 3)">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Specialties <span>(Enter up to 3 Areas of real estate which you specialize in. These are text boxes)</span></label>
+                                    <div id="specialties-container">
+                                        <div class="input-group mb-2">
+                                            <input type="text" class="form-control border-radius-100" name="asp" placeholder="Enter Value">
+                                            <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label">Areas <span>(Enter up to 6 Towns where you mainly focus your business. This is a text box)</span></label>
+                                    <div id="areas-container">
+                                        <div class="input-group mb-2">
+                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value">
+                                            <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-sm-12">  
                                 <div class="form-group">
                                     <button class="form-control next-btn" id="submit-btn">Complete Setup <i class="fa fa-chevron-right" aria-hidden="true"></i></button>

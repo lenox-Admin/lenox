@@ -32,6 +32,7 @@
     // var ads = {};
 </script>
 <script src="{{ asset('assets/js/search-listing.js') }}"></script>
+<script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 <script>
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);
@@ -55,15 +56,15 @@
 
     $(document).ready(function () {
         updateDropdownTitle();
-        updatePropertyTypeDropdown();
+        showHideFiltersOnCategory();
     });
 
 
-    $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', function () {
+    $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function () {
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
         updateDropdownTitle();
-        updatePropertyTypeDropdown();
+        await showHideFiltersOnCategory();
         applyAndSubmitFilter(); // Apply and submit the filter
     });
 
@@ -82,24 +83,46 @@
         });
     }
 
-    function updatePropertyTypeDropdown() {
+    async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-        let $commercialGroup = $('.property-type .commercial-options');
-        let $residentialGroup = $('.property-type .residential-options');
 
-        if (!$commercialGroup.length || !$residentialGroup.length) return;
-
-        if (selectedCategory === 'commercial_sale' || selectedCategory === 'commercial_rental') {
-            $commercialGroup.show();
-            $residentialGroup.hide();
+        // Hide and remove inputs for price and beds when "land_sale" is selected
+        if (selectedCategory === 'land_sale') {
+            hideAndRemoveValue($('.price-filter-container, .beds-filter-container'))
         } else {
-            $commercialGroup.hide();
-            $residentialGroup.show();
+            $('.price-filter-container, .beds-filter-container').removeClass('hide');
         }
+
+        if (selectedCategory === 'residential_rental') {
+            $('.residentialMoreFilters').removeClass('hide');
+        } else {
+            // Hide all property type containers and remove their inputs from the target form
+            hideAndRemoveValue($('.residentialMoreFilters'));
+        }
+
+        // Hide all property type containers and remove their inputs from the target form
+        hideAndRemoveValue($('.propertyType-filter-container'));
+
+        // Show selected category and keep its inputs in the target form
+        $('.propertyType-filter-container.' + selectedCategory).removeClass('hide');
     }
 
+    function hideAndRemoveValue(element) {
+        let $targetForm = $("#submitFilter");
+        element.addClass('hide')
+            .find('input')
+            .each(function () {
+                // Uncheck checkboxes, clear other inputs, and remove hidden values
+                if ($(this).is(':checkbox') || $(this).is(':radio')) {
+                    $(this).prop('checked', false);
+                } else {
+                    $(this).val('');
+                }
+                $targetForm.find(`input[name="${$(this).attr('name')}"]`).remove();
+            });
+    }
 
-    document.querySelectorAll('.checkbox-group input[type="checkbox"][id="all"]').forEach(allCheckbox => {
+    document.querySelectorAll('.checkbox-group input[type="checkbox"][value="all"]').forEach(allCheckbox => {
         allCheckbox.addEventListener('change', function () {
             let checkboxGroup = this.closest('.checkbox-group');
             let checkboxes = checkboxGroup.querySelectorAll('input[type="checkbox"]:not(#all)');

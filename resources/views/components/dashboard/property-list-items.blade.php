@@ -14,7 +14,7 @@
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
         <h5 class="blue-text fs-20">{{ $ad->title }}</h5>
     </a>
-    <p class="grey-text">{{ $ad->category_text }}</p>
+    <p class="grey-text">{{ $ad->sale_type_text }}</p>
 </td>
 <td>
     <p>

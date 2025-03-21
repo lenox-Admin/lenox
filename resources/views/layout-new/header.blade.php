@@ -396,7 +396,7 @@
                                 <div class="mega-right">
                                     <div class="row">
                                         <div class="col-sm-4 mega-item">
-                                            <a href="{{ url('') }}/landlord-all-you-need-to-know">
+                                            <a href="{{ url('') }}/landlord-information">
                                                 <img src="{{ asset('assets/img/icon-landlord-resources.png') }}"
                                                     alt="Icon">
                                                 <div>
@@ -429,7 +429,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('') }}/tenant-information">
                                                 <img src="{{ asset('assets/img/icon-tenant-resources.png') }}"
                                                     alt="Icon">
                                                 <div>

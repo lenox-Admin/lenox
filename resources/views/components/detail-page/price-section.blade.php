@@ -5,6 +5,11 @@
                 @if (isset($ad->price))
                     <h3 class="property-price">
                         ${{ number_format($ad->price) }}
+                        @if ($ad->category == 'commercial_rental')
+                        <span style="font-size:14px;">
+                            {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                        </span>
+                        @endif
                     </h3>
                 @endif
                 <p class="additional-info address-info">
@@ -12,42 +17,22 @@
                     {{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}
                 </p>
             </div>
-            <div class="property-info">
-                @if (isset($ad->beds))
-                    <div class="additional-info">
-                        <div class="info-value">{{ $ad->beds }}</div>
-                        <p>bed</p>
-                    </div>
-                @endif
-                @php
-                    $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
-                @endphp
-                @if ($baths)
-                    <div class="additional-info">
-                        <div class="info-value">{{ $baths }}</div>
-                        <p>bath</p>
-                    </div>
-                @endif
-                @if ($ad->square_unit_space)
-                    <div class="additional-info">
-                        <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-                        <p>sq.ft.</p>
-                    </div>
-                @endif
-            </div>
+            
+            @include('components.detail-page.top-property-info')
+
             <div class="prop-right-icons">
-                <div class="folder">
-                    <img src="{{ asset('assets/img/icon-prop-folder.svg') }}" alt="Icon"
-                        class="tooltip" />
-                    <span class="tooltiptext">Save your work</span>
-                </div>
                 <div class="fav">
-                    <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Save your favorite</span>
-                </div>
-                <div class="location">
-                    <img src="{{ asset('assets/img/icon-prop-location_on.svg') }}" alt="Icon" class="tooltip" />
-                    <span class="tooltiptext">Save your location</span>
+                    <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}"
+                        class="save_as_favorite" data-slug="{{ $ad->slug }}">
+                        <span class="new-modern-save-indicator">
+                            @if (!$ad->is_my_favorite())
+                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                            @else
+                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                            @endif
+                        </span>
+                        <span class="tooltiptext">Save your favorite</span>
+                    </a>
                 </div>
                 <div class="share">
                     <a href="#" data-toggle="modal" data-target="#shareByEmail">
@@ -55,6 +40,20 @@
                         <span class="tooltiptext">Share</span>
                     </a>
                 </div>
+                <div class="contact-email">
+                    <a href="#" data-toggle="modal" data-target="#replyByEmail">
+                        <img src="{{ asset('assets/img/icon-prop-email.svg') }}" alt="Icon"
+                            class="tooltip" />
+                        <span class="tooltiptext">Send Email</span>
+                    </a>
+                </div>                
+                <div class="report">
+                    <a href="#" data-toggle="modal" data-target="#reportAdModal">
+                        <img src="{{ asset('assets/img/icon-prop-report.svg') }}" alt="Icon" class="tooltip" />
+                        <span class="tooltiptext">Report</span>
+                    </a>
+                </div>
+                
             </div>
         </div>
     </div>

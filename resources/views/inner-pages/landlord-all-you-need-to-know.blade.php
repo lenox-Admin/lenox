@@ -60,21 +60,21 @@
                     <div class="row">
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
                                 <p>Be as descriptive and include the address. Too much information is better than to little.
                                 </p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
                                 <p>The best way to advertise is via the internet. Advertise on as many sites as possible as
                                     this increases your odds of finding the kind of tenant you want.</p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
                                 <p>Post flyers in places where the types of tenants you are looking to attract congregate.
                                     Example: If you are trying to attract students at a particular college, you may want to
                                     post flyers all over the campus.</p>
@@ -82,14 +82,14 @@
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
                                 <p>Place a visible sign on the property with a visible phone number and e-mail address so
                                     that potential tenants can contact you.</p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info m-b-0">
-                                <img src="{{ asset('assets/img/times-circle.svg') }}" alt="Times circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
                                 <p>You will notice that we have not included print media in our tips. We have found that
                                     advertising in a local paper is expensive and not as effective as internet marketing.
                                 </p>
@@ -186,15 +186,15 @@
         <section class="landlord-section3 p-y-150 landlord-section6">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-5 col-sm-12">
-                        <img src="{{ asset('assets/img/landlord-img-5.png') }}" class="w-100" alt="Image">
-                    </div>
                     <div class="col-md-7 col-sm-12">
                         <h2>Only make appointments for the day that they call or the Next day</h2>
                         <p>It is quite common for potential renters not to show up for their appointments for a variety of
                             reasons and if they are sincerely interested in your place will make the time to look either
                             today or tomorrow. The further off you make an appointment the bigger chance you have about them
                             not showing up.</p>
+                    </div>
+                    <div class="col-md-5 col-sm-12">
+                        <img src="{{ asset('assets/img/landlord-img-5.png') }}" class="w-100" alt="Image">
                     </div>
                 </div>
             </div>
@@ -242,11 +242,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <p class="m-b-0">The rental market is currently very competitive and you want to be able to choose
-                            your tenants rather then having them have to pick you. If tenants walk away for reasons that are
-                            out of your control such as a small living room, or small bedrooms then so be it but don't ever
-                            let good tenants walk away over things that you can control. It will only cost you time and
-                            money.</p>
+                        <p class="m-b-0">In today's competitive rental market, landlords must strive to attract and retain
+                            quality tenants. While some tenant preferences, like room size, are unavoidable, neglecting
+                            controllable factors can lead to unnecessary vacancies and financial losses. Prioritize
+                            addressing manageable issues to ensure desirable tenants choose your property.</p>
                     </div>
                 </div>
             </div>

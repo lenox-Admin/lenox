@@ -31,6 +31,10 @@ body {
     height: auto;
 }
 
+.w-50 {
+    width: 50%;
+}
+
 span.red-text {
     color: #DB443D;
 }
@@ -511,27 +515,86 @@ main {
 }
 
 .landing-banner form.form-inline select.form-control {
-    height: 66px;
+    height: 58px;
     padding: 0;
     color: #2A4089;
     font-size: 20px;
-    line-height: 30px;
+    line-height: 28px;
     font-weight: 700;
     border: 0;
-    padding: 18px 25px 18px 20px;
-    width: 255px;
+    padding: 16px 40px 16px 20px;
+    width: 155px;
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     position: relative;
     cursor: pointer;
     border-radius: 8px 0 0 8px;
+    text-overflow: ellipsis;
 }
 
 .landing-banner form.form-inline select:hover,
 .landing-banner form.form-inline select:focus {
     outline: 0;
     box-shadow: none;
+}
+
+.landing-banner form.form-inline .tooltip-container {
+    position: relative;
+}
+
+/* Tooltip content */
+.landing-banner form.form-inline .tooltip-text {
+    visibility: hidden;
+    width: 180px;
+    /* Adjust based on your needs */
+    background-color: #2A4089;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 85%;
+    /* Adjust the position */
+    left: 60%;
+    margin-left: -100px;
+    /* Center the tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Show tooltip when hovering over the select */
+.landing-banner form.form-inline select.form-control:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Tooltip content */
+select.form-control .tooltip-text {
+    visibility: hidden;
+    width: 250px;
+    /* Adjust based on your needs */
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 120%;
+    /* Adjust the position */
+    left: 50%;
+    margin-left: -125px;
+    /* Center the tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Show tooltip when hovering over the select */
+select.form-control:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
 }
 
 .landing-banner form.form-inline .select-option,
@@ -569,20 +632,21 @@ main {
 
 .landing-banner form.form-inline .form-group .form-control {
     width: 100%;
-    height: 66px;
+    height: 58px;
     font-size: 20px;
     line-height: 30px;
     font-weight: 500;
     color: #000;
-    padding-left: 56px;
+    padding-left: 16px;
     border: 0;
     border-radius: 0 8px 8px 0;
     position: relative;
+    padding-right: 45px;
 }
 
 .landing-banner form.form-inline .form-group input.search-icon {
     position: absolute;
-    top: 22px;
+    top: 18px;
     right: 16px;
     height: 24px;
     width: 24px;
@@ -1526,6 +1590,7 @@ section.footer-banner-section img {
         width: 100%;
         height: auto;
     }
+
 }
 
 @media only screen and (max-width: 767px) {

@@ -94,6 +94,8 @@ $(document).ready(function() {
                 $(this).remove();
             }
         });
+        // Remove the 'upto20photos' input to prevent direct submission
+        $('.fileInput[name="upto20photos[]"]').prop('disabled', true);
 
         // Check if profile image file input has a selected file or have previous file
         if ($hasProfileImg) {
@@ -116,6 +118,10 @@ $(document).ready(function() {
                 });
             cropPromises.push(logoPromise);
         }
+        // Handle additional selected images
+        selectedFiles.forEach((file) => {
+            formData.append('photo6[]', file);
+        });
 
         // Wait for all cropping to complete, then make the AJAX call
         Promise.all(cropPromises).then(function() {
@@ -153,8 +159,8 @@ $(document).ready(function() {
         e.preventDefault();
         propertyIndex++;
                 
-        if (propertyIndex > 6) {
-            toastr.error("You cannot add more than 6 properties.");
+        if (propertyIndex > 9) {
+            toastr.error("You cannot add more than 9 properties.");
             return;
         }
         // Clone the template
@@ -237,4 +243,35 @@ $(document).ready(function() {
 
         return { blob, extension }; // Return both the Blob and extension
     }
+
 });
+
+function addField(containerId, namePrefix, maxFields) {
+    const container = document.getElementById(containerId);
+    const fieldCount = container.children.length + 1;
+    if (fieldCount <= maxFields) {
+        const inputGroup = document.createElement('div');
+        inputGroup.className = 'input-group mb-2';
+        inputGroup.innerHTML = `
+            <input type="text" class="form-control border-radius-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+            <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
+        `;
+        container.appendChild(inputGroup);
+    }
+    updateIcons(containerId, namePrefix, maxFields);
+}
+
+function updateIcons(containerId, namePrefix, maxFields) {
+    const container = document.getElementById(containerId);
+    const children = container.children;
+    for (let i = 0; i < children.length; i++) {
+        const button = children[i].querySelector('button');
+        if (i === children.length - 1 && children.length < maxFields) {
+            button.textContent = '+';
+            button.onclick = () => addField(containerId, namePrefix, maxFields);
+        } else {
+            button.textContent = '-';
+            button.onclick = function () { this.parentNode.remove(); updateIcons(containerId, namePrefix, maxFields); };
+        }
+    }
+}

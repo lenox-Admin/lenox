@@ -189,6 +189,7 @@ class PropertyController extends Controller
                     'style',
                     'type',
                     'comm_type',
+                    'comm_sub',
                     'land_type',
                     'description',
                     'condo_fee',
@@ -402,10 +403,18 @@ class PropertyController extends Controller
             if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
-
+                $width = 432 * 2;
+                $height = 288 * 2;
+                $quality = 90;
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() . "-" . $livefile->getClientOriginalName();
-                    $resized_thumb = Image::make($livefile)->resize(320, 213)->stream();
+                    $resized_thumb = Image::make($livefile)
+                        ->resize($width, $height, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        })
+                        ->sharpen(8)  // Adjust this value if needed
+                        ->encode('jpg', $quality);
                     $imageThumbName = 'public/uploads/images/thumbs/' . $name;
                     
                     // Move the main image

@@ -4,6 +4,40 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+    <style>
+        #detailPageMap {
+            height: 50vh;
+        }
+        .custom-banner-slider-container .slide .property-type-details img {
+            width: auto;
+            display: inline;
+            
+        }
+        #read-more-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 6; /* Limit to 6 lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            position: relative;
+        }
+        #readMore {
+            display: block;
+            color: blue;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        #read-more-text.expanded {
+            -webkit-line-clamp: unset;
+            overflow: visible;
+        }
+        .modal-content {
+            padding: 20px;
+        }
+        .modal-title {
+            color: #000;
+        }
+
+    </style>
 @endsection
 
 @section('main')
@@ -13,57 +47,43 @@
             <div class="row">
                 <div class="col-md-8 col-sm-12 col-xs-12">
                    @include('components.detail-page.price-section')
-
                     <div class="row">
-                        
                         @include('components.detail-page.agent-widget')
-
-                        <div class="col-md-6 col-sm-12 prop-detail-boxes">
-                            @if (!empty($ad->neighborhood))
-                                <div class="prop-detail-box w-100">Neighborhood: {{ $ad->neighborhood }}</div>
-                            @endif
-                            @if (!empty($ad->year_built))
-                                <div class="prop-detail-box w-50">Built {{ $ad->year_built }}</div>
-                            @endif
-                            @if (!empty($ad->taxes))
-                                <div class="prop-detail-box w-50">Taxes ${{ number_format($ad->taxes) }}</div>
-                            @endif
-                            @if (!empty($ad->sale_type_text))
-                                <div class="prop-detail-box w-50">{{ $ad->sale_type_text }}</div>
-                            @endif
-                            @if (!empty($ad->lot_size))
-                                <div class="prop-detail-box w-50">{{ "$ad->lot_size $ad->lot_size_unit_text" }} Lot</div>
-                            @endif
-                            @if (!empty($ad->style))
-                                <div class="prop-detail-box w-50">{{ $ad->style }}</div>
-                            @endif
-                        </div>
+                        @include('components.detail-page.top-property-details')
                     </div>
-
                     @include('components.detail-page.description')
-
                     <div class="row">
                         <div class="col-md-12">
-                            <img class="w-100" src="{{ asset('assets/img/ma.jpg') }}" alt="map">
+                            <div id="detailPageMap"></div>
                         </div>
                     </div>
                 </div>
                 @include('components.detail-page.research-team')
             </div>
-            
-            @include('components.detail-page.additional-attachments')
 
-            @include('components.detail-page.property-details')
+            @if (in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+                @include('components.detail-page.additional-attachments')
+                @include('components.detail-page.property-details')
+                @include('components.detail-page.appliances')
+            @else
+                @include('components.detail-page.property-details')
+            @endif
 
             @include('components.detail-page.neighborhood-video')
             
-            @include('components.detail-page.mortgage-calculator')
-            
-            @include('components.detail-page.contact-us')
+            @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
+                @include('components.detail-page.mortgage-calculator')
+            @endif
 
+            @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+                <div class="row m-b-50">
+                    @include('components.detail-page.agent-widget')
+                </div>
+            @endif
+
+            @include('components.detail-page.contact-us')
         </div>
     </main>
-
     @include('components.detail-page.modal')
 @endsection
 
@@ -75,25 +95,47 @@
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
     {{-- <script src="{{ asset('assets/js/search-listing.js') }}"></script> --}}
     <script>
+        function initMap() {
+            var map = new google.maps.Map(document.getElementById('detailPageMap'), {
+                zoom: 18
+            });
+            var geocoder = new google.maps.Geocoder();
+            geocodeAddress(geocoder, map);
+        }
+
+        function geocodeAddress(geocoder, resultsMap) {
+            var address =
+                '{{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }} {{ $ad->new_state }} {{ $ad->new_city }}';
+            geocoder.geocode({
+                'address': address
+            }, function(results, status) {
+                resultsMap.setCenter(results[0].geometry.location);
+                var marker = new google.maps.Marker({
+                    map: resultsMap,
+                    position: results[0].geometry.location
+                });
+            });
+        }
+    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&callback=initMap"></script>
+    <script>
         function expandText(event) {
             event.preventDefault();
-            let moreText = document.getElementById("moreText");
-            let dots = document.getElementById("dots");
+            let textBlock = document.getElementById("read-more-text");
             let link = document.getElementById("readMore");
 
-            if (moreText.classList.contains("hidden")) {
-                moreText.classList.remove("hidden");
-                dots.style.display = "none";
-                link.textContent = "Read less";
-            } else {
-                moreText.classList.add("hidden");
-                dots.style.display = "inline";
+            if (textBlock.classList.contains("expanded")) {
+                textBlock.classList.remove("expanded");
                 link.textContent = "Read more";
+            } else {
+                textBlock.classList.add("expanded");
+                link.textContent = "Read less";
             }
         }
     </script>
     <script>
-        $('#replyByEmailForm').submit(function(e) {
+        $('#replyByEmailForm, #replyByEmailNewForm').submit(function(e) {
             e.preventDefault();
             var reply_email_form_data = $(this).serialize();
             
@@ -104,9 +146,99 @@
                 success: function(data) {
                     if (data.status == 1) {
                         toastr.success(data.msg, '@lang('app.success')', toastr_options);
-                        $('#replyByEmailForm')[0].reset();  // Reset the form on success
+                        $('#replyByEmailForm')[0].reset();
+                        $('#replyByEmailNewForm')[0].reset();
+                        $('#replyByEmail').modal('hide');
                     } else {
                         toastr.error(data.msg, '@lang('app.error')', toastr_options);
+                    }
+                }
+            });
+        });
+
+        $('button#report_ad').click(function () {
+            var reason = $('[name="reason"]');
+            var email = $('[name="email"]');
+            var message = $('[name="message"]');
+            var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+
+            var error = 0;
+
+            // Validate reason
+            if (reason.val().trim().length < 1) {
+                $('#reason_info').html('<p class="text-danger">Reason required</p>');
+                error++;
+            } else {
+                $('#reason_info').html('');
+            }
+
+            // Validate email
+            if (email.val().trim().length < 1) {
+                $('#email_info').html('<p class="text-danger">Email required</p>');
+                error++;
+            } else if (!regex.test(email.val().trim())) {
+                $('#email_info').html('<p class="text-danger">Valid email required</p>');
+                error++;
+            } else {
+                $('#email_info').html('');
+            }
+
+            // Validate message
+            if (message.val().trim().length < 1) {
+                $('#message_info').html('<p class="text-danger">Message required</p>');
+                error++;
+            } else {
+                $('#message_info').html('');
+            }
+
+            if (error === 0) {
+                $('#loadingOverlay').show();
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route('report_ads_pos') }}',
+                    data: {
+                        reason: reason.val().trim(),
+                        email: email.val().trim(),
+                        message: message.val().trim(),
+                        slug: '{{ $ad->slug }}',
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (data) {
+                        if (data.status === 1) {
+                            toastr.success(data.msg, '@lang('app.success')', toastr_options);
+                        } else {
+                            toastr.error(data.msg, '@lang('app.error')', toastr_options);
+                        }
+
+                        // Clear form and close modal
+                        reason.val('');
+                        email.val('');
+                        message.val('');
+                        $('#reason_info, #email_info, #message_info').html('');
+                        $('#reportAdModal').modal('hide');
+                    },
+                    complete: function () {
+                        $('#loadingOverlay').hide();
+                    }
+                });
+            }
+        });
+
+        $(document).on('click', ".save_as_favorite", function(){
+            var selector = $(this);
+            var slug = selector.data('slug');
+    
+            $.ajax({
+                type : 'POST',
+                url : '{{ route('save_favorite_ad') }}',
+                data : { slug : slug, action: 'add',  _token : '{{ csrf_token() }}' },
+                success : function (data) {
+                    if (data.status == 1){
+                        selector.find('.new-modern-save-indicator').html(data.msg);
+                    }else {
+                        if (data.redirect_url){
+                            location.href= data.redirect_url;
+                        }
                     }
                 }
             });
@@ -272,6 +404,6 @@
                 let match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
                 return match ? match[1] : null;
             }
-            });
+        });
     </script>
 @endsection

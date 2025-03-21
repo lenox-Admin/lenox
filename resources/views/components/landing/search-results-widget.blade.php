@@ -1,14 +1,23 @@
 @if ($ads->total() > 0)
     <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12 property-card-map">
         @php
-            $rentOrSaleText = in_array(request()->category, ['residential_rental', 'commercial_rental'])
-                ? 'Rent'
-                : 'Sale';
+            $resultTitle = (request()->city ? request()->city . ", " : '');
+            if(request()->category == 'residential_rental') {
+                $resultTitle .= 'Rhode Island Houses and Apartments for Rent.';
+            } elseif (request()->category == 'commercial_rental') {
+                $resultTitle .= 'Rhode Island Commercial Properties for Rent.';
+            } elseif (request()->category == 'commercial_sale') {
+                $resultTitle .= 'Rhode Island Commercial Properties for Sale.';
+            } elseif (request()->category == 'land_sale') {
+                $resultTitle .= 'Rhode Island Land for Sale.';
+            } else {
+                $resultTitle .= 'Rhode Island Residential Real Estate for Sale.';
+            }
         @endphp
-        <h3>Rhode Island Real Estate Properties For {{ $rentOrSaleText }}.</h3>
+        <h3>{{ $resultTitle }}</h3>
         <div class="record-filter-block">
             <div class="sort-block">Sort
-                <select class="form-control" name="sortBy" id="sortByDropdown">
+                <select class="form-control" name="sortBy" id="sortByDropdown" onchange="adjustWidth(this)">
                     @php
                         $sortOptions = [
                             'desc' => 'Newest',
@@ -48,7 +57,6 @@
                                         @endif
                                     </span>
                                 </a>
-                                <!-- <a href="{{ route('single_ad', $ad->slug) }}" target="_blank"> -->
                                 <div>
                                     <div class="slider-container">
                                         <div class="slider">
@@ -92,7 +100,11 @@
                                                 </div>
                                                 <div class="owner-info">
                                                     <h4>{{ ucwords(@$ad->user->name) }}</h4>
-                                                    <p>{{ ucwords(@$ad->user->company) }}</p>
+                                                    @if (@$ad->user->is_landlord())
+                                                        {{ $ad->rent_or_sale_by_text }}
+                                                    @else
+                                                        <p>{{ ucwords(@$ad->user->company) }}</p>
+                                                    @endif
                                                 </div>
                                             </div>
                                             </a>
@@ -111,39 +123,51 @@
                                         <h3 class="property-price">
                                             @if ($ad->price)
                                                 ${{ number_format($ad->price) }}
+                                                @if ($ad->category == 'commercial_rental')
+                                                <span style="font-size:14px;">
+                                                    {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                                                </span>
+                                                @endif
                                             @else
                                                 Call for price.
                                             @endif
                                         </h3>
                                         <div class="property-info">
-                                            @if (isset($ad->beds) && $ad->beds != '')
+                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']) && $ad->lot_size)
                                                 <div class="additional-info">
-                                                    <div class="info-value">{{ $ad->beds }}</div>
-                                                    <p>bed</p>
+                                                    <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+                                                    <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
                                                 </div>
-                                            @endif
-                                            @php
-                                                $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
-                                            @endphp
-                                            @if ($baths)
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ $baths }}</div>
-                                                    <p>bath</p>
-                                                </div>
-                                            @endif
-                                            @if ($ad->square_unit_space)
-                                                <div class="additional-info">
-                                                    <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-                                                    <p>sq.ft.</p>
-                                                </div>
+                                            @else
+                                                @if (isset($ad->beds) && $ad->beds != '')
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ $ad->beds }}</div>
+                                                        <p>bed</p>
+                                                    </div>
+                                                @endif
+                                                @php
+                                                    $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                @endphp
+                                                @if ($baths)
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ $baths }}</div>
+                                                        <p>bath</p>
+                                                    </div>
+                                                @endif
+                                                @if ($ad->square_unit_space)
+                                                    <div class="additional-info">
+                                                        <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
+                                                        <p>sq.ft.</p>
+                                                    </div>
+                                                @endif
                                             @endif
                                         </div>
                                     </div>
                                 </a>
                                 <div class="inline-details sub-details">
                                     <div class="additional-info address-info">
-                                        {{ $ad->street_num }}{{ $ad->street_num2 ? ' - ' . $ad->street_num2 : '' }} {{ $ad->street_name }} {{ $ad->street_type }}<br />
-                                        &nbsp;{{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}                                        
+                                        {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type_text }}<br />
+                                        {{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}                                        
                                     </div>
                                     <div class="additional-info">
                                         {{ $ad->sale_type_text }}
@@ -170,3 +194,27 @@
         <h2><i class="fa fa-info-circle"></i> @lang('app.search_not_found') </h2>
     </div>
 @endif
+
+<script>
+    /* select auto width */
+    function adjustWidth($select) {
+        let temp = $("<span>").css({
+            "visibility": "hidden",
+            "position": "absolute",
+            "white-space": "nowrap",
+            "font": $select.css("font")
+        }).text($select.find(":selected").text()).appendTo("body");
+
+        $select.width(temp.width() + 25); // Add some padding
+        temp.remove();
+    }
+
+    $(document).ready(function() {
+        let $dropdown = $("#sortByDropdown");
+        adjustWidth($dropdown);
+
+        $dropdown.on("change", function() {
+            adjustWidth($(this));
+        });
+    });
+</script>

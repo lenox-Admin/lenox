@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use \App\Constants;
 
 class Ad extends Model
 {
@@ -177,7 +178,50 @@ class Ad extends Model
     }
 
     public function getSaleTypeTextAttribute() {
-        return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type));
+        $totalUnits = [
+            1 => 'One',
+            2 => 'Two',
+            3 => 'Three',
+            4 => 'Four',
+        ];
+        switch ($this->sale_type) {
+            case 'Single-Family':
+            case 'Condo':
+                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . " For Sale";
+                break;
+            case 'Commercial_Rental':
+                return (isset(Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type])
+                    ? Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] : 'Commercial') . " For Rent";
+                break;
+            case 'Commercial_Sale':
+                return (isset(Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type])
+                    ? Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] : 'Commercial') . " For Sale";
+                break;
+            case 'land_sale':
+                return "Land For Sale";
+                break;  
+            case 'Rental':
+                return Constants::PROPERTY_TYPE['Rental'][$this->type] . " For Rent";
+                break;        
+            case 'Multi-Family':
+                return ($totalUnits[$this->total_units ?? 1]) . "-Family for Sale";
+                break;
+        }
+    }
+
+    public function getPropertyTypeTextAttribute() {
+        $type = '';
+        if($this->sale_type == 'Condo') {
+            $type = Constants::PROPERTY_STYLE[$this->sale_type][$this->condo_style];
+        } else if(in_array($this->sale_type, ['Rental', 'Commercial_Rental'])) {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->type];
+        } else if($this->sale_type == 'Commercial_Sale') {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->comm_type];
+        } else if($this->sale_type == 'land_sale') {
+            $type = Constants::PROPERTY_TYPE[$this->sale_type][$this->land_type];
+        }
+
+        return $type;
     }
 
     public function getLotSizeUnitTextAttribute() {
@@ -203,4 +247,40 @@ class Ad extends Model
         return !empty($this->new_state) ? $this->new_state 
             : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
     }
+
+    // Accessor for Street Type Abbreviations
+    public function getStreetTypeTextAttribute()
+    {
+        $abbreviations = [
+            'Avenue'     => 'Ave',
+            'Boulevard'  => 'Blvd',
+            'Circle'     => 'Cir',
+            'Court'      => 'Ct',
+            'Crossing'   => 'Xing',
+            'Drive'      => 'Dr',
+            'Highway'    => 'Hwy',
+            'Parkway'    => 'Pkwy',
+            'Lane'       => 'Ln',
+            'Place'      => 'Pl',
+            'Point'      => 'Pt',
+            'Green'      => 'Grn',
+            'Road'       => 'Rd',
+            'Square'     => 'Sq',
+            'Street'     => 'St',
+            'Terrace'    => 'Terr',
+            'Trail'      => 'Tr',
+            'Turnpike'   => 'Tnpk',
+        ];
+
+        return $abbreviations[$this->street_type] ?? $this->street_type;
+    }
+
+    public function getRentOrSaleByTextAttribute() {
+        $rentOrSaleText = in_array($this->category, ['residential_rental', 'commercial_rental'])
+                ? 'Rent'
+                : 'Sale';
+        return "For $rentOrSaleText By " . (@$this->user->is_landlord() ? 'Owner' : 'Agent');
+    }
+
+    // public function get
 }

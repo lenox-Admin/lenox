@@ -16,6 +16,9 @@ class SearchController extends Controller
 	public function index(Request $request) {
 	    if($request->ajax()) {
 			$ads = SearchService::getSearchResults($request);
+            if($ads->count() == 1 && $request->street_number) {
+    			return response()->json(['success' => true, 'redirectTo' => route('single_ad', $ads->first()->slug)]);
+            }
 			return response()->json(['success' => true, 'html' => view('components.landing.search-results-widget', compact('ads'))->render()]);
 		}
         return view('landing.search-results');
