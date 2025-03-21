@@ -358,7 +358,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('buyer-information') }}">
                                                 <img src="{{ asset('assets/img/icon-how-to-buy.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>How to buy a home</h5>
@@ -367,7 +367,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('/search-results?category=for_sale&q=') }}">
                                                 <img src="{{ asset('assets/img/icon-search-properties.png') }}" alt="Icon">
                                                 <div>
                                                     <h5>Search Properties</h5>

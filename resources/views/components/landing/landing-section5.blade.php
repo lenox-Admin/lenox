@@ -11,7 +11,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
                 <div class="realestate-supersite">
                     <div class="realestate-img">
-                        <a href="{{ url('/real-estate-properties?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=') }}" class="entry-thumb">
+                        <a href="{{ url('/search-results?sale_type%5B%5D=single-family&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=') }}" class="entry-thumb">
                             <img src="{{ asset('assets/img/houses.png') }}" alt="Houses" class="">
                         </a>
                     </div>
@@ -21,7 +21,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
                 <div class="realestate-supersite">
                     <div class="realestate-img">
-                        <a href="{{ url('/real-estate-properties?category=residential_rental&q=') }}">
+                        <a href="{{ url('/search-results?category=residential_rental&q=') }}">
                             <img src="{{ asset('assets/img/apartments.png') }}" alt="apartments" class="">
                         </a>
                     </div>
@@ -41,7 +41,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
                 <div class="realestate-supersite">
                     <div class="realestate-img">
-                        <a href="{{ url('/real-estate-properties?sale_type%5B%5D=condo&min_price=&max_price=&min_sqft=&max_sqft=&beds=&attached_bath=&q_new=') }}">
+                        <a href="{{ url('/search-results?category=residential_sale&sale_type%5B%5D=condo') }}">
                             <img src="{{ asset('assets/img/condos.png') }}" alt="Condos" class="">
                         </a>
                     </div>
@@ -62,7 +62,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
                 <div class="realestate-supersite">
                     <div class="realestate-img">
-                        <a href="{{ url('/real-estate-properties?category=commercial_sale&q=') }}">
+                        <a href="{{ url('/search-results?category=commercial_sale&q=') }}">
                             <img src="{{ asset('assets/img/Commercial-Property.png') }}" alt="Commercial-Property" class="">
                         </a>
                     </div>
@@ -73,7 +73,7 @@
                 <div class="realestate-supersite">
                     <div class="realestate-img">
                         <a
-                            href="{{ url('/real-estate-properties?category=commercial_sale&amp;q=') }}">
+                            href="{{ url('/search-results?category=commercial_sale&amp;q=') }}">
                             <img src="{{ asset('assets/img/Investment-Property.png') }}" alt="Investment-Property" class="">
                         </a>
                     </div>

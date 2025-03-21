@@ -11,6 +11,11 @@
                 <input type="hidden" name="category" id="category" value="{{ @request()->category }}">
                 <input type="hidden" name="page" id="page" value="1">
                 <input type="hidden" name="sortBy" id="sortBy" value="desc">
+                @if (request()->sale_type)
+                    @foreach (request()->sale_type as $item)
+                    <input type="hidden" name="sale_type[]" value="{{ $item }}">
+                    @endforeach
+                @endif
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For Sale<span
