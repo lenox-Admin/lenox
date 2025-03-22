@@ -91,18 +91,25 @@
     async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
 
-        // Hide and remove inputs for price and beds when "land_sale" is selected
-        if (selectedCategory === 'land_sale') {
-            hideAndRemoveValue($('.price-filter-container, .beds-filter-container'))
+        if (selectedCategory == 'commercial_rental' || selectedCategory == 'commercial_sale') {
+            // Hide all property type containers and remove their inputs from the target form
+            hideAndRemoveValue($('.beds-filter-container'));
         } else {
-            $('.price-filter-container, .beds-filter-container').removeClass('hide');
+            // Hide and remove inputs for price and beds when "land_sale" is selected
+            if (selectedCategory === 'land_sale') {
+                hideAndRemoveValue($('.beds-filter-container, #moreFiltersContainer'))
+            } else {
+                $('.beds-filter-container, #moreFiltersContainer').removeClass('hide');
+            }
         }
 
         if (selectedCategory === 'residential_rental') {
             $('.residentialMoreFilters').removeClass('hide');
+            hideAndRemoveValue($('#lotSizeFilter, #sqFtFilter, #yearBuiltFilter'));
         } else {
             // Hide all property type containers and remove their inputs from the target form
             hideAndRemoveValue($('.residentialMoreFilters'));
+            $('#lotSizeFilter, #sqFtFilter, #yearBuiltFilter').removeClass('hide');
         }
 
         if (selectedCategory === 'residential_sale') {

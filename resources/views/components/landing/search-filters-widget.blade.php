@@ -182,7 +182,7 @@
                         ],
                         [
                             'id' => 'Healthcare',
-                            'value' => 'healthcare',
+                            'value' => 'health',
                             'icon' => 'healthcare-icon.svg',
                             'label' => 'Healthcare',
                         ],
@@ -211,7 +211,7 @@
                         ],
                         [
                             'id' => 'Healthcare-1',
-                            'value' => 'healthcare',
+                            'value' => 'health',
                             'icon' => 'healthcare-icon.svg',
                             'label' => 'Healthcare',
                         ],
@@ -231,7 +231,7 @@
             @foreach ($propertyTypes as $category => $types)
                 @php
                     $name =
-                        $category == 'for_sale' ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type');
+                        (($category == 'for_sale') ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
                 @endphp
                 <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span
@@ -269,7 +269,7 @@
             @endforeach
 
 
-            <div class="custom-dropdown">
+            <div class="custom-dropdown" id="moreFiltersContainer">
                 <form action="" class="moreFilters">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">More<span
                             class="custom-caret"></span></div>
@@ -304,23 +304,6 @@
                                         checked> By Owner
                                 </label>
                             </div>
-                        </div>
-
-                        <div class="row residentialMoreFilters hide">
-                            <div class="col-md-12"><label style="margin-bottom: 5px;">Parking</label></div>
-                            @foreach (\App\Constants::PARKING as $key => $value)
-                                <div class="col-md-4 col-sm-12">
-                                    <div class="form-group">
-                                        <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput" name="parking[]" id='{{ "parkingCheckbox-$loop->index" }}' value="{{ $key }}">
-                                            <label for='{{ "parkingCheckbox-$loop->index" }}' class="checkbox-label">
-                                                <div class="checkbox-custom"></div>
-                                                <span>{{ $value }}</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
                         </div>
 
                         <div class="row residentialMoreFilters hide">
@@ -405,7 +388,7 @@
                             @endforeach
                         </div>
 
-                        <div class="row">
+                        <div class="row" id="sqFtFilter">
                             <div class="col-md-12"><label>Square feet</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -418,7 +401,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row" id="lotSizeFilter">
                             <div class="col-md-12"><label>Lot size</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -455,7 +438,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row" id="yearBuiltFilter">
                             <div class="col-md-12"><label>Year built</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">

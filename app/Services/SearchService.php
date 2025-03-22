@@ -169,10 +169,12 @@ class SearchService
                     switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
+                        case 'min_year_built':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
                         case 'max_sqft':
+                        case 'max_year_built':
                             $ads->where($dbField, '<=', $value);
                             break;
                         default:
