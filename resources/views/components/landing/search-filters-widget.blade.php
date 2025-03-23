@@ -454,7 +454,7 @@
                             </div>
                         </div>
                         <div class="flex-btn">
-                            <a href="{{ route('search.results') }}">Reset all filters</a>
+                            <a href="#" id="reset-filters">Reset all filters</a>
                             <button type="submit" class="blue-button">Apply</button>
                         </div>
                     </div>

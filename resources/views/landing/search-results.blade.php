@@ -168,5 +168,17 @@
         minSelect.addEventListener("change", disableInvalidMaxOptions);
         disableInvalidMaxOptions(); // Run on load
     });
+    
+    document.getElementById('reset-filters').addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent the default link click action
+
+        // Get the category value from the hidden input
+        var categoryValue = document.getElementById('category').value;
+
+        // Redirect to the URL with the category as a GET parameter
+        var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
+        window.location.href = url; // Redirect to the new URL
+    });
+
 </script>
 @endsection
