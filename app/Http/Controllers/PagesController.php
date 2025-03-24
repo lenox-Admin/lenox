@@ -268,5 +268,9 @@ class PagesController extends Controller
     public function tenantInformation(){
         return view('inner-pages.tenant-information');
     }
+
+    public function openhouses(){
+        return view('inner-pages.open-houses');
+    }
     
 }
