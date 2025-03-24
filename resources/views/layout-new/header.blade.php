@@ -439,7 +439,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ url('/search-results?category=for_sale&q=') }}">
                                                 <img src="{{ asset('assets/img/icon-search-properties.png') }}"
                                                     alt="Icon">
                                                 <div>
@@ -450,7 +450,7 @@
                                             </a>
                                         </div>
                                         <div class="col-sm-4 mega-item">
-                                            <a href="#">
+                                            <a href="{{ route('login') }}">
                                                 <img src="{{ asset('assets/img/icon-save-and-share-properties.png') }}"
                                                     alt="Icon">
                                                 <div>
