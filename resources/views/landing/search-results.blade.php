@@ -68,10 +68,39 @@
     $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function () {
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
+        resetValue();
         updateDropdownTitle();
         await showHideFiltersOnCategory();
         applyAndSubmitFilter(); // Apply and submit the filter
     });
+
+    function resetValue() {
+        document.getElementById('min_price').value = null;
+        document.getElementById('max_price').value = null;
+        document.querySelectorAll('input[name="beds"]').forEach(radio => {
+            radio.checked = false; // Uncheck all radios
+        });
+        document.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        document.getElementById('keyword').value = null;
+        document.getElementById("checkbox1").checked = false;
+        document.getElementById('min_sqft').value = null;
+        document.getElementById('max_sqft').value = null;
+        document.getElementById("min_lot_size").value = "";
+        document.getElementById("max_lot_size").value = "";
+        document.getElementById('min_year_built').value = null;
+        document.getElementById('max_year_built').value = null;
+        document.querySelectorAll('input[name="parking[]"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        document.querySelectorAll('input[name="pets"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        document.querySelectorAll('input[name="utilities"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+    }
 
     function updateDropdownTitle() {
         $('.sale-or-rent-dropdown').each(function () {
@@ -174,10 +203,15 @@
 
         // Get the category value from the hidden input
         var categoryValue = document.getElementById('category').value;
-
+        resetValue();
         // Redirect to the URL with the category as a GET parameter
-        var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
-        window.location.href = url; // Redirect to the new URL
+        // var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
+        // window.location.href = url; // Redirect to the new URL
+    });
+
+    document.getElementById('reset-price').addEventListener('click', function(e) {
+        document.getElementById('min_price').value = null;
+        document.getElementById('max_price').value = null;
     });
 
 </script>
