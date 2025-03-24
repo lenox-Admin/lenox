@@ -57,18 +57,22 @@
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="min_price">
+                                    <input type="text" class="form-control" data-type='number' name="min_price" id="min_price">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="max_price">
+                                    <input type="text" class="form-control" data-type='number' name="max_price" id="max_price">
                                 </div>
                             </div>
                         </div>
-                        <div class="text-right">
+                        <!-- <div class="text-right">
+                            <button type="submit" class="blue-button">Apply</button>
+                        </div> -->
+                        <div class="flex-btn">
+                            <a href="#" id="reset-price">Reset all filters</a>
                             <button type="submit" class="blue-button">Apply</button>
                         </div>
                     </form>
@@ -392,12 +396,12 @@
                             <div class="col-md-12"><label>Square feet</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="min_sqft" placeholder="No Min">
+                                    <input type="number" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="max_sqft" placeholder="No Max">
+                                    <input type="number" class="form-control" name="max_sqft" placeholder="No Max" id="max_sqft">
                                 </div>
                             </div>
                         </div>
@@ -443,13 +447,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <input type="number" class="form-control" name="min_year_built"
-                                        placeholder="No Min">
+                                        placeholder="No Min" id="min_year_built">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <input type="number" class="form-control" name="max_year_built"
-                                        placeholder="No Max">
+                                        placeholder="No Max" id="max_year_built">
                                 </div>
                             </div>
                         </div>
