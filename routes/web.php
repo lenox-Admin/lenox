@@ -191,7 +191,8 @@ Route::get('attorneylisting', ['as' => 'attorney-listing', 'uses'=>'AdsControlle
 Route::get('/videographers', 'PagesController@videographers');
 Route::get('videographerlisting', ['as' => 'videographer-listing', 'uses'=>'AdsController@videographerlisting']);
 
-Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
+//Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
+Route::get('/open-houses', 'PagesController@openhouses');
 Route::get('open-house-rhode-island-', ['as' => 'open-house', 'uses'=>'AdsController@openhouselisting']);
 
 Route::get('service/{slug}', ['as' => 'service_ad', 'uses'=>'AdsController@serviceAd']);

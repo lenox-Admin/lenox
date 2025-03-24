@@ -1181,6 +1181,22 @@ p.big-text {
     margin: 25px 0 0;
 }
 
+.innerpage section.open-house-section3 h2 {
+    color: #2A4089;
+    font-weight: 800;
+    margin-bottom: 60px;
+}
+.innerpage section.open-house-section3 p b{
+    font-size: 20px;
+    color: #000;
+}
+
+.innerpage section.open-house-section3 p {
+    color: #666;
+    font-size: 16px;
+    line-height: normal;
+}
+
 @media (max-width: 1200px) {
     .info-with-image-block {
         gap: 30px;
