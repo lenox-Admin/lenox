@@ -41,7 +41,7 @@
             <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
                 <div class="realestate-supersite">
                     <div class="realestate-img">
-                        <a href="{{ url('/search-results?category=residential_sale&sale_type%5B%5D=condo') }}">
+                        <a href="{{ url('/search-results?category=residential_sale&sale_type=condo') }}">
                             <img src="{{ asset('assets/img/condos.png') }}" alt="Condos" class="">
                         </a>
                     </div>
