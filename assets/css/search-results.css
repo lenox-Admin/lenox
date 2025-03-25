@@ -963,7 +963,7 @@ div.absolute {
 
 h3.property-price {
     font-size: 32px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 48px;
     color: #2A4089;
     margin: 0;
@@ -1008,8 +1008,8 @@ h3.property-price {
     font-size: 16px;
     font-weight: 200;
     line-height: 20px;
-    text-align: left;
-    text-transform: uppercase;
+    text-align: right;
+    width: 38%;
 }
 
 .inline-details.sub-details .additional-info:before {
@@ -1019,6 +1019,8 @@ h3.property-price {
 .inline-details.sub-details .additional-info.address-info {
     color: #2A4089;
     max-width: 60%;
+    width: 100%;
+    text-align: left;
 }
 
 .additional-info .info-value {
@@ -1114,7 +1116,7 @@ h3.property-price {
 .property-card-map .slide img {
     border-radius: 8px;
     width: 100%;
-    height: 375px;
+    aspect-ratio: 432 / 288;
     object-fit: cover;
 }
 
