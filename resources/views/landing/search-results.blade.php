@@ -79,7 +79,56 @@
         $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
         $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
         $('#checkbox1').prop('checked', false);
+        let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+        if (selectedCategory === 'residential_rental' || selectedCategory === 'residential_sale') {
+                let queryParams = getQueryParams();
+                if (queryParams.sale_type) {
+                let saleTypes = Array.isArray(queryParams.sale_type) ? queryParams.sale_type : [queryParams.sale_type];
+                $('input[name="type[]"]').each(function () {
+                    if (saleTypes.includes($(this).val())) {
+                        $(this).prop('checked', true);
+                    }
+                });
+            }
+        } else {
+                let newUrl = new URL(window.location.href);
+                let params = newUrl.searchParams;
+                params.delete('sale_type');
+                $('#sale_type').val('');
+                window.history.replaceState(null, '', newUrl.pathname + '?' + params.toString());
+            }
     }
+
+    function getQueryParams() {
+        let params = new URLSearchParams(window.location.search);
+        let queryParams = {};
+        for (let pair of params.entries()) {
+            let key = pair[0];
+            let value = pair[1];
+            if (queryParams[key]) {
+                queryParams[key] = [].concat(queryParams[key], value);
+            } else {
+                queryParams[key] = value;
+            }
+        }
+        return queryParams;
+    }
+
+    $('input[name="type[]"]').on('change', function () {
+        let checkedValues = $('input[name="type[]"]:checked').map(function () {
+            return this.value;
+        }).get();
+
+        let newUrl = new URL(window.location.href);
+        if (checkedValues.length) {
+            newUrl.searchParams.set('sale_type', checkedValues.join(','));
+        } else {
+            newUrl.searchParams.delete('sale_type');
+        }
+
+        // Update URL without reloading
+        window.history.replaceState(null, '', newUrl.toString());
+    });
 
     function updateDropdownTitle() {
         $('.sale-or-rent-dropdown').each(function () {
@@ -144,7 +193,7 @@
             .each(function () {
                 // Uncheck checkboxes, clear other inputs, and remove hidden values
                 if ($(this).is(':checkbox') || $(this).is(':radio')) {
-                    $(this).prop('checked', false);
+                    // $(this).prop('checked', false);
                 } else {
                     $(this).val('');
                 }

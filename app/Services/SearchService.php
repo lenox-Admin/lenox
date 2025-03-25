@@ -112,26 +112,27 @@ class SearchService
                 $ads->where('beds', '>=', $request->beds);
             }
         }
-
         //Check Pets
         if(!empty($request->pets)) {
-            switch ($request->pets) {
-                case 'dogs':
-                    $ads->where('dogs', 'Dogs Allowed');
-                    break;
-                case 'cats':
-                    $ads->where('cats', 'Cats Allowed');
-                    break;
-                case 'both':
-                    $ads->where(function($subQuery){
-                        $subQuery->where('dogs', 'Dogs Allowed')
-                            ->orWhere('cats', 'Cats Allowed');
-                    });
-                    break;
-                case 'no':
-                    $ads->where('dogs', 'Dogs NOT Allowed')
-                        ->Where('cats', 'Cats NOT Allowed');
-                    break;
+            foreach($request->pets as $pet) {
+                    switch ($pet) {
+                        case 'dogs':
+                            $ads->where('dogs', 'Dogs Allowed');
+                            break;
+                        case 'cats':
+                            $ads->where('cats', 'Cats Allowed');
+                            break;
+                        case 'both':
+                            $ads->where(function($subQuery){
+                                $subQuery->where('dogs', 'Dogs Allowed')
+                                    ->orWhere('cats', 'Cats Allowed');
+                            });
+                            break;
+                        case 'no':
+                            $ads->where('dogs', 'Dogs NOT Allowed')
+                                ->Where('cats', 'Cats NOT Allowed');
+                            break;
+                }
             }
         }
         

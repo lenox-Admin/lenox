@@ -387,11 +387,3 @@ function addCommaInNum() {
         }
     });
 }
-
-$(document).on('change', '.cinput.utilities', function () {
-    $('.cinput.utilities').not(this).prop('checked', false);
-});
-
-$(document).on('change', '.cinput.pets-checkbox', function () {
-    $('.cinput.pets-checkbox').not(this).prop('checked', false);
-});
