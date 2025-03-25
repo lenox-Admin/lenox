@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
     <style>
         #detailPageMap {
-            height: 50vh;
+            height: 230px;
         }
         .custom-banner-slider-container .slide .property-type-details img {
             width: auto;
@@ -15,16 +15,28 @@
         }
         #read-more-text {
             display: -webkit-box;
-            -webkit-line-clamp: 6; /* Limit to 6 lines */
+            -webkit-line-clamp: 6;
             -webkit-box-orient: vertical;
             overflow: hidden;
             position: relative;
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
         }
         #readMore {
-            display: block;
-            color: blue;
             cursor: pointer;
             margin-top: 5px;
+            border: 2px solid #2A4089;
+            padding: 5px;
+            border-radius: 8px;
+            color: #021A47;
+            font-weight: 700;
+            font-size: 14px;
+            width: auto;
+            max-width: fit-content;
+            line-height: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
         #read-more-text.expanded {
             -webkit-line-clamp: unset;

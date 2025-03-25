@@ -119,7 +119,7 @@
                                     </div> 
                                 </div>
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                    <div class="inline-details">
+                                    <div class="inline-details listing">
                                         <h3 class="property-price">
                                             @if ($ad->price)
                                                 ${{ number_format($ad->price) }}
