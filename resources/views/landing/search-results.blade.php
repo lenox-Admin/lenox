@@ -75,31 +75,10 @@
     });
 
     function resetValue() {
-        document.getElementById('min_price').value = null;
-        document.getElementById('max_price').value = null;
-        document.querySelectorAll('input[name="beds"]').forEach(radio => {
-            radio.checked = false; // Uncheck all radios
-        });
-        document.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-        document.getElementById('keyword').value = null;
-        document.getElementById("checkbox1").checked = false;
-        document.getElementById('min_sqft').value = null;
-        document.getElementById('max_sqft').value = null;
-        document.getElementById("min_lot_size").value = "";
-        document.getElementById("max_lot_size").value = "";
-        document.getElementById('min_year_built').value = null;
-        document.getElementById('max_year_built').value = null;
-        document.querySelectorAll('input[name="parking[]"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-        document.querySelectorAll('input[name="pets"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-        document.querySelectorAll('input[name="utilities"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
+        $('#min_price, #max_price, #keyword, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built').val('');
+        $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
+        $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
+        $('#checkbox1').prop('checked', false);
     }
 
     function updateDropdownTitle() {
@@ -119,9 +98,12 @@
 
     async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-
+        $('#filter-price-info').hide();
         if (selectedCategory == 'commercial_rental' || selectedCategory == 'commercial_sale') {
             // Hide all property type containers and remove their inputs from the target form
+            if (selectedCategory == 'commercial_rental') {
+                $('#filter-price-info').show();
+            }
             hideAndRemoveValue($('.beds-filter-container'));
         } else {
             // Hide and remove inputs for price and beds when "land_sale" is selected
@@ -210,8 +192,7 @@
     });
 
     document.getElementById('reset-price').addEventListener('click', function(e) {
-        document.getElementById('min_price').value = null;
-        document.getElementById('max_price').value = null;
+        $('#min_price, #max_price').val('');
     });
 
 </script>

@@ -52,6 +52,9 @@
                 <div class="custom-dropdown-menu Price-dropdown">
                     <form action="" class="priceFilter">
                         <h3 class="dropdown-title">Price range</h3>
+                        <label style="display:none" id="filter-price-info">
+                            <span>Users enter price per sq ft as well as monthly total rent.</span>
+                        </label>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -68,9 +71,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- <div class="text-right">
-                            <button type="submit" class="blue-button">Apply</button>
-                        </div> -->
                         <div class="flex-btn">
                             <a href="#" id="reset-price">Reset all filters</a>
                             <button type="submit" class="blue-button">Apply</button>
