@@ -1002,6 +1002,7 @@ h3.property-price {
 
 .inline-details.sub-details {
     align-items: end;
+    margin-top: 5px;
 }
 
 .inline-details.sub-details .additional-info {
@@ -1178,6 +1179,7 @@ h3.property-price {
 
 .slider-bottom>a {
     pointer-events: visible;
+    color: #fff;
 }
 
 .save_as_favorite {
