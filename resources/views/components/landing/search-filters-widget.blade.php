@@ -390,7 +390,7 @@
                         </div>
 
                         <div class="row" id="sqFtFilter">
-                            <div class="col-md-12"><label>Square feet</label></div>
+                            <div class="col-md-12"><label>Square footage</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <input type="number" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft">

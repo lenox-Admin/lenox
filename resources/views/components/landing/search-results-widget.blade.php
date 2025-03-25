@@ -83,7 +83,7 @@
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
                                         </button>
                                         <div class="slider-bottom">
-                                            <a href="#" target="_blank">
+                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
