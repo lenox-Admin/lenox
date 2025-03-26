@@ -168,8 +168,8 @@
                                 </a>
                                 <div class="inline-details sub-details">
                                     <div class="additional-info address-info">
-                                        {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type_text }}<br />
-                                        {{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}                                        
+                                        {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
+                                            optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                                     </div>
                                     <div class="additional-info">
                                         {{ $ad->sale_type_text }}

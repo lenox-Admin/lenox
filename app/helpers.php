@@ -678,3 +678,47 @@ if (!function_exists('getEmbeddedVideoUrl')) {
         return '';
     }
 }
+
+if (!function_exists('abbreviateAddress')) {
+    function abbreviateAddress($address, $type = '')
+    {
+        $states = [
+            'Rhode Island' => 'RI',
+            'Massachusetts' => 'MA',
+            'Connecticut' => 'CT',
+        ];
+
+        $streetTypes = [
+            'Avenue' => 'Ave',
+            'Boulevard' => 'Blvd',
+            'Circle' => 'Cir',
+            'Court' => 'Ct',
+            'Crossing' => 'Xing',
+            'Drive' => 'Dr',
+            'Highway' => 'Hwy',
+            'Parkway' => 'Pkwy',
+            'Lane' => 'Ln',
+            'Place' => 'Pl',
+            'Point' => 'Pt',
+            'Green' => 'Grn',
+            'Road' => 'Rd',
+            'Square' => 'Sq',
+            'Street' => 'St',
+            'Terrace' => 'Terr',
+            'Trail' => 'Tr',
+            'Turnpike' => 'Tnpk',
+        ];
+
+        if (!$type || $type === 'state') {
+            // Replace states
+            $address = str_replace(array_keys($states), array_values($states), $address);
+        }
+
+        if (!$type || $type === 'street') {
+            // Replace street types
+            $address = str_replace(array_keys($streetTypes), array_values($streetTypes), $address);
+        }
+        return $address;
+    }
+}
+
