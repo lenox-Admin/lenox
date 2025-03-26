@@ -111,7 +111,10 @@
                                             @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
-                                                    <div class="open-house">Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }}, {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</div>
+                                                    @php
+                                                        $formattedTime = formateOpenHouseTime($ad->openhouse_time, $ad->openhouse_finish);
+                                                    @endphp
+                                                    <div class="open-house">Open House: {{ date("m/d", strtotime($ad->openhouse_date)) }}, {{ $formattedTime }} </div>
                                                 </div>
                                             @endif
                                         </div>
