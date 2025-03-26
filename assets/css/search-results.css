@@ -1853,6 +1853,28 @@ h3.property-price {
     }
 }
 
+@media only screen and (max-width: 1200px) {
+
+    h3.property-price {
+        font-size: 24px;
+    }
+    .additional-info {
+        font-size: 18px;
+    }
+
+    .property-details .inline-property-details {
+        gap: 20px;
+    }
+
+    .property-details .prop-right-icons {
+        gap: 12px;
+    }
+
+    .property-details .inline-property-details .additional-info {
+        padding: 0 12px;
+    }
+}
+
 @media only screen and (max-width: 1169px) {
     .more-filter {
         left: unset;

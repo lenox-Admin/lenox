@@ -272,5 +272,12 @@ class PagesController extends Controller
     public function openhouses(){
         return view('inner-pages.open-houses');
     }
+
+    public function riLeadFire(){
+        return view('inner-pages.ri-lead-and-fire-law');
+    }
     
+    public function maLeadFire(){
+        return view('inner-pages.ma-lead-and-fire-law');
+    }
 }

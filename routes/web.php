@@ -37,14 +37,16 @@ Route::get('ri-eviction', ['as' => 'ri_eviction', 'uses'=>'HomeController@riEvic
 Route::get('ma-eviction', ['as' => 'ma_eviction', 'uses'=>'HomeController@maEviction']);
 Route::get('ri-free-leases-and-other-documents', ['as' => 'ri_free_leases_and_other_documents', 'uses'=>'HomeController@riDocuments']);
 Route::get('ma-free-leases-and-other-documents', ['as' => 'ma_free_leases_and_other_documents', 'uses'=>'HomeController@maDocuments']);
-Route::get('ri-lead-and-fire-law', ['as' => 'ri_lead_and_fire_law', 'uses'=>'HomeController@riLeadFire']);
-Route::get('ma-lead-and-fire-law', ['as' => 'ma_lead_and_fire_law', 'uses'=>'HomeController@maLeadFire']);
+//Route::get('ri-lead-and-fire-law', ['as' => 'ri_lead_and_fire_law', 'uses'=>'HomeController@riLeadFire']);
+//Route::get('ma-lead-and-fire-law', ['as' => 'ma_lead_and_fire_law', 'uses'=>'HomeController@maLeadFire']);
 Route::get('ri-links-to-local-laws', ['as' => 'ri_links_to_local_laws', 'uses'=>'HomeController@riLocalLaws']);
 Route::get('ma-links-to-local-laws', ['as' => 'ma_links_to_local_laws', 'uses'=>'HomeController@maLocalLaws']);
 Route::get('ri-screening-tools', ['as' => 'ri_screening_tools', 'uses'=>'HomeController@riScreeningTools']);
 Route::get('ma-screening-tools', ['as' => 'ma_screening_tools', 'uses'=>'HomeController@maScreeningTools']);
 Route::get('ri-utility-information', ['as' => 'ri_utility_information', 'uses'=>'HomeController@riUtilities']);
 Route::get('ma-utility-information', ['as' => 'ma_utility_information', 'uses'=>'HomeController@maUtilities']);
+Route::get('/ri-lead-and-fire-law', 'PagesController@riLeadFire');
+Route::get('/ma-lead-and-fire-law', 'PagesController@maLeadFire');
 
 Route::post('set-rating', ['as' => 'set-rating', 'uses'=>'UserController@setRating']);
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses'=>'UserController@aveRating']);
