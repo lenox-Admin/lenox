@@ -1,4 +1,4 @@
-<div class="col-md-6 col-sm-12">
+<div class="col-md-6 col-sm-12 pt-0">
     <div class="user-details">
         <div class="img-container">
             <div class="owner-image">

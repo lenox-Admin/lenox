@@ -1,4 +1,4 @@
-<div class="col-md-6 col-sm-12 prop-detail-boxes">
+<div class="col-md-6 col-sm-12 prop-detail-boxes pt-0">
     @if (!blank($ad->neighborhood))
         <div class="prop-detail-box w-100">{{ $ad->neighborhood }} Neighborhood</div>
     @endif

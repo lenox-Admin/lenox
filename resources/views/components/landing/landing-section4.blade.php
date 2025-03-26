@@ -47,10 +47,10 @@
             <div class="col-md-4 mb30 wow fadeInUp" data-wow-delay=".4s">
                 <div class="entry-card">
                     <a href="{{ url('/landlord-tenant-information') }}" class="entry-thumb">
-                        <img src="{{ asset('assets/img/LandlordTenantInformation.png') }}" alt="Landlord / Tenant Information" class="w-100" />
+                        <img src="{{ asset('assets/img/LandlordRentalInformation.png') }}" alt="Landlord / Rental Information" class="w-100" />
                         <div class="entry-content">
                             <h4 class="entry-title text-capitalize">
-                                Landlord / Tenant Information
+                                Landlord / Rental Information
                             </h4>
                             <p>
                                 Free and open education for both landlords and tenants. We provide resources, guides and tools to help you reach your goals.
