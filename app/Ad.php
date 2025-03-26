@@ -187,24 +187,24 @@ class Ad extends Model
         switch ($this->sale_type) {
             case 'Single-Family':
             case 'Condo':
-                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . " For Sale";
+                return ucwords(str_replace(['_', '-'], [' ', ' '], $this->sale_type)) . "";
                 break;
             case 'Commercial_Rental':
                 return (isset(Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type])
-                    ? Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] : 'Commercial') . " For Rent";
+                    ? Constants::PROPERTY_TYPE['Commercial_Rental'][$this->type] : 'Commercial') . "";
                 break;
             case 'Commercial_Sale':
                 return (isset(Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type])
-                    ? Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] : 'Commercial') . " For Sale";
+                    ? Constants::PROPERTY_TYPE['Commercial_Sale'][$this->comm_type] : 'Commercial') . "";
                 break;
             case 'land_sale':
-                return "Land For Sale";
+                return "Land";
                 break;  
             case 'Rental':
-                return Constants::PROPERTY_TYPE['Rental'][$this->type] . " For Rent";
+                return Constants::PROPERTY_TYPE['Rental'][$this->type] . "";
                 break;        
             case 'Multi-Family':
-                return ($totalUnits[$this->total_units ?? 1]) . "-Family for Sale";
+                return ($totalUnits[$this->total_units ?? 1]) . "-Family";
                 break;
         }
     }
