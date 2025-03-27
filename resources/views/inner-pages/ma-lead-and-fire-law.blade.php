@@ -17,7 +17,7 @@
                                 <a class="btn btn-navy-blue" href="{{ url('/ri-lead-and-fire-law') }}">Rhode Island</a>
                                 <a class="btn btn-blue" href="{{ url('/ma-lead-and-fire-law') }}">Massachusetts</a>
                             </div>
-                            <img class="img-responsive" src="{{ asset('assets/img//ri-background.jpg') }}" alt="ri-image">
+                            <img class="img-responsive" src="{{ asset('assets/img//ma-background.jpg') }}" alt="ri-image">
                         </div>
                     </div>
                     <div class="right state-resource-container">
