@@ -50,7 +50,7 @@
                         <img src="{{ asset('assets/img/LandlordRentalInformation.png') }}" alt="Rental Information" class="w-100" />
                         <div class="entry-content">
                             <h4 class="entry-title text-capitalize">
-                                Landlord / Rental Information
+                                Rental Information
                             </h4>
                             <p>
                                 Free and open education for both landlords and tenants. We provide resources, guides and tools to help you reach your goals.
