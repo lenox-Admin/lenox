@@ -101,11 +101,7 @@
                 </div>
             </div>
 
-            
-
-            @include('components.detail-page.contact-us')
-
-            
+            {{-- @include('components.detail-page.contact-us') --}}
         </div>
     </main>
     @include('components.detail-page.modal')
@@ -167,7 +163,7 @@
         }
     </script>
     <script>
-        $('#replyByEmailForm, #replyByEmailNewForm').submit(function(e) {
+        $('#replyByEmailForm').submit(function(e) {
             e.preventDefault();
             var reply_email_form_data = $(this).serialize();
             
@@ -179,7 +175,6 @@
                     if (data.status == 1) {
                         toastr.success(data.msg, '@lang('app.success')', toastr_options);
                         $('#replyByEmailForm')[0].reset();
-                        $('#replyByEmailNewForm')[0].reset();
                         $('#replyByEmail').modal('hide');
                     } else {
                         toastr.error(data.msg, '@lang('app.error')', toastr_options);
