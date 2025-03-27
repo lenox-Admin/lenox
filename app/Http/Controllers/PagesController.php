@@ -280,4 +280,8 @@ class PagesController extends Controller
     public function maLeadFire(){
         return view('inner-pages.ma-lead-and-fire-law');
     }
+
+    public function agentDetail(){
+        return view('inner-pages.agent-detail');
+    }
 }
