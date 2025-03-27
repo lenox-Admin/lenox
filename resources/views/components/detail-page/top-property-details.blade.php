@@ -36,7 +36,7 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
-                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+                'heat' => $ad->heating_type ? $ad->heating_type . ' Heat' : null,
             ];
         } elseif ($ad->sale_type == 'land_sale') {
             $properties = [
