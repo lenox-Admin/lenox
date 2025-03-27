@@ -75,7 +75,7 @@
                 @include('components.detail-page.research-team')
             </div>
 
-            @if (in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+            @if (in_array($ad->sale_type, ['Condo', 'Multi-Family', 'Single-Family']))
                 @include('components.detail-page.additional-attachments')
                 @include('components.detail-page.property-details')
                 @include('components.detail-page.appliances')
