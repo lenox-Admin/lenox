@@ -1659,7 +1659,7 @@ h3.property-price {
     font-size: 20px;
     line-height: 30px;
     font-weight: 500;
-    color: #2A4089;
+    color: #000000;
 }
 
 .prop-detail-box.w-100 {
@@ -1730,27 +1730,44 @@ h3.property-price {
 .attachments-list a img {
     margin: -5px 8px 0 0;
 }
-
+.research-container{
+    background: #F9F9F9;
+    border-radius: 30px;
+    border: 1px solid #021A47;
+}
 .right-pane {
     padding-top: 0px;
     padding-bottom: 10px;
 }
 
 .right-pane h3 {
-    padding: 0 0 15px;
+    padding: 15px 0;
     margin: 0;
+    background: #032644;
+    text-align: center;
+    color: #ffffff;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 23px;
 }
-
+.prof-services{
+    margin: 0 20px 23px;
+}
 .right-pane .prof-services a {
-    padding: 10px;
+    padding: 7px 10px 7px 60px;
     box-sizing: border-box;
-    background: rgba(128, 128, 128, 0.05);
-    font-size: 20px;
-    line-height: 30px;
+    background: #032644;
+    font-size: 24px;
+    line-height: 36px;
     font-weight: 500;
-    color: #2A4089;
+    color: #ffffff;
     display: flex;
     align-items: center;
+    position: relative;
+    border-radius: 15px;
+}
+.right-pane .prof-services a img{
+    position: absolute;
+    left: -10px;
 }
 
 .contact-form .btn {
@@ -1759,6 +1776,93 @@ h3.property-price {
     line-height: 24px;
 }
 
+.bottom-flex{
+    display: flex;
+    gap: 25px;
+    margin-top: 50px;
+}
+.flex-item {
+    width: 100%;
+}
+.flex-item.mortgage-calculator {
+    width: 100%;
+    flex: 0 0 33%;
+}
+.mortgage-container{
+    background: #F9F9F9;
+    border-radius: 30px;
+    border: 1px solid #021A47;
+    padding: 9px 30px 25px;
+    color: #2A4089;;
+}
+.mortgage-container h3{
+    margin: 0;
+    text-align: center;
+}
+.mortgage-container p{
+    font-size: 12px;
+}
+.mortgage-container .form-group{
+    margin-bottom: 0;
+}
+.mortgage-container .form-group label{
+    font-size: 20px;
+    line-height: 30px;
+    color: #2A4089;
+font-size: 20px;
+font-style: normal;
+font-weight: 500;
+margin-bottom: 0;
+}
+.mortgage-container .radio-inline{
+    padding-left: 15px;
+    font-size: 12px;
+}
+.mortgage-container .radio-inline input[type=radio]{
+    margin-left: -15px;
+    margin-top: 6px;
+}
+.btn-dark-blue{
+    background: #021A47;
+    border: 2px solid #2A4089;
+}
+.property-details .bottom-user-details .agent-section h4{
+    font-size: 32px;
+font-style: normal;
+font-weight: 600;
+line-height: 48px
+}
+.property-details .bottom-user-details .owner-image{
+    height: 243px;
+    width: 243px;
+}
+.property-details .bottom-user-details .owner-company{
+    height: 127px;
+    width: 127px;
+    top: inherit;
+    bottom: -18px;
+}
+.property-details .bottom-user-details .agent-section p{
+    font-size: 20px;
+    line-height: 30px;
+}
+.agent-section .dflex{
+    display: flex
+;
+    justify-content: space-between;
+}
+.agent-section .dflex .right-item{
+    display: flex;
+    flex-direction: column;
+}
+.social-media {
+    margin-top: 16px;
+    text-align: center;
+}
+.more-additional-details{
+    font-size: 10px;
+    color: #2A4089;;
+}
 /* --- Responsive Styles --- */
 @media (max-width: 1024px) {
     .slide {
@@ -1942,6 +2046,9 @@ h3.property-price {
         height: 70vh !important;
         display: block;
         clear: both;
+    }
+    .bottom-flex, .agent-section .dflex{
+flex-direction: column;
     }
 }
 
