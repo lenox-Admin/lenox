@@ -149,8 +149,8 @@ class SearchService
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
-            'min_sqft' => 'square_unit_space',
-            'max_sqft' => 'square_unit_space',
+            'min_sqft' => 'space_available',
+            'max_sqft' => 'space_available',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
@@ -170,11 +170,15 @@ class SearchService
                     switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
+                            $ads->where($dbField, '>=', (int) $value);
+                            break;
                         case 'min_year_built':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
                         case 'max_sqft':
+                            $ads->where($dbField, '<=', (int) $value);
+                            break;
                         case 'max_year_built':
                             $ads->where($dbField, '<=', $value);
                             break;

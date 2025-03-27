@@ -725,6 +725,9 @@ if (!function_exists('abbreviateAddress')) {
 if (!function_exists('formateOpenHouseTime')) {
     function formateOpenHouseTime($start, $end)
     {
+        if (empty($start) || empty($end)) {
+            return '';
+        }
         if (!str_contains($start, ':')) {
             $start .= ':00';
         }

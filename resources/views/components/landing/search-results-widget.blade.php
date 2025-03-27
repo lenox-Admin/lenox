@@ -114,7 +114,7 @@
                                                     @php
                                                         $formattedTime = formateOpenHouseTime($ad->openhouse_time, $ad->openhouse_finish);
                                                     @endphp
-                                                    <div class="open-house">Open House: {{ date("m/d", strtotime($ad->openhouse_date)) }}, {{ $formattedTime }} </div>
+                                                    <div class="open-house">Open House: {{ date("m/d", strtotime($ad->openhouse_date)) }}{{ $formattedTime ? ', ' . $formattedTime : '' }} </div>
                                                 </div>
                                             @endif
                                         </div>
