@@ -84,16 +84,22 @@
             @endif
 
             @include('components.detail-page.neighborhood-video')
-            
-            @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
-                @include('components.detail-page.mortgage-calculator')
-            @endif
-
-            @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
-                <div class="row m-b-50">
-                    @include('components.detail-page.agent-widget')
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="bottom-flex">
+                        <div class="flex-item mortgage-calculator">
+                    @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
+                        @include('components.detail-page.mortgage-calculator')
+                    @endif
+                        </div>
+                        <div class="flex-item">
+                            @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+                                    @include('components.detail-page.agent-widget')
+                            @endif  
+                        </div>
+                    </div>
                 </div>
-            @endif
+            </div>
 
             {{-- @include('components.detail-page.contact-us') --}}
         </div>
