@@ -195,9 +195,11 @@
         <a href="javascript:google.maps.event.trigger(markers[0],'click');">Open Info Window</a>
     </div>
 @else
-    <div class="alert alert-warning">
-        <h2><i class="fa fa-info-circle"></i> @lang('app.search_not_found') </h2>
-    </div>
+    <div class="no-result-found">
+                        <img src="{{ asset('assets/img/search-grey.svg') }}" alt="search">
+                        <h3 class="info-index">No results found.</h3>
+                        <p>We couldn’t find anything matching your search criteria. Please search something else or clear filter.</p>
+                    </div>
 @endif
 
 <script>
