@@ -68,6 +68,9 @@
     $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function () {
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
+        const urlParams = new URLSearchParams(window.location.search);
+        const saleType = urlParams.get('sale_type');
+        $('#sale_type').val(saleType); // Update sale_type input
         resetValue();
         updateDropdownTitle();
         await showHideFiltersOnCategory();
@@ -79,6 +82,7 @@
         $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
         $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
         $('#checkbox1').prop('checked', false);
+        $("#max_lot_size option").removeAttr("disabled");
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
         $("#submitFilter input[type='hidden']").each(function () {
             if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]") {
@@ -89,7 +93,7 @@
                 let queryParams = getQueryParams();
                 if (queryParams.sale_type) {
                 let saleTypes = Array.isArray(queryParams.sale_type) ? queryParams.sale_type : [queryParams.sale_type];
-                $('input[name="type[]"]').each(function () {
+                $('input[name="sale_type[]"]').each(function () {
                     if (saleTypes.includes($(this).val())) {
                         $(this).prop('checked', true);
                     }
@@ -119,8 +123,8 @@
         return queryParams;
     }
 
-    $('input[name="type[]"]').on('change', function () {
-        let checkedValues = $('input[name="type[]"]:checked').map(function () {
+    $('input[name="sale_type[]"]').on('change', function () {
+        let checkedValues = $('input[name="sale_type[]"]:checked').map(function () {
             return this.value;
         }).get();
 
@@ -178,7 +182,7 @@
         }
 
         if (selectedCategory === 'residential_sale') {
-            $('.residentialSaleMoreFilters').removeClass('hide');
+            $('.residentialSaleMoreFilters').removeClass('hide');;
         } else {
             // Hide all property type containers and remove their inputs from the target form
             hideAndRemoveValue($('.residentialSaleMoreFilters'));
@@ -236,7 +240,6 @@
     
     document.getElementById('reset-filters').addEventListener('click', function(e) {
         e.preventDefault(); // Prevent the default link click action
-
         // Get the category value from the hidden input
         var categoryValue = document.getElementById('category').value;
         resetValue();
