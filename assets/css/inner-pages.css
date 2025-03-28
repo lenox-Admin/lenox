@@ -1495,6 +1495,7 @@ p.big-text {
     }
     .tabs-main {
         margin-bottom: 1px;
+        margin-top: 50px;
     }
     .tabs{
         padding: 0;
@@ -1552,6 +1553,9 @@ position: relative;
     }
     .tab-content-wrapper .active {
         display: block;
+    }
+    .tab-content-wrapper .banner-slider-wrapper{
+        margin-top: 0;
     }
     
 
