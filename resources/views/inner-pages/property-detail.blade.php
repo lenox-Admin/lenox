@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
     <style>
         #detailPageMap {
-            height: 50vh;
+            height: 230px;
         }
         .custom-banner-slider-container .slide .property-type-details img {
             width: auto;
@@ -15,16 +15,28 @@
         }
         #read-more-text {
             display: -webkit-box;
-            -webkit-line-clamp: 6; /* Limit to 6 lines */
+            -webkit-line-clamp: 5;
             -webkit-box-orient: vertical;
             overflow: hidden;
             position: relative;
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
         }
         #readMore {
-            display: block;
-            color: blue;
             cursor: pointer;
             margin-top: 5px;
+            border: 2px solid #2A4089;
+            padding: 5px;
+            border-radius: 8px;
+            color: #021A47;
+            font-weight: 700;
+            font-size: 14px;
+            width: auto;
+            max-width: fit-content;
+            line-height: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
         #read-more-text.expanded {
             -webkit-line-clamp: unset;
@@ -63,7 +75,7 @@
                 @include('components.detail-page.research-team')
             </div>
 
-            @if (in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+            @if (in_array($ad->sale_type, ['Condo', 'Multi-Family', 'Single-Family']))
                 @include('components.detail-page.additional-attachments')
                 @include('components.detail-page.property-details')
                 @include('components.detail-page.appliances')
@@ -72,18 +84,24 @@
             @endif
 
             @include('components.detail-page.neighborhood-video')
-            
-            @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
-                @include('components.detail-page.mortgage-calculator')
-            @endif
-
-            @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
-                <div class="row m-b-50">
-                    @include('components.detail-page.agent-widget')
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="bottom-flex">
+                        <div class="flex-item mortgage-calculator">
+                            @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
+                                @include('components.detail-page.mortgage-calculator')
+                            @endif
+                        </div>
+                        <div class="flex-item">
+                            @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
+                                    @include('components.detail-page.agent-widget', ['fullInfo' => true])
+                            @endif  
+                        </div>
+                    </div>
                 </div>
-            @endif
+            </div>
 
-            @include('components.detail-page.contact-us')
+            {{-- @include('components.detail-page.contact-us') --}}
         </div>
     </main>
     @include('components.detail-page.modal')
@@ -95,7 +113,7 @@
 
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
-    {{-- <script src="{{ asset('assets/js/search-listing.js') }}"></script> --}}
+    <script src="{{ asset('assets/js/mortgage-calculator.js') }}"></script>
     <script>
         function initMap() {
             var map = new google.maps.Map(document.getElementById('detailPageMap'), {
@@ -145,7 +163,7 @@
         }
     </script>
     <script>
-        $('#replyByEmailForm, #replyByEmailNewForm').submit(function(e) {
+        $('#replyByEmailForm').submit(function(e) {
             e.preventDefault();
             var reply_email_form_data = $(this).serialize();
             
@@ -157,7 +175,6 @@
                     if (data.status == 1) {
                         toastr.success(data.msg, '@lang('app.success')', toastr_options);
                         $('#replyByEmailForm')[0].reset();
-                        $('#replyByEmailNewForm')[0].reset();
                         $('#replyByEmail').modal('hide');
                     } else {
                         toastr.error(data.msg, '@lang('app.error')', toastr_options);

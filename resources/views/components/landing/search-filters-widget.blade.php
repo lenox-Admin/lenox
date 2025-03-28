@@ -11,11 +11,7 @@
                 <input type="hidden" name="category" id="category" value="{{ @request()->category }}">
                 <input type="hidden" name="page" id="page" value="1">
                 <input type="hidden" name="sortBy" id="sortBy" value="desc">
-                @if (request()->sale_type)
-                    @foreach (request()->sale_type as $item)
-                    <input type="hidden" name="sale_type[]" value="{{ $item }}">
-                    @endforeach
-                @endif
+                <input type="hidden" name="sale_type" id="sale_type" value="{{ @request()->sale_type }}">
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For Sale<span
@@ -52,23 +48,27 @@
                 <div class="custom-dropdown-menu Price-dropdown">
                     <form action="" class="priceFilter">
                         <h3 class="dropdown-title">Price range</h3>
+                        <label style="display:none" id="filter-price-info">
+                            <span>Users enter price per sq ft as well as monthly total rent.</span>
+                        </label>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="min_price">
+                                    <input type="text" class="form-control" data-type='number' name="min_price" id="min_price">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="max_price">
+                                    <input type="text" class="form-control" data-type='number' name="max_price" id="max_price">
                                 </div>
                             </div>
                         </div>
-                        <div class="text-right">
+                        <div class="flex-btn">
+                            <a href="#" id="reset-price">Reset all filters</a>
                             <button type="submit" class="blue-button">Apply</button>
                         </div>
                     </form>
@@ -231,7 +231,7 @@
             @foreach ($propertyTypes as $category => $types)
                 @php
                     $name =
-                        (($category == 'for_sale') ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
+                        (( in_array($category, ['for_sale', 'residential_sale']) ) ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
                 @endphp
                 <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span
@@ -248,7 +248,8 @@
                                 </label>
                                 @foreach ($types as $type)
                                     <input type="checkbox" class="cinput" id="{{ $type['id'] }}"
-                                        name="{{ $name }}[]" value="{{ $type['value'] }}">
+                                        name="{{ $name }}[]" value="{{ $type['value'] }}"
+                                        @if (request()->has('sale_type') && in_array($type['value'], (array) request()->sale_type)) checked @endif >
                                     <label for="{{ $type['id'] }}" class="checkbox-label">
                                         <div class="checkbox-custom"></div>
                                         @if (isset($type['icon']))
@@ -328,7 +329,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets" value="no">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets[]" value="no">
                                         <label for="checkbox7" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>No pets</span>
@@ -339,7 +340,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets" value="dogs">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets[]" value="dogs">
                                         <label for="checkbox8" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Dogs allowed</span>
@@ -350,7 +351,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets" value="cats">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets[]" value="cats">
                                         <label for="checkbox9" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats allowed</span>
@@ -361,7 +362,7 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets" value="both">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets[]" value="both">
                                         <label for="checkbox10" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats and Dogs allowed</span>
@@ -377,7 +378,7 @@
                                 <div class="col-md-4 col-sm-12">
                                     <div class="form-group">
                                         <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput utilities" name="utilities" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <input type="checkbox" class="cinput utilities" name="utilities[]" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
                                             <label for='{{ "utilitiesCheckbox-$loop->index" }}' class="checkbox-label">
                                                 <div class="checkbox-custom"></div>
                                                 <span>{{ $value }}</span>
@@ -389,15 +390,15 @@
                         </div>
 
                         <div class="row" id="sqFtFilter">
-                            <div class="col-md-12"><label>Square feet</label></div>
+                            <div class="col-md-12"><label>Square footage</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="min_sqft" placeholder="No Min">
+                                    <input type="number" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="max_sqft" placeholder="No Max">
+                                    <input type="number" class="form-control" name="max_sqft" placeholder="No Max" id="max_sqft">
                                 </div>
                             </div>
                         </div>
@@ -443,13 +444,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <input type="number" class="form-control" name="min_year_built"
-                                        placeholder="No Min">
+                                        placeholder="No Min" id="min_year_built">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <input type="number" class="form-control" name="max_year_built"
-                                        placeholder="No Max">
+                                        placeholder="No Max" id="max_year_built">
                                 </div>
                             </div>
                         </div>

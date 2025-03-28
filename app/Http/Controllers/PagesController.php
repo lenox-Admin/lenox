@@ -268,5 +268,60 @@ class PagesController extends Controller
     public function tenantInformation(){
         return view('inner-pages.tenant-information');
     }
+
+    public function openhouses(){
+        return view('inner-pages.open-houses');
+    }
+
+    public function riLeadFire(){
+        return view('inner-pages.ri-lead-and-fire-law');
+    }
     
+    public function maLeadFire(){
+        return view('inner-pages.ma-lead-and-fire-law');
+    }
+
+    public function agentDetail(){
+        return view('inner-pages.agent-detail');
+    }
+
+    public function riScreeningTools(){
+        return view('inner-pages.ri-screening-tools');
+    }
+
+    public function maScreeningTools(){
+        return view('inner-pages.ma-screening-tools');
+    }
+
+    public function riEviction(){
+        return view('inner-pages.ri-eviction');
+    }
+
+    public function maEviction(){
+        return view('inner-pages.ma-eviction');
+    }
+    
+    public function riCityTownInfo(){
+        return view('inner-pages.ri-city-and-town-info');
+    }
+
+    public function maCityTownInfo(){
+        return view('inner-pages.ma-city-and-town-info');
+    }
+
+    public function riLocalLaws(){
+        return view('inner-pages.ri-links-to-local-laws');
+    }
+
+    public function maLocalLaws(){
+        return view('inner-pages.ma-links-to-local-laws');
+    }
+
+    public function riUtilities(){
+        return view('inner-pages.ri-utility-information');
+    }
+
+    public function maUtilities(){
+        return view('inner-pages.ma-utility-information');
+    }
 }

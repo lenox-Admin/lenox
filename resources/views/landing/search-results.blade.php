@@ -68,9 +68,75 @@
     $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function () {
         let selectedValue = $(this).val();
         $('#category').val(selectedValue); // Update category input
+        const urlParams = new URLSearchParams(window.location.search);
+        const saleType = urlParams.get('sale_type');
+        $('#sale_type').val(saleType); // Update sale_type input
+        resetValue();
         updateDropdownTitle();
         await showHideFiltersOnCategory();
         applyAndSubmitFilter(); // Apply and submit the filter
+    });
+
+    function resetValue() {
+        $('#min_price, #max_price, #keyword, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built').val('');
+        $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
+        $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
+        $('#checkbox1').prop('checked', false);
+        $("#max_lot_size option").removeAttr("disabled");
+        let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+        $("#submitFilter input[type='hidden']").each(function () {
+            if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]") {
+                $(this).val("");
+            }});
+        
+        if (selectedCategory === 'residential_rental' || selectedCategory === 'residential_sale') {
+                let queryParams = getQueryParams();
+                if (queryParams.sale_type) {
+                let saleTypes = Array.isArray(queryParams.sale_type) ? queryParams.sale_type : [queryParams.sale_type];
+                $('input[name="sale_type[]"]').each(function () {
+                    if (saleTypes.includes($(this).val())) {
+                        $(this).prop('checked', true);
+                    }
+                });
+            }
+        } else {
+                let newUrl = new URL(window.location.href);
+                let params = newUrl.searchParams;
+                params.delete('sale_type');
+                $('#sale_type').val('');
+                window.history.replaceState(null, '', newUrl.pathname + '?' + params.toString());
+            }
+    }
+
+    function getQueryParams() {
+        let params = new URLSearchParams(window.location.search);
+        let queryParams = {};
+        for (let pair of params.entries()) {
+            let key = pair[0];
+            let value = pair[1];
+            if (queryParams[key]) {
+                queryParams[key] = [].concat(queryParams[key], value);
+            } else {
+                queryParams[key] = value;
+            }
+        }
+        return queryParams;
+    }
+
+    $('input[name="sale_type[]"]').on('change', function () {
+        let checkedValues = $('input[name="sale_type[]"]:checked').map(function () {
+            return this.value;
+        }).get();
+
+        let newUrl = new URL(window.location.href);
+        if (checkedValues.length) {
+            newUrl.searchParams.set('sale_type', checkedValues.join(','));
+        } else {
+            newUrl.searchParams.delete('sale_type');
+        }
+
+        // Update URL without reloading
+        window.history.replaceState(null, '', newUrl.toString());
     });
 
     function updateDropdownTitle() {
@@ -90,9 +156,12 @@
 
     async function showHideFiltersOnCategory() {
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-
+        $('#filter-price-info').hide();
         if (selectedCategory == 'commercial_rental' || selectedCategory == 'commercial_sale') {
             // Hide all property type containers and remove their inputs from the target form
+            if (selectedCategory == 'commercial_rental') {
+                $('#filter-price-info').show();
+            }
             hideAndRemoveValue($('.beds-filter-container'));
         } else {
             // Hide and remove inputs for price and beds when "land_sale" is selected
@@ -113,7 +182,7 @@
         }
 
         if (selectedCategory === 'residential_sale') {
-            $('.residentialSaleMoreFilters').removeClass('hide');
+            $('.residentialSaleMoreFilters').removeClass('hide');;
         } else {
             // Hide all property type containers and remove their inputs from the target form
             hideAndRemoveValue($('.residentialSaleMoreFilters'));
@@ -133,7 +202,7 @@
             .each(function () {
                 // Uncheck checkboxes, clear other inputs, and remove hidden values
                 if ($(this).is(':checkbox') || $(this).is(':radio')) {
-                    $(this).prop('checked', false);
+                    // $(this).prop('checked', false);
                 } else {
                     $(this).val('');
                 }
@@ -171,13 +240,16 @@
     
     document.getElementById('reset-filters').addEventListener('click', function(e) {
         e.preventDefault(); // Prevent the default link click action
-
         // Get the category value from the hidden input
         var categoryValue = document.getElementById('category').value;
-
+        resetValue();
         // Redirect to the URL with the category as a GET parameter
-        var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
-        window.location.href = url; // Redirect to the new URL
+        // var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
+        // window.location.href = url; // Redirect to the new URL
+    });
+
+    document.getElementById('reset-price').addEventListener('click', function(e) {
+        $('#min_price, #max_price').val('');
     });
 
 </script>

@@ -31,20 +31,32 @@ Route::get('/landlord-all-you-need-to-know', 'PagesController@landlordAll');
 
 //Route::get('tenant-all-you-need-to-know', ['as' => 'tenant_all_you_need_to_know', 'uses'=>'HomeController@tenantAll']);
 Route::get('/tenant-all-you-need-to-know', 'PagesController@tenantAll');
-Route::get('ri-city-and-town-info', ['as' => 'ri_city_and_town_info', 'uses'=>'HomeController@riCityTownInfo']);
-Route::get('ma-city-and-town-info', ['as' => 'ma_city_and_town_info', 'uses'=>'HomeController@maCityTownInfo']);
-Route::get('ri-eviction', ['as' => 'ri_eviction', 'uses'=>'HomeController@riEviction']);
-Route::get('ma-eviction', ['as' => 'ma_eviction', 'uses'=>'HomeController@maEviction']);
+// Route::get('ri-city-and-town-info', ['as' => 'ri_city_and_town_info', 'uses'=>'HomeController@riCityTownInfo']);
+// Route::get('ma-city-and-town-info', ['as' => 'ma_city_and_town_info', 'uses'=>'HomeController@maCityTownInfo']);
+// Route::get('ri-eviction', ['as' => 'ri_eviction', 'uses'=>'HomeController@riEviction']);
+// Route::get('ma-eviction', ['as' => 'ma_eviction', 'uses'=>'HomeController@maEviction']);
 Route::get('ri-free-leases-and-other-documents', ['as' => 'ri_free_leases_and_other_documents', 'uses'=>'HomeController@riDocuments']);
 Route::get('ma-free-leases-and-other-documents', ['as' => 'ma_free_leases_and_other_documents', 'uses'=>'HomeController@maDocuments']);
-Route::get('ri-lead-and-fire-law', ['as' => 'ri_lead_and_fire_law', 'uses'=>'HomeController@riLeadFire']);
-Route::get('ma-lead-and-fire-law', ['as' => 'ma_lead_and_fire_law', 'uses'=>'HomeController@maLeadFire']);
-Route::get('ri-links-to-local-laws', ['as' => 'ri_links_to_local_laws', 'uses'=>'HomeController@riLocalLaws']);
-Route::get('ma-links-to-local-laws', ['as' => 'ma_links_to_local_laws', 'uses'=>'HomeController@maLocalLaws']);
-Route::get('ri-screening-tools', ['as' => 'ri_screening_tools', 'uses'=>'HomeController@riScreeningTools']);
-Route::get('ma-screening-tools', ['as' => 'ma_screening_tools', 'uses'=>'HomeController@maScreeningTools']);
-Route::get('ri-utility-information', ['as' => 'ri_utility_information', 'uses'=>'HomeController@riUtilities']);
-Route::get('ma-utility-information', ['as' => 'ma_utility_information', 'uses'=>'HomeController@maUtilities']);
+//Route::get('ri-lead-and-fire-law', ['as' => 'ri_lead_and_fire_law', 'uses'=>'HomeController@riLeadFire']);
+//Route::get('ma-lead-and-fire-law', ['as' => 'ma_lead_and_fire_law', 'uses'=>'HomeController@maLeadFire']);
+// Route::get('ri-links-to-local-laws', ['as' => 'ri_links_to_local_laws', 'uses'=>'HomeController@riLocalLaws']);
+// Route::get('ma-links-to-local-laws', ['as' => 'ma_links_to_local_laws', 'uses'=>'HomeController@maLocalLaws']);
+// Route::get('ri-screening-tools', ['as' => 'ri_screening_tools', 'uses'=>'HomeController@riScreeningTools']);
+// Route::get('ma-screening-tools', ['as' => 'ma_screening_tools', 'uses'=>'HomeController@maScreeningTools']);
+// Route::get('ri-utility-information', ['as' => 'ri_utility_information', 'uses'=>'HomeController@riUtilities']);
+// Route::get('ma-utility-information', ['as' => 'ma_utility_information', 'uses'=>'HomeController@maUtilities']);
+Route::get('/ri-lead-and-fire-law', 'PagesController@riLeadFire');
+Route::get('/ma-lead-and-fire-law', 'PagesController@maLeadFire');
+Route::get('/ri-screening-tools', 'PagesController@riScreeningTools');
+Route::get('/ma-screening-tools', 'PagesController@maScreeningTools');
+Route::get('/ri-eviction', 'PagesController@riEviction');
+Route::get('/ma-eviction', 'PagesController@maEviction');
+Route::get('/ri-city-and-town-info', 'PagesController@riCityTownInfo');
+Route::get('/ma-city-and-town-info', 'PagesController@maCityTownInfo');
+Route::get('/ri-links-to-local-laws', 'PagesController@riLocalLaws');
+Route::get('/ma-links-to-local-laws', 'PagesController@maLocalLaws');
+Route::get('/ri-utility-information', 'PagesController@riUtilities');
+Route::get('/ma-utility-information', 'PagesController@maUtilities');
 
 Route::post('set-rating', ['as' => 'set-rating', 'uses'=>'UserController@setRating']);
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses'=>'UserController@aveRating']);
@@ -191,7 +203,8 @@ Route::get('attorneylisting', ['as' => 'attorney-listing', 'uses'=>'AdsControlle
 Route::get('/videographers', 'PagesController@videographers');
 Route::get('videographerlisting', ['as' => 'videographer-listing', 'uses'=>'AdsController@videographerlisting']);
 
-Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
+//Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
+Route::get('/open-houses', 'PagesController@openhouses');
 Route::get('open-house-rhode-island-', ['as' => 'open-house', 'uses'=>'AdsController@openhouselisting']);
 
 Route::get('service/{slug}', ['as' => 'service_ad', 'uses'=>'AdsController@serviceAd']);
@@ -638,3 +651,4 @@ Route::get('home-improvement/siding-companies', ['as' => 'siding', 'uses'=>'Page
 Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses'=>'PagesController@tile']);
 Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'PagesController@window']);
 Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);
+Route::get('/agent-detail', 'PagesController@agentDetail');

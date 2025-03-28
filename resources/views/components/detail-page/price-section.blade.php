@@ -13,8 +13,8 @@
                     </h3>
                 @endif
                 <p class="additional-info address-info">
-                    {{ $ad->street_num }}{{ $ad->street_num2 ? ' - ' . $ad->street_num2 : '' }} {{ $ad->street_name }} {{ $ad->street_type }}, 
-                    {{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}
+                    {{ abbreviateAddress($ad->street_num .' '. ($ad->street_num2 ? ' - ' . $ad->street_num2 : '') . ' ' . $ad->street_name . ' ' . $ad->street_type . "\n" .
+                        optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                 </p>
             </div>
             

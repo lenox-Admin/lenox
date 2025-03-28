@@ -962,12 +962,12 @@ div.absolute {
 }
 
 h3.property-price {
-    font-size: 32px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
     line-height: 48px;
     color: #2A4089;
     margin: 0;
-    padding-left: 15px;
+    padding-left: 10px;
 }
 
 .family-capicity {
@@ -997,19 +997,20 @@ h3.property-price {
     font-weight: 400;
     line-height: 20px;
     text-align: center;
-    padding: 0 15px;
+    padding: 0 10px;
 }
 
 .inline-details.sub-details {
     align-items: end;
+    margin-top: 5px;
 }
 
 .inline-details.sub-details .additional-info {
     font-size: 16px;
     font-weight: 200;
     line-height: 20px;
-    text-align: left;
-    text-transform: uppercase;
+    text-align: right;
+    width: 38%;
 }
 
 .inline-details.sub-details .additional-info:before {
@@ -1019,6 +1020,8 @@ h3.property-price {
 .inline-details.sub-details .additional-info.address-info {
     color: #2A4089;
     max-width: 60%;
+    width: 100%;
+    text-align: left;
 }
 
 .additional-info .info-value {
@@ -1114,7 +1117,7 @@ h3.property-price {
 .property-card-map .slide img {
     border-radius: 8px;
     width: 100%;
-    height: 375px;
+    aspect-ratio: 432 / 288;
     object-fit: cover;
 }
 
@@ -1176,6 +1179,7 @@ h3.property-price {
 
 .slider-bottom>a {
     pointer-events: visible;
+    color: #fff;
 }
 
 .save_as_favorite {
@@ -1247,6 +1251,12 @@ h3.property-price {
     text-align: right;
 }
 
+.slider-bottom .property-type-details img {
+    position: relative;
+    bottom: -15px;
+    z-index: 1;
+}
+
 .open-house {
     border-radius: 4px;
     border: 1px solid #D9D9D9;
@@ -1259,6 +1269,8 @@ h3.property-price {
     text-transform: uppercase;
     color: #ffffff;
     padding: 1px 10px 0;
+    position: relative;
+    z-index: 2;
 }
 
 .dot {
@@ -1313,7 +1325,7 @@ h3.property-price {
 /* property detail slider */
 .custom-banner-slider-container {
     position: relative;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
 }
 
 /* --- Banner Slider --- */
@@ -1495,11 +1507,28 @@ h3.property-price {
     padding-left: 0;
 }
 
-.property-details .inline-property-details h3.property-price,
+/* .property-details .inline-property-details h3.property-price,
 .property-details .inline-property-details .additional-info .info-value {
     font-size: 24px;
     line-height: 36px;
     font-weight: 800;
+}*/
+
+.property-details .inline-property-details h3.property-price {
+    font-size: 24px;
+    line-height: 48px;
+    font-weight: 800;
+    margin-top: -5px;
+}
+
+.property-details .inline-property-details .additional-info .info-value {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.property-details .inline-property-details .additional-info p {
+    font-size: 20px;
+    font-weight: 400;
 }
 
 .property-details .inline-property-details .property-info-left .additional-info {
@@ -1630,7 +1659,7 @@ h3.property-price {
     font-size: 20px;
     line-height: 30px;
     font-weight: 500;
-    color: #2A4089;
+    color: #000000;
 }
 
 .prop-detail-box.w-100 {
@@ -1701,27 +1730,44 @@ h3.property-price {
 .attachments-list a img {
     margin: -5px 8px 0 0;
 }
-
+.research-container{
+    background: #F9F9F9;
+    border-radius: 30px;
+    border: 1px solid #021A47;
+}
 .right-pane {
     padding-top: 0px;
     padding-bottom: 10px;
 }
 
 .right-pane h3 {
-    padding: 0 0 15px;
+    padding: 15px 0;
     margin: 0;
+    background: #032644;
+    text-align: center;
+    color: #ffffff;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 23px;
 }
-
+.prof-services{
+    margin: 0 20px 23px;
+}
 .right-pane .prof-services a {
-    padding: 10px;
+    padding: 7px 10px 7px 60px;
     box-sizing: border-box;
-    background: rgba(128, 128, 128, 0.05);
-    font-size: 20px;
-    line-height: 30px;
+    background: #032644;
+    font-size: 24px;
+    line-height: 36px;
     font-weight: 500;
-    color: #2A4089;
+    color: #ffffff;
     display: flex;
     align-items: center;
+    position: relative;
+    border-radius: 15px;
+}
+.right-pane .prof-services a img{
+    position: absolute;
+    left: -10px;
 }
 
 .contact-form .btn {
@@ -1730,6 +1776,93 @@ h3.property-price {
     line-height: 24px;
 }
 
+.bottom-flex{
+    display: flex;
+    gap: 25px;
+    margin-top: 50px;
+}
+.flex-item {
+    width: 100%;
+}
+.flex-item.mortgage-calculator {
+    width: 100%;
+    flex: 0 0 33%;
+}
+.mortgage-container{
+    background: #F9F9F9;
+    border-radius: 30px;
+    border: 1px solid #021A47;
+    padding: 9px 30px 25px;
+    color: #2A4089;;
+}
+.mortgage-container h3{
+    margin: 0;
+    text-align: center;
+}
+.mortgage-container p{
+    font-size: 12px;
+}
+.mortgage-container .form-group{
+    margin-bottom: 0;
+}
+.mortgage-container .form-group label{
+    font-size: 20px;
+    line-height: 30px;
+    color: #2A4089;
+font-size: 20px;
+font-style: normal;
+font-weight: 500;
+margin-bottom: 0;
+}
+.mortgage-container .radio-inline{
+    padding-left: 15px;
+    font-size: 12px;
+}
+.mortgage-container .radio-inline input[type=radio]{
+    margin-left: -15px;
+    margin-top: 6px;
+}
+.btn-dark-blue{
+    background: #021A47;
+    border: 2px solid #2A4089;
+}
+.property-details .bottom-user-details .agent-section h4{
+    font-size: 32px;
+font-style: normal;
+font-weight: 600;
+line-height: 48px
+}
+.property-details .bottom-user-details .owner-image{
+    height: 243px;
+    width: 243px;
+}
+.property-details .bottom-user-details .owner-company{
+    height: 127px;
+    width: 127px;
+    top: inherit;
+    bottom: -18px;
+}
+.property-details .bottom-user-details .agent-section p{
+    font-size: 20px;
+    line-height: 30px;
+}
+.agent-section .dflex{
+    display: flex
+;
+    justify-content: space-between;
+}
+.agent-section .dflex .right-item{
+    display: flex;
+    flex-direction: column;
+}
+.social-media {
+    margin-top: 16px;
+    text-align: center;
+}
+.more-additional-details{
+    font-size: 10px;
+    color: #2A4089;;
+}
 /* --- Responsive Styles --- */
 @media (max-width: 1024px) {
     .slide {
@@ -1824,6 +1957,28 @@ h3.property-price {
     }
 }
 
+@media only screen and (max-width: 1200px) {
+
+    h3.property-price {
+        font-size: 22px;
+    }
+    .additional-info {
+        font-size: 18px;
+    }
+
+    .property-details .inline-property-details {
+        gap: 20px;
+    }
+
+    .property-details .prop-right-icons {
+        gap: 12px;
+    }
+
+    .property-details .inline-property-details .additional-info {
+        padding: 0 12px;
+    }
+}
+
 @media only screen and (max-width: 1169px) {
     .more-filter {
         left: unset;
@@ -1892,8 +2047,33 @@ h3.property-price {
         display: block;
         clear: both;
     }
+    .bottom-flex, .agent-section .dflex{
+flex-direction: column;
+    }
 }
-
+.no-result-found{
+    margin: 100px auto;
+    text-align: center;
+    max-width: 500px;
+}
+.no-result-found img{
+    margin-bottom: 20px;
+}
+.no-result-found h3{
+    font-size: 20px;
+font-style: normal;
+font-weight: 600;
+line-height: 30px;
+margin: 0;
+margin-bottom: 8px;
+}
+.no-result-found p{
+    font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: 24px;
+color:#666666;
+}
 @media only screen and (max-width: 600px) {
     .dropdown-wrapper {
         flex-direction: column-reverse;

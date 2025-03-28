@@ -1181,6 +1181,394 @@ p.big-text {
     margin: 25px 0 0;
 }
 
+.innerpage section.open-house-section3 h2 {
+    color: #2A4089;
+    font-weight: 800;
+    margin-bottom: 60px;
+}
+.innerpage section.open-house-section3 p b{
+    font-size: 20px;
+    color: #000;
+}
+
+.innerpage section.open-house-section3 p {
+    color: #666;
+    font-size: 16px;
+    line-height: normal;
+}
+
+/* Romit css */
+
+.flex-container{
+    display: flex;
+}
+.flex-container.equal-width > div{
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+.gap-100{
+    gap: 100px;
+}
+.rhode-island-main  h1 span{
+    font-size: 76px;
+}
+.state-resource-container h3{
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 50px;
+    margin-top: 0;
+}
+.state-resource-container .btn{
+    padding: 9px 16px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    color: #ffffff;
+    border-radius: 8px;
+    margin-right: 10px;
+    margin-bottom: 30px;
+}
+.state-resource-container .btn:last-of-type{
+    margin-right: 0;
+}
+
+.state-resource-container .btn-navy-blue{
+    background: #021A47;
+    border: 2px solid #0DB3C5;
+}
+
+.state-resource-container .btn-blue{
+    background: #0DB3C5;
+    border: 2px solid #2A4089;
+}
+
+.state-resource-container .btn-navy-blue-outline{
+    border: 2px solid #2A4089;
+    color: #2A4089;
+}
+.inter-link {
+    margin-bottom: 50px;
+}
+.inter-link a{ 
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: #666;
+    padding: 20px 0;
+    display: inline-block;
+    border-bottom: 2px solid #666666;
+    margin-right: 30px;
+}
+.inter-link a:last-of-type{
+    margin-right: 0;
+}
+.inter-link a.active{
+    color: #2A4089;
+    border-color: rgba(42, 64, 137, 1);
+}
+
+/*Agent detail page css starts*/
+.w-100{
+    width: 100% !important;
+}
+.agent-details{
+    margin-bottom: 70px;
+    }
+                .img-container {
+        position: relative;
+        display: inline-block;
+    }
+    .agent-details .owner-image {
+        width: 254px;
+        height: 254px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        position: relative;
+    }
+    
+    .agent-details .owner-company {
+        position: absolute;
+        width: 148px;
+        height: 148px;
+        overflow: hidden;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        bottom: -20px;
+        right: 0;
+    }
+    .agent-details .owner-image img, .agent-details .owner-company img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+    .agent-details .agent-section h4{
+        font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 48px;
+    color: #2A4089;
+    }
+    .agent-details .agent-section p{
+        color: #2A4089;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 36px;
+    }
+    .prop-detail-boxes {
+        display: flex
+    ;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .prop-detail-box {
+        padding: 5px 10px;
+        box-sizing: border-box;
+        background: rgba(128, 128, 128, 0.05);
+        font-size: 32px;
+        line-height: 48px;
+        font-weight: 500;
+        color: #2A4089;
+    }
+    .agent-details {
+        display: flex
+    ;
+    }
+    .agent-details .img-container{
+        margin-top: -100px;
+    }
+    .agent-section-container {
+        display: flex
+    ;
+        align-items: flex-start;
+        margin-left: 30px;
+    }
+    .professional-bottom-section .agent-details + p{
+        color: #000;
+    
+    text-align: justify;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 38.4px
+    }
+    #readMore {
+        cursor: pointer;
+        margin-top: 5px;
+        border: 2px solid #2A4089;
+        padding: 5px;
+        border-radius: 8px;
+        color: #021A47;
+        font-weight: 700;
+        font-size: 14px;
+        width: auto;
+        max-width: fit-content;
+        line-height: 14px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    .professional-tab-section {
+        margin-bottom: 30px;
+    }
+    .firm-details{
+        border: 5px solid #021A47;
+        padding: 30px;
+    }
+    .firm-top {
+        display: flex
+    ;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .firm-logo{
+        width: 164px;
+        height: 164px;
+    }
+    .firm-logo img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .firm-rating{
+        color: #021A47;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 30px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    }
+    .firm-address p{
+        color: #000;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+    }
+    .firm-address p a{
+        color: #000000;
+    }
+    .firm-address p a:hover{
+        color: #23527c;
+    }
+    .firm-social-media{
+        margin-top: 15px;
+    }
+    .firm-social-media a{
+        margin-right: 8px;
+    }
+    .firm-social-media img{
+        width: 64px;
+        height: auto;
+    }
+    .agent-specialties {
+        border: 5px solid #021A47;
+        padding: 30px;
+    }
+    .specialties-top {
+        display: flex
+    ;
+    }
+    .specility-primary-details{
+        width: 100%;
+    }
+    .speciality-basic-details .list-container{
+        display: flex
+    ;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .speciality-basic-details {
+        display: flex
+    ;
+    }
+    .speciality-basic-details .speciality-title{
+        flex: 0 0 170px;
+    }
+    .speciality-basic-details .list-container .list-item {
+        background: #F9F9F9;
+        width: calc(50% - 8px);
+        padding: 10px;
+        color: #2A4089;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 30px;
+    }
+    .specialties-top .agent-image{
+        flex: 0 0 170px;
+        height: 170px;
+        border-radius: 50%;
+    }
+    .specialties-top .agent-image img{
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+    .education{
+        margin: 40px 0;
+    }
+    .speciality-title{
+        color: #000;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+    margin: 0;
+    }
+    .education p{
+        color: #2A4089;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    }
+    .speciality-bottom{
+        margin-top: 25px;
+    }
+    .tabs-main {
+        margin-bottom: 1px;
+    }
+    .tabs{
+        padding: 0;
+        margin: 0;
+    }
+    .tabs li{
+        text-decoration: none;
+    background: #031a47;
+    display: inline-block;
+    border-radius: 0.5em 0.5em 0 0;
+    color: #ffffff;
+    margin: 0 2px;
+    position: relative;
+    }
+    .tabs li a{
+        color: #ffffff;
+        font-size: 20px;
+font-style: normal;
+display: inline-block;
+padding: 10px 15px;
+font-weight: 500;
+position: relative;
+    }
+    .tabs li.opened a::before{
+        content: '';
+    width: 85%;
+    height: 3px;
+    background: rgba(13, 179, 197, 1);
+    position: absolute;
+    bottom: 0;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    border-radius: 2px;
+    }
+    .tabs li::after, .tabs li:before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        height: 12px;
+        width: 12px;
+        z-index: 1;
+    }
+    .tabs li:before {
+        right: 100%;
+        background-image: radial-gradient(circle at top left, transparent, transparent 12px, #031a47 12px, #031a47 50px);
+    }
+    .tabs li::after {
+        left: 100%;
+        background-image: radial-gradient(circle at top right, transparent, transparent 12px, #031a47 12px, #031a47 50px);
+    }
+     
+    .tab-content-wrapper > div {
+        display: none;
+    }
+    .tab-content-wrapper .active {
+        display: block;
+    }
+    
+
+@media (max-width: 1200px) {
+    .rhode-island-main h1 span{
+        font-size: 62px;
+    }
+    .flex-container{
+        flex-direction: column;
+    }
+}
+@media (max-width: 767px) {
+    .rhode-island-main h1 span{
+        font-size: 52px;
+    }
+}
+
 @media (max-width: 1200px) {
     .info-with-image-block {
         gap: 30px;

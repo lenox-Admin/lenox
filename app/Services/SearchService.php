@@ -112,26 +112,27 @@ class SearchService
                 $ads->where('beds', '>=', $request->beds);
             }
         }
-
         //Check Pets
         if(!empty($request->pets)) {
-            switch ($request->pets) {
-                case 'dogs':
-                    $ads->where('dogs', 'Dogs Allowed');
-                    break;
-                case 'cats':
-                    $ads->where('cats', 'Cats Allowed');
-                    break;
-                case 'both':
-                    $ads->where(function($subQuery){
-                        $subQuery->where('dogs', 'Dogs Allowed')
-                            ->orWhere('cats', 'Cats Allowed');
-                    });
-                    break;
-                case 'no':
-                    $ads->where('dogs', 'Dogs NOT Allowed')
-                        ->Where('cats', 'Cats NOT Allowed');
-                    break;
+            foreach($request->pets as $pet) {
+                    switch ($pet) {
+                        case 'dogs':
+                            $ads->where('dogs', 'Dogs Allowed');
+                            break;
+                        case 'cats':
+                            $ads->where('cats', 'Cats Allowed');
+                            break;
+                        case 'both':
+                            $ads->where(function($subQuery){
+                                $subQuery->where('dogs', 'Dogs Allowed')
+                                    ->orWhere('cats', 'Cats Allowed');
+                            });
+                            break;
+                        case 'no':
+                            $ads->where('dogs', 'Dogs NOT Allowed')
+                                ->Where('cats', 'Cats NOT Allowed');
+                            break;
+                }
             }
         }
         
@@ -148,8 +149,8 @@ class SearchService
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
-            'min_sqft' => 'square_unit_space',
-            'max_sqft' => 'square_unit_space',
+            'min_sqft' => 'space_available',
+            'max_sqft' => 'space_available',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
@@ -169,11 +170,15 @@ class SearchService
                     switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
+                            $ads->where($dbField, '>=', (int) $value);
+                            break;
                         case 'min_year_built':
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
                         case 'max_sqft':
+                            $ads->where($dbField, '<=', (int) $value);
+                            break;
                         case 'max_year_built':
                             $ads->where($dbField, '<=', $value);
                             break;

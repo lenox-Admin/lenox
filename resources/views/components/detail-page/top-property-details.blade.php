@@ -1,4 +1,4 @@
-<div class="col-md-6 col-sm-12 prop-detail-boxes">
+<div class="col-md-6 col-sm-12 prop-detail-boxes pt-0">
     @if (!blank($ad->neighborhood))
         <div class="prop-detail-box w-100">{{ $ad->neighborhood }} Neighborhood</div>
     @endif
@@ -10,12 +10,13 @@
         if ($ad->sale_type == 'Single-Family') {
             $properties = [
                 'year_built' => 'Built ' . $ad->year_built,
+                'sale_type_text' => 'Single Family For Sale',
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
-                // 'sale_type_text' => $ad->sale_type_text,
-                'sale_type_text' => 'Single Family',
-                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
+                // 'sale_type_text' => $ad->sale_type_text,
+                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
+                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
             ];
         } elseif ($ad->sale_type == 'Rental') {
             $properties = [
@@ -33,9 +34,10 @@
                 'year_built' => 'Built ' . $ad->year_built,
                 'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
+                'townhouse' => 'Townhouse',
                 'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
-                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+                'heat' => $ad->heating_type ? $ad->heating_type . ' Heat' : null,
             ];
         } elseif ($ad->sale_type == 'land_sale') {
             $properties = [

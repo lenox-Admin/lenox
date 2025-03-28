@@ -678,3 +678,84 @@ if (!function_exists('getEmbeddedVideoUrl')) {
         return '';
     }
 }
+
+if (!function_exists('abbreviateAddress')) {
+    function abbreviateAddress($address, $type = '')
+    {
+        $states = [
+            'Rhode Island' => 'RI',
+            'Massachusetts' => 'MA',
+            'Connecticut' => 'CT',
+        ];
+
+        $streetTypes = [
+            'Avenue' => 'Ave',
+            'Boulevard' => 'Blvd',
+            'Circle' => 'Cir',
+            'Court' => 'Ct',
+            'Crossing' => 'Xing',
+            'Drive' => 'Dr',
+            'Highway' => 'Hwy',
+            'Parkway' => 'Pkwy',
+            'Lane' => 'Ln',
+            'Place' => 'Pl',
+            'Point' => 'Pt',
+            'Green' => 'Grn',
+            'Road' => 'Rd',
+            'Square' => 'Sq',
+            'Street' => 'St',
+            'Terrace' => 'Terr',
+            'Trail' => 'Tr',
+            'Turnpike' => 'Tnpk',
+        ];
+
+        if (!$type || $type === 'state') {
+            // Replace states
+            $address = str_replace(array_keys($states), array_values($states), $address);
+        }
+
+        if (!$type || $type === 'street') {
+            // Replace street types
+            $address = str_replace(array_keys($streetTypes), array_values($streetTypes), $address);
+        }
+        return $address;
+    }
+}
+
+if (!function_exists('formateOpenHouseTime')) {
+    function formateOpenHouseTime($start, $end)
+    {
+        if (empty($start) || empty($end)) {
+            return '';
+        }
+        if (!str_contains($start, ':')) {
+            $start .= ':00';
+        }
+        if (!str_contains($end, ':')) {
+            $end .= ':00';
+        }
+
+        if (!preg_match('/^\d{1,2}:\d{2}$/', $start) || !preg_match('/^\d{1,2}:\d{2}$/', $end)) {
+            return 'Invalid time format';
+        }
+
+        $startTime = DateTime::createFromFormat('H:i', $start);
+        $endTime = DateTime::createFromFormat('H:i', $end);
+
+        if (!$startTime || !$endTime) {
+            return 'Invalid time';
+        }
+
+        $startFormatted = $startTime->format($startTime->format('i') == '00' ? 'g' : 'g:i');
+        $endFormatted = $endTime->format($endTime->format('i') == '00' ? 'g' : 'g:i');
+
+        $startPeriod = $startTime->format('a');
+        $endPeriod = $endTime->format('a');
+
+        if ($startPeriod === $endPeriod) {
+            return "{$startFormatted}-{$endFormatted} " . strtoupper($endPeriod);
+        } else {
+            return "{$startFormatted} " . strtoupper($startPeriod) . " - {$endFormatted} " . strtoupper($endPeriod);
+        }
+    }
+}

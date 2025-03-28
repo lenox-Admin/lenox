@@ -83,7 +83,7 @@
                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
                                         </button>
                                         <div class="slider-bottom">
-                                            <a href="#" target="_blank">
+                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
@@ -111,7 +111,10 @@
                                             @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                                                 <div class="property-type-details">
                                                     <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
-                                                    <div class="open-house">Open House: {{ date("F jS, Y", strtotime($ad->openhouse_date)) }}, {{ formatTimeString($ad->openhouse_time) }} - {{ formatTimeString($ad->openhouse_finish) }}</div>
+                                                    @php
+                                                        $formattedTime = formateOpenHouseTime($ad->openhouse_time, $ad->openhouse_finish);
+                                                    @endphp
+                                                    <div class="open-house">Open House: {{ date("m/d", strtotime($ad->openhouse_date)) }}{{ $formattedTime ? ', ' . $formattedTime : '' }} </div>
                                                 </div>
                                             @endif
                                         </div>
@@ -119,7 +122,7 @@
                                     </div> 
                                 </div>
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                    <div class="inline-details">
+                                    <div class="inline-details listing">
                                         <h3 class="property-price">
                                             @if ($ad->price)
                                                 ${{ number_format($ad->price) }}
@@ -168,8 +171,8 @@
                                 </a>
                                 <div class="inline-details sub-details">
                                     <div class="additional-info address-info">
-                                        {{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type_text }}<br />
-                                        {{ optional($ad->city)->city_name }}, {{ optional($ad->state)->state_name }} {{ $ad->zipcode }}                                        
+                                        {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
+                                            optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                                     </div>
                                     <div class="additional-info">
                                         {{ $ad->sale_type_text }}
@@ -192,9 +195,11 @@
         <a href="javascript:google.maps.event.trigger(markers[0],'click');">Open Info Window</a>
     </div>
 @else
-    <div class="alert alert-warning">
-        <h2><i class="fa fa-info-circle"></i> @lang('app.search_not_found') </h2>
-    </div>
+    <div class="no-result-found">
+                        <img src="{{ asset('assets/img/search-grey.svg') }}" alt="search">
+                        <h3 class="info-index">No results found.</h3>
+                        <p>We couldn’t find anything matching your search criteria. Please search something else or clear filter.</p>
+                    </div>
 @endif
 
 <script>
