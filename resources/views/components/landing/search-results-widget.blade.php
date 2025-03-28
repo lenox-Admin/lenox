@@ -99,7 +99,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="owner-info">
-                                                    <h4>{{ ucwords(@$ad->user->name) }}</h4>
+                                                    <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
                                                     @if (@$ad->user->is_landlord())
                                                         {{ $ad->rent_or_sale_by_text }}
                                                     @else
