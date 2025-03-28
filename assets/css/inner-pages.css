@@ -1205,6 +1205,7 @@ p.big-text {
 .flex-container.equal-width > div{
     flex-grow: 1;
     flex-basis: 0;
+    min-width: 0;
 }
 .gap-100{
     gap: 100px;
@@ -1248,6 +1249,27 @@ p.big-text {
 .state-resource-container .btn-navy-blue-outline{
     border: 2px solid #2A4089;
     color: #2A4089;
+}
+.inter-link {
+    margin-bottom: 50px;
+}
+.inter-link a{ 
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: #666;
+    padding: 20px 0;
+    display: inline-block;
+    border-bottom: 2px solid #666666;
+    margin-right: 30px;
+}
+.inter-link a:last-of-type{
+    margin-right: 0;
+}
+.inter-link a.active{
+    color: #2A4089;
+    border-color: rgba(42, 64, 137, 1);
 }
 
 /*Agent detail page css starts*/
