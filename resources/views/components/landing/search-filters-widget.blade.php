@@ -231,7 +231,7 @@
             @foreach ($propertyTypes as $category => $types)
                 @php
                     $name =
-                        (($category == 'for_sale') ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
+                        (( in_array($category, ['for_sale', 'residential_sale']) ) ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
                 @endphp
                 <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span
