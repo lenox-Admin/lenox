@@ -13,11 +13,11 @@
                     <div class="left">
                         <h1>Rhode Island <span class="blue-text">Lead Paint and Fire Code Laws</span></h1>
                         <div class="state-resource-container">
-                            <div class="btn-row">
-                                <a class="btn btn-navy-blue" href="{{ url('/ri-lead-and-fire-law') }}">Rhode Island</a>
-                                <a class="btn btn-blue" href="{{ url('/ma-lead-and-fire-law') }}">Massachusetts</a>
+                            <div class="btn-row inter-link">
+                                <a class="active" href="{{ url('/ri-lead-and-fire-law') }}">Rhode Island</a>
+                                <a class="" href="{{ url('/ma-lead-and-fire-law') }}">Massachusetts</a>
                             </div>
-                            <img class="img-responsive" src="{{ asset('assets/img//ri-background.jpg') }}" alt="ri-image">
+                            <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
                         </div>
                     </div>
                     <div class="right state-resource-container">
