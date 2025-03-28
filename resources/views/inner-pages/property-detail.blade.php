@@ -15,7 +15,7 @@
         }
         #read-more-text {
             display: -webkit-box;
-            -webkit-line-clamp: 6;
+            -webkit-line-clamp: 5;
             -webkit-box-orient: vertical;
             overflow: hidden;
             position: relative;
@@ -88,13 +88,13 @@
                 <div class="col-sm-12 col-xs-12">
                     <div class="bottom-flex">
                         <div class="flex-item mortgage-calculator">
-                    @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
-                        @include('components.detail-page.mortgage-calculator')
-                    @endif
+                            @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale']))
+                                @include('components.detail-page.mortgage-calculator')
+                            @endif
                         </div>
                         <div class="flex-item">
                             @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family']))
-                                    @include('components.detail-page.agent-widget')
+                                    @include('components.detail-page.agent-widget', ['fullInfo' => true])
                             @endif  
                         </div>
                     </div>
@@ -113,7 +113,7 @@
 
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
-    {{-- <script src="{{ asset('assets/js/search-listing.js') }}"></script> --}}
+    <script src="{{ asset('assets/js/mortgage-calculator.js') }}"></script>
     <script>
         function initMap() {
             var map = new google.maps.Map(document.getElementById('detailPageMap'), {

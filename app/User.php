@@ -382,4 +382,8 @@ class User extends Authenticatable
         return !empty($this->new_state) ? $this->new_state 
             : (!empty($this->state->state_name) ? $this->state->state_name : ''); 
     }
+
+    public function getFullNameAttribute() {
+        return $this->first_name . (($this->last_name) ? " $this->last_name" : null);
+    }
 }

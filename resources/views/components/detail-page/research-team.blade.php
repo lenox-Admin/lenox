@@ -4,59 +4,60 @@
             <div class="research-container">
                 <h3>Research Your Team</h3>
                 <p class="prof-services">
-                    <a href="../brokers">
+                    <a href="{{ url('brokers') }}" target="_blank">
                         <img src="{{ asset('assets/img/mortgage-professionals.png') }}" height="62px" width="59px" />
                         &nbsp; Mortgage Professionals
                     </a>
                 </p>
-                <p class="prof-services"><a href="https://1-800.lenoxproperty.com/home-improvement/moving-companies">
+                <p class="prof-services">
+                    <a href="{{ url('home-improvement/moving-companies') }}" target="_blank">
                     <img src="{{ asset('assets/img/Moving-Companies.png') }}" height="62px" width="59px" />
                         &nbsp; Moving Companies
                     </a></p>
                 <p class="prof-services">
-                    <a href="../home-inspection-companies">
+                    <a href="{{ url('home-inspection-companies') }}" target="_blank">
                         <img src="{{ asset('assets/img/Home-Inspectors.png') }}" height="62px" width="59px" />
                         &nbsp; Home Inspectors
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="../real-estate-attorneys">
+                    <a href="{{ url('real-estate-attorneys') }}" target="_blank">
                         <img src="{{ asset('assets/img/Real-Estate-Attorneys.png') }}" height="62px" width="59px" />
                         &nbsp; Real Estate Attorneys
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="../home-improvement">
+                    <a href="{{ url('home-improvement') }}" target="_blank">
                         <img src="{{ asset('assets/img/Home-Improvement-Pros.png') }}" height="62px" width="59px" />
                         &nbsp; Home Improvement Pros
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="../insurance-agent">
+                    <a href="{{ url('insurance-agent') }}" target="_blank">
                         <img src="{{ asset('assets/img/Insurance-Agents.png') }}" height="62px" width="59px" />
                         &nbsp; Insurance Agents
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="../property-management">
+                    <a href="{{ url('property-management') }}" target="_blank">
                         <img src="{{ asset('assets/img/Property-Management.png') }}" height="62px" width="59px" />
                         &nbsp; Property Management
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="https://1-800.lenoxproperty.com/real-estate-professionals">
+                    <a href="{{ url('real-estate-professionals') }}" target="_blank">
                         <img src="{{ asset('assets/img/Real-Estate-Agents.png') }}" height="62px" width="59px" />
                         &nbsp; Real Estate Professionals
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="#">
+                    <a href="{{ url('videographers') }}" target="_blank">
                         <img src="{{ asset('assets/img/Videographers-icon.png') }}" height="62px" width="59px" />
                         &nbsp; Videographers
                     </a>
                 </p>
                 <p class="prof-services">
-                    <a href="https://1-800.lenoxproperty.com/real-estate-professionals">
+                    <a href="{{ url('photographers') }}" target="_blank">
                         <img src="{{ asset('assets/img/Photographers-icon.png') }}" height="62px" width="59px" />
                         &nbsp; Photographers
                     </a>
