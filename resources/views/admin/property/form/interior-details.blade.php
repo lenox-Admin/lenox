@@ -39,8 +39,8 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="above" class="form-label">Above Grade Sq Footage *</label>
-                                                        <input type="text" data-type="number" class="form-control" id="above" name="above" value="{{ $ad->above ?? null }}" placeholder="Enter above grade Sq Footage" required>
+                                                        <label for="above" class="form-label">Above Grade Sq Footage</label>
+                                                        <input type="text" data-type="number" class="form-control" id="above" name="above" value="{{ $ad->above ?? null }}" placeholder="Enter above grade Sq Footage">
                                                         <div class="invalid-feedback">Please enter above grade Sq Footage.</div>
                                                     </div>
                                                 </div>

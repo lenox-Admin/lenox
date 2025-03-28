@@ -21,12 +21,12 @@
             <p>units</p>
         </div>
     @endif
-    @if ($ad->heating_type)
+    {{-- @if ($ad->heating_type)
         <div class="additional-info">
             <div class="info-value">{{ $ad->heating_type }}</div>
             <p>heating</p>
         </div>
-    @endif
+    @endif --}}
     @if ($ad->condo_fee)
         <div class="additional-info">
             <div class="info-value">${{ number_format((int) $ad->condo_fee) }}</div>
