@@ -1600,6 +1600,7 @@ h3.property-price {
     width: 84px;
     bottom: inherit;
     top: 88px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
 .property-details .user-details {
