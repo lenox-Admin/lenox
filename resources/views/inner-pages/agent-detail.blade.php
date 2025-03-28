@@ -242,7 +242,7 @@ line-height: 36px
                     <div class="container">
                         <div class="row">
                             <div class="col-md-7 text-center">
-                                <video width="560px" poster="images/agent.png">
+                                <video width="560px" poster="{{ asset('assets/images/profile-avatar.svg') }}">
                                     <source src="video.mp4" type="video/mp4">
                                     <source src="video.webm" type="video/webm">
                                 </video>
