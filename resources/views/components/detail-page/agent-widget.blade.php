@@ -75,9 +75,7 @@
         @endif
     </div>
 
-@if (@$fullInfo && !empty($ad->user->description))
-    <p class="more-additional-details mt-5">
-        {{ $ad->user->description }}
-    </p>
+@if (@$fullInfo)
+    <p class="more-additional-details mt-5">1-800RealEstate.com (the "Website") functions solely as an advertising platform, providing a venue for third-party advertisers to post listings for real estate, related services, and other authorized categories. The Website does not engage in real estate transactions, nor does it own, rent, or sell any properties advertised herein.  While 1-800RealEstate.com endeavors to monitor content, it exercises no control over, and makes no representations or warranties regarding, the accuracy, legality, quality, authenticity, completeness, or truthfulness of information contained in user-generated advertisements. Users acknowledge and accept the risk of encountering deceptive or inaccurate information, and agree that 1-800RealEstate.com shall not be held liable for any such content.  Users are strongly advised to exercise caution, common sense, and sound judgment when utilizing the Website and engaging with other users. The Website and its content involve inherent risks, and users are solely responsible for evaluating all information within advertisements and for conducting due diligence in their interactions. 1-800RealEstate.com disclaims all liability for any fraudulent or illegal activity arising from or connected with the use of the Website.  All information contained within advertisements on 1-800RealEstate.com is provided "as is" and without any warranties of any kind, whether express, implied, or statutory. 1-800RealEstate.com specifically disclaims all warranties, including but not limited to, warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
 @endif
 </div>
