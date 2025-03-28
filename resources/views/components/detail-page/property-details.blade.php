@@ -6,13 +6,13 @@
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} Rooms" : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
-            'heating_type' => $ad->heating_type ? "{$ad->heating_type} Heat" : null,
+            'heating_type' => $ad->heating_type ? "{$ad->heating_type} Heating" : null,
             'water' => $ad->water ? "{$ad->water} Water" : null,
 
             'num_levels' => $ad->num_levels ? "$ad->num_levels Levels" : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
-                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Cooling" : 'No Heat Fuel',
+                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'sewer' => $ad->sewer ? "{$ad->sewer} Sewer" : 'No Sewer',
             
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
@@ -35,7 +35,7 @@
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
-                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Cooling" : 'No Heat Fuel',
+                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " Cooling" : 'No AC',
 
@@ -90,7 +90,7 @@
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
-                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heating" : 'No Heat Fuel',
+                ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'above' => $ad->above ? "$ad->above Above Grade Sq Ft" : null,
 
             'num_levels' => $ad->num_levels ? "$ad->num_levels Levels" : 'No Levels',

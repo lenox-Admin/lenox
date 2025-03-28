@@ -34,6 +34,7 @@
                 'year_built' => 'Built ' . $ad->year_built,
                 'total_units' => ($ad->total_units ? $ad->total_units : 1) . " Family House",
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
+                'townhouse' => 'Townhouse',
                 'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'heat' => $ad->heating_type ? $ad->heating_type . ' Heat' : null,
