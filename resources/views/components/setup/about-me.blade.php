@@ -2,7 +2,7 @@
 <div class="tab row">
     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
     <p class="center-line" id="aboutMeHeading">About Me
-        <span>Enter your social media accounts to share your listings with one click to help get the word out.</span>
+        <span></span>
     </p>
     <div class="company-container">
         <div class="col-sm-12" id="titleContainer">
@@ -17,7 +17,7 @@
                 <textarea name="description" class="form-control" id="description-textarea" name="description" cols="30" rows="10"></textarea>
             </div>
         </div>
-        <div class="col-sm-12 mt-3 mb-3 hide" id="socialMediaDescription">
+        <div class="col-sm-12 mt-3 mb-3" id="socialMediaDescription">
             <p><span>Enter your social media accounts to share your listings with one click to help get the word out. This will also allow potential clients to access all of your social media directly from your page.</span></p>
         </div>
         <div class="col-sm-6">
