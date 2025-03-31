@@ -73,7 +73,7 @@ class SearchService
 
         if($request->street_number) {
             $ads = $ads->where ( function ($ads) use ($request) {
-                $ads->where('street_num', $request->street_number)
+                $ads->where('street_num', 'LIKE', "%$request->street_number%")
                     ->Where('street_name','LIKE', "%$request->street_name%")
                     // ->Where('zipcode', $request->zipcode)
                     ->whereHas('city', function ($query) use ($request) {
@@ -154,7 +154,9 @@ class SearchService
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
-            'utilities' => 'utilities'
+            'utilities' => 'utilities',
+            'min_building_size' => 'building_size',
+            'max_building_size' => 'building_size',
         ];
 
         foreach ($filterableFields as $requestField => $dbField) {
@@ -170,6 +172,7 @@ class SearchService
                     switch ($requestField) {
                         case 'min_price':
                         case 'min_sqft':
+                        case 'min_building_size':
                             $ads->where($dbField, '>=', (int) $value);
                             break;
                         case 'min_year_built':
@@ -177,6 +180,7 @@ class SearchService
                             break;
                         case 'max_price':
                         case 'max_sqft':
+                        case 'max_building_size':
                             $ads->where($dbField, '<=', (int) $value);
                             break;
                         case 'max_year_built':

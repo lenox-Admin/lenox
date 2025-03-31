@@ -84,7 +84,7 @@
         $('#checkbox1').prop('checked', false);
         $("#max_lot_size option").removeAttr("disabled");
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-        $("#submitFilter input[type='hidden']").each(function () {
+        $("#submitFilter.keep-values input[type='hidden']").each(function () {
             if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]") {
                 $(this).val("");
             }});
@@ -162,6 +162,8 @@
             if (selectedCategory == 'commercial_rental') {
                 $('#filter-price-info').show();
             }
+            $('#min_sqft').attr('name', 'min_building_size');
+            $('#max_sqft').attr('name', 'max_building_size');
             hideAndRemoveValue($('.beds-filter-container'));
         } else {
             // Hide and remove inputs for price and beds when "land_sale" is selected
@@ -170,6 +172,8 @@
             } else {
                 $('.beds-filter-container, #moreFiltersContainer').removeClass('hide');
             }
+            $('#min_sqft').attr('name', 'min_sqft');
+            $('#max_sqft').attr('name', 'max_sqft');
         }
 
         if (selectedCategory === 'residential_rental') {
