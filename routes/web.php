@@ -652,3 +652,4 @@ Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses'=>'PagesC
 Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'PagesController@window']);
 Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);
 Route::get('/agent-detail', 'PagesController@agentDetail');
+Route::get('/real-state-agent-listing', 'PagesController@realStateAgentListing');

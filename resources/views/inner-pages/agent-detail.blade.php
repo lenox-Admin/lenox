@@ -225,7 +225,11 @@ line-height: 36px
         <div class="professional-tab-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-7"></div>
+                    <div class="col-md-7">
+                        <a href="" class="back-to-main">
+                            <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
+                        </a>
+                    </div>
                     <div class="col-md-5">
                         <div class="tabs-main">
                             <ul class="tabs">
@@ -716,19 +720,28 @@ line-height: 36px
        </script>
     <script>
     $(document).ready(function () {
-        $(".main-content").addClass("active"); // Show main content by default
+    $(".main-content").addClass("active"); // Show main content by default
 
-        $(".tabs-list").click(function (e) {
-            e.preventDefault();
+    $(".tabs-list").click(function (e) {
+        e.preventDefault();
 
-            $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
-            $(".tabs li").removeClass("opened");
+        $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
+        $(".tabs li").removeClass("opened");
 
-            var target = $(this).data("target"); // Get target class
-            $(target).addClass("active"); // Show selected content
-            $(this).parent("li").addClass("opened");
-        });
+        var target = $(this).data("target"); // Get target class
+        $(target).addClass("active"); // Show selected content
+        $(this).parent("li").addClass("opened");
     });
+
+    // Handle "back-to-main" click
+    $(".back-to-main").click(function (e) {
+        e.preventDefault();
+
+        $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
+        $(".tabs li").removeClass("opened"); // Remove opened class from tabs
+        $(".main-content").addClass("active"); // Activate main content
+    });
+});
 </script>
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>

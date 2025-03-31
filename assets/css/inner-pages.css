@@ -1493,6 +1493,15 @@ p.big-text {
     .speciality-bottom{
         margin-top: 25px;
     }
+
+    .back-to-main {
+        margin-top: 50px;
+    font-size: 20px;
+    line-height: 20px;
+    font-weight: 600;
+    display: inline-block;
+    color: #000000;
+    }
     .tabs-main {
         margin-bottom: 1px;
         margin-top: 50px;
@@ -1660,6 +1669,74 @@ position: relative;
 
 .realestateagent-section4 {
     margin-bottom: 70px;
+}
+
+.innerpage section.do-homework h2{
+    color: #ffffff;
+    font-size: 62px;
+font-style: normal;
+font-weight: 800;
+line-height: 93px;
+}
+.innerpage section.do-homework p{
+    color: #ffffff;
+    font-size: 24px;
+font-style: normal;
+font-weight: 400;
+line-height: 40.56px
+}
+
+.agent-list{
+    margin-bottom: 70px;
+}
+.agent-list .agent-name{
+    font-size: 36px;
+font-style: normal;
+font-weight: 700;
+line-height: 54px;
+color: #2A4089;
+text-align: center;
+margin-bottom: 8px;
+}
+.agent-list .img-container{
+    display: block;
+}
+.agent-list .owner-image{
+    max-width: 305px;
+    max-height: 305px;
+    width: 100%;
+    height: 100%;
+}
+.agent-list .owner-company{
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.agent-list .img-container .modern-save-indicator{
+    top: 0;
+    right: 0;
+}
+.agent-list .agent-info{
+    text-align: center;
+    margin-top: 15px;
+}
+.agent-list .agent-info h3{
+    font-size: 20px;
+font-weight: 400;
+line-height: 30px;
+margin: 0;
+}
+.agent-list .agent-info p.experience{
+    font-size: 16px;
+font-weight: 400;
+line-height: 24px;
+color: #2A4089;
+margin-bottom: 0;
+}
+.agent-list .agent-info p.contact{
+    font-size: 20px;
+font-weight: 400;
+line-height: 30px;
 }
 
 @media only screen and (max-width: 1400px) {
