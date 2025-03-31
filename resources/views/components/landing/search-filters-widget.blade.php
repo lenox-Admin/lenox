@@ -2,13 +2,13 @@
     <div class="dropdown-wrapper">
         <div class="filter-container">
             <form action="{{ request()->url() }}" id="submitFilter">
-                <input type="hidden" name="street_number" id="street_number" value="{{ @request()->street_number }}">
-                <input type="hidden" name="street_name" id="street_name" value="{{ @request()->street_name }}">
-                <input type="hidden" name="street_type" id="street_type" value="{{ @request()->street_type }}">
-                <input type="hidden" name="city" id="city" value="{{ @request()->city }}">
-                <input type="hidden" name="state" id="state" value="{{ @request()->state }}">
-                <input type="hidden" name="zipcode" id="zipcode" value="{{ @request()->zipcode }}">
-                <input type="hidden" name="category" id="category" value="{{ @request()->category }}">
+                <input type="hidden" name="street_number" class="keep-values" id="street_number" value="{{ @request()->street_number }}">
+                <input type="hidden" name="street_name" class="keep-values" id="street_name" value="{{ @request()->street_name }}">
+                <input type="hidden" name="street_type" class="keep-values" id="street_type" value="{{ @request()->street_type }}">
+                <input type="hidden" name="city" class="keep-values" id="city" value="{{ @request()->city }}">
+                <input type="hidden" name="state" class="keep-values" id="state" value="{{ @request()->state }}">
+                <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ @request()->zipcode }}">
+                <input type="hidden" name="category" class="keep-values" id="category" value="{{ @request()->category }}">
                 <input type="hidden" name="page" id="page" value="1">
                 <input type="hidden" name="sortBy" id="sortBy" value="desc">
                 <input type="hidden" name="sale_type" id="sale_type" value="{{ @request()->sale_type }}">

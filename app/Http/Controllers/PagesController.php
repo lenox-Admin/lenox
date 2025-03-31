@@ -86,6 +86,9 @@ class PagesController extends Controller
         if($request->user_type) {
             $users->where('user_type', $request->user_type);
         }
+        if($request->category) {
+            $users->where('category', $request->category);
+        }
         
         if (!empty($request->street_number)) {
             $users->where(function($query) use ($request) {               
