@@ -2,7 +2,7 @@
     $dateStart = \Carbon\Carbon::parse($ad->start_date);
     $dateEnd = \Carbon\Carbon::parse($ad->end_date);
     $now = \Carbon\Carbon::now();
-    $dayLeft = $dateEnd->diffInDays($now);
+    $dayLeft = $dateEnd->isPast() ? 0 : $dateEnd->diffInDays($now);
     $totalDays = $dateEnd->diffInDays($dateStart);
 @endphp
 <td>

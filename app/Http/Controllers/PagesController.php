@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\User;
 use App\Contact_query;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 
 
 
@@ -68,6 +69,50 @@ class PagesController extends Controller
     public function realestateagent(){
         return view('inner-pages.realestateagent');
     }
+    
+    /**
+     * getUserListingPages
+     *
+     * @param  mixed $request
+     * @param  mixed $pageSlug
+     * @return void
+     */
+    public function getUserListingPages(Request $request, $pageSlug) {
+        $users = User::select(
+            'id', 'name', 'user_type','email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description',
+            'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5',
+            'mh', 'th', 'wh', 'rh', 'fh', 'twitter', 'facebook', 'instagram'
+        );
+        if($request->user_type) {
+            $users->where('user_type', $request->user_type);
+        }
+        if($request->category) {
+            $users->where('category', $request->category);
+        }
+        
+        if (!empty($request->street_number)) {
+            $users->where(function($query) use ($request) {               
+                $query->where('address', 'LIKE', "%{$request->street_number}%")
+                      ->orWhere('address', 'LIKE', "%{$request->street_name}%")
+                      ->orWhere('address', 'LIKE', "%{$request->street_type}%");
+            });
+        } elseif ($request->city || $request->state || $request->zipcode) {
+            if ($request->city) {
+                $users->where('city', 'LIKE', "%{$request->city}%");
+            }
+            if ($request->state) {
+                $users->where('state', 'LIKE', "%{$request->state}%");
+            }
+            if ($request->zipcode) {
+                $users->where('zip', 'LIKE', "%{$request->zipcode}%");
+            }
+        }else if (!empty($request->q)) {
+            $users->where('name', 'LIKE', "%{$request->q}%");
+        }
+        
+        $users = $users->get();
+        return view($this->theme . $pageSlug, compact('users'));
+    }    
 
     public function brokers(){
         return view('inner-pages.brokers');

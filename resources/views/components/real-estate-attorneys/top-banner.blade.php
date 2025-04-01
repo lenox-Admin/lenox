@@ -9,11 +9,18 @@
         <div class="row">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <h2>What city are you looking in?</h2>
-                <form class="form-inline" action="{{ url('/attorneylisting') }}" method="get">
-                    <input type="hidden" name="city" />
+                <form class="form-inline" action="{{ route('users.listing', 'attorneylisting') }}"
+                    method="get">
+                    <input type="hidden" name="street_number" id="street_number">
+                    <input type="hidden" name="street_name" id="street_name">
+                    <input type="hidden" name="street_type" id="street_type">
+                    <input type="hidden" name="city" id="city">
+                    <input type="hidden" name="state" id="state">
+                    <input type="hidden" name="zipcode" id="zipcode">
+                    <input type="hidden" name="category" id="category" value="attorneys">
                     <div class="form-group">
-                        <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q"
-                            value="" placeholder="Address, City or Zip" autocomplete="off">
+                        <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q" 
+                            placeholder="Address, City or Zip" autocomplete="off">
                         <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}"
                             alt="Search Icon">
                     </div>
