@@ -33,7 +33,7 @@
 
             <div class="extra-padding"></div><button type="submit" class="btn btn-primary btn-block btn-dark-blue mt-4"
                 id="calchomenote">Calculate</button>
-            <a href="{{ url('page/mortgage-information') }}" target="_blank"
+            <a href="{{ url('brokers') }}" target="_blank"
                 class="btn btn-primary btn-block btn-dark-blue">Click here for more mortgage
                 information</a>
         </form>

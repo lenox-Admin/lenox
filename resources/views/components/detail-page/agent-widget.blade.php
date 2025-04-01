@@ -22,7 +22,6 @@
                             $userType = (@$ad->user->is_landlord()) ? 'Owner' : 'Agent';
                         @endphp
                         <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
-                        <p>{{ $ad->rent_or_sale_by_text }}</p>
                         <p>{{ ucwords(@$ad->user->company) }}</p>
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
                     </div>

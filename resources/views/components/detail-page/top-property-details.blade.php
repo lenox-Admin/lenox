@@ -14,7 +14,6 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
-                // 'sale_type_text' => $ad->sale_type_text,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
             ];

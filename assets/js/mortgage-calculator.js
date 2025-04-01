@@ -157,7 +157,7 @@
             out += "<button type='submit' class='btn btn-primary btn-block btn-dark-blue mt-4' id='calchomenote'>Calculate</button>";
         
             // Mortgage Information Link
-            out += "<a href='https://dev.lenoxproperty.com/page/mortgage-information' target='_blank' class='btn btn-primary btn-block btn-dark-blue'>Click here for more mortgage information</a>";
+            out += "<a href='https://dev.lenoxproperty.com/brokers' target='_blank' class='btn btn-primary btn-block btn-dark-blue'>Click here for more mortgage information</a>";
         
             out += "</form>";
             return out;
