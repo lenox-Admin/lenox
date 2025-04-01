@@ -24,6 +24,15 @@
                         <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
                         <p>{{ ucwords(@$ad->user->company) }}</p>
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
+                        @if (!empty($ad->user->years_bus))
+                            <p>{{ $ad->user->years_bus }} 
+                                @if ($ad->user->years_bus == 1)
+                                    Year Experience
+                                @else
+                                    Years Experience        
+                                @endif 
+                            </p>
+                        @endif
                     </div>
                     @if (@$fullInfo)    
                         <div class="right-item">

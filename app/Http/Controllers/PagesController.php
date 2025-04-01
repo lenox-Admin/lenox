@@ -92,9 +92,11 @@ class PagesController extends Controller
         
         if (!empty($request->street_number)) {
             $users->where(function($query) use ($request) {               
-                $query->where('address', 'LIKE', "%{$request->street_number}%")
-                      ->orWhere('address', 'LIKE', "%{$request->street_name}%")
-                      ->orWhere('address', 'LIKE', "%{$request->street_type}%");
+                $query->where('street_num', 'LIKE', "%$request->street_number%")
+                    ->where('street_name','LIKE', "%$request->street_name%")
+                    ->where('street_type','LIKE', "%$request->street_type%")
+                    ->where('city', 'LIKE', "%{$request->city}%");
+                    // ->Where('zipcode', $request->zipcode);
             });
         } elseif ($request->city || $request->state || $request->zipcode) {
             if ($request->city) {
