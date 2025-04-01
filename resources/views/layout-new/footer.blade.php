@@ -858,7 +858,7 @@
         const contentItems = document.querySelectorAll(".tab-content .content");
 
         let autoChangeInterval;
-        let tabChangeIntervalTime = 3000;
+        let tabChangeIntervalTime = 30000; // 30 seconds in milliseconds
         let isMobileView = window.innerWidth <= 767;
         let resizeTimeout;
         let lastActiveTabIndex = 0;
