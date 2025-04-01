@@ -282,5 +282,23 @@ class Ad extends Model
         return "For $rentOrSaleText By " . (@$this->user->is_landlord() ? 'Owner' : 'Agent');
     }
 
-    // public function get
+    public function getWaterDetailTextAttribute() {
+        if(!empty($this->water)) {
+            return ($this->water == 'Included in Fee') ? 'Water included in fee' : "{$this->water} Water";
+        }
+        return 'No Water';
+    }
+
+    public function getSewerDetailTextAttribute() {
+        if(!empty($this->sewer)) {
+            return ($this->sewer == 'Included in Fee') ? 'Sewer included in fee' : "{$this->sewer} Sewer";
+        }
+        return 'No Sewer';
+    }
+
+    public function getCondoFeeDetailTextAttribute() {
+        $assocFee = ($this->assoc_fee == 'Quarterly') ? 'qtr.' 
+            : (($this->assoc_fee == 'Annually') ? 'yr.' : 'mo.');
+        return ($this->condo_fee) ? "HOA $$this->condo_fee per $assocFee" : null;
+    }
 }

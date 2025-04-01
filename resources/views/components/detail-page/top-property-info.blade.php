@@ -15,24 +15,30 @@
             <p>bath</p>
         </div>
     @endif
-    @if ($ad->total_units)
+    @if ($ad->square_unit_space)
+        <div class="additional-info">
+            <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
+            <p>sq.ft.</p>
+        </div>
+    @endif
+    {{-- @if ($ad->total_units)
         <div class="additional-info">
             <div class="info-value">{{ $ad->total_units }}</div>
             <p>units</p>
         </div>
-    @endif
+    @endif --}}
     {{-- @if ($ad->heating_type)
         <div class="additional-info">
             <div class="info-value">{{ $ad->heating_type }}</div>
             <p>heating</p>
         </div>
     @endif --}}
-    @if ($ad->condo_fee)
+    {{-- @if ($ad->condo_fee)
         <div class="additional-info">
             <div class="info-value">${{ number_format((int) $ad->condo_fee) }}</div>
             <p>{{ $ad->assoc_fee }} HOA</p>
         </div>
-    @endif
+    @endif --}}
 @elseif (in_array($ad->category, ['land_sale']))
     @if ($ad->lot_size)        
         <div class="additional-info">

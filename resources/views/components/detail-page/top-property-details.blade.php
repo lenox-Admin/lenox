@@ -14,7 +14,6 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
-                // 'sale_type_text' => $ad->sale_type_text,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
             ];
@@ -71,7 +70,7 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => $ad->condo_style,
                 'total_units' => ($ad->total_units ? $ad->total_units : 0) . " Units",
-                'condo_fee' => ($ad->condo_fee && $ad->assoc_fee)? "$ad->condo_fee $ad->assoc_fee" : null,
+                'condo_fee' => $ad->condo_fee_detail_text,
             ];
         }
     @endphp

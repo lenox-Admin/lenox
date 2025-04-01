@@ -7,13 +7,13 @@
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_type' => $ad->heating_type ? "{$ad->heating_type} Heating" : null,
-            'water' => $ad->water ? "{$ad->water} Water" : null,
+            'water' => $ad->water_detail_text,
 
             'num_levels' => $ad->num_levels ? "{$ad->num_levels} " . ($ad->num_levels == 1 ? 'Level' : 'Levels') : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
-            'sewer' => $ad->sewer ? "{$ad->sewer} Sewer" : 'No Sewer',
+            'sewer' => $ad->sewer_detail_text,
             
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
@@ -46,12 +46,12 @@
             
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
-            'water' => $ad->water ? "{$ad->water} Water" : null,
+            'water' => $ad->water_detail_text,
             'owner_exp' => ($ad->owner_exp ? $ad->owner_exp : 'No') . " Expenses/yr",
 
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
-            'sewer' => $ad->sewer ? "{$ad->sewer} Sewer" : 'No Sewer',
+            'sewer' => $ad->sewer_detail_text,
         ];
     } else if (in_array($ad->sale_type, ['Commercial_Rental', 'Commercial_Sale']) ) {
         foreach (range(1,12) as $key) {
@@ -100,13 +100,13 @@
 
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
-            'water' => $ad->water ? "{$ad->water} Water" : null,
+            'water' => $ad->water_detail_text,
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " Cooling" : 'No AC',
 
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
-            'sewer' => $ad->sewer ? "{$ad->sewer} Sewer" : 'No Sewer',
+            'sewer' => $ad->sewer_detail_text,
             // 'pool' => $ad->pool_type ? (($ad->pool_type == 'None') ? 'No' : $ad->pool_type) . " Pool" : null,
         ];
     }
