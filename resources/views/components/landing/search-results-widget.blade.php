@@ -101,7 +101,9 @@
                                                 <div class="owner-info">
                                                     <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
                                                     @if (@$ad->user->is_landlord())
-                                                        {{ $ad->rent_or_sale_by_text }}
+                                                        <span style="color: #2A4089;">
+                                                            {{ $ad->rent_or_sale_by_text }}
+                                                        </span>
                                                     @else
                                                         <p>{{ ucwords(@$ad->user->company) }}</p>
                                                     @endif
