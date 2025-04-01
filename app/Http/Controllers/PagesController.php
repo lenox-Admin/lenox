@@ -369,4 +369,8 @@ class PagesController extends Controller
     public function maUtilities(){
         return view('inner-pages.ma-utility-information');
     }
+
+    public function realStateAgentListing(){
+        return view('inner-pages.real-state-agent-listing');
+    }
 }

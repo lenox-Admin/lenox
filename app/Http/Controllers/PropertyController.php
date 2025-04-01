@@ -104,6 +104,26 @@ class PropertyController extends Controller
                 $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
             }
         }
+        if($currentStep == 'interior-details'){
+            foreach(\App\Constants::APPLIANCES as $key => $value) {
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+            }
+        }
+        if($currentStep == 'land-details'){
+            foreach(\App\Constants::LAND_UTILITIES as $key => $value) {
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+            }
+        }
+        if($currentStep == 'additional-information'){
+            foreach(\App\Constants::AMENITIES as $key => $value) {
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+            }
+        }
+        if($currentStep == 'condo-details'){
+            foreach(\App\Constants::PETS as $key => $value) {
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+            }
+        }
         $ad->fill($data);
 
         if(!empty($ad->id) || $currentStep == 'basic-info') {
@@ -293,7 +313,7 @@ class PropertyController extends Controller
                     'below',
                     'basement_type',
                     'base_access',
-                ], array_keys(\App\Constants::FINISHED_FLOOR), array_keys(\App\Constants::APPLIANCES));
+                ], array_keys(\App\Constants::FINISHED_FLOOR));
                 break;
 
             case 'media':

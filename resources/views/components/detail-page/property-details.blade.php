@@ -31,7 +31,7 @@
     // For Multi Family For Sale
     } else if ($ad->sale_type == 'Multi-Family') {
         $features = [
-            'beds' => $ad->beds ? "{$ad->beds} " . ($ad->beds == 1 ? 'Room' : 'Rooms') : null,
+            'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
@@ -86,7 +86,7 @@
         }
     } else {
         $features = [
-            'beds' => $ad->beds ? "{$ad->beds} " . ($ad->beds == 1 ? 'Room' : 'Rooms') : null,
+            'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
