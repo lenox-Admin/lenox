@@ -106,8 +106,11 @@ class PagesController extends Controller
             if ($request->zipcode) {
                 $users->where('zip', 'LIKE', "%{$request->zipcode}%");
             }
-        }else if (!empty($request->q)) {
-            $users->where('name', 'LIKE', "%{$request->q}%");
+        } else if (!empty($request->q)) {
+            $users->where(function($query) use ($request) {
+                $query->where('name', 'LIKE', "%{$request->q}%")
+                    ->orWhere('zip', 'LIKE', "%{$request->q}%");
+            });
         }
         
         $users = $users->get();
