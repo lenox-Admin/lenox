@@ -70,7 +70,7 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => $ad->condo_style,
                 'total_units' => ($ad->total_units ? $ad->total_units : 0) . " Units",
-                'condo_fee' => ($ad->condo_fee && $ad->assoc_fee)? "$ad->condo_fee $ad->assoc_fee" : null,
+                'condo_fee' => $ad->condo_fee_detail_text,
             ];
         }
     @endphp

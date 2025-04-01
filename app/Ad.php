@@ -295,4 +295,10 @@ class Ad extends Model
         }
         return 'No Sewer';
     }
+
+    public function getCondoFeeDetailTextAttribute() {
+        $assocFee = ($this->assoc_fee == 'Quarterly') ? 'qtr.' 
+            : (($this->assoc_fee == 'Annually') ? 'yr.' : 'mo.');
+        return ($this->condo_fee) ? "HOA $$this->condo_fee per $assocFee" : null;
+    }
 }
