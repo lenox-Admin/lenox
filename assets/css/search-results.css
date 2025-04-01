@@ -1710,6 +1710,7 @@ h3.property-price {
 }
 .included-appliances p {
     margin: 3px 0 0;
+    color: #000000;
 }
 
 .additional-attachments-section .col-md-12 {
@@ -1779,7 +1780,7 @@ h3.property-price {
 
 .bottom-flex{
     display: flex;
-    gap: 25px;
+    gap: 15px;
     margin-top: 50px;
 }
 .flex-item {
