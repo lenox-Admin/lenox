@@ -91,6 +91,15 @@
                                                             placeholder="Ex: hku7BWZ4g8A" value="{{ $ad->matterport ?? null }}">
                                                     </div>
                                                 </div>
+                                                <div class="col-sm-12">
+                                                    <div class="checkbox-group first">
+                                                        <input type="checkbox" class="cinput" id="agreeCheckbox" name="openhouse" value="true">
+                                                        <label for="agreeCheckbox" class="checkbox-label">
+                                                            <div class="checkbox-custom"></div>
+                                                            <span>By submitting a property you agree to our Terms and conditions(link), Listing Terms (link) and agree to follow Fair Housing (link)practices. You also agree that you are authorized to post the information, photos and videos.</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
                                                 @include('admin.property.include.buttons')
                                             </div>
                                         </div>

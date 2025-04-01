@@ -350,3 +350,89 @@ input[type="checkbox"]:checked::after {
     }
 
 }
+
+/* Container for checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Hide the default checkbox */
+.checkbox-group input[type="checkbox"] {
+    display: none;
+}
+
+/* Label as a clickable block */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+/* Checkbox Custom Square */
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid #1C3880;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Icon Placeholder (Can be replaced with actual icons) */
+.checkbox-icon {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Change styles when checkbox is checked */
+.cinput[type="checkbox"]:checked+.checkbox-label {
+    background: #d0f0f3;
+    border-color: #2A4089;
+}
+
+.checkbox-group input[type="checkbox"]:checked+.checkbox-label .checkbox-custom {
+    background: #1C3880;
+    border-color: #1C3880;
+}
+
+/* Checkmark inside the custom checkbox */
+.checkbox-group input[type="checkbox"]:checked+.checkbox-label .checkbox-custom::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.property-container .checkbox-group.first {
+    margin-bottom: 0;
+    background: #fff;
+}
+.property-container .checkbox-label {
+    max-width: 100%;
+    border: 0;
+    align-items: flex-start;
+}
+.property-container label.checkbox-label .checkbox-custom {
+    max-width: 20px;
+    width: 100%;
+}
+.property-container label.checkbox-label span {
+    font-style: normal;
+    font-size: 14px;
+    line-height: normal;
+}
+.property-container .cinput[type="checkbox"]:checked+.checkbox-label {
+    background: #fff;
+    border-color: #fff;
+}
