@@ -15,13 +15,13 @@
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
-                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+                'heat' => $ad->heat ? $ad->heat . ' Heat' : "No Heat",
             ];
         } elseif ($ad->sale_type == 'Rental') {
             $properties = [
                 'utilities' => $ad->utilities,
                 'parking' => $ad->parking,
-                'heat' => $ad->heat ? $ad->heat . ' Heat' : null,
+                'heat' => $ad->heat ? $ad->heat . ' Heat' : "No Heat",
                 'laundry' => $ad->laundry,
                 'heating_fuel' => isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) 
                     ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] : null,
