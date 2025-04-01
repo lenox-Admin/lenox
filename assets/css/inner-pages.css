@@ -695,7 +695,7 @@ section.about-section4 .list-info p {
 
 .contact-form-container img.banner-img {
     margin: -40px -40px 40px;
-    width: calc(100% + 80px);
+    width: calc(100% + 80px) !important;
 }
 
 .form-group {
