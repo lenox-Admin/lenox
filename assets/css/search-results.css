@@ -1674,7 +1674,8 @@ h3.property-price {
 }
 
 .prop-detail-box.w-25 {
-    flex: 1 1 calc(25% - 10px);
+    /* flex: 1 1 calc(25% - 10px); */
+    width: calc(25% - 10px);
     /* Default: half width */
 }
 

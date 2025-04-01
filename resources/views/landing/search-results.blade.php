@@ -79,6 +79,7 @@
 
     function resetValue() {
         $('#min_price, #max_price, #keyword, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built').val('');
+        $('#page').val(1);
         $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
         $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
         $('#checkbox1').prop('checked', false);

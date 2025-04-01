@@ -10,7 +10,7 @@
         if ($ad->sale_type == 'Single-Family') {
             $properties = [
                 'year_built' => 'Built ' . $ad->year_built,
-                'sale_type_text' => 'Single Family For Sale',
+                'sale_type_text' => 'Single Family',
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,

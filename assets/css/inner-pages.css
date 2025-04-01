@@ -45,6 +45,14 @@
     outline: none !important;
 }
 
+.attachments-list .btn-primary-bordered:hover, 
+.attachments-list .btn-primary-bordered:active,
+.attachments-list .btn-primary-bordered:focus {
+    background: #fff;
+    border-color: #2A4089;
+    color: #2A4089;
+}
+
 .btn-secondary {
     border: 2px solid #fff;
     background: #0DB3C5;
