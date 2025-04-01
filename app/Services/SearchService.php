@@ -143,7 +143,7 @@ class SearchService
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
-            // 'sale_type' => 'sale_type',
+            'sale_type' => 'sale_type',
             'comm_type' => 'comm_type',
             'land_type' => 'land_type',
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
