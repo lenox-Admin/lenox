@@ -66,6 +66,9 @@
                         @include('components.detail-page.top-property-details')
                     </div>
                     @include('components.detail-page.description')
+                    @if (in_array($ad->sale_type, ['Condo']))
+                        @include('components.detail-page.pets')
+                    @endif
                     <div class="row">
                         <div class="col-md-12">
                             <div id="detailPageMap"></div>

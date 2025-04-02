@@ -1,5 +1,4 @@
 <div class="col-sm-12 pt-0 {{ (@$fullInfo) ? 'col-md-12' : 'col-md-6' }}">
-
     <div class="user-details {{ (@$fullInfo) ? 'bottom-user-details' : '' }}">
         <div class="img-container">
             <div class="owner-image">
@@ -70,10 +69,11 @@
                     <div class="left-item">
                         @php
                             $userType = (@$ad->user->is_landlord()) ? 'Owner' : 'Agent';
+                            $listingTypeText = (@$ad->user->is_landlord()) ? $ad->rent_or_sale_by_text : 'Listing Agent';
                         @endphp
+                        <p>{{ $listingTypeText }}</p>
                         <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
-                        <p>{{ $ad->rent_or_sale_by_text }}</p>
-                        <p>{{ ucwords(@$ad->user->company) }}</p>
+                        <p style="font-size: 11px">{{ ucwords(@$ad->user->company) }}</p>
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
 
                         <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
