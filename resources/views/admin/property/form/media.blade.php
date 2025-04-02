@@ -92,13 +92,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-12">
-                                                    <div class="checkbox-group first">
-                                                        <input type="checkbox" class="cinput" id="agreeCheckbox" name="openhouse" value="true">
-                                                        <label for="agreeCheckbox" class="checkbox-label">
-                                                            <div class="checkbox-custom"></div>
-                                                            <span>By submitting a property you agree to our Terms and conditions(link), Listing Terms (link) and agree to follow Fair Housing (link)practices. You also agree that you are authorized to post the information, photos and videos.</span>
-                                                        </label>
-                                                    </div>
+                                                    <p style="color: #000; font-weight: 500;">By submitting a property you agree to our <a href="{{ url('') }}/page/terms-and-conditions">Terms and conditions</a>, <a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms</a> and agree to follow <a href="{{ url('/page/fair-housing') }}">Fair Housing</a> practices. You also agree that you are authorized to post the information, photos and videos.</p>
                                                 </div>
                                                 @include('admin.property.include.buttons')
                                             </div>

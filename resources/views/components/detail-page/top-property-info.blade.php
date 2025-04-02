@@ -21,6 +21,10 @@
             <p>sq.ft.</p>
         </div>
     @endif
+    <div class="additional-info">
+        <div class="info-value">$1600</div>
+        <p>per mo. No Lease</p>
+    </div>
     {{-- @if ($ad->total_units)
         <div class="additional-info">
             <div class="info-value">{{ $ad->total_units }}</div>

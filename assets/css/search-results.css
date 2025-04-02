@@ -990,6 +990,12 @@ h3.property-price {
     display: flex;
 }
 
+.inline-property-details .property-info {
+    flex-wrap: wrap;
+    gap: 5px 0;
+    align-content: flex-start;
+}
+
 .additional-info {
     color: #9A9A9A;
     font-size: 20px;
@@ -1536,17 +1542,45 @@ h3.property-price {
     padding-left: 0;
 }
 
+.property-details .inline-property-details .property-info-left .additional-info.address-info {
+    width: 100%;
+    margin-top: 5px;
+}
+
 .property-details .inline-property-details .additional-info {
     font-size: 16px;
     line-height: 20px;
     font-weight: 500;
     padding: 0 15px;
     position: relative;
+    display: flex;
+    gap: 3px;
 }
 
 .property-details .inline-property-details .additional-info:before {
-    top: 22px;
+    top: 2px;
+    left: -10px;
 }
+
+.property-details .inline-property-details .additional-info:nth-child(4n):before {
+    content: none;
+} 
+
+.property-details .inline-property-details .property-info .additional-info {
+    height: 20px;
+}
+
+.property-details .inline-property-details .top-row {
+    display: flex;
+    gap: 100px;
+}
+.property-details .inline-property-details .top-row .property-info {
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    align-content: center;
+    max-width: 300px;
+}
+
 
 .property-details .prop-right-icons {
     display: flex;
@@ -1640,6 +1674,12 @@ h3.property-price {
     margin: 0 0;
 }
 
+.property-details .agent-section .btn.btn-small.btn-primary-bordered {
+    font-size: 12px;
+    line-height: 18px;
+    padding: 9px 10px 8px;
+}
+
 .property-details h3 {
     font-size: 24px;
     line-height: 36px;
@@ -1728,6 +1768,16 @@ h3.property-price {
 .attachments-list {
     display: flex;
     gap: 16px;
+}
+
+.attachments-list .btn-primary-bordered:nth-child(odd) {
+    border-color: #000;
+    color: #000;
+}
+
+.attachments-list .btn-primary-bordered:nth-child(even) {
+    border-color: #DB4D44;
+    color: #DB4D44;
 }
 
 .attachments-list a img {
