@@ -127,10 +127,7 @@ Route::get('cat-listing', ['as' => 'cat-listing', 'uses'=>'AdsController@catList
 //Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
 Route::get('/realestateagent', 'PagesController@realestateagent');
 Route::get('{pageSlug}', ['uses' => 'PagesController@getUserListingPages', 'as' => 'users.listing'])
-    ->where('pageSlug', 
-        'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting
-            |agentlisting|photographerlisting|videographerlisting|appraiserlisting'
-    );
+    ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting');
 // Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=>'AdsController@realestateagentlisting']);
 
 Route::get('professionals', ['as' => 'professionals', 'uses'=>'UserController@professionals']);
@@ -191,7 +188,7 @@ Route::get('tilelisting', ['as' => 'tile-listing', 'uses'=>'AdsController@tileli
 Route::get('windowlisting', ['as' => 'window-listing', 'uses'=>'AdsController@windowlisting']);
 
 //Route::get('home-inspection-companies', ['as' => 'home-inspection-companies', 'uses'=>'AdsController@inspectors']);
-Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
+// Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
 //Route::get('insurance-agent', ['as' => 'insurance-agent', 'uses'=>'AdsController@agents']);
 Route::get('/insurance-agent', 'PagesController@insuranceAgent');
 Route::get('agentlisting', ['as' => 'agent-listing', 'uses'=>'AdsController@agentlisting']);

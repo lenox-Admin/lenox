@@ -165,11 +165,11 @@
                                 @if ($user->agent_logo)
                                     <img src="{{ url('') }}/uploads/avatar/{{ $user->agent_logo }}"
                                         class="img-logo" />
-                        </a>
-                    @else
-                        <img src="{{ url('') }}/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%"
-                            width="40%" />
-        @endif
+                                    </a>
+                                @else
+                                    <img src="{{ url('') }}/uploads/avatar/1586219346v5ygm-logo.jpg" height="40%"
+                                        width="40%" />
+                                @endif
         </p>
         </a>
     </div>

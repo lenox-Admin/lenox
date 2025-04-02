@@ -1699,21 +1699,23 @@ line-height: 40.56px
 }
 .agent-list .agent-name{
     font-size: 36px;
-font-style: normal;
-font-weight: 700;
-line-height: 54px;
-color: #2A4089;
-text-align: center;
-margin-bottom: 8px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 54px;
+    color: #2A4089;
+    text-align: center;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    min-height: 115px;
 }
 .agent-list .img-container{
     display: block;
 }
 .agent-list .owner-image{
-    max-width: 305px;
-    max-height: 305px;
-    width: 100%;
-    height: 100%;
+    width: 305px;
+    height: 305px;
+    /* width: 100%;
+    height: 100%; */
 }
 .agent-list .owner-company{
     width: 100px;
