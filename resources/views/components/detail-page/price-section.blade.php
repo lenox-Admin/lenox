@@ -3,6 +3,7 @@
         <div class="inline-property-details">
             <div class="property-info-left">
                 @if (isset($ad->price))
+                    <div class="top-row">
                     <h3 class="property-price">
                         ${{ number_format($ad->price) }}
                         @if ($ad->category == 'commercial_rental')
@@ -11,6 +12,8 @@
                         </span>
                         @endif
                     </h3>
+                    @include('components.detail-page.top-property-info')
+                    </div>
                 @endif
                 <p class="additional-info address-info">
                     {{ abbreviateAddress($ad->street_num .' '. ($ad->street_num2 ? ' - ' . $ad->street_num2 : '') . ' ' . $ad->street_name . ' ' . $ad->street_type . "\n" .
@@ -18,7 +21,6 @@
                 </p>
             </div>
             
-            @include('components.detail-page.top-property-info')
 
             <div class="prop-right-icons">
                 <div class="fav">

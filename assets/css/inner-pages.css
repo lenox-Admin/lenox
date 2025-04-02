@@ -374,9 +374,15 @@
     line-height: 48px;
 }
 
-.innerpage section.home-selling-tips-section2 p.blue-text {
-    color: #0DB3C5;
+.innerpage section.home-selling-tips-section2 h3 {
+    color: #fff;
+    font-size: 36px;
     margin-bottom: 30px;
+    line-height: 48px;
+}
+
+.innerpage section.home-selling-tips-section2 h2.blue-text {
+    color: #0DB3C5;
 }
 
 /* tabs */
