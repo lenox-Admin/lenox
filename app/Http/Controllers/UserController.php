@@ -1210,10 +1210,10 @@ class UserController extends Controller
                 ->where('favorite_user_id', $favUser->id)->first();
             if ( ! $get_previous_favorite){
                 Favorite::create(['user_id'=>$user->id, 'favorite_user_id'=>$favUser->id]);
-                return ['status'=>1, 'action'=>'added', 'msg'=>'<i class="fa fa-star fa-2x"></i> '];
+                return ['status'=>1, 'action'=>'added', 'msg'=>"<img src='". asset('assets/img/heart-filled-red.svg') ."' alt='heart icon'>"];
             }else{
                 $get_previous_favorite->delete();
-                return ['status'=>1, 'action'=>'removed', 'msg'=>'<i class="fa fa-star-o fa-2x"></i> '];
+                return ['status'=>1, 'action'=>'removed', 'msg'=> "<img src='". asset('assets/img/heart-outline-red.svg') ."' alt='heart icon'>"];
             }
         }
         return ['status'=>0, 'msg'=> trans('app.error_msg')];

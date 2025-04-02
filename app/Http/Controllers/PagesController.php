@@ -116,7 +116,8 @@ class PagesController extends Controller
         }
         
         $users = $users->get();
-        return view($this->theme . $pageSlug, compact('users'));
+        return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug]);
+        // return view($this->theme . $pageSlug, compact('users'));
     }    
 
     public function brokers(){

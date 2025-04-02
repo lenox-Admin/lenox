@@ -58,11 +58,15 @@ if (!function_exists('slider_url')) {
 }
 
 if (!function_exists('avatar_img_url')) {
-    function avatar_img_url($img = '', $source){
-        $url_path = '';
+    function avatar_img_url($img = '', $source, $logo = false){
+        $url_path = ($logo) ? asset('assets/img/lenox-round-logo.svg') : asset('assets/img/icon-profile.svg'); // Default placeholder image
         if ($img){
             if (empty($source) || $source == 'public'){
-                $url_path = asset('uploads/avatar/'.$img);
+                $file_path = 'uploads/avatar/'.$img;
+                // Check if file exists in local storage
+                if (file_exists(public_path($file_path))) {
+                    $url_path = asset($file_path);
+                }
             }elseif ($source == 's3'){
                 $url_path = \Illuminate\Support\Facades\Storage::disk('s3')->url('uploads/avatar/'.$img);
             }

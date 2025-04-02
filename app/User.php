@@ -159,15 +159,10 @@ class User extends Authenticatable
     }
     
     public function get_agent_logo( $s = 40, $d = 'mm', $r = 'g', $img = false, $atts = array() ) {
-    
-        $email = $this->email;
-        // $url = 'http://www.gravatar.com/avatar/';
-        // $url .= md5( strtolower( trim( $email ) ) );
-        // $url .= "?s=$s&d=$d&r=$r";
-        $url = asset('assets/img/icon-profile.svg');
+        $url = asset('assets/img/lenox-round-logo.svg');
     
         if( ! empty($this->agent_logo)) {
-            $url = avatar_img_url($this->agent_logo, $this->photo_storage);
+            $url = avatar_img_url($this->agent_logo, $this->photo_storage ?? 'public', true);
         }
     
         if ( $img ) {

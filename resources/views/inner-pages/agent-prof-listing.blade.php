@@ -1,0 +1,128 @@
+@extends('layout-new.main')
+@section('page-css')
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+@endsection
+
+@section('main')
+    <main class="innerpage innerpage-content">
+        <div class="landing-banner">
+            <div class="container text-center">
+                @switch($pageSlug)
+                    @case('brokerlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Mortgage Services</h1>
+                        @break
+                    @case('attorneylisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Attorney Services</h1>
+                        @break
+                    @case('inspectorlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Home Inspection Services</h1>
+                        @break
+                    @case('photographerlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Photographer Services</h1>
+                        @break
+                    @case('videographerlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Videographer Services</h1>
+                        @break
+                    @case('agentlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Insurance Agents</h1>
+                        @break
+                    @case('appraiserlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Appraisers</h1>
+                        @break
+                    @default
+                        <h1>Real Estate Agents in <span class="blue-text font-gendy">Rhode Island</span></h1>
+                @endswitch
+            </div>
+        </div>
+        <section class="landing-section3 do-homework">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-sm-12 col-xs-12 text-center">
+                        <h2>DO YOUR HOMEWORK</h2>
+                    </div>
+                    <div class="col-md-8 col-sm-12 col-xs-12 ">
+                        <p>Not all real estate agents are the same.  The biggest mistake people make when selecting a real
+                            estate agent is not picking a good one.  You want someone you can trust and who has experience
+                            with both the neighborhoods and specific type of transaction you are looking to engage in.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="agent-list-container">
+            <div class="container">
+                <div class="row">
+                    @foreach ($users as $user)
+                        <div class="col-md-3 col-sm-12 equal-height">
+                            <div class="agent-list">
+                                <div class="agent-name">{{ !empty($user->full_name) ? $user->full_name : $user->name }}</div>
+                                <div class="img-container">
+                                    <a href="javascript:;" class="save_as_favorite modern-save-indicator" data-id="{{ $user->id }}">
+                                        @if (!$user->is_my_favorite())
+                                            <img src="{{ asset('assets/img/heart-outline-red.svg') }}" alt="heart icon">
+                                        @else
+                                            <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
+                                        @endif
+                                    </a>
+                                    <div class="owner-image">
+                                        <img src="{{ $user->get_photo() }}" alt="user image">
+                                    </div>
+                                    <div class="owner-company">
+                                        <img src="{{ $user->get_agent_logo() }}" alt="logo">
+                                    </div>
+                                </div>
+                                <div class="agent-info">
+                                    <h3>{{ ucwords($user->company) }}</h3>
+                                    @if (!empty($user->years_bus))
+                                        <p class="experience">{{ $user->years_bus }} 
+                                            @if ($user->years_bus == 1)
+                                                Year Experience
+                                            @else
+                                                Years Experience        
+                                            @endif 
+                                        </p>
+                                    @endif
+                                    <p class="contact">{{ formatPhoneNumber($user->mobile) }}</p>  
+                                    <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    </main>
+@endsection
+
+@section('page-js')
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <!-- jQuery first, then Tether, then Bootstrap JS. -->
+    <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script>
+        $(function(){
+            $(".save_as_favorite").click(function(){
+                var selector = $(this);
+                var id = selector.data('id');
+        
+                $.ajax({
+                    type : 'POST',
+                    url : '{{ route('save_user_as_favorite') }}',
+                    data : { id : id, action: 'add',  _token : '{{ csrf_token() }}' },
+                    success : function (data) {
+                        if (data.status == 1){
+                            selector.html(data.msg);
+                        }else {
+                            if (data.redirect_url){
+                                location.href= data.redirect_url;
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
