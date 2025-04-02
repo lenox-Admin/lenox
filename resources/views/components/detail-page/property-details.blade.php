@@ -25,7 +25,7 @@
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
-            'reg_adult' => 'Registered Adult Community '. (($ad->reg_adult && $ad->reg_adult != 'No') ? 'Available' : 'Not Available'),
+            'reg_adult' => ($ad->reg_adult && $ad->reg_adult != 'No') ? 'Registered Adult Community' : null,
         ];
 
     // For Multi Family For Sale
