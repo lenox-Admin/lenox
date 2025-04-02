@@ -36,7 +36,13 @@
                     @endforeach
                 </select>
             </div>
-            <span class="total-result">{{ $ads->total() }} results</span>
+            <span class="total-result">{{ $ads->total() }}
+                @if ($ads->total() == 1)
+                    result
+                @else
+                    results
+                @endif
+            </span>
         </div>
         
         <div class="ad-box-grid-view mt-3">
