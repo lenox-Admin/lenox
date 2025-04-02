@@ -1630,10 +1630,10 @@ h3.property-price {
 }
 
 .property-details .owner-company {
-    height: 84px;
-    width: 84px;
+    height: 90px;
+    width: 90px;
     bottom: inherit;
-    top: 88px;
+    top: 85px;
     border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
@@ -1770,14 +1770,9 @@ h3.property-price {
     gap: 16px;
 }
 
-.attachments-list .btn-primary-bordered:nth-child(odd) {
+.attachments-list .btn-primary-bordered {
     border-color: #000;
     color: #000;
-}
-
-.attachments-list .btn-primary-bordered:nth-child(even) {
-    border-color: #DB4D44;
-    color: #DB4D44;
 }
 
 .attachments-list a img {
