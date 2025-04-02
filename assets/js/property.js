@@ -66,7 +66,7 @@ $(document).on('ready', function() {
         // Validate all required inputs, selects, and textareas
         $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function () {
             const value = $(this).val()?.trim(); // Get and trim value in one step
-            const isValid = value; // Check if value is not empty or whitespace
+            const isValid = value && value.trim() !== "" && value !== "0";
 
             $(this).toggleClass('is-invalid', !isValid); // Add/remove 'is-invalid' class based on validity
             $(this).closest('.form-group').find('.invalid-feedback').toggle(!isValid); // Show/hide feedback
@@ -78,6 +78,19 @@ $(document).on('ready', function() {
         $(form).find('.url-input').each(function() {
             const urlValue = $(this).val().trim();
             if (urlValue && !isValidUrl(urlValue)) { // Validate only if there's a value
+                $(this).addClass('is-invalid');
+                $(this).next('.invalid-feedback').show();
+                valid = false;
+            } else {
+                $(this).removeClass('is-invalid');
+                $(this).next('.invalid-feedback').hide();
+            }
+        });
+
+        // Validate Zip Code fields if needed
+        $(form).find('.zipcode-input').each(function() {
+            const zipValue = $(this).val().trim();
+            if (zipValue && !isValidZip(zipValue)) { // Validate only if there's a value
                 $(this).addClass('is-invalid');
                 $(this).next('.invalid-feedback').show();
                 valid = false;
@@ -108,6 +121,11 @@ $(document).on('ready', function() {
         });
     
         return valid;
+    }
+
+    // Function to validate zip code (Modify the regex based on country requirements)
+    function isValidZip(zip) {
+        return /^[0-9]{5}(-[0-9]{4})?$/.test(zip); // US Zip Code format: 12345 or 12345-6789
     }
 
     $('#back-btn').on('click', function(e) {

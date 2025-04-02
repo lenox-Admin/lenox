@@ -74,7 +74,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="zip" class="form-label">Zip *</label>
-                                                            <input type="number" class="form-control" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
+                                                            <input type="number" class="form-control zipcode-input" id="zip" name="zipcode" placeholder="ex: 10001" value="{{ $ad->zipcode ?? '' }}" required>
                                                             <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                                         </div>
                                                     </div>
