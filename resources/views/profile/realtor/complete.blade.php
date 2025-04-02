@@ -137,7 +137,7 @@
                             <div class="col-sm-12">
                                 <div class="form-group add-more">
                                     <div class="header-row">
-                                        <button class="left-text" id="addMoreProperty">+ Add another property</button>
+                                        <button style="color: #DB4D44; font-size: 20px; font-weight: 500;" class="left-text" id="addMoreProperty">+ Add another property</button>
                                     </div>
                                 </div>
                             </div>
