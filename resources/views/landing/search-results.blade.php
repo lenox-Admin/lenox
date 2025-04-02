@@ -85,10 +85,10 @@
         $('#checkbox1').prop('checked', false);
         $("#max_lot_size option").removeAttr("disabled");
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-        $("#submitFilter.keep-values input[type='hidden']").each(function () {
-            if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]") {
+        $("#submitFilter input[type='hidden']").each(function () {
+            if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]" && !$(this).hasClass('keep-values')) {
                 $(this).val("");
-            }});
+        }});
         
         if (selectedCategory === 'residential_rental' || selectedCategory === 'residential_sale') {
                 let queryParams = getQueryParams();
