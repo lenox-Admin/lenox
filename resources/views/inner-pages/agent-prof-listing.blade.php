@@ -85,7 +85,7 @@
                                         </p>
                                     @endif
                                     <p class="contact">{{ formatPhoneNumber($user->mobile) }}</p>  
-                                    <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
+                                    <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
                                 </div>
                             </div>
                         </div>
