@@ -295,7 +295,6 @@ class UserController extends Controller
     public function store(Request $request)
     {
         
-        //dd($request);
 
         $rules = [
             'first_name'    => 'required',
@@ -304,7 +303,7 @@ class UserController extends Controller
             'mobile'    => 'required',
             'password'    => 'required|confirmed',
             'password_confirmation'    => 'required',
-            'agree'    => 'required',
+            // 'agree'    => 'required',
         ];
         $this->validate($request, $rules);
 
