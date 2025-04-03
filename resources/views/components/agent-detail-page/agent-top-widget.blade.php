@@ -18,12 +18,12 @@
             <p> {{ abbreviateAddress($user->street_num . ' ' . $user->street_name . ' ' . $user->street_type_text . "\n" .
                 $user->city . ', ' . $user->state . ' ' . $user->zipcode) }}</p>
             <p>
-                <img src="{{ asset('assets/img/phone.svg') }}" alt="Phone">
+                <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
             @if (!empty($user->website))                                            
                 <p>
-                    <img src="{{ asset('assets/img/globe.svg') }}" alt="website"> 
+                    <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
                     <a href="{{ $user->website }}">{{ $user->website }}</a>
                 </p>
             @endif
