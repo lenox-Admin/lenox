@@ -48,41 +48,72 @@
     </div>
 </div>
 
-<div class="modal fade" id="replyByEmail" tabindex="-1" role="dialog">
+<div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title"></h4>
+                <h2 class="modal-title">Contact Agent</h2>
             </div>
 
-            <form action="" id="replyByEmailForm" method="post"> @csrf
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="name" class="control-label">@lang('app.name'):</label>
-                        <input type="text" class="form-control" id="name" name="name" data-validation="required">
+            <div class="modal-body">
+                <div class="agent-details-popup">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-12">
+                            <img class="w-100" src="{{ asset('assets/img/agent-pic1.png') }}" alt="agent pic" />
+                        </div>
+                        <div class="col-md-8 col-sm-12">
+                            <div class="agent-details">
+                                <label>Listed by</label>
+                                <p class="name">James Wellington</p>
+                            </div>
+                            <div class="agent-details">
+                                <label>Associate</label>
+                                <p class="number">+1 (586) 218-5716</p>
+                            </div>
+                            <div class="agent-details">
+                                <label>Office</label>
+                                <p class="office">RE/MAX First</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="email" class="control-label">@lang('app.email'):</label>
-                        <input type="text" class="form-control" id="email" name="email">
+                </div>
+                <form action="" id="replyByEmailForm" method="post">
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                            <h3>Ask James a Question</h3>
+                            <p>The right agent every step of the way</p>
+                        </div>
+                        <div class="col-md-2 col-sm-12">
+                            <img class="w-100" src="{{ asset('assets/img/agent-popup-logo.svg') }}" alt="logo" />
+                        </div>
                     </div>
+                    <div class="d-flex rowfirst">
+                        <div class="form-group">
+                            <label for="name" class="control-label">@lang('app.name'):</label>
+                            <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name" data-validation="required">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                        <input type="text" class="form-control" id="phone_number" name="phone_number">
+                        <div class="form-group">
+                            <label for="email" class="control-label">@lang('app.email'):</label>
+                            <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
+                            <input type="text" placeholder="Enter phone number" class="form-control" id="phone_number" name="phone_number">
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
-                        <textarea class="form-control" id="message" name="message"></textarea>
+                        <textarea class="form-control" placeholder="Writer message" id="message" name="message"></textarea>
                     </div>
-
-                </div>
-                <div class="modal-footer">
-                    <input type="hidden" name="ad_id" value="{{ $ad->id }}" />
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('app.close')</button>
-                    <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com Terms of Use and Privacy Policy. </p>
+                    <div>
+                        <input type="hidden" name="ad_id" value="{{ $ad->id }}" />
+                        <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                    </div>
                 </div>
             </form>
         </div>
