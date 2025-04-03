@@ -51,12 +51,7 @@
                                     <span class="help-block"></span>
 
                                     <div class="row remember-me">
-                                        <div class="col-xs-12 col-sm-6">
-                                            <label class="checkbox">
-                                                <input type="checkbox" value="remember-me">Remember Me
-                                            </label>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-6">
+                                        <div class="col-xs-12 col-sm-12">
                                             <p class="forgotPassword">
                                                 <a href="#" data-toggle="modal" data-target="#forgotPasswordEmail">
                                                     @lang('app.forgot_password')</a>

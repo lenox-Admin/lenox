@@ -80,17 +80,8 @@
                         </div>
                     </div>
                     <div class="row  {{ $errors->has('agree')? 'has-error':'' }}">
-                        <div class="col-xs-3 col-sm-3 col-md-2">
-					<span class="button-checkbox">
-						* <label><input type="checkbox" name="agree" value="1" tabindex="7" /> I Agree </label>
-					</span>
-                        </div>
-                        <div class="col-xs-9 col-sm-9 col-md-10">
-                            <p class="forgotPassword">By registering I agree to 1-800RealEstate.com’s <a href="{{ route('single_page', 'terms-and-conditions') }}" target="_blank">Terms and Conditions</a> , <a href="{{ url('') }}/page/listing-terms-conditions" target="_blank">Listing Terms of Service</a> and <a href="{{ route('single_page', 'privacy-policy') }}" target="_blank">Privacy Policy</a>.</p>
-                        </div>
-
-                        <div class="col-sm-12">
-                            {!! $errors->has('agree')? '<p class="help-block">You must agree with the terms and conditions.</p>':'' !!}
+                        <div class="col-md-12 agree-text">
+                            <p>By registering I agree to 1-800RealEstate.com’s <a href="{{ route('single_page', 'terms-and-conditions') }}" target="_blank">Terms and Conditions</a> , <a href="{{ url('') }}/page/listing-terms-conditions" target="_blank">Listing Terms of Service</a> and <a href="{{ route('single_page', 'privacy-policy') }}" target="_blank">Privacy Policy</a>.</p>
                         </div>
                     </div>
                     <div class="row">

@@ -341,3 +341,17 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     font-weight: 600;
     color: #2A4089;
 }
+.login-signup-page .row .agree-text p {
+    color: #666;
+    text-align: left;
+    font-size: 16px;
+    line-height: 24px;
+}
+.login-signup-page .row .agree-text p a {
+    color: #2A4089;
+}
+.login-signup-page .row p.help-block {
+    color: red;
+    font-size: 12px;
+    margin: 0;
+}
