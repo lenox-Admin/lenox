@@ -201,7 +201,8 @@ class Ad extends Model
                 return "Land";
                 break;  
             case 'Rental':
-                return Constants::PROPERTY_TYPE['Rental'][$this->type] . "";
+                return isset(Constants::PROPERTY_TYPE['Rental'][$this->type]) ?
+                    Constants::PROPERTY_TYPE['Rental'][$this->type] : 'Rental';
                 break;        
             case 'Multi-Family':
                 return ($totalUnits[$this->total_units ?? 1]) . "-Family";
