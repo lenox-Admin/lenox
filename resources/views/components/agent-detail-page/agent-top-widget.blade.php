@@ -5,7 +5,31 @@
                 <img src="{{ $user->get_photo() }}" alt="logo">
             </div>
             <div class="firm-rating">
-                <img src="{{ asset('assets/img/stars.png') }}" alt="stars">
+                @if (!empty($user->averageRating) && $user->averageRating > 0)
+                    @php
+                        $fullStars = floor($user->averageRating); // Number of full stars
+                        $halfStar = ($user->averageRating - $fullStars) >= 0.5 ? 1 : 0; // Half star if rating has a fraction >= 0.5
+                        $emptyStars = 5 - ($fullStars + $halfStar); // Remaining empty stars
+                    @endphp
+
+                    <div class="rating-stars">
+                        {{-- Full stars --}}
+                        @for ($i = 0; $i < $fullStars; $i++)
+                            <img src="{{ asset('assets/images/rating-star-filled.svg') }}" alt="Full Star">
+                        @endfor
+
+                        {{-- Half star --}}
+                        @if ($halfStar)
+                            <img src="{{ asset('assets/images/rating-star-half-filled.svg') }}" alt="Half Star">
+                        @endif
+
+                        {{-- Empty stars --}}
+                        @for ($i = 0; $i < $emptyStars; $i++)
+                            <img src="{{ asset('assets/images/rating-star-outline.svg') }}" alt="Empty Star">
+                        @endfor
+                    </div>
+                @endif
+
                 @if($user->ratings->count() != 0)
                     {{ $user->ratings->count() }} Reviews
                 @else
