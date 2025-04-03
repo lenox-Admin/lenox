@@ -1,7 +1,9 @@
 /* dashboard css */
-a:hover, a:focus {
+a:hover,
+a:focus {
     text-decoration: none;
 }
+
 .light-blue-button {
     padding: 10px 24px;
     border: 2px solid #0DB3C5;
@@ -15,7 +17,8 @@ a:hover, a:focus {
     line-height: 30px;
 }
 
-.light-blue-button:hover, .light-blue-button:focus {
+.light-blue-button:hover,
+.light-blue-button:focus {
     background: #021A47;
     color: #fff;
     text-decoration: none;
@@ -24,10 +27,12 @@ a:hover, a:focus {
 .light-blue-button span {
     margin-left: 13px;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in li {
     position: relative;
     margin: 26px 5px;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in li a {
     background: rgba(42, 64, 137, 0.1);
     border: 0;
@@ -37,10 +42,12 @@ ul.nav.navbar-nav.navbar-right.logged-in li a {
     gap: 13px;
     align-items: center;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in li a i {
     color: #2A4089;
     font-size: 15px;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu {
     top: 71px;
     width: auto;
@@ -51,41 +58,52 @@ ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu {
     left: inherit;
     background: #fff;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown:hover .dropdown-menu {
     display: none;
 }
-ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li.open>.dropdown-menu, ul.nav.navbar-nav.navbar-right.logged-in .dropdown.open:hover .dropdown-menu {
+
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li.open>.dropdown-menu,
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown.open:hover .dropdown-menu {
     display: block;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li {
     margin: 0;
     border-bottom: 1px solid rgb(0 0 0 / 10%);
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li:last-child {
     border-bottom: 0;
 }
-ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a{
+
+ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a {
     color: #666;
     background: none;
     padding: 16px;
     gap: 8px;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in .dropdown-menu li a.text-red {
     color: #DB4D44;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon {
     width: 30px;
     height: 30px;
 }
+
 ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     width: 30px;
     height: 30px;
     object-fit: cover;
     border-radius: 50%;
 }
+
 .mt-96 {
     margin-top: 96px;
 }
+
 .dashboard .sidebar {
     background-color: #fff;
     padding: 15px;
@@ -125,14 +143,16 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     width: 100%;
 }
 
-.dashboard .sidebar ul li a:hover, .dashboard .sidebar ul li.active a {
+.dashboard .sidebar ul li a:hover,
+.dashboard .sidebar ul li.active a {
     background-color: #2A4089;
     text-decoration: none;
     color: #fff;
 }
 
-.dashboard .sidebar ul li a:hover img, .dashboard .sidebar ul li.active a img {
-    filter:invert(100%) brightness(200%) contrast(100%);
+.dashboard .sidebar ul li a:hover img,
+.dashboard .sidebar ul li.active a img {
+    filter: invert(100%) brightness(200%) contrast(100%);
 }
 
 .dashboard .sidebar ul li a.menu-toggle .expand-icon {
@@ -161,9 +181,11 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     padding: 40px;
     min-height: 100vh;
 }
+
 .dashboard .dashboard-main-content {
     padding: 80px;
 }
+
 .signup-welcome-text p.welcome-text {
     font-weight: 500;
     color: #000;
@@ -171,9 +193,11 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     line-height: 24px;
     margin-bottom: 25px;
 }
-.signup-welcome-text p.welcome-text span{
+
+.signup-welcome-text p.welcome-text span {
     color: #0DB3C5;
 }
+
 .signup-welcome-text h2 {
     font-size: 30px;
     line-height: 45px;
@@ -181,18 +205,21 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     font-weight: 700;
     margin: 0;
 }
-.signup-welcome-text p{
+
+.signup-welcome-text p {
     color: #2A4089;
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
 }
+
 .profile-icon-full {
     height: 100px;
     width: 100px;
     display: block;
     margin-bottom: 20px;
 }
+
 .profile-icon-full img {
     width: 100px;
     height: 100px;
@@ -200,45 +227,117 @@ ul.nav.navbar-nav.navbar-right.logged-in li .profile-icon img {
     border-radius: 50%;
     border: 1px solid #80808052;
 }
+
 .signup-text {
     margin: 30px 80px 0 0;
 }
-.signup-text p{
+
+.signup-text p {
     margin-bottom: 20px;
     color: #000;
     font-size: 16px;
     line-height: 24px;
 }
+
 .owner-welcome-container {
-    h3{
-        font-size:30px;
+    h3 {
+        font-size: 30px;
     }
-    h4{
-        font-size:24px;
+
+    h4 {
+        font-size: 24px;
     }
-    p{
-        font-size:16px;
+
+    p {
+        font-size: 16px;
     }
-    .welcome-text{
-        font-size:30px !important;
+
+    .welcome-text {
+        font-size: 30px !important;
     }
+
     .summary-card {
         border-radius: 10px;
         padding: 5px 20px 15px;
         text-align: left;
         font-weight: bold;
     }
+
     .total-properties {
         background-color: #d4f1f9;
     }
+
     .active-properties {
         background-color: #d4f9d4;
     }
+
     .inactive-properties {
         background-color: #f9f1d4;
     }
+
     .profile-icon-full {
         display: block;
         margin: 25px auto;
     }
+}
+
+.login-signup-page .row h1 {
+    font-size: 60px;
+    font-weight: 800;
+    margin: 0;
+    padding: 70px 0 20px;
+    color: #000;
+}
+.login-signup-page .row p {
+    font-size: 20px;
+    line-height: 30px;
+    color: #000;
+    margin: 20px 0 0;
+}
+.login-signup-box {
+    border: 1px solid #0000002E;
+    border-radius: 20px;
+    padding: 40px;
+    margin-top: 30px;
+}
+.loginForm .input-group {
+    margin-bottom: 30px;
+}
+.loginForm .input-group:last-child {
+    margin-bottom: 5px;
+}
+.loginForm .input-group label {
+    font-size: 16px;
+    font-weight: 400;
+    color: #000;
+}
+.loginForm .input-group .form-control,
+.loginForm .input-group .form-control:not(:first-child):not(:last-child) {
+    border-radius: 14px;
+}
+.remember-me .checkbox {
+    padding: 0 0 0 25px;
+    margin: 0;
+}
+.login-signup-page .row p.forgotPassword {
+    margin: 0;
+    text-align: right;
+    font-size: 16px;
+    line-height: 24px;
+}
+.login-signup-box .btn.btn-primary {
+    margin: 25px auto 0;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    display: block;
+}
+.login-signup-page .authTitle {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+.login-signup-page .authTitle a {
+    font-weight: 600;
+    color: #2A4089;
 }
