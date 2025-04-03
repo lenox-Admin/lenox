@@ -924,6 +924,7 @@ div.absolute {
     border: 0;
     padding: 20px 0;
 }
+
 .more-filter .checkbox-group.others .checkbox-label {
     border: 0;
     padding: 0;
@@ -933,18 +934,21 @@ div.absolute {
     align-items: flex-start;
     font-size: 14px;
 }
+
 .more-filter .checkbox-group.others .checkbox-custom {
     margin: 2px 0 0;
     display: inline-block;
     max-width: 20px;
     width: 100%;
 }
+
 .more-filter .checkbox-group.others input[type="checkbox"]:checked+.checkbox-label .checkbox-custom:after {
     margin: 0 3px;
     padding: 0;
     position: relative;
     top: -3px;
 }
+
 .more-filter .checkbox-group.first .cinput[type="checkbox"]:checked+.checkbox-label,
 .more-filter .checkbox-group.others .cinput[type="checkbox"]:checked+.checkbox-label {
     background: transparent;
@@ -1565,7 +1569,7 @@ h3.property-price {
 
 .property-details .inline-property-details .additional-info:nth-child(4n):before {
     content: none;
-} 
+}
 
 .property-details .inline-property-details .property-info .additional-info {
     height: 20px;
@@ -1575,6 +1579,7 @@ h3.property-price {
     display: flex;
     gap: 100px;
 }
+
 .property-details .inline-property-details .top-row .property-info {
     flex-wrap: wrap;
     gap: 5px 8px;
@@ -1622,8 +1627,6 @@ h3.property-price {
     visibility: visible;
     opacity: 1;
 }
-
-
 
 .property-details .owner-image {
     height: 140px;
@@ -1726,20 +1729,25 @@ h3.property-price {
     margin-top: 50px;
     margin-bottom: 50px;
 }
-.unit-info h3, 
+
+.unit-info h3,
 .included-appliances h3 {
     padding: 0;
     margin: 0;
 }
+
 .unit-info .unit-box {
     background: #fff;
     padding: 12px 16px;
 }
+
 .unit-info .unit-box h3 {
     margin: 0;
     font-size: 20px;
 }
-.unit-info .unit-box p, .included-appliances p {
+
+.unit-info .unit-box p,
+.included-appliances p {
     margin: 0;
     font-size: 20px;
     font-weight: 500;
@@ -1750,6 +1758,7 @@ h3.property-price {
     padding: 10px;
     background: #f9f9f9;
 }
+
 .included-appliances p {
     margin: 3px 0 0;
     color: #000000;
@@ -1771,19 +1780,16 @@ h3.property-price {
     gap: 16px;
 }
 
-.attachments-list .btn-primary-bordered {
-    border-color: #000;
-    color: #000;
-}
-
 .attachments-list a img {
     margin: -5px 8px 0 0;
 }
-.research-container{
+
+.research-container {
     background: #F9F9F9;
     border-radius: 30px;
     border: 1px solid #021A47;
 }
+
 .right-pane {
     padding-top: 0px;
     padding-bottom: 10px;
@@ -1798,9 +1804,11 @@ h3.property-price {
     border-radius: 20px 20px 0 0;
     margin-bottom: 23px;
 }
-.prof-services{
+
+.prof-services {
     margin: 0 20px 23px;
 }
+
 .right-pane .prof-services a {
     padding: 7px 10px 7px 60px;
     box-sizing: border-box;
@@ -1814,7 +1822,8 @@ h3.property-price {
     position: relative;
     border-radius: 15px;
 }
-.right-pane .prof-services a img{
+
+.right-pane .prof-services a img {
     position: absolute;
     left: -10px;
 }
@@ -1825,93 +1834,113 @@ h3.property-price {
     line-height: 24px;
 }
 
-.bottom-flex{
+.bottom-flex {
     display: flex;
     gap: 15px;
     margin-top: 50px;
 }
+
 .flex-item {
     width: 100%;
 }
+
 .flex-item.mortgage-calculator {
     width: 100%;
     flex: 0 0 33%;
 }
-.mortgage-container{
+
+.mortgage-container {
     background: #F9F9F9;
     border-radius: 30px;
     border: 1px solid #021A47;
     padding: 9px 30px 25px;
-    color: #2A4089;;
+    color: #2A4089;
+    ;
 }
-.mortgage-container h3{
+
+.mortgage-container h3 {
     margin: 0;
     text-align: center;
 }
-.mortgage-container p{
+
+.mortgage-container p {
     font-size: 12px;
 }
-.mortgage-container .form-group{
+
+.mortgage-container .form-group {
     margin-bottom: 0;
 }
-.mortgage-container .form-group label{
+
+.mortgage-container .form-group label {
     font-size: 20px;
     line-height: 30px;
     color: #2A4089;
-font-size: 20px;
-font-style: normal;
-font-weight: 500;
-margin-bottom: 0;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    margin-bottom: 0;
 }
-.mortgage-container .radio-inline{
+
+.mortgage-container .radio-inline {
     padding-left: 15px;
     font-size: 12px;
 }
-.mortgage-container .radio-inline input[type=radio]{
+
+.mortgage-container .radio-inline input[type=radio] {
     margin-left: -15px;
     margin-top: 6px;
 }
-.btn-dark-blue{
+
+.btn-dark-blue {
     background: #021A47;
     border: 2px solid #2A4089;
 }
-.property-details .bottom-user-details .agent-section h4{
+
+.property-details .bottom-user-details .agent-section h4 {
     font-size: 32px;
-font-style: normal;
-font-weight: 600;
-line-height: 48px
+    font-style: normal;
+    font-weight: 600;
+    line-height: 48px
 }
-.property-details .bottom-user-details .owner-image{
+
+.property-details .bottom-user-details .owner-image {
     height: 243px;
     width: 243px;
 }
-.property-details .bottom-user-details .owner-company{
+
+.property-details .bottom-user-details .owner-company {
     height: 127px;
     width: 127px;
     top: inherit;
     bottom: -18px;
 }
-.property-details .bottom-user-details .agent-section p{
+
+.property-details .bottom-user-details .agent-section p {
     font-size: 20px;
     line-height: 30px;
 }
-.agent-section .dflex{
-    display: flex
-;
+
+.agent-section .dflex {
+    display: flex;
     justify-content: space-between;
 }
-.agent-section .dflex .right-item{
+
+.agent-section .dflex .right-item {
     display: flex;
     flex-direction: column;
 }
+
 .social-media {
     margin-top: 16px;
     text-align: center;
 }
-.more-additional-details{
+
+.more-additional-details {
     font-size: 10px;
-    color: #2A4089;;
+    color: #2A4089;
+    ;
 }
+
 /* --- Responsive Styles --- */
 @media (max-width: 1024px) {
     .slide {
@@ -2011,6 +2040,7 @@ line-height: 48px
     h3.property-price {
         font-size: 22px;
     }
+
     .additional-info {
         font-size: 18px;
     }
@@ -2096,33 +2126,40 @@ line-height: 48px
         display: block;
         clear: both;
     }
-    .bottom-flex, .agent-section .dflex{
-flex-direction: column;
+
+    .bottom-flex,
+    .agent-section .dflex {
+        flex-direction: column;
     }
 }
-.no-result-found{
+
+.no-result-found {
     margin: 100px auto;
     text-align: center;
     max-width: 500px;
 }
-.no-result-found img{
+
+.no-result-found img {
     margin-bottom: 20px;
 }
-.no-result-found h3{
+
+.no-result-found h3 {
     font-size: 20px;
-font-style: normal;
-font-weight: 600;
-line-height: 30px;
-margin: 0;
-margin-bottom: 8px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30px;
+    margin: 0;
+    margin-bottom: 8px;
 }
-.no-result-found p{
+
+.no-result-found p {
     font-size: 16px;
-font-style: normal;
-font-weight: 400;
-line-height: 24px;
-color:#666666;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    color: #666666;
 }
+
 @media only screen and (max-width: 600px) {
     .dropdown-wrapper {
         flex-direction: column-reverse;
@@ -2132,4 +2169,81 @@ color:#666666;
     .search-filter .blue-button {
         flex: auto;
     }
+}
+
+.modal-header .close {
+    color: #000;
+    opacity: 1;
+    font-weight: 500;
+    font-size: 25px;
+    margin: 10px;
+}
+.contact-agent .modal-content, .modal-content {
+    border-radius: 20px;
+    padding: 0;
+}
+.w-75 .modal-dialog {
+    max-width: 900px;
+    width: 100%;
+}
+.contact-agent h2 {
+    font-size: 60px;
+    font-weight: 800;
+    margin: 0;
+    padding: 0;
+    line-height: 70px;
+}
+.agent-details-popup .agent-details {
+    margin-bottom: 25px;
+    flex-direction: column;
+}
+.agent-details-popup .agent-details label {
+    font-size:18px;
+    color: #666666;
+    font-weight: 400;
+}
+.agent-details-popup .agent-details p {
+    margin-bottom: 0;
+    color: #2A4089;
+}
+.agent-details-popup .agent-details p.name {
+    font-size: 30px;
+    font-weight: 700;
+}
+.agent-details-popup .agent-details p.number {
+    font-size: 24px;
+}
+.agent-details-popup .agent-details p.office {
+    color: #000000;
+    font-size: 24px;
+}
+.contact-agent form {
+    border: 1px solid #0000002E;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 30px;
+}
+.contact-agent form h3 {
+    font-size: 48px;
+    font-weight: 800;
+    padding: 0 0 10px;
+    margin: 0;
+}
+.contact-agent form .rowfirst {
+    gap: 30px;
+}
+.contact-agent form .rowfirst .form-group {
+    flex: 1;
+}
+.contact-agent form p {
+    font-size: 20px;
+}
+.contact-agent form p.terms {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.contact-agent form .btn-primary.btn {
+    font-size: 18px;
+    padding: 12px 18px;
 }
