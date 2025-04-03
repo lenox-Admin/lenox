@@ -92,7 +92,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-12">
-                                                    <p style="color: #000; font-weight: 500;">By submitting a property you agree to our <a href="{{ url('') }}/page/terms-and-conditions">Terms and conditions</a>, <a href="{{ url('') }}/page/listing-terms-conditions">Listing Terms</a> and agree to follow <a href="{{ url('/page/fair-housing') }}">Fair Housing</a> practices. You also agree that you are authorized to post the information, photos and videos.</p>
+                                                    <p style="color: #000; font-weight: 500;">By submitting a property you agree to our <a target="_blank" href="{{ url('') }}/page/terms-and-conditions">Terms and conditions</a>, <a target="_blank" href="{{ url('') }}/page/listing-terms-conditions">Listing Terms</a> and agree to follow <a target="_blank" href="{{ url('/page/fair-housing') }}">Fair Housing</a> practices. You also agree that you are authorized to post the information, photos and videos.</p>
                                                 </div>
                                                 @include('admin.property.include.buttons')
                                             </div>
