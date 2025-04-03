@@ -81,13 +81,13 @@
         $('#min_price, #max_price, #keyword, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built').val('');
         $('#page').val(1);
         $('input[name="beds"]', 'input[name="attached_bath"]').prop('checked', false);
-        $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets"], input[name="utilities"]').prop('checked', false);
+        $('.checkbox-group input[type="checkbox"], input[name="parking[]"], input[name="pets[]"], input[name="utilities[]"]').prop('checked', false);
         $('#checkbox1').prop('checked', false);
         $("#max_lot_size option").removeAttr("disabled");
         let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
         $("#submitFilter input[type='hidden']").each(function () {
             if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]" && !$(this).hasClass('keep-values')) {
-                $(this).val("");
+                $(this).remove();
         }});
         
         if (selectedCategory === 'residential_rental' || selectedCategory === 'residential_sale') {

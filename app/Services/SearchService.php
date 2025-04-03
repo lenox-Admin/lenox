@@ -167,7 +167,7 @@ class SearchService
                     $ads->whereRaw("(`attached_bath` + `half_bath` * 0.5) >= ?", [$value]);
                 } elseif (is_array($value)) {
                     $ads->whereIn($dbField, $value);
-                } elseif(!empty($value)) {
+                } else {
                     $value = str_replace(',', '', $value);
                     switch ($requestField) {
                         case 'min_price':
@@ -240,7 +240,6 @@ class SearchService
             $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
             $ads = $ads->orderBy($orderBy[0], $orderBy[1]);
         }
-
         return $ads;
     }
 }
