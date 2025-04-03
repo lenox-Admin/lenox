@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\User;
+use App\Media;
 use App\Contact_query;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -118,7 +119,15 @@ class PagesController extends Controller
         $users = $users->get();
         return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug]);
         // return view($this->theme . $pageSlug, compact('users'));
-    }    
+    }
+
+    public function agentAd(User $user){
+        $data = [
+            'user' => $user,
+            'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        ];
+        return view('inner-pages.agent-detail', $data);
+    }
 
     public function brokers(){
         return view('inner-pages.brokers');
@@ -330,10 +339,6 @@ class PagesController extends Controller
     
     public function maLeadFire(){
         return view('inner-pages.ma-lead-and-fire-law');
-    }
-
-    public function agentDetail(){
-        return view('inner-pages.agent-detail');
     }
 
     public function riScreeningTools(){
