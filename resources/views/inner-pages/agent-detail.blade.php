@@ -265,8 +265,8 @@ line-height: 36px
                                     <div class="firm-address">
                                         <p>Lenox Realty Group</p>
                                         <p>380 Broadway, Providence, RI</p>
-                                        <p><img src="{{ asset('assets/img/phone.svg') }}" alt="Phone"> <a href="Tel: 781-974-4117">781-974-4117</a></p>
-                                        <p><img src="{{ asset('assets/img/globe.svg') }}" alt="website"> <a href="#">LenoxManagement.com</a></p>
+                                        <p><img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone"> <a href="Tel: 781-974-4117">781-974-4117</a></p>
+                                        <p><img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> <a href="#">LenoxManagement.com</a></p>
                                         <div class="firm-social-media">
                                             <a href="#"><img src="{{ asset('assets/img/fb.svg') }}" alt="facebook"></a>
                                             <a href="#"><img src="{{ asset('assets/img/instagram.svg') }}" alt="Instagram"></a>
