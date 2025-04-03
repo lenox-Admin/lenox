@@ -115,23 +115,23 @@ class SearchService
         //Check Pets
         if(!empty($request->pets)) {
             foreach($request->pets as $pet) {
-                    switch ($pet) {
-                        case 'dogs':
-                            $ads->where('dogs', 'Dogs Allowed');
-                            break;
-                        case 'cats':
-                            $ads->where('cats', 'Cats Allowed');
-                            break;
-                        case 'both':
-                            $ads->where(function($subQuery){
-                                $subQuery->where('dogs', 'Dogs Allowed')
-                                    ->orWhere('cats', 'Cats Allowed');
-                            });
-                            break;
-                        case 'no':
-                            $ads->where('dogs', 'Dogs NOT Allowed')
-                                ->Where('cats', 'Cats NOT Allowed');
-                            break;
+                switch ($pet) {
+                    case 'dogs':
+                        $ads->where('dogs', 'Dogs Allowed');
+                        break;
+                    case 'cats':
+                        $ads->where('cats', 'Cats Allowed');
+                        break;
+                    case 'both':
+                        $ads->where(function($subQuery){
+                            $subQuery->where('dogs', 'Dogs Allowed')
+                                ->orWhere('cats', 'Cats Allowed');
+                        });
+                        break;
+                    case 'no':
+                        $ads->where('dogs', 'Dogs NOT Allowed')
+                            ->Where('cats', 'Cats NOT Allowed');
+                        break;
                 }
             }
         }
@@ -167,7 +167,7 @@ class SearchService
                     $ads->whereRaw("(`attached_bath` + `half_bath` * 0.5) >= ?", [$value]);
                 } elseif (is_array($value)) {
                     $ads->whereIn($dbField, $value);
-                } else {
+                } elseif(!empty($value)) {
                     $value = str_replace(',', '', $value);
                     switch ($requestField) {
                         case 'min_price':
