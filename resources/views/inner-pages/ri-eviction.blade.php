@@ -26,9 +26,6 @@
                             <a class="btn btn-navy-blue"
                                 href="https://www.courts.ri.gov/Pages/forms.aspx#Default=%7B%22k%22%3A%22%22%2C%22r%22%3A%5B%7B%22n%22%3A%22RIJFormType%22%2C%22t%22%3A%5B%22%5C%22%C7%82%C7%824576696374696f6e%5C%22%22%5D%2C%22o%22%3A%22OR%22%2C%22k%22%3Afalse%2C%22m%22%3A%7B%22%5C%22%C7%82%C7%824576696374696f6e%5C%22%22%3A%22Eviction%22%7D%7D%5D%2C%22l%22%3A1033%7D"
                                 target="_blank" rel="nofollow">RI Eviction Forms</a>
-                            <a class="btn btn-blue"
-                                href="http://webserver.rilin.state.ri.us/Statutes/title34/34-18.1/index.htm" target="_blank"
-                                rel="nofollow">Commercial Leasing in RI</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue"
@@ -44,9 +41,6 @@
                             <a class="btn btn-navy-blue"
                                 href="https://www.courts.ri.gov/Forms/Eviction%20-%20Notice%20of%20Termination%20of%20Tenancy.pdf"
                                 target="_blank" rel="nofollow">30 Day to Vacate form</a>
-                            <a class="btn btn-blue"
-                                href="https://www.courts.ri.gov/publicresources/forms/district%20court%20forms/forms/allitems.aspx"
-                                target="_blank" rel="nofollow">Court forms</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue"
