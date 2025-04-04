@@ -66,12 +66,14 @@
                                             <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
                                         @endif
                                     </a>
-                                    <div class="owner-image">
-                                        <img src="{{ $user->get_photo() }}" alt="user image">
-                                    </div>
-                                    <div class="owner-company">
-                                        <img src="{{ $user->get_agent_logo() }}" alt="logo">
-                                    </div>
+                                    <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" target="_blank">
+                                        <div class="owner-image">
+                                            <img src="{{ $user->get_photo() }}" alt="user image">
+                                        </div>
+                                        <div class="owner-company">
+                                            <img src="{{ $user->get_agent_logo() }}" alt="logo">
+                                        </div>
+                                    </a>
                                 </div>
                                 <div class="agent-info">
                                     <h3>{{ ucwords($user->company) }}</h3>
