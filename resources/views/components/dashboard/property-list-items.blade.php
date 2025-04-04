@@ -80,6 +80,23 @@
                         @endforeach
                     </ul>
                 </li>
+                <li>
+                    <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Extend Marketing</a>
+                    <div class="dropdown-menu submenu" data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
+                        <form action="">
+                            <h2>Extend marketing till</h2>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label for="marketing_date">Date:</label>
+                                        <input type="text" class="form-control datepicker" name="marketing_date" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Apply Changes</button>
+                        </form>
+                    </div>
+                </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
                 <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i> Delete</a></li>
             </ul>

@@ -120,6 +120,14 @@
     <script>
         // var $j = jQuery.noConflict();
         $(document).ready(function() {
+            function initDatepickers() {
+                $(".datepicker").datepicker("destroy").datepicker({
+                    dateFormat: "yy-mm-dd",
+                    changeMonth: true,
+                    minDate: new Date(),
+                    changeYear: true
+                });
+            }
             let table = $('#propertiesTableId').DataTable({
                 processing: true,
                 serverSide: true,
@@ -153,6 +161,8 @@
                     emptyTable: "You do not have any property" // Message for no data
                 },
                 fnDrawCallback: function(oSettings) {
+                    // Initialize datepicker every time table redraws
+                    initDatepickers();
                     if (oSettings._iRecordsTotal === 0) {
                         $('.dataTables_paginate').hide(); // Hide pagination if no records
                         
