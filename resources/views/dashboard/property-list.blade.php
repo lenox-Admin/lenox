@@ -47,7 +47,7 @@
                                         <th style="width:10%">PHOTOS</th>
                                         <th style="width:15%">NAME</th>
                                         <th style="width:20%">ADDRESS</th>
-                                        <th style="width:15%">DAYS OF MARKET</th>
+                                        <th style="width:15%">DAYS ON MARKET</th>
                                         <th style="width:10%">PRICE</th>
                                         <th style="width:15%">MARKETING ONLINE</th>
                                         <th style="width:10%">STATUS</th>
@@ -120,6 +120,14 @@
     <script>
         // var $j = jQuery.noConflict();
         $(document).ready(function() {
+            function initDatepickers() {
+                $(".datepicker").datepicker("destroy").datepicker({
+                    dateFormat: "yy-mm-dd",
+                    changeMonth: true,
+                    minDate: new Date(),
+                    changeYear: true
+                });
+            }
             let table = $('#propertiesTableId').DataTable({
                 processing: true,
                 serverSide: true,
@@ -153,6 +161,8 @@
                     emptyTable: "You do not have any property" // Message for no data
                 },
                 fnDrawCallback: function(oSettings) {
+                    // Initialize datepicker every time table redraws
+                    initDatepickers();
                     if (oSettings._iRecordsTotal === 0) {
                         $('.dataTables_paginate').hide(); // Hide pagination if no records
                         
@@ -243,6 +253,35 @@
                     success: function(data) {
                         toastr.success(data.message)
                         table.ajax.reload();
+                    }
+                });
+            });
+
+            $(document).on('submit', '.extendMarketingForm', function(event) {
+                event.preventDefault();
+
+                let form = $(this);
+                let formData = form.serialize();
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: "POST",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        if (data?.success) {
+                            toastr.success(data.message || 'Success!');
+                            if (typeof table !== 'undefined') {
+                                table.ajax.reload(); // If you're using DataTables instance
+                            }
+                        } else {
+                            toastr.error(data.message || 'Something went wrong.');
+                        }
+                    },
+                    error: function(xhr) {
+                        toastr.error("Something went wrong");
                     }
                 });
             });

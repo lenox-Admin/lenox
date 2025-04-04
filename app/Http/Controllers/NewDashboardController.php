@@ -84,6 +84,25 @@ class NewDashboardController extends Controller
     }
 
     /**
+     * extendMarketingDays
+     *
+     * @param  mixed $request
+     * @param  mixed $ad
+     * @return void
+     */
+    public function extendMarketingDays(Request $request, Ad $ad) {
+        if (!$request->filled('marketing_date')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please enter a valid date!'
+            ]);
+        }
+        $ad->end_date = $request->marketing_date;
+        $ad->save();
+        return response()->json(['success' => true, 'message' => 'Days on market has been changed!']);
+    }
+
+    /**
      * storeOpenHouseDetails
      *
      * @param  mixed $request

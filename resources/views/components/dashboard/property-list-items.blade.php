@@ -14,7 +14,7 @@
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
         <h5 class="blue-text fs-20">{{ $ad->title }}</h5>
     </a>
-    <p class="grey-text">{{ $ad->sale_type_text }}</p>
+    <p class="grey-text">{{ $ad->sale_type_text }} For {{ (in_array($ad->sale_type, ['Commercial_Rental', 'Rental'])) ? 'Rent' : 'Sale' }}</p>
 </td>
 <td>
     <p>
@@ -79,6 +79,23 @@
                             <li><a href="#" class="change-status" data-status="{{ $key }}"><span class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}</a></li>
                         @endforeach
                     </ul>
+                </li>
+                <li>
+                    <a href="#" class="extend-marketing"><i class="fa fa-bullhorn"></i>Extend Marketing</a>
+                    <div class="extend-dropdown">
+                        <form class="extendMarketingForm" method="POST" action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
+                            <h2>Extend marketing till</h2>
+                            <div class="row mb-5">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label for="marketing_date">Date:</label>
+                                        <input type="text" class="form-control datepicker" name="marketing_date" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-navy-blue">Apply Changes</button>
+                        </form>
+                    </div>
                 </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
                 <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i> Delete</a></li>
