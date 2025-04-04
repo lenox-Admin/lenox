@@ -47,7 +47,7 @@
                                         <th style="width:10%">PHOTOS</th>
                                         <th style="width:15%">NAME</th>
                                         <th style="width:20%">ADDRESS</th>
-                                        <th style="width:15%">DAYS OF MARKET</th>
+                                        <th style="width:15%">DAYS ON MARKET</th>
                                         <th style="width:10%">PRICE</th>
                                         <th style="width:15%">MARKETING ONLINE</th>
                                         <th style="width:10%">STATUS</th>
@@ -253,6 +253,35 @@
                     success: function(data) {
                         toastr.success(data.message)
                         table.ajax.reload();
+                    }
+                });
+            });
+
+            $(document).on('submit', '.extendMarketingForm', function(event) {
+                event.preventDefault();
+
+                let form = $(this);
+                let formData = form.serialize();
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: "POST",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        if (data?.success) {
+                            toastr.success(data.message || 'Success!');
+                            if (typeof table !== 'undefined') {
+                                table.ajax.reload(); // If you're using DataTables instance
+                            }
+                        } else {
+                            toastr.error(data.message || 'Something went wrong.');
+                        }
+                    },
+                    error: function(xhr) {
+                        toastr.error("Something went wrong");
                     }
                 });
             });

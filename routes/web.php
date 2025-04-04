@@ -267,6 +267,7 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
         Route::group(['prefix' => 'property', 'as' => 'property.', 'middleware' => 'only_seller_access'], function() {
             Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
             Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
+            Route::post('/extend-marketing/{ad}', ['as'=>'extend-marketing', 'uses' => 'NewDashboardController@extendMarketingDays']);
             Route::post('/store-open-house/{ad}', ['as'=>'store-open-house', 'uses' => 'NewDashboardController@storeOpenHouseDetails']);
             Route::get('/create/{step}', 'PropertyController@create')->name('create');
             Route::post('/create/{step}', 'PropertyController@store')->name('store');

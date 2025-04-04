@@ -14,7 +14,7 @@
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
         <h5 class="blue-text fs-20">{{ $ad->title }}</h5>
     </a>
-    <p class="grey-text">{{ $ad->sale_type_text }}</p>
+    <p class="grey-text">{{ $ad->sale_type_text }} For {{ (in_array($ad->sale_type, ['Commercial_Rental', 'Rental'])) ? 'Rent' : 'Sale' }}</p>
 </td>
 <td>
     <p>
@@ -82,8 +82,8 @@
                 </li>
                 <li>
                     <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Extend Marketing</a>
-                    <div class="dropdown-menu submenu" data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
-                        <form action="">
+                    <div class="dropdown-menu submenu">
+                        <form class="extendMarketingForm" method="POST" action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
                             <h2>Extend marketing till</h2>
                             <div class="row">
                                 <div class="col-sm-12">
