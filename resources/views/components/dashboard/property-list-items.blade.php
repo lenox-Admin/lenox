@@ -81,11 +81,11 @@
                     </ul>
                 </li>
                 <li>
-                    <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Extend Marketing</a>
-                    <div class="dropdown-menu submenu">
+                    <a href="#" class="extend-marketing"><i class="fa fa-bullhorn"></i>Extend Marketing</a>
+                    <div class="extend-dropdown">
                         <form class="extendMarketingForm" method="POST" action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
                             <h2>Extend marketing till</h2>
-                            <div class="row">
+                            <div class="row mb-5">
                                 <div class="col-sm-12">
                                     <div class="form-group">
                                         <label for="marketing_date">Date:</label>
@@ -93,7 +93,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary">Apply Changes</button>
+                            <button type="submit" class="btn btn-primary btn-navy-blue">Apply Changes</button>
                         </form>
                     </div>
                 </li>
