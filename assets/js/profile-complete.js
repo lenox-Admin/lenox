@@ -1,3 +1,4 @@
+let selectedFiles = []; // Array to store selected files
 $(document).ready(function() {
 
     var currentTab = 0; // Current tab is set to be the first tab (0)
@@ -119,9 +120,11 @@ $(document).ready(function() {
             cropPromises.push(logoPromise);
         }
         // Handle additional selected images
-        selectedFiles.forEach((file) => {
-            formData.append('photo6[]', file);
-        });
+        if(selectedFiles) {
+            selectedFiles.forEach((file) => {
+                formData.append('photo6[]', file);
+            });
+        }
 
         // Wait for all cropping to complete, then make the AJAX call
         Promise.all(cropPromises).then(function() {
