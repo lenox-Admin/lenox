@@ -1,4 +1,4 @@
-.table{
+.table {
     background-color: #fff;
     border-bottom: 1px solid #eee;
 
@@ -6,20 +6,25 @@
         cursor: pointer;
         background-color: #eee;
     }
+
     tbody tr td {
         padding: 10px;
         vertical-align: middle;
         border-top-color: #eee;
     }
+
     tbody tr.selected td {
         background-color: #eee;
     }
+
     tr td:first-child {
         width: 38px;
     }
+
     th {
         text-align: left;
     }
+
     img {
         width: auto;
         object-fit: contain;
@@ -27,69 +32,98 @@
         max-width: 400px;
         border-radius: 13px;
     }
+
     /* Ensure the dropdown button and share icon stay aligned in DataTable */
     .btn-group.share-dropdown {
-        display: inline-block;  /* Keeps the button and dropdown inline */
-        position: relative;  /* Ensure the dropdown is properly positioned */
-        vertical-align: middle;  /* Align elements vertically */
-        margin-left: 5px; /* Add some space between the "Remove" and "Share" buttons */
+        display: inline-block;
+        /* Keeps the button and dropdown inline */
+        position: relative;
+        /* Ensure the dropdown is properly positioned */
+        vertical-align: middle;
+        /* Align elements vertically */
+        margin-left: 5px;
+        /* Add some space between the "Remove" and "Share" buttons */
     }
 
     .btn-group .dropdown-menu {
-        max-width: 160px;  /* Ensure dropdown has a reasonable width */
-        background-color: #fff;  /* White background */
-        border-radius: 4px;  /* Rounded corners */
-        box-shadow: 0 6px 12px rgba(0,0,0,.175);  /* Shadow for dropdown */
-        border: 1px solid #ccc;  /* Border for dropdown */
-        padding: 0;  /* Remove padding */
-        margin-top: 5px;  /* Ensure there’s space above the dropdown */
+        max-width: 160px;
+        /* Ensure dropdown has a reasonable width */
+        background-color: #fff;
+        /* White background */
+        border-radius: 4px;
+        /* Rounded corners */
+        box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+        /* Shadow for dropdown */
+        border: 1px solid #ccc;
+        /* Border for dropdown */
+        padding: 0;
+        /* Remove padding */
+        margin-top: 5px;
+        /* Ensure there’s space above the dropdown */
     }
 
     /* Style dropdown menu items */
     .btn-group .dropdown-menu li a {
-        padding: 8px 16px;  /* Add padding around menu items */
-        font-size: 14px;  /* Adjust font size */
-        color: #333;  /* Set color for items */
+        padding: 8px 16px;
+        /* Add padding around menu items */
+        font-size: 14px;
+        /* Adjust font size */
+        color: #333;
+        /* Set color for items */
     }
 
     /* Hover effect on menu items */
     .btn-group .dropdown-menu li a:hover {
-        background-color: #f8f8f8;  /* Light background on hover */
-        color: #007bff;  /* Blue color on hover */
+        background-color: #f8f8f8;
+        /* Light background on hover */
+        color: #007bff;
+        /* Blue color on hover */
     }
 
     /* Make sure the dropdown toggle button is aligned */
     .btn-group .dropdown-toggle {
-        padding: 5px 10px;  /* Padding around the icon */
-        display: inline-block;  /* Keep the button inline */
-        vertical-align: middle;  /* Align with other elements */
+        padding: 5px 10px;
+        /* Padding around the icon */
+        display: inline-block;
+        /* Keep the button inline */
+        vertical-align: middle;
+        /* Align with other elements */
     }
 
     /* Prevent dropdown from disrupting table layout */
     .dataTable tbody td.text-center {
-        padding-left: 10px;  /* Add space between icons */
-        padding-right: 10px;  /* Add space between icons */
+        padding-left: 10px;
+        /* Add space between icons */
+        padding-right: 10px;
+        /* Add space between icons */
     }
 
     /* Ensure dropdown appears correctly on top of other elements */
     .btn-group .dropdown-menu {
-        z-index: 9999;  /* Ensure the dropdown appears on top */
+        z-index: 9999;
+        /* Ensure the dropdown appears on top */
     }
 
     /* Specific adjustments for Bootstrap DataTable responsiveness */
     .dataTable td {
-        white-space: nowrap;  /* Prevent text from wrapping inside cells */
+        white-space: nowrap;
+        /* Prevent text from wrapping inside cells */
     }
 
     div .share-dropdown.btn-group .dropdown-toggle {
         margin: -7px 0 0;
     }
+
     .share-dropdown.show {
         display: inline-block !important;
     }
 }
 
-table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after, table.dataTable thead .sorting_asc_disabled:after, table.dataTable thead .sorting_desc_disabled:after {
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_desc:after,
+table.dataTable thead .sorting_asc_disabled:after,
+table.dataTable thead .sorting_desc_disabled:after {
     position: relative;
     bottom: 0;
     right: inherit;
@@ -102,18 +136,22 @@ table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, 
     th {
         text-align: left;
     }
+
     img {
         width: 100px;
     }
+
     i {
         font-size: 18px;
     }
 }
+
 .share-option i {
     margin-right: 12px;
 }
 
-#propertiesTableId{
+#propertiesTableId {
+
     /* Ensure the dropdown stays inside the screen */
     .dropdown-menu {
         right: auto !important;
@@ -127,7 +165,7 @@ table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, 
     }
 
     /* Proper styling for nested submenus */
-    .dropdown-menu > li {
+    .dropdown-menu>li {
         position: relative;
     }
 
@@ -142,15 +180,18 @@ table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, 
     .dropdown-menu li:hover .submenu {
         display: block;
     }
+
     .dropdown-menu i {
         margin-right: 7px;
     }
+
     .dropdown-submenu {
         position: relative;
     }
-    
+
     .dropdown-submenu .dropdown-menu {
-        display: none; /* Hide submenus by default */
+        display: none;
+        /* Hide submenus by default */
         position: absolute;
         left: 100%;
         top: 0;
@@ -160,7 +201,7 @@ table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, 
         z-index: 1000;
         padding: 10px;
     }
-    
+
     .dropdown-submenu:hover .dropdown-menu {
         display: block;
     }
@@ -174,15 +215,28 @@ table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, 
     }
 
 }
-    
 
-div.dataTables_paginate {text-align: left!important}
-.pagination>li a, .pagination>li span, .pagination>li>a:hover, .pagination>li>span:hover, .pagination>li>a:focus, .pagination>li>span:focus {
+
+div.dataTables_paginate {
+    text-align: left !important
+}
+
+.pagination>li a,
+.pagination>li span,
+.pagination>li>a:hover,
+.pagination>li>span:hover,
+.pagination>li>a:focus,
+.pagination>li>span:focus {
     border: none;
     background: none;
 }
 
-.pagination>.active>a, .pagination>.active>span, .pagination>.active>a:hover, .pagination>.active>span:hover, .pagination>.active>a:focus, .pagination>.active>span:focus{
+.pagination>.active>a,
+.pagination>.active>span,
+.pagination>.active>a:hover,
+.pagination>.active>span:hover,
+.pagination>.active>a:focus,
+.pagination>.active>span:focus {
     background-color: #2A4089;
     border-color: #2A4089;
     border-radius: 25%;
@@ -199,34 +253,41 @@ div.dataTables_paginate {text-align: left!important}
     border-bottom: none !important;
 }
 
-.badge{
+.badge {
     padding: 7px 13px;
     font-weight: 500;
     border-radius: 16px;
 }
+
 .status-active {
     background: #0db3c5;
 }
+
 .status-pending {
     background: #E3B730;
 }
+
 .status-disabled {
     background: #666666;
 }
+
 .status-sold {
     background: #DB4D44;
 }
+
 .status-draft {
-    background-color: #2A4089; /* Light Grey */
+    background-color: #2A4089;
+    /* Light Grey */
 }
 
 .grey-text {
     color: #666666;
 }
 
-.fs-20{
+.fs-20 {
     font-size: 20px;
 }
+
 .blue-text {
     color: #2A4089;
 }
@@ -265,26 +326,30 @@ div.dataTables_paginate {text-align: left!important}
 }
 
 .select-wrapper::after {
-    content: "\f107"; /* Font Awesome caret-down */
+    content: "\f107";
+    /* Font Awesome caret-down */
     font-family: "FontAwesome";
     position: absolute;
     right: 15px;
-    font-size:20px;
+    font-size: 20px;
     top: 50%;
     transform: translateY(-50%);
     color: #aaa;
-    pointer-events: none; /* Prevent interaction */
+    pointer-events: none;
+    /* Prevent interaction */
 }
 
-.select-wrapper select:valid + ::after {
+.select-wrapper select:valid+ ::after {
     color: #aaa;
 }
-.select-wrapper select:not(:invalid) + ::after {
+
+.select-wrapper select:not(:invalid)+ ::after {
     color: #aaa;
 }
 
 .form-control-select {
-    appearance: none; /* Removes default arrow */
+    appearance: none;
+    /* Removes default arrow */
     -webkit-appearance: none;
     -moz-appearance: none;
     padding: 13px;
@@ -295,7 +360,8 @@ div.dataTables_paginate {text-align: left!important}
     color: #1c3880;
     width: 100%;
     background: #fff;
-    padding-right: 40px; /* Space for the caret */
+    padding-right: 40px;
+    /* Space for the caret */
 }
 
 .btn-save {
@@ -311,4 +377,46 @@ div.dataTables_paginate {text-align: left!important}
 
 .gap-15 {
     gap: 15px;
+}
+
+.extend-dropdown {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: auto;
+    display: none;
+    transform: translateX(-100%);
+    right: auto !important;
+    left: auto !important;
+    padding: 16px;
+
+    border-radius: 14px;
+    border: 1px solid rgba(42, 64, 137, 0.10);
+    background: #FFF;
+    box-shadow: 0px 16px 32px 0px rgba(0, 0, 0, 0.10);
+}
+
+.extend-dropdown h2 {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+.extend-dropdown .btn-navy-blue {
+    border-radius: 8px;
+    border: 2px solid #0DB3C5;
+    background: #021A47;
+    padding: 10px 16px 12px 16px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    width: 100%;
+}
+
+.extend-dropdown .btn-navy-blue:hover {
+    background: #265a88;
 }
