@@ -30,7 +30,7 @@
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="http://fairhaven-ma.gov/pages/fairhavenma_webdocs/about%C2%A0" target="_blank" rel="nofollow">Fairhaven</a>
                             <a class="btn btn-blue" href="http://www.fallriverma.org/" target="_blank" rel="nofollow">Fall River</a>
-                            <a class="btn btn-navy-blue-outline" href="http://www.middleborough.com/" target="_blank" rel="nofollow">Middleborough</a>
+                            <a class="btn btn-navy-blue-outline" href="https://www.middleboroughma.gov/" target="_blank" rel="nofollow">Middleborough</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="http://www.newbedford-ma.gov/%C2%A0" target="_blank" rel="nofollow">New Bedford</a>

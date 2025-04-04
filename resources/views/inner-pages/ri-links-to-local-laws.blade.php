@@ -23,8 +23,8 @@
                     <div class="right state-resource-container">
                         <h3>State resources</h3>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://www.courts.ri.gov/Courts/districtcourt/PDF/Handbook.pdf" target="_blank" rel="nofollow">Landlord Tenant Handbook</a>
-                            <a class="btn btn-blue" href="http://www.rils.org/documents/tenant_rights.pdf" target="_blank" rel="nofollow">Tenant Rights</a>
+                            <a class="btn btn-navy-blue" href="https://www.jud.ct.gov/Publications/hm031.pdf" target="_blank" rel="nofollow">Landlord Tenant Handbook</a>
+                            <a class="btn btn-blue" href="https://ctlawhelp.org/en/tenants-renters-rights-laws" target="_blank" rel="nofollow">Tenant Rights</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.hud.gov/states/rhode_island" target="_blank" rel="nofollow">Rhode Island HUD</a>
@@ -32,10 +32,10 @@
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.providenceapartmentassociation.com/" target="_blank" rel="nofollow">Providence Apartment Association</a>
-                            <a class="btn btn-blue" href="https://www.propublica.org/article/what-you-need-to-know-about-how-section-8-really-works" target="_blank" rel="nofollow">Section 8 Information</a>
+                            <a class="btn btn-blue" href="https://portal.ct.gov/doh/doh/programs/section-8-housing-choice-voucher-program" target="_blank" rel="nofollow">Section 8 Information</a>
                         </div>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://www.justice.gov/crt/fair-housing-act-2" target="_blank" rel="nofollow">Federal Fair Housing Act</a>
+                            <a class="btn btn-navy-blue" href="https://ctfairhousing.org/" target="_blank" rel="nofollow">Federal Fair Housing Act</a>
                             <a class="btn btn-blue" href="https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1968" target="_blank" rel="nofollow">Civil Rights Act</a>
                         </div>
                     </div>
