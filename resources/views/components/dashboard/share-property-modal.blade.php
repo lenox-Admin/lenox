@@ -10,7 +10,7 @@
                 <form id="shareForm" action="{{ url('/new-dashboard/favorite/share-property') }}">
                     @csrf
                     <input type="hidden" id="adId" name="adId">
-                    <div class="property-details">
+                    <div class="property-details-popup">
                         <div class="property-img">
                             <img src="{{ asset('assets/img/property.png') }}" alt="property">
                         </div>
