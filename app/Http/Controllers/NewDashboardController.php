@@ -210,18 +210,12 @@ class NewDashboardController extends Controller
         $ad = Ad::with('city', 'country', 'state')
             ->where('id', $validatedData['adId'])
             ->first();
-        return view('emails.share-property', [
-            'ad' => $ad,
-            // 'description' => $validatedData['description'],
-            'user' => $user
-        ]);
         if(!empty($ad)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
             foreach ($emails as $email) {
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     Mail::send('emails.share-property', [
                         'ad' => $ad,
-                        // 'description' => $validatedData['description'],
                         'user' => $user
                     ], function ($message) use ($email, $ad) {
                         $message->to($email)
@@ -234,7 +228,6 @@ class NewDashboardController extends Controller
             if ($request->has('send_me_copy')) {
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
-                    'description' => $validatedData['description'],
                     'user' => $user
                 ], function ($message) use ($request, $ad) {
                     $message->to(auth()->user()->email)
