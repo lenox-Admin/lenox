@@ -2187,18 +2187,18 @@ h3.property-price {
     width: 100%;
 }
 .contact-agent h2 {
-    font-size: 60px;
+    font-size: 36px;
     font-weight: 800;
     margin: 0;
     padding: 0;
-    line-height: 70px;
+    line-height: 48px;
 }
 .agent-details-popup .agent-details {
     margin-bottom: 25px;
     flex-direction: column;
 }
 .agent-details-popup .agent-details label {
-    font-size:18px;
+    font-size:14px;
     color: #666666;
     font-weight: 400;
 }
@@ -2207,15 +2207,16 @@ h3.property-price {
     color: #2A4089;
 }
 .agent-details-popup .agent-details p.name {
-    font-size: 30px;
+    font-size: 20px;
+    line-height: 30px;
     font-weight: 700;
 }
 .agent-details-popup .agent-details p.number {
-    font-size: 24px;
+    font-size: 18px;
 }
 .agent-details-popup .agent-details p.office {
     color: #000000;
-    font-size: 24px;
+    font-size: 18px;
 }
 .contact-agent form {
     border: 1px solid #0000002E;
@@ -2224,13 +2225,13 @@ h3.property-price {
     margin-top: 30px;
 }
 .contact-agent form h3 {
-    font-size: 48px;
+    font-size: 24px;
     font-weight: 800;
     padding: 0 0 10px;
     margin: 0;
 }
 .contact-agent form .rowfirst {
-    gap: 30px;
+    gap: 20px;
 }
 .contact-agent form .rowfirst .form-group {
     flex: 1;
@@ -2246,4 +2247,24 @@ h3.property-price {
 .contact-agent form .btn-primary.btn {
     font-size: 18px;
     padding: 12px 18px;
+}
+
+@media only screen and (max-width: 1366px) { 
+    .w-75 .modal-dialog {
+        max-width: 700px;
+    }
+    .modal {
+        z-index: 99999;
+    }
+}
+
+@media only screen and (max-width: 767px) {  
+    .w-75 .modal-dialog {
+        max-width: 80%;
+        margin: 30px auto;
+    }
+    .contact-agent form .rowfirst {
+        gap: 0;
+        flex-direction: column;
+    }
 }

@@ -312,7 +312,7 @@
                 autoplayInterval = setInterval(() => {
                 currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
                 updateSlider();
-                }, 20000); // 20 seconds in milliseconds
+                }, 20000);
             }
 
             function stopAutoplay() {
