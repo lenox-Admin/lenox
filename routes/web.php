@@ -53,6 +53,7 @@ Route::get('/ri-eviction', 'PagesController@riEviction');
 Route::get('/ma-eviction', 'PagesController@maEviction');
 Route::get('/ri-city-and-town-info', 'PagesController@riCityTownInfo');
 Route::get('/ma-city-and-town-info', 'PagesController@maCityTownInfo');
+Route::get('/co-city-and-town-info', 'PagesController@coCityTownInfo');
 Route::get('/ri-links-to-local-laws', 'PagesController@riLocalLaws');
 Route::get('/ma-links-to-local-laws', 'PagesController@maLocalLaws');
 Route::get('/ri-utility-information', 'PagesController@riUtilities');

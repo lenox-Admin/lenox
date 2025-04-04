@@ -365,6 +365,10 @@ class PagesController extends Controller
         return view('inner-pages.ma-city-and-town-info');
     }
 
+    public function coCityTownInfo(){
+        return view('inner-pages.co-city-and-town-info');
+    }
+
     public function riLocalLaws(){
         return view('inner-pages.ri-links-to-local-laws');
     }
