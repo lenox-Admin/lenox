@@ -41,7 +41,7 @@
                                     @php
                                         $propertyImg = asset('uploads/placeholder.png');
                                         if ($ad->media_img->count() != 0) {
-                                            $propertyImg = media_url($$ad->media_img->first());
+                                            $propertyImg = media_url($ad->media_img->first());
                                         }
                                     @endphp
                                     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
