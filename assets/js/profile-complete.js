@@ -1,6 +1,6 @@
 let selectedFiles = []; // Array to store selected files
 $(document).ready(function() {
-
+    addCommaInNum();
     var currentTab = 0; // Current tab is set to be the first tab (0)
     showTab(currentTab); // Display the current tab
     let propertyIndex = 1;
@@ -13,8 +13,7 @@ $(document).ready(function() {
     };
     const logoCropperBinding = {
         container: { width: 150, height: 150 },
-        viewport: { width: 150, height: 150, type: 'square' },
-        zoom: { max: 3, enable: true },
+        viewport: { width: 150, height: 150, type: 'circle' }
     };
 
     // Initialize Cropme with circular viewport
@@ -84,6 +83,7 @@ $(document).ready(function() {
     // On submit button click, crop and submit the form with AJAX
     $('#submit-btn').on('click', function(e) {
         e.preventDefault();
+        removeCommaInNum();
         let form = $('#completeProfileForm')[0];
         let formData = new FormData(form);
         let cropPromises = [];
@@ -277,4 +277,20 @@ function updateIcons(containerId, namePrefix, maxFields) {
             button.onclick = function () { this.parentNode.remove(); updateIcons(containerId, namePrefix, maxFields); };
         }
     }
+}
+
+function removeCommaInNum() {
+    $("input[data-type='number']").each(function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove commas
+        $(this).val(value); // Set the clean value
+    });
+}
+
+function addCommaInNum() {    
+    $("input[data-type='number']").each(function() {        
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (value.length && !isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        }
+    });
 }

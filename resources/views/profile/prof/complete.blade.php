@@ -312,7 +312,7 @@
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.1') }}"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
     <script>

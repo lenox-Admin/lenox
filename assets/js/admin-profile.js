@@ -244,7 +244,7 @@ $(document).ready(function() {
     };
     const logoCropperBinding = {
         container: { width: 150, height: 150 },
-        viewport: { width: 150, height: 150, type: 'square' },
+        viewport: { width: 150, height: 150, type: 'circle' },
         zoom: { max: 3, enable: true },
     };
 
