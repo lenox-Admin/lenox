@@ -1055,6 +1055,9 @@ class UserController extends Controller
     
     //Login view
     public function login(Request $request){
+        if (Auth::check()) {
+            return redirect()->to(route('new-dashboard'));
+        }
         $request->session()->put('url.intended',url()->previous());
         return view('theme.login');
     }

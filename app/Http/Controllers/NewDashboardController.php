@@ -184,7 +184,7 @@ class NewDashboardController extends Controller
         $validatedData = $request->validate([
             'adId' => 'required|exists:ads,id',
             'email' => 'required|string',
-            'description' => 'required|string',
+            // 'description' => 'required|string',
             'send_me_copy' => 'sometimes|accepted',
         ]);
         $user = Auth::user();
@@ -193,12 +193,11 @@ class NewDashboardController extends Controller
             ->first();
         if(!empty($ad)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
-    
             foreach ($emails as $email) {
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     Mail::send('emails.share-property', [
                         'ad' => $ad,
-                        'description' => $validatedData['description'],
+                        // 'description' => $validatedData['description'],
                         'user' => $user
                     ], function ($message) use ($email, $ad) {
                         $message->to($email)
