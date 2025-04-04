@@ -381,6 +381,14 @@ class PagesController extends Controller
         return view('inner-pages.ma-utility-information');
     }
 
+    public function riDocuments(){
+        return view('inner-pages.ri-free-leases-and-other-documents');
+    }
+
+    public function maDocuments(){
+        return view('inner-pages.ma-free-leases-and-other-documents');
+    }
+
     public function realStateAgentListing(){
         return view('inner-pages.real-state-agent-listing');
     }

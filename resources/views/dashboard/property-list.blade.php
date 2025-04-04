@@ -327,6 +327,31 @@
                     $('.dropdown-menu').hide();
                 }
             });
+
+            $(document).on('click', '.extend-marketing', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const $dropdown = $(this).siblings('.extend-dropdown');
+
+                // Hide all other dropdowns
+                $('.extend-dropdown').not($dropdown).hide();
+
+                // Toggle current dropdown
+                $dropdown.toggle();
+            });
+
+            // Prevent click inside the dropdown from bubbling up
+            $(document).on('click', '.extend-dropdown', function (e) {
+                e.stopPropagation();
+            });
+
+            // Hide dropdowns when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.extend-dropdown, .extend-marketing, .ui-datepicker').length) {
+                    $('.extend-dropdown').hide();
+                }
+            });
         });
     </script>
 @endsection
