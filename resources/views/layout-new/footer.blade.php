@@ -757,7 +757,7 @@
         toastr.success('{{ session('success') }}', '{{ trans('app.success') }}', toastr_options);
     @endif
     @if(session('error'))
-        toastr.error('{{ session('error') }}', '{{ trans('app.success') }}', toastr_options);
+        toastr.error('{{ session('error') }}', '{{ trans('app.error') }}', toastr_options);
     @endif
 </script>
 @yield('page-js') 
