@@ -396,4 +396,16 @@ class PagesController extends Controller
     public function realStateAgentListing(){
         return view('inner-pages.real-state-agent-listing');
     }
+
+    public function ownerprofileSetup(){
+        return view('inner-pages.owner-profile-setup');
+    }
+
+    public function businessprofileSetup(){
+        return view('inner-pages.business-profile-setup');
+    }
+
+    public function realestateagentprofileSetup(){
+        return view('inner-pages.realestateagent-profile-setup');
+    }
 }

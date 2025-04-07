@@ -660,3 +660,6 @@ Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'Pa
 // Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);
 Route::get('/agent-detail', 'PagesController@agentDetail');
 Route::get('/real-state-agent-listing', 'PagesController@realStateAgentListing');
+Route::get('/owner-profile-setup', 'PagesController@ownerprofileSetup');
+Route::get('/business-profile-setup', 'PagesController@businessprofileSetup');
+Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentprofileSetup');

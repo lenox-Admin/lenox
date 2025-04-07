@@ -1652,6 +1652,36 @@ p.big-text {
     margin-top: 0;
 }
 
+.Profile-SetUp-section2 h3 {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: normal;
+    color: #000;
+    margin: 0;
+    padding: 20px 0 30px;
+}
+.Profile-SetUp-section2 span.number {
+    color: #0DB3C5;
+    font-size: 36px;
+    line-height: 48px;
+}
+.Profile-SetUp-section2 .row {
+    margin-bottom: 100px;
+}
+.start-profile-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: max-content;
+    background: #021A47;
+    margin: 0 auto;
+    border: 2px solid #0DB3C5;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 24px;
+}
+
 
 @media (max-width: 1200px) {
     .rhode-island-main h1 span {
