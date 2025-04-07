@@ -285,11 +285,14 @@
                 <div class="main-content">
                     <div class="container">
                         <div class="row">
-                            <div class="col-md-7 text-center">
-                                <video width="560px" poster="{{ $user->get_photo() }}">
-                                    <source src="video.mp4" type="video/mp4">
-                                    <source src="video.webm" type="video/webm">
-                                </video>
+                            <div class="col-md-7 text-center agent-video-container">
+                                <div class="video-cover">
+                                    <div class="cover-main">
+                                        <img src="{{ $user->get_photo() }}" alt="">
+                                    </div>
+                                    <div class="play-button"><img src="https://dev.lenoxproperty.com/assets/img/play-button.svg" alt="play button"></div>
+                                </div>
+                                <iframe src="https://www.youtube.com/embed/eXa-Iy6vyjQ?si=RYiKJisaBE-vwu1E" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             </div>
                             @include('components.agent-detail-page.agent-top-widget')
                         </div>
@@ -658,4 +661,21 @@
             }
         }
     </script>
+    <script>
+  $('.agent-video-container .video-cover').on('click', function () {
+    const $cover = $(this);
+    const $iframe = $cover.closest('.agent-video-container').find('iframe');
+    const currentSrc = $iframe.attr('src');
+
+    const match = currentSrc.match(/embed\/([^?&]+)/);
+    const videoId = match ? match[1] : null;
+
+    if (videoId) {
+      const newSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`;
+      $iframe.attr('src', newSrc);
+    }
+
+    $cover.hide(); 
+  });
+</script>
 @endsection

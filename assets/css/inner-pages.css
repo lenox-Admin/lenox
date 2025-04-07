@@ -1798,7 +1798,7 @@ p.big-text {
     text-align: center;
     margin-bottom: 8px;
     word-wrap: break-word;
-    min-height: 115px;
+    /* min-height: 115px; */
 }
 
 .agent-list .img-container {
@@ -1854,7 +1854,40 @@ p.big-text {
     font-weight: 400;
     line-height: 30px;
 }
-
+.agent-video-container iframe{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+.agent-video-container{
+    position: relative;
+}
+.video-cover{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #ffffff;
+    cursor: pointer;;
+}
+.cover-main {
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+}
+.cover-main img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.video-cover .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
 @media only screen and (max-width: 1400px) {
     .entry-card-img .entry-content p {
         font-size: 22px;
