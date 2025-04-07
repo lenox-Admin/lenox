@@ -162,6 +162,7 @@ function initMap() {
     }
 }
 
+let infoWindowIsHovered = false;
 function geocodeAddress(geocoder, map, ad, address) {
     geocoder.geocode({ 'address': address }, function (results, status) {
         if (status === 'OK') {
@@ -184,14 +185,32 @@ function geocodeAddress(geocoder, map, ad, address) {
             });
 
             marker.addListener('mouseout', () => {
-                infowindow.close();
-                removeHighlight(ad.id);
+                setTimeout(() => {
+                    if (!infoWindowIsHovered) {
+                        infowindow.close();
+                        removeHighlight(ad.id);
+                    }
+                }, 200); // delay to allow moving into the info window
             });
 
             marker.addListener('click', () => {
                 map.setZoom(13);
                 map.setCenter(marker.getPosition());
                 infowindow.open(map, marker);
+            });
+
+            infowindow.addListener('domready', () => {
+                const iwOuter = document.querySelector('.gm-style-iw');
+                if (iwOuter) {
+                    iwOuter.addEventListener('mouseenter', () => {
+                        infoWindowIsHovered = true;
+                    });
+                    iwOuter.addEventListener('mouseleave', () => {
+                        infoWindowIsHovered = false;
+                        infowindow.close();
+                        removeHighlight(ad.id);
+                    });
+                }
             });
 
             markers.push(marker);
@@ -261,17 +280,6 @@ function toggleDropdown(clickedElement) {
         dropdown.classList.add("open");
     }
 }
-
-// function submitInputs(buttonElement) {
-//     let dropdown = buttonElement.closest(".custom-dropdown");
-//     let inputs = dropdown.querySelectorAll(".dropdown-input");
-
-//     let input1 = inputs[0].value;
-//     let input2 = inputs[1].value;
-
-//     alert("Input 1: " + input1 + "\nInput 2: " + input2);
-//     dropdown.classList.remove("open");
-// }
 
 // Close dropdown when clicking outside
 document.addEventListener("click", function (event) {

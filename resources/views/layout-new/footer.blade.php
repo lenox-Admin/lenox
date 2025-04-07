@@ -20,9 +20,9 @@
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                         <div class="title">COMMERCIAL</div>
                         <ul>
-                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Buy
+                            <li><a href="{{ url('') }}/search-results?category=commercial_sale&city=">Buy
                                     and sell properties</a></li>
-                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Find
+                            <li><a href="{{ url('') }}/search-results?category=commercial_rental&city=">Find
                                     or Lease Properties</a></li>
                             <li><a href="{{ url('') }}/login">List your property</a></li>
                             <li><a href="{{ url('') }}/real-estate-professionals">Pick your team</a></li>
@@ -53,166 +53,166 @@
                         <div id="homes-menu" class="dropdown-menu-custom">
                             <ul>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=barrington">Barrington
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=barrington">Barrington
                                         Homes</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=bristol">Bristol
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=bristol">Bristol
                                         real estate</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=burrillville">Burrillville
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=burrillville">Burrillville
                                         real estate</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=central falls">Central
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=central falls">Central
                                         Falls real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=charlestown">Charlestown
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=charlestown">Charlestown
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=coventry">Coventry
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=coventry">Coventry
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=cranston">Cranston
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=cranston">Cranston
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=cumberland">Cumberland
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=cumberland">Cumberland
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=east greenwich">East
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=east greenwich">East
                                         Greenwich real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=east providence">East
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=east providence">East
                                         Providence real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=exeter">Exeter
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=exeter">Exeter
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=hopkinton">Hopkinton
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=hopkinton">Hopkinton
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=jamestown">Jametown
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=jamestown">Jametown
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=johnston">Johnston
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=johnston">Johnston
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=lincoln">Lincoln
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=lincoln">Lincoln
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=little compton">Little
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=little compton">Little
                                         Compton real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=narragansett">Narragansett
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=narragansett">Narragansett
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=newport">Newport
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=newport">Newport
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=north kingstown">North
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=north kingstown">North
                                         Kingstown real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=north providence">North
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=north providence">North
                                         Providence real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=north smithfield">North
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=north smithfield">North
                                         Smithfield real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=pawtucket">Pawtucket
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=pawtucket">Pawtucket
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=portsmouth">Portsmouth
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=portsmouth">Portsmouth
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=providence">Providence
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=providence">Providence
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=Richmond">Richmond
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=Richmond">Richmond
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=scituate">Scituate
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=scituate">Scituate
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=smithfield">Smithfield
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=smithfield">Smithfield
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=south kingstown">South
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=south kingstown">South
                                         Kingstown real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=tiverton">Tiverton
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=tiverton">Tiverton
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=warren">Warren
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=warren">Warren
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=warwick">Warwick
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=warwick">Warwick
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=west warwick">West
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=west warwick">West
                                         Warwick real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=westerly">Westerly
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=westerly">Westerly
                                         real estate
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_sale&q=woonsocket">Woonsocket
+                                        href="{{ url('/search-results') }}?category=residential_sale&city=woonsocket">Woonsocket
                                         real estate
                                     </a>
                                 </li>
@@ -228,167 +228,167 @@
                             <ul>
                                 <li>
                                     <a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=barrington">Barrington
+                                        href="{{ url('/search-results') }}?category=residential_rental&amp;city=barrington">Barrington
                                         apartments for rent</a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=bristol">Bristol
+                                        href="{{ url('/search-results') }}?category=residential_rental&amp;city=bristol">Bristol
                                         apartments for rent</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&amp;q=burrillville">Burrillville
+                                        href="{{ url('/search-results') }}?category=residential_rental&amp;city=burrillville">Burrillville
                                         apartments for rent</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=central falls">Central
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=central falls">Central
                                         Falls apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=charlestown">Charlestown
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=charlestown">Charlestown
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=coventry">Coventry
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=coventry">Coventry
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=cranston">Cranston
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=cranston">Cranston
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=cumberland">Cumberland
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=cumberland">Cumberland
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=east greenwich">East
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=east greenwich">East
                                         Greenwich apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=east providence">East
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=east providence">East
                                         Providence apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=exeter">Exeter
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=exeter">Exeter
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=hopkinton">Hopkinton
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=hopkinton">Hopkinton
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=jamestown">Jametown
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=jamestown">Jametown
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=johnston">Johnston
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=johnston">Johnston
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=lincoln">Lincoln
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=lincoln">Lincoln
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=little compton">Little
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=little compton">Little
                                         Compton apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=narragansett">Narragansett
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=narragansett">Narragansett
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=newport">Newport
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=newport">Newport
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=north kingstown">North
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=north kingstown">North
                                         Kingstown apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=north providence">North
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=north providence">North
                                         Providence apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=north smithfield">North
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=north smithfield">North
                                         Smithfield apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=pawtucket">Pawtucket
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=pawtucket">Pawtucket
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=portsmouth">Portsmouth
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=portsmouth">Portsmouth
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=providence">Providence
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=providence">Providence
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=Richmond">Richmond
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=Richmond">Richmond
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=scituate">Scituate
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=scituate">Scituate
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=smithfield">Smithfield
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=smithfield">Smithfield
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=south kingstown">South
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=south kingstown">South
                                         Kingstown apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=tiverton">Tiverton
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=tiverton">Tiverton
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=warren">Warren
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=warren">Warren
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=warwick">Warwick
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=warwick">Warwick
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=west warwick">West
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=west warwick">West
                                         Warwick apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=westerly">Westerly
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=westerly">Westerly
                                         apartments for rent
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=residential_rental&q=woonsocket">Woonsocket
+                                        href="{{ url('/search-results') }}?category=residential_rental&city=woonsocket">Woonsocket
                                         apartments for rent
                                     </a>
                                 </li>
@@ -404,167 +404,167 @@
                             <ul>
                                 <li>
                                     <a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=barrington">Barrington
+                                        href="{{ url('/search-results') }}?category=commercial_sale&amp;city=barrington">Barrington
                                         commercial</a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=bristol">Bristol
+                                        href="{{ url('/search-results') }}?category=commercial_sale&amp;city=bristol">Bristol
                                         commercial</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&amp;q=burrillville">Burrillville
+                                        href="{{ url('/search-results') }}?category=commercial_sale&amp;city=burrillville">Burrillville
                                         commercial</a></li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=central falls">Central
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=central falls">Central
                                         Falls commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=charlestown">Charlestown
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=charlestown">Charlestown
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=coventry">Coventry
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=coventry">Coventry
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=cranston">Cranston
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=cranston">Cranston
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=cumberland">Cumberland
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=cumberland">Cumberland
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=east greenwich">East
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=east greenwich">East
                                         Greenwich commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=east providence">East
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=east providence">East
                                         Providence commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=exeter">Exeter
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=exeter">Exeter
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=hopkinton">Hopkinton
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=hopkinton">Hopkinton
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=jamestown">Jametown
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=jamestown">Jametown
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=johnston">Johnston
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=johnston">Johnston
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=lincoln">Lincoln
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=lincoln">Lincoln
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=little compton">Little
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=little compton">Little
                                         Compton commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=narragansett">Narragansett
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=narragansett">Narragansett
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=newport">Newport
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=newport">Newport
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=north kingstown">North
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=north kingstown">North
                                         Kingstown commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=north providence">North
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=north providence">North
                                         Providence commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=north smithfield">North
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=north smithfield">North
                                         Smithfield commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=pawtucket">Pawtucket
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=pawtucket">Pawtucket
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=portsmouth">Portsmouth
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=portsmouth">Portsmouth
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=providence">Providence
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=providence">Providence
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=Richmond">Richmond
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=Richmond">Richmond
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=scituate">Scituate
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=scituate">Scituate
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=smithfield">Smithfield
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=smithfield">Smithfield
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=south kingstown">South
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=south kingstown">South
                                         Kingstown commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=tiverton">Tiverton
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=tiverton">Tiverton
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=warren">Warren
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=warren">Warren
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=warwick">Warwick
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=warwick">Warwick
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=west warwick">West
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=west warwick">West
                                         Warwick commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=westerly">Westerly
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=westerly">Westerly
                                         commercial
                                     </a>
                                 </li>
                                 <li><a
-                                        href="{{ url('') }}/real-estate-properties?category=commercial_sale&q=woonsocket">Woonsocket
+                                        href="{{ url('/search-results') }}?category=commercial_sale&city=woonsocket">Woonsocket
                                         commercial
                                     </a>
                                 </li>
