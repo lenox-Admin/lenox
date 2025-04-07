@@ -1,7 +1,7 @@
 @if ($ads->total() > 0)
     <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12 property-card-map">
         @php
-            $resultTitle = (request()->city ? request()->city . ", " : '');
+            $resultTitle = (request()->city ? ucwords(request()->city) . ", " : '');
             if(request()->category == 'residential_rental') {
                 $resultTitle .= 'Rhode Island Houses and Apartments for Rent.';
             } elseif (request()->category == 'commercial_rental') {
