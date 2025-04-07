@@ -30,7 +30,7 @@
                             @endif
                         </div>
                         <div class="agent-image">
-                            <img src="{{ asset('assets/images/profile-avatar.svg') }}" alt="user image">
+                            <img src="{{ $user->get_photo() }}" alt="user image">
                         </div>
                     </div>
                     @if ($user->asp)
