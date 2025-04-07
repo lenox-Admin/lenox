@@ -16,6 +16,7 @@
                             <div class="btn-row inter-link">
                                 <a class="active" href="{{ url('/ri-city-and-town-info') }}">Rhode Island</a>
                                 <a class="" href="{{ url('/ma-city-and-town-info') }}">Massachusetts</a>
+                                <a class="" href="{{ url('/co-city-and-town-info') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
                         </div>

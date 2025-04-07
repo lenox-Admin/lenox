@@ -102,14 +102,3 @@
         </div>
     </main>
 @endsection
-
-@section('page-js')
-    <script>
-        var options = {
-            closeButton: true
-        };
-        @if (session('error'))
-            toastr.error('{{ session('error') }}', 'Error!', options)
-        @endif
-    </script>
-@endsection

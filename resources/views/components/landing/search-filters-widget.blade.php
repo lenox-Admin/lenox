@@ -325,6 +325,23 @@
                         </div>
 
                         <div class="row residentialMoreFilters hide">
+                            <div class="col-md-12"><label style="margin-bottom: 5px;">Laundry</label></div>
+                            @foreach (\App\Constants::LAUNDRY as $key => $value)
+                                <div class="col-md-4 col-sm-12">
+                                    <div class="form-group">
+                                        <div class="checkbox-group others">
+                                            <input type="checkbox" class="cinput" name="laundry[]" id='{{ "laundryCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <label for='{{ "laundryCheckbox-$loop->index" }}' class="checkbox-label">
+                                                <div class="checkbox-custom"></div>
+                                                <span>{{ $value }}</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="row residentialMoreFilters hide">
                             <div class="col-md-12"><label style="margin-bottom: 5px;">Pets</label></div>
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">

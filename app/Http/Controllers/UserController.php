@@ -283,6 +283,9 @@ class UserController extends Controller
      */
     public function create()
     {
+        if(Auth::check()) {
+            return redirect()->route('new-dashboard');
+        }
         return view('theme.user_create');
     }
 

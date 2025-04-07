@@ -97,7 +97,7 @@
                                 <div class="col-sm-6">
                                     <div class="form-group">
                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                        <input type="text" class="form-control" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
+                                        <input type="text" data-type="number" class="form-control" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -227,7 +227,7 @@
 @section('page-js')
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
-    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.0') }}"></script>
+    <script src="{{ asset('assets/js/profile-complete.js?version=1.0.1') }}"></script>
 
     <script>
         // Update the file name when a file is selected

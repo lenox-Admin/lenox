@@ -30,9 +30,13 @@
                         </div>
                         <label class="d-flex" style="justify-content: center">
                             <button class="form-control next-btn select-image-btn">Select image</i></button>
-                            <input type="file" id="profile-upload" class="hidden-file-input" accept="image/*"
-                                style="display: none;">
+                            <input type="file" id="profile-upload" class="hidden-file-input" accept="image/*" style="display: none;">
                         </label>
+                        <p class="text-center">
+                            <span>
+                                If you don’t want to add a picture, this image will be shown on your listings. <br> (You can edit it in the future)
+                            </span>
+                        </p>
                     </div>
                 </div>
             @else 

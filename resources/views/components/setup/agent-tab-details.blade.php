@@ -2,7 +2,10 @@
 <div class="row" id="realtorFormTab">
     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
     <p class="center-line">My Company
-        <span>Enter your companies address and not the address of the property you want to sell/lease. You can also put in a secondary contact number or office line and you can also link to your individual page or company website</span>
+        <span>Enter your companies address and not the address of the property you want to sell/lease. You can also put in a secondary contact number or office line and you can also link to your individual page or company website
+            <br> <br>
+            Please enter the street number, street, town, state, and zip code.
+        </span>
     </p>
     <div class="company-container">
         <div class="col-sm-12">
