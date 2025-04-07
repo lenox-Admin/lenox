@@ -133,3 +133,20 @@ function isValidUrl(url) {
 
     return urlPattern.test(url);
 }
+
+function removeCommaInNum() {
+    $("input[data-type='number']").each(function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove commas
+        $(this).val(value); // Set the clean value
+    });
+}
+
+// Format number with commas while typing
+$("input[data-type='number']").on('input', function() {
+    const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+    if (!isNaN(value)) {
+        $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+    } else {
+        $(this).val(0);
+    }
+});
