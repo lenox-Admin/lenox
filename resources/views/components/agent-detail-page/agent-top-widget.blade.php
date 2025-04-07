@@ -2,7 +2,7 @@
     <div class="firm-details">
         <div class="firm-top">
             <div class="firm-logo">
-                <img src="{{ $user->get_photo() }}" alt="logo">
+                <img src="{{ $user->get_agent_logo() }}" alt="logo">
             </div>
             <div class="firm-rating">
                 @if (!empty($user->averageRating) && $user->averageRating > 0)
