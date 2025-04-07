@@ -290,7 +290,7 @@
                                     <div class="cover-main">
                                         <img src="{{ $user->get_photo() }}" alt="">
                                     </div>
-                                    <div class="play-button"><img src="https://dev.lenoxproperty.com/assets/img/play-button.svg" alt="play button"></div>
+                                    <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}" alt="play button"></div>
                                 </div>
                                 <iframe src="https://www.youtube.com/embed/eXa-Iy6vyjQ?si=RYiKJisaBE-vwu1E" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             </div>
