@@ -171,7 +171,7 @@
                                     <label class="form-label">Education <span>(Enter up to 3 degrees or certificates which you hold)</span></label>
                                     <div id="education-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="education[]" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100" name="education" placeholder="Enter Value">
                                             <button type="button" onclick="addField('education-container', 'education', 3)">+</button>
                                         </div>
                                     </div>
