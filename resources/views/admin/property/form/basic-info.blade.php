@@ -139,9 +139,10 @@
                                                 @endif
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
-                                                        <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title="A well written description is crucial for attracting potential buyers."></i></label>
+                                                        <label for="description-textarea" class="form-label">Description * <i class="fa fa-info-circle" title="A well written description is crucial for attracting potential buyers."></i> </label>
                                                         <textarea name="description" class="form-control" id="description-textarea" cols="30" rows="10" required>{{ $ad->description ?? null }}</textarea>
                                                         <div class="invalid-feedback" id="ckeditor-error">Please enter property description.</div>
+                                                        <p>Max limit: 3,000 characters</p>
                                                     </div>
                                                 </div>
                                                 @if ($ad->sale_type == 'Condo')
