@@ -43,7 +43,7 @@
     /* background: rgba(85, 96, 128, 1); */
     /* content: "LOGO"; */
     background-image: url('../images/select-logo.svg'); /* Default image */
-    border-radius: 0;
+    /* border-radius: 0; */
 }
 
 /* Hide file input */

@@ -35,6 +35,9 @@ class PropertyController extends Controller
     }
 
     public function edit($step, Ad $ad) {
+        if($ad->user_id != Auth::user()->id) {
+            return redirect()->route('new-dashboard.property.list')->with('error', "You do not have permission!");
+        }
         $data['ad'] = $ad;
         $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
         if($step == 'success') {

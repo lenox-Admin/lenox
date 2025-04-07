@@ -365,6 +365,10 @@ class PagesController extends Controller
         return view('inner-pages.ma-city-and-town-info');
     }
 
+    public function coCityTownInfo(){
+        return view('inner-pages.co-city-and-town-info');
+    }
+
     public function riLocalLaws(){
         return view('inner-pages.ri-links-to-local-laws');
     }
@@ -379,6 +383,14 @@ class PagesController extends Controller
 
     public function maUtilities(){
         return view('inner-pages.ma-utility-information');
+    }
+
+    public function riDocuments(){
+        return view('inner-pages.ri-free-leases-and-other-documents');
+    }
+
+    public function maDocuments(){
+        return view('inner-pages.ma-free-leases-and-other-documents');
     }
 
     public function realStateAgentListing(){

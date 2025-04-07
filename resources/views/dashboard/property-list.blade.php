@@ -2,7 +2,7 @@
 @section('page-css')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.8/css/dataTables.bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.1') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-table.css?version=1.0.2') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.5/daterangepicker.css" integrity="sha512-gp+RQIipEa1X7Sq1vYXnuOW96C4704yI1n0YB9T/KqdvqaEgL6nAuTSrKufUX3VBONq/TPuKiXGLVgBKicZ0KA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 @endsection
@@ -47,7 +47,7 @@
                                         <th style="width:10%">PHOTOS</th>
                                         <th style="width:15%">NAME</th>
                                         <th style="width:20%">ADDRESS</th>
-                                        <th style="width:15%">DAYS OF MARKET</th>
+                                        <th style="width:15%">DAYS ON MARKET</th>
                                         <th style="width:10%">PRICE</th>
                                         <th style="width:15%">MARKETING ONLINE</th>
                                         <th style="width:10%">STATUS</th>
@@ -120,6 +120,14 @@
     <script>
         // var $j = jQuery.noConflict();
         $(document).ready(function() {
+            function initDatepickers() {
+                $(".datepicker").datepicker("destroy").datepicker({
+                    dateFormat: "yy-mm-dd",
+                    changeMonth: true,
+                    minDate: new Date(),
+                    changeYear: true
+                });
+            }
             let table = $('#propertiesTableId').DataTable({
                 processing: true,
                 serverSide: true,
@@ -153,6 +161,8 @@
                     emptyTable: "You do not have any property" // Message for no data
                 },
                 fnDrawCallback: function(oSettings) {
+                    // Initialize datepicker every time table redraws
+                    initDatepickers();
                     if (oSettings._iRecordsTotal === 0) {
                         $('.dataTables_paginate').hide(); // Hide pagination if no records
                         
@@ -247,6 +257,35 @@
                 });
             });
 
+            $(document).on('submit', '.extendMarketingForm', function(event) {
+                event.preventDefault();
+
+                let form = $(this);
+                let formData = form.serialize();
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: "POST",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        if (data?.success) {
+                            toastr.success(data.message || 'Success!');
+                            if (typeof table !== 'undefined') {
+                                table.ajax.reload(); // If you're using DataTables instance
+                            }
+                        } else {
+                            toastr.error(data.message || 'Something went wrong.');
+                        }
+                    },
+                    error: function(xhr) {
+                        toastr.error("Something went wrong");
+                    }
+                });
+            });
+
             $(document).on("click", ".deleteAds" , function(e) {
                 if (!confirm('{{ trans('app.are_you_sure') }}')) {
                     return '';
@@ -286,6 +325,31 @@
             $(document).on("click", function(e) {
                 if (!$(e.target).closest('.dropdown-submenu').length) {
                     $('.dropdown-menu').hide();
+                }
+            });
+
+            $(document).on('click', '.extend-marketing', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const $dropdown = $(this).siblings('.extend-dropdown');
+
+                // Hide all other dropdowns
+                $('.extend-dropdown').not($dropdown).hide();
+
+                // Toggle current dropdown
+                $dropdown.toggle();
+            });
+
+            // Prevent click inside the dropdown from bubbling up
+            $(document).on('click', '.extend-dropdown', function (e) {
+                e.stopPropagation();
+            });
+
+            // Hide dropdowns when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.extend-dropdown, .extend-marketing, .ui-datepicker').length) {
+                    $('.extend-dropdown').hide();
                 }
             });
         });

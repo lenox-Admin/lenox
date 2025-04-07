@@ -115,23 +115,23 @@ class SearchService
         //Check Pets
         if(!empty($request->pets)) {
             foreach($request->pets as $pet) {
-                    switch ($pet) {
-                        case 'dogs':
-                            $ads->where('dogs', 'Dogs Allowed');
-                            break;
-                        case 'cats':
-                            $ads->where('cats', 'Cats Allowed');
-                            break;
-                        case 'both':
-                            $ads->where(function($subQuery){
-                                $subQuery->where('dogs', 'Dogs Allowed')
-                                    ->orWhere('cats', 'Cats Allowed');
-                            });
-                            break;
-                        case 'no':
-                            $ads->where('dogs', 'Dogs NOT Allowed')
-                                ->Where('cats', 'Cats NOT Allowed');
-                            break;
+                switch ($pet) {
+                    case 'dogs':
+                        $ads->where('dogs', 'Dogs Allowed');
+                        break;
+                    case 'cats':
+                        $ads->where('cats', 'Cats Allowed');
+                        break;
+                    case 'both':
+                        $ads->where(function($subQuery){
+                            $subQuery->where('dogs', 'Dogs Allowed')
+                                ->orWhere('cats', 'Cats Allowed');
+                        });
+                        break;
+                    case 'no':
+                        $ads->where('dogs', 'Dogs NOT Allowed')
+                            ->Where('cats', 'Cats NOT Allowed');
+                        break;
                 }
             }
         }
@@ -154,6 +154,7 @@ class SearchService
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
+            'laundry' => 'laundry',
             'utilities' => 'utilities',
             'min_building_size' => 'building_size',
             'max_building_size' => 'building_size',
@@ -240,7 +241,6 @@ class SearchService
             $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
             $ads = $ads->orderBy($orderBy[0], $orderBy[1]);
         }
-
         return $ads;
     }
 }

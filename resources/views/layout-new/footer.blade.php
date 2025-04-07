@@ -13,18 +13,18 @@
                         <ul>
                             <li><a href="{{ url('') }}/realestateagent">Real Estate Agents</a></li>
                             <li><a href="{{ url('') }}/buyer-information">Buyer Information</a></li>
-                            <li><a href="{{ url('') }}/home-selling-tips">Seller Information</a></li>
+                            <li><a href="{{ url('') }}/home-sale-information">Seller Information</a></li>
                             <li><a href="{{ url('') }}/open-houses">Open house</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                         <div class="title">COMMERCIAL</div>
                         <ul>
-                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Buy
+                            <li><a href="{{ url('') }}/search-results?category=commercial_sale&q=">Buy
                                     and sell properties</a></li>
-                            <li><a href="{{ url('') }}/real-estate-properties?category=commercial_rental&q=">Find
+                            <li><a href="{{ url('') }}/search-results?category=commercial_rental&q=">Find
                                     or Lease Properties</a></li>
-                            <li><a href="{{ url('') }}/login">List your property</a></li>
+                            <li><a href="{{ url('') }}/user/create">List your property</a></li>
                             <li><a href="{{ url('') }}/real-estate-professionals">Pick your team</a></li>
                         </ul>
                     </div>
@@ -757,7 +757,7 @@
         toastr.success('{{ session('success') }}', '{{ trans('app.success') }}', toastr_options);
     @endif
     @if(session('error'))
-        toastr.error('{{ session('error') }}', '{{ trans('app.success') }}', toastr_options);
+        toastr.error('{{ session('error') }}', '{{ trans('app.error') }}', toastr_options);
     @endif
 </script>
 @yield('page-js') 

@@ -266,7 +266,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-7">
-                        <a href="" class="back-to-main">
+                        <a href="" class="back-to-main hide">
                             <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
                         </a>
                     </div>
@@ -599,6 +599,7 @@
                 var target = $(this).data("target"); // Get target class
                 $(target).addClass("active"); // Show selected content
                 $(this).parent("li").addClass("opened");
+                $(".back-to-main").removeClass('hide');
             });
 
             // Handle "back-to-main" click
@@ -608,6 +609,7 @@
                 $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
                 $(".tabs li").removeClass("opened"); // Remove opened class from tabs
                 $(".main-content").addClass("active"); // Activate main content
+                $(".back-to-main").addClass('hide');
             });
         });
     </script>

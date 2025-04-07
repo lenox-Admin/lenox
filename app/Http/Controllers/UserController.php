@@ -283,6 +283,9 @@ class UserController extends Controller
      */
     public function create()
     {
+        if(Auth::check()) {
+            return redirect()->route('new-dashboard');
+        }
         return view('theme.user_create');
     }
 
@@ -295,7 +298,6 @@ class UserController extends Controller
     public function store(Request $request)
     {
         
-        //dd($request);
 
         $rules = [
             'first_name'    => 'required',
@@ -304,7 +306,7 @@ class UserController extends Controller
             'mobile'    => 'required',
             'password'    => 'required|confirmed',
             'password_confirmation'    => 'required',
-            'agree'    => 'required',
+            // 'agree'    => 'required',
         ];
         $this->validate($request, $rules);
 
@@ -1056,6 +1058,9 @@ class UserController extends Controller
     
     //Login view
     public function login(Request $request){
+        if (Auth::check()) {
+            return redirect()->to(route('new-dashboard'));
+        }
         $request->session()->put('url.intended',url()->previous());
         return view('theme.login');
     }

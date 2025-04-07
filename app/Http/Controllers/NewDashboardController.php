@@ -84,6 +84,25 @@ class NewDashboardController extends Controller
     }
 
     /**
+     * extendMarketingDays
+     *
+     * @param  mixed $request
+     * @param  mixed $ad
+     * @return void
+     */
+    public function extendMarketingDays(Request $request, Ad $ad) {
+        if (!$request->filled('marketing_date')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please enter a valid date!'
+            ]);
+        }
+        $ad->end_date = $request->marketing_date;
+        $ad->save();
+        return response()->json(['success' => true, 'message' => 'Days on market has been changed!']);
+    }
+
+    /**
      * storeOpenHouseDetails
      *
      * @param  mixed $request
@@ -184,7 +203,7 @@ class NewDashboardController extends Controller
         $validatedData = $request->validate([
             'adId' => 'required|exists:ads,id',
             'email' => 'required|string',
-            'description' => 'required|string',
+            // 'description' => 'required|string',
             'send_me_copy' => 'sometimes|accepted',
         ]);
         $user = Auth::user();
@@ -193,12 +212,10 @@ class NewDashboardController extends Controller
             ->first();
         if(!empty($ad)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
-    
             foreach ($emails as $email) {
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     Mail::send('emails.share-property', [
                         'ad' => $ad,
-                        'description' => $validatedData['description'],
                         'user' => $user
                     ], function ($message) use ($email, $ad) {
                         $message->to($email)
@@ -211,7 +228,6 @@ class NewDashboardController extends Controller
             if ($request->has('send_me_copy')) {
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
-                    'description' => $validatedData['description'],
                     'user' => $user
                 ], function ($message) use ($request, $ad) {
                     $message->to(auth()->user()->email)
