@@ -286,13 +286,18 @@
                     <div class="container">
                         <div class="row">
                             <div class="col-md-7 text-center agent-video-container">
+                                @php
+                                    $iframe = getIframeOnVideoUrl($user->video);
+                                @endphp
                                 <div class="video-cover">
                                     <div class="cover-main">
                                         <img src="{{ $user->get_photo() }}" alt="">
                                     </div>
-                                    <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}" alt="play button"></div>
+                                    @if ($iframe)
+                                        <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}" alt="play button"></div>
+                                    @endif
                                 </div>
-                                <iframe src="https://www.youtube.com/embed/eXa-Iy6vyjQ?si=RYiKJisaBE-vwu1E" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                {!! $iframe !!}
                             </div>
                             @include('components.agent-detail-page.agent-top-widget')
                         </div>
