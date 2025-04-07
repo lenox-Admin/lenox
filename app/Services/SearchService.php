@@ -154,6 +154,7 @@ class SearchService
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
+            'laundry' => 'laundry',
             'utilities' => 'utilities',
             'min_building_size' => 'building_size',
             'max_building_size' => 'building_size',
