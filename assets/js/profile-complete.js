@@ -1,6 +1,5 @@
 let selectedFiles = []; // Array to store selected files
 $(document).ready(function() {
-    addCommaInNum();
     var currentTab = 0; // Current tab is set to be the first tab (0)
     showTab(currentTab); // Display the current tab
     let propertyIndex = 1;
@@ -197,7 +196,6 @@ $(document).ready(function() {
 
         // Append new property to container
         $('#appendPropertyHere').before($newProperty);
-
         // Bind remove button event to new property
         $newProperty.find('.remove-property-btn').on('click', function () {
             $newProperty.remove();
@@ -277,20 +275,4 @@ function updateIcons(containerId, namePrefix, maxFields) {
             button.onclick = function () { this.parentNode.remove(); updateIcons(containerId, namePrefix, maxFields); };
         }
     }
-}
-
-function removeCommaInNum() {
-    $("input[data-type='number']").each(function() {
-        const value = $(this).val().replace(/,/g, ''); // Remove commas
-        $(this).val(value); // Set the clean value
-    });
-}
-
-function addCommaInNum() {    
-    $("input[data-type='number']").each(function() {        
-        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
-        if (value.length && !isNaN(value)) {
-            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
-        }
-    });
 }

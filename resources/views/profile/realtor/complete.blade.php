@@ -91,7 +91,7 @@
                                             </div>
                                         </div>
                                         <label for="address-input-1" class="form-label">Address</label>
-                                        <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Enter address">
+                                        <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
