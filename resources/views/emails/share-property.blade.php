@@ -161,11 +161,11 @@
                         <td width="50%" style="text-align: left;">
                             <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
                                 style="max-width: 80px; display: block;">
-                            <p style="margin: 5px 0; font-size: 14px; color: #777;">1-800RealEstate.com Inc. 380
+                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
                                 </br>Broadway Providence RI 02909</p>
                         </td>
                         <td width="50%" style="text-align: right;">
-                            <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #007bff; text-decoration: none;">Privacy
+                            <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
                                 Policy</a>
                         </td>
                     </tr>
@@ -175,7 +175,7 @@
     </table>
 
     <!-- Copyright -->
-    <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. Lenox Properties. All Rights Reserved.</p>
+    <p style="margin-top: 10px; font-size: 14px; color: #666;">© 2025. Lenox Properties. All Rights Reserved.</p>
 </body>
 
 </html>
