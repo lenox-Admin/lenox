@@ -226,9 +226,10 @@ function getInfoWindowContent(ad) {
             <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://dev.lenoxproperty.com/uploads/placeholder.png'}" width="250" height="165">
         </div>
         <br />$${formatNumber(ad.price)}
-        <br />${ad.beds}bd | ${ad.attached_bath}ba
+        ${ad.beds || ad.attached_bath ? '<br />' : ''}
+        ${ad.beds ? `${ad.beds}bd` : ''}${ad.attached_bath ? ` | ${ad.attached_bath}ba` : ''}
         <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
-        <br />${ad.square_unit_space} sqft
+        ${ad.square_unit_space ? `<br />${ad.square_unit_space} sqft` : ''}
         <br /><br />
         <a target="_blank" href="https://dev.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
     `;

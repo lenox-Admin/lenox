@@ -60,32 +60,38 @@
                 <div class="agent-details-popup">
                     <div class="row">
                         <div class="col-md-4 col-sm-12">
-                            <img class="w-100" src="{{ asset('assets/img/agent-pic1.png') }}" alt="agent pic" />
+                            <img class="w-100" src="{{ $ad->user->get_photo() }}" alt="agent pic" />
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <div class="agent-details">
                                 <label>Listed by</label>
-                                <p class="name">James Wellington</p>
+                                <p class="name">{{ ucwords($ad->user->full_name) }}</p>
                             </div>
                             <div class="agent-details">
                                 <label>Associate</label>
-                                <p class="number">+1 (586) 218-5716</p>
+                                <p class="number">{{ formatPhoneNumber($ad->user->mobile) }}</p>
                             </div>
-                            <div class="agent-details">
-                                <label>Office</label>
-                                <p class="office">RE/MAX First</p>
-                            </div>
+                            @if ($ad->user->company)                                
+                                <div class="agent-details">
+                                    <label>Office</label>
+                                    <p class="office">{{ $ad->user->company }}</p>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
                 <form action="" id="replyByEmailForm" method="post">
                     <div class="row">
                         <div class="col-md-10 col-sm-12">
-                            <h3>Ask James a Question</h3>
+                            <h3>Ask {{ $ad->user->first_name }} a Question</h3>
                             <p>The right agent every step of the way</p>
                         </div>
                         <div class="col-md-2 col-sm-12">
-                            <img class="w-100" src="{{ asset('assets/img/agent-popup-logo.svg') }}" alt="logo" />
+                            @if (!empty($ad->user->agent_logo))
+                                <img class="w-100" src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                            @else
+                                <img class="w-100" src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                            @endif
                         </div>
                     </div>
                     <div class="d-flex rowfirst">

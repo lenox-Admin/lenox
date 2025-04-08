@@ -165,7 +165,13 @@
 
                 <div class="mt-3">
                     <label class="text-muted small">Description</label>
-                    <p class="mb-0">{!! $userData->description !!}</p>
+                    <p class="mb-0">
+                        @if ($userData->description)
+                            {!! $userData->description !!}
+                        @else
+                            -
+                        @endif
+                    </p>
                 </div>
             </div>
         </div>
@@ -178,37 +184,73 @@
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Twitter</label>
-                            <p class="mb-0">{{ $userData->twitter }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->twitter))
+                                    {{ $userData->twitter }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Facebook</label>
-                            <p class="mb-0">{{ $userData->facebook }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->facebook))
+                                    {{ $userData->facebook }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Instagram</label>
-                            <p class="mb-0">{{ $userData->instagram }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->instagram))
+                                    {{ $userData->instagram }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Pinterest</label>
-                            <p class="mb-0">{{ $userData->pintrest }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->pintrest))
+                                    {{ $userData->pintrest }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
-                            <label class="text-muted small">Linkedin</label>
-                            <p class="mb-0">{{ $userData->linkedin }}</p>
+                            <label class="text-muted small">LinkedIn</label>
+                            <p class="mb-0">
+                                @if(!empty($userData->linkedin))
+                                    {{ $userData->linkedin }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
-                            <label class="text-muted small">Tiktok</label>
-                            <p class="mb-0">{{ $userData->tiktok }}</p>
+                            <label class="text-muted small">TikTok</label>
+                            <p class="mb-0">
+                                @if(!empty($userData->tiktok))
+                                    {{ $userData->tiktok }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                 </div>

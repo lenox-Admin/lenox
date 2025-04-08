@@ -645,18 +645,32 @@ if (!function_exists('formatTimeString')) {
 if (!function_exists('formatPhoneNumber')) {
 
     function formatPhoneNumber($number) {
-        // Remove all non-numeric characters except '+'
+        // Remove everything except digits and '+'
         $cleaned = preg_replace('/[^\d+]/', '', $number);
-
-        // Handle different phone number formats
-        if (preg_match('/^\+?1?(\d{3})(\d{3})(\d{4})$/', $cleaned, $matches)) {
-            return "{$matches[1]}-{$matches[2]}-{$matches[3]}"; // Format as XXX-XXX-XXXX
-        } elseif (preg_match('/^(\d{3})(\d{3})(\d{4})$/', $cleaned, $matches)) {
-            return "{$matches[1]}-{$matches[2]}-{$matches[3]}"; // Format as XXX-XXX-XXXX
+    
+        // If number starts with '+1' followed by 10 digits
+        if (preg_match('/^\+1(\d{10})$/', $cleaned, $matches)) {
+            return substr($matches[1], 0, 3) . '-' . substr($matches[1], 3, 3) . '-' . substr($matches[1], 6);
         }
-
-        return $number; // Return as is if it doesn't match expected formats
-    }
+    
+        // If number starts with '1' followed by 10 digits
+        if (preg_match('/^1(\d{10})$/', $cleaned, $matches)) {
+            return substr($matches[1], 0, 3) . '-' . substr($matches[1], 3, 3) . '-' . substr($matches[1], 6);
+        }
+    
+        // If number is 10 digits with NO country code, treat it as US and format it
+        if (preg_match('/^\d{10}$/', $cleaned)) {
+            return substr($cleaned, 0, 3) . '-' . substr($cleaned, 3, 3) . '-' . substr($cleaned, 6);
+        }
+    
+        // If not a US number, prepend +1 and return raw input
+        if (!str_starts_with($cleaned, '+1')) {
+            return '+1 ' . $number;
+        }
+    
+        // fallback
+        return $number;
+    }    
 }
 
 if (!function_exists('getEmbeddedVideoUrl')) {
