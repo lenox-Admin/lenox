@@ -1308,6 +1308,7 @@ p.big-text {
 
 .agent-details {
     margin-bottom: 70px;
+    pointer-events: none;
 }
 
 .img-container {

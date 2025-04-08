@@ -312,38 +312,44 @@
         </div>
         <div class="professional-bottom-section">
             <div class="container">
-                <div class="agent-details">
-                    <div class="img-container">
-                        <div class="owner-image">
-                            <img src="{{ $user->get_photo() }}" alt="user image">
-                        </div>
-                        <div class="owner-company">
-                            <img src="{{ $user->get_agent_logo() }}" alt="logo">
-                        </div>
-                    </div>
-                    <div class="agent-section-container">
-                        <div class="agent-section w-100">
-                            <div class="dflex">
-                                <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
-                                <p>{{ ucwords($user->company) }}</p>
-                                <p>{{ formatPhoneNumber($user->mobile) }}</p>
+                <div class="row">
+                    <div class="agent-details">
+                        <div class="col-md-7 d-flex">
+                            <div class="img-container">
+                                <div class="owner-image">
+                                    <img src="{{ $user->get_photo() }}" alt="user image">
+                                </div>
+                                <div class="owner-company">
+                                    <img src="{{ $user->get_agent_logo() }}" alt="logo">
+                                </div>
+                            </div>
+                            <div class="agent-section-container">
+                                <div class="agent-section w-100">
+                                    <div class="dflex">
+                                        <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
+                                        <p>{{ ucwords($user->company) }}</p>
+                                        <p>{{ formatPhoneNumber($user->mobile) }}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="prop-detail-boxes">
-                            @if ($user->license_number)                                
-                                <div class="prop-detail-box w-100">
-                                    License # {{ $user->license_number }}
-                                </div>
-                            @endif
-                            @if (!empty($user->years_bus))
-                                <div class="prop-detail-box w-100">{{ $user->years_bus }} 
-                                    @if ($user->years_bus == 1)
-                                        Year Experience
-                                    @else
-                                        Years Experience        
-                                    @endif 
-                                </div>
-                            @endif
+                        <div class="col-md-5">
+                            <div class="prop-detail-boxes">
+                                @if ($user->license_number)                                
+                                    <div class="prop-detail-box w-100">
+                                        License # {{ $user->license_number }}
+                                    </div>
+                                @endif
+                                @if (!empty($user->years_bus))
+                                    <div class="prop-detail-box w-100">{{ $user->years_bus }} 
+                                        @if ($user->years_bus == 1)
+                                            Year Experience
+                                        @else
+                                            Years Experience        
+                                        @endif 
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -594,6 +600,8 @@
             }
         });
     </script>
+    
+    
     <script>
         $(document).ready(function() {
             $(".main-content").addClass("active"); // Show main content by default
