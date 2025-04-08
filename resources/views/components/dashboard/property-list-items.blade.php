@@ -14,7 +14,8 @@
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
         <h5 class="blue-text fs-20">{{ $ad->title }}</h5>
     </a>
-    <p class="grey-text">{{ $ad->sale_type_text }} For {{ (in_array($ad->sale_type, ['Commercial_Rental', 'Rental'])) ? 'Rent' : 'Sale' }}</p>
+    <p class="grey-text">{{ $ad->sale_type_text }} For
+        {{ in_array($ad->sale_type, ['Commercial_Rental', 'Rental']) ? 'Rent' : 'Sale' }}</p>
 </td>
 <td>
     <p>
@@ -51,45 +52,52 @@
     <div class="d-inline">
         <!-- Action Dropdown -->
         <div class="btn-group">
-            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+                aria-expanded="false">
                 <i class="fa fa-ellipsis-v"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
-                <li><a href="{{ route('single_ad', $ad->slug) }}" target="_blank"><i class="fa fa-eye"></i> View Listing</a></li>
-                <li><a href="{{ route('new-dashboard.property.edit', ['step' => 'address', 'ad' => $ad->id]) }}"><i class="fa fa-edit"></i> Edit</a></li>
+                <li><a href="{{ route('single_ad', $ad->slug) }}" target="_blank"><i class="fa fa-eye"></i> View
+                        Listing</a></li>
+                <li><a href="{{ route('new-dashboard.property.edit', ['step' => 'address', 'ad' => $ad->id]) }}"><i
+                            class="fa fa-edit"></i> Edit</a></li>
                 <li>
-                    <a href="#" class="open-house-btn" 
-                        data-toggle="modal" 
-                        data-target="#openHouseModal" 
-                        data-date="@if($ad->openhouse_date) {{ \Carbon\Carbon::parse($ad->openhouse_date)->format('Y-m-d') }} @endif" 
-                        data-start="{{ $ad->openhouse_time }}" 
-                        data-end="{{ $ad->openhouse_finish }}"
-                        data-action-url="{{ route('new-dashboard.property.store-open-house', $ad->id) }}" >
+                    <a href="#" class="open-house-btn" data-toggle="modal" data-target="#openHouseModal"
+                        data-date="@if ($ad->openhouse_date) {{ \Carbon\Carbon::parse($ad->openhouse_date)->format('Y-m-d') }} @endif"
+                        data-start="{{ $ad->openhouse_time }}" data-end="{{ $ad->openhouse_finish }}"
+                        data-action-url="{{ route('new-dashboard.property.store-open-house', $ad->id) }}">
                         <i class="fa fa-calendar-plus-o"></i> Add Open House </a>
                 </li>
                 <li class="share-dropdown">
-                    <a href="#" class="btn-link share-button" data-toggle="modal" data-target="#shareModal" id="{{ $ad->id }}">
+                    <a href="#" class="btn-link share-button" data-toggle="modal" data-target="#shareModal"
+                        id="{{ $ad->id }}">
                         <i class="fa fa-share"></i> Share
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change Status</a>
-                    <ul class="dropdown-menu submenu" data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
+                    <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change
+                        Status</a>
+                    <ul class="dropdown-menu submenu"
+                        data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
                         @foreach (\App\Constants::AD_STATUS as $key => $status)
-                            <li><a href="#" class="change-status" data-status="{{ $key }}"><span class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}</a></li>
+                            <li><a href="#" class="change-status" data-status="{{ $key }}"><span
+                                        class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}</a>
+                            </li>
                         @endforeach
                     </ul>
                 </li>
                 <li>
                     <a href="#" class="extend-marketing"><i class="fa fa-bullhorn"></i>Extend Marketing</a>
                     <div class="extend-dropdown">
-                        <form class="extendMarketingForm" method="POST" action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
+                        <form class="extendMarketingForm" method="POST"
+                            action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
                             <h2>Extend marketing till</h2>
-                            <div class="row mb-5">
+                            <div class="row mb-4">
                                 <div class="col-sm-12">
                                     <div class="form-group">
                                         <label for="marketing_date">Date:</label>
-                                        <input type="text" class="form-control datepicker" name="marketing_date" autocomplete="off">
+                                        <input type="text" class="form-control datepicker" name="marketing_date"
+                                            autocomplete="off">
                                     </div>
                                 </div>
                             </div>
@@ -98,9 +106,40 @@
                     </div>
                 </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
-                <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i> Delete</a></li>
+                <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i>
+                        Delete</a></li>
             </ul>
-            
+
         </div>
-    </div>    
-</td>    
+    </div>
+</td>
+
+<script>
+    $(document).ready(function() {
+        // Initialize the datepicker
+        $(".datepicker").datepicker({
+            dateFormat: 'mm/dd/yy', // Example date format
+            autoClose: true
+        });
+
+        // Toggle the visibility of the extend marketing dropdown
+        $(".extend-marketing").click(function(event) {
+            event.stopPropagation(); // Prevent the click event from propagating to the document
+            $(".extend-dropdown").toggle(); // Toggle the dropdown visibility
+        });
+
+        // Close the extend marketing dropdown and datepicker when clicking outside
+        $(document).click(function(event) {
+            // Close dropdown if the click is outside of the dropdown and date picker
+            if (!$(event.target).closest('.extend-dropdown, .extend-marketing').length) {
+                $(".extend-dropdown").fadeOut(); // Hide the dropdown
+                $(".datepicker").datepicker("hide"); // Hide the datepicker if it's open
+            }
+        });
+
+        // Prevent the click event from closing the dropdown if clicked inside the form
+        $(".extend-dropdown").click(function(event) {
+            event.stopPropagation();
+        });
+    });
+</script>
