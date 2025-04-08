@@ -84,7 +84,11 @@
                         <div class="mb-3">
                             <label class="text-muted small">Title</label>
                             <p class="text-muted small mt-2">
-                                {{ $userData->title }}
+                                @if ($userData->title)
+                                    {{ $userData->title }}
+                                @else
+                                    -
+                                @endif
                             </p>
                         </div>
                     </div>
@@ -93,81 +97,155 @@
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Number</label>
-                            <p class="mb-0">{{ $userData->street_num }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_num)
+                                    {{ $userData->street_num }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Name</label>
-                            <p class="mb-0">{{ $userData->street_name }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_name)
+                                    {{ $userData->street_name }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Type</label>
-                            <p class="mb-0">{{ $userData->street_type }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_type)
+                                    {{ $userData->street_type }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Unit Number</label>
-                            <p class="mb-0">{{ $userData->unit_no }}</p>
+                            <p class="mb-0">
+                                @if ($userData->unit_no)
+                                    {{ $userData->unit_no }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
+                
                 <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">City</label>
-                            <p class="mb-0">{{ $userData->city }}</p>
+                            <p class="mb-0">
+                                @if ($userData->city)
+                                    {{ $userData->city }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">State</label>
-                            <p class="mb-0">{{ $userData->state }}</p>
+                            <p class="mb-0">
+                                @if ($userData->state)
+                                    {{ $userData->state }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Zip</label>
-                            <p class="mb-0">{{ $userData->zip }}</p>
+                            <p class="mb-0">
+                                @if ($userData->zip)
+                                    {{ $userData->zip }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
+                
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Email</label>
-                            <p class="mb-0">{{ $userData->email }}</p>
+                            <p class="mb-0">
+                                @if ($userData->email)
+                                    {{ $userData->email }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Mobile</label>
-                            <p class="mb-0">{{ $userData->mobile }}</p>
+                            <p class="mb-0">
+                                @if ($userData->mobile)
+                                    {{ $userData->mobile }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Office Phone</label>
-                            <p class="mb-0">{{ $userData->office }}</p>
+                            <p class="mb-0">
+                                @if ($userData->office)
+                                    {{ $userData->office }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
+                
                 <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>
-                            <p class="mb-0">{{ $userData->website }}</p>
+                            <p class="mb-0">
+                                @if ($userData->website)
+                                    {{ $userData->website }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
-
                 </div>
 
                 <div class="mt-3">
                     <label class="text-muted small">Description</label>
-                    <p class="mb-0">{!! $userData->description !!}</p>
+                    <p class="mb-0">
+                        @if ($userData->description)
+                            {!! $userData->description !!}
+                        @else
+                            -
+                        @endif
+                    </p>
                 </div>
             </div>
         </div>
@@ -180,42 +258,78 @@
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Twitter</label>
-                            <p class="mb-0">{{ $userData->twitter }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->twitter))
+                                    {{ $userData->twitter }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Facebook</label>
-                            <p class="mb-0">{{ $userData->facebook }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->facebook))
+                                    {{ $userData->facebook }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Instagram</label>
-                            <p class="mb-0">{{ $userData->instagram }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->instagram))
+                                    {{ $userData->instagram }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
                             <label class="text-muted small">Pinterest</label>
-                            <p class="mb-0">{{ $userData->pintrest }}</p>
+                            <p class="mb-0">
+                                @if(!empty($userData->pintrest))
+                                    {{ $userData->pintrest }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
-                            <label class="text-muted small">Linkedin</label>
-                            <p class="mb-0">{{ $userData->linkedin }}</p>
+                            <label class="text-muted small">LinkedIn</label>
+                            <p class="mb-0">
+                                @if(!empty($userData->linkedin))
+                                    {{ $userData->linkedin }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                     <div class="col-md-4">
                         <a href="#" class="text-decoration-none">
-                            <label class="text-muted small">Tiktok</label>
-                            <p class="mb-0">{{ $userData->tiktok }}</p>
+                            <label class="text-muted small">TikTok</label>
+                            <p class="mb-0">
+                                @if(!empty($userData->tiktok))
+                                    {{ $userData->tiktok }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
+        </div>        
 
         <!-- Videos Section -->
         <div class="card mb-4">
