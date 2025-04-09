@@ -1566,24 +1566,18 @@ h3.property-price {
 }
 
 .property-details .inline-property-details .additional-info:before {
-    top: 2px;
+    top: 35%;
     left: -10px;
-}
-
-.property-details .inline-property-details .additional-info:nth-child(4n):before {
-    content: none;
 }
 
 .property-details .inline-property-details .top-row {
     display: flex;
-    gap: 70px;
+    gap: 50px;
 }
 
 .property-details .inline-property-details .top-row .property-info {
-    flex-wrap: wrap;
-    gap: 5px 8px;
+    gap: 5px;
     align-content: center;
-    max-width: 300px;
 }
 
 
@@ -2034,6 +2028,21 @@ h3.property-price {
     }
 }
 
+@media only screen and (max-width: 1350px) {
+    .property-details .inline-property-details h3.property-price {
+        font-size: 32px;
+    }
+
+    .property-details .inline-property-details .top-row {
+        gap: 30px;
+    }
+
+    .property-details .inline-property-details .additional-info .info-value,
+    .property-details .inline-property-details .additional-info p {
+        font-size: 16px;
+    }
+}
+
 @media only screen and (max-width: 1200px) {
 
     h3.property-price {
@@ -2056,19 +2065,44 @@ h3.property-price {
         padding: 0 12px;
     }
 
-    .property-details .inline-property-details h3.property-price {
-        font-size: 32px; 
-    }
-
-    .property-details .inline-property-details .top-row {
-        gap: 30px;
-    }
 }
 
 @media only screen and (max-width: 1169px) {
     .more-filter {
         left: unset;
         right: 0;
+    }
+}
+
+@media only screen and (max-width: 1100px) {
+    .property-details .inline-property-details h3.property-price {
+        font-size: 28px;
+    }
+
+    .property-details .inline-property-details .top-row {
+        gap: 20px;
+    }
+
+    .property-details .inline-property-details .additional-info .info-value,
+    .property-details .inline-property-details .additional-info p {
+        font-size: 14px;
+    }
+
+    .property-details .inline-property-details {
+        gap: 0;
+    }
+
+    .property-details .prop-right-icons>div {
+        width: 30px;
+    }
+
+    .property-details .prop-right-icons>div img {
+        width: 25px;
+        height: auto;
+    }
+
+    .property-details .prop-right-icons {
+        gap: 5px;
     }
 }
 
@@ -2292,5 +2326,21 @@ h3.property-price {
     .contact-agent form .rowfirst {
         gap: 0;
         flex-direction: column;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+
+    .property-details .inline-property-details .additional-info .info-value,
+    .property-details .inline-property-details .additional-info p {
+        font-size: 12px;
+    }
+
+    .property-details .inline-property-details h3.property-price {
+        font-size: 24px;
+    }
+
+    .property-details .inline-property-details .additional-info {
+        padding: 0 10px;
     }
 }
