@@ -55,7 +55,7 @@
             <div class="container">
                 <div class="row">
                     @foreach ($users as $user)
-                        <div class="col-md-3 col-sm-12 equal-height">
+                        <div class="col-md-3 col-sm-6 col-12 equal-height">
                             <div class="agent-list">
                                 <div class="agent-name">{{ !empty($user->full_name) ? $user->full_name : $user->name }}</div>
                                 <div class="img-container">
