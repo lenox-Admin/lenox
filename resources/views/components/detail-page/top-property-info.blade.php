@@ -21,10 +21,6 @@
             <p>sq.ft.</p>
         </div>
     @endif
-    <div class="additional-info">
-        <div class="info-value">$1600</div>
-        <p>per mo. No Lease</p>
-    </div>
     {{-- @if ($ad->total_units)
         <div class="additional-info">
             <div class="info-value">{{ $ad->total_units }}</div>
@@ -56,17 +52,24 @@
             <p>frontage</p>
         </div>
     @endif
-@elseif (in_array($ad->category, ['commercial_rental', 'commercial_sale']))
-    @if ($ad->lot_size)
-        <div class="additional-info">
-            <div class="info-value">{{ number_format($ad->lot_size) }}</div>
-            <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
-        </div>
-    @endif
+@elseif (in_array($ad->category, ['commercial_rental']))
     @if ($ad->space_available)
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->space_available) }}</div>
             <p>available Sq Ft</p>
+        </div>
+    @endif
+    @if ($ad->property_type_text)
+        <div class="additional-info">
+            <div class="info-value">{{ $ad->property_type_text }}</div>
+            <p>type</p>
+        </div>
+    @endif
+@elseif (in_array($ad->category, ['commercial_sale']))
+    @if ($ad->building_size)
+        <div class="additional-info">
+            <div class="info-value">{{ number_format($ad->building_size) }}</div>
+            <p>building Sq Ft</p>
         </div>
     @endif
     @if ($ad->property_type_text)
