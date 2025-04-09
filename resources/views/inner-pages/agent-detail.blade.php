@@ -341,12 +341,12 @@
                                     </div>
                                 @endif
                                 @if (!empty($user->years_bus))
-                                    <div class="prop-detail-box w-100">{{ $user->years_bus }} 
+                                    <div class="prop-detail-box w-100">{{ $user->years_bus }}
                                         @if ($user->years_bus == 1)
                                             Year Experience
                                         @else
-                                            Years Experience        
-                                        @endif 
+                                            Years Experience
+                                        @endif
                                     </div>
                                 @endif
                             </div>
@@ -504,10 +504,10 @@
                 }
 
                 $lightboxContent.html(`
-           <button class="lightbox-prev">&#10094;</button>
-           ${contentHtml}
-           <button class="lightbox-next">&#10095;</button>
-         `);
+                    <button class="lightbox-prev">&#10094;</button>
+                    ${contentHtml}
+                    <button class="lightbox-next">&#10095;</button>
+                `);
 
                 $(".lightbox-prev").toggle(lightboxIndex > 0);
                 $(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
@@ -675,20 +675,34 @@
         }
     </script>
     <script>
-  $('.agent-video-container .video-cover').on('click', function () {
-    const $cover = $(this);
-    const $iframe = $cover.closest('.agent-video-container').find('iframe');
-    const currentSrc = $iframe.attr('src');
+        $('.agent-video-container .video-cover').on('click', function () {
+            const $cover = $(this);
+            const $container = $cover.closest('.agent-video-container');
+            const $iframe = $container.find('iframe');
+            const $link = $container.find('a[target="_blank"]'); // for IG/TikTok fallback links
 
-    const match = currentSrc.match(/embed\/([^?&]+)/);
-    const videoId = match ? match[1] : null;
+            if ($iframe.length) {
+                const currentSrc = $iframe.attr('src');
+                let newSrc = currentSrc;
 
-    if (videoId) {
-      const newSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`;
-      $iframe.attr('src', newSrc);
-    }
+                if (currentSrc.includes('youtube.com') || currentSrc.includes('youtu.be')) {
+                    const match = currentSrc.match(/embed\/([^?&]+)/);
+                    const videoId = match ? match[1] : null;
 
-    $cover.hide(); 
-  });
-</script>
+                    if (videoId) {
+                        newSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`;
+                        $iframe.attr('src', newSrc).show();
+                    }
+                } else if (currentSrc.includes('vimeo.com')) {
+                    newSrc = currentSrc.includes('?') ? `${currentSrc}&autoplay=1` : `${currentSrc}?autoplay=1`;
+                    $iframe.attr('src', newSrc).show();
+                }
+
+                $cover.hide();
+            } else if ($link.length) {
+                // For TikTok or Instagram
+                window.open($link.attr('href'), '_blank');
+            }
+        });
+    </script>
 @endsection
