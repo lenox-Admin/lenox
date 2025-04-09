@@ -41,7 +41,7 @@ class ProfileController extends Controller
                     'video', 'video2', 'video2_title', 'video3', 'video3_title', 'video4', 'video4_title',
                     'visa', 'mastercard', 'zelle', 'paypal', 'venmo', 'cashapp', 'cash', 'checks', 'asp',
                     'asp2', 'asp3', 'tsa', 'tsa2', 'tsa3', 'tsa4', 'tsa5', 'tsa6', 'license_number', 'education',
-                    'education2', 'education3'
+                    'education2', 'education3', 'years_bus'
                 ]);
                 $input['user_temp'] =  null;
                 if ($request->has('property')) {
