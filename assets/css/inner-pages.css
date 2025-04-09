@@ -1332,8 +1332,8 @@ p.big-text {
     overflow: hidden;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.6);
-    bottom: -20px;
-    right: 0;
+    top: 150px;
+    left: 150px;
 }
 
 .agent-details .owner-image img,
@@ -1383,10 +1383,15 @@ p.big-text {
     margin-top: -100px;
 }
 
+.agent-details .prop-detail-boxes {
+    margin-top: 30px;
+}
+
 .agent-section-container {
     display: flex;
     align-items: flex-start;
-    margin-left: 30px;
+    margin-left: 80px;
+    margin-top: 12px;
 }
 
 .professional-bottom-section .agent-details+p {
@@ -1416,7 +1421,7 @@ p.big-text {
 }
 
 .professional-tab-section {
-    margin-bottom: 30px;
+    margin-bottom: 0px;
 }
 
 .firm-details {
@@ -1661,14 +1666,17 @@ p.big-text {
     margin: 0;
     padding: 20px 0 30px;
 }
+
 .Profile-SetUp-section2 span.number {
     color: #0DB3C5;
     font-size: 36px;
     line-height: 48px;
 }
+
 .Profile-SetUp-section2 .row {
     margin-bottom: 100px;
 }
+
 .start-profile-btn {
     display: flex;
     justify-content: center;
@@ -1885,44 +1893,87 @@ p.big-text {
     font-weight: 400;
     line-height: 30px;
 }
-.agent-video-container iframe{
+
+.agent-video-container iframe {
     width: 100%;
     aspect-ratio: 16 / 9;
+    height: 400px;
 }
-.agent-video-container{
+
+.agent-video-container {
     position: relative;
 }
-.video-cover{
+
+.video-cover {
     width: 100%;
     height: 100%;
     position: relative;
     top: 0;
     left: 0;
     background: #fff;
-    cursor: pointer;;
+    cursor: pointer;
+    ;
 }
+
 .cover-main {
-    max-width: 420px;
+    max-width: 500px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
     margin: 0 auto;
 }
-.cover-main img{
+
+.cover-main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
+
 .video-cover .play-button {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -20%);
 }
+
 @media only screen and (max-width: 1400px) {
     .entry-card-img .entry-content p {
         font-size: 22px;
         line-height: 34px;
+    }
+
+    .agent-list .owner-image {
+        width: 270px;
+        height: 270px;
+    }
+
+    .agent-section-container {
+        margin-top: 30px;
+    }
+
+    .agent-details .agent-section h4 {
+        font-size: 36px;
+        margin: 0;
+    }
+
+    .agent-details .agent-section p {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .professional-tab-section .tabs li a {
+        font-size: 18px;
+        padding: 10px 12px;
+    }
+
+    .firm-address p {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .firm-details .firm-bottom a.btn {
+        font-size: 24px;
+        line-height: 36px;
     }
 }
 
@@ -1973,11 +2024,6 @@ p.big-text {
     .innerpage-content .realestateagent-section4 h2 {
         font-size: 62px;
         line-height: 75px;
-    }
-
-    .agent-list .owner-image {
-        width: 270px;
-        height: 270px;
     }
 }
 
@@ -2031,6 +2077,25 @@ p.big-text {
     .agent-list .owner-image {
         width: 230px;
         height: 230px;
+    }
+
+    .professional-tab-section .tabs li a {
+        font-size: 14px;
+        padding: 10px 10px;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .speciality-basic-details .speciality-title {
+        flex: 0;
+    }
+
+    .speciality-basic-details {
+        flex-direction: column;
+    }
+
+    .agent-details .img-container {
+        margin-top: 0;
     }
 }
 
@@ -2164,6 +2229,40 @@ p.big-text {
 
     .custom-listing2 li {
         width: 100%;
+    }
+
+    .agent-list .owner-image {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .agent-list .owner-company {
+        right: 10%;
+    }
+
+    .agent-details .col-md-7.d-flex {
+        flex-direction: column;
+    }
+
+    .agent-section-container {
+        margin-left: 0;
+    }
+
+    .agent-video-container {
+        border-top: 5px solid #000;
+    }
+
+    .cover-main {
+        max-width: 370px;
+        margin: 20px auto;
+    }
+
+    .video-cover .play-button {
+        transform: translate(-50%, -50%);
+    }
+
+    .agent-details .img-container {
+        margin-top: 0;
     }
 }
 
@@ -2439,5 +2538,17 @@ p.big-text {
     .innerpage section.landlord-section9 {
         padding-top: 50px;
         padding-bottom: 50px;
+    }
+
+    .agent-list .owner-company {
+        right: 30%;
+    }
+
+    .professional-tab-section .tabs {
+        display: inherit;
+    }
+
+    .professional-tab-section .tabs li a {
+        font-size: 12px;
     }
 }

@@ -266,7 +266,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-7">
-                        <a href="" class="back-to-main hide">
+                        <a href="" class="back-to-main">
                             <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
                         </a>
                     </div>
