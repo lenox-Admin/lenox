@@ -570,7 +570,7 @@ if (!function_exists('getAddPropertySteps')) {
             case 'land_sale':
                 $stepsArray += [
                     'land-details'           => 'Land Details',
-                    'supplementary-details'  => 'Supplementary Details',
+                    // 'supplementary-details'  => 'Supplementary Details',
                     'additional-information' => 'Additional Information',
                     'media'                  => 'Media',
                 ];

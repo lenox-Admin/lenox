@@ -18,7 +18,7 @@
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
-                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " Cooling" : 'No AC',
+                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'pool' => ($ad->pool_type && $ad->pool_type != 'None') ? $ad->pool_type ." Pool" : "No Pool",
 
 
@@ -36,21 +36,22 @@
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
-            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
-                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " Cooling" : 'No AC',
+            'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
 
             'num_levels' => $ad->num_levels ? "{$ad->num_levels} " . ($ad->num_levels == 1 ? 'Level' : 'Levels') : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
-            'owner_inc' => ($ad->owner_inc ? $ad->owner_inc : 'No') . " Income/yr",
+            'owner_inc' => !empty($ad->owner_inc) ? "$ad->owner_inc Income/yr" : null,
             
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
-            'owner_exp' => ($ad->owner_exp ? $ad->owner_exp : 'No') . " Expenses/yr",
+            'owner_exp' => !empty($ad->owner_exp) ? "$ad->owner_exp Expenses/yr" : null,
+
 
             'county' => $ad->county ? "{$ad->county} County" : null,
-            'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
+            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
+                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'sewer' => $ad->sewer_detail_text,
         ];
     } else if (in_array($ad->sale_type, ['Commercial_Rental', 'Commercial_Sale']) ) {
@@ -62,14 +63,15 @@
         if ($ad->sale_type == 'Commercial_Sale') {
             $features += [
                 'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
-                'comm_units' => ($ad->comm_units ? $ad->comm_units : "0") . " Commercial Units",
-                'res_units' => ($ad->res_units ? $ad->res_units : "0") . " Residential Units",
+                'comm_units' => !empty($ad->comm_units) ? "$ad->comm_units Commercial Units" : null,
+                'res_units' => !empty($ad->res_units) ? "$ad->res_units Residential Units" : null,
                 'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : null),
 
-                'prop_zoning' => ($ad->prop_zoning ? "$ad->prop_zoning Zoning" : null),
+                'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning Zoning" : null,
                 'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
                 'county' => ($ad->county ? $ad->county : "No") . " County",
                 'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
+                'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
             ];
         }
     } else if ($ad->sale_type == 'Rental') {
@@ -102,7 +104,7 @@
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
-                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " Cooling" : 'No AC',
+                ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
 
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
@@ -119,6 +121,8 @@
                     Amenities
                 @elseif ($ad->sale_type == 'land_sale')
                     Available Utilities
+                @elseif (in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']))
+                    Property Features
                 @else
                     Property Details
                 @endif
