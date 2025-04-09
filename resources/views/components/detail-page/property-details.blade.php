@@ -64,9 +64,9 @@
                 'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
                 'comm_units' => ($ad->comm_units ? $ad->comm_units : "0") . " Commercial Units",
                 'res_units' => ($ad->res_units ? $ad->res_units : "0") . " Residential Units",
-                'caprate' => ($ad->caprate ? $ad->caprate : "0") . "% Cap Rate",
+                'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : null),
 
-                'prop_zoning' => ($ad->prop_zoning ? $ad->prop_zoning : "No") . " Zoning",
+                'prop_zoning' => ($ad->prop_zoning ? "$ad->prop_zoning Zoning" : null),
                 'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
                 'county' => ($ad->county ? $ad->county : "No") . " County",
                 'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
