@@ -73,6 +73,7 @@
                         data-ad="{{ json_encode([
                             'id' => $ad->id,
                             'image' => media_url($ad->feature_img),
+                            'detail_page' => route('single_ad', $ad->slug),
                             'address' => abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
                                 optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode),
                             'city' => optional($ad->city)->city_name,

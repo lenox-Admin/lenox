@@ -1928,6 +1928,10 @@ h3.property-price {
     text-align: center;
 }
 
+.share-on-social .social-media {
+    text-align: left;
+}
+
 .more-additional-details {
     font-size: 10px;
     color: #2A4089;

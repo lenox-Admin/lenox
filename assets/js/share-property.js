@@ -4,7 +4,7 @@ $(document).ready(function() {
     var messageBox = $('#messageBox');
     var formElements = $('#shareForm :input');
 
-    $(document).on('click', '.share-dropdown .share-button', function() {
+    $(document).on('click', '.share-button', function() {
         const adData = $(this).data('ad');
         const ad = (typeof adData === 'string') ? JSON.parse(adData) : adData;
     
@@ -85,36 +85,78 @@ $(document).ready(function() {
                 `);
             }
         }
-    
+
+        // Handle social media shareable link dynamically
+        const shareUrl = ad.detail_page; // Using the dynamic 'detail_page' URL
+        const shareText = `Check out this property: ${ad.title}`;
+        
+        // Facebook
+        $('#facebook-share').attr('href', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`);
+        
+        // Twitter
+        $('#twitter-share').attr('href', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
+        
+        // LinkedIn
+        $('#linkedin-share').attr('href', `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(ad.title)}`);
+        
+        // Pinterest
+        $('#pinterest-share').attr('href', `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&media=${encodeURIComponent(ad.image)}&description=${encodeURIComponent(shareText)}`);
+        
+        // WhatsApp
+        $('#whatsapp-share').attr('href', `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`);
+        
+        // X (formerly Twitter)
+        $('#x-share').attr('href', `https://x.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
+        
+        // Messenger (Redirect to Messenger app with message)
+        $('#messenger-share').attr('href', `https://www.messenger.com/t/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`);
+        $('#get-shareable-link').attr('data-url', shareUrl);
+
         // Handle the modal visibility
         $('#shareModal').modal('show');
     });    
-    
-    // Utility functions
-    function infoBox(value, label) {
-        return `
-            <div class="additional-info">
-                <div class="info-value">${value}</div>
-                <p>${label}</p>
-            </div>`;
-    }
-    
-    function formatNumber(num) {
-        return Number(num).toLocaleString();
-    }    
 
-    $.validator.addMethod("multipleMails", function(value, element) {
-        if (this.optional(element)) {
-            return true;
+    $(document).on('click', '#get-shareable-link', function() {
+        const shareUrl = $(this).attr('data-url');  // Get the stored URL from data attribute
+        
+        // Attempt to copy URL to clipboard with fallback for unsupported browsers
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function() {
+                alert("URL copied to clipboard!");
+            }).catch(function(err) {
+                alert("Failed to copy URL: " + err);
+            });
+        } else {
+            // Fallback for browsers that don't support Clipboard API
+            var textArea = document.createElement('textarea');
+            textArea.value = shareUrl;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                var successful = document.execCommand('copy');
+                alert("URL copied to clipboard!");
+            } catch (err) {
+                alert('Fallback: Unable to copy URL');
+            }
+            document.body.removeChild(textArea);
         }
-        var emails = value.split(';');
-        var valid = true;
-        for (var i = 0; i < emails.length; i++) {
-            value = emails[i].trim();
-            valid = valid && $.validator.methods.email.call(this, value, element);
-        }
-        return valid;
-    }, "Please enter valid email addresses separated by semicolons");
+    });
+          
+    
+    if($.validator) {
+        $.validator.addMethod("multipleMails", function(value, element) {
+            if (this.optional(element)) {
+                return true;
+            }
+            var emails = value.split(';');
+            var valid = true;
+            for (var i = 0; i < emails.length; i++) {
+                value = emails[i].trim();
+                valid = valid && $.validator.methods.email.call(this, value, element);
+            }
+            return valid;
+        }, "Please enter valid email addresses separated by semicolons");
+    }
 
     $("#shareForm").validate({
         rules: {

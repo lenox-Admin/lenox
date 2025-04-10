@@ -108,6 +108,7 @@
         </div>
     </main>
     @include('components.detail-page.modal')
+    @include('components.dashboard.share-property-modal')
 @endsection
 
 @section('page-js')
@@ -117,6 +118,9 @@
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
     <script src="{{ asset('assets/js/mortgage-calculator.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+
+    <script src="{{ asset('assets/js/share-property.js') }}"></script>
     <script>
         function initMap() {
             var map = new google.maps.Map(document.getElementById('detailPageMap'), {
