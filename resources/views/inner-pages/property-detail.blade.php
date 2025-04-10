@@ -91,11 +91,11 @@
             <div class="row">
                 <div class="col-sm-12 col-xs-12">
                     <div class="bottom-flex">
-                        <div class="flex-item mortgage-calculator">
-                            {{-- @if (!in_array($ad->sale_type, ['Commercial_Rental', 'Rental', 'land_sale'])) --}}
+                        @if (!in_array($ad->sale_type, ['Commercial_Rental']))
+                            <div class="flex-item mortgage-calculator">
                                 @include('components.detail-page.mortgage-calculator')
-                            {{-- @endif --}}
-                        </div>
+                            </div>
+                        @endif
                         <div class="flex-item">
                             {{-- @if (!in_array($ad->sale_type, ['Condo', 'Multi-Family'])) --}}
                                     @include('components.detail-page.agent-widget', ['fullInfo' => true])
