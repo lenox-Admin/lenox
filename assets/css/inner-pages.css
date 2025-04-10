@@ -1426,7 +1426,7 @@ p.big-text {
 
 .firm-details {
     border: 5px solid #021A47;
-    padding: 30px;
+    padding: 25px;
 }
 
 .firm-top {
@@ -1946,12 +1946,6 @@ p.big-text {
     transform: translate(-50%, -50%);
 }
 
-@media only screen and (max-width: 1440px) {
-    .agent-details .img-container {
-        margin-top: -68px;
-    }
-}
-
 @media only screen and (max-width: 1400px) {
     .entry-card-img .entry-content p {
         font-size: 22px;
@@ -1986,6 +1980,10 @@ p.big-text {
     .firm-details .firm-bottom a.btn {
         font-size: 24px;
         line-height: 36px;
+    }
+
+    .agent-details .img-container {
+        margin-top: -68px;
     }
 }
 
