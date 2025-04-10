@@ -22,6 +22,7 @@
             font-size: 20px;
             line-height: 30px;
             color: #000;
+            margin: 25px 0 0;
         }
         #readMore {
             cursor: pointer;
