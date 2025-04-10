@@ -78,7 +78,7 @@ $(document).ready(function() {
             if (ad.square_unit_space) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${formatNumber(ad.ad.square_unit_space)}</div>
+                        <div class="info-value">${formatNumber(ad.square_unit_space)}</div>
                         <p>sq.ft.</p>
                     </div>
                 `);
