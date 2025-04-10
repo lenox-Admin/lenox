@@ -21,7 +21,7 @@ $(document).ready(function() {
         $('#address-info').text(address);
         
         // Set price dynamically
-        const price = ad.price ? `$${ad.price.toLocaleString()}` : 'Price not available';
+        const price = ad.price ? `$${formatNumber(ad.price)}` : 'Price not available';
         $('#price-info').text(price);  // Dynamically set the price
         
         // Handle different categories
