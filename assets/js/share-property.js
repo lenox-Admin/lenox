@@ -30,7 +30,7 @@ $(document).ready(function() {
             if (ad.category === 'land_sale' && ad.lot_size) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.lot_size.toLocaleString()}</div>
+                        <div class="info-value">${formatNumber(ad.lot_size)}</div>
                         <p>${ad.lot_size_unit === 'acre' ? 'acre' : 'sq. ft.'}</p>
                     </div>
                 `);
@@ -40,7 +40,7 @@ $(document).ready(function() {
             if (ad.category === 'commercial_rental' && ad.space_available) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.space_available.toLocaleString()}</div>
+                        <div class="info-value">${formatNumber(ad.space_available)}</div>
                         <p>available Sq Ft</p>
                     </div>
                 `);
@@ -50,7 +50,7 @@ $(document).ready(function() {
             if (ad.category === 'commercial_sale' && ad.building_size) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.building_size.toLocaleString()}</div>
+                        <div class="info-value">${formatNumber(ad.building_size)}</div>
                         <p>Sq Ft</p>
                     </div>
                 `);
@@ -79,7 +79,7 @@ $(document).ready(function() {
             if (ad.square_unit_space) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.square_unit_space.toLocaleString()}</div>
+                        <div class="info-value">${formatNumber(ad.ad.square_unit_space)}</div>
                         <p>sq.ft.</p>
                     </div>
                 `);
@@ -114,7 +114,12 @@ $(document).ready(function() {
 
         // Handle the modal visibility
         $('#shareModal').modal('show');
-    });    
+    });  
+    
+    // Helper function to format the number
+    function formatNumber(number) {
+        return number.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
 
     $(document).on('click', '#get-shareable-link', function() {
         const shareUrl = $(this).attr('data-url');  // Get the stored URL from data attribute

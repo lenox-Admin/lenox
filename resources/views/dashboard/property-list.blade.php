@@ -115,7 +115,7 @@
     <script src="https://cdn.datatables.net/1.10.8/js/dataTables.bootstrap.min.js" defer="defer"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
-    <script src="{{ asset('assets/js/share-property.js') }}"></script>
+    <script src="{{ asset('assets/js/share-property.js?version=1.0.0') }}"></script>
 
     <script>
         // var $j = jQuery.noConflict();
