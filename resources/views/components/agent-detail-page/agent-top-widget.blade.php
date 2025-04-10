@@ -52,23 +52,23 @@
                 </p>
             @endif
             <div class="firm-social-media">
-                @if (!empty($ad->user->facebook))
-                    <a href="{{ $ad->user->facebook }}" target="_blank"><img src="{{ asset('assets/img/fb.svg') }}" /></a>
+                @if (!empty($user->facebook))
+                    <a href="{{ $user->facebook }}" target="_blank"><img src="{{ asset('assets/img/fb.svg') }}" /></a>
                 @endif
-                @if (!empty($ad->user->instagram))
-                    <a href="{{ $ad->user->instagram }}" target="_blank"><img src="{{ asset('assets/img/instagram.svg') }}" /></a>
+                @if (!empty($user->instagram))
+                    <a href="{{ $user->instagram }}" target="_blank"><img src="{{ asset('assets/img/instagram.svg') }}" /></a>
                 @endif
-                @if (!empty($ad->user->linkedin))
-                    <a href="{{ $ad->user->linkedin }}" target="_blank"><img src="{{ asset('assets/img/linkedin.svg') }}" /></a>
+                @if (!empty($user->linkedin))
+                    <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ asset('assets/img/linkedin.svg') }}" /></a>
                 @endif
-                @if (!empty($ad->user->twitter))
-                    <a href="{{ $ad->user->twitter }}" target="_blank"><img src="{{ asset('assets/img/x-icon.svg') }}" /></a>
+                @if (!empty($user->twitter))
+                    <a href="{{ $user->twitter }}" target="_blank"><img src="{{ asset('assets/img/x-icon.svg') }}" /></a>
                 @endif
-                @if (!empty($ad->user->pintrest))
-                    <a href="{{ $ad->user->pintrest }}" target="_blank"><img src="{{ asset('assets/img/pintrest-icon.svg') }}" /></a>
+                @if (!empty($user->pintrest))
+                    <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ asset('assets/img/pintrest-icon.svg') }}" /></a>
                 @endif
-                @if (!empty($ad->user->tiktok))
-                    <a href="{{ $ad->user->tiktok }}" target="_blank"><img src="{{ asset('assets/img/tiktok-icon.svg') }}" /></a>
+                @if (!empty($user->tiktok))
+                    <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ asset('assets/img/tiktok-icon.svg') }}" /></a>
                 @endif
             </div>
         </div>
