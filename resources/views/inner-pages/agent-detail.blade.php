@@ -675,6 +675,15 @@
         }
     </script>
     <script>
+        $(document).ready(function () {
+            $('.agent-video-container a[target="_blank"]').each(function () {
+                const href = $(this).attr('href');
+                if (href && (href.includes('tiktok.com') || href.includes('instagram.com'))) {
+                    $(this).addClass('other-videos');
+                }
+            });
+        });
+        
         $('.agent-video-container .video-cover').on('click', function () {
             const $cover = $(this);
             const $container = $cover.closest('.agent-video-container');
@@ -701,7 +710,8 @@
                 $cover.hide();
             } else if ($link.length) {
                 // For TikTok or Instagram
-                window.open($link.attr('href'), '_blank');
+                $link.addClass('other-videos'); // add the class to the link
+                window.open($link.attr('href'), '_blank'); // open in new tab
             }
         });
     </script>

@@ -25,9 +25,8 @@
             <td>
                 <img src="alert-triangle.png" alt="Logo"
                     style="height: 50px; width: auto; text-align: center; margin-top: 30px;">
-                <p
-                    style="font-size: 24px;font-style: normal;font-weight: 400;line-height: 36px;color:#000000; margin: 0;">
-                    Your properties are about to expire!</p>
+                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">Is your property still for rent?</h3>
+                <p style="font-size: 20px; line-height:30px; font-weight: 400; text-align: center; color: #000000; width:80%; margin: 0 auto;">If you have already rented your property please disable it.  if it is still available you can extend the listing with one click!</p>
             </td>
         </tr>
         <tr>
@@ -81,7 +80,7 @@
                                                 </td>
                                                 <td style="width: 48%;margin-left: 2%;">
                                                     <a style="background: #fff; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #2A4089;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-left: 7px;" href="#">No, I don’t want to extend</a>
+                                                text-decoration: none; margin-left: 7px;" href="#">Disable listing</a>
                                                 </td>
                                             </tr>
                                         </table>
@@ -138,7 +137,7 @@
                                                 </td>
                                                 <td style="width: 48%;margin-left: 2%;">
                                                     <a style="background: #fff; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #2A4089;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-left: 7px;" href="#">No, I don’t want to extend</a>
+                                                text-decoration: none; margin-left: 7px;" href="#">Disable listing</a>
                                                 </td>
                                             </tr>
                                         </table>
@@ -194,7 +193,7 @@
                                                 </td>
                                                 <td style="width: 48%;margin-left: 2%;">
                                                     <a style="background: #fff; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #2A4089;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-left: 7px;" href="#">No, I don’t want to extend</a>
+                                                text-decoration: none; margin-left: 7px;" href="#">Disable listing</a>
                                                 </td>
                                             </tr>
                                         </table>
@@ -230,7 +229,7 @@
     </table>
 
     <!-- Copyright -->
-    <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. Lenox Properties. All Rights Reserved.</p>
+    <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. All Rights Reserved.</p>
 </body>
 
 </html>

@@ -1916,6 +1916,12 @@ p.big-text {
     ;
 }
 
+.agent-video-container a.other-videos {
+    min-height: 450px;
+    height: 100%;
+    display: block;
+}
+
 .cover-main {
     max-width: 500px;
     aspect-ratio: 1 / 1;
