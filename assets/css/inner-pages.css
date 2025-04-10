@@ -1459,10 +1459,11 @@ p.big-text {
 
 .firm-address p {
     color: #000;
-    font-size: 24px;
+    font-size: 20px;
     font-style: normal;
     font-weight: 700;
-    line-height: 36px;
+    margin: 0 0 5px;
+    line-height: 30px;
 }
 
 .firm-address p a {
@@ -1482,15 +1483,15 @@ p.big-text {
 }
 
 .firm-social-media img {
-    width: 64px;
+    width: 40px;
     height: auto;
 }
 
 .firm-details .firm-bottom a.btn {
     background: #021A47;
     font-weight: 700;
-    font-size: 30px;
-    line-height: 45px;
+    font-size: 24px;
+    line-height: 36px;
     padding: 9px 12px;
 }
 
@@ -1502,6 +1503,7 @@ p.big-text {
 .agent-specialties {
     border: 5px solid #021A47;
     padding: 30px;
+    min-height: 465px;
 }
 
 .specialties-top {
@@ -1941,7 +1943,7 @@ p.big-text {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -20%);
+    transform: translate(-50%, -50%);
 }
 
 @media only screen and (max-width: 1440px) {
@@ -1980,10 +1982,6 @@ p.big-text {
         padding: 10px 12px;
     }
 
-    .firm-address p {
-        font-size: 20px;
-        line-height: 30px;
-    }
 
     .firm-details .firm-bottom a.btn {
         font-size: 24px;
@@ -2263,7 +2261,7 @@ p.big-text {
     }
 
     .agent-video-container {
-        border-top: 5px solid #000;
+        min-height: 400px;
     }
 
     .cover-main {
@@ -2278,6 +2276,11 @@ p.big-text {
     .agent-details .img-container {
         margin-top: 0;
     }
+
+    .agent-specialties {
+        min-height: inherit;
+    }
+
 }
 
 @media only screen and (max-width: 767px) {

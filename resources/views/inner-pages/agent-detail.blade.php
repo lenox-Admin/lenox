@@ -683,7 +683,6 @@
                 }
             });
         });
-        
         $('.agent-video-container .video-cover').on('click', function () {
             const $cover = $(this);
             const $container = $cover.closest('.agent-video-container');
