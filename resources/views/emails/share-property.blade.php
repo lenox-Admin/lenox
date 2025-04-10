@@ -97,9 +97,14 @@
                                         @php
                                             $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
                                         @endphp
-                                        <p
-                                            style="margin: 0; font-weight: bold; font-size: 24px; float: left; margin-top: 10px; color: #2A4089;">
-                                            $1,300,000</p>
+                                        <p style="margin: 0; font-weight: bold; font-size: 24px; float: left; margin-top: 10px; color: #2A4089;">
+                                            ${{ number_format($ad->price) }}
+                                            @if ($ad->category == 'commercial_rental')
+                                                <span style="font-size:14px;">
+                                                    {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                                                </span>
+                                            @endif
+                                        </p>
                                         <p style="margin: 5px 0; font-size: 16px; color: #777; float: right;">
                                             <label style="color: #9A9A9A; text-align: center;display: inline-block;">
                                                 <span style="color: #2A4089; display: block;">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</span> bed
