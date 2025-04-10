@@ -36,7 +36,6 @@
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
-            'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
 
             'num_levels' => $ad->num_levels ? "{$ad->num_levels} " . ($ad->num_levels == 1 ? 'Level' : 'Levels') : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',

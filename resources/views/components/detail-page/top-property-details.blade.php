@@ -37,6 +37,7 @@
                 'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
                 'heat' => $ad->heating_type ? $ad->heating_type . ' Heat' : null,
+                'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             ];
         } elseif ($ad->sale_type == 'land_sale') {
             $properties = [

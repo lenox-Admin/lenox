@@ -92,8 +92,8 @@ $(document).ready(function() {
         // Facebook
         $('#facebook-share').attr('href', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`);
         
-        // Twitter
-        $('#twitter-share').attr('href', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
+        // // Twitter
+        // $('#twitter-share').attr('href', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
         
         // LinkedIn
         $('#linkedin-share').attr('href', `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(ad.title)}`);

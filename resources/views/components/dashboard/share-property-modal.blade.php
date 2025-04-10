@@ -39,10 +39,10 @@
                                 <img src="{{ asset('assets/img/fb.svg') }}" alt="Facebook">
                             </a>
                         
-                            <!-- Instagram -->
+                            {{-- <!-- Instagram -->
                             <a id="instagram-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/instagram.svg') }}" alt="instagram">
-                            </a>
+                            </a> --}}
                         
                             <!-- LinkedIn -->
                             <a id="linkedin-share" href="#" target="_blank">
