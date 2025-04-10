@@ -2035,10 +2035,6 @@ p.big-text {
         font-size: 62px;
         line-height: 75px;
     }
-
-    .agent-details .img-container {
-        margin-top: -38px;
-    }
 }
 
 @media only screen and (max-width: 1200px) {
@@ -2096,6 +2092,10 @@ p.big-text {
     .professional-tab-section .tabs li a {
         font-size: 14px;
         padding: 10px 10px;
+    }
+
+    .agent-details .img-container {
+        margin-top: -38px;
     }
 }
 
