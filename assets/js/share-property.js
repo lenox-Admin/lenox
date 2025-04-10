@@ -66,11 +66,10 @@ $(document).ready(function() {
                 `);
             }
 
-            let baths = ad.attached_bath + (ad.half_bath ? ad.half_bath * 0.5 : 0);
-            if (baths) {
+            if (ad.baths) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${baths}</div>
+                        <div class="info-value">${ad.baths}</div>
                         <p>bath</p>
                     </div>
                 `);
