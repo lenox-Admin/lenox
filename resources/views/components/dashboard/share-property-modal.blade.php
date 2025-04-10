@@ -24,7 +24,7 @@
                             </div>
                         </div>
                     </div>
-                    @if(!Auth::check())     
+                    @if(Auth::check())     
                         <div class="form-group">
                             <label for="email">Email address*</label>
                             <input type="text" class="form-control" id="email" name="email" placeholder="Enter email" required>
@@ -80,7 +80,7 @@
                         <label for="description">Description</label>
                         <textarea class="form-control" id="description" name="description" rows="3" placeholder="Enter description" required></textarea>
                     </div> -->
-                    @if(!Auth::check())
+                    @if(Auth::check())
                         <div class="checkbox">
                             <label>
                                 <input type="checkbox" id="send_me_copy" name="send_me_copy">
