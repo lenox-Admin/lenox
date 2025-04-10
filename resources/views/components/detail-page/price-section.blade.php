@@ -37,7 +37,28 @@
                     </a>
                 </div>
                 <div class="share">
-                    <a href="#" data-toggle="modal" data-target="#shareByEmail">
+                    <a href="#" class="share-button" data-toggle="modal" data-target="#shareModal"
+                        data-ad="{{ json_encode([
+                            'id' => $ad->id,
+                            'image' => media_url($ad->feature_img),
+                            'detail_page' => route('single_ad', $ad->slug),
+                            'address' => abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
+                                optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode),
+                            'city' => optional($ad->city)->city_name,
+                            'state' => optional($ad->state)->state_name,
+                            'zip' => $ad->zipcode,
+                            'price' => $ad->price,
+                            'beds' => $ad->beds,
+                            'baths' => $ad->attached_bath + ($ad->half_bath * 0.5), // Assuming half_bath exists
+                            'square_unit_space' => $ad->square_unit_space,
+                            'sale_type' => $ad->sale_type,
+                            'lot_size' => $ad->lot_size,
+                            'lot_size_unit' => $ad->lot_size_unit,
+                            'category' => $ad->category,
+                            'building_size' => $ad->building_size,
+                            'space_available' => $ad->space_available
+                        ]) }}"
+                        id="{{ $ad->id }}">
                         <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Icon" class="tooltip" />
                         <span class="tooltiptext">Share</span>
                     </a>
