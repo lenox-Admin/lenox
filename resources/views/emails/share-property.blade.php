@@ -175,7 +175,7 @@
     </table>
 
     <!-- Copyright -->
-    <p style="margin-top: 10px; font-size: 14px; color: #666;">© 2025. Lenox Properties. All Rights Reserved.</p>
+    <p style="margin-top: 10px; font-size: 14px; color: #666;">© 2025. All Rights Reserved.</p>
 </body>
 
 </html>
