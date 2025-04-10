@@ -145,19 +145,44 @@
                                         </h3>
                                         <div class="property-info">
                                             @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']))
-                                                @if ($ad->lot_size)                                                    
-                                                    <div class="additional-info">
-                                                        <div class="info-value">{{ number_format($ad->lot_size) }}</div>
-                                                        <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
-                                                    </div>
+                                                {{-- Land --}}
+                                                @if ($ad->category == 'land_sale')
+                                                    @if ($ad->lot_size)                                                    
+                                                        <div class="additional-info">
+                                                            <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+                                                            <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
+                                                        </div>
+                                                    @endif
+                                                @endif
+
+                                                {{-- Commercial Rental --}}
+                                                @if ($ad->category == 'commercial_rental')
+                                                    @if ($ad->space_available)
+                                                        <div class="additional-info">
+                                                            <div class="info-value">{{ number_format($ad->space_available) }}</div>
+                                                            <p>available Sq Ft</p>
+                                                        </div>
+                                                    @endif
+                                                @endif
+
+                                                {{-- Commercial Sale --}}
+                                                @if ($ad->category == 'commercial_sale')
+                                                    @if ($ad->building_size)
+                                                        <div class="additional-info">
+                                                            <div class="info-value">{{ number_format($ad->building_size) }}</div>
+                                                            <p>Sq Ft</p>
+                                                        </div>
+                                                    @endif
                                                 @endif
                                             @else
-                                                @if (isset($ad->beds) && $ad->beds != '')
+                                                {{-- Residential / Condo --}}
+                                                @if (isset($ad->beds) && $ad->beds !== '')
                                                     <div class="additional-info">
-                                                        <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</div>
+                                                        <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' : $ad->beds }}</div>
                                                         <p>bed</p>
                                                     </div>
                                                 @endif
+
                                                 @php
                                                     $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
                                                 @endphp
@@ -167,6 +192,7 @@
                                                         <p>bath</p>
                                                     </div>
                                                 @endif
+
                                                 @if ($ad->square_unit_space)
                                                     <div class="additional-info">
                                                         <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>

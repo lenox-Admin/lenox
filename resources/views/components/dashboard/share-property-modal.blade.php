@@ -12,26 +12,15 @@
                     <input type="hidden" id="adId" name="adId">
                     <div class="property-details-popup">
                         <div class="property-img">
-                            <img src="{{ asset('assets/img/property.png') }}" alt="property">
+                            <img id="propertyImage" src="" alt="property">
                         </div>
                         <div class="property-info-container">
-                            <h2>$1,150,000</h2>
-                            <div class="property-info">
-                                <div class="additional-info">
-                                <div class="info-value">9</div>
-                                <p>bed</p>
+                            <h2 id="price-info">$1,150,000</h2> <!-- This will be dynamically filled with price -->
+                            <div class="property-info" id="property-info">
+                                <!-- Dynamic Property Info -->
                             </div>
-                                        <div class="additional-info">
-                                <div class="info-value">3</div>
-                                <p>bath</p>
-                            </div>
-                                    <div class="additional-info">
-                                <div class="info-value">6,000</div>
-                                <p>sq.ft.</p>
-                            </div>
-                        </div>
-                        <div class="address-info">
-                            380 Broadway, </br>Providence, RI 02903
+                            <div class="address-info" id="address-info">
+                                <!-- Dynamic Address Info -->
                             </div>
                         </div>
                     </div>
