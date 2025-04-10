@@ -1816,6 +1816,10 @@ h3.property-price {
     border-radius: 15px;
 }
 
+.right-pane .prof-services a:hover, .right-pane .prof-services a:focus {
+    background: #0DB3C5;
+}
+
 .right-pane .prof-services a img {
     position: absolute;
     left: -10px;

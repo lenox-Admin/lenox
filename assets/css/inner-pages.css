@@ -1344,7 +1344,7 @@ p.big-text {
 }
 
 .agent-details .agent-section h4 {
-    font-size: 48px;
+    font-size: 42px;
     font-style: normal;
     font-weight: 600;
     line-height: 48px;
@@ -1353,10 +1353,10 @@ p.big-text {
 
 .agent-details .agent-section p {
     color: #2A4089;
-    font-size: 36px;
+    font-size: 30px;
     font-style: normal;
     font-weight: 400;
-    line-height: 36px;
+    line-height: 30px;
 }
 
 .prop-detail-boxes {
@@ -1832,12 +1832,12 @@ p.big-text {
     font-size: 36px;
     font-style: normal;
     font-weight: 700;
-    line-height: 54px;
+    line-height: 48px;
     color: #2A4089;
     text-align: center;
     margin-bottom: 8px;
     word-wrap: break-word;
-    min-height: 115px;
+    min-height: 100px;
 }
 
 .agent-list .img-container {
