@@ -161,7 +161,7 @@
                                                     @if ($ad->space_available)
                                                         <div class="additional-info">
                                                             <div class="info-value">{{ number_format($ad->space_available) }}</div>
-                                                            <p>available Sq Ft</p>
+                                                            <p>Sq Ft</p>
                                                         </div>
                                                     @endif
                                                 @endif
@@ -171,7 +171,7 @@
                                                     @if ($ad->building_size)
                                                         <div class="additional-info">
                                                             <div class="info-value">{{ number_format($ad->building_size) }}</div>
-                                                            <p>Sq Ft</p>
+                                                            <p>Sq Ft Bldg</p>
                                                         </div>
                                                     @endif
                                                 @endif
