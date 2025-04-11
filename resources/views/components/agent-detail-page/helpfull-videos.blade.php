@@ -1,8 +1,8 @@
 <div class="tab-content2">
-    <div class="custom-banner-slider-container">
+    <div class="custom-banner-slider-container slider-wrapper">
         <button class="slide-prev">&#10094;</button>
         <div class="banner-slider-wrapper">
-            <div class="banner-slider">
+            <div id="banner-slider-2" class="banner-slider">
                 @foreach (['video2', 'video3', 'video4'] as $index => $videoKey)
                     @if (!empty($user->$videoKey))
                         @php
@@ -13,7 +13,7 @@
                         @endphp
 
                         @if (!empty($iframe))
-                            <div class="slide">
+                            <div class="slide" data-video-url="{{ $videoUrl }}" data-video-title="{{ $videoTitle }}">
                                 <div class="slide-title">
                                     <h3>{{ $videoTitle }}</h3>
                                 </div>
