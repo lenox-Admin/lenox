@@ -57,7 +57,10 @@
                     @foreach ($users as $user)
                         <div class="col-md-3 col-sm-6 col-12 equal-height">
                             <div class="agent-list">
-                                <div class="agent-name">{{ !empty($user->full_name) ? $user->full_name : $user->name }}</div>
+                                <div class="agent-name">
+                                    <p>{{ @$user->first_name }}</p>
+                                    <p>{{ !empty($user->last_name) ? $user->last_name : null }}</p>
+                                </div>
                                 <div class="img-container">
                                     <a href="javascript:;" class="save_as_favorite modern-save-indicator" data-id="{{ $user->id }}">
                                         @if (!$user->is_my_favorite())

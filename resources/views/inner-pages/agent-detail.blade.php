@@ -616,6 +616,7 @@
                 $(target).addClass("active"); // Show selected content
                 $(this).parent("li").addClass("opened");
                 $(".back-to-main").removeClass('hide');
+                applyEqualHeight();
             });
 
             // Handle "back-to-main" click
@@ -626,7 +627,16 @@
                 $(".tabs li").removeClass("opened"); // Remove opened class from tabs
                 $(".main-content").addClass("active"); // Activate main content
                 $(".back-to-main").addClass('hide');
+                applyEqualHeight();
             });
+
+             // Also trigger it on window resize for responsiveness
+            $(window).on("resize", function() {
+                applyEqualHeight();
+            });
+
+            // Initial height adjustment
+            applyEqualHeight();
         });
     </script>
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
