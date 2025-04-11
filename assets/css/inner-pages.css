@@ -1429,6 +1429,10 @@ p.big-text {
     padding: 25px;
 }
 
+.professional-tab-section .col-md-5.equal-height .firm-details {
+    height: 100%;
+}
+
 .firm-top {
     display: flex;
     justify-content: space-between;
@@ -1503,7 +1507,10 @@ p.big-text {
 .agent-specialties {
     border: 5px solid #021A47;
     padding: 30px;
-    min-height: 465px;
+}
+
+.professional-tab-section .col-md-7.equal-height .agent-specialties {
+    height: 100%;
 }
 
 .specialties-top {
@@ -1831,15 +1838,18 @@ p.big-text {
 }
 
 .agent-list .agent-name {
+    margin-bottom: 8px;
+}
+
+.agent-list .agent-name p {
     font-size: 36px;
     font-style: normal;
     font-weight: 700;
     line-height: 48px;
     color: #2A4089;
     text-align: center;
-    margin-bottom: 8px;
+    margin-bottom: 0;
     word-wrap: break-word;
-    min-height: 100px;
 }
 
 .agent-list .img-container {
