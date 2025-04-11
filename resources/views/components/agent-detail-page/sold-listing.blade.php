@@ -7,21 +7,19 @@
                     @php
                         $fieldKey = ($key != 1) ? $key : '';
                     @endphp
-                    @if ($user->{"agent_addy$fieldKey"})
+                    @if ($user->{"agent_addy$fieldKey"} && !empty($userImages) && $userImages->where("img$key")->count())
                         <div class="slide">
-                            @if (!empty($userImages) && $userImages->where("img$key")->count())
-                                @php
-                                    $image = $userImages->where("img$key")->first();
-                                @endphp
-                                <img src="{{ media_url($image) }}" alt="Image 1">
-                            @endif
+                            @php
+                                $image = $userImages->where("img$key")->first();
+                            @endphp
+                            <img src="{{ media_url($image) }}" alt="Image {{ $key }}">
                             <img class="sold" src="{{ asset('assets/img/sold.svg') }}" alt="">
                             <div class="property-price">
                                 @if ($user->{"agent_addy$fieldKey"})
                                     <div class="prop-address">{{ $user->{"agent_addy$fieldKey"} }}</div>
                                 @endif
                                 @if ($user->{"agent_rep$fieldKey"})
-                                    <p>{{ $user->{"agent_rep$fieldKey"} }}</p>
+                                    <p>Sale role: {{ ucwords($user->{"agent_rep$fieldKey"}) }}</p>
                                 @endif
                                 @if ($user->{"agent_sold$fieldKey"})
                                     <div class="price">${{ number_format($user->{"agent_sold$fieldKey"}) }}</div>

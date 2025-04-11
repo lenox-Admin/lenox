@@ -334,7 +334,13 @@
         <!-- Videos Section -->
         <div class="card mb-4">
             <div class="card-body">
-                <h2 class="card-title mb-4">Optional Video</h2>
+                <h2 class="card-title mb-4">
+                    @if (!$userData->is_landlord())
+                        Main Video
+                    @else
+                        Optional Video
+                    @endif
+                </h2>
                 <div class="row g-4">
                     @if(!empty($userData->video))
                     <div class="col-md-6 mb-3">
@@ -343,8 +349,18 @@
                         </div>
                     </div>
                     @endif
-                    @if (!$userData->is_landlord())
+                </div>
+            </div>
+        </div>
 
+        @if (!$userData->is_landlord())
+            <!-- Videos Section -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title mb-4">
+                        Helpful Tip Videos
+                    </h2>
+                    <div class="row g-4">
                         @if(!empty($userData->video2))
                         <div class="col-md-6 mb-3">
                             <div class="ratio ratio-16x9">
@@ -366,16 +382,14 @@
                             </div>
                         </div>
                         @endif
-                    @endif
+                    </div>
                 </div>
             </div>
-        </div>
 
-        @if (!$userData->is_landlord())
             <!-- Work Photos Section -->
             <div class="card">
                 <div class="card-body">
-                    <h2 class="card-title mb-4">My Work Photos</h2>
+                    <h2 class="card-title mb-4">Sold Properties</h2>
 
                     @if($userData->media->isNotEmpty())
                     @foreach($userData->media->chunk(6) as $chunk)
@@ -527,13 +541,27 @@
             <!-- Videos Section -->
             <div class="card mb-4">
                 <div class="card-body">
-                    <h2 class="card-title mb-4">Optional Video</h2>
+                    <h2 class="card-title mb-4"> 
+                        @if (!$userData->is_landlord())
+                            Video
+                        @else
+                            Optional Video
+                        @endif
+                    </h2>
                     <div class="row g-3">
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Main Video URL</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
                         </div>
-                        @if (!$userData->is_landlord())
+                    </div>
+                </div>
+            </div>
+
+            @if (!$userData->is_landlord())
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">Helpful Tip Videos</h2>
+                        <div class="row g-3">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 1: Title</label>
                                 <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video">
@@ -558,12 +586,9 @@
                                 <label class="form-label">Url</label>
                                 <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
                             </div>
-                        @endif
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            @if (!$userData->is_landlord())
                 <!-- Work Photos Section -->
                 <div class="card mb-4">
                     <div class="card-body">

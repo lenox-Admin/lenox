@@ -19,6 +19,7 @@ $(document).ready(function() {
         $('#adId').val(ad.id);
         $('#propertyImage').attr('src', ad.image);
         $('#address-info').text(address);
+        $('#property-info').html('');
         
         // Set price dynamically
         const price = ad.price ? `$${ad.price.toLocaleString()}` : 'Price not available';

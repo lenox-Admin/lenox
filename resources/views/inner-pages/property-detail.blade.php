@@ -121,7 +121,7 @@
     <script src="{{ asset('assets/js/mortgage-calculator.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 
-    <script src="{{ asset('assets/js/share-property.js') }}"></script>
+    <script src="{{ asset('assets/js/share-property.js?version=1.0.0') }}"></script>
     <script>
         function initMap() {
             var map = new google.maps.Map(document.getElementById('detailPageMap'), {
