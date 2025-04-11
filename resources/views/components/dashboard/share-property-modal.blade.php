@@ -1,3 +1,9 @@
+<style>
+label#email-error {
+    color: red;
+    display: block;
+}
+</style>
 <!-- Modal -->
 <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
     <div class="modal-dialog modal-800" role="document">
@@ -27,7 +33,7 @@
                     @if(Auth::check())     
                         <div class="form-group">
                             <label for="email">Email address*</label>
-                            <input type="text" class="form-control" id="email" name="email" placeholder="Enter email" required style="color: red; display:block;">
+                            <input type="text" class="form-control" id="email" name="email" placeholder="Enter email" required>
                             <small id="emailHelp" class="form-text text-muted">Note: to send this property to multiple individuals, insert a semi-colon between each recipient's email address.</small>
                         </div>
                     @endif
