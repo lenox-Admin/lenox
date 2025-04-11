@@ -2,16 +2,17 @@
     <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12 property-card-map">
         @php
             $resultTitle = (request()->city ? ucwords(request()->city) . ", " : '');
+            $resultTitle .= (request()->state ? ucwords(request()->state) : 'Rhode Island');
             if(request()->category == 'residential_rental') {
-                $resultTitle .= 'Rhode Island Houses and Apartments for Rent.';
+                $resultTitle .= ' Houses and Apartments for Rent.';
             } elseif (request()->category == 'commercial_rental') {
-                $resultTitle .= 'Rhode Island Commercial Properties for Rent.';
+                $resultTitle .= ' Commercial Properties for Rent.';
             } elseif (request()->category == 'commercial_sale') {
-                $resultTitle .= 'Rhode Island Commercial Properties for Sale.';
+                $resultTitle .= ' Commercial Properties for Sale.';
             } elseif (request()->category == 'land_sale') {
-                $resultTitle .= 'Rhode Island Land for Sale.';
+                $resultTitle .= ' Land for Sale.';
             } else {
-                $resultTitle .= 'Rhode Island Residential Real Estate for Sale.';
+                $resultTitle .= ' Residential Real Estate for Sale.';
             }
         @endphp
         <h3>{{ $resultTitle }}</h3>
