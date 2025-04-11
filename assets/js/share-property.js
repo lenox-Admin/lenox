@@ -61,7 +61,7 @@ $(document).ready(function() {
             if (ad.beds) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.beds === 0 ? 'Studio' : ad.beds}</div>
+                        <div class="info-value">${ad.beds == 0 ? 'Studio' : ad.beds}</div>
                         <p>bed</p>
                     </div>
                 `);
