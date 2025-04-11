@@ -58,8 +58,8 @@
                         <div class="col-md-3 col-sm-6 col-12 equal-height">
                             <div class="agent-list">
                                 <div class="agent-name">
-                                    {{ @$user->first_name }} <br>
-                                    {{ !empty($user->last_name) ? $user->last_name : null }}
+                                    <p>{{ @$user->first_name }}</p>
+                                    <p>{{ !empty($user->last_name) ? $user->last_name : null }}</p>
                                 </div>
                                 <div class="img-container">
                                     <a href="javascript:;" class="save_as_favorite modern-save-indicator" data-id="{{ $user->id }}">

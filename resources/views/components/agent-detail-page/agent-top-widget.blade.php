@@ -1,5 +1,5 @@
-<div class="col-md-5">
-    <div class="firm-details">
+<div class="col-md-5 equal-height">
+    <div class="firm-details equal-height">
         <div class="firm-top">
             <div class="firm-logo">
                 <img src="{{ $user->get_agent_logo() }}" alt="logo">

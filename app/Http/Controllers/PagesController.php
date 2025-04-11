@@ -82,7 +82,7 @@ class PagesController extends Controller
         $users = User::select(
             'id', 'name', 'user_type','email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description',
             'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5',
-            'mh', 'th', 'wh', 'rh', 'fh', 'twitter', 'facebook', 'instagram'
+            'mh', 'th', 'wh', 'rh', 'fh', 'twitter', 'facebook', 'instagram', 'first_name', 'last_name'
         );
         if($request->user_type) {
             $users->where('user_type', $request->user_type);
