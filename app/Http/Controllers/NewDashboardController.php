@@ -217,10 +217,10 @@ class NewDashboardController extends Controller
                     Mail::send('emails.share-property', [
                         'ad' => $ad,
                         'user' => $user
-                    ], function ($message) use ($email, $ad) {
+                    ], function ($message) use ($email, $ad, $user) {
                         $message->to($email)
                             ->from(get_option('email_address'), get_option('site_name'))
-                            ->subject('Property Shared: ' . $ad->title);
+                            ->subject($user->first_name . ' has shared this listing with you');
                     });
                 }
             }
@@ -229,10 +229,10 @@ class NewDashboardController extends Controller
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
                     'user' => $user
-                ], function ($message) use ($request, $ad) {
+                ], function ($message) use ($request, $ad, $user) {
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
-                        ->subject('Property Shared: ' . $ad->title);
+                        ->subject($user->first_name . ' has shared this listing with you');
                 });
             }
     
