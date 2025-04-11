@@ -29,6 +29,7 @@ class CheckAdExpiry extends Command
             ->get();
 
         foreach ($adsExpiringSoon as $ad) {
+            dd($ad->user->email);
             if ($ad->user && $ad->user->email) {
                 Mail::to($ad->user->email)->send(new AdExpiryReminder($ad));
             }
