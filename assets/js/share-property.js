@@ -89,7 +89,7 @@ $(document).ready(function() {
 
         // Handle social media shareable link dynamically
         const shareUrl = ad.detail_page; // Using the dynamic 'detail_page' URL
-        const shareText = `Check out this property: ${ad.title}`;
+        const shareText = `Check out this property${ad.title ? `: ${ad.title}` : ''}`;
         
         // Facebook
         $('#facebook-share').attr('href', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`);
