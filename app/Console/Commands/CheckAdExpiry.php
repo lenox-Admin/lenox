@@ -1,7 +1,9 @@
+<?php
+
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use App\Models\Ad;
+use App\Ad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\AdExpiryReminder;
@@ -17,13 +19,13 @@ class CheckAdExpiry extends Command
 
         // Expire ads
         Ad::where('end_date', '<', $today)
-            ->where('state', '!=', 2)
-            ->update(['state' => 2]);
+            ->where('status', '!=', 3)
+            ->update(['status' => 3]);
 
         // Ads expiring in 5 days
         $reminderDate = $today->copy()->addDays(5);
         $adsExpiringSoon = Ad::whereDate('end_date', $reminderDate)
-            ->where('state', '!=', 2)
+            ->where('status', 1)
             ->get();
 
         foreach ($adsExpiringSoon as $ad) {

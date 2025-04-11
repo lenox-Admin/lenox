@@ -21,6 +21,6 @@ class AdExpiryReminder extends Mailable
     public function build()
     {
         return $this->subject('Your Property is Expiring Soon')
-                    ->view('emails.ad_expiry_reminder');
+                    ->view('emails.ad_expiry_reminder', ['ad', $this->ad]);
     }
 }
