@@ -48,7 +48,7 @@
 
         .slide .property-price {
             position: absolute;
-            width: 210px;
+            width: 240px;
             bottom: 0;
             right: 0;
             padding: 10px 14px;
@@ -447,7 +447,7 @@
                             .addClass("video-prepared video-slide")
                             .html(`
                     <div class="slide-title">
-                        <h3>"${videoTitle}"</h3>
+                        <h3>${videoTitle}</h3>
                     </div>
                     <div class="video-wrapper">
                         <div class="video-thumbnail" data-video-url="${videoUrl}">
