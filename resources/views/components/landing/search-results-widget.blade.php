@@ -164,6 +164,12 @@
                                                             <p>Sq Ft</p>
                                                         </div>
                                                     @endif
+                                                    @if ($ad->property_type_text)
+                                                        <div class="additional-info">
+                                                            <div class="info-value">{{ $ad->property_type_text }}</div>
+                                                            <p>type</p>
+                                                        </div>
+                                                    @endif
                                                 @endif
 
                                                 {{-- Commercial Sale --}}
@@ -172,6 +178,12 @@
                                                         <div class="additional-info">
                                                             <div class="info-value">{{ number_format($ad->building_size) }}</div>
                                                             <p>Sq Ft Bldg</p>
+                                                        </div>
+                                                    @endif
+                                                    @if ($ad->property_type_text)
+                                                        <div class="additional-info">
+                                                            <div class="info-value">{{ $ad->property_type_text }}</div>
+                                                            <p>type</p>
                                                         </div>
                                                     @endif
                                                 @endif
@@ -209,9 +221,11 @@
                                         {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
                                             optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                                     </div>
-                                    <div class="additional-info">
-                                        {{ $ad->sale_type_text }}
-                                    </div>
+                                    @if (!in_array($ad->category, ['commercial_rental', 'commercial_sale']))
+                                        <div class="additional-info">
+                                            {{ $ad->sale_type_text }}
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         </article>
