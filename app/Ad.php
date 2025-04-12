@@ -64,13 +64,13 @@ class Ad extends Model
         return $query->whereType('personal');
     }
     public function feature_img(){
-        $feature_img = $this->hasOne(Media::class)->whereIsFeature('1')->orderBy('image_order');
+        // $feature_img = $this->hasOne(Media::class)->whereIsFeature('1')->orderBy('image_order');
 
-        if ($feature_img->count() < 1){
+        // if ($feature_img->count() < 1){
             return $this->hasOne(Media::class)->orderBy('image_order');
-        }
+        // }
 
-        return $feature_img;
+        // return $feature_img;
     }
     public function media_img(){
         return $this->hasMany(Media::class)->whereType('image');

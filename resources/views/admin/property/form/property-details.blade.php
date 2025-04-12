@@ -84,8 +84,8 @@
                                                     @else 
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
-                                                                <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms * </label>
-                                                                <select class="form-control" id="num-of-half-bathrooms" name="half_bath" required>
+                                                                <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms</label>
+                                                                <select class="form-control" id="num-of-half-bathrooms" name="half_bath">
                                                                     <option value="" disabled selected>Select number of half bathrooms</option>
                                                                     @foreach (range(0, 10) as $item)
                                                                         <option value="{{ $item }}" 

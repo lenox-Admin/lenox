@@ -142,7 +142,7 @@ function removeCommaInNum() {
 }
 
 // Format number with commas while typing
-$("input[data-type='number']").on('input', function() {
+$(document).on('input', "input[data-type='number']", function() {
     const value = $(this).val().replace(/,/g, ''); // Remove existing commas
     if (!isNaN(value)) {
         $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
