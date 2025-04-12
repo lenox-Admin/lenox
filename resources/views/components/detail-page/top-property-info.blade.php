@@ -18,14 +18,14 @@
     @if ($ad->square_unit_space)
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-            <p>sq.ft.</p>
+            <p>Sq Ft</p>
         </div>
     @endif
 @elseif (in_array($ad->category, ['land_sale']))
     @if ($ad->lot_size)        
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->lot_size) }}</div>
-            <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
+            <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'Sq Ft' }}</p>
         </div>
     @endif
     @if ($ad->lot_frontage)        
@@ -51,7 +51,7 @@
     @if ($ad->building_size)
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->building_size) }}</div>
-            <p>sq. ft. bldg</p>
+            <p>Sq Ft Bldg</p>
         </div>
     @endif
     @if ($ad->property_type_text)
@@ -79,7 +79,7 @@
     @if ($ad->square_unit_space)
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-            <p>sq.ft.</p>
+            <p>Sq Ft</p>
         </div>
     @endif
 @endif
