@@ -164,9 +164,9 @@
                                                             <p>Sq Ft</p>
                                                         </div>
                                                     @endif
-                                                    @if ($ad->property_type_text)
+                                                    @if ($ad->sale_type_text)
                                                         <div class="additional-info">
-                                                            <div class="info-value">{{ $ad->property_type_text }}</div>
+                                                            <div class="info-value">{{ $ad->sale_type_text }}</div>
                                                             <p>type</p>
                                                         </div>
                                                     @endif
@@ -180,9 +180,9 @@
                                                             <p>Sq Ft Bldg</p>
                                                         </div>
                                                     @endif
-                                                    @if ($ad->property_type_text)
+                                                    @if ($ad->sale_type_text)
                                                         <div class="additional-info">
-                                                            <div class="info-value">{{ $ad->property_type_text }}</div>
+                                                            <div class="info-value">{{ $ad->sale_type_text }}</div>
                                                             <p>type</p>
                                                         </div>
                                                     @endif
