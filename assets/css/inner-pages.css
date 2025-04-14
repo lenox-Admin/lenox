@@ -1645,6 +1645,7 @@ p.big-text {
     z-index: 1;
 }
 
+/*
 .tabs li:before {
     right: 100%;
     background-image: radial-gradient(circle at top left, transparent, transparent 12px, #031a47 12px, #031a47 50px);
@@ -1654,7 +1655,7 @@ p.big-text {
     left: 100%;
     background-image: radial-gradient(circle at top right, transparent, transparent 12px, #031a47 12px, #031a47 50px);
 }
-
+*/
 .tab-content-wrapper>div {
     display: none;
 }
@@ -1995,6 +1996,7 @@ p.big-text {
     .agent-details .img-container {
         margin-top: -68px;
     }
+
 }
 
 @media only screen and (max-width: 1300px) {
@@ -2107,6 +2109,7 @@ p.big-text {
     .agent-details .img-container {
         margin-top: -38px;
     }
+
 }
 
 @media only screen and (max-width: 1024px) {
