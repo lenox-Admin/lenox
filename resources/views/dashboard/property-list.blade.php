@@ -49,7 +49,7 @@
                                         <th style="width:20%">ADDRESS</th>
                                         <th style="width:15%">DAYS ON MARKET</th>
                                         <th style="width:10%">PRICE</th>
-                                        <th style="width:15%">MARKETING ONLINE</th>
+                                        <th style="width:15%">MARKETING</th>
                                         <th style="width:10%">STATUS</th>
                                         <th style="width:5%">ACTIONS</th>
                                     </tr>                                    
@@ -100,6 +100,55 @@
         </div>
     </div>
 </div>
+
+
+<!-- Extend Market Modal -->
+<div class="modal fade" id="extendMarketModal" tabindex="-1" role="dialog" aria-labelledby="extendMarketModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content" style="border-radius: 12px;">
+      <div class="modal-body p-4">
+        <h4 class="modal-title mb-3" id="extendMarketModalLabel">Extend Marketing Period?</h4>
+        <p class="mb-4">Would you like to extend this marketing campaign by 30 days?</p>
+
+        <form id="extendMarketingForm" method="POST">
+          @csrf
+
+          <!-- Hidden field for selected date -->
+          <input type="hidden" name="marketing_date" id="marketingDateInput" value="">
+
+          <!-- 30 Days Option -->
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="durationOption" id="extend30" value="30">
+            <label class="form-check-label" for="extend30">
+              Extend by 30 days
+            </label>
+          </div>
+
+          <!-- Custom Duration Option -->
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="durationOption" id="customDuration" value="custom">
+            <label class="form-check-label" for="customDuration">
+              Custom duration
+            </label>
+
+            <!-- Date Picker Input -->
+            <input type="date" class="form-control mt-2" id="customDateInput" name="custom_date" style="display: none; max-width: 220px;">
+          </div>
+
+          <p class="mt-3"><strong>New end date:</strong> <span id="newEndDate"></span></p>
+
+          <div class="mt-4 d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">Confirm &amp; Extend</button>
+            <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Script -->
+
 
 @include('components.dashboard.share-property-modal')
 
@@ -257,12 +306,11 @@
                 });
             });
 
-            $(document).on('submit', '.extendMarketingForm', function(event) {
+            $(document).on('submit', '#extendMarketingForm', function(event) {
                 event.preventDefault();
 
                 let form = $(this);
                 let formData = form.serialize();
-
                 $.ajax({
                     url: form.attr('action'),
                     type: "POST",
@@ -274,6 +322,7 @@
                         if (data?.success) {
                             toastr.success(data.message || 'Success!');
                             if (typeof table !== 'undefined') {
+                                $('#extendMarketModal').modal('hide');
                                 table.ajax.reload(); // If you're using DataTables instance
                             }
                         } else {
@@ -352,6 +401,74 @@
                     $('.extend-dropdown').hide();
                 }
             });
+
+            // document.addEventListener("DOMContentLoaded", function () {
+            const extend30 = document.getElementById('extend30');
+            const customDuration = document.getElementById('customDuration');
+            const customDateInput = document.getElementById('customDateInput');
+            const newEndDate = document.getElementById('newEndDate');
+            const marketingDateInput = document.getElementById('marketingDateInput');
+            const form = document.getElementById('extendMarketingForm');
+
+            function formatDate(date) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            }
+
+            function setMarketingDate(date) {
+                if (!isNaN(date.getTime())) {
+                const isoDate = date.toISOString().split('T')[0];
+                marketingDateInput.value = isoDate;
+                newEndDate.textContent = formatDate(date);
+                }
+            }
+
+            // Handle modal open and reset values
+            $(document).on('click', '.extend-market-btn', function () {
+                const actionUrl = $(this).data('action-url');
+                const endDateRaw = $(this).data('end-date');
+                form.setAttribute('action', actionUrl);
+
+                const originalDate = new Date(endDateRaw);
+                const extendedDate = new Date(originalDate);
+                extendedDate.setDate(originalDate.getDate() + 30);
+
+                extend30.checked = true;
+                customDateInput.style.display = 'none';
+
+                setMarketingDate(extendedDate);
+            });
+
+            // On 30 days selected
+            extend30.addEventListener('change', function () {
+                if (this.checked) {
+                customDateInput.style.display = 'none';
+                const today = new Date();
+                today.setDate(today.getDate() + 30);
+                setMarketingDate(today);
+                }
+            });
+
+            // On custom duration selected
+            customDuration.addEventListener('change', function () {
+                if (this.checked) {
+                customDateInput.style.display = 'block';
+
+                const today = new Date();
+                const todayStr = today.toISOString().split('T')[0];
+                customDateInput.value = todayStr;
+                setMarketingDate(today);
+                }
+            });
+
+            // When a custom date is selected
+            customDateInput.addEventListener('change', function () {
+                const selectedDate = new Date(this.value);
+                setMarketingDate(selectedDate);
+            });
+            // });
         });
+
+        
     </script>
 @endsection
