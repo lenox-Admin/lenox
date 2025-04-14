@@ -2252,16 +2252,29 @@ h3.property-price {
 }
 
 .w-75 .modal-dialog {
-    max-width: 900px;
+    max-width: 700px;
     width: 100%;
 }
 
 .contact-agent h2 {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 800;
     margin: 0;
     padding: 0;
-    line-height: 48px;
+    line-height: 42px;
+}
+
+.agent-details-popup .img-container .owner-image {
+    width: 140px;
+    height: 140px;
+}
+
+.agent-details-popup .owner-company {
+    width: 90px;
+    height: 90px;
+    bottom: inherit;
+    top: 85px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
 .agent-details-popup .agent-details {
@@ -2310,11 +2323,12 @@ h3.property-price {
 }
 
 .contact-agent form .rowfirst {
-    gap: 20px;
+    flex-direction: column;
 }
 
 .contact-agent form .rowfirst .form-group {
     flex: 1;
+    margin-bottom: 15px;
 }
 
 .contact-agent form p {
@@ -2333,10 +2347,6 @@ h3.property-price {
 }
 
 @media only screen and (max-width: 1366px) {
-    .w-75 .modal-dialog {
-        max-width: 700px;
-    }
-
     .modal {
         z-index: 99999;
     }
