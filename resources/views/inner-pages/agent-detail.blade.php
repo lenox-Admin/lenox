@@ -40,11 +40,13 @@
             padding: 10px;
         }
 
-        .slide .sold {
+        .custom-banner-slider-container .slide .sold {
             position: absolute;
             top: 16px;
             left: 13px;
             width: 90px;
+            max-height: inherit;
+            height: auto;
         }
 
         .slide .property-price {
