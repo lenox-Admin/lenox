@@ -1380,6 +1380,7 @@ h3.property-price {
 .custom-banner-slider-container .video-thumbnail {
     position: relative;
     cursor: pointer;
+    height: 100%;
 }
 
 .custom-banner-slider-container .video-thumbnail img {

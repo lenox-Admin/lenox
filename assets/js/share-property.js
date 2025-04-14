@@ -19,6 +19,7 @@ $(document).ready(function() {
         $('#adId').val(ad.id);
         $('#propertyImage').attr('src', ad.image);
         $('#address-info').text(address);
+        $('#property-info').html('');
         
         // Set price dynamically
         const price = ad.price ? `$${formatNumber(ad.price)}` : 'Price not available';
@@ -60,7 +61,7 @@ $(document).ready(function() {
             if (ad.beds) {
                 $('#property-info').append(`
                     <div class="additional-info">
-                        <div class="info-value">${ad.beds === 0 ? 'Studio' : ad.beds}</div>
+                        <div class="info-value">${ad.beds == 0 ? 'Studio' : ad.beds}</div>
                         <p>bed</p>
                     </div>
                 `);
@@ -87,7 +88,7 @@ $(document).ready(function() {
 
         // Handle social media shareable link dynamically
         const shareUrl = ad.detail_page; // Using the dynamic 'detail_page' URL
-        const shareText = `Check out this property: ${ad.title}`;
+        const shareText = `Check out this property${ad.title ? `: ${ad.title}` : ''}`;
         
         // Facebook
         $('#facebook-share').attr('href', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`);

@@ -5,7 +5,16 @@
             @if($ad->media_img->count() > 0)
                 @foreach ($ad->media_img->sortBy('image_order') as $img)
                     <div class="slide">
-                        <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                        @if ($loop->index == 1 && $ad->property_video_url)
+                            @php
+                                $embeddedUrl = getEmbeddedVideoUrl($ad->property_video_url);
+                            @endphp
+                            @if ($embeddedUrl)                    
+                                <iframe src="{{ $embeddedUrl }}" data-thumb="{{ media_url($img, true) }}" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+                            @endif
+                        @else
+                            <img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}">
+                        @endif
                         @if ($loop->first && $ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
                             <div class="slider-bottom">
                                 <div class="property-type-details">
@@ -18,16 +27,6 @@
                             </div>
                         @endif
                     </div>
-                    @if ($loop->first && $ad->property_video_url)
-                        @php
-                            $embeddedUrl = getEmbeddedVideoUrl($ad->property_video_url);
-                        @endphp
-                        @if ($embeddedUrl)                    
-                            <div class="slide">
-                                <iframe src="{{ $embeddedUrl }}" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-                            </div>
-                        @endif
-                    @endif
                 @endforeach
             @else
                 <div class="slide">

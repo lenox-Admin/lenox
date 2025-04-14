@@ -20,7 +20,7 @@
             <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}">
             <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
                 <option value="sq_ft" selected>Sq Ft.</option>
-                <option value="acre">Acre</option>
+                <option value="acre" @if($ad->lot_size_unit == 'acre') selected @endif>Acre</option>
             </select>
         </div>
     </div>

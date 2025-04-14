@@ -1,3 +1,9 @@
+<style>
+label#email-error {
+    color: red;
+    display: block;
+}
+</style>
 <!-- Modal -->
 <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
     <div class="modal-dialog modal-800" role="document">
@@ -87,7 +93,7 @@
                                 Send me copy
                             </label>
                         </div>
-                        <p class="p-warning">Lenox Properties has taken a strong stance against the practice of sending unsolicited commercial emails, also known as "spam". Please send these emails only to people you know who would be interested in this property. If someone asks you not to send these emails to them, please comply.</p>
+                        <p class="p-warning">1-800 Real Estate has taken a strong stance against the practice of sending unsolicited commercial emails, also known as "spam". Please send these emails only to people you know who would be interested in this property. If someone asks you not to send these emails to them, please comply.</p>
                         <div class="text-center mt-5">
                         <button type="submit" class="btn btn-primary blue-button">Submit</button>
                         </div>

@@ -398,7 +398,7 @@
             $(".slide iframe").each(function () {
                 let videoSrc = $(this).attr("src");
                 let youtubeId = getYouTubeId(videoSrc);
-                let videoThumb = `https://img.youtube.com/vi/${youtubeId}/0.jpg`;
+                let videoThumb = $(this).attr("data-thumb");
 
                 $(this).closest(".slide").addClass("video-slide").attr("data-youtube-id", youtubeId).html(`
             <div class="video-thumbnail" data-youtube-id="${youtubeId}">

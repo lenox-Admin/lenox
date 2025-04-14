@@ -126,7 +126,10 @@
                     Property Details
                 @endif
             </h3>
-            <div class="prop-detail-boxes">
+            @php
+                $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
+            @endphp
+            <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
             
                 @foreach ($features as $feature)
                     @if ($feature)
