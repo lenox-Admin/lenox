@@ -59,41 +59,26 @@
             <div class="modal-body">
                 <div class="agent-details-popup">
                     <div class="row">
-                        <div class="col-md-4 col-sm-12">
-                            <img class="w-100" src="{{ $ad->user->get_photo() }}" alt="agent pic" />
-                        </div>
-                        <div class="col-md-8 col-sm-12">
-                            <div class="agent-details">
-                                <label>Listed by</label>
-                                <p class="name">{{ ucwords($ad->user->full_name) }}</p>
-                            </div>
-                            <div class="agent-details">
-                                <label>Associate</label>
-                                <p class="number">{{ formatPhoneNumber($ad->user->mobile) }}</p>
-                            </div>
-                            @if ($ad->user->company)                                
-                                <div class="agent-details">
-                                    <label>Office</label>
-                                    <p class="office">{{ $ad->user->company }}</p>
+                        <div class="col-md-3 col-sm-12">
+                            <div class="img-container">
+                                <div class="owner-image">
+                                    <img class="w-100" src="{{ $ad->user->get_photo() }}" alt="agent pic" />
                                 </div>
-                            @endif
+                                <div class="owner-company">
+                                    @if (!empty($ad->user->agent_logo))
+                                        <img class="w-100" src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                    @else
+                                        <img class="w-100" src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                    @endif
+                                </div>
+                            </div>                            
+                        </div>
+                        <div class="col-md-9 col-sm-12">
+                            <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact {{ ucwords($ad->user->full_name) }} for additional information</h3>
                         </div>
                     </div>
                 </div>
                 <form action="" id="replyByEmailForm" method="post">
-                    <div class="row">
-                        <div class="col-md-10 col-sm-12">
-                            <h3>Ask {{ $ad->user->first_name }} a Question</h3>
-                            <p>The right agent every step of the way</p>
-                        </div>
-                        <div class="col-md-2 col-sm-12">
-                            @if (!empty($ad->user->agent_logo))
-                                <img class="w-100" src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
-                            @else
-                                <img class="w-100" src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
-                            @endif
-                        </div>
-                    </div>
                     <div class="d-flex rowfirst">
                         <div class="form-group">
                             <label for="name" class="control-label">@lang('app.name'):</label>
