@@ -37,12 +37,17 @@
 
 <td>
     @if ($dayLeft >= 10)
-        <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
+        <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span> 
     @elseif ($dayLeft < 10 && $dayLeft > 0)
         <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
     @else
         <span class="fw-500 red-text">Expired</span>
     @endif
+    <a href="#" class="extend-market-btn" data-toggle="modal" data-target="#extendMarketModal"
+        data-action-url="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}"
+        data-end-date="{{ $ad->end_date }}">
+        <span class="badge badge-pill status-active">Extend Marketing</span>
+    </a>
 </td>
 
 <td>
@@ -105,25 +110,6 @@
                             </li>
                         @endforeach
                     </ul>
-                </li>
-                <li>
-                    <a href="#" class="extend-marketing"><i class="fa fa-bullhorn"></i>Extend Marketing</a>
-                    <div class="extend-dropdown">
-                        <form class="extendMarketingForm" method="POST"
-                            action="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}">
-                            <h2>Extend marketing till</h2>
-                            <div class="row mb-4">
-                                <div class="col-sm-12">
-                                    <div class="form-group">
-                                        <label for="marketing_date">Date:</label>
-                                        <input type="text" class="form-control datepicker" name="marketing_date"
-                                            autocomplete="off">
-                                    </div>
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-navy-blue">Apply Changes</button>
-                        </form>
-                    </div>
                 </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
                 <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i>

@@ -99,7 +99,7 @@ class NewDashboardController extends Controller
         }
         $ad->end_date = $request->marketing_date;
         $ad->save();
-        return response()->json(['success' => true, 'message' => 'Days on market has been changed!']);
+        return response()->json(['success' => true, 'message' => 'Marketing campaign successfully extended until '. $request->marketing_date]);
     }
 
     /**
