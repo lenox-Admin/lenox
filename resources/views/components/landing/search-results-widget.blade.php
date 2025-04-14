@@ -209,7 +209,7 @@
                                                 @if ($ad->square_unit_space)
                                                     <div class="additional-info">
                                                         <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
-                                                        <p>sq.ft.</p>
+                                                        <p>Sq Ft</p>
                                                     </div>
                                                 @endif
                                             @endif
