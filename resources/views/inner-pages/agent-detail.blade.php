@@ -2,6 +2,7 @@
 @section('page-css')
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
     <style>
         /* --- Banner Slider --- */
         .custom-banner-slider-container {
@@ -367,20 +368,40 @@
         </div>
     </main>
 
-    <div class="modal fade" id="replyByEmail" tabindex="-1" role="dialog">
+    <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title"></h4>
+                    <h2 class="modal-title">Contact Agent</h2>
                 </div>
 
-                {!! Form::open(['id' => 'replyByEmailForm']) !!}
                 <div class="modal-body">
+                    <div class="agent-details-popup">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-12">
+                                <div class="img-container">
+                                    <div class="owner-image">
+                                        <img class="w-100" src="{{ $user->get_photo() }}" alt="user image">
+                                    </div>
+                                    <div class="owner-company">
+                                        <img class="w-100" src="{{ $user->get_agent_logo() }}" alt="logo">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-9 col-sm-12">
+                                <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
+                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }} for additional
+                                    information</h3>
+                            </div>
+                        </div>
+                    </div>
+                    {!! Form::open(['id' => 'replyByEmailForm']) !!}
                     <div class="form-group">
                         <label for="name" class="control-label">@lang('app.name'):</label>
-                        <input type="text" class="form-control" id="name" name="name" data-validation="required">
+                        <input type="text" class="form-control" id="name" name="name"
+                            data-validation="required">
                     </div>
 
                     <div class="form-group">
@@ -398,11 +419,16 @@
                         <textarea class="form-control" id="message" name="message"></textarea>
                     </div>
 
-                </div>
-                <div class="modal-footer">
-                    <input type="hidden" name="agent_id" value="{{ $user->id }}" />
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@lang('app.close')</button>
-                    <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
+                            href="{{ url('/page/terms-and-conditions') }}"
+                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
+                            href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
+                            Policy</a>. </p>
+
+                    <div>
+                        <input type="hidden" name="agent_id" value="{{ $user->id }}" />
+                        <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                    </div>
                 </div>
                 </form>
             </div>

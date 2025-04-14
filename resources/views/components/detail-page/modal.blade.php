@@ -2,7 +2,8 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">@lang('app.report_ad_title')</h4>
             </div>
             <div class="modal-body">
@@ -52,29 +53,33 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
                 <h2 class="modal-title">Contact Agent</h2>
             </div>
 
             <div class="modal-body">
                 <div class="agent-details-popup">
                     <div class="row">
-                        <div class="col-md-3 col-sm-12">
+                        <div class="col-md-3 col-sm-3">
                             <div class="img-container">
                                 <div class="owner-image">
                                     <img class="w-100" src="{{ $ad->user->get_photo() }}" alt="agent pic" />
                                 </div>
                                 <div class="owner-company">
                                     @if (!empty($ad->user->agent_logo))
-                                        <img class="w-100" src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                        <img class="w-100" src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}"
+                                            alt="logo">
                                     @else
-                                        <img class="w-100" src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                        <img class="w-100" src="{{ asset('assets/img/lenox-round-logo.svg') }}"
+                                            alt="logo">
                                     @endif
                                 </div>
-                            </div>                            
+                            </div>
                         </div>
-                        <div class="col-md-9 col-sm-12">
-                            <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact {{ ucwords($ad->user->full_name) }} for additional information</h3>
+                        <div class="col-md-9 col-sm-9">
+                            <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
+                                {{ ucwords($ad->user->full_name) }} for additional information</h3>
                         </div>
                     </div>
                 </div>
@@ -82,17 +87,20 @@
                     <div class="d-flex rowfirst">
                         <div class="form-group">
                             <label for="name" class="control-label">@lang('app.name'):</label>
-                            <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name" data-validation="required">
+                            <input type="text" placeholder="Enter Name" class="form-control" id="name"
+                                name="name" data-validation="required">
                         </div>
 
                         <div class="form-group">
                             <label for="email" class="control-label">@lang('app.email'):</label>
-                            <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
+                            <input type="text" placeholder="Enter email" class="form-control" id="email"
+                                name="email">
                         </div>
 
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control" id="phone_number" name="phone_number">
+                            <input type="text" placeholder="Enter phone number" class="form-control"
+                                id="phone_number" name="phone_number">
                         </div>
                     </div>
 
@@ -100,14 +108,19 @@
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
                         <textarea class="form-control" placeholder="Writer message" id="message" name="message"></textarea>
                     </div>
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a href="{{ url('/page/terms-and-conditions') }}" style="color: #000; text-decoration: none;">Terms of Use</a> and <a href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
-                        Policy</a>. </p>
-                    
+                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
+                            href="{{ url('/page/terms-and-conditions') }}"
+                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
+                            href="{{ url('/page/privacy-policy') }}"
+                            style="color: #000; text-decoration: none;">Privacy
+                            Policy</a>. </p>
+
                     <div>
                         <input type="hidden" name="ad_id" value="{{ $ad->id }}" />
-                        <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                        <button type="submit" class="btn btn-primary"
+                            id="reply_by_email_btn">@lang('app.send_email')</button>
                     </div>
-                </div>
+            </div>
             </form>
         </div>
     </div>
@@ -117,7 +130,8 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">@lang('app.embedded_preview')</h4>
             </div>
 
@@ -126,23 +140,26 @@
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label for="embedded_width" class="control-label">@lang('app.embedded_width'):</label>
-                            <input type="number" class="form-control" id="embedded_width" name="embedded_width" value="300" placeholder="@lang('app.embedded_width')">
+                            <input type="number" class="form-control" id="embedded_width" name="embedded_width"
+                                value="300" placeholder="@lang('app.embedded_width')">
                         </div>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="embedded_height" class="control-label">@lang('app.embedded_height'):</label>
-                        <input type="number" class="form-control" id="embedded_height" name="embedded_height" value="460" placeholder="@lang('app.embedded_width')">
+                        <input type="number" class="form-control" id="embedded_height" name="embedded_height"
+                            value="460" placeholder="@lang('app.embedded_width')">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="message-text" class="control-label">@lang('app.embedded_code'):</label>
-                    <textarea class="form-control" readonly id="embedded_code">{{'<iframe src="'.route('embedded_ad', $ad->slug).'" style="border:0;width:300px;height:460px;"></iframe>'}}</textarea>
+                    <textarea class="form-control" readonly id="embedded_code">{{ '<iframe src="' . route('embedded_ad', $ad->slug) . '" style="border:0;width:300px;height:460px;"></iframe>' }}</textarea>
                 </div>
 
                 <div class="form-group">
-                    <iframe src="{{ route('embedded_ad', $ad->slug) }}" style="border:0;width:300px;height:460px;"></iframe>
+                    <iframe src="{{ route('embedded_ad', $ad->slug) }}"
+                        style="border:0;width:300px;height:460px;"></iframe>
                 </div>
             </div>
 

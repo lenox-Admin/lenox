@@ -1924,6 +1924,10 @@ h3.property-price {
     justify-content: space-between;
 }
 
+.professional-bottom-section .agent-section-container .agent-section .dflex {
+    flex-direction: column;
+}
+
 .agent-section .dflex .right-item {
     display: flex;
     flex-direction: column;
