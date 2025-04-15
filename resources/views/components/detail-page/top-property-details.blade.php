@@ -51,7 +51,7 @@
         } elseif ($ad->sale_type == 'Commercial_Rental') {
             $properties = [
                 'lease_type' => $ad->lease_type ? "{$ad->lease_type} Lease" : null,
-                'building_size' => $ad->building_size ? $ad->building_size . ' sq. ft.' : null,
+                'building_size' => $ad->building_size ? $ad->building_size . 'Bldg Sq Ft.' : null,
                 'year_built' => 'Built ' . $ad->year_built,
                 'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
             ];
