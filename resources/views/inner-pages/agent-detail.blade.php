@@ -268,6 +268,11 @@
 @endsection
 
 @section('main')
+@php
+    $hasSold = (!empty($user->agent_addy) || !empty($user->agent_addy2)  || !empty($user->agent_addy3) || !empty($user->agent_addy4) || !empty($user->agent_addy5) || !empty($user->agent_addy6) || !empty($user->agent_addy7) || !empty($user->agent_addy8) || !empty($user->agent_addy9)) && (!empty($userImages->img1) || !empty($userImages->img2) || !empty($userImages->img3) || !empty($userImages->img4) || !empty($userImages->img5) || !empty($userImages->img6) || !empty($userImages->img7) || !empty($userImages->img8) || !empty($userImages->img9) );
+    $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
+    $hasSpeciality = !empty($user->education) || !empty($user->education2) || !empty($user->education3) || !empty($user->asp) || !empty($user->asp2) || !empty($user->asp3) || !empty($user->asp4) || !empty($user->asp5) || !empty($user->tsa) || !empty($user->tsa1) || !empty($user->tsa2) || !empty($user->tsa3) || !empty($user->tsa4) || !empty($user->tsa5) || !empty($user->tsa6) || !empty($user->tsa7) || !empty($user->tsa8) || !empty($user->tsa9) || !empty($user->tsa10);
+@endphp
     <main class="innerpage innerpage-content">
         <div class="professional-tab-section">
             <div class="container">
@@ -280,9 +285,15 @@
                     <div class="col-md-5">
                         <div class="tabs-main">
                             <ul class="tabs">
-                                <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a></li>
-                                <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
-                                <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
+                                 @if($hasSold)
+                                     <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a></li>
+                                 @endif
+                                 @if($hasHelpfulVideos)
+                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
+                                @endif
+                                @if($hasSpeciality)
+                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
+                                @endif
                             </ul>
                         </div>
                     </div>
@@ -311,11 +322,15 @@
                         </div>
                     </div>
                 </div>
-                @include('components.agent-detail-page.sold-listing')
-
-                @include('components.agent-detail-page.helpfull-videos')
-
-                @include('components.agent-detail-page.specialities')
+                @if($hasSold)
+                   @include('components.agent-detail-page.sold-listing')
+                @endif
+                @if($hasHelpfulVideos)
+                    @include('components.agent-detail-page.helpfull-videos')
+                @endif
+                @if($hasSpeciality)
+                    @include('components.agent-detail-page.specialities')
+                @endif
             </div>
         </div>
         <div class="professional-bottom-section">
