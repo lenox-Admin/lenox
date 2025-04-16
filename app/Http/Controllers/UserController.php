@@ -492,6 +492,23 @@ class UserController extends Controller
         return view('theme.modern.prof_ad', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
     }
 
+    public function profAdBkp($slug){
+        $user = User::find($slug);
+        $user_id = $user->id;
+        $agent_images = Media::whereUserId ( $user->id )->whereRef ( 'user' )->get ();
+        $agent_images1 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg1( 1 )->get ();
+        $agent_images2 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg2( 1 )->get ();
+        $agent_images3 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg3( 1 )->get ();
+        $agent_images4 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg4( 1 )->get ();
+        $agent_images5 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg5( 1 )->get ();
+        $agent_images6 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg6( 1 )->get ();
+                
+        $title = trans('app.profile');
+        
+        return view('theme.modern.prof_ad_backup', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
+    }
+    
+
     public function profileEdit(){
         $title = trans('app.profile_edit');
         $user = Auth::user();

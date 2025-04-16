@@ -1,911 +1,801 @@
-@extends('layout.main')
-@section('title') @if( ! empty($title)) {{ $title }} | @endif @parent @endsection
-
+@extends('layout-new.main')
 @section('page-css')
-<style>
-body {
-    background-color: #f3f2f3;
-}
-.mkdf-btn.mkdf-btn-outline {
-        color: #ffffff;
-        background-color: transparent;
-        border: 1px solid #25357F;
-    }
-    .mkdf-btn {
-        font-family: "Josefin Sans",sans-serif;
-        position: relative;
-        width: auto;
-        outline: 0;
-        font-size: 11px;
-        line-height: 2em;
-        letter-spacing: .15em;
-        font-weight: 400;
-        text-transform: uppercase;
-        box-sizing: border-box;
-        margin: 0;
-        -webkit-border-radius: 3px;
-        -moz-border-radius: 3px;
-        border-radius: 3px;
-        -webkit-transition: color .2s ease-in-out,background-color .2s ease-in-out,border-color .2s ease-in-out;
-        -moz-transition: color .2s ease-in-out,background-color .2s ease-in-out,border-color .2s ease-in-out;
-        transition: color .2s ease-in-out,background-color .2s ease-in-out,border-color .2s ease-in-out;
-        padding: 11px 53px 7px;
-        cursor: pointer;
-    }
-    .mkdf-btn, .mkdf-btn.mkdf-btn-simple .mkdf-btn-text {
-        display: inline-block;
-        vertical-align: middle;
-    }
-.title-header {
-  font-family: Roboto;
-  font-size: 20px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  color: #000000;
-}
-.btn-new {
-                border-radius: 30px;
-                width: 150px;
-                height: 40px;
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+    <style>
+        /* --- Banner Slider --- */
+        .custom-banner-slider-container {
+            position: relative;
+        }
+
+        .banner-slider-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 50px auto;
+            overflow: hidden;
+        }
+
+        .banner-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            flex: 0 0 calc(100% / 3);
+            margin: 1.5px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #ffffff;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .slide .slide-title {
+            color: #2A4089;
+            font-size: 32px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 32px;
+            padding: 10px;
+        }
+
+        .custom-banner-slider-container .slide .sold {
+            position: absolute;
+            top: 16px;
+            left: 13px;
+            width: 90px;
+            max-height: inherit;
+            height: auto;
+        }
+
+        .slide .property-price {
+            position: absolute;
+            width: 240px;
+            bottom: 0;
+            right: 0;
+            padding: 10px 14px;
+            color: #FFF;
+        }
+
+        .slide .property-price .prop-address {
+            text-align: right;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 24px;
+            border-bottom: 2px solid #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .slide .property-price p {
+
+            text-align: right;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 16px;
+        }
+
+        .slide .property-price .price {
+
+
+            text-align: right;
+            font-size: 36px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 36px
+        }
+
+        .slide img,
+        .slide video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Play Button Overlay --- */
+        .video-thumbnail {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-thumbnail .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- Lightbox Popup --- */
+        .lightbox-custom {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 17, 17, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .lightbox-custom .lightbox-content {
+            position: relative;
+            width: 900px;
+            min-height: 600px;
+            height: 600px;
+            max-height: 80%;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-custom img,
+        .lightbox-custom video {
+            width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(217, 217, 217, 0.8);
+            height: 40px;
+            width: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 10%;
+            border: none;
+            z-index: 9999;
+        }
+
+        .lightbox-prev {
+            left: 15px;
+        }
+
+        .lightbox-next {
+            right: 15px;
+        }
+
+        .lightbox-custom .video-thumbnail {
+            width: 100%;
+        }
+
+        /* --- Navigation Buttons --- */
+        .slide-prev,
+        .slide-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 30px;
+            width: 30px;
+            background: rgba(217, 217, 217, 0.8);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 100;
+            border-radius: 10px;
+        }
+
+        .slide-prev {
+            left: 10px;
+        }
+
+        .slide-next {
+            right: 10px;
+        }
+
+        .html5-video-player .video-stream {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 1024px) {
+            .slide {
+                flex: 0 0 calc(100% / 2);
             }
-.Areas-Served {
-  font-family: Lato;
-  font-size: 16px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: 1.63;
-  letter-spacing: normal;
-  color: #8a8a8a;
-}
-.Hours {
-  font-family: Lato;
-  font-size: 16px;
-  font-weight: bold;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: 1.63;
-  letter-spacing: normal;
-  color: #8a8a8a;
-}
-.img-round {
-  border-radius: 50%;
-}
-.left-pane {
-  object-fit: contain;
-  border-radius: 5px;
-  box-shadow: 0 1px 30px 0 #dfdfdf;
-  background-color: #ffffff;
-  box-model: border-box;
-  border: 10px solid #ffffff;
-  background-clip:padding-box;
-  padding: 10px;
-}
-.right-pane {
-  object-fit: contain;
-  border-radius: 5px;
-  box-shadow: 0 3px 15px 0 rgba(198, 198, 198, 0.5);
-  background-color: #ffffff;
-  box-model: border-box;
-  border: 10px solid #ffffff;
-  background-clip:padding-box;
-  padding: 20px;
-  margin-left: 20px;
-}
-.rating { 
-  border: none;
-  float: left;
-}
+        }
 
-.rating > input { display: none; } 
-.rating > label:before { 
-  margin: 5px;
-  font-size: 1.25em;
-  font-family: FontAwesome;
-  display: inline-block;
-  content: "\f005";
-}
+        @media (max-width: 768px) {
+            .slide {
+                flex: 0 0 100%;
+            }
+        }
 
-.rating > .half:before { 
-  content: "\f089";
-  position: absolute;
-}
+        #read-more-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            position: relative;
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
+        }
 
-.rating > label { 
-  color: #ddd; 
- float: right; 
-}
+        #readMore {
+            cursor: pointer;
+            margin-top: 5px;
+            border: 2px solid #2A4089;
+            padding: 5px;
+            border-radius: 8px;
+            color: #021A47;
+            font-weight: 700;
+            font-size: 14px;
+            width: auto;
+            max-width: fit-content;
+            line-height: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
 
-/***** CSS Magic to Highlight Stars on Hover *****/
+        #read-more-text.expanded {
+            -webkit-line-clamp: unset;
+            overflow: visible;
+        }
 
-.rating > input:checked ~ label, /* show gold star when clicked */
-.rating:not(:checked) > label:hover, /* hover current star */
-.rating:not(:checked) > label:hover ~ label { color: #000099;  } /* hover previous stars in list */
-
-.rating > input:checked + label:hover, /* hover current star when changing rating */
-.rating > input:checked ~ label:hover,
-.rating > label:hover ~ input:checked ~ label, /* lighten current selection */
-.rating > input:checked ~ label:hover ~ label { color: #FFED85;  }
-
-.modern-details-img-indicator {
-    z-index: 100;
-    background: rgba(6, 66, 136, 0.7);
-    color: white;
-    font-size: 14px;
-    position: relative;
-    padding: 10px;
-}
-.overlay {
-    height: 0%;
-    width: 100%;
-    position: fixed;
-    z-index: 10000;
-    top: 0;
-    left: 0;
-    background-color: rgb(0,0,0);
-    background-color: black;
-    overflow-y: hidden;
-    transition: 0.5s;
-}
-
-.overlay-content {
-    position: relative;
-    height: 100%:
-    width: 100%;
-    text-align: center;
-}
-
-.overlay a {
-    padding: 8px;
-    text-decoration: none;
-    font-size: 36px;
-    color: #818181;
-    display: block;
-    transition: 0.3s;
-}
-
-.overlay a:hover, .overlay a:focus {
-    color: #f1f1f1;
-}
-
-.overlay .closebtn {
-    position: absolute;
-    top: 5px;
-    right: 15px;
-    font-size: 60px;
-    z-index: 10001;
-}
-.centered {
-  position: absolute;
-  top: 59%;
-  left: 45%;
-  transform: translate(-50%, -50%);
-  font-family: Roboto;
-  font-size: 18px;
-  font-weight: 500;
-  font-stretch: normal;
-  font-style: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: center;
-  color: #ffffff;
-}
-a.button-contact{
-    display:inline-block;
-    padding:1.2em 2.0em;
-    border:0.1em solid #000000;
-    margin:0 0.3em 0.3em 0;
-    border-radius:0.12em;
-    box-sizing: border-box;
-    text-decoration:none;
-    font-family:'Roboto',sans-serif;
-    font-size: 12px;
-    font-weight:400;
-    color:#000000;
-    text-align:center;
-    transition: all 0.2s;
-    background-color:#fc0;
-}
-a.button-contact:hover{
-    border:0.1em solid #fc0;
-    color:#000000;
-    background-color:#ffffff;
-}
-</style>
+        #read-more-text hr {
+            margin: 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
 
 @section('main')
-<div id="myNav" class="overlay">
-    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-    <div class="overlay-content">
-	    <div class="fotorama" data-width="100%" data-height="100%">
-        @foreach($agent_images->sortBy('image_order') as $img)
-        	<img src="{{ url('') }}/files/{{ $img->media_name }}" alt="Professional Photo">
-        @endforeach
-        </div>
-  </div>
-</div>
-
-<br />
-<div class ="container">
-    <div class="row left-pane">
-        <div class="col-md-3">
-            <div align="center">
-            @if($user->photo)
-            <img src="{{ url('') }}/uploads/avatar/{{ $user->photo }}" width="100%" height="100%" />
-            @else
-            <img src="{{ url('') }}/assets/img/default-new.png" width="100%" height="100%" />
-            @endif
-            <p>&nbsp;</p>
-            @if($user->name)
-            <h3 class="details" align="center" style="color:#999999";>
-                {{ ucwords($user->company) }}<br />
-            </h3>
-            @endif
-            @if($user->mobile)
-            <p class="details" align="center" style="color:#999999";>
-                {{ $user->mobile }}<br />
-            </p>
-            @endif
-
-            <p>
-            @if($user->averageRating != 0)
-            <p style="color:#000099;">Rating:</p>
-            @else
-            (No ratings yet)
-            @endif
-
-			@if($user->averageRating == 5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 4.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 4)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 3.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 3)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 2.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 2)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 1.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 1)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@endif
-            </p>
-            </div>
-            <p class="details" align="center">
-                <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="button-contact">Website</a>
-            </p>
-        </div>
-        <div class="col-md-6">
-        @if($user->video) <p><?php
-        				$neighborhood_video_url = $user->video;
-        				if (strpos ( $neighborhood_video_url, 'youtube' ) > 0) {
-        					preg_match ( "/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $neighborhood_video_url, $matches );
-        					if (! empty ( $matches [1] )) {
-        						echo '<iframe class="embed-responsive-item" width="530px" height="400px" src="https://www.youtube.com/embed/' . $matches [1] . '" frameborder="0" allowfullscreen></iframe>';
-        					}
-        				} elseif (strpos ( $neighborhood_video_url, 'vimeo' ) > 0) {
-        					if (preg_match ( '%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $neighborhood_video_url, $regs )) {
-        
-        						if (! empty ( $regs [3] )) {
-        							echo '<div class="embed-responsive embed-responsive-16by9"><iframe class="embed-responsive-item" src="https://player.vimeo.com/video/' . $regs [3] . '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>';
-        						}
-        					}
-        				}
-        				?></p>
-        			@else
-        			<p>No Video Uploaded</p>
-        			@endif
-        </div>
-        <div class="col-md-3" style="background-color: #ececec";>
-            <h4 align="center">Ask {{ ucwords($user->first_name) }} a Question</h4>
-        {!! Form::open(['id' => 'replyByEmailForm']) !!}
-                            <div class="form-group">
-                                <label for="name" class="control-label">@lang('app.name'):</label>
-                                <input type="text" class="form-control" id="name" name="name" data-validation="required">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="email" class="control-label">@lang('app.email'):</label>
-                                <input type="text" class="form-control" id="email" name="email">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="phone_number" class="control-label">Phone:</label>
-                                <input type="text" class="form-control" id="phone_number" name="phone_number">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="message-text" class="control-label">@lang('app.message'):</label>
-                                <textarea class="form-control" id="message" name="message"></textarea>
-                            </div>
-        
-                            <input type="hidden" name="agent_id" value="{{ $user->id }}" />
-                            <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
-                        </form>
-        </div>
-    </div>
-</div>
-<br />
-<div class ="container">
-    <div class="row">
-        <div class="col-md-12 left-pane">
-            <h3>About {{ ucwords($user->first_name) }}</h3>
-            <p>{!! $user->description !!}</p>
-        </div>
-    </div>
-</div>
-<br />
-<div class ="container">
-    <div class="row">
-        <div class="col-md-12 left-pane">
-            <h3>{{ ucwords($user->first_name) }}'s Expertise</h3>
-                <p>
-                    @if($user->asp){{ ucwords($user->asp) }}@endif 
-                    @if($user->asp2), {{ ucwords($user->asp2) }}@endif 
-                    @if($user->asp3), {{ ucwords($user->asp3) }}@endif 
-                    @if($user->asp4), {{ ucwords($user->asp4) }}@endif 
-                    @if($user->asp5), {{ ucwords($user->asp5) }}@endif
-                </p>
-                <p>
-                    @if($user->cash)<img src="https://1-800.lenoxproperty.com/files/cash.jpg" width="60px" /> @endif
-                    @if($user->visa)<img src="https://1-800.lenoxproperty.com/files/visa.png" width="60px" /> @endif 
-                    @if($user->mastercard)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/mastercard.png" width="60px" /> @endif
-                    @if($user->zelle)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/zelle.png" width="60px" /> @endif 
-                    @if($user->paypal)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/paypal.png" width="60px" /> @endif
-                    @if($user->venmo)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/venmo.png" width="60px" /> @endif 
-                    @if($user->cashapp)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/cashapp.png" width="60px" /> @endif 
-                    @if($user->checks)&nbsp;&nbsp;<img src="https://1-800.lenoxproperty.com/files/checks.png" width="60px" /> @endif 
-                    </p>
-                    @if($user->twitter or $user->facebook or $user->instagram)
-                        @if($user->twitter)
-                            <a href="{{ $user->twitter }}" target="_blank"><img src="{{ url('') }}/assets/images/twitter.png" width="35px" /></a>
-                        @endif
-                        @if($user->facebook)
-                            <a href="{{ $user->facebook }}" target="_blank"><img src="{{ url('') }}/assets/images/facebook.png" width="40px" /></a>
-                        @endif
-                        @if($user->instagram)
-                            <a href="{{ $user->instagram }}" target="_blank"><img src="{{ url('') }}/assets/images/instagram.png" width="40px" /></a>
-                        @endif
-                    @endif
-                    @if($user->pintrest or $user->linkedin or $user->tiktok)
-                        @if($user->linkedin)
-                            <a href="{{ $user->linkedin }}" target="_blank"><img src="{{ url('') }}/assets/images/linkedin.png" width="30px" class="ml-2"/></a>
-                        @endif
-                        @if($user->pintrest)
-                            <a href="{{ $user->pintrest }}" target="_blank"><img src="{{ url('') }}/assets/images/pintrest.png" width="30px" class="ml-2"/></a>
-                        @endif
-                        @if($user->tiktok)
-                            <a href="{{ $user->tiktok }}" target="_blank"><img src="{{ url('') }}/assets/images/tiktok.png" width="30px" class="ml-2"/></a>
-                        @endif
-                    @endif
-                <p>
-                <b>Mon:</b> {{ convert24to12BusinessHours($user->mh) }},
-                <b>Tues:</b> {{ convert24to12BusinessHours($user->th) }},
-                <b>Wed:</b> {{ convert24to12BusinessHours($user->wh) }},
-                <b>Thurs:</b> {{ convert24to12BusinessHours($user->rh) }},
-                <b>Fri:</b> {{ convert24to12BusinessHours($user->fh) }},
-                <b>Sat:</b> {{ convert24to12BusinessHours($user->sh) }},
-                <b>Sun:</b> {{ convert24to12BusinessHours($user->uh) }}</p>
-        </div>
-    </div>
-</div>
-<br />
-<div class ="container">
-    <div class="row">
-        <div class="col-md-12 left-pane">
-            <h3>{{ ucwords($user->first_name) }}'s Work</h3>
-            @foreach($agent_images->sortBy('image_order') as $image)
-            @if($loop->index > 2) @break @endif
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                <img src="{{ url('') }}/files/{{ $image->media_name }}" width="auto" height="200px" />
-            </div>
-            @endforeach
-			<div class="centered">
-				<a href="javascript:void(0)" onclick="openNav()">
-					<span class="modern-details-img-indicator">
-        				<i class="fa fa-expand"> Show All {{ $agent_images->count() }} Photos</i>
-        			</span>
-        		</a>
-        	</div>
-        </div>
-    </div>
-</div>
-<br />
-<div class ="container">
-    <div class="row">
-        <div class="col-md-12 left-pane">
-            <h3>Helpful Tips From {{ $user->first_name }}</h3>
-            <div class="col-md-4">
-                @if($user->video2)
-                <?php
-        				$neighborhood_video_url = $user->video2;
-        				if (strpos ( $neighborhood_video_url, 'youtube' ) > 0) {
-        					preg_match ( "/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $neighborhood_video_url, $matches );
-        					if (! empty ( $matches [1] )) {
-        						echo '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches [1] . '" frameborder="0" allowfullscreen></iframe>';
-        					}
-        				} elseif (strpos ( $neighborhood_video_url, 'vimeo' ) > 0) {
-        					if (preg_match ( '%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $neighborhood_video_url, $regs )) {
-        
-        						if (! empty ( $regs [3] )) {
-        							echo '<div class="embed-responsive embed-responsive-16by9"><iframe class="embed-responsive-item" src="https://player.vimeo.com/video/' . $regs [3] . '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>';
-        						}
-        					}
-        				}
-        				?>
-                @endif
-                @if($user->video2_title)
-                    <p>{{ $user->video2_title }}</p>
-                @endif
-            </div>
-            <div class="col-md-4">
-                @if($user->video3)
-                <?php
-        				$neighborhood_video_url = $user->video3;
-        				if (strpos ( $neighborhood_video_url, 'youtube' ) > 0) {
-        					preg_match ( "/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $neighborhood_video_url, $matches );
-        					if (! empty ( $matches [1] )) {
-        						echo '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches [1] . '" frameborder="0" allowfullscreen></iframe>';
-        					}
-        				} elseif (strpos ( $neighborhood_video_url, 'vimeo' ) > 0) {
-        					if (preg_match ( '%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $neighborhood_video_url, $regs )) {
-        
-        						if (! empty ( $regs [3] )) {
-        							echo '<div class="embed-responsive embed-responsive-16by9"><iframe class="embed-responsive-item" src="https://player.vimeo.com/video/' . $regs [3] . '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>';
-        						}
-        					}
-        				}
-        				?>
-                @endif
-                @if($user->video3_title)
-                    <p>{{ $user->video3_title }}</p>
-                @endif
-            </div>
-            <div class="col-md-4">
-                @if($user->video4)
-                <?php
-        				$neighborhood_video_url = $user->video4;
-        				if (strpos ( $neighborhood_video_url, 'youtube' ) > 0) {
-        					preg_match ( "/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $neighborhood_video_url, $matches );
-        					if (! empty ( $matches [1] )) {
-        						echo '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches [1] . '" frameborder="0" allowfullscreen></iframe>';
-        					}
-        				} elseif (strpos ( $neighborhood_video_url, 'vimeo' ) > 0) {
-        					if (preg_match ( '%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $neighborhood_video_url, $regs )) {
-        
-        						if (! empty ( $regs [3] )) {
-        							echo '<div class="embed-responsive embed-responsive-16by9"><iframe class="embed-responsive-item" src="https://player.vimeo.com/video/' . $regs [3] . '" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>';
-        						}
-        					}
-        				}
-        				?>
-                @endif
-                @if($user->video3_title)
-                    <p>{{ $user->video3_title }}</p>
-                @endif
-            </div>
-    </div>
-</div>
+@php
+    $hasSold = (!empty($user->agent_addy) || !empty($user->agent_addy2)  || !empty($user->agent_addy3) || !empty($user->agent_addy4) || !empty($user->agent_addy5) || !empty($user->agent_addy6) || !empty($user->agent_addy7) || !empty($user->agent_addy8) || !empty($user->agent_addy9)) || (!empty($userImages->img1) || !empty($userImages->img2) || !empty($userImages->img3) || !empty($userImages->img4) || !empty($userImages->img5) || !empty($userImages->img6) || !empty($userImages->img7) || !empty($userImages->img8) || !empty($userImages->img9) );
+    $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
+    $hasSpeciality = !empty($user->education) || !empty($user->education2) || !empty($user->education3) || !empty($user->asp) || !empty($user->asp2) || !empty($user->asp3) || !empty($user->asp4) || !empty($user->asp5) || !empty($user->tsa) || !empty($user->tsa1) || !empty($user->tsa2) || !empty($user->tsa3) || !empty($user->tsa4) || !empty($user->tsa5) || !empty($user->tsa6) || !empty($user->tsa7) || !empty($user->tsa8) || !empty($user->tsa9) || !empty($user->tsa10);
+@endphp
+    <main class="innerpage innerpage-content">
+        <div class="professional-tab-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-7">
+                        <a href="" class="back-to-main">
+                            <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
+                        </a>
                     </div>
-<br />
-<div class ="container">
-    <div class="row">
-        <div class="col-md-12 left-pane">
-            <h3>{{ ucwords($user->first_name) }}'s Reviews</h3>
-            <?php $count = 1; ?>
-            @foreach($user->ratings as $rate)
-            <p>{{ $count }}. {{ $rate->comment }}</p>
-            <?php $count++; ?>
-            @endforeach
-            @if($user->averageRating != 0)
-            <p style="color:#000099;">Rating:</p>
-            @else
-            (No ratings yet)
-            @endif
-
-			@if($user->averageRating == 5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 4.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 4)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 3.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 3)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 2.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@elseif($user->averageRating == 2)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 1.5)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-            @elseif($user->averageRating == 1)
-            <div style="color:#000099;">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                &nbsp;&nbsp;({{ $user->timesRated() }} votes)
-            </div>
-			@endif
-                @if(Auth::check())
-                    @if($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id) )
-                        <div class="container">
-                            Already voted. Thank you!
+                    <div class="col-md-5">
+                        <div class="tabs-main">
+                            <ul class="tabs">
+                                 @if($hasSold)
+                                     <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a></li>
+                                 @endif
+                                 @if($hasHelpfulVideos)
+                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
+                                @endif
+                                @if($hasSpeciality)
+                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
+                                @endif
+                            </ul>
                         </div>
-                    @elseif(($user->id == auth()->user()->id))
-                        You cannot vote for yourself.
-                    @else
-                        <div class="container">
-                            <h3>Leave a review for {{ $user->first_name }}</h3>
-                            <form action="{{ route('set-rating') }}" method="POST">
-                                {{ csrf_field() }}
-                                <input type="hidden" name="rateable_id" value="{{ $user->id }}" />
-                                <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" />
-                                Your rating:
-                                <br />
-                                <fieldset class="rating">
-                                    <input type="radio" id="star5" name="rating" value="5" /><label class = "full" for="star5" title="Awesome - 5 stars"></label>
-                                    <input type="radio" id="star4half" name="rating" value="4 and a half" /><label class="half" for="star4half" title="Pretty good - 4.5 stars"></label>
-                                    <input type="radio" id="star4" name="rating" value="4" /><label class = "full" for="star4" title="Pretty good - 4 stars"></label>
-                                    <input type="radio" id="star3half" name="rating" value="3 and a half" /><label class="half" for="star3half" title="Meh - 3.5 stars"></label>
-                                    <input type="radio" id="star3" name="rating" value="3" /><label class = "full" for="star3" title="Meh - 3 stars"></label>
-                                    <input type="radio" id="star2half" name="rating" value="2 and a half" /><label class="half" for="star2half" title="Kinda bad - 2.5 stars"></label>
-                                    <input type="radio" id="star2" name="rating" value="2" /><label class = "full" for="star2" title="Kinda bad - 2 stars"></label>
-                                    <input type="radio" id="star1half" name="rating" value="1 and a half" /><label class="half" for="star1half" title="Meh - 1.5 stars"></label>
-                                    <input type="radio" id="star1" name="rating" value="1" /><label class = "full" for="star1" title="Sucks big time - 1 star"></label>
-                                    <input type="radio" id="starhalf" name="rating" value="half" /><label class="half" for="starhalf" title="Sucks big time - 0.5 stars"></label>
-                                </fieldset>
-                                <br /><br /><br />
-                                Comment (optional):
-                                <br />
-                                <textarea rows="20" cols="80" name="comment"></textarea>
-                                <br /><br />
-                                <input type="submit" value="Submit Rating" />
-                                <br /><br />
-                            </form>
-                        </div>
-                    @endif
-                @else
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content-wrapper">
+                <div class="main-content">
                     <div class="container">
-                        <p>Not logged in. Please <a href="{{ route('login') }}">login</a> to write a review.</p>
+                        <div class="row">
+                            <div class="col-md-7 text-center agent-video-container">
+                                @php
+                                    $iframe = getIframeOnVideoUrl($user->video);
+                                @endphp
+                                <div class="video-cover">
+                                    <div class="cover-main">
+                                        <img src="{{ $user->get_photo() }}" alt="">
+                                    </div>
+                                    @if ($iframe)
+                                        <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}"
+                                                alt="play button"></div>
+                                    @endif
+                                </div>
+                                {!! $iframe !!}
+                            </div>
+                            @include('components.professional-detail-page.professional-top-widget')
+                        </div>
                     </div>
+                </div>
+                @if($hasSold)
+                   @include('components.professional-detail-page.sold-listing')
                 @endif
-        </div>
-    </div>
-</div>
-
-    <div class="modal fade" id="replyByEmail" tabindex="-1" role="dialog">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title"></h4>
-                        </div>
-        
-                        {!! Form::open(['id' => 'replyByEmailForm']) !!}
-                        <div class="modal-body">
-                            <div class="form-group">
-                                <label for="name" class="control-label">@lang('app.name'):</label>
-                                <input type="text" class="form-control" id="name" name="name" data-validation="required">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="email" class="control-label">@lang('app.email'):</label>
-                                <input type="text" class="form-control" id="email" name="email">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                                <input type="text" class="form-control" id="phone_number" name="phone_number">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="message-text" class="control-label">@lang('app.message'):</label>
-                                <textarea class="form-control" id="message" name="message"></textarea>
-                            </div>
-        
-                        </div>
-                        <div class="modal-footer">
-                            <input type="hidden" name="agent_id" value="{{ $user->id }}" />
-                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('app.close')</button>
-                            <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
-                        </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-        <div class="modal fade" id="clickToShare" tabindex="-1" role="dialog">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                        <div id="shareRoundIcons" align="center"></div>
-                </div>
+                @if($hasHelpfulVideos)
+                    @include('components.professional-detail-page.helpfull-videos')
+                @endif
+                @if($hasSpeciality)
+                    @include('components.professional-detail-page.specialities')
+                @endif
             </div>
         </div>
-        
-        <div class="modal fade" id="recommend" tabindex="-1" role="dialog">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title"></h4>
-                        </div>
-                
-                        {!! Form::open(['id' => 'recommendForm']) !!}
-                        <div class="modal-body">
-                            <div class="form-group">
-                                <label for="name" class="control-label">@lang('app.name') To Send Info:</label>
-                                <input type="text" class="form-control" id="name" name="name" data-validation="required">
+        <div class="professional-bottom-section">
+            <div class="container">
+                <div class="row">
+                    <div class="agent-details">
+                        <div class="col-md-7 d-flex">
+                            <div class="img-container">
+                                <div class="owner-image">
+                                    <img src="{{ $user->get_photo() }}" alt="user image">
+                                </div>
+                                <div class="owner-company">
+                                    <img src="{{ $user->get_agent_logo() }}" alt="logo">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="email" class="control-label">@lang('app.email') To Send Info:</label>
-                                <input type="text" class="form-control" id="email" name="email" data-validation="required">
-                            </div>
-                            <div class="form-group">
-                                <label for="name" class="control-label">@lang('app.name') From Send Info:</label>
-                                <input type="text" class="form-control" id="from_name" name="from_name" data-validation="required">
-                            </div>
-        
-                            <div class="form-group">
-                                <label for="email" class="control-label">@lang('app.email') From Send Info:</label>
-                                <input type="text" class="form-control" id="from_mail" name="from_mail" data-validation="required">
+                            <div class="agent-section-container">
+                                <div class="agent-section w-100">
+                                    <div class="dflex">
+                                        <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
+                                        <p>{{ ucwords($user->company) }}</p>
+                                        <p>{{ formatPhoneNumber($user->mobile) }}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <input type="hidden" name="agent_id" value="{{ $user->id }}" />
-                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('app.close')</button>
-                            <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                        <div class="col-md-5">
+                            <div class="prop-detail-boxes">
+                                @if ($user->license_number)
+                                    <div class="prop-detail-box w-100">
+                                        License # {{ $user->license_number }}
+                                    </div>
+                                @endif
+                                @if (!empty($user->years_bus))
+                                    <div class="prop-detail-box w-100">{{ $user->years_bus }}
+                                        @if ($user->years_bus == 1)
+                                            Year Experience
+                                        @else
+                                            Years Experience
+                                        @endif
+                                    </div>
+                                @endif
+                            </div>
                         </div>
-                        </form>
                     </div>
                 </div>
+                @php
+                    $description = trim($user->description);
+                @endphp
+                <p id="read-more-text">{!! $description !!}</p>
+                <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
             </div>
+        </div>
+    </main>
 
+    <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title">Contact Professional</h2>
+                </div>
 
-        <div class="modal fade" id="review" tabindex="-1" role="dialog">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title"></h4>
+                <div class="modal-body">
+                    <div class="agent-details-popup">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-12">
+                                <div class="img-container">
+                                    <div class="owner-image">
+                                        <img class="w-100" src="{{ $user->get_photo() }}" alt="user image">
+                                    </div>
+                                    <div class="owner-company">
+                                        <img class="w-100" src="{{ $user->get_agent_logo() }}" alt="logo">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-9 col-sm-12">
+                                <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
+                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }} for additional
+                                    information</h3>
+                            </div>
                         </div>
-        
-                        @if(Auth::check())
-                        @if($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
-                        <div class="container">
-                            Already voted. Thank you!
-                        </div>
-                        @else
-                        <div class="container">
-                        <h3>Leave a review for {{ $user->name }}</h3>
-                        <form action="{{ route('set-rating') }}" method="POST">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="rateable_id" value="{{ $user->id }}" />
-                            <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" />
-                            Your rating:
-                            <br />
-                            <fieldset class="rating">
-                                <input type="radio" id="star5" name="rating" value="5" /><label class = "full" for="star5" title="Awesome - 5 stars"></label>
-                                <input type="radio" id="star4half" name="rating" value="4 and a half" /><label class="half" for="star4half" title="Pretty good - 4.5 stars"></label>
-                                <input type="radio" id="star4" name="rating" value="4" /><label class = "full" for="star4" title="Pretty good - 4 stars"></label>
-                                <input type="radio" id="star3half" name="rating" value="3 and a half" /><label class="half" for="star3half" title="Meh - 3.5 stars"></label>
-                                <input type="radio" id="star3" name="rating" value="3" /><label class = "full" for="star3" title="Meh - 3 stars"></label>
-                                <input type="radio" id="star2half" name="rating" value="2 and a half" /><label class="half" for="star2half" title="Kinda bad - 2.5 stars"></label>
-                                <input type="radio" id="star2" name="rating" value="2" /><label class = "full" for="star2" title="Kinda bad - 2 stars"></label>
-                                <input type="radio" id="star1half" name="rating" value="1 and a half" /><label class="half" for="star1half" title="Meh - 1.5 stars"></label>
-                                <input type="radio" id="star1" name="rating" value="1" /><label class = "full" for="star1" title="Sucks big time - 1 star"></label>
-                                <input type="radio" id="starhalf" name="rating" value="half" /><label class="half" for="starhalf" title="Sucks big time - 0.5 stars"></label>
-                            </fieldset>
-                            <br /><br /><br />
-                            Comment (optional):
-                            <p>Note: For more space, please click and drag the arrow on the bottom right.</p>
-                            <br />
-                            <textarea rows="20" cols="60" name="comment"></textarea>
-                            <br /><br />
-                            <input type="submit" value="Submit Rating" />
-                            <br /><br />
-                        </form>
-                        </div>
-                        @endif
-                        @else
-                        <div class="container">
-                            <p>Not logged in. Please <a href="{{ route('login') }}">login</a> to write a review.</p>
-                        </div>
-                        @endif
+                    </div>
+                    {!! Form::open(['id' => 'replyByEmailForm']) !!}
+                    <div class="form-group">
+                        <label for="name" class="control-label">@lang('app.name'):</label>
+                        <input type="text" class="form-control" id="name" name="name"
+                            data-validation="required">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="control-label">@lang('app.email'):</label>
+                        <input type="text" class="form-control" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
+                        <input type="text" class="form-control" id="phone_number" name="phone_number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message-text" class="control-label">@lang('app.message'):</label>
+                        <textarea class="form-control" id="message" name="message"></textarea>
+                    </div>
+
+                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
+                            href="{{ url('/page/terms-and-conditions') }}"
+                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
+                            href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
+                            Policy</a>. </p>
+
+                    <div>
+                        <input type="hidden" name="agent_id" value="{{ $user->id }}" />
+                        <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
                     </div>
                 </div>
+                </form>
             </div>
-    
-      </div>
+        </div>
     </div>
-
-</div>
-<p>&nbsp;</p>
 @endsection
 
 @section('page-js')
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-<script src="{{ asset('assets/plugins/fotorama-4.6.4/fotorama.js') }}"></script>
-<script src="{{ asset('assets/plugins/SocialShare/SocialShare.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".banner-slider").each(function() {
+                let $bannerSlider = $(this);
+                let sliderId = $bannerSlider.attr("id");
+                let $slides = $bannerSlider.find(".slide");
+                let totalSlides = $slides.length;
+                let currentIndex = 0;
+                let visibleSlides = calculateVisibleSlides();
+                let slideWidth = $slides.outerWidth(true);
+                let maxIndex = totalSlides - visibleSlides;
+                let autoplayInterval;
 
-<script>
-    $(function(){
-	    $("#close").click(function (e) {
-                $("#overlay").hide();
-		$("#close").hide();
-            });
+                let $wrapper = $bannerSlider.closest(".custom-banner-slider-container");
+                let $lightbox = $wrapper.next(".lightbox-custom");
+                let $lightboxContent = $lightbox.find(".lightbox-content");
+                let lightboxIndex = 0;
 
-            $('#save_as_favorite').click(function(){
-                var selector = $(this);
-                var slug = selector.data('slug');
+                $lightbox.hide();
 
-                $.ajax({
-                    type : 'POST',
-                    url : '{{ route('save_ad_as_favorite') }}',
-                    data : { slug : slug, action: 'add',  _token : '{{ csrf_token() }}' },
-                    success : function (data) {
-                        if (data.status == 1){
-                            selector.html(data.msg);
-                        }else {
-                            if (data.redirect_url){
-                                location.href= data.redirect_url;
-                            }
-                        }
+                // ✅ Enhance each slide that contains video
+                $slides.each(function() {
+                    let $slide = $(this);
+                    let videoUrl = $slide.data("video-url");
+                    let videoTitle = $slide.data("video-title");
+                    if (videoUrl && !$slide.hasClass("video-prepared")) {
+                        let thumb = getVideoThumbnail(videoUrl);
+
+                        // Preserve inner content like <h3>
+                        let originalContent = $slide.html();
+                        $slide
+                            .addClass("video-prepared video-slide")
+                            .html(`
+                    <div class="slide-title">
+                        <h3>${videoTitle}</h3>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-thumbnail" data-video-url="${videoUrl}">
+                            <img src="${thumb}" alt="Video Thumbnail">
+                            <div class="play-button">
+                                <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                            </div>
+                        </div>
+                    </div>
+                `);
                     }
                 });
-            });
 
+                function calculateVisibleSlides() {
+                    let windowWidth = $(window).width();
+                    return totalSlides < 3 ? totalSlides : windowWidth > 1024 ? 3 : windowWidth > 768 ? 2 :
+                        1;
+                }
 
-            $('#replyByEmailForm').submit(function(e){
-                e.preventDefault();
-                var reply_email_form_data = $(this).serialize();
+                function updateSlider() {
+                    visibleSlides = calculateVisibleSlides();
+                    slideWidth = $slides.outerWidth(true);
+                    maxIndex = Math.max(totalSlides - visibleSlides, 0);
 
-                $('#loadingOverlay').show();
-                $.ajax({
-                    type : 'POST',
-                    url : '{{ route('reply_by_email_post') }}',
-                    data : reply_email_form_data,
-                    success : function (data) {
-                        if (data.status == 1){
-                            toastr.success(data.msg, '@lang('app.success')', toastr_options);
-                        }else {
-                            toastr.error(data.msg, '@lang('app.error')', toastr_options);
+                    if (totalSlides < 3) {
+                        let widthPercentage = 100 / totalSlides + "%";
+                        $slides.css({
+                            width: widthPercentage,
+                            flex: `1 1 ${widthPercentage}`
+                        });
+                        $bannerSlider.css("justify-content", "center");
+                    } else {
+                        $slides.css({
+                            width: "",
+                            flex: ""
+                        });
+                        $bannerSlider.css("justify-content", "flex-start");
+                    }
+
+                    $bannerSlider.css("transform", `translateX(-${currentIndex * slideWidth}px)`);
+                    $wrapper.find(".slide-prev").toggle(currentIndex > 0);
+                    $wrapper.find(".slide-next").toggle(currentIndex < maxIndex);
+                }
+
+                function startAutoplay() {
+                    autoplayInterval = setInterval(() => {
+                        currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+                        updateSlider();
+                    }, 3000);
+                }
+
+                function stopAutoplay() {
+                    clearInterval(autoplayInterval);
+                }
+
+                function stopVideo() {
+                    $lightboxContent.find("iframe").remove();
+                }
+
+                function getVideoThumbnail(videoUrl) {
+                    if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                        let match = videoUrl.match(
+                            /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                        return match && match[1] ? `https://img.youtube.com/vi/${match[1]}/0.jpg` :
+                            "/default-thumb.jpg";
+                    } else if (/vimeo/.test(videoUrl)) {
+                        return "/default-vimeo-thumb.jpg"; // Optional: fetch real Vimeo thumbnail
+                    }
+                    return "/default-thumb.jpg";
+                }
+
+                function getIframeOnVideoUrl(videoUrl) {
+                    let iframe = "";
+                    if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                        let match = videoUrl.match(
+                            /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                        if (match && match[1]) {
+                            iframe =
+                                `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
                         }
-                        $('#replyByEmail').modal('hide');
-			$('#loadingOverlay').hide();
+                    } else if (/vimeo/.test(videoUrl)) {
+                        let match = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+                        if (match && match[1]) {
+                            iframe =
+                                `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                        }
+                    }
+                    return iframe;
+                }
+
+                function updateLightbox() {
+                    let $currentSlide = $slides.eq(lightboxIndex);
+                    let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail")
+                        .data("video-url");
+                    let contentHtml = videoUrl ? getIframeOnVideoUrl(videoUrl) :
+                        `<img src="${$currentSlide.find("img").attr("src")}" alt="Slide Image">`;
+
+                    $lightboxContent.html(`
+            <button class="lightbox-prev">&#10094;</button>
+            ${contentHtml}
+            <button class="lightbox-next">&#10095;</button>
+        `);
+
+                    $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
+                    $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
+                }
+
+                // ✅ Open lightbox for video or image
+                $wrapper.on("click", ".video-thumbnail", function() {
+                    let $clickedSlide = $(this).closest(".slide");
+                    lightboxIndex = $clickedSlide.index();
+                    updateLightbox();
+                    $lightbox.fadeIn();
+                    stopAutoplay();
+                });
+
+                // Optional: if image slides should open too
+                $slides.not(".video-slide").click(function() {
+                    lightboxIndex = $(this).index();
+                    updateLightbox();
+                    $lightbox.fadeIn();
+                    stopAutoplay();
+                });
+
+                $lightbox.find(".lightbox-close").click(() => {
+                    $lightbox.fadeOut();
+                    stopVideo();
+                    startAutoplay();
+                });
+
+                $lightbox.on("click", ".lightbox-next", () => {
+                    if (lightboxIndex < totalSlides - 1) {
+                        lightboxIndex++;
+                        updateLightbox();
                     }
                 });
-            });
-            
-            $('#recommendForm').submit(function(e){
-                e.preventDefault();
-                var recommend_form_data = $(this).serialize();
 
-                console.log(recommend_form_data);
-
-                $('#loadingOverlay').show();
-                $.ajax({
-                    type : 'POST',
-                    url : '{{ route('recommend_post') }}',
-                    data : recommend_form_data,
-                    success : function (data) {
-                        if (data.status == 1){
-                            toastr.success(data.msg, '@lang('app.success')', toastr_options);
-                        }else {
-                            toastr.error(data.msg, '@lang('app.error')', toastr_options);
-                        }
-                        $('#recommend').modal('hide');
-			$('#loadingOverlay').hide();
+                $lightbox.on("click", ".lightbox-prev", () => {
+                    if (lightboxIndex > 0) {
+                        lightboxIndex--;
+                        updateLightbox();
                     }
                 });
+                // ✅ Close lightbox when clicking outside the content area
+                $lightbox.on("click", function(e) {
+                    if ($(e.target).is($lightbox)) {
+                        $lightbox.fadeOut();
+                        stopVideo();
+                        startAutoplay();
+                    }
+                });
+
+                $wrapper.find(".slide-next").click(() => {
+                    currentIndex < maxIndex && currentIndex++;
+                    updateSlider();
+                    stopAutoplay();
+                    startAutoplay();
+                });
+
+                $wrapper.find(".slide-prev").click(() => {
+                    currentIndex > 0 && currentIndex--;
+                    updateSlider();
+                    stopAutoplay();
+                    startAutoplay();
+                });
+
+                $wrapper.find(".slide-prev").hide();
+
+                $(window).on("resize." + sliderId, function() {
+                    clearTimeout(this.resizeTimer);
+                    this.resizeTimer = setTimeout(() => {
+                        currentIndex = 0;
+                        updateSlider();
+                    }, 200);
+                });
+
+                updateSlider();
+                startAutoplay();
             });
+
         });
     </script>
 
-<script>
-function openNav() {
-    document.getElementById("myNav").style.height = "100%";
-}
 
-function closeNav() {
-    document.getElementById("myNav").style.height = "0%";
-}
-</script>
+    <script>
+        $(document).ready(function() {
+            $(".main-content").addClass("active"); // Show main content by default
+
+            $(".tabs-list").click(function(e) {
+                e.preventDefault();
+
+                $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
+                $(".tabs li").removeClass("opened");
+
+                var target = $(this).data("target"); // Get target class
+                $(target).addClass("active"); // Show selected content
+                $(this).parent("li").addClass("opened");
+                $(".back-to-main").removeClass('hide');
+                applyEqualHeight();
+            });
+
+            // Handle "back-to-main" click
+            $(".back-to-main").click(function(e) {
+                e.preventDefault();
+
+                $(".tab-content-wrapper > div").removeClass("active"); // Hide all contents
+                $(".tabs li").removeClass("opened"); // Remove opened class from tabs
+                $(".main-content").addClass("active"); // Activate main content
+                $(".back-to-main").addClass('hide');
+                applyEqualHeight();
+            });
+
+            // Also trigger it on window resize for responsiveness
+            $(window).on("resize", function() {
+                applyEqualHeight();
+            });
+
+            // Initial height adjustment
+            applyEqualHeight();
+        });
+    </script>
+    <!-- jQuery first, then Tether, then Bootstrap JS. -->
+    <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script>
+        $('#replyByEmailForm').submit(function(e) {
+            e.preventDefault();
+            var reply_email_form_data = $(this).serialize();
+
+            $('#loadingOverlay').show();
+            $.ajax({
+                type: 'POST',
+                url: '{{ route('reply_by_email_post') }}',
+                data: reply_email_form_data,
+                success: function(data) {
+                    if (data.status == 1) {
+                        toastr.success(data.msg, '@lang('app.success')', toastr_options);
+                    } else {
+                        toastr.error(data.msg, '@lang('app.error')', toastr_options);
+                    }
+                    $('#replyByEmail').modal('hide');
+                    $('#loadingOverlay').hide();
+                }
+            });
+        });
+        document.addEventListener("DOMContentLoaded", function() {
+            const textBlock = document.getElementById("read-more-text");
+            const readMoreLink = document.getElementById("readMore");
+
+            if (textBlock.scrollHeight > textBlock.clientHeight) {
+                readMoreLink.style.display = "block";
+            }
+        });
+
+        function expandText(event) {
+            event.preventDefault();
+            let textBlock = document.getElementById("read-more-text");
+            let link = document.getElementById("readMore");
+
+            if (textBlock.classList.contains("expanded")) {
+                textBlock.classList.remove("expanded");
+                link.textContent = "Read more";
+            } else {
+                textBlock.classList.add("expanded");
+                link.textContent = "Read less";
+            }
+        }
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.agent-video-container a[target="_blank"]').each(function() {
+                const href = $(this).attr('href');
+                if (href && (href.includes('tiktok.com') || href.includes('instagram.com'))) {
+                    $(this).addClass('other-videos');
+                }
+            });
+        });
+        $('.agent-video-container .video-cover').on('click', function() {
+            const $cover = $(this);
+            const $container = $cover.closest('.agent-video-container');
+            const $iframe = $container.find('iframe');
+            const $link = $container.find('a[target="_blank"]'); // for IG/TikTok fallback links
+
+            if ($iframe.length) {
+                const currentSrc = $iframe.attr('src');
+                let newSrc = currentSrc;
+
+                if (currentSrc.includes('youtube.com') || currentSrc.includes('youtu.be')) {
+                    const match = currentSrc.match(/embed\/([^?&]+)/);
+                    const videoId = match ? match[1] : null;
+
+                    if (videoId) {
+                        newSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1`;
+                        $iframe.attr('src', newSrc).show();
+                    }
+                } else if (currentSrc.includes('vimeo.com')) {
+                    newSrc = currentSrc.includes('?') ? `${currentSrc}&autoplay=1` : `${currentSrc}?autoplay=1`;
+                    $iframe.attr('src', newSrc).show();
+                }
+
+                $cover.hide();
+            } else if ($link.length) {
+                // For TikTok or Instagram
+                $link.addClass('other-videos'); // add the class to the link
+                window.open($link.attr('href'), '_blank'); // open in new tab
+            }
+        });
+    </script>
 @endsection
