@@ -263,16 +263,57 @@
         #read-more-text hr {
             margin: 0;
         }
+
+        .mt-100 {
+            margin-top: 100px
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
 
 @section('main')
-@php
-    $hasSold = (!empty($user->agent_addy) || !empty($user->agent_addy2)  || !empty($user->agent_addy3) || !empty($user->agent_addy4) || !empty($user->agent_addy5) || !empty($user->agent_addy6) || !empty($user->agent_addy7) || !empty($user->agent_addy8) || !empty($user->agent_addy9)) || (!empty($userImages->img1) || !empty($userImages->img2) || !empty($userImages->img3) || !empty($userImages->img4) || !empty($userImages->img5) || !empty($userImages->img6) || !empty($userImages->img7) || !empty($userImages->img8) || !empty($userImages->img9) );
-    $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
-    $hasSpeciality = !empty($user->education) || !empty($user->education2) || !empty($user->education3) || !empty($user->asp) || !empty($user->asp2) || !empty($user->asp3) || !empty($user->asp4) || !empty($user->asp5) || !empty($user->tsa) || !empty($user->tsa1) || !empty($user->tsa2) || !empty($user->tsa3) || !empty($user->tsa4) || !empty($user->tsa5) || !empty($user->tsa6) || !empty($user->tsa7) || !empty($user->tsa8) || !empty($user->tsa9) || !empty($user->tsa10);
-@endphp
+    @php
+        $hasSold =
+            !empty($user->agent_addy) ||
+            !empty($user->agent_addy2) ||
+            !empty($user->agent_addy3) ||
+            !empty($user->agent_addy4) ||
+            !empty($user->agent_addy5) ||
+            !empty($user->agent_addy6) ||
+            !empty($user->agent_addy7) ||
+            !empty($user->agent_addy8) ||
+            !empty($user->agent_addy9) ||
+            (!empty($userImages->img1) ||
+                !empty($userImages->img2) ||
+                !empty($userImages->img3) ||
+                !empty($userImages->img4) ||
+                !empty($userImages->img5) ||
+                !empty($userImages->img6) ||
+                !empty($userImages->img7) ||
+                !empty($userImages->img8) ||
+                !empty($userImages->img9));
+        $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
+        $hasSpeciality =
+            !empty($user->education) ||
+            !empty($user->education2) ||
+            !empty($user->education3) ||
+            !empty($user->asp) ||
+            !empty($user->asp2) ||
+            !empty($user->asp3) ||
+            !empty($user->asp4) ||
+            !empty($user->asp5) ||
+            !empty($user->tsa) ||
+            !empty($user->tsa1) ||
+            !empty($user->tsa2) ||
+            !empty($user->tsa3) ||
+            !empty($user->tsa4) ||
+            !empty($user->tsa5) ||
+            !empty($user->tsa6) ||
+            !empty($user->tsa7) ||
+            !empty($user->tsa8) ||
+            !empty($user->tsa9) ||
+            !empty($user->tsa10);
+    @endphp
     <main class="innerpage innerpage-content">
         <div class="professional-tab-section">
             <div class="container">
@@ -285,13 +326,15 @@
                     <div class="col-md-5">
                         <div class="tabs-main">
                             <ul class="tabs">
-                                 @if($hasSold)
-                                     <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a></li>
-                                 @endif
-                                 @if($hasHelpfulVideos)
-                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
+                                @if ($hasSold)
+                                    <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a>
+                                    </li>
                                 @endif
-                                @if($hasSpeciality)
+                                @if ($hasHelpfulVideos)
+                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a>
+                                    </li>
+                                @endif
+                                @if ($hasSpeciality)
                                     <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
                                 @endif
                             </ul>
@@ -322,13 +365,13 @@
                         </div>
                     </div>
                 </div>
-                @if($hasSold)
-                   @include('components.agent-detail-page.sold-listing')
+                @if ($hasSold)
+                    @include('components.agent-detail-page.sold-listing')
                 @endif
-                @if($hasHelpfulVideos)
+                @if ($hasHelpfulVideos)
                     @include('components.agent-detail-page.helpfull-videos')
                 @endif
-                @if($hasSpeciality)
+                @if ($hasSpeciality)
                     @include('components.agent-detail-page.specialities')
                 @endif
             </div>
@@ -383,6 +426,204 @@
                 <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
             </div>
         </div>
+        <section class="light-blue-bg mt-100 rating-section">
+            <div class ="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <div class="row">
+                            <div class="col-md-7 left-pane">
+                                <div class="rating-top">
+                                    <p>Ratings</p>
+                                    <div class="rating-star" style="color:#0DB3C5;">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                    <p><i>2 votes</i></p>
+                                </div>
+                                <div class="votes-list">
+                                    <div class="d-flex votes">
+                                        <div class="number">1</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                    <div class="d-flex votes">
+                                        <div class="number">2</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="white-box">
+                                    <p>Not logged in.</p>
+                                    <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="light-blue-bg mt-100 rating-section">
+            <div class ="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <div class="row">
+                            <div class="col-md-7 left-pane">
+                                <div class="rating-top">
+                                    <p>Ratings</p>
+                                    <div class="rating-star">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                    <p><i>0 votes</i></p>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="white-box">
+                                    <p>Not logged in.</p>
+                                    <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="light-blue-bg mt-100 rating-section">
+            <div class ="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <div class="row">
+                            <div class="col-md-7 left-pane">
+                                <div class="rating-top">
+                                    <p>Ratings</p>
+                                    <div class="rating-star" style="color:#0DB3C5;">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                    <p><i>2 votes</i></p>
+                                </div>
+                                <div class="votes-list">
+                                    <div class="d-flex votes">
+                                        <div class="number">1</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                    <div class="d-flex votes">
+                                        <div class="number">2</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="white-box">
+                                    <div class="rating-form">
+                                        <h3>Leave a review for {{ $user->first_name }}</h3>
+                                        <form action="{{ route('set-rating') }}" method="POST">
+                                            <p>Your rating:</p>
+                                            <fieldset class="rating">
+                                                <input type="radio" id="star5" name="rating"
+                                                    value="5" /><label class = "full" for="star5"
+                                                    title="Awesome - 5 stars"></label>
+                                                <input type="radio" id="star4half" name="rating"
+                                                    value="4 and a half" /><label class="half" for="star4half"
+                                                    title="Pretty good - 4.5 stars"></label>
+                                                <input type="radio" id="star4" name="rating"
+                                                    value="4" /><label class = "full" for="star4"
+                                                    title="Pretty good - 4 stars"></label>
+                                                <input type="radio" id="star3half" name="rating"
+                                                    value="3 and a half" /><label class="half" for="star3half"
+                                                    title="Meh - 3.5 stars"></label>
+                                                <input type="radio" id="star3" name="rating"
+                                                    value="3" /><label class = "full" for="star3"
+                                                    title="Meh - 3 stars"></label>
+                                                <input type="radio" id="star2half" name="rating"
+                                                    value="2 and a half" /><label class="half" for="star2half"
+                                                    title="Kinda bad - 2.5 stars"></label>
+                                                <input type="radio" id="star2" name="rating"
+                                                    value="2" /><label class = "full" for="star2"
+                                                    title="Kinda bad - 2 stars"></label>
+                                                <input type="radio" id="star1half" name="rating"
+                                                    value="1 and a half" /><label class="half" for="star1half"
+                                                    title="Meh - 1.5 stars"></label>
+                                                <input type="radio" id="star1" name="rating"
+                                                    value="1" /><label class = "full" for="star1"
+                                                    title="Sucks big time - 1 star"></label>
+                                                <input type="radio" id="starhalf" name="rating"
+                                                    value="half" /><label class="half" for="starhalf"
+                                                    title="Sucks big time - 0.5 stars"></label>
+                                            </fieldset>
+                                            <br>
+                                            <p class="comment">
+                                                Comment (optional):
+                                            </p>
+                                            <textarea rows="8" name="comment"></textarea>
+                                            <input class="btn btn-primary" type="submit" value="Submit" />
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="light-blue-bg mt-100 rating-section">
+            <div class ="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <div class="row">
+                            <div class="col-md-7 left-pane">
+                                <div class="rating-top">
+                                    <p>Ratings</p>
+                                    <div class="rating-star" style="color:#0DB3C5;">
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                    </div>
+                                    <p><i>2 votes</i></p>
+                                </div>
+                                <div class="votes-list">
+                                    <div class="d-flex votes">
+                                        <div class="number">1</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                    <div class="d-flex votes">
+                                        <div class="number">2</div>
+                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                                            pharetra risus ut sollicitudin interdum.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="white-box">
+                                    <p>Already Voted</p>
+                                    <p class="thank-you">Thank You!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
