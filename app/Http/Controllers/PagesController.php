@@ -341,6 +341,10 @@ class PagesController extends Controller
         return view('inner-pages.ma-lead-and-fire-law');
     }
 
+    public function coLeadFire(){
+        return view('inner-pages.co-lead-and-fire-law');
+    }
+
     public function riScreeningTools(){
         return view('inner-pages.ri-screening-tools');
     }
@@ -375,6 +379,10 @@ class PagesController extends Controller
 
     public function maLocalLaws(){
         return view('inner-pages.ma-links-to-local-laws');
+    }
+
+    public function coLocalLaws(){
+        return view('inner-pages.co-links-to-local-laws');
     }
 
     public function riUtilities(){

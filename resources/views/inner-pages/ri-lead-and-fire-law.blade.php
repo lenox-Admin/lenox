@@ -16,6 +16,7 @@
                             <div class="btn-row inter-link">
                                 <a class="active" href="{{ url('/ri-lead-and-fire-law') }}">Rhode Island</a>
                                 <a class="" href="{{ url('/ma-lead-and-fire-law') }}">Massachusetts</a>
+                                <a href="{{ url('/co-lead-and-fire-law') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
                         </div>
@@ -24,7 +25,7 @@
                         <h3>State resources</h3>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://fsc.ri.gov/" target="_blank" rel="nofollow">Fire Safety Code</a>
-                            <a class="btn btn-blue" href="https://ctlawhelp.org/en/lead-poisoning" target="_blank" rel="nofollow">Lead Poisoning Information</a>
+                            <a class="btn btn-blue" href="https://health.ri.gov/lead-poisoning/lead-safe-renovation-repair-and-painting" target="_blank" rel="nofollow">Lead Poisoning Information</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://preservation.ri.gov/preserve-protect/resources-advice/lead-safety-and-historic-buildings" target="_blank" rel="nofollow">Guide to Lead Safety in Historic Builidings</a>
