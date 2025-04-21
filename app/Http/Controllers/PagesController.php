@@ -353,6 +353,10 @@ class PagesController extends Controller
         return view('inner-pages.ma-screening-tools');
     }
 
+    public function coScreeningTools(){
+        return view('inner-pages.co-screening-tools');
+    }
+
     public function riEviction(){
         return view('inner-pages.ri-eviction');
     }
@@ -391,6 +395,10 @@ class PagesController extends Controller
 
     public function maUtilities(){
         return view('inner-pages.ma-utility-information');
+    }
+
+    public function coUtilities(){
+        return view('inner-pages.co-utility-information');
     }
 
     public function riDocuments(){

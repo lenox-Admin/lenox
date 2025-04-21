@@ -50,6 +50,7 @@ Route::get('/ma-lead-and-fire-law', 'PagesController@maLeadFire');
 Route::get('/co-lead-and-fire-law', 'PagesController@coLeadFire');
 Route::get('/ri-screening-tools', 'PagesController@riScreeningTools');
 Route::get('/ma-screening-tools', 'PagesController@maScreeningTools');
+Route::get('/co-screening-tools', 'PagesController@coScreeningTools');
 Route::get('/ri-eviction', 'PagesController@riEviction');
 Route::get('/ma-eviction', 'PagesController@maEviction');
 Route::get('/ri-city-and-town-info', 'PagesController@riCityTownInfo');
@@ -60,6 +61,7 @@ Route::get('/ma-links-to-local-laws', 'PagesController@maLocalLaws');
 Route::get('/co-links-to-local-laws', 'PagesController@coLocalLaws');
 Route::get('/ri-utility-information', 'PagesController@riUtilities');
 Route::get('/ma-utility-information', 'PagesController@maUtilities');
+Route::get('/co-utility-information', 'PagesController@coUtilities');
 Route::get('/ri-free-leases-and-other-documents', 'PagesController@riDocuments');
 Route::get('/ma-free-leases-and-other-documents', 'PagesController@maDocuments');
 

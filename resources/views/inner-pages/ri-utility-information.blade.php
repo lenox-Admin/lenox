@@ -16,6 +16,7 @@
                             <div class="btn-row inter-link">
                                 <a class="active" href="{{ url('/ri-utility-information') }}">Rhode Island</a>
                                 <a class="" href="{{ url('/ma-utility-information') }}">Massachusetts</a>
+                                <a class="" href="{{ url('/co-utility-information') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
                         </div>
@@ -23,12 +24,12 @@
                     <div class="right state-resource-container">
                         <h3>State resources</h3>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://www.rienergy.com/" target="_blank" rel="nofollow">Electric Company</a>
-                            <a class="btn btn-blue" href="https://www.rienergy.com/" target="_blank" rel="nofollow">Natural Gas Company</a>
+                            <a class="btn btn-navy-blue" href="https://www.nationalgridus.com/" target="_blank" rel="nofollow">Electric Company</a>
+                            <a class="btn btn-blue" href="https://www.nationalgridus.com/" target="_blank" rel="nofollow">Natural Gas Company</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.verizon.com/" target="_blank" rel="nofollow">Phone Company</a>
-                            <a class="btn btn-blue" href="https://www.xfinity.com/overview" target="_blank" rel="nofollow">Cable Company</a>
+                            <a class="btn btn-blue" href="https://www.cox.com/residential/support.html" target="_blank" rel="nofollow">Cable Company</a>
                         </div>
                     </div>
                 </div>
