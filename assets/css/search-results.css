@@ -1384,6 +1384,7 @@ h3.property-price {
   background: #fff;
   transition: transform 0.3s ease;
   position: relative;
+  height: 498px;
 }
 
 .custom-banner-slider-container .slide iframe {
@@ -1397,7 +1398,7 @@ h3.property-price {
   height: 100%;
   display: block;
   object-fit: cover;
-  max-height: 475px;
+  max-height: 498px;
 }
 
 /* --- Play Button Overlay --- */
@@ -1405,6 +1406,7 @@ h3.property-price {
   position: relative;
   cursor: pointer;
   height: 100%;
+  height: 422px;
 }
 
 .custom-banner-slider-container .video-thumbnail img {
