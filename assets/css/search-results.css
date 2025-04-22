@@ -1398,7 +1398,12 @@ h3.property-price {
   height: 100%;
   display: block;
   object-fit: cover;
-  max-height: 498px;
+  max-height: 475px;
+}
+
+.professional-tab-section .custom-banner-slider-container .slide img,
+.professional-tab-section .custom-banner-slider-container .slide video {
+    max-height: 498px;
 }
 
 /* --- Play Button Overlay --- */
@@ -1406,7 +1411,9 @@ h3.property-price {
   position: relative;
   cursor: pointer;
   height: 100%;
-  height: 422px;
+}
+.professional-tab-section .custom-banner-slider-container .video-thumbnail {
+    height: 422px;
 }
 
 .custom-banner-slider-container .video-thumbnail img {

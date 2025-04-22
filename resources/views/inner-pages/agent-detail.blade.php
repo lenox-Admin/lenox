@@ -51,7 +51,7 @@
 
         .slide .property-price {
             position: absolute;
-            width: 240px;
+            /* width: 240px; */
             bottom: 0;
             right: 0;
             padding: 10px 14px;
@@ -66,6 +66,8 @@
             line-height: 24px;
             border-bottom: 2px solid #ffffff;
             margin-bottom: 8px;
+            width: 240px;
+            float: right;
         }
 
         .slide .property-price p {

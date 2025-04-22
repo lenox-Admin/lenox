@@ -24,8 +24,8 @@
                     <div class="right state-resource-container">
                         <h3>State resources</h3>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://www.nationalgridus.com/" target="_blank" rel="nofollow">Electric Company</a>
-                            <a class="btn btn-blue" href="https://www.nationalgridus.com/" target="_blank" rel="nofollow">Natural Gas Company</a>
+                            <a class="btn btn-navy-blue" href="https://www.rienergy.com/" target="_blank" rel="nofollow">Electric Company</a>
+                            <a class="btn btn-blue" href="https://www.rienergy.com/" target="_blank" rel="nofollow">Natural Gas Company</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.verizon.com/" target="_blank" rel="nofollow">Phone Company</a>
