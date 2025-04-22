@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout-new.main')
 
 @section('page-css')
     <link rel="stylesheet" href="{{ asset('assets/css/profile-setup.css?version=1.0.0') }}">
@@ -13,13 +13,16 @@
         label img {
             width: 150px;
         }
+        .padding-top {
+            padding-top: 50px;
+        }
     </style>
 @endsection
 
 @section('main')
 
-<div class="container text-center" id="mainContainer">
-    <h1 class="mt-6 fw-900">Tell us a little about yourself</h1>
+<div class="container text-center padding-top" id="mainContainer">
+    <h1 class="mt-6 pt-5 fw-900">Tell us a little about yourself</h1>
     <p class="fs-4">
         It appears this is your first time logging in. Let’s get you set up! <br>
         Please select your main area of interest today from the choices below.
