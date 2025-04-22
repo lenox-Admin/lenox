@@ -99,10 +99,34 @@
 @section('page-js')
     <script>
         $(document).ready(function() {
-            $('#phone').keyup(function(){
-                $(this).val($(this).val().replace(/[^0-9]/g,""));
+            $('#mobile').keyup(function() {
+                let input = $(this).val().replace(/\D/g, '');
+
+                if (input.length > 0) {
+                    if (input.length == 1) {
+                        input = input;
+                    } else if (input.length <= 4) {
+                        input = `${input.slice(0,1)}-${input.slice(1,4)}`;
+                    } else if (input.length <= 7) {
+                        input = `${input.slice(0,1)}-${input.slice(1,4)}-${input.slice(4,7)}`;
+                    } else {
+                        input = `${input.slice(0,1)}-${input.slice(1,4)}-${input.slice(4,7)}-${input.slice(7,11)}`;
+                    }
+                }
+
+                $(this).val(input);
+            });
+
+            // Prevent form submission if phone number is invalid
+            $('form').on('submit', function(e) {
+                let phoneNum = $('#mobile').val().replace(/\D/g, '');
+                if (phoneNum.length !== 11) {
+                    e.preventDefault();
+                    $('#mobile').closest('.form-group').find('.phone-error').remove();
+                    $('#mobile').closest('.form-group').append('<p class="help-block phone-error" style="color: #a94442;">Please enter a valid phone number</p>');
+                    $('#mobile').focus();
+                }
             });
         });
-
     </script>
 @endsection
