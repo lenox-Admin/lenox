@@ -678,13 +678,13 @@
 
                     <div class="form-group">
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
-                        <textarea class="form-control" placeholder="Writer message" id="message" name="message"></textarea>
+                        <textarea class="form-control" placeholder="Write message" id="message" name="message"></textarea>
                     </div>
 
                     <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
                             href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
-                            href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
+                            style="color: #2A4089; text-decoration: none;">Terms of Use</a> and <a
+                            href="{{ url('/page/privacy-policy') }}" style="color: #2A4089; text-decoration: none;">Privacy
                             Policy</a>. </p>
 
                     <div>
