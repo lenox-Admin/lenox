@@ -652,31 +652,33 @@
                             </div>
                             <div class="col-md-9 col-sm-12">
                                 <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
-                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }} for additional
-                                    information</h3>
+                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }}</h3>
                             </div>
                         </div>
                     </div>
                     {!! Form::open(['id' => 'replyByEmailForm']) !!}
-                    <div class="form-group">
-                        <label for="name" class="control-label">@lang('app.name'):</label>
-                        <input type="text" class="form-control" id="name" name="name"
-                            data-validation="required">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="control-label">@lang('app.email'):</label>
-                        <input type="text" class="form-control" id="email" name="email">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                        <input type="text" class="form-control" id="phone_number" name="phone_number">
+                    <div class="d-flex rowfirst">
+                        <div class="form-group">
+                            <label for="name" class="control-label">@lang('app.name'):</label>
+                            <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name"
+                                data-validation="required">
+                        </div>
+    
+                        <div class="form-group">
+                            <label for="email" class="control-label">@lang('app.email'):</label>
+                            <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
+                        </div>
+    
+                        <div class="form-group">
+                            <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
+                            <input type="text" placeholder="Enter phone number" class="form-control"
+                                id="phone_number" name="phone_number">
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
-                        <textarea class="form-control" id="message" name="message"></textarea>
+                        <textarea class="form-control" placeholder="Writer message" id="message" name="message"></textarea>
                     </div>
 
                     <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
