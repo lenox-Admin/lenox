@@ -78,12 +78,12 @@
                             </div>
                         </div>
                         <div class="col-md-9 col-sm-9">
-                            <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
-                                {{ ucwords($ad->user->full_name) }} for additional information</h3>
+                            <h3 style="font-weight: 450; color: #2A4089; font-size: 24px">Contact
+                                {{ ucwords($ad->user->full_name) }} for additional information or to schedule a showing</h3>
                         </div>
                     </div>
                 </div>
-                <form action="" id="replyByEmailForm" method="post">
+                <form action="" id="replyByEmailForm" method="post">@csrf
                     <div class="d-flex rowfirst">
                         <div class="form-group">
                             <label for="name" class="control-label">@lang('app.name'):</label>
@@ -110,9 +110,9 @@
                     </div>
                     <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
                             href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
+                            style="color: #2A4089;">Terms of Use</a> and <a
                             href="{{ url('/page/privacy-policy') }}"
-                            style="color: #000; text-decoration: none;">Privacy
+                            style="color: #2A4089; text-decoration: none;">Privacy
                             Policy</a>. </p>
 
                     <div>
