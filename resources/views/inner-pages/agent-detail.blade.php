@@ -51,7 +51,7 @@
 
         .slide .property-price {
             position: absolute;
-            width: 240px;
+            /* width: 240px; */
             bottom: 0;
             right: 0;
             padding: 10px 14px;
@@ -66,6 +66,8 @@
             line-height: 24px;
             border-bottom: 2px solid #ffffff;
             margin-bottom: 8px;
+            width: 240px;
+            float: right;
         }
 
         .slide .property-price p {
@@ -263,16 +265,57 @@
         #read-more-text hr {
             margin: 0;
         }
+
+        .mt-100 {
+            margin-top: 100px
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
 
 @section('main')
-@php
-    $hasSold = (!empty($user->agent_addy) || !empty($user->agent_addy2)  || !empty($user->agent_addy3) || !empty($user->agent_addy4) || !empty($user->agent_addy5) || !empty($user->agent_addy6) || !empty($user->agent_addy7) || !empty($user->agent_addy8) || !empty($user->agent_addy9)) || (!empty($userImages->img1) || !empty($userImages->img2) || !empty($userImages->img3) || !empty($userImages->img4) || !empty($userImages->img5) || !empty($userImages->img6) || !empty($userImages->img7) || !empty($userImages->img8) || !empty($userImages->img9) );
-    $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
-    $hasSpeciality = !empty($user->education) || !empty($user->education2) || !empty($user->education3) || !empty($user->asp) || !empty($user->asp2) || !empty($user->asp3) || !empty($user->asp4) || !empty($user->asp5) || !empty($user->tsa) || !empty($user->tsa1) || !empty($user->tsa2) || !empty($user->tsa3) || !empty($user->tsa4) || !empty($user->tsa5) || !empty($user->tsa6) || !empty($user->tsa7) || !empty($user->tsa8) || !empty($user->tsa9) || !empty($user->tsa10);
-@endphp
+    @php
+        $hasSold =
+            !empty($user->agent_addy) ||
+            !empty($user->agent_addy2) ||
+            !empty($user->agent_addy3) ||
+            !empty($user->agent_addy4) ||
+            !empty($user->agent_addy5) ||
+            !empty($user->agent_addy6) ||
+            !empty($user->agent_addy7) ||
+            !empty($user->agent_addy8) ||
+            !empty($user->agent_addy9) ||
+            (!empty($userImages->img1) ||
+                !empty($userImages->img2) ||
+                !empty($userImages->img3) ||
+                !empty($userImages->img4) ||
+                !empty($userImages->img5) ||
+                !empty($userImages->img6) ||
+                !empty($userImages->img7) ||
+                !empty($userImages->img8) ||
+                !empty($userImages->img9));
+        $hasHelpfulVideos = !empty($user->video2) || !empty($user->video3) || !empty($user->video4);
+        $hasSpeciality =
+            !empty($user->education) ||
+            !empty($user->education2) ||
+            !empty($user->education3) ||
+            !empty($user->asp) ||
+            !empty($user->asp2) ||
+            !empty($user->asp3) ||
+            !empty($user->asp4) ||
+            !empty($user->asp5) ||
+            !empty($user->tsa) ||
+            !empty($user->tsa1) ||
+            !empty($user->tsa2) ||
+            !empty($user->tsa3) ||
+            !empty($user->tsa4) ||
+            !empty($user->tsa5) ||
+            !empty($user->tsa6) ||
+            !empty($user->tsa7) ||
+            !empty($user->tsa8) ||
+            !empty($user->tsa9) ||
+            !empty($user->tsa10);
+    @endphp
     <main class="innerpage innerpage-content">
         <div class="professional-tab-section">
             <div class="container">
@@ -285,13 +328,15 @@
                     <div class="col-md-5">
                         <div class="tabs-main">
                             <ul class="tabs">
-                                 @if($hasSold)
-                                     <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a></li>
-                                 @endif
-                                 @if($hasHelpfulVideos)
-                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
+                                @if ($hasSold)
+                                    <li><a class="tabs-list" data-target=".tab-content1" href="#">Sold Listings</a>
+                                    </li>
                                 @endif
-                                @if($hasSpeciality)
+                                @if ($hasHelpfulVideos)
+                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a>
+                                    </li>
+                                @endif
+                                @if ($hasSpeciality)
                                     <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
                                 @endif
                             </ul>
@@ -322,13 +367,13 @@
                         </div>
                     </div>
                 </div>
-                @if($hasSold)
-                   @include('components.agent-detail-page.sold-listing')
+                @if ($hasSold)
+                    @include('components.agent-detail-page.sold-listing')
                 @endif
-                @if($hasHelpfulVideos)
+                @if ($hasHelpfulVideos)
                     @include('components.agent-detail-page.helpfull-videos')
                 @endif
-                @if($hasSpeciality)
+                @if ($hasSpeciality)
                     @include('components.agent-detail-page.specialities')
                 @endif
             </div>
@@ -383,6 +428,157 @@
                 <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
             </div>
         </div>
+
+        <section class="light-blue-bg mt-100 rating-section">
+            <div class ="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <?php $count = 0; ?>
+                        @foreach ($user->ratings as $rate)
+                            <?php $count++; ?>
+                        @endforeach
+
+                        <div class="row">
+                            <div class="col-md-7 left-pane">
+                                <div class="rating-top">
+                                    @if ($user->averageRating != 0)
+                                        <p>Rating:</p>
+                                    @else
+                                        <p>(No ratings yet)</p>
+                                    @endif
+
+                                    @if ($user->averageRating == 5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 4.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 4)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 3.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 3)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 2.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 2)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 1.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 1)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @endif
+                                    <p><i><?php echo $count ?> votes</i></p>
+                                </div>
+                                <div class="votes-list">
+                                    <?php $cnt = 1; ?>
+                                    @foreach ($user->ratings as $rate)
+                                        <div class="d-flex votes">
+                                            <div class="number">{{ $cnt }}</div>
+                                            <div class="text">{{ $rate->comment }}</div>
+                                        </div>
+                                        <?php $cnt++; ?>
+                                    @endforeach
+                                </div>
+                            </div>
+                            @if (Auth::check())
+                                @if ($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
+                                    <div class="col-md-5">
+                                        <div class="white-box">
+                                            <p>Already Voted</p>
+                                            <p class="thank-you">Thank You!</p>
+                                        </div>
+                                    </div>
+                                @elseif($user->id == auth()->user()->id)
+                                    <div class="col-md-5">
+                                        <div class="white-box">
+                                            <p>You cannot vote for yourself.</p>
+                                            <p class="thank-you">Thank You!</p>
+                                        </div>
+                                    </div>
+                                @else
+                                <div class="col-md-5">
+                                    <div class="white-box">
+                                        <div class="rating-form">
+                                            <h3>Leave a review for {{ $user->first_name }}</h3>
+                                            <form action="{{ route('set-rating') }}" method="POST">
+                                            {{ csrf_field() }}
+                                            <input type="hidden" name="rateable_id" value="{{ $user->id }}" />
+                                            <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" />
+                                                <p>Your rating:</p>
+                                                <fieldset class="rating">
+                                                    <input type="radio" id="star5" name="rating" value="5"><label class="full" for="star5" title="Awesome - 5 stars"></label>
+                                                    <input type="radio" id="star4half" name="rating" value="4 and a half"><label class="half" for="star4half" title="Pretty good - 4.5 stars"></label>
+                                                    <input type="radio" id="star4" name="rating" value="4"><label class="full" for="star4" title="Pretty good - 4 stars"></label>
+                                                    <input type="radio" id="star3half" name="rating" value="3 and a half"><label class="half" for="star3half" title="Meh - 3.5 stars"></label>
+                                                    <input type="radio" id="star3" name="rating" value="3"><label class="full" for="star3" title="Meh - 3 stars"></label>
+                                                    <input type="radio" id="star2half" name="rating" value="2 and a half"><label class="half" for="star2half" title="Kinda bad - 2.5 stars"></label>
+                                                    <input type="radio" id="star2" name="rating" value="2"><label class="full" for="star2" title="Kinda bad - 2 stars"></label>
+                                                    <input type="radio" id="star1half" name="rating" value="1 and a half"><label class="half" for="star1half" title="Meh - 1.5 stars"></label>
+                                                    <input type="radio" id="star1" name="rating" value="1"><label class="full" for="star1" title="Sucks big time - 1 star"></label>
+                                                    <input type="radio" id="starhalf" name="rating" value="half"><label class="half" for="starhalf" title="Sucks big time - 0.5 stars"></label>
+                                                </fieldset>
+                                                <br>
+                                                <p class="comment">
+                                                    Comment (optional):
+                                                </p>
+                                                <textarea rows="8" name="comment"></textarea>
+                                                <input class="btn btn-primary" type="submit" value="Submit">
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @else
+                                <div class="col-md-5">
+                                    <div class="white-box">
+                                        <p>Not logged in.</p>
+                                        <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
@@ -409,37 +605,39 @@
                             </div>
                             <div class="col-md-9 col-sm-12">
                                 <h3 style="font-weight: 600; color: #2A4089; font-size: 24px">Contact
-                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }} for additional
-                                    information</h3>
+                                    {{ !empty($user->full_name) ? $user->full_name : $user->name }}</h3>
                             </div>
                         </div>
                     </div>
                     {!! Form::open(['id' => 'replyByEmailForm']) !!}
-                    <div class="form-group">
-                        <label for="name" class="control-label">@lang('app.name'):</label>
-                        <input type="text" class="form-control" id="name" name="name"
-                            data-validation="required">
-                    </div>
+                    <div class="d-flex rowfirst">
+                        <div class="form-group">
+                            <label for="name" class="control-label">@lang('app.name'):</label>
+                            <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name"
+                                data-validation="required">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="email" class="control-label">@lang('app.email'):</label>
-                        <input type="text" class="form-control" id="email" name="email">
-                    </div>
+                        <div class="form-group">
+                            <label for="email" class="control-label">@lang('app.email'):</label>
+                            <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                        <input type="text" class="form-control" id="phone_number" name="phone_number">
+                        <div class="form-group">
+                            <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
+                            <input type="text" placeholder="Enter phone number" class="form-control"
+                                id="phone_number" name="phone_number">
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
-                        <textarea class="form-control" id="message" name="message"></textarea>
+                        <textarea class="form-control" placeholder="Write message" id="message" name="message"></textarea>
                     </div>
 
                     <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
                             href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
-                            href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
+                            style="color: #2A4089; text-decoration: none;">Terms of Use</a> and <a
+                            href="{{ url('/page/privacy-policy') }}" style="color: #2A4089; text-decoration: none;">Privacy
                             Policy</a>. </p>
 
                     <div>

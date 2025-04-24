@@ -341,12 +341,20 @@ class PagesController extends Controller
         return view('inner-pages.ma-lead-and-fire-law');
     }
 
+    public function coLeadFire(){
+        return view('inner-pages.co-lead-and-fire-law');
+    }
+
     public function riScreeningTools(){
         return view('inner-pages.ri-screening-tools');
     }
 
     public function maScreeningTools(){
         return view('inner-pages.ma-screening-tools');
+    }
+
+    public function coScreeningTools(){
+        return view('inner-pages.co-screening-tools');
     }
 
     public function riEviction(){
@@ -377,12 +385,20 @@ class PagesController extends Controller
         return view('inner-pages.ma-links-to-local-laws');
     }
 
+    public function coLocalLaws(){
+        return view('inner-pages.co-links-to-local-laws');
+    }
+
     public function riUtilities(){
         return view('inner-pages.ri-utility-information');
     }
 
     public function maUtilities(){
         return view('inner-pages.ma-utility-information');
+    }
+
+    public function coUtilities(){
+        return view('inner-pages.co-utility-information');
     }
 
     public function riDocuments(){
