@@ -31,14 +31,99 @@
 <script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 
 <script>
+    let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const category = urlParams.get('category');
+    const minPrice = urlParams.get('min_price');
+    const maxPrice = urlParams.get('max_price');
+    const beds = urlParams.get('beds');
+    const attachedBath = urlParams.get('attached_bath');
+    const saleType = urlParams.get('sale_type');
+    const keyword = urlParams.get('keyword');
+    const minSqft = urlParams.get('min_sqft');
+    const maxSqft = urlParams.get('max_sqft');
+    const minLotSize = urlParams.get('min_lot_size');
+    const maxLotSize = urlParams.get('max_lot_size');
+    const minYearBuilt = urlParams.get('min_year_built');
+    const maxYearBuilt = urlParams.get('max_year_built');
+    const userType = urlParams.get('user_type[]'); 
+    const parking = urlParams.get('parking[]');
+    const laundry = urlParams.get('laundry[]');
+    const pets = urlParams.get('pets[]');
+    const utilities = urlParams.get('utilities[]');
+    const commType = urlParams.get('comm_type[]');
+    const type = urlParams.get('type[]'); 
+    if (selectedCategory == 'for_sale' || selectedCategory == 'residential_sale') {
+        $("#min_price").val(minPrice);
+        $("#max_price").val(maxPrice);
+        $('input[name="beds"][value="'+ beds +'"]').prop('checked', true);
+        $('input[name="attached_bath"][value="'+ attachedBath +'"]').prop('checked', true);
+        $('input[name="sale_type[]"][value="'+ saleType +'"]').prop('checked', true);
+        $('#keyword').val(keyword);
+        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
+        $("#min_sqft").val(minSqft);
+        $("#max_sqft").val(maxSqft);
+        $('#min_lot_size').val(minLotSize);
+        $('#max_lot_size').val(maxLotSize);
+        $('#min_year_built').val(minYearBuilt);
+        $('#max_year_built').val(maxYearBuilt);
+    }
+    if (selectedCategory == 'commercial_sale') {
+        $("#min_price").val(minPrice);
+        $("#max_price").val(maxPrice);
+        $('input[name="comm_type[]"][value="'+ commType +'"]').prop('checked', true);
+        $('#keyword').val(keyword);
+        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
+        $("#min_sqft").val(minSqft);
+        $("#max_sqft").val(maxSqft);
+        $('#min_lot_size').val(minLotSize);
+        $('#max_lot_size').val(maxLotSize);
+        $('#min_year_built').val(minYearBuilt);
+        $('#max_year_built').val(maxYearBuilt);
+    }
+    if (selectedCategory == 'residential_rental') {
+        $("#min_price").val(minPrice);
+        $("#max_price").val(maxPrice);
+        $('input[name="beds"][value="'+ beds +'"]').prop('checked', true);
+        $('input[name="attached_bath"][value="'+ attachedBath +'"]').prop('checked', true);
+        $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
+        $('#keyword').val(keyword);
+        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
+        $('input[name="parking[]"][value="'+ parking +'"]').prop('checked', true);
+        $('input[name="laundry[]"][value="'+ laundry +'"]').prop('checked', true);
+        $('input[name="pets[]"][value="'+ pets +'"]').prop('checked', true);
+        $('input[name="utilities[]"][value="'+ utilities +'"]').prop('checked', true);
+    }
+    if (selectedCategory == 'commercial_rental') {
+        $("#min_price").val(minPrice);
+        $("#max_price").val(maxPrice);
+        $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
+        $('#keyword').val(keyword);
+        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
+        $("#min_sqft").val(minSqft);
+        $("#max_sqft").val(maxSqft);
+        $('#min_lot_size').val(minLotSize);
+        $('#max_lot_size').val(maxLotSize);
+        $('#min_year_built').val(minYearBuilt);
+        $('#max_year_built').val(maxYearBuilt);
+    }
+    if (selectedCategory == 'land_sale') {
+        $("#min_price").val(minPrice);
+        $("#max_price").val(maxPrice);
+    }
+    // $('.priceFilter, .bedsNBathFilter, .propertyTypeFilter, .moreFilters').submit();
+    // $('.priceFilter').submit();
     // Load ads data
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
     const markers = [];
     const imageUrl = "{{ url('public/uploads/images') }}";
     // var ads = {};
+    
 </script>
 <script src="{{ asset('assets/js/search-listing.js?version=1.0.2') }}"></script>
 <script>
+    
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);
         var slug = selector.data('slug');
@@ -256,6 +341,5 @@
     document.getElementById('reset-price').addEventListener('click', function(e) {
         $('#min_price, #max_price').val('');
     });
-
 </script>
 @endsection

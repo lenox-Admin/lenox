@@ -68,7 +68,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{route('new-dashboard.property.saved-searches')}}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-bookmark.svg') }}"
             alt="Icon Saved Searches" /></span>
         Saved
