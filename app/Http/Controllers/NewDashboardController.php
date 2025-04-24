@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use Yajra\Datatables\Datatables;
-
+use App\SaveSearch;
 
 class NewDashboardController extends Controller
 {
@@ -239,5 +239,31 @@ class NewDashboardController extends Controller
             return response()->json(['success' => true]);
         }
         return response()->json(['success' => false]);
+    }
+
+    /**
+     * savedSearches
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function savedSearches(Request $request) {
+        $user = Auth::user();
+        $saveSearch = SaveSearch::where('user_id', $user->id)
+            ->orderBy ('id', 'desc')
+            ->paginate (20);
+		return view('dashboard.saved-searches', ['saveSearch' => $saveSearch]);
+    }
+
+    public function removeSaveSearch($id) {
+        $user = Auth::user();
+        SaveSearch::where('id', $id)->delete();
+        return redirect()->back()->with('success', "saved search removed successfully.");
+    }
+
+    public function editSaveSearch(Request $request) {
+        $user = Auth::user();
+        SaveSearch::where('id', $request->id)->update(['alert' => $request->alert_frequency, 'name' => $request->name]);
+        return redirect()->back()->with('success', "saved search updated successfully.");
     }
 }

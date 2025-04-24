@@ -381,4 +381,8 @@ class User extends Authenticatable
     public function getFullNameAttribute() {
         return $this->first_name . (($this->last_name) ? " $this->last_name" : null);
     }
+
+    public function savedSearches() {
+        return $this->hasMany(SavedSearch::class);
+    }
 }

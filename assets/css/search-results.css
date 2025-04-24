@@ -2367,6 +2367,48 @@ h3.property-price {
     padding: 12px 18px;
 }
 
+/* .blue-button {
+    background-color: #120044;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.custom-dropdown-menu.modal-style {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    max-width: 400px;
+    position: absolute;
+    top: 60px;
+    z-index: 1000;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.search-criteria-summary {
+    margin: 10px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+input.form-control, select.form-control {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+} */
+
+
 @media only screen and (max-width: 1366px) {
     .modal {
         z-index: 99999;
@@ -2426,3 +2468,22 @@ h3.property-price {
         font-size: 16px;
     }
 }
+
+  #saveSearchToggle {
+    background-color: #0b0033;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid #00e0ff;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  #saveSearchToggle:hover {
+    background-color: #1a045e;
+  }

@@ -477,7 +477,37 @@
                         </div>
                     </div>
             </div>
+            <div class="custom-dropdown saveSearchContainer">
+                    <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search<span
+                            class="custom-caret"></span></div>
+                    <div class="custom-dropdown-menu more-filter">
+                    <!-- <form action="" class="saveSearchForm"> -->
+                        <div class="form-group">
+                            <label for="searchkeyword">Name your search below</label>
+                            <input type="text" class="form-control" id="searchkeyword" name="searchkeyword"
+                                placeholder="e.g.,Providence, RI">
+                        </div>
+                        <div class="dropdown-title search-criteria-summary"></div>
+                        
+                        <input type="hidden" class="form-control" id="search-query-param" name="search-query-param">
+                        <div class="row" id="lotSizeFilter">
+                        <div class="col-md-12"><label>How often do you want alerts?</label></div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <select class="form-control" name="alert_notification" id="alert_notification">
+                                        <option value="rightAway">Right Away</option>
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                                <button type="button" class="blue-button" id="saveSearchSubmit">Submit</button>
+                        </div>
+                                <!-- </form>/ -->
+                    </div>
+                
         </div>
-    <a href="#" class="blue-button">Save search</a>
-    </div>
+        </div>
 </section>

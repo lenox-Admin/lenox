@@ -230,6 +230,7 @@ Route::post('report-post', ['as' => 'report_ads_pos', 'uses'=>'AdsController@rep
 Route::post('reply-by-email', ['as' => 'reply_by_email_post', 'uses'=>'UserController@replyByEmailPost']);
 Route::post('recommend', ['as' => 'recommend_post', 'uses'=>'UserController@recommendPost']);
 Route::post('share-by-email', ['as' => 'share_by_email_post', 'uses'=>'UserController@shareByEmailPost']);
+Route::post('save-search-ad', ['as' => 'save_search_ad', 'uses'=>'UserController@saveSearchAd']);
 
 // Password reset routes...
 Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
@@ -281,6 +282,9 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
             Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('deleteMedia');
             Route::POST('/uploadMedia/{ad}', 'PropertyController@uploadMedia')->name('uploadMedia');
             Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('updateMediaOrder');
+            Route::get('/saved-searches', ['as'=>'saved-searches', 'uses' => 'NewDashboardController@savedSearches']);
+            Route::get('/saved-searches/delete/{id}', ['as' => 'saved-searches.remove', 'uses' => 'NewDashboardController@removeSaveSearch']);
+            Route::POST('/saved-searches/edit/{id}', ['as' => 'saved-searches.edit', 'uses' => 'NewDashboardController@editSaveSearch']);
         });
         Route::group(['prefix'=>'favorite','as' => 'favorite.'], function() {
             Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);

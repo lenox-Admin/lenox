@@ -32,8 +32,9 @@ function initBxSlider() {
         preloadImages: 'all'
     });
 }
-
+const filters = {};
 async function applyAndSubmitFilter(page = false) {
+    // alert('---1---');
     let form = $('#submitFilter');
     if (!form.length) {
         console.error("Form not found");
@@ -46,7 +47,48 @@ async function applyAndSubmitFilter(page = false) {
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+    console.log('formData---', formData);
+    let params = new URLSearchParams(formData);
+    let summaryParts = [];
 
+    for (let [key, value] of params.entries()) {
+        if (value.trim() !== '') {
+            // Optional: you can map certain keys to friendly labels or formatting
+            let formattedValue = '';
+    
+            switch (key) {
+                case 'min_price':
+                case 'max_price':
+                    // Just collect, we'll combine them later
+                    formattedValue = value;
+                    break;
+                case 'beds':
+                    formattedValue = `${value}+ Beds`;
+                    break;
+                case 'baths':
+                    formattedValue = `${value}+ Baths`;
+                    break;
+                case 'searchTerms':
+                    formattedValue = value;
+                    break;
+                default:
+                    formattedValue = value;
+            }
+    
+            summaryParts.push(formattedValue);
+        }
+    }
+    
+    let minPrice = params.get('min_price');
+    let maxPrice = params.get('max_price');
+    if (minPrice && maxPrice) {
+        summaryParts.unshift(`$${parseInt(minPrice).toLocaleString()}–$${parseInt(maxPrice).toLocaleString()}`);
+        summaryParts = summaryParts.filter(part => part !== minPrice && part !== maxPrice);
+    }
+    
+    let summaryText = summaryParts.join(' | ');
+    $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
+    
     try {
         let response = await $.ajax({
             url: form.attr('action'),
@@ -73,19 +115,183 @@ async function applyAndSubmitFilter(page = false) {
     }
 }
 
-$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter", async function (e) {
+$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e) {
     e.preventDefault();
-
+    const formClass = this.className; // All classes on the form
+    console.log("Form submitted with class:", formClass);
+    prepareSearchQueryParams(formClass);
     await cloneInputToSubmitFilterForm($(this));
     applyAndSubmitFilter();
+    
 });
+
+ function prepareSearchQueryParams(formClass) {
+    console.log("Preparing search query params for class:", formClass);
+    if (formClass.includes("priceFilter")) {
+        filters.min_price = $('#min_price').val();
+        filters.max_price = $('#max_price').val();
+    }
+    if (formClass.includes("bedsNBathFilter")) {
+        filters.beds = $('input[name="beds"]:checked').val();
+        filters.attached_bath = $('input[name="attached_bath"]:checked').val();
+    }
+    if (formClass.includes("propertyTypeFilter")) {
+        filters.property_types = [];
+        $('.propertyTypeFilter:visible input[type="checkbox"]:checked').each(function() {
+            filters.property_types.push($(this).val());
+        }); 
+    }
+    if (formClass.includes("moreFilters")) {
+        filters.keyword = $('#keyword').val();
+        // Listing type
+        filters.user_type = [];
+        $('input[name="user_type[]"]:checked').each(function() {
+            filters.user_type.push($(this).val());
+        });
+        // Parking
+        filters.parking = [];
+        $('input[name="parking[]"]:checked').each(function() {
+            filters.parking.push($(this).val());
+        });
+        // Laundry
+        filters.laundry = [];
+        $('input[name="laundry[]"]:checked').each(function() {
+            filters.laundry.push($(this).val());
+        });
+        // Pets
+        filters.pets = [];
+        $('input[name="pets[]"]:checked').each(function() {
+            filters.pets.push($(this).val());
+        });
+        // Utilities
+        filters.utilities = [];
+        $('input[name="utilities[]"]:checked').each(function() {
+            filters.utilities.push($(this).val());
+        });
+        // Sq Ft
+        filters.min_sqft = $('#min_sqft').val();
+        filters.max_sqft = $('#max_sqft').val();
+
+        // Lot size
+        filters.min_lot_size = $('#min_lot_size').val();
+        filters.max_lot_size = $('#max_lot_size').val();
+
+        // Year built
+        filters.min_year_built = $('#min_year_built').val();
+        filters.max_year_built = $('#max_year_built').val();
+    }
+    console.log("Filters prepared:", filters);
+    updateURLFromFilters(filters);
+ }
+
+ function updateURLFromFilters() {
+    const params = new URLSearchParams();
+
+    Object.keys(filters).forEach(key => {
+        const value = filters[key];
+        if (Array.isArray(value)) {
+            value.forEach(val => {
+                if (val !== '') params.append(key, val);
+            });
+        } else if (value !== '') {
+            params.set(key, value);
+        }
+    });
+
+    const queryParam = params.toString(); 
+    $('#search-query-param').val(queryParam);
+}
+
+async function submitSaveSearchold(page = false) {
+    // alert("submit save search call");
+    let form = $('#saveSearch');
+    if (!form.length) {
+        console.error("Form not found");
+        return;
+    }
+    if(page) {
+        $('#page').val(page);
+    }
+    // Serialize only enabled inputs
+    let formData = $('.search-criteria-summary').val();
+    console.log('formData--',formData);
+    try {
+        let response = await $.ajax({
+            url: form.attr('action'),
+            type: "POST",
+            data: formData,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        if (response.success) {
+            if (response.redirectTo) {
+                window.location.href = response.redirectTo;
+            }
+            $('#searchResults').html(response.html);
+            $('.custom-dropdown').removeClass('open');
+            initMap();
+            initBxSlider();
+            initListingSlider();
+            $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
+        }
+    } catch (error) {
+        console.error("AJAX request failed:", error);
+    }
+}
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("saveSearchSubmit");
+    if (button) {
+        button.addEventListener("click", submitSaveSearch);
+    }
+    });
+
+
+function submitSaveSearch() {
+        // alert('submitSaveSearch');
+        const keyword = document.getElementById('searchkeyword').value;
+        const alertNotification = document.getElementById('alert_notification').value;
+        const formData = $('.search-criteria-summary').text();
+        const queryParam = $('#search-query-param').val();
+        // Optional: Basic validation
+        if (!keyword.trim()) {
+            alert("Please enter a search name.");
+            return;
+        }
+        // Prepare data
+    const payload = {
+        name: keyword,
+        alert: alertNotification,
+        data: formData,
+        queryParam: queryParam
+    };
+
+    $.ajax({
+        url: '/save-search-ad',
+        method: 'POST',
+        data: payload,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Assuming Laravel CSRF token is used
+        },
+        success: function(response) {
+            toastr.success("Search saved successfully!");
+        },
+        error: function(xhr, status, error) {
+            toastr.error("Something went wrong. Please try again.");
+            console.error(xhr.responseText);
+        }
+    });
+}
 
 $(document).on("change", "#sortByDropdown", async function (e) {
     $('#sortBy').val($(this).val());
+    // alert('---3---');
     applyAndSubmitFilter();
 });
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
+    // alert('---4---');
     let $targetForm = $("#submitFilter");
     $('#page').val(1);
 
@@ -138,6 +344,7 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
 
 // Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
+    // alert('---5---');
     e.preventDefault();
     let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
     $('#page').val(page);
@@ -268,6 +475,7 @@ function removeHighlight(id) {
 // }
 
 function toggleDropdown(clickedElement) {
+    // alert('---toggle---');
     let dropdown = clickedElement.closest(".custom-dropdown");
     let isOpen = dropdown.classList.contains("open");
 
@@ -396,3 +604,5 @@ function addCommaInNum() {
         }
     });
 }
+
+
