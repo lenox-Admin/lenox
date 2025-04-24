@@ -76,8 +76,11 @@
         }
         $details += [
                 'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
-                'comm_units' => !empty($ad->comm_units) ? "$ad->comm_units Commercial Units" : "-",
-                'res_units' => !empty($ad->res_units) ? "$ad->res_units Residential Units" : "-",
+                'comm_units' => !empty($ad->comm_units)  ? $ad->comm_units . ' Commercial Unit' .
+                    ($ad->comm_units > 1 ? 's' : '')
+                    : '-',
+                'res_units' => !empty($ad->res_units) ? $ad->res_units . ' Residential Unit' .
+                ($ad->res_units > 1 ? 's' : '') : '-',
                 'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : "-"),
                 'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning" : "-",
                 'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
