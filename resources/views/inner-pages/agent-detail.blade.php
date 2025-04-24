@@ -428,199 +428,152 @@
                 <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
             </div>
         </div>
+
         <section class="light-blue-bg mt-100 rating-section">
             <div class ="container">
                 <div class="row">
                     <div class="col-md-12">
                         <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
+                        <?php $count = 0; ?>
+                        @foreach ($user->ratings as $rate)
+                            <?php $count++; ?>
+                        @endforeach
+
                         <div class="row">
                             <div class="col-md-7 left-pane">
                                 <div class="rating-top">
-                                    <p>Ratings</p>
-                                    <div class="rating-star" style="color:#0DB3C5;">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </div>
-                                    <p><i>2 votes</i></p>
+                                    @if ($user->averageRating != 0)
+                                        <p>Rating:</p>
+                                    @else
+                                        <p>(No ratings yet)</p>
+                                    @endif
+
+                                    @if ($user->averageRating == 5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 4.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 4)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 3.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 3)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 2.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 2)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 1.5)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                        </div>
+                                    @elseif($user->averageRating == 1)
+                                        <div class="rating-star" style="color:#000099;">
+                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                        </div>
+                                    @endif
+                                    <p><i><?php echo $count ?> votes</i></p>
                                 </div>
                                 <div class="votes-list">
-                                    <div class="d-flex votes">
-                                        <div class="number">1</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
-                                    </div>
-                                    <div class="d-flex votes">
-                                        <div class="number">2</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
-                                    </div>
+                                    <?php $cnt = 1; ?>
+                                    @foreach ($user->ratings as $rate)
+                                        <div class="d-flex votes">
+                                            <div class="number">{{ $cnt }}</div>
+                                            <div class="text">{{ $rate->comment }}</div>
+                                        </div>
+                                        <?php $cnt++; ?>
+                                    @endforeach
                                 </div>
                             </div>
-                            <div class="col-md-5">
-                                <div class="white-box">
-                                    <p>Not logged in.</p>
-                                    <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="light-blue-bg mt-100 rating-section">
-            <div class ="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
-                        <div class="row">
-                            <div class="col-md-7 left-pane">
-                                <div class="rating-top">
-                                    <p>Ratings</p>
-                                    <div class="rating-star">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
+                            @if (Auth::check())
+                                @if ($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
+                                    <div class="col-md-5">
+                                        <div class="white-box">
+                                            <p>Already Voted</p>
+                                            <p class="thank-you">Thank You!</p>
+                                        </div>
                                     </div>
-                                    <p><i>0 votes</i></p>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="white-box">
-                                    <p>Not logged in.</p>
-                                    <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="light-blue-bg mt-100 rating-section">
-            <div class ="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
-                        <div class="row">
-                            <div class="col-md-7 left-pane">
-                                <div class="rating-top">
-                                    <p>Ratings</p>
-                                    <div class="rating-star" style="color:#0DB3C5;">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
+                                @elseif($user->id == auth()->user()->id)
+                                    <div class="col-md-5">
+                                        <div class="white-box">
+                                            <p>You cannot vote for yourself.</p>
+                                            <p class="thank-you">Thank You!</p>
+                                        </div>
                                     </div>
-                                    <p><i>2 votes</i></p>
-                                </div>
-                                <div class="votes-list">
-                                    <div class="d-flex votes">
-                                        <div class="number">1</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
-                                    </div>
-                                    <div class="d-flex votes">
-                                        <div class="number">2</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
+                                @else
+                                <div class="col-md-5">
+                                    <div class="white-box">
+                                        <div class="rating-form">
+                                            <h3>Leave a review for {{ $user->first_name }}</h3>
+                                            <form action="{{ route('set-rating') }}" method="POST">
+                                            {{ csrf_field() }}
+                                            <input type="hidden" name="rateable_id" value="{{ $user->id }}" />
+                                            <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" />
+                                                <p>Your rating:</p>
+                                                <fieldset class="rating">
+                                                    <input type="radio" id="star5" name="rating" value="5"><label class="full" for="star5" title="Awesome - 5 stars"></label>
+                                                    <input type="radio" id="star4half" name="rating" value="4 and a half"><label class="half" for="star4half" title="Pretty good - 4.5 stars"></label>
+                                                    <input type="radio" id="star4" name="rating" value="4"><label class="full" for="star4" title="Pretty good - 4 stars"></label>
+                                                    <input type="radio" id="star3half" name="rating" value="3 and a half"><label class="half" for="star3half" title="Meh - 3.5 stars"></label>
+                                                    <input type="radio" id="star3" name="rating" value="3"><label class="full" for="star3" title="Meh - 3 stars"></label>
+                                                    <input type="radio" id="star2half" name="rating" value="2 and a half"><label class="half" for="star2half" title="Kinda bad - 2.5 stars"></label>
+                                                    <input type="radio" id="star2" name="rating" value="2"><label class="full" for="star2" title="Kinda bad - 2 stars"></label>
+                                                    <input type="radio" id="star1half" name="rating" value="1 and a half"><label class="half" for="star1half" title="Meh - 1.5 stars"></label>
+                                                    <input type="radio" id="star1" name="rating" value="1"><label class="full" for="star1" title="Sucks big time - 1 star"></label>
+                                                    <input type="radio" id="starhalf" name="rating" value="half"><label class="half" for="starhalf" title="Sucks big time - 0.5 stars"></label>
+                                                </fieldset>
+                                                <br>
+                                                <p class="comment">
+                                                    Comment (optional):
+                                                </p>
+                                                <textarea rows="8" name="comment"></textarea>
+                                                <input class="btn btn-primary" type="submit" value="Submit">
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="white-box">
-                                    <div class="rating-form">
-                                        <h3>Leave a review for {{ $user->first_name }}</h3>
-                                        <form action="{{ route('set-rating') }}" method="POST">
-                                            <p>Your rating:</p>
-                                            <fieldset class="rating">
-                                                <input type="radio" id="star5" name="rating"
-                                                    value="5" /><label class = "full" for="star5"
-                                                    title="Awesome - 5 stars"></label>
-                                                <input type="radio" id="star4half" name="rating"
-                                                    value="4 and a half" /><label class="half" for="star4half"
-                                                    title="Pretty good - 4.5 stars"></label>
-                                                <input type="radio" id="star4" name="rating"
-                                                    value="4" /><label class = "full" for="star4"
-                                                    title="Pretty good - 4 stars"></label>
-                                                <input type="radio" id="star3half" name="rating"
-                                                    value="3 and a half" /><label class="half" for="star3half"
-                                                    title="Meh - 3.5 stars"></label>
-                                                <input type="radio" id="star3" name="rating"
-                                                    value="3" /><label class = "full" for="star3"
-                                                    title="Meh - 3 stars"></label>
-                                                <input type="radio" id="star2half" name="rating"
-                                                    value="2 and a half" /><label class="half" for="star2half"
-                                                    title="Kinda bad - 2.5 stars"></label>
-                                                <input type="radio" id="star2" name="rating"
-                                                    value="2" /><label class = "full" for="star2"
-                                                    title="Kinda bad - 2 stars"></label>
-                                                <input type="radio" id="star1half" name="rating"
-                                                    value="1 and a half" /><label class="half" for="star1half"
-                                                    title="Meh - 1.5 stars"></label>
-                                                <input type="radio" id="star1" name="rating"
-                                                    value="1" /><label class = "full" for="star1"
-                                                    title="Sucks big time - 1 star"></label>
-                                                <input type="radio" id="starhalf" name="rating"
-                                                    value="half" /><label class="half" for="starhalf"
-                                                    title="Sucks big time - 0.5 stars"></label>
-                                            </fieldset>
-                                            <br>
-                                            <p class="comment">
-                                                Comment (optional):
-                                            </p>
-                                            <textarea rows="8" name="comment"></textarea>
-                                            <input class="btn btn-primary" type="submit" value="Submit" />
-                                        </form>
+                            @endif
+                            @else
+                                <div class="col-md-5">
+                                    <div class="white-box">
+                                        <p>Not logged in.</p>
+                                        <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="light-blue-bg mt-100 rating-section">
-            <div class ="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
-                        <div class="row">
-                            <div class="col-md-7 left-pane">
-                                <div class="rating-top">
-                                    <p>Ratings</p>
-                                    <div class="rating-star" style="color:#0DB3C5;">
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                        <i class="fa fa-star" aria-hidden="true"></i>
-                                    </div>
-                                    <p><i>2 votes</i></p>
-                                </div>
-                                <div class="votes-list">
-                                    <div class="d-flex votes">
-                                        <div class="number">1</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
-                                    </div>
-                                    <div class="d-flex votes">
-                                        <div class="number">2</div>
-                                        <div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                                            pharetra risus ut sollicitudin interdum.</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="white-box">
-                                    <p>Already Voted</p>
-                                    <p class="thank-you">Thank You!</p>
-                                </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -663,12 +616,12 @@
                             <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name"
                                 data-validation="required">
                         </div>
-    
+
                         <div class="form-group">
                             <label for="email" class="control-label">@lang('app.email'):</label>
                             <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
                         </div>
-    
+
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
                             <input type="text" placeholder="Enter phone number" class="form-control"
