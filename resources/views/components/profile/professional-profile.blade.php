@@ -652,7 +652,7 @@
                         @foreach($chunk as $key => $media)
                         <div class="col-md-2 position-relative">
                             <img src="{{ asset('files/' . $media->media_name) }}"
-                                class="img-fluid rounded gallery-img" alt="Work photo 23">
+                                class="img-fluid rounded gallery-img" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">
                                 <i class="fas fa-trash-alt"></i>
