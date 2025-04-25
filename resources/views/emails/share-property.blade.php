@@ -67,46 +67,59 @@
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
                                                     {{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}
                                                 </td>
-                                                <td
-                                                
-                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
 
-                                                    @php
+                                                @php
                                                         $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
                                                     @endphp
 
+
                                                     @if ($baths)
+                                                <td
+                                                
+                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
                                                        
                                                         <span>{{ $baths }}</span> bath
-                                                       
-                                                    @endif
                                                    
                                                 </td>
-                                                <td style="font-size: 16px; font-weight:600; color: #2A4089;">
-                                                    
+                                                @endif
 
-                                                 @if ($ad->square_unit_space)
+
+                                                @if ($ad->square_unit_space)
+                                                <td style="font-size: 16px; font-weight:600; color: #2A4089;">
+                                                
 
                                                  <span>{{ number_format($ad->square_unit_space) }}</span>
 
-                                                 @endif
-
                                                 </td>
+
+                                                @endif
+
+
                                             </tr>
                                             <tr>
                                                 <td
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
                                                     bed
                                                 </td>
+
+
+                                                @if ($baths)
+
                                                 <td
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
                                                     @php
                                                         $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
                                                     @endphp
                                                 </td>
+
+                                                @endif
+
+                                                @if ($ad->square_unit_space)
+
                                                 <td style="font-size: 16px; font-weight:600; color: #9A9A9A;">
                                                     sq. ft.
                                                 </td>
+                                                @endif
                                             </tr>
                                         </table>
                                     </td>
