@@ -45,9 +45,9 @@
                 <div class="row">
                     <div class="col-md-6">
                     @if (!empty($ad->user->agent_logo))
-                        <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo" style="width: 75px; float: left; border: 1px solid black;">
+                        <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo" style="width: 75px; float: left; border: 1px solid black; border-radius: 50%;">
                     @else
-                        <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo" style="width: 75px; float: left; border: 1px solid black;">
+                        <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo" style="width: 75px; float: left; border: 1px solid black; border-radius: 50%;">
                     @endif
                     </div>
                     <div class="col-md-6">
