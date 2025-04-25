@@ -424,4 +424,12 @@ class PagesController extends Controller
     public function realestateagentprofileSetup(){
         return view('inner-pages.realestateagent-profile-setup');
     }
+
+    public function ownerAd(User $user){
+        $data = [
+            'user' => $user,
+            'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        ];
+        return view('inner-pages.owner-detail', $data);
+    }
 }
