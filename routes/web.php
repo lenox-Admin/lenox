@@ -237,8 +237,10 @@ Route::post('share-by-email', ['as' => 'share_by_email_post', 'uses'=>'UserContr
 Route::post('save-search-ad', ['as' => 'save_search_ad', 'uses'=>'UserController@saveSearchAd']);
 
 // Password reset routes...
-Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
-Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
+// Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
+Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@sendResetLinkEmail']);
+// Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
+Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
 Route::post('password/reset', ['as'=>'password_reset_post', 'uses'=>'Auth\ForgotPasswordController@postReset']);
 
 Route::post('get-sub-category-by-category', ['as'=>'get_sub_category_by_category', 'uses' => 'AdsController@getSubCategoryByCategory']);
