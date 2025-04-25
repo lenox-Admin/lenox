@@ -86,6 +86,7 @@ Route::post('upload', 'UploadController@upload');
 Route::get('agent/{user}', ['as'=>'agent_ad', 'uses' => 'PagesController@agentAd']);
 Route::get('professional/{slug}', ['as'=>'prof_ad', 'uses' => 'UserController@profAd']);
 Route::get('professional_backup/{slug}', ['as'=>'prof_ad_backup', 'uses' => 'UserController@profAdBkp']);
+Route::get('owner/{user}', ['as'=>'owner_ad', 'uses' => 'PagesController@ownerAd']);
 
 Route::get('pmc', ['as' => 'pmc', 'uses'=>'HomeController@pmc']);
 

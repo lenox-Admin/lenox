@@ -77,7 +77,11 @@
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
 
                         <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
+                        @if(@$ad->user->is_landlord())
+                        <br><a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">Website</a>
+                        @else
                         <br><a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Website</a>
+                        @endif
                     </div>
                 </div>
             </div>
