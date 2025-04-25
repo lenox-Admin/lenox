@@ -65,14 +65,32 @@
                                             <tr>
                                                 <td
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
-                                                    6
+                                                    {{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}
                                                 </td>
                                                 <td
+                                                
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
-                                                    4
+
+                                                    @php
+                                                        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                    @endphp
+
+                                                    @if ($baths)
+                                                       
+                                                        <span>{{ $baths }}</span> bath
+                                                       
+                                                    @endif
+                                                   
                                                 </td>
                                                 <td style="font-size: 16px; font-weight:600; color: #2A4089;">
-                                                    2500
+                                                    
+
+                                                 @if ($ad->square_unit_space)
+
+                                                 <span>{{ number_format($ad->square_unit_space) }}</span>
+
+                                                 @endif
+
                                                 </td>
                                             </tr>
                                             <tr>
