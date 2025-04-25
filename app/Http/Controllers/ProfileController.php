@@ -12,6 +12,7 @@ use App\Media;
 use App\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 class ProfileController extends Controller
 {
@@ -348,6 +349,13 @@ class ProfileController extends Controller
                         'media_name' => $fileName,
                         'type' => 'image',
                     ]);
+                }
+            }
+
+            foreach ($request->all() as $key => $value) {
+                if (Str::startsWith($key, 'media_title_')) {
+                    $id = str_replace('media_title_', '', $key);
+                    Media::where('id', $id)->update(['media_title' => $value]);
                 }
             }
 
