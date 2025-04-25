@@ -124,11 +124,20 @@
     <script src="{{ asset('assets/js/share-property.js?version=1.0.0') }}"></script>
     <script>
         function initMap() {
-            var map = new google.maps.Map(document.getElementById('detailPageMap'), {
+            const map = new google.maps.Map(document.getElementById('detailPageMap'), {
+                center: { lat: 41.8333491, lng: -71.4409135 },
                 zoom: 18
             });
-            var geocoder = new google.maps.Geocoder();
-            geocodeAddress(geocoder, map);
+
+            const geocoder = new google.maps.Geocoder();
+            let ads = $('#adsJsonForMap').val();
+            if (ads) {
+                ads = JSON.parse(ads); // Convert JSON string to an array
+                ads.forEach(ad => {
+                    const address = `${ad.street_num} ${ad.street_name} ${ad.city?.city_name}, ${ad.state?.state_name}`;
+                    geocodeAddress(geocoder, map, ad, address);
+                });
+            }
         }
 
         function geocodeAddress(geocoder, resultsMap) {
