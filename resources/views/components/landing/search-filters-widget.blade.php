@@ -477,11 +477,11 @@
                         </div>
                     </div>
             </div>
+            @if (auth()->user())
             <div class="custom-dropdown saveSearchContainer">
                     <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search<span
                             class="custom-caret"></span></div>
                     <div class="custom-dropdown-menu more-filter">
-                    <!-- <form action="" class="saveSearchForm"> -->
                         <div class="form-group">
                             <label for="searchkeyword">Name your search below</label>
                             <input type="text" class="form-control" id="searchkeyword" name="searchkeyword"
@@ -505,9 +505,9 @@
                         <div class="text-right">
                                 <button type="button" class="blue-button" id="saveSearchSubmit">Submit</button>
                         </div>
-                                <!-- </form>/ -->
                     </div>
                 
         </div>
+        @endif
         </div>
 </section>
