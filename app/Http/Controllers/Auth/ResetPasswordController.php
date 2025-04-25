@@ -29,4 +29,9 @@ class ResetPasswordController extends Controller
     {
         $this->middleware('guest');
     }
+
+    protected function redirectTo()
+    {
+        return '/login';
+    }
 }
