@@ -1,3 +1,9 @@
+<style>
+.rating-section .rating-top .fa {
+    font-size: 38px;
+    color: #0DB3C5;
+}
+</style>
 <section class="light-blue-bg mt-100 rating-section">
     <div class="container">
         <div class="row">
@@ -12,25 +18,25 @@
                     <div class="col-md-7 left-pane">
                         <div class="rating-top">
                             @if ($user->averageRating != 0)
-                            <p>Rating:</p>
+                                <p>Rating:</p>
                             @else
-                            <p>(No ratings yet)</p>
+                                <p>(No ratings yet)</p>
                             @endif
 
                             @php
-                            $rating = $user->averageRating ?? 0;
-                            $fullStars = floor($rating);
-                            $halfStar = ($rating - $fullStars) >= 0.5;
+                                $rating = $user->averageRating ?? 0;
+                                $fullStars = floor($rating);
+                                $halfStar = ($rating - $fullStars) >= 0.5;
                             @endphp
 
-                            <div class="rating-star" style="color:#000099;">
+                            <div class="rating-star">
                                 @for ($i = 0; $i < $fullStars; $i++)
                                     <i class="fa fa-star" aria-hidden="true"></i>
-                                    @endfor
+                                @endfor
 
-                                    @if ($halfStar)
+                                @if ($halfStar)
                                     <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                    @endif
+                                @endif
                             </div>
 
                             <p><i><?php echo $count ?> votes</i></p>
