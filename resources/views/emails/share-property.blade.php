@@ -78,7 +78,7 @@
                                                 
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
                                                        
-                                                        <span>{{ $baths }}</span> bath
+                                                        <span>{{ $baths }}</span>
                                                    
                                                 </td>
                                                 @endif
@@ -107,9 +107,7 @@
 
                                                 <td
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
-                                                    @php
-                                                        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
-                                                    @endphp
+                                                    bath
                                                 </td>
 
                                                 @endif
