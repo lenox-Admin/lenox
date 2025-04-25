@@ -205,7 +205,14 @@
                                                     </h4>
                                                     <p
                                                         style="margin: 0; padding: 0; color: #2A4089; font-size: 13px; font-weight: 600; line-height: 20px;">
-                                                        Lenox Realty Group</p>
+                                                        
+                                                        @if (@$ad->user->is_landlord())
+                                                            {{ $ad->rent_or_sale_by_text }}
+                                                        @else
+                                                            {{ ucwords(@$ad->user->company) }}
+                                                        @endif
+                                                    
+                                                    </p>
                                                 </td>
                                             </tr>
                                         </table>
