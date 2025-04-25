@@ -180,7 +180,16 @@
                                     <td style="text-align: left; width: 30%;">
                                         <h3
                                             style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089; margin-bottom: 20px;">
-                                            Listing Agent</h3>
+                                            
+                                            
+                                            @php
+                                                $userType = (@$ad->user->is_landlord()) ? 'Listing Owner' : 'Listing Agent';
+                                                $listingTypeText = (@$ad->user->is_landlord()) ? $ad->rent_or_sale_by_text : 'Listing Agent';
+                                            @endphp
+
+                                            {{ $userType }}
+                                        
+                                        </h3>
                                     </td>
                                     <td style="text-align: center; width: 40%;">
                                     </td>
@@ -206,6 +215,7 @@
                                                     <p
                                                         style="margin: 0; padding: 0; color: #2A4089; font-size: 13px; font-weight: 600; line-height: 20px;">
                                                         
+                                
                                                         @if (@$ad->user->is_landlord())
                                                             {{ $ad->rent_or_sale_by_text }}
                                                         @else
