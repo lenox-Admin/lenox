@@ -125,6 +125,10 @@ $(document).ready(function() {
             });
         }
 
+        $('input[name^="title_"]').each(function () {
+            formData.append($(this).attr('name'), $(this).val());
+        });
+
         // Wait for all cropping to complete, then make the AJAX call
         Promise.all(cropPromises).then(function() {
             $.ajax({
@@ -160,7 +164,7 @@ $(document).ready(function() {
     $('#addMoreProperty').on('click', function (e) {
         e.preventDefault();
         propertyIndex++;
-                
+
         if (propertyIndex > 9) {
             toastr.error("You cannot add more than 9 properties.");
             return;
@@ -203,7 +207,7 @@ $(document).ready(function() {
         });
     });
 
-    function reindexProperties() {        
+    function reindexProperties() {
         $('.property-container .addProperty').each(function (index) {
             const $property = $(this);
             propertyIndex = index + 1; // Display-friendly index

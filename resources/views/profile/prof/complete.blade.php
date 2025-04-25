@@ -377,7 +377,10 @@
                                 </button>
                                 <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
                             </div>
-                        </div>`;
+                            <br/>
+                            <input type="text" class="form-control" name="title_${selectedFiles.length}" placeholder="Enter title">
+                        </div>
+                        `;
                                 $fileList.append(imageElement);
                             };
                             reader.readAsDataURL(file);

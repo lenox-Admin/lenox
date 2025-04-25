@@ -7,7 +7,7 @@
         <div class="profile-images">
             <!-- Company Logo Section -->
             <div class="image-wrapper">
-                <div id="company-logo-cropper-container" class="cropme-container" 
+                <div id="company-logo-cropper-container" class="cropme-container"
                      data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
                 <div class="loader d-none"></div>
@@ -23,7 +23,7 @@
             </div>
             <!-- Profile Photo Section -->
             <div class="image-wrapper">
-                <div id="profile-photo-cropper-container" class="cropme-container" 
+                <div id="profile-photo-cropper-container" class="cropme-container"
                      data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
                 <div class="loader d-none"></div>
@@ -306,6 +306,10 @@
                     <div class="col-md-2" id="{{ $media->id }}">
                         <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
+                            <br>
+                    @if(!empty($media->media_title))
+                        {{$media->media_title}}
+                    @endif
                     </div>
                     @endforeach
                 </div>
