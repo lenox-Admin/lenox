@@ -77,6 +77,7 @@
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
 
                         <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
+                        <br><a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Website</a>
                     </div>
                 </div>
             </div>

@@ -331,3 +331,6 @@ input[type='file'] {
     margin-left: 4px;
     min-width: 40px;
 }
+.padding-top{
+    padding-top: 50px;
+}

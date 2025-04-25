@@ -1,23 +1,24 @@
 @php
     $features = [];
+    $details = [];
     // For Condo For Sale
     if ($ad->sale_type == 'Condo') {
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
-            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
+            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
             'heating_type' => $ad->heating_type ? "{$ad->heating_type} Heating" : null,
             'water' => $ad->water_detail_text,
 
             'num_levels' => $ad->num_levels ? "{$ad->num_levels} " . ($ad->num_levels == 1 ? 'Level' : 'Levels') : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',
-            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
+            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none')
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'sewer' => $ad->sewer_detail_text,
-            
+
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
-            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
+            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'pool' => ($ad->pool_type && $ad->pool_type != 'None') ? $ad->pool_type ." Pool" : "No Pool",
 
@@ -32,16 +33,16 @@
     } else if ($ad->sale_type == 'Multi-Family') {
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
-            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
+            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
-            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
+            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none')
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
 
             'num_levels' => $ad->num_levels ? "{$ad->num_levels} " . ($ad->num_levels == 1 ? 'Level' : 'Levels') : 'No Levels',
             'num_park' => $ad->num_park ? "{$ad->num_park} Car Parking" : 'No Car Parking',
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
             'owner_inc' => !empty($ad->owner_inc) ? "$ad->owner_inc Income/yr" : null,
-            
+
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
@@ -49,7 +50,7 @@
 
 
             'county' => $ad->county ? "{$ad->county} County" : null,
-            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
+            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'sewer' => $ad->sewer_detail_text,
         ];
@@ -73,6 +74,19 @@
                 'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
             ];
         }
+        $details += [
+                'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
+                'comm_units' => !empty($ad->comm_units)  ? $ad->comm_units . ' Commercial Unit' .
+                    ($ad->comm_units > 1 ? 's' : '')
+                    : '-',
+                'res_units' => !empty($ad->res_units) ? $ad->res_units . ' Residential Unit' .
+                ($ad->res_units > 1 ? 's' : '') : '-',
+                'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : "-"),
+                'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning" : "-",
+                'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
+                'county' => ($ad->county ? $ad->county : "No") . " County",
+                'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : "-"
+            ];
     } else if ($ad->sale_type == 'Rental') {
         foreach (\App\Constants::AMENITIES as $key => $value) {
             if($ad->{$key}) {
@@ -88,9 +102,9 @@
     } else {
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
-            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage) 
+            'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
                 ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
-            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none') 
+            'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none')
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'above' => $ad->above ? "$ad->above Above Grade Sq Ft" : null,
 
@@ -102,7 +116,7 @@
             'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
-            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none') 
+            'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
 
             'county' => $ad->county ? "{$ad->county} County" : null,
@@ -112,7 +126,7 @@
         ];
     }
 @endphp
-@if (!empty($features))    
+@if (!empty($features))
     <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <h3>
@@ -130,12 +144,30 @@
                 $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
             @endphp
             <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
-            
+
                 @foreach ($features as $feature)
                     @if ($feature)
                         <div class="prop-detail-box w-25">{{ $feature }}</div>
                     @endif
                 @endforeach
+            </div>
+        </div>
+    </div>
+@endif
+
+@if (in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']))
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <h3>Property Details</h3>
+            <div class="prop-detail-boxes">
+                <div class="prop-detail-box w-25"> {{$details['total_units']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['comm_units']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['res_units']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['caprate']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['prop_zoning']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['opercentage']}}</div>
+                <div class="prop-detail-box w-25"> {{$details['county']}} </div>
+                <div class="prop-detail-box w-25"> {{$details['comm_sub']}}</div>
             </div>
         </div>
     </div>

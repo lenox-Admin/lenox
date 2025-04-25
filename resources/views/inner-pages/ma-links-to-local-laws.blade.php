@@ -16,6 +16,7 @@
                             <div class="btn-row inter-link">
                                 <a class="" href="{{ url('/ri-links-to-local-laws') }}">Rhode Island</a>
                                 <a class="active" href="{{ url('/ma-links-to-local-laws') }}">Massachusetts</a>
+                                <a class="" href="{{ url('/co-links-to-local-laws') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ma-background.jpg') }}" alt="ri-image">
                         </div>
@@ -24,14 +25,14 @@
                         <h3>State resources</h3>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.mass.gov/guides/the-attorney-generals-guide-to-landlord-and-tenant-rights" target="_blank" rel="nofollow">Landlord Tenant Guide</a>
-                            <a class="btn btn-blue" href="https://ctfairhousing.org/" target="_blank" rel="nofollow">Fair Housing</a>
+                            <a class="btn btn-blue" href="https://www.massfairhousing.org/" target="_blank" rel="nofollow">Fair Housing</a>
                         </div>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://portal.ct.gov/dob/rental-security-deposits/rental-security-deposits/rental-security-deposits" target="_blank" rel="nofollow">Security Deposit Law</a>
-                            <a class="btn btn-blue" href="https://ctlawhelp.org/en/tenants-renters-rights-laws" target="_blank" rel="nofollow">Tenant Rights</a>
+                            <a class="btn btn-navy-blue" href="https://www.mass.gov/doc/consumer-guide-to-tenants-rights-and-responsibilities/download" target="_blank" rel="nofollow">Security Deposit Law</a>
+                            <a class="btn btn-blue" href="https://www.naahq.org/" target="_blank" rel="nofollow">Tenant Rights</a>
                         </div>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://ctpoa.com/landlord-responsibilities-in-connecticut/" target="_blank" rel="nofollow">Landlord Rights</a>
+                            <a class="btn btn-navy-blue" href="https://www.mass.gov/guides/landlord-responsibilities" target="_blank" rel="nofollow">Landlord Rights</a>
                             <a class="btn btn-blue" href="https://www.northeastern.edu/offcampus/pdf/Good_Neighbor_Handbook_Mar_2013_Revised_tcm3-36631.pdf" target="_blank" rel="nofollow">Boston Rental Guide</a>
                         </div>
                     </div>

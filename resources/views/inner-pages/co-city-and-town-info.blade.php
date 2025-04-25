@@ -18,7 +18,7 @@
                                 <a href="{{ url('/ma-city-and-town-info') }}">Massachusetts</a>
                                 <a class="active" href="{{ url('/co-city-and-town-info') }}">Connecticut</a>
                             </div>
-                            <img class="img-responsive" src="{{ asset('assets/img/ma-background.jpg') }}" alt="ri-image">
+                            <img class="img-responsive" src="{{ asset('assets/img/co-background.jpg') }}" alt="co-image">
                         </div>
                     </div>
                     <div class="right state-resource-container">

@@ -16,6 +16,7 @@
                             <div class="btn-row inter-link">
                                 <a class="active" href="{{ url('/ri-utility-information') }}">Rhode Island</a>
                                 <a class="" href="{{ url('/ma-utility-information') }}">Massachusetts</a>
+                                <a class="" href="{{ url('/co-utility-information') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
                         </div>
@@ -28,7 +29,7 @@
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.verizon.com/" target="_blank" rel="nofollow">Phone Company</a>
-                            <a class="btn btn-blue" href="https://www.xfinity.com/overview" target="_blank" rel="nofollow">Cable Company</a>
+                            <a class="btn btn-blue" href="https://www.cox.com/residential/support.html" target="_blank" rel="nofollow">Cable Company</a>
                         </div>
                     </div>
                 </div>

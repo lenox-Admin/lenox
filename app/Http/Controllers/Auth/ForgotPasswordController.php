@@ -33,7 +33,7 @@ class ForgotPasswordController extends Controller
     }
 
 
-    public function sendResetLinkEmail(Request $request)
+    public function postEmail(Request $request)
     {
 
         $this->validateEmail($request);
