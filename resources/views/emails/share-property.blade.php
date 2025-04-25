@@ -82,7 +82,9 @@
                                                 </td>
                                                 <td
                                                     style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
-                                                    bath
+                                                    @php
+                                                        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                    @endphp
                                                 </td>
                                                 <td style="font-size: 16px; font-weight:600; color: #9A9A9A;">
                                                     sq. ft.
@@ -94,7 +96,22 @@
                                 <tr>
                                     <td
                                         style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089;">
-                                        54 Highland Ave Newport, RI 02845
+
+                                        {{ abbreviateAddress(
+                                                $ad->street_num .
+                                                    ' ' .
+                                                    $ad->street_name .
+                                                    ' ' .
+                                                    $ad->street_type_text .
+                                                    "\n" .
+                                                    optional($ad->city)->city_name .
+                                                    ', ' .
+                                                    optional($ad->state)->state_name .
+                                                    ' ' .
+                                                    $ad->zipcode,
+                                            ) }}
+
+                                        <!-- 54 Highland Ave Newport, RI 02845 -->
                                     </td>
                                     <td style="text-align: center; width: 40%;">
                                     </td>
@@ -104,7 +121,9 @@
                                 <tr>
                                     <td
                                         style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089; text-transform: uppercase;">
-                                        Single Family
+                                       
+                                        {{ $ad->sale_type_text }}
+                                        <!-- Single Family -->
                                     </td>
                                     <td style="text-align: center; width: 40%;">
                                     </td>
@@ -144,12 +163,14 @@
                                                 <td
                                                     style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089;">
                                                     <img style="height: 60px;width: 60px; border: 1px solid #2A4089; border-radius: 100%;"
-                                                        src="agent.png" alt="">
+                                                        src="{{ $ad->user->get_photo() }}" alt="">
+
+
                                                 </td>
                                                 <td>
                                                     <h4
                                                         style="margin: 0; padding: 0; color: #2A4089; font-size: 20px; line-height: 30px; font-weight: 600; ">
-                                                        Justin Madoff
+                                                        {{ ucwords(@$ad->user->full_name) }}
                                                     </h4>
                                                     <p
                                                         style="margin: 0; padding: 0; color: #2A4089; font-size: 13px; font-weight: 600; line-height: 20px;">
@@ -187,12 +208,15 @@
                             </table>
                         </td>
                         <td width="50%" style="text-align: left;">
-                            <img src="small-logo.png" alt="Small Logo" style="max-width: 175px; display: block;">
+
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
+                            style="max-width: 80px; display: block;">
+
                             <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
                                 </br>Broadway Providence RI 02909</p>
                         </td>
                         <td width="50%" style="text-align: right;">
-                            <a href="#" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
+                            <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
                                 Policy</a>
                         </td>
                     </tr>
