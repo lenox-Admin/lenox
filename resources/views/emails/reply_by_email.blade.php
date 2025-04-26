@@ -61,14 +61,22 @@
                                     <td style="text-align: left; width: 20%;">
                                         <h3
                                             style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089;">
-                                            Phone Number:</h3>
+
+                                            @if (!empty($data['phone_number']))
+                                                Phone Number : {{ $data['phone_number'] }} <br />
+                                            @endif
+                                            @if (!empty($data['question']))
+                                                Question : {{ $data['question'] }} <br />
+                                            @endif
+                                        
+                                        </h3>
                                     </td>
                                     <td style="text-align: left; width: 40%;">
                                     @if (!empty($data['phone_number']))
-                                        Phone Number : {{ $data['phone_number'] }} <br />
+                                         {{ $data['phone_number'] }} <br />
                                     @endif
                                     @if (!empty($data['question']))
-                                        Question : {{ $data['question'] }} <br />
+                                        {{ $data['question'] }} <br />
                                     @endif
                                     </td>
                                     <td style="text-align: center; width: 40%;">
