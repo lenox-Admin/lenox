@@ -79,7 +79,7 @@
                                 <tr>
                                     <td style="text-align: left; width: 20%;">
                                         <h3
-                                            style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089; margin-bottom: 20px;">
+                                            style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089;">
                                             Message:</h3>
                                     </td>
                                     <td style="text-align: left; width: 40%;">
