@@ -275,15 +275,4 @@
     <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. All Rights Reserved.</p>
 </body>
 
-
-
-
-
-
-
-
-
-
-
-
 </html>
