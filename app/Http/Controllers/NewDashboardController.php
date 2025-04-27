@@ -220,7 +220,7 @@ class NewDashboardController extends Controller
                     ], function ($message) use ($email, $ad, $user) {
                         $message->to($email)
                             ->from(get_option('email_address'), get_option('site_name'))
-                            ->subject($user->full_name . ' has shared this listing with you');
+                            ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
                     });
                 }
             }
@@ -232,7 +232,7 @@ class NewDashboardController extends Controller
                 ], function ($message) use ($request, $ad, $user) {
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
-                        ->subject($user->full_name . ' has shared this listing with you');
+                        ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
                 });
             }
     

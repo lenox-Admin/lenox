@@ -477,7 +477,7 @@
                         </div>
                     </div>
             </div>
-            @if (auth()->user())
+        
             <div class="custom-dropdown saveSearchContainer">
                     <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search<span
                             class="custom-caret"></span></div>
@@ -508,6 +508,5 @@
                     </div>
                 
         </div>
-        @endif
         </div>
 </section>
