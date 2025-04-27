@@ -29,41 +29,41 @@
                         <div class="row row-sm-offset-3">
                             <div class="col-xs-12">
 
-                                <form action="{{ url('/password/reset') }}" class="loginForm" method="post"> @csrf
+                            <form action="{{ url('/password/reset') }}" class="loginForm" method="post">
+                            @csrf
 
-                                <input type="hidden" name="token" value="{{ $token }}">
+                            <input type="hidden" name="token" value="{{ $token }}">
 
+                            {{-- Email Field --}}
+                            <div class="input-group w-100{{ $errors->has('email') ? ' has-error' : '' }}">
+                                <label>Email</label>
+                                <input type="email" class="form-control" name="email" 
+                                    value="{{ old('email', $email) }}" 
+                                    placeholder="Email Address" required autofocus>
+                            </div>
+                            {!! $errors->has('email') ? '<p class="help-block text-danger">' . $errors->first('email') . '</p>' : '' !!}
+                            <span class="help-block"></span>
 
-                                    <div class="input-group w-100{{ $errors->has('email') ? ' has-error' : '' }}">
-                                        <label>Email</label>
-                                        <input type="email" class="form-control" name="email"
-                                            value="{{ old('email', $email) }}" placeholder="email address" required autofocus>
+                            {{-- Password Field --}}
+                            <div class="input-group w-100{{ $errors->has('password') ? ' has-error' : '' }}">
+                                <label>Password</label>
+                                <input type="password" class="form-control" name="password" 
+                                    placeholder="Password" required>
+                            </div>
 
-                                    </div>
-                                    {!! $errors->has('email') ? '<p class="help-block">' . $errors->first('email') . '</p>' : '' !!}
-                                    <span class="help-block"></span>
+                            {{-- Confirm Password Field --}}
+                            <div class="input-group w-100{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
+                                <label>Confirm Password</label>
+                                <input type="password" class="form-control" name="password_confirmation" 
+                                    placeholder="Confirm Password" required>
+                            </div>
+                            {!! $errors->has('password') ? '<p class="help-block text-danger">' . $errors->first('password') . '</p>' : '' !!}
+                            <span class="help-block"></span>
 
-                                    <div class="input-group w-100{{ $errors->has('password') ? ' has-error' : '' }}">
-                                        <label>Password</label>
-                                        <input type="password" class="form-control" name="password" placeholder="Password">
-                                    </div>
-                                    {!! $errors->has('password') ? '<p class="help-block">' . $errors->first('password') . '</p>' : '' !!}
-
-                                    <span class="help-block"></span>
-
-
-
-                                    <div class="input-group w-100{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
-                                        <label>Confirm Password</label>
-                                        <input type="password" class="form-control" name="password_confirmation" placeholder="Confirm Password">
-                                    </div>
-                                    {!! $errors->has('password_confirmation') ? '<p class="help-block">' . $errors->first('password_confirmation') . '</p>' : '' !!}
-
-                                    <span class="help-block"></span>
-
-
-                                    <button class="btn btn-primary" type="submit">Reset Password</button>
-                                </form>
+                            <button class="btn btn-primary" type="submit">Reset Password</button>
+                        </form>
+                            
+                                
                             </div>
                         </div>
                     </div>
@@ -71,36 +71,6 @@
                 </div>
             </div>
         </div>
-
-
-
-        <div class="modal fade" id="forgotPasswordEmail" tabindex="-1" role="dialog">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-
-                    <form action="{{ route('send_reset_link') }}" method="post"> @csrf
-
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                                    aria-hidden="true">&times;</span></button>
-                            <h4 class="modal-title">@lang('app.enter_email_to_reset_password')</h4>
-                        </div>
-                        <div class="modal-body">
-
-                            <div class="form-group">
-                                <label for="email" class="control-label">@lang('app.email'):</label>
-                                <input type="text" class="form-control" id="email" name="email">
-                                <div id="email_info"></div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">@lang('app.close')</button>
-                            <button type="submit" class="btn btn-primary" id="send_reset_link">@lang('app.send_reset_link')</button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
+        
     </main>
 @endsection
