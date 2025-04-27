@@ -6,62 +6,35 @@ use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
-
-
-
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use App\User; // or App\Models\User depending on Laravel version
 
 class ForgotPasswordController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Password Reset Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller is responsible for handling password reset emails and
-    | includes a trait which assists in sending these notifications from
-    | your application to your users. Feel free to explore this trait.
-    |
-    */
-
     use SendsPasswordResetEmails;
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest');
     }
 
-    // public function sendResetLinkEmail(Request $request)
-    // {
-    //     \Log::info('Inside sendResetLinkEmail', ['email' => $request->email]);
-
-    //     $request->validate(['email' => 'required|email']);
-
-    //     $status = Password::sendResetLink(
-    //         $request->only('email')
-    //     );
-
-    //     return $status === Password::RESET_LINK_SENT
-    //         ? back()->with(['status' => __($status)])
-    //         : back()->withErrors(['email' => __($status)]);
-    // }
-
     public function sendResetLinkEmail(Request $request)
     {
-        \Log::info('Inside sendResetLinkEmail', ['email' => $request->email]);
+        Log::info('Inside sendResetLinkEmail', ['email' => $request->email]);
 
-        $request->validate(['email' => 'required|email']);
+        $request->validate([
+            'email' => 'required|email',
+        ]);
 
-        $user = \App\User::where('email', $request->email)->first();
+        $user = User::where('email', $request->email)->first();
 
         if (!$user) {
-            return back()->withErrors(['email' => trans('passwords.user')]);
+            return response()->json([
+                'errors' => [
+                    'email' => [trans('passwords.user')],
+                ]
+            ], 422);
         }
 
         $token = Password::createToken($user);
@@ -81,20 +54,24 @@ class ForgotPasswordController extends Controller
         $subject = 'Reset Your Password';
 
         try {
-          
-            \Mail::send('emails.auth.forgot_password', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+            Mail::send('emails.auth.forgot_password', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
                 $m->from(get_option('email_address'), get_option('site_name'));
                 $m->to($emailTo)->subject($subject);
                 $m->replyTo($data['email'], $data['name']);
             });
 
-            return back()->with(['status' => trans('passwords.sent')]);
+            return response()->json([
+                'message' => trans('passwords.sent')
+            ], 200);
+
         } catch (\Exception $e) {
-            \Log::error($e);
-            return back()->withErrors(['email' => 'Failed to send reset link. Please try again.']);
+            Log::error($e);
+
+            return response()->json([
+                'errors' => [
+                    'email' => ['Failed to send reset link. Please try again.']
+                ]
+            ], 500);
         }
     }
-
-
-
 }
