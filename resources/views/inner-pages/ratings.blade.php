@@ -94,7 +94,7 @@
                         <div class="white-box">
                             <div class="rating-form">
                                 <h3>Leave a review for {{ $user->first_name }}</h3>
-                                <form action="{{ route('set-rating') }}" method="POST">
+                                <form id="ratingForm" action="{{ route('set-rating') }}" method="POST">
                                     {{ csrf_field() }}
                                     <input type="hidden" name="rateable_id" value="{{ $user->id }}" />
                                     <input type="hidden" name="user_id" value="{{ Auth::user()->id }}" />
@@ -112,6 +112,7 @@
                                         <input type="radio" id="starhalf" name="rating" value="half"><label class="half" for="starhalf" title="Sucks big time - 0.5 stars"></label>
                                     </fieldset>
                                     <br>
+                                    <p id="ratingError" class="comment" style="color:red; margin-top:5px;"></p> <!-- Error message -->
                                     <p class="comment">
                                         Comment (optional):
                                     </p>
