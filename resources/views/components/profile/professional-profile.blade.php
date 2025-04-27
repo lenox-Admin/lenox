@@ -657,7 +657,7 @@
                                 data-media-id="{{ $media->id }}">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
-                            <input type="text" class="form-control" value={{$media->media_title}} name="media_title_{{$media->id}}" placeholder="Enter title">
+                            <input type="text" class="form-control" value="{{$media->media_title}}" name="media_title_{{$media->id}}" placeholder="Enter title">
                         </div>
                         @endforeach
                     </div>

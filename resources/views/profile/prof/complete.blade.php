@@ -365,6 +365,7 @@
                             .size === file.size && f.lastModified === file.lastModified);
 
                         if (!isDuplicate) {
+                            var count = _ + 1; // Starts from 1
                             selectedFiles.push(file);
 
                             const reader = new FileReader();
@@ -378,7 +379,7 @@
                                 <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
                             </div>
                             <br/>
-                            <input type="text" class="form-control" name="title_${selectedFiles.length}" placeholder="Enter title">
+                            <input type="text" class="form-control" name="title_${count}" placeholder="Enter title">
                         </div>
                         `;
                                 $fileList.append(imageElement);
