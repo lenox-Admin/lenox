@@ -157,19 +157,20 @@
 
 @if (in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']))
     @if (in_array($ad->sale_type, ['Commercial_Sale','Commercial_Rental']))
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <h3>Property Features</h3>
-                <div class="prop-detail-boxes">
-                    @foreach ($features as $feature)
-                        @if ($feature)
-                            <div class="prop-detail-box w-50 btn-primary-bordered">{{ $feature }}</div>
-                        @endif
-                    @endforeach
+        @if (!empty($features)
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <h3>Property Features</h3>
+                    <div class="prop-detail-boxes">
+                        @foreach ($features as $feature)
+                            @if ($feature)
+                                <div class="prop-detail-box w-50 btn-primary-bordered">{{ $feature }}</div>
+                            @endif
+                        @endforeach
+                    </div>
                 </div>
             </div>
-        </div>
-
+        @endif
     @endif
     @if (in_array($ad->sale_type, ['Commercial_Sale']))
         <div class="row">
