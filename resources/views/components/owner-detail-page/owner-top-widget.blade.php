@@ -7,16 +7,27 @@
         </div>
         <div class="firm-address">
             <p>{{ ucwords($user->company) }}</p>
-            <p> {{ abbreviateAddress($user->street_num . ' ' . $user->street_name . ' ' . $user->street_type_text . "\n" .
-                $user->city . ', ' . $user->state . ' ' . $user->zipcode) }}</p>
+            <p> {{ abbreviateAddress(
+            trim(
+                ($user->street_num ? $user->street_num . ' ' : '') .
+                ($user->street_name ? $user->street_name . ' ' : '') .
+                ($user->street_type_text ? $user->street_type_text . "\n" : '') .
+                ($user->city ? $user->city : '') .
+                ($user->state || $user->zipcode ? 
+                    ($user->city ? ', ' : '') . // only add comma if city exists
+                    ($user->state ? ' ' . $user->state : '') . 
+                    ($user->zipcode ? ' ' . $user->zipcode : '') 
+                : '')
+            )
+        ) }}</p>
             <p>
                 <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
-            @if (!empty($user->website))                                            
+            @if (!empty($user->website))                                      
                 <p>
                     <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
-                    <a href="{{ $user->website }}" target="_blank" class="btn btn-small btn-primary-bordered">Owner Website</a>
+                    <a href="{{ $user->website }}" target="_blank" class="btn btn-small btn-primary-bordered">Website</a>
                 </p>
             @endif
             <div class="firm-social-media">

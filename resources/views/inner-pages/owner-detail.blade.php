@@ -288,16 +288,7 @@
                             <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
                         </a>
                     </div>
-                    <div class="col-md-5">
-                        <div class="tabs-main">
-                            <ul class="tabs">
-                                @if ($hasHelpfulVideos)
-                                    <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a>
-                                    </li>
-                                @endif
-                            </ul>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
             <div class="tab-content-wrapper">
@@ -323,50 +314,6 @@
                         </div>
                     </div>
                 </div>
-                
-                @if ($hasHelpfulVideos)
-                <div class="tab-content2">
-            <div class="custom-banner-slider-container slider-wrapper">
-                <button class="slide-prev">&#10094;</button>
-                <div class="banner-slider-wrapper">
-                    <div id="banner-slider-2" class="banner-slider">
-                        
-                            @if (!empty($user->video))
-                                @php 
-                                    $titleKey = 'title';
-                                    $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : 'Untitled Video';
-                                    $videoUrl = $user->video;
-                                    $iframe = getIframeOnVideoUrl($videoUrl);
-                                @endphp
-
-                                @if (!empty($iframe))
-                                    <div class="slide" data-video-url="{{ $videoUrl }}" data-video-title="{{ $videoTitle }}">
-                                        <div class="slide-title">
-                                            <h3>{{ $videoTitle }}</h3>
-                                        </div>
-                                        <div class="slide-content">
-                                            {!! $iframe !!}
-                                        </div>
-                                    </div>
-                                @endif
-                            @endif
-                    
-                    </div>
-                </div>
-                <button class="slide-next">&#10095;</button>
-            </div>
-            <!-- Lightbox Popup -->
-            <div class="lightbox-custom">
-                <span class="lightbox-close">&times;</span>
-
-                <div class="lightbox-content">
-
-                </div>
-
-            </div>
-        </div>
-                @endif
-                
             </div>
         </div>
 
