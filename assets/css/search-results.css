@@ -1814,9 +1814,10 @@ h3.property-price {
 }
 
 .additional-attachments-section .col-md-12 {
-  background-color: #f9f9f9;
+  /* background-color: #f9f9f9;
   padding: 24px 30px;
-  margin: 0 15px;
+  margin: 0 15px; */
+  margin-bottom: 30px;
   width: calc(100% - 30px);
 }
 
