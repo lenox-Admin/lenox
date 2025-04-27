@@ -354,6 +354,8 @@
             const $fileInput = $('.fileInput'); // The file input element
             const $fileList = $(".img-container"); // The container where images are shown
 
+            let imageSequence = 1;
+
             // Handle file input change
             $fileInput.on('change', function() {
                 const files = $(this)[0].files;
@@ -365,7 +367,11 @@
                             .size === file.size && f.lastModified === file.lastModified);
 
                         if (!isDuplicate) {
+                            var count = _ + 1; // Starts from 1
                             selectedFiles.push(file);
+                            const currentSequence = imageSequence; // Save current sequence for this file
+                            imageSequence++; // Increment for next one
+
 
                             const reader = new FileReader();
                             reader.onload = function(e) {
@@ -377,7 +383,10 @@
                                 </button>
                                 <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
                             </div>
-                        </div>`;
+                            <br/>
+                            <input type="text" class="form-control" name="title_${currentSequence}" placeholder="Enter title">
+                        </div>
+                        `;
                                 $fileList.append(imageElement);
                             };
                             reader.readAsDataURL(file);

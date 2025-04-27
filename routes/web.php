@@ -86,6 +86,7 @@ Route::post('upload', 'UploadController@upload');
 Route::get('agent/{user}', ['as'=>'agent_ad', 'uses' => 'PagesController@agentAd']);
 Route::get('professional/{slug}', ['as'=>'prof_ad', 'uses' => 'UserController@profAd']);
 Route::get('professional_backup/{slug}', ['as'=>'prof_ad_backup', 'uses' => 'UserController@profAdBkp']);
+Route::get('owner/{user}', ['as'=>'owner_ad', 'uses' => 'PagesController@ownerAd']);
 
 Route::get('pmc', ['as' => 'pmc', 'uses'=>'HomeController@pmc']);
 
@@ -237,9 +238,11 @@ Route::post('share-by-email', ['as' => 'share_by_email_post', 'uses'=>'UserContr
 Route::post('save-search-ad', ['as' => 'save_search_ad', 'uses'=>'UserController@saveSearchAd']);
 
 // Password reset routes...
-Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
-Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
-Route::post('password/reset', ['as'=>'password_reset_post', 'uses'=>'Auth\ForgotPasswordController@postReset']);
+// Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
+Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@sendResetLinkEmail']);
+// Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
+Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
 Route::post('get-sub-category-by-category', ['as'=>'get_sub_category_by_category', 'uses' => 'AdsController@getSubCategoryByCategory']);
 Route::post('get-brand-by-category', ['as'=>'get_brand_by_category', 'uses' => 'AdsController@getBrandByCategory']);

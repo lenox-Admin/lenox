@@ -12,6 +12,7 @@ use App\Media;
 use App\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 class ProfileController extends Controller
 {
@@ -51,7 +52,7 @@ class ProfileController extends Controller
                             "agent_addy$columnNumber" => $property['address'] ?? null,
                             "agent_sold$columnNumber" => $property['selling_price'] ?? null,
                             "agent_rep$columnNumber" => $property['representation'] ?? null
-                        ]; 
+                        ];
                     }
                 }
 
@@ -81,13 +82,13 @@ class ProfileController extends Controller
         }
     }
 
-    protected function checkAndUploadMedia($request) 
+    protected function checkAndUploadMedia($request)
     {
         $user = Auth::user();
         if ($request->hasFile('profile_image')){
             $rules = ['profile_image'=>'mimes:jpeg,jpg,png'];
             $this->validate($request, $rules);
-            
+
             $image = $request->file('profile_image');
             $extension = $image->getClientOriginalExtension();
             // If the extension is missing, use the MIME type as a fallback
@@ -125,25 +126,25 @@ class ProfileController extends Controller
         if ($request->hasFile('agent_logo')){
         	$rules = ['agent_logo'=>'mimes:jpeg,jpg,png'];
         	$this->validate($request, $rules);
-        
+
         	$image = $request->file('agent_logo');
         	$file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
         	$resized_thumb = Image::make($image)->/*resize(300, 300)->*/stream();
-        
+
         	$image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.' . $image->getClientOriginalExtension();
-        
+
         	$imageFileName = 'uploads/avatar/'.$image_name;
-        
+
         	//Upload original image
         	$is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-        
+
         	if ($is_uploaded){
         		$previous_photo= $user->agent_logo;
         		$previous_photo_storage= $user->photo_storage;
-        
+
         		$user->agent_logo = $image_name;
         		$user->photo_storage = get_option('default_storage');
-        
+
         		if ($previous_photo){
         			$previous_photo_path = 'uploads/avatar/'.$previous_photo;
         			$storage = Storage::disk($previous_photo_storage);
@@ -153,7 +154,7 @@ class ProfileController extends Controller
         		}
         	}
         }
-        
+
         // Add the other photos here ...
         if ($request->has('property')) {
             foreach($request->property as $key => $property) {
@@ -162,7 +163,7 @@ class ProfileController extends Controller
                     $name = $image->getClientOriginalName();
                     $image->move(public_path().'/files/', $name);
                     $index = $key+1;
-                    $input = [ 
+                    $input = [
                         'user_id'    => $user->id,
                         'media_name' => $name,
                         'type'       => 'image',
@@ -176,16 +177,18 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('photo6')){
-            foreach($request->file('photo6') as $livefile) {
+            foreach($request->file('photo6') as $key => $livefile) {
                 $name=$livefile->getClientOriginalName();
-                $livefile->move(public_path().'/files/', $name);  
-                
-                Media::create ( [ 
+                $livefile->move(public_path().'/files/', $name);
+                $titleKey = 'title_' . ($key + 1);
+                $mediaTitle = $request->input($titleKey, '');
+                Media::create ( [
                     'user_id' => $user->id,
                     'media_name' => $name,
+                    'media_title' => $mediaTitle,
                     'type' => 'image',
                     'storage' => get_option ( 'default_storage' ),
-                    'ref' => 'user' 
+                    'ref' => 'user'
 				] );
             }
         }
@@ -230,7 +233,7 @@ class ProfileController extends Controller
             $user->update($validatedData);
 
         } elseif ($request->input('profile-type') === 'professional')
-        { 
+        {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'nullable|string|max:50',
@@ -348,7 +351,14 @@ class ProfileController extends Controller
                     ]);
                 }
             }
-        
+
+            foreach ($request->all() as $key => $value) {
+                if (Str::startsWith($key, 'media_title_')) {
+                    $id = str_replace('media_title_', '', $key);
+                    Media::where('id', $id)->update(['media_title' => $value]);
+                }
+            }
+
         }
         else {
 
@@ -511,21 +521,21 @@ class ProfileController extends Controller
             'new_password' => 'required|min:6',
             'new_password_confirmation' => 'required|same:new_password',
         ]);
-    
+
         // Assuming you have a logged-in user
         $user = auth()->user();
-    
+
         // Check if the old password matches the user's current password
         if (!Hash::check($request->old_password, $user->password)) {
             return response()->json([
                 'errors' => ['old_password' => ['The old password is incorrect.']],
             ], 422);
         }
-    
+
         // Update the user's password
         $user->password = Hash::make($request->new_password);
         $user->save();
-    
+
         return response()->json([
             'message' => 'Password changed successfully!',
         ]);

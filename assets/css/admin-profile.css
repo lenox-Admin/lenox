@@ -413,7 +413,7 @@ h2.card-title {
     color: #0DB3C5 !important;
     font-weight: 600 !important;
     font-size: 20px !important;
-    letter-spacing: .5px; 
+    letter-spacing: .5px;
 }
 
 
@@ -459,7 +459,10 @@ h2.card-title {
     color: #060606;
     cursor: pointer;
 }
-
+.profile-vew-section .gallery-img ,#profileForm .gallery-img{
+    min-height: 150px;
+    height: 100%;
+}
 /* Responsive design */
 @media (max-width: 768px) {
     .payment-methods {

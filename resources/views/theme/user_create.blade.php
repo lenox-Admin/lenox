@@ -99,23 +99,43 @@
 @section('page-js')
     <script>
         $(document).ready(function() {
-            $('#mobile').keyup(function() {
+            // Set initial value when page loads
+         $('#mobile').val('1-');
+
+            // When user types
+            $('#mobile').on('input', function() {
                 let input = $(this).val().replace(/\D/g, '');
 
-                if (input.length > 0) {
-                    if (input.length == 1) {
-                        input = input;
-                    } else if (input.length <= 4) {
-                        input = `${input.slice(0,1)}-${input.slice(1,4)}`;
-                    } else if (input.length <= 7) {
-                        input = `${input.slice(0,1)}-${input.slice(1,4)}-${input.slice(4,7)}`;
-                    } else {
-                        input = `${input.slice(0,1)}-${input.slice(1,4)}-${input.slice(4,7)}-${input.slice(7,11)}`;
-                    }
+                // Remove first "1" if user typed it themselves
+                if (input.startsWith('1')) {
+                    input = input.substring(1);
                 }
 
-                $(this).val(input);
+                let formatted = '1-';
+
+                if (input.length > 0) {
+                    formatted += input.slice(0, 3);
+                }
+                if (input.length >= 4) {
+                    formatted += '-' + input.slice(3, 6);
+                }
+                if (input.length >= 7) {
+                    formatted += '-' + input.slice(6, 10);
+                }
+
+                $(this).val(formatted);
             });
+
+            // Prevent deleting the "1-"
+            $('#mobile').on('keydown', function(e) {
+                const cursorPos = this.selectionStart;
+
+                // Block backspace/delete if cursor is at or before "1-"
+                if (cursorPos <= 2 && (e.key === 'Backspace' || e.key === 'Delete')) {
+                    e.preventDefault();
+                }
+            });
+
 
             // Prevent form submission if phone number is invalid
             $('form').on('submit', function(e) {

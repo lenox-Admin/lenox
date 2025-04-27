@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Your Password</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body
+    style="margin: 0; padding: 20px; background-color: #f5f5f5; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
+    <table width="850" align="center"
+        style="background: #ffffff; border-radius: 8px; padding: 30px; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif;">
+        <!-- Header -->
+        <tr>
+            <td style="border-bottom: 1px solid #ddd; padding: 30px; text-align: center;">
+            <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" style="height: 60px; width: auto;">
+            </td>
+        </tr>
+
+        <!-- Main Content -->
+
+        <tr>
+            <td style="padding: 30px;">
+                <table width="100%" style="border-collapse: collapse;">
+     
+                    <tr>
+                        <td style="width: 5%;"></td>
+                        <td style="padding: 0 10px 0;">
+                           
+                            <h2>Hello {{ $data['name'] }},</h2>
+
+                            <p>You are receiving this email because we received a password reset request for your account.</p>
+                            <br/>
+                            <br/>
+
+                            <p>
+                                <a href="{{ $data['reset_link'] }}" style="background: #3490dc; color: white; padding: 10px 20px; text-decoration: none;">
+                                    Reset Password
+                                </a>
+                            </p>
+                           
+                            <br/>
+
+                            <p>If you did not request a password reset, no further action is required.</p>
+
+                            <p>Regards,<br/>{{ get_option('site_name') }}</p>
+
+                        </td>
+                        <td style="width: 5%;"></td>
+                    </tr>
+                </table>
+            </td>
+
+            </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+            <td style="padding: 30px; text-align: left; border-top: 1px solid #ddd;">
+                <table width="100%" style="border-collapse: collapse;">
+                    <tr>
+                        <td>
+                            <table width="100%" style="border-collapse: collapse;">
+                                <tr>
+
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="50%" style="text-align: left;">
+
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
+                            style="max-width: 80px; display: block;">
+
+                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
+                                </br>Broadway Providence RI 02909</p>
+                        </td>
+                        <td width="50%" style="text-align: right;">
+                            <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
+                                Policy</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Copyright -->
+    <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. All Rights Reserved.</p>
+</body>
+
+</html>
+

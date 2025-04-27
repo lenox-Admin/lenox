@@ -15,7 +15,7 @@
             @endif
     @else
         <p class="center-line">Add your profile image and video
-            <span>Add an optional picture so people know who they are dealing with.</span>
+            <!-- <span>Add an optional picture so people know who they are dealing with.</span> -->
         </p>
     @endif
     <div class="about-container">
@@ -29,8 +29,9 @@
                             <div id="profile-cropper-container"></div>
                         </div>
                         <label class="d-flex" style="justify-content: center">
-                            <button class="form-control next-btn select-image-btn">Select image</i></button>
-                            <input type="file" id="profile-upload" class="hidden-file-input" accept="image/*" style="display: none;">
+                            <button class="form-control next-btn select-image-btn">Select image *</i></button>
+                            <input type="file" id="profile-upload" class="hidden-file-input" accept="image/*" style="display: none;" required>
+                            <div class="invalid-feedback">Please upload a profile image.</div>
                         </label>
                         <p class="text-center">
                             <span>

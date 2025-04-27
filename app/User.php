@@ -6,6 +6,8 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Auth;
 use willvincent\Rateable\Rateable;
+use App\Notifications\CustomResetPassword;
+
 
 class User extends Authenticatable
 {
@@ -384,5 +386,10 @@ class User extends Authenticatable
 
     public function savedSearches() {
         return $this->hasMany(SavedSearch::class);
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new CustomResetPassword($token));
     }
 }

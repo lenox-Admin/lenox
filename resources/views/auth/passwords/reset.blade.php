@@ -1,76 +1,76 @@
-@extends('layout.main')
+@extends('layout-new.main')
+@section('title')
+    Log-In | @parent
+@endsection
+@section('page-css')
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+@endsection
 
 @section('main')
-<div class="container">
-    <div class="row">
-        <div class="col-md-8 col-md-offset-2">
-            <div class="panel panel-default">
-                <div class="panel-heading">Reset Password</div>
+    <main class="innerpage innerpage-content login-signup-page login-page">
+        <div class="container">
+            <div class="row">
+                <div class="com-md-12 text-center">
+                    <h1 class="title">Reset Password </h1>
+                    <img src="{{ asset('assets/img/logo.png') }}" alt="Real Estate .com" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-sm-offset-3 col-xs-12">
 
-                <div class="panel-body">
-                    @if (session('status'))
-                        <div class="alert alert-success">
-                            {{ session('status') }}
-                        </div>
-                    @endif
+                    <div class="login login-signup-box">
 
-                    <form class="form-horizontal" role="form" method="POST" action="{{ url('/password/reset') }}">
-                        {{ csrf_field() }}
+                        @if (session('status'))
+                            <div class="alert alert-success">{{ session('status') }}</div>
+                        @endif
 
-                        <input type="hidden" name="token" value="{{ $token }}">
+                        <div class="row row-sm-offset-3">
+                            <div class="col-xs-12">
 
-                        <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
-                            <label for="email" class="col-md-4 control-label">E-Mail Address</label>
+                            <form action="{{ url('/password/reset') }}" class="loginForm" method="post">
+                            @csrf
 
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control" name="email" value="{{ $email or old('email') }}" required autofocus>
+                            <input type="hidden" name="token" value="{{ $token }}">
 
-                                @if ($errors->has('email'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('email') }}</strong>
-                                    </span>
-                                @endif
+                            {{-- Email Field --}}
+                            <div class="input-group w-100{{ $errors->has('email') ? ' has-error' : '' }}">
+                                <label>Email</label>
+                                <input type="email" class="form-control" name="email" 
+                                    value="{{ old('email', $email) }}" 
+                                    placeholder="Email Address" required autofocus>
+                            </div>
+                            {!! $errors->has('email') ? '<p class="help-block text-danger">' . $errors->first('email') . '</p>' : '' !!}
+                            <span class="help-block"></span>
+
+                            {{-- Password Field --}}
+                            <div class="input-group w-100{{ $errors->has('password') ? ' has-error' : '' }}">
+                                <label>Password</label>
+                                <input type="password" class="form-control" name="password" 
+                                    placeholder="Password" required>
+                            </div>
+
+                            {{-- Confirm Password Field --}}
+                            <div class="input-group w-100{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
+                                <label>Confirm Password</label>
+                                <input type="password" class="form-control" name="password_confirmation" 
+                                    placeholder="Confirm Password" required>
+                            </div>
+                            {!! $errors->has('password') ? '<p class="help-block text-danger">' . $errors->first('password') . '</p>' : '' !!}
+                            <span class="help-block"></span>
+
+                            <button class="btn btn-primary" type="submit">Reset Password</button>
+                        </form>
+                            
+                                
                             </div>
                         </div>
-
-                        <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
-                            <label for="password" class="col-md-4 control-label">Password</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control" name="password" required>
-
-                                @if ($errors->has('password'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('password') }}</strong>
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="form-group{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
-                            <label for="password-confirm" class="col-md-4 control-label">Confirm Password</label>
-                            <div class="col-md-6">
-                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
-
-                                @if ($errors->has('password_confirmation'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('password_confirmation') }}</strong>
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="col-md-6 col-md-offset-4">
-                                <button type="submit" class="btn btn-primary">
-                                    Reset Password
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                    </div>
+                   
                 </div>
             </div>
         </div>
-    </div>
-</div>
+        
+    </main>
 @endsection

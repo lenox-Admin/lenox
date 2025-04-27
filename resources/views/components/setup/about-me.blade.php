@@ -7,8 +7,9 @@
     <div class="company-container">
         <div class="col-sm-12" id="titleContainer">
             <div class="form-group">
-                <label for="title-input-id" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title ex. Owner, Property Manager, Friend of the owner">
+                <label for="title-input-id" class="form-label">Title *</label>
+                <input type="text" class="form-control" id="title-input-id" name="title" placeholder="Enter your title ex. Owner, Property Manager, Friend of the owner" required>
+                <div class="invalid-feedback">Please enter title.</div>
             </div>
         </div>
         <div class="col-sm-12">
