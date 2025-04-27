@@ -269,6 +269,9 @@
         .mt-100 {
             margin-top: 100px
         }
+        .row {
+            margin-top:30px;
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
@@ -283,11 +286,6 @@
         <div class="professional-tab-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-7">
-                        <a href="" class="back-to-main">
-                            <img src="{{ asset('assets/img/arrow-narrow-left.svg') }}" alt="left arrow"> Back
-                        </a>
-                    </div>
                     
                 </div>
             </div>
