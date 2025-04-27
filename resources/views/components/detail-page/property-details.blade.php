@@ -62,30 +62,30 @@
         }
         if ($ad->sale_type == 'Commercial_Sale') {
             $features += [
-                'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
-                'comm_units' => !empty($ad->comm_units) ? "$ad->comm_units Commercial Units" : null,
-                'res_units' => !empty($ad->res_units) ? "$ad->res_units Residential Units" : null,
-                'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : null),
+                //'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
+                //'comm_units' => !empty($ad->comm_units) ? "$ad->comm_units Commercial Units" : null,
+                //'res_units' => !empty($ad->res_units) ? "$ad->res_units Residential Units" : null,
+                //'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : null),
 
-                'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning Zoning" : null,
-                'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
-                'county' => ($ad->county ? $ad->county : "No") . " County",
-                'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
+                //'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning Zoning" : null,
+                //'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
+                //'county' => ($ad->county ? $ad->county : "No") . " County",
+                //'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
                 'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
             ];
         }
         $details += [
-                'total_units' => ($ad->total_units ? $ad->total_units : "0") . " Units",
+                'total_units' => ($ad->total_units ? $ad->total_units . " Units" : ""),
                 'comm_units' => !empty($ad->comm_units)  ? $ad->comm_units . ' Commercial Unit' .
                     ($ad->comm_units > 1 ? 's' : '')
                     : '-',
                 'res_units' => !empty($ad->res_units) ? $ad->res_units . ' Residential Unit' .
                 ($ad->res_units > 1 ? 's' : '') : '-',
-                'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : "-"),
-                'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning" : "-",
-                'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
+                'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : ""),
+                'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning" : "",
+                'opercentage' => !empty($ad->opercentage) ? "$ad->opercentage % Occupancy" : "",
                 'county' => ($ad->county ? $ad->county : "No") . " County",
-                'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : "-"
+                'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : ""
             ];
     } else if ($ad->sale_type == 'Rental') {
         foreach (\App\Constants::AMENITIES as $key => $value) {
@@ -126,7 +126,7 @@
         ];
     }
 @endphp
-@if (!empty($features))
+@if (!empty($features) && !in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']))
     <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <h3>
@@ -156,21 +156,35 @@
 @endif
 
 @if (in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']))
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <h3>Property Details</h3>
-            <div class="prop-detail-boxes">
-                <div class="prop-detail-box w-25"> {{$details['total_units']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['comm_units']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['res_units']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['caprate']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['prop_zoning']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['opercentage']}}</div>
-                <div class="prop-detail-box w-25"> {{$details['county']}} </div>
-                <div class="prop-detail-box w-25"> {{$details['comm_sub']}}</div>
+    @if (in_array($ad->sale_type, ['Commercial_Sale','Commercial_Rental']))
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <h3>Property Features</h3>
+                <div class="prop-detail-boxes">
+                    @foreach ($features as $feature)
+                        @if ($feature)
+                            <div class="prop-detail-box w-50 btn-primary-bordered">{{ $feature }}</div>
+                        @endif
+                    @endforeach
+                </div>
             </div>
         </div>
-    </div>
+
+    @endif
+    @if (in_array($ad->sale_type, ['Commercial_Sale']))
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <h3>Property Details</h3>
+                <div class="prop-detail-boxes">
+                    @foreach ($details as $details)
+                        @if ($details)
+                            <div class="prop-detail-box w-50 btn-primary-bordered">{{ $details }}</div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    @endif
 @endif
 
 @if ($ad->sale_type == 'Multi-Family')
