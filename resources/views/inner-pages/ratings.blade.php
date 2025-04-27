@@ -42,13 +42,33 @@
                             <p><i><?php echo $count ?> votes</i></p>
                         </div>
                         <div class="votes-list">
+
                             @php $cnt = 1; @endphp
                             @foreach ($user->ratings as $rate)
                             @if (!empty($rate->comment))
-                            <div class="d-flex votes">
-                                <div class="number">{{ $cnt }}</div>
-                                <div class="text">{{ $rate->comment }}</div>
-                            </div>
+                                @php
+                                    $userDetails = null;
+                                    $userDetails = \App\User::find($rate->user_id);
+                                @endphp
+                                <div class="d-flex align-items-center votes mb-3">
+                                    <div class="number me-2">{{ $cnt }}</div>
+
+                                    @if($userDetails)
+                                        <div class="d-flex align-items-center me-3">
+                                            <img src="{{ $userDetails->photo ? asset('uploads/avatar/' . $userDetails->photo) : asset('assets/images/profile-avatar.svg') }}"
+                                                alt="Profile"
+                                                class="rounded-circle"
+                                                width="40"
+                                                height="40">
+                                        </div>
+                                        <div class="d-flex align-items-center me-3 min-width-100">
+                                            {{ $userDetails->name }}
+                                        </div>
+                                    @endif
+
+                                    <div class="text">{{ $rate->comment }}</div>
+                                </div>
+
                             @php $cnt++; @endphp
                             @endif
                             @endforeach
