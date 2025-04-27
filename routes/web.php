@@ -53,6 +53,7 @@ Route::get('/ma-screening-tools', 'PagesController@maScreeningTools');
 Route::get('/co-screening-tools', 'PagesController@coScreeningTools');
 Route::get('/ri-eviction', 'PagesController@riEviction');
 Route::get('/ma-eviction', 'PagesController@maEviction');
+Route::get('/co-eviction', 'PagesController@coEviction');
 Route::get('/ri-city-and-town-info', 'PagesController@riCityTownInfo');
 Route::get('/ma-city-and-town-info', 'PagesController@maCityTownInfo');
 Route::get('/co-city-and-town-info', 'PagesController@coCityTownInfo');
@@ -64,6 +65,7 @@ Route::get('/ma-utility-information', 'PagesController@maUtilities');
 Route::get('/co-utility-information', 'PagesController@coUtilities');
 Route::get('/ri-free-leases-and-other-documents', 'PagesController@riDocuments');
 Route::get('/ma-free-leases-and-other-documents', 'PagesController@maDocuments');
+Route::get('/co-free-leases-and-other-documents', 'PagesController@coDocuments');
 
 Route::post('set-rating', ['as' => 'set-rating', 'uses'=>'UserController@setRating']);
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses'=>'UserController@aveRating']);
