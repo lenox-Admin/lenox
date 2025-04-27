@@ -135,7 +135,7 @@
             z-index: 9999;
             ">
             <span style="font-size: 24px; margin-right: 12px;">✅</span>
-            <div id="toastMessage">Password reset link sent to your email!</div>
+            <div id="toastMessage"></div>
             </div>
 
             <!-- jQuery (needed for simplicity) -->
@@ -180,7 +180,7 @@
                             form[0].reset();
 
                             // Call custom toast here
-                            showCustomToast('Password reset link sent to your email!');
+                            showCustomToast('Password reset link sent successfully!');
                         },
                         error: function(xhr) {
                             if (xhr.status === 422) {
