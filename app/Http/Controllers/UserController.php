@@ -2217,19 +2217,20 @@ class UserController extends Controller
 
     public function saveSearchAd(Request $request){
         if ( ! Auth::check())
-            return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login')];
+        return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login')];
 
         $user = Auth::user();
-
-        $search = new SaveSearch();
-        $search->user_id = $user->id;
-        $search->name = $request->name;
-        $search->data = $request->data;
-        $search->query_param = $request->queryParam;
-        $search->alert = $request->alert;
-        $search->save();
-        
+        if ($user) {
+            $search = new SaveSearch();
+            $search->user_id = $user->id;
+            $search->name = $request->name;
+            $search->data = $request->data;
+            $search->query_param = $request->queryParam;
+            $search->alert = $request->alert;
+            $search->save();
+            
         return back()->with('message','Criteria saved!');
+        }
         return ['status'=>0, 'msg'=> trans('app.error_msg')];
     }
     
