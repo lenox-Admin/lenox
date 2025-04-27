@@ -236,12 +236,22 @@ function submitSaveSearch() {
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Assuming Laravel CSRF token is used
         },
-        success: function(response) {
-            toastr.success("Search saved successfully!");
+        success: function(data) {
+            if (data.status == 1){
+                toastr.success("Search saved successfully!");
+            }else {
+                if (data.redirect_url){
+                    location.href= data.redirect_url;
+                }
+            }
         },
-        error: function(xhr, status, error) {
+        error: function(data) {
+            
+            if (data.redirect_url){
+                location.href= data.redirect_url;
+            }
             toastr.error("Something went wrong. Please try again.");
-            console.error(xhr.responseText);
+            console.error(data.msg);
         }
     });
 }
