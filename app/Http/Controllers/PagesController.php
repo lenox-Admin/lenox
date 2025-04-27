@@ -364,6 +364,10 @@ class PagesController extends Controller
     public function maEviction(){
         return view('inner-pages.ma-eviction');
     }
+
+    public function coEviction(){
+        return view('inner-pages.co-eviction');
+    }
     
     public function riCityTownInfo(){
         return view('inner-pages.ri-city-and-town-info');
@@ -407,6 +411,10 @@ class PagesController extends Controller
 
     public function maDocuments(){
         return view('inner-pages.ma-free-leases-and-other-documents');
+    }
+
+    public function coDocuments(){
+        return view('inner-pages.co-free-leases-and-other-documents');
     }
 
     public function realStateAgentListing(){

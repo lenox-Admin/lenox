@@ -123,16 +123,22 @@
         <section class="light-blue-bg p-y-150 map-bottom-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-md-6 col-sm-12">
+                    <div class="col-md-4 col-sm-12">
                         <a href="{{ url('') }}/ri-city-and-town-info">
                             <img src="{{ asset('assets/img/RhodeIsland.png') }}" class="w-100" alt="Image">
                             <p>Rhode Island</p>
                         </a>
                     </div>
-                    <div class="col-md-6 col-sm-12">
+                    <div class="col-md-4 col-sm-12">
                         <a href="{{ url('') }}/ma-city-and-town-info">
                             <img src="{{ asset('assets/img/Massachusetts.png') }}" class="w-100" alt="Image">
                             <p>Massachusetts</p>
+                        </a>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <a href="{{ url('') }}/co-city-and-town-info">
+                            <img src="{{ asset('assets/img/co-background.jpg') }}" class="w-100" alt="Image">
+                            <p>Connecticut</p>
                         </a>
                     </div>
                 </div>
