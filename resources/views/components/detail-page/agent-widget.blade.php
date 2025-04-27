@@ -2,8 +2,8 @@
     <div class="user-details {{ (@$fullInfo) ? 'bottom-user-details' : '' }}">
         <div class="img-container">
             <div class="owner-image">
-                <img src="{{ $ad->user->get_photo() }}"
-                    alt="user image">
+            <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank"><img src="{{ $ad->user->get_photo() }}"
+                    alt="user image"></a>
             </div>
             <div class="owner-company">
                 @if (!empty($ad->user->agent_logo))
@@ -20,7 +20,11 @@
                         @php
                             $userType = (@$ad->user->is_landlord()) ? 'Owner' : 'Agent';
                         @endphp
+                        @if (@$ad->user->is_landlord())
+                        <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank"><h4>{{ ucwords(@$ad->user->full_name) }}</h4></a>
+                        @else
                         <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
+                        @endif
                         <p>{{ ucwords(@$ad->user->company) }}</p>
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
                         @if (!empty($ad->user->years_bus))
@@ -72,7 +76,11 @@
                             $listingTypeText = (@$ad->user->is_landlord()) ? $ad->rent_or_sale_by_text : 'Listing Agent';
                         @endphp
                         <p>{{ $listingTypeText }}</p>
-                        <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
+                        @if(@$ad->user->is_landlord())
+                            <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank"><h4>{{ ucwords(@$ad->user->full_name) }}</h4></a>
+                        @else
+                            <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
+                        @endif
                         <p style="font-size: 11px">{{ ucwords(@$ad->user->company) }}</p>
                         <p>{{ formatPhoneNumber($ad->user->mobile) }}</p>
 
