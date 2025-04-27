@@ -202,44 +202,6 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
     $('#search-query-param').val(queryParam);
 }
 
-async function submitSaveSearchold(page = false) {
-    // alert("submit save search call");
-    let form = $('#saveSearch');
-    if (!form.length) {
-        console.error("Form not found");
-        return;
-    }
-    if(page) {
-        $('#page').val(page);
-    }
-    // Serialize only enabled inputs
-    let formData = $('.search-criteria-summary').val();
-    console.log('formData--',formData);
-    try {
-        let response = await $.ajax({
-            url: form.attr('action'),
-            type: "POST",
-            data: formData,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-
-        if (response.success) {
-            if (response.redirectTo) {
-                window.location.href = response.redirectTo;
-            }
-            $('#searchResults').html(response.html);
-            $('.custom-dropdown').removeClass('open');
-            initMap();
-            initBxSlider();
-            initListingSlider();
-            $('html, body').animate({ scrollTop: $('#searchResults').offset().top - 200 }, 'fast');
-        }
-    } catch (error) {
-        console.error("AJAX request failed:", error);
-    }
-}
 document.addEventListener("DOMContentLoaded", function () {
     const button = document.getElementById("saveSearchSubmit");
     if (button) {
