@@ -127,6 +127,7 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
 
  function prepareSearchQueryParams(formClass) {
     console.log("Preparing search query params for class:", formClass);
+    filters.category = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
     if (formClass.includes("priceFilter")) {
         filters.min_price = $('#min_price').val();
         filters.max_price = $('#max_price').val();

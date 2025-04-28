@@ -116,7 +116,7 @@
     // $('.priceFilter').submit();
     // Load ads data
     // document.querySelectorAll('.priceFilter, .bedsNBathFilter, .propertyTypeFilter, .moreFilters')
-    .forEach(form => form.submit());
+    // .forEach(form => form.submit());
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
     const markers = [];
     const imageUrl = "{{ url('public/uploads/images') }}";
