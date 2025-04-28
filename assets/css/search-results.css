@@ -115,6 +115,10 @@ input[type="number"] {
   z-index: 9;
 }
 
+.custom-dropdown-menu.Price-dropdown .priceFilter span.price-sign {
+  top: 40px;
+}
+
 .dropdown-input {
   width: 100%;
   padding: 8px;
@@ -150,6 +154,17 @@ input[type="number"] {
   margin-left: 10px;
   transition: transform 0.3s ease;
   margin-top: -3px;
+}
+
+.custom-dropdown.saveSearchContainer .custom-caret {
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  margin-bottom: 2px;
+}
+
+.custom-dropdown.saveSearchContainer.open .custom-caret {
+  transform: rotate(135deg);
+  margin-bottom: -4px;
 }
 
 /* Rotate caret when open */
@@ -1764,12 +1779,12 @@ h3.property-price {
 .prop-detail-boxes.property-feature .prop-detail-box:before {
   background: #2a4089;
   content: "";
-  height: 5px;
-  width: 5px;
+  height: 7px;
+  width: 7px;
   position: absolute;
   left: 0;
   border-radius: 100%;
-  top: 45%;
+  top: 44%;
 }
 
 .unit-info {
