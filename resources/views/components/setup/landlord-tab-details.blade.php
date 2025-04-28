@@ -14,14 +14,16 @@
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="street-number-id-1" class="form-label">Street Number</label>
-                <input type="text" class="form-control" id="street-number-id-1" name="street_num" autocomplete="address-line1" placeholder="ex: 94">
+                <label for="street-number-id-1" class="form-label">Street Number *</label>
+                <input type="text" class="form-control" id="street-number-id-1" name="street_num" autocomplete="address-line1" placeholder="ex: 94" required>
+                <div class="invalid-feedback">Please enter a valid street number.</div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="street-name-id-1" class="form-label">Street Name</label>
-                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St">
+                <label for="street-name-id-1" class="form-label">Street Name *</label>
+                <input type="text" class="form-control" id="street-name-id-1" name="street_name" placeholder="ex: Washington St" required>
+                <div class="invalid-feedback">Please enter a valid street name.</div>
             </div>
         </div>
         <div class="col-sm-6">
@@ -38,40 +40,45 @@
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="zip-id-1" class="form-label">Zip</label>
-                <input type="number" class="form-control" id="zip-id-1" name="zip" placeholder="ex: 10001">
+                <label for="zip-id-1" class="form-label">Zip *</label>
+                <input type="number" class="form-control" id="zip-id-1" name="zip" placeholder="ex: 10001" required>
+                <div class="invalid-feedback">Please enter a valid zip code.</div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="city-select-id-1" class="form-label">City</label>
-                <select class="form-control" id="city-select-id-1" name="city">
+                <label for="city-select-id-1" class="form-label">City *</label>
+                <select class="form-control" id="city-select-id-1" name="city" required>
                     <option value="" disabled selected>Select a City</option>
                     @foreach (\App\Constants::CITIES as $item)
                         <option value="{{ $item }}">{{ $item }}</option>
                     @endforeach
                 </select>
+                <div class="invalid-feedback">Please select a city.</div>
             </div>
         </div>
         <div class="col-sm-12">
             <div class="form-group">
-                <label for="state-select-id-1" class="form-label">State</label>
-                <select class="form-control" id="state-select-id-1" name="state">
+                <label for="state-select-id-1" class="form-label">State *</label>
+                <select class="form-control" id="state-select-id-1" name="state" required>
                     <option value="" disabled selected>Select a State</option>
                     <option value="Rhode Island">Rhode Island</option>
                 </select>
+                <div class="invalid-feedback">Please select a state.</div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="office-phone-id-1" class="form-label">Secondary No.</label>
-                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234">
+                <label for="office-phone-id-1" class="form-label">Secondary No. *</label>
+                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234" required>
+                <div class="invalid-feedback">Please enter a valid phone number.</div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="website-id-1" class="form-label">Website</label>
-                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL">
+                <label for="website-id-1" class="form-label">Website *</label>
+                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL" required>
+                <div class="invalid-feedback">Please enter a valid website URL.</div>
             </div>
         </div>
         <div class="col-sm-12">

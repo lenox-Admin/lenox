@@ -801,5 +801,16 @@
                 window.open($link.attr('href'), '_blank'); // open in new tab
             }
         });
+
+        $('#ratingForm').on('submit', function(e) {
+            var isRatingSelected = $('input[name="rating"]:checked').length > 0;
+
+            if (!isRatingSelected) {
+                e.preventDefault(); // Stop form submission
+                $('#ratingError').text('Please select a rating.');
+            } else {
+                $('#ratingError').text(''); // Clear error if selected
+            }
+        });
     </script>
 @endsection

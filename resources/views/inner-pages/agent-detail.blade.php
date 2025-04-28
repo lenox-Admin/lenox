@@ -474,7 +474,7 @@
 
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control"
+                            <input type="text" placeholder="Enter phone number" class="form-control mobile"
                                 id="phone_number" name="phone_number">
                         </div>
                     </div>
@@ -843,6 +843,16 @@
                 // For TikTok or Instagram
                 $link.addClass('other-videos'); // add the class to the link
                 window.open($link.attr('href'), '_blank'); // open in new tab
+            }
+        });
+        $('#ratingForm').on('submit', function(e) {
+            var isRatingSelected = $('input[name="rating"]:checked').length > 0;
+
+            if (!isRatingSelected) {
+                e.preventDefault(); // Stop form submission
+                $('#ratingError').text('Please select a rating.');
+            } else {
+                $('#ratingError').text(''); // Clear error if selected
             }
         });
     </script>

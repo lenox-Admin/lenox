@@ -364,6 +364,10 @@ class PagesController extends Controller
     public function maEviction(){
         return view('inner-pages.ma-eviction');
     }
+
+    public function coEviction(){
+        return view('inner-pages.co-eviction');
+    }
     
     public function riCityTownInfo(){
         return view('inner-pages.ri-city-and-town-info');
@@ -409,6 +413,10 @@ class PagesController extends Controller
         return view('inner-pages.ma-free-leases-and-other-documents');
     }
 
+    public function coDocuments(){
+        return view('inner-pages.co-free-leases-and-other-documents');
+    }
+
     public function realStateAgentListing(){
         return view('inner-pages.real-state-agent-listing');
     }
@@ -423,5 +431,13 @@ class PagesController extends Controller
 
     public function realestateagentprofileSetup(){
         return view('inner-pages.realestateagent-profile-setup');
+    }
+
+    public function ownerAd(User $user){
+        $data = [
+            'user' => $user,
+            'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        ];
+        return view('inner-pages.owner-detail', $data);
     }
 }

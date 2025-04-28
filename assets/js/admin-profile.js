@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
     const toggleEditForm = () => {
         const basicInfo = document.getElementById('basicInfo');
@@ -171,9 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const reader = new FileReader();
         reader.readAsDataURL(file);
+
         reader.onloadend = function () {
             const container = document.createElement('div');
             container.className = 'image-container';
+
+            // Create div for image + delete button
+            const imageArea = document.createElement('div');
+            imageArea.className = 'image-area';
+            imageArea.style.zIndex = '10';
+            imageArea.style.position = 'relative';
 
             const img = document.createElement('img');
             img.src = reader.result;
@@ -182,17 +190,51 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.className = 'delete-btn';
             deleteBtn.innerHTML = '&times;';
             deleteBtn.setAttribute('aria-label', 'Delete image');
-            deleteBtn.onclick = e => {
-                e.stopPropagation();
+            deleteBtn.onclick = (e) => {
+                e.stopPropagation(); // Prevent event from bubbling up
+                e.preventDefault();  // Prevent form submission (if any)
                 deleteImage(container);
+
+                // After deleting an image, decrement imageCount to maintain continuity
+                imageCount--; // Decrement imageCount when an image is deleted
             };
 
-            container.appendChild(img);
-            container.appendChild(deleteBtn);
+            imageArea.appendChild(img);
+            imageArea.appendChild(deleteBtn);
+
+            // Create div for title input
+            const titleBox = document.createElement('div');
+            titleBox.className = 'titlebox';
+            titleBox.style.zIndex = '20';
+            titleBox.style.position = 'relative';
+
+            // Increment imageCount before setting the name
+            imageCount++;
+
+            const input = document.createElement('input');
+            input.name = 'title_' + imageCount; // Dynamically set name as 'title_1', 'title_2', etc.
+            input.className = 'form-control';
+            input.placeholder = 'Enter title';
+            input.style.marginTop = '10px';
+
+            titleBox.appendChild(input);
+
+            // Now assemble all parts
+            container.appendChild(imageArea);
+            container.appendChild(titleBox);
+
             imagePreview.appendChild(container);
 
-            container.addEventListener('click', () => toggleImageSelection(container));
+            // Add event listener to container for image selection toggle
+            container.addEventListener('click', (e) => {
+                // Ensure that the click inside input or delete button doesn't trigger toggle
+                if (e.target !== input && e.target !== deleteBtn) {
+                    toggleImageSelection(container);
+                }
+            });
         };
+
+
     }
 
     function toggleImageSelection(container) {
@@ -413,65 +455,5 @@ $(document).ready(function() {
         $(container).css('background-image', `url(${originalImage})`);
         $(container).siblings('.action-icons').addClass('d-none');
         $(container).siblings('.edit-icon').removeClass('d-none');
-    });
-
-    $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
-        e.preventDefault();
-        $(this).next('input[type="file"]').click();
-    });
-
-    $(document).on('click', '.remove-file-icon', function(e) {
-        const fileInput = $(this).siblings(".hidden-file-input");
-        const fileNameElement = $(this).siblings(".file-name");
-        fileInput.val(""); // Clear the file input
-        fileNameElement.text("No file chosen");
-        $(this).hide(); // Hide the remove icon
-    });
-
-    // Update the file name when a file is selected
-    $(document).on('change', '.hidden-file-input', function(e) {
-        if(this.files[0]) {
-            const file = this.files[0];
-            const fileType = file.type;
-
-            // Check if the file is an image
-            if (!fileType.startsWith("image/")) {
-                toastr.error("Please upload a valid image file.");
-                $(this).val(""); // Clear the input
-                return;
-            }
-
-            // If it's an image, display the file name and show the remove icon
-            const fileName = file.name;
-            $(this).siblings(".file-name").text(fileName);
-            $(this).siblings(".remove-file-icon").show();
-        }
-    });
-
-    $('.delete-property').on('click', function() {
-        var mediaId = $(this).data('media-id');
-        var imageContainer = $(this).closest('.row');
-
-        if (confirm('Are you sure you want to delete?')) {
-            $.ajax({
-                url: '/new-dashboard/delete-media/' + mediaId,
-                type: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function (response) {
-                    if (response.success) {
-                        imageContainer.remove();
-                        $('#' + mediaId).remove();
-                    } else {
-                        alert('Failed to delete');
-                    }
-                },
-                error: function () {
-                    alert('An error occurred. Please try again.');
-                }
-            });
-            }
-        return false;
     });
 });

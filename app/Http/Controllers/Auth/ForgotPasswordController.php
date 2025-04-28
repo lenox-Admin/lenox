@@ -6,49 +6,73 @@ use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use App\User; // or App\Models\User depending on Laravel version
 
 class ForgotPasswordController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Password Reset Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller is responsible for handling password reset emails and
-    | includes a trait which assists in sending these notifications from
-    | your application to your users. Feel free to explore this trait.
-    |
-    */
-
     use SendsPasswordResetEmails;
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest');
     }
 
-
-    public function postEmail(Request $request)
+    public function sendResetLinkEmail(Request $request)
     {
+        Log::info('Inside sendResetLinkEmail', ['email' => $request->email]);
 
-        $this->validateEmail($request);
+        $request->validate([
+            'email' => 'required|email',
+        ]);
 
-        // We will send the password reset link to this user. Once we have attempted
-        // to send the link, we will examine the response then see the message we
-        // need to show to the user. Finally, we'll send out a proper response.
-        $response = $this->broker()->sendResetLink(
-            $request->only('email')
-        );
+        $user = User::where('email', $request->email)->first();
 
-        return $response == Password::RESET_LINK_SENT
-            ? $this->sendResetLinkResponse($response)
-            : $this->sendResetLinkFailedResponse($request, $response);
+        if (!$user) {
+            return response()->json([
+                'errors' => [
+                    'email' => [trans('passwords.user')],
+                ]
+            ], 422);
+        }
+
+        $token = Password::createToken($user);
+
+        $resetLink = url(route('password.reset', [
+            'token' => $token,
+            'email' => $request->email,
+        ], false));
+
+        $data = [
+            'email' => $request->email,
+            'name' => $user->name ?? $user->email,
+            'reset_link' => $resetLink,
+        ];
+
+        $emailTo = $request->email;
+        $subject = 'Reset Your Password';
+
+        try {
+            Mail::send('emails.auth.forgot_password', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+                $m->from(get_option('email_address'), get_option('site_name'));
+                $m->to($emailTo)->subject($subject);
+                $m->replyTo($data['email'], $data['name']);
+            });
+
+            return response()->json([
+                'message' => trans('passwords.sent')
+            ], 200);
+
+        } catch (\Exception $e) {
+            print_r($e->getMessage());print_r($e->getFile());print_r($e->getLine());exit;
+            Log::error($e);
+
+            return response()->json([
+                'errors' => [
+                    'email' => ['Failed to send reset link. Please try again.']
+                ]
+            ], 500);
+        }
     }
-
-
 }

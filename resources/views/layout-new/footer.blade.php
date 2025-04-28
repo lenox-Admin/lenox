@@ -1034,5 +1034,63 @@
     });
 </script>
 
+<script>
+$(document).ready(function() {
+    // Initialize all inputs with class "mobile"
+    $('.mobile').each(function() {
+        initMobileInput($(this));
+    });
+
+    // Validate form submission
+    $('form').on('submit', function(e) {
+        $(this).find('.mobile').each(function() {
+            let phoneNum = $(this).val().replace(/\D/g, '');
+            if (phoneNum.length !== 11) {
+                e.preventDefault();
+                $(this).closest('.form-group').find('.phone-error').remove();
+                $(this).closest('.form-group').append('<p class="help-block phone-error" style="color: #a94442;">Please enter a valid phone number</p>');
+                $(this).focus();
+                return false; // stop validation
+            }
+        });
+    });
+});
+
+function initMobileInput($input) {
+    // Set initial value
+    $input.val('1-');
+
+    // When user types
+    $input.on('input', function() {
+        let input = $(this).val().replace(/\D/g, '');
+
+        // Remove first "1" if user typed it themselves
+        if (input.startsWith('1')) {
+            input = input.substring(1);
+        }
+
+        let formatted = '1-';
+        if (input.length > 0) {
+            formatted += input.slice(0, 3);
+        }
+        if (input.length >= 4) {
+            formatted += '-' + input.slice(3, 6);
+        }
+        if (input.length >= 7) {
+            formatted += '-' + input.slice(6, 10);
+        }
+
+        $(this).val(formatted);
+    });
+
+    // Prevent deleting the "1-"
+    $input.on('keydown', function(e) {
+        const cursorPos = this.selectionStart;
+        if (cursorPos <= 2 && (e.key === 'Backspace' || e.key === 'Delete')) {
+            e.preventDefault();
+        }
+    });
+}
+</script>
 </body>
 </html>

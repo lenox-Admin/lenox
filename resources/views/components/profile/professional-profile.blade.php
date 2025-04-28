@@ -301,7 +301,7 @@
 
                 @if($userData->media->isNotEmpty())
                 @foreach($userData->media->chunk(6) as $chunk)
-                <div class="row g-3">
+                <div class="row g-3" style="margin-top: 20px;">
                     @foreach($chunk as $media)
                     <div class="col-md-2" id="{{ $media->id }}">
                         <img src="{{ asset('files/' . $media->media_name) }}"
@@ -648,8 +648,8 @@
 
                     @if($userData->media->isNotEmpty())
                     @foreach($userData->media->chunk(6) as $chunk)
-                    <div class="row g-3">
-                        @foreach($chunk as $media)
+                    <div class="row g-3" style="margin-top: 20px;">
+                        @foreach($chunk as $key => $media)
                         <div class="col-md-2 position-relative">
                             <img src="{{ asset('files/' . $media->media_name) }}"
                                 class="img-fluid rounded gallery-img" alt="Work photo">
@@ -657,6 +657,8 @@
                                 data-media-id="{{ $media->id }}">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
+                            <input type="text" class="form-control" value="{{$media->media_title}}" name="media_title_{{$media->id}}" placeholder="Enter title">
+                            <br/>
                         </div>
                         @endforeach
                     </div>

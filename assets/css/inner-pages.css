@@ -1418,6 +1418,11 @@ p.big-text {
   line-height: 14px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.property-details #read-more-text {
+  margin-bottom: 10px;
 }
 
 .professional-tab-section {
@@ -1433,10 +1438,18 @@ p.big-text {
   height: 100%;
 }
 
+.professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered {
+  margin-top: 0;
+}
+.professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered:hover,
+.professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered:focus {
+  color: #fff;
+}
+
 .firm-top {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .firm-logo {
@@ -1448,6 +1461,7 @@ p.big-text {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 100%;
 }
 
 .firm-rating {
@@ -1467,7 +1481,7 @@ p.big-text {
   font-style: normal;
   font-weight: 700;
   margin: 0 0 5px;
-  line-height: 30px;
+  line-height: 26px;
 }
 
 .firm-address p a {
@@ -1487,7 +1501,7 @@ p.big-text {
 }
 
 .firm-social-media img {
-  width: 40px;
+  width: 38px;
   height: auto;
 }
 
@@ -1547,8 +1561,8 @@ p.big-text {
 }
 
 .specialties-top .agent-image {
-  flex: 0 0 170px;
-  height: 170px;
+  flex: 0 0 164px;
+  height: 164px;
   border-radius: 50%;
 }
 
