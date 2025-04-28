@@ -144,11 +144,11 @@
             @php
                 $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
             @endphp
-            <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
+            <div class="prop-detail-boxes property-feature {{ $hasFeatures ? 'property-feature' : '' }}">
 
                 @foreach ($features as $feature)
                     @if ($feature)
-                        <div class="prop-detail-box w-25">{{ $feature }}</div>
+                        <div class="prop-detail-box w-50">{{ $feature }}</div>
                     @endif
                 @endforeach
             </div>
@@ -170,7 +170,7 @@
                     <div class="prop-detail-boxes property-feature">
                         @foreach ($features as $feature)
                             @if ($feature)
-                                <div class="prop-detail-box w-25">{{ $feature }}</div>
+                                <div class="prop-detail-box w-50">{{ $feature }}</div>
                             @endif
                         @endforeach
                     </div>
@@ -185,7 +185,7 @@
                 <div class="prop-detail-boxes property-feature">
                     @foreach ($details as $key => $details)
                         @if ($details)
-                            <div class="prop-detail-box w-25">{{ $details }}</div>
+                            <div class="prop-detail-box w-50">{{ $details }}</div>
                         @endif
                     @endforeach
                 </div>
