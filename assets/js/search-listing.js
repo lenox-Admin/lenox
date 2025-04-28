@@ -127,6 +127,7 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
 
  function prepareSearchQueryParams(formClass) {
     console.log("Preparing search query params for class:", formClass);
+    filters.category = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
     if (formClass.includes("priceFilter")) {
         filters.min_price = $('#min_price').val();
         filters.max_price = $('#max_price').val();
@@ -234,24 +235,23 @@ function submitSaveSearch() {
         method: 'POST',
         data: payload,
         headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Assuming Laravel CSRF token is used
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         },
         success: function(data) {
-            if (data.status == 1){
+            if (data.status == 1) {
                 toastr.success("Search saved successfully!");
-            }else {
+            } else {
                 if (data.redirect_url){
                     location.href= data.redirect_url;
                 }
+                if (data.status !== 1) {
+                    toastr.error("Something went wrong. Please try again.");
+                }
             }
         },
-        error: function(data) {
-            
-            if (data.redirect_url){
-                location.href= data.redirect_url;
-            }
+        error: function(xhr, status, error) {
             toastr.error("Something went wrong. Please try again.");
-            console.error(data.msg);
+            console.error(xhr.responseText);
         }
     });
 }

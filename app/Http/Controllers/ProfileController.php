@@ -13,6 +13,7 @@ use App\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Validator;
 
 class ProfileController extends Controller
 {
@@ -340,13 +341,16 @@ class ProfileController extends Controller
 
             // Save media (work photos)
             if ($request->hasFile('work_photos')) {
-                foreach ($request->file('work_photos') as $photo) {
-                    $path = $photo->store('files', 'public');
-                    $fileName = basename($path);
-
+                foreach ($request->file('work_photos') as $key => $photo) {
+                    //$path = $photo->store('files', 'public');
+                    $name = $photo->getClientOriginalName();
+                    $photo->move(public_path().'/files/', $name);
+                    $titleKey = 'title_' . ($key + 1);
+                    $mediaTitle = $request->input($titleKey, '');
                     Media::create([
                         'user_id' => $id,
-                        'media_name' => $fileName,
+                        'media_name' => $name,
+                        'media_title' => $mediaTitle,
                         'type' => 'image',
                     ]);
                 }

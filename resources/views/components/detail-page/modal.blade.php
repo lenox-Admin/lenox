@@ -112,7 +112,7 @@
 
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control"
+                            <input type="text" placeholder="Enter phone number" class="form-control mobile"
                                 id="phone_number" name="phone_number">
                         </div>
                     </div>

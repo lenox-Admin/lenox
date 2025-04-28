@@ -167,10 +167,10 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <h3>Property Features</h3>
-                    <div class="prop-detail-boxes">
+                    <div class="prop-detail-boxes property-feature">
                         @foreach ($features as $feature)
                             @if ($feature)
-                                <div class="prop-detail-box w-25 btn-primary-bordered">{{ $feature }}</div>
+                                <div class="prop-detail-box w-25">{{ $feature }}</div>
                             @endif
                         @endforeach
                     </div>
@@ -182,10 +182,10 @@
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <h3>Property Details</h3>
-                <div class="prop-detail-boxes">
+                <div class="prop-detail-boxes property-feature">
                     @foreach ($details as $key => $details)
                         @if ($details)
-                            <div class="prop-detail-box w-25 btn-primary-bordered">{{ $details }}</div>
+                            <div class="prop-detail-box w-25">{{ $details }}</div>
                         @endif
                     @endforeach
                 </div>
@@ -197,3 +197,8 @@
 @if ($ad->sale_type == 'Multi-Family')
     @include('components.detail-page.unit-details')
 @endif
+<style>
+    .prop-detail-boxes.property-feature .prop-detail-box:before{
+        background : #000;
+    }
+</style>
