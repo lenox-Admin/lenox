@@ -65,6 +65,7 @@ class ForgotPasswordController extends Controller
             ], 200);
 
         } catch (\Exception $e) {
+            print_r($e->getMessage());print_r($e->getFile());print_r($e->getLine());exit;
             Log::error($e);
 
             return response()->json([
