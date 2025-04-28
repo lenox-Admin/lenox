@@ -1845,6 +1845,10 @@ h3.property-price {
   gap: 16px;
 }
 
+.attachments-list a.btn {
+  color: #000;
+}
+
 .attachments-list a img {
   margin: -5px 8px 0 0;
 }
