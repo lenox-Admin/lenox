@@ -353,41 +353,40 @@ class ProfileController extends Controller
 
         }
         else {
-
-        $validatedData = $request->validate([
-            'first_name' => 'required|string|max:50',
-            'last_name' => 'nullable|string|max:50',
-            'category' => 'nullable|string|max:100',
-            'company' => 'nullable|string|max:100',
-            'title' => 'nullable|string|max:255',
-            'street_number' => 'nullable|string|max:50',
-            'street_name' => 'nullable|string|max:100',
-            'street_type' => 'nullable|string|max:100',
-            'unit_no' => 'nullable|string|max:50',
-            'state' => 'nullable|string|max:50',
-            'city' => 'nullable|string|max:50',
-            'zip_code' => 'nullable|string|max:20',
-            'mobile' => 'nullable|string|max:20',
-            'office_phone' => 'nullable|string|max:20',
-            'description' => 'nullable|string|max:500',
-            'twitter' => 'nullable|max:255',
-            'facebook' => 'nullable|max:255',
-            'instagram' => 'nullable|max:255',
-            'pintrest' => 'nullable|max:255',
-            'linkedin' => 'nullable|max:255',
-            'tiktok' => 'nullable|max:255',
-            'video' => 'nullable|url|max:255',
-            'video2' => 'nullable|url|max:255',
-            'video3' => 'nullable|url|max:255',
-            'video4' => 'nullable|url|max:255',
-            'video2_title' => 'nullable|max:255',
-            'video3_title' => 'nullable|max:255',
-            'video4_title' => 'nullable|max:255',
-            'work_photos.*' => 'nullable|image|max:2048',
-        ]);
+            $validatedData = $request->validate([
+                'first_name' => 'required|string|max:50',
+                'last_name' => 'nullable|string|max:50',
+                'category' => 'nullable|string|max:100',
+                'company' => 'nullable|string|max:100',
+                'title' => 'nullable|string|max:255',
+                'street_number' => 'nullable|string|max:50',
+                'street_name' => 'nullable|string|max:100',
+                'street_type' => 'nullable|string|max:100',
+                'unit_no' => 'nullable|string|max:50',
+                'state' => 'nullable|string|max:50',
+                'city' => 'nullable|string|max:50',
+                'zip_code' => 'nullable|string|max:20',
+                'mobile' => 'nullable|string|max:20',
+                'office_phone' => 'nullable|string|max:20',
+                'description' => 'nullable|string|max:500',
+                'twitter' => 'nullable|max:255',
+                'facebook' => 'nullable|max:255',
+                'instagram' => 'nullable|max:255',
+                'pintrest' => 'nullable|max:255',
+                'linkedin' => 'nullable|max:255',
+                'tiktok' => 'nullable|max:255',
+                'video' => 'nullable|url|max:255',
+                'video2' => 'nullable|url|max:255',
+                'video3' => 'nullable|url|max:255',
+                'video4' => 'nullable|url|max:255',
+                'video2_title' => 'nullable|max:255',
+                'video3_title' => 'nullable|max:255',
+                'video4_title' => 'nullable|max:255',
+                'work_photos.*' => 'nullable|image|max:2048',
+            ]);
 
             // Save user data
-            $user = $user->update([
+            $user->update([
                 'first_name' => $validatedData['first_name'],
                 'last_name' => $validatedData['last_name'],
                 'category' => $validatedData['category'] ?? null,
@@ -418,22 +417,78 @@ class ProfileController extends Controller
                 'video4_title' => $validatedData['video4_title'] ?? null,
             ]);
 
-            // Save media (work photos)
-            if ($request->hasFile('work_photos')) {
-                foreach ($request->file('work_photos') as $photo) {
-                    $path = $photo->store('files', 'public');
-                    $fileName = basename($path);
+            $this->storeSoldProperties($request, $user);
+        }
+        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+    }
+
+    protected function storeSoldProperties($request, $user)
+    {
+        $input = [];
+        if ($request->has('property')) {
+            // Preload all user's media once (1 query)
+            $userMedia = Media::where('user_id', $user->id)
+                            ->where('ref', 'user')
+                            ->get()
+                            ->keyBy(function ($item) {
+                                // Find which image slot (img1, img2, etc.)
+                                foreach (range(1, 9) as $i) {
+                                    if ($item->{"img$i"} == 1) {
+                                        return "img$i";
+                                    }
+                                }
+                                return null;
+                            });
+
+            foreach (range(0, 8) as $key) {
+                $property = $request->input("property.$key", []);
+                $columnNumber = ($key) ? ($key + 1) : '';
+                $index = $key+1;
+                $input += [
+                    "agent_addy$columnNumber" => isset($property['address']) ? trim($property['address']) : null,
+                    "agent_sold$columnNumber" => isset($property['selling_price']) 
+                        ? str_replace(',', '', trim($property['selling_price'])) 
+                        : null,
+                    "agent_rep$columnNumber"  => isset($property['representation']) ? trim($property['representation']) : null,
+                ];                
+
+                $deleteFlag = $property['delete_image'] ?? 0;
+                $fileInputName = "property.$key.image";
+                $mediaKey = "img$index";
+                $existingMedia = $userMedia->get($mediaKey);
+                // Delete old media if flag set or new file uploaded
+                if ($deleteFlag == 1 || $request->hasFile($fileInputName)) {
+                    if ($existingMedia) {
+                        $filePath = public_path('files/' . $existingMedia->media_name);
+                        if (file_exists($filePath)) {
+                            @unlink($filePath);
+                        }
+                        $existingMedia->delete();
+                    }
+                }
+
+                // Upload new image if file uploaded
+                if ($request->hasFile($fileInputName)) {
+                    $image = $request->file($fileInputName);
+                    $name = time() . '_' . $image->getClientOriginalName();
+                    $image->move(public_path('files/'), $name);
 
                     Media::create([
-                        'user_id' => $id,
-                        'media_name' => $fileName,
-                        'type' => 'image',
+                        'user_id'    => $user->id,
+                        'media_name' => $name,
+                        'type'       => 'image',
+                        'storage'    => get_option('default_storage'),
+                        'ref'        => 'user',
+                        'img' . $index => 1
                     ]);
                 }
             }
         }
-        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+        $user->update($input);
+
+        return $user;
     }
+
 
     public function uploadProfileImage(Request $request)
     {

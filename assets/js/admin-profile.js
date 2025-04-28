@@ -417,7 +417,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
         e.preventDefault();
-        $(this).next('input').click();
+        $(this).next('input[type="file"]').click();
     });
 
     $(document).on('click', '.remove-file-icon', function(e) {

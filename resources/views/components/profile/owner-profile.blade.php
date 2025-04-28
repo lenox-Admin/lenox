@@ -47,6 +47,12 @@ input[type='file'] {
     color: #385399;
     font-size: 22px;
 }
+
+#addMoreProperty {
+    background: none;
+    border: none;
+    color: #385399;
+}
 </style>
 <div class="main-content">
 
@@ -440,20 +446,33 @@ input[type='file'] {
             <div class="card">
                 <div class="card-body">
                     <h2 class="card-title mb-4">Sold Properties</h2>
-
                     @if($userData->media->isNotEmpty())
-                    @foreach($userData->media->chunk(6) as $chunk)
-                    <div class="row g-3">
-                        @foreach($chunk as $media)
-                        <div class="col-md-2" id="{{ $media->id }}">
-                            <img src="{{ asset('files/' . $media->media_name) }}"
-                                class="img-fluid rounded gallery-img" alt="Work photo">
-                        </div>
+                        @php
+                            if ($userData->is_agent()) {
+                                $medias = $userData->media->sortBy(function($media) {
+                                    foreach (range(1, 9) as $i) {
+                                        if (!empty($media->{"img$i"})) {
+                                            return $i; // Sort by the img number
+                                        }
+                                    }
+                                    return 999; // No imgX field found
+                                });
+                            } else {
+                                $medias = $userData->media;
+                            }
+                        @endphp
+                        @foreach($medias->chunk(6) as $chunk)
+                            <div class="row g-3">
+                                @foreach($chunk as $media)
+                                <div class="col-md-2" id="{{ $media->id }}">
+                                    <img src="{{ asset('files/' . $media->media_name) }}"
+                                        class="img-fluid rounded gallery-img" alt="Work photo">
+                                </div>
+                                @endforeach
+                            </div>
                         @endforeach
-                    </div>
-                    @endforeach
                     @else
-                    <p>No media found.</p>
+                        <p>No media found.</p>
                     @endif
                 </div>
             </div>
@@ -642,12 +661,10 @@ input[type='file'] {
                 <!-- Work Photos Section -->
                 <div class="card mb-4">
                     <div class="card-body">
-                        @if($userData->user_type == "agent")
+                        @if($userData->is_agent())
                             <h2 class="card-title mb-4">Sold Properties</h2>
                         @else
                             <h2 class="card-title mb-4">My Work Photos</h2>
-                        @endif
-                        @if($userData->user_type != "agent")
                             <div class="drag-drop-zone" id="dropZone">
                                 <p class="mb-0">Drag & Drop here or Browse to upload images</p>
                                 <input type="file" id="fileInput" multiple accept="image/*" class="d-none" name="work_photos[]">
@@ -661,99 +678,128 @@ input[type='file'] {
                             <!-- Images will be added here -->
                         </div>
 
-                        @if($userData->media->isNotEmpty())
-                            @foreach($userData->media->chunk(6) as $chunk)
-                                <div class="row g-3">
-                                    @foreach($chunk as $key => $media)
-                                        @if($userData->user_type == "agent")
-                                            <div class="row">
-                                                <div class="property-container">
-                                                    <div class="addProperty" data-property-index="1">
-                                                        <div class="col-sm-12">
-                                                            <div class="form-group">
-                                                                <div class="header-row">
-                                                                    <h4 class="left-text">Property {{$key + 1}}</h4>
-                                                                    <div class="right-text remove-property-btn delete-property" data-media-id="{{ $media->id }} ">
-                                                                        <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                    </div>
-                                                                </div>
-                                                                <label for="address-input-1" class="form-label">Address</label>
-                                                                @php
-                                                                    $index = $key + 1;
-                                                                    $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
-                                                                    $value = $userData->$field ?? '';
-                                                                @endphp
-                                                                <input type="text" class="form-control" data="{{$field }}" value="{{ $value }} " id="address-input-{{$key + 1}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-6">
-                                                            <div class="form-group">
-                                                                <label for="selling-input-1" class="form-label">Selling Price</label>
-                                                                @php
-                                                                    $index = $key + 1;
-                                                                    $field = $key === 0 ? 'agent_sold' : "agent_sold$index";
-                                                                    $value = $userData->$field ?? '';
-                                                                @endphp
-                                                                <input type="text" data-type="number" value="{{ $value }} " class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key + 1}}][selling_price]" placeholder="Your selling price in dollars">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-6">
-                                                                <div>
-                                                                    <label class="d-block">Who did you represent?</label>
-                                                                </div>
-                                                                <div class="form-group mt-4 mb-0 d-flex">
-                                                                    @php
-                                                                        $index = $key + 1;
-                                                                        $field = $key === 0 ? 'agent_rep' : "agent_rep$index";
-                                                                        $value = $userData->$field ?? '';
-                                                                    @endphp
-                                                                    <div class="radio-inline custom-radio">
-                                                                        <label>
-                                                                            <input type="radio" name="{{ $field }}" value="buyer" {{ $value === 'buyer' ? 'checked' : '' }}>
-                                                                            Buyer
-                                                                        </label>
-                                                                    </div>
-                                                                    <div class="radio-inline custom-radio">
-                                                                        <label>
-                                                                            <input type="radio" name="{{ $field }}" value="seller" {{ $value === 'seller' ? 'checked' : '' }}>
-                                                                            Seller
-                                                                        </label>
-                                                                    </div>
-                                                                    <div class="radio-inline custom-radio">
-                                                                        <label>
-                                                                            <input type="radio" name="{{ $field }}" value="Buyer & Seller" {{ $value === 'Buyer & Seller' ? 'checked' : '' }}>
-                                                                            Both
-                                                                        </label>
-                                                                    </div>
-                                                                </div>
-                                                        </div>
-                                                        <div class="col-sm-12">
-                                                            <div class="form-group">
-                                                                <div class="col-sm-12 file-input-container">
-                                                                    <button class="choose-image-btn">Choose an image</button>
-                                                                    <input type="file" class="hidden-file-input" name="property[0][image]">
-                                                                    <span class="file-name">No file chosen</span>
-                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-12 mt-3">
-                                                            <div class="img-container" id="previewImg0"></div>
-                                                            <hr>
+                        @if($userData->is_agent())
+                            @foreach (range(0,8) as $key)
+                                @php
+                                    $index = $key + 1;
+                                    $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
+                                    $value = $userData->$field ?? '';
+                                
+                                    $soldField = $key === 0 ? 'agent_sold' : "agent_sold$index";
+                                    $soldValue = $userData->$soldField ?? '';
+                                
+                                    $repField = $key === 0 ? 'agent_rep' : "agent_rep$index";
+                                    $repFieldValue = $userData->$repField ?? '';
+                                
+                                    $media = $userData->media->where("img$index", 1)->first();
+                                    $image = ($media) ? asset('files/' . $media->media_name) : null;
+                                @endphp
+                                
+                                @if (!empty($value) || !empty($soldValue) || !empty($repFieldValue) || !empty($image) || $loop->first)
+                                    <div class="row">
+                                        <div class="property-container">
+                                            <div class="addProperty" data-property-index="1">
+                                                <div class="col-sm-12">
+                                                    <div class="header-row d-flex justify-content-between">
+                                                        <h4 class="left-text">Property {{$key + 1}}</h4>
+                                                        <div class="right-text remove-property-btn delete-property">
+                                                            <i class="fa fa-trash" aria-hidden="true"></i>
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="address-input-1" class="form-label">Address</label>
+                                                        <input type="text" class="form-control" data="{{ $field }}" value="{{ $value }} " id="address-input-{{$index}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="selling-input-1" class="form-label">Selling Price</label>
+                                                        <input type="text" data-type="number" value="{{ $soldValue }} " class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6 col-md-6 d-flex justify-content-center position-relative" style="flex-direction:column">
+                                                    <div class="image-preview-wrapper" style="position:relative; margin: 0 auto 10px;">
+                                                        <img id="image-preview-{{ $key }}" 
+                                                             src="{{ $image ?? asset('uploads/placeholder.png') }}" 
+                                                             class="w-100 img-fluid rounded gallery-img" 
+                                                             alt="Work photo"
+                                                             style="width: 200px;">
+                                                
+                                                        @if (!empty($image))
+                                                            <button style="position:absolute; top:10px; right:10px; font-size:14px;" class="btn btn-danger btn-sm delete-image-icon">
+                                                                <i class="fas fa-trash-alt"></i>
+                                                            </button>
+                                                        @endif
+                                                    </div>
+                                                
+                                                    <label class="d-flex justify-content-center" for="image-input-{{ $index }}">
+                                                        <button type="button" class="btn btn-lg select-image-btn">Select logo</button>
+                                                        <input type="file"
+                                                            id="image-input-{{ $index }}"
+                                                            class="hidden-file-input" 
+                                                            name="property[{{ $key }}][image]" 
+                                                            data-preview-id="image-preview-{{ $key }}" 
+                                                            data-delete-flag-name="property[{{ $key }}][delete_image]" 
+                                                            style="display:none;">
+                                                    </label>
+                                                
+                                                    <!-- Hidden input for delete flag -->
+                                                    <input type="hidden" name="property[{{ $key }}][delete_image]" value="0">
+                                                </div>
+                                                
+                                                <div class="col-sm-6">
+                                                    <div>
+                                                        <label class="d-block">Who did you represent?</label>
+                                                    </div>
+                                                    <div class="form-group mt-4 mb-0 d-flex">
+                                                        <div class="radio-inline custom-radio">
+                                                            <label>
+                                                                <input type="radio" name="property[{{$key}}][representation]" value="buyer" {{ $repFieldValue === 'buyer' ? 'checked' : '' }}>
+                                                                Buyer
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio-inline custom-radio">
+                                                            <label>
+                                                                <input type="radio" name="property[{{$key}}][representation]" value="seller" {{ $repFieldValue === 'seller' ? 'checked' : '' }}>
+                                                                Seller
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio-inline custom-radio">
+                                                            <label>
+                                                                <input type="radio" name="property[{{$key}}][representation]" value="Buyer & Seller" {{ $repFieldValue === 'Buyer & Seller' ? 'checked' : '' }}>
+                                                                Both
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
                                             </div>
-                                        @else
-                                            <div class="col-md-2 position-relative">
-                                                <img src="{{ asset('files/' . $media->media_name) }}"
-                                                    class="img-fluid rounded gallery-img" alt="Work photo">
-                                                <button class="btn btn-danger btn-sm delete-image"
-                                                    data-media-id="{{ $media->id }}">
-                                                    <i class="fas fa-trash-alt"></i>
-                                                </button>
-                                            </div>
-                                        @endif
+                                        </div>
+                                    </div>
+                                @endif
+                            @endforeach
+                            <div id="appendPropertyHere"></div>
+                            <div class="col-sm-12">
+                                <div class="form-group add-more">
+                                    <div class="header-row text-right">
+                                        <button style="border:none; " id="addMoreProperty">+ Add another property</button>
+                                    </div>
+                                </div>
+                            </div>
+                        @elseif($userData->media->isNotEmpty())
+                            @foreach($userData->media->chunk(6) as $chunk)
+                                <div class="row g-3">
+                                    @foreach($chunk as $key => $media)
+                                        <div class="col-md-2 position-relative">
+                                            <img src="{{ asset('files/' . $media->media_name) }}"
+                                                class="img-fluid rounded gallery-img" alt="Work photo">
+                                            <button class="btn btn-danger btn-sm delete-image"
+                                                data-media-id="{{ $media->id }}">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </div>
                                     @endforeach
                                 </div>
                             @endforeach

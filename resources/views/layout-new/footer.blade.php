@@ -1015,6 +1015,23 @@
             document.activeElement.blur();
         }
     });
+
+    // Format number with commas while typing
+    $(document).on('input', "input[data-type='number']", function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (!isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        } else {
+            $(this).val(0);
+        }
+    });
+
+    $("input[data-type='number']").each(function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (value.length && !isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        }
+    });
 </script>
 
 </body>
