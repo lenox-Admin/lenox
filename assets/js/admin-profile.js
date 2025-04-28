@@ -457,3 +457,9 @@ $(document).ready(function() {
         $(container).siblings('.edit-icon').removeClass('d-none');
     });
 });
+
+// Open file input when clicking on cropper area
+$(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
+    e.preventDefault();
+    $(this).next('input').click();
+});
