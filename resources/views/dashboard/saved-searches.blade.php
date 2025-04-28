@@ -26,7 +26,7 @@
                                     @foreach ($saveSearch as $row)                
                                         <tr>
                                             <td>
-                                            <a href="{{ url('/search-results?category=residential_sale&' . $row->query_param) }}" target="_blank">
+                                            <a href="{{ url('/search-results?' . $row->query_param) }}" target="_blank">
                                                {{ $row->name }}
                                             </a>
                                             </td>
