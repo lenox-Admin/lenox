@@ -170,7 +170,7 @@
                     <div class="prop-detail-boxes">
                         @foreach ($features as $feature)
                             @if ($feature)
-                                <div class="prop-detail-box w-50 btn-primary-bordered">{{ $feature }}</div>
+                                <div class="prop-detail-box w-25 btn-primary-bordered">{{ $feature }}</div>
                             @endif
                         @endforeach
                     </div>
@@ -185,7 +185,7 @@
                 <div class="prop-detail-boxes">
                     @foreach ($details as $key => $details)
                         @if ($details)
-                            <div class="prop-detail-box w-50 btn-primary-bordered">{{ $details }}</div>
+                            <div class="prop-detail-box w-25 btn-primary-bordered">{{ $details }}</div>
                         @endif
                     @endforeach
                 </div>

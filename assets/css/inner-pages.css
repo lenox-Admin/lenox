@@ -1418,7 +1418,11 @@ p.big-text {
   line-height: 14px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  margin: 8px 0 12px;
+  margin: 0 0 16px;
+}
+
+.property-details #read-more-text {
+  margin-bottom: 10px;
 }
 
 .professional-tab-section {
