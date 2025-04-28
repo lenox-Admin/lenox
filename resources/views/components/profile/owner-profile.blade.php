@@ -1,3 +1,53 @@
+<style>
+.file-input-container {
+    border-radius: 10px;
+    border: 1px solid #1c3880;
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4px 4px;
+    position: relative;
+}
+.choose-image-btn, .choose-pdf-btn {
+    width: 185px;
+    height: 36px !important;
+    border-radius: 10px 0px 0px 0px;
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+    background: rgba(188, 188, 188, 1);
+    position: relative;
+    z-index: 100000;
+    cursor: pointer;
+    font-weight: bold;
+}
+input[type='file'] {
+    display: none !important;
+}
+.file-name {
+    margin-left: 10px;
+    font-style: italic;
+    color: #555;
+    white-space: nowrap;
+    min-width: 0;
+    max-width: calc(100% - 220px);
+    overflow: hidden;
+    display: block;
+    text-overflow: ellipsis;
+}
+.remove-file-icon {
+    color: #a50909;
+    margin-left: 10px;
+    font-size: 16px;
+    display: inline-block;
+}
+.right-text {
+    cursor: pointer;
+}
+.remove-property-btn {
+    color: #385399;
+    font-size: 22px;
+}
+</style>
 <div class="main-content">
 
     <h1 class="text-center">My Profile</h1>
@@ -5,10 +55,10 @@
 
     <div class="profile-container">
         <div class="profile-images">
-            @if (!$userData->is_landlord())    
+            @if (!$userData->is_landlord())
                 <!-- Company Logo Section -->
                 <div class="image-wrapper">
-                    <div id="company-logo-cropper-container" class="cropme-container" 
+                    <div id="company-logo-cropper-container" class="cropme-container"
                         data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/img/lenox-round-logo.svg') }}">
                     </div>
                     <div class="loader d-none"></div>
@@ -23,10 +73,10 @@
                     <p>My Company Logo</p>
                 </div>
             @endif
-    
+
             <!-- Profile Photo Section -->
             <div class="image-wrapper">
-                <div id="profile-photo-cropper-container" class="cropme-container" 
+                <div id="profile-photo-cropper-container" class="cropme-container"
                      data-initial-image="{{ $userData->photo ? asset('uploads/avatar/' . $userData->photo) : asset('assets/images/profile-avatar.svg') }}">
                 </div>
                 <div class="loader d-none"></div>
@@ -41,8 +91,8 @@
                 <p>My Profile Photo</p>
             </div>
         </div>
-    </div>    
-    
+    </div>
+
 
     <div class="alerts-container"></div>
 
@@ -143,7 +193,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row g-4">
                     <div class="col-md-3">
                         <div class="mb-3">
@@ -182,7 +232,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="mb-3">
@@ -221,7 +271,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row g-4">
                     <div class="col-md-12">
                         <div class="mb-3">
@@ -329,7 +379,7 @@
                     </div>
                 </div>
             </div>
-        </div>        
+        </div>
 
         <!-- Videos Section -->
         <div class="card mb-4">
@@ -541,7 +591,7 @@
             <!-- Videos Section -->
             <div class="card mb-4">
                 <div class="card-body">
-                    <h2 class="card-title mb-4"> 
+                    <h2 class="card-title mb-4">
                         @if (!$userData->is_landlord())
                             Video
                         @else
@@ -592,13 +642,19 @@
                 <!-- Work Photos Section -->
                 <div class="card mb-4">
                     <div class="card-body">
-                        <h2 class="card-title mb-4">My Work Photos</h2>
-                        <div class="drag-drop-zone" id="dropZone">
-                            <p class="mb-0">Drag & Drop here or Browse to upload images</p>
-                            <input type="file" id="fileInput" multiple accept="image/*" class="d-none" name="work_photos[]">
-                            <button type="button" class="btn btn-secondary mt-2"
-                                onclick="document.getElementById('fileInput').click()">Browse</button>
-                        </div>
+                        @if($userData->user_type == "agent")
+                            <h2 class="card-title mb-4">Sold Properties</h2>
+                        @else
+                            <h2 class="card-title mb-4">My Work Photos</h2>
+                        @endif
+                        @if($userData->user_type != "agent")
+                            <div class="drag-drop-zone" id="dropZone">
+                                <p class="mb-0">Drag & Drop here or Browse to upload images</p>
+                                <input type="file" id="fileInput" multiple accept="image/*" class="d-none" name="work_photos[]">
+                                <button type="button" class="btn btn-secondary mt-2"
+                                    onclick="document.getElementById('fileInput').click()">Browse</button>
+                            </div>
+                        @endif
                         <div class="alerts-container mt-3"></div>
 
                         <div class="uploaded-images mb-3" id="imagePreview">
@@ -608,15 +664,96 @@
                         @if($userData->media->isNotEmpty())
                             @foreach($userData->media->chunk(6) as $chunk)
                                 <div class="row g-3">
-                                    @foreach($chunk as $media)
-                                    <div class="col-md-2 position-relative">
-                                        <img src="{{ asset('files/' . $media->media_name) }}"
-                                            class="img-fluid rounded gallery-img" alt="Work photo">
-                                        <button class="btn btn-danger btn-sm delete-image"
-                                            data-media-id="{{ $media->id }}">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </button>
-                                    </div>
+                                    @foreach($chunk as $key => $media)
+                                        @if($userData->user_type == "agent")
+                                            <div class="row">
+                                                <div class="property-container">
+                                                    <div class="addProperty" data-property-index="1">
+                                                        <div class="col-sm-12">
+                                                            <div class="form-group">
+                                                                <div class="header-row">
+                                                                    <h4 class="left-text">Property {{$key + 1}}</h4>
+                                                                    <div class="right-text remove-property-btn delete-property" data-media-id="{{ $media->id }} ">
+                                                                        <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <label for="address-input-1" class="form-label">Address</label>
+                                                                @php
+                                                                    $index = $key + 1;
+                                                                    $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
+                                                                    $value = $userData->$field ?? '';
+                                                                @endphp
+                                                                <input type="text" class="form-control" data="{{$field }}" value="{{ $value }} " id="address-input-{{$key + 1}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label for="selling-input-1" class="form-label">Selling Price</label>
+                                                                @php
+                                                                    $index = $key + 1;
+                                                                    $field = $key === 0 ? 'agent_sold' : "agent_sold$index";
+                                                                    $value = $userData->$field ?? '';
+                                                                @endphp
+                                                                <input type="text" data-type="number" value="{{ $value }} " class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key + 1}}][selling_price]" placeholder="Your selling price in dollars">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                                <div>
+                                                                    <label class="d-block">Who did you represent?</label>
+                                                                </div>
+                                                                <div class="form-group mt-4 mb-0 d-flex">
+                                                                    @php
+                                                                        $index = $key + 1;
+                                                                        $field = $key === 0 ? 'agent_rep' : "agent_rep$index";
+                                                                        $value = $userData->$field ?? '';
+                                                                    @endphp
+                                                                    <div class="radio-inline custom-radio">
+                                                                        <label>
+                                                                            <input type="radio" name="{{ $field }}" value="buyer" {{ $value === 'buyer' ? 'checked' : '' }}>
+                                                                            Buyer
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="radio-inline custom-radio">
+                                                                        <label>
+                                                                            <input type="radio" name="{{ $field }}" value="seller" {{ $value === 'seller' ? 'checked' : '' }}>
+                                                                            Seller
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="radio-inline custom-radio">
+                                                                        <label>
+                                                                            <input type="radio" name="{{ $field }}" value="Buyer & Seller" {{ $value === 'Buyer & Seller' ? 'checked' : '' }}>
+                                                                            Both
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="col-sm-12">
+                                                            <div class="form-group">
+                                                                <div class="col-sm-12 file-input-container">
+                                                                    <button class="choose-image-btn">Choose an image</button>
+                                                                    <input type="file" class="hidden-file-input" name="property[0][image]">
+                                                                    <span class="file-name">No file chosen</span>
+                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-12 mt-3">
+                                                            <div class="img-container" id="previewImg0"></div>
+                                                            <hr>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @else
+                                            <div class="col-md-2 position-relative">
+                                                <img src="{{ asset('files/' . $media->media_name) }}"
+                                                    class="img-fluid rounded gallery-img" alt="Work photo">
+                                                <button class="btn btn-danger btn-sm delete-image"
+                                                    data-media-id="{{ $media->id }}">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </div>
+                                        @endif
                                     @endforeach
                                 </div>
                             @endforeach

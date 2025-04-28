@@ -254,7 +254,7 @@ $(document).ready(function() {
     function initializeCropper(input, container, cropper) {
         const imageUrl = $(container).data('initial-image'); // Get initial image
         $(container).css('background-image', `url(${imageUrl})`);
-        
+
         // Store the original image URL for cancellation
         if (container === '#company-logo-cropper-container') {
             originalCompanyLogo = imageUrl;
@@ -270,7 +270,7 @@ $(document).ready(function() {
             if (file && validateFile(file)) {
                 onChangeLoadReader(file, cropper, container);
                 $(container).css('background-image', 'none');
-                
+
                 // Show confirm and cancel icons, hide pencil
                 $(container).siblings('.edit-icon').addClass('d-none');
                 $(container).siblings('.action-icons').removeClass('d-none');
@@ -345,12 +345,12 @@ $(document).ready(function() {
                 },
                 complete: function() {
                     // Hide loader when request completes
-                   $(container).closest('.image-wrapper').find('.loader').addClass('d-none');         
+                   $(container).closest('.image-wrapper').find('.loader').addClass('d-none');
                 }
             });
         });
     }
-        
+
 
     $('.delete-image').on('click', function() {
         var mediaId = $(this).data('media-id');
@@ -398,7 +398,7 @@ $(document).ready(function() {
         const type = $(this).data('type');
         const container = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
         const cropper = type === 'company-logo' ? companyLogoCropper : profilePhotoCropper;
-        
+
         uploadImage(cropper, type, container);
     });
 
@@ -412,6 +412,66 @@ $(document).ready(function() {
         initCropperCall();
         $(container).css('background-image', `url(${originalImage})`);
         $(container).siblings('.action-icons').addClass('d-none');
-        $(container).siblings('.edit-icon').removeClass('d-none');        
+        $(container).siblings('.edit-icon').removeClass('d-none');
+    });
+
+    $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {
+        e.preventDefault();
+        $(this).next('input').click();
+    });
+
+    $(document).on('click', '.remove-file-icon', function(e) {
+        const fileInput = $(this).siblings(".hidden-file-input");
+        const fileNameElement = $(this).siblings(".file-name");
+        fileInput.val(""); // Clear the file input
+        fileNameElement.text("No file chosen");
+        $(this).hide(); // Hide the remove icon
+    });
+
+    // Update the file name when a file is selected
+    $(document).on('change', '.hidden-file-input', function(e) {
+        if(this.files[0]) {
+            const file = this.files[0];
+            const fileType = file.type;
+
+            // Check if the file is an image
+            if (!fileType.startsWith("image/")) {
+                toastr.error("Please upload a valid image file.");
+                $(this).val(""); // Clear the input
+                return;
+            }
+
+            // If it's an image, display the file name and show the remove icon
+            const fileName = file.name;
+            $(this).siblings(".file-name").text(fileName);
+            $(this).siblings(".remove-file-icon").show();
+        }
+    });
+
+    $('.delete-property').on('click', function() {
+        var mediaId = $(this).data('media-id');
+        var imageContainer = $(this).closest('.row');
+
+        if (confirm('Are you sure you want to delete?')) {
+            $.ajax({
+                url: '/new-dashboard/delete-media/' + mediaId,
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    if (response.success) {
+                        imageContainer.remove();
+                        $('#' + mediaId).remove();
+                    } else {
+                        alert('Failed to delete');
+                    }
+                },
+                error: function () {
+                    alert('An error occurred. Please try again.');
+                }
+            });
+            }
+        return false;
     });
 });
