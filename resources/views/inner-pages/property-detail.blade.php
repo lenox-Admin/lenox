@@ -70,6 +70,9 @@
                     @if (in_array($ad->sale_type, ['Condo']))
                         @include('components.detail-page.pets')
                     @endif
+                    @if (in_array($ad->sale_type, ['Condo', 'Multi-Family', 'Single-Family']))
+                        @include('components.detail-page.appliances')
+                    @endif
                     <div class="row">
                         <div class="col-md-12">
                             <div id="detailPageMap"></div>
@@ -82,7 +85,7 @@
             @if (in_array($ad->sale_type, ['Condo', 'Multi-Family', 'Single-Family']))
                 @include('components.detail-page.additional-attachments')
                 @include('components.detail-page.property-details')
-                @include('components.detail-page.appliances')
+                {{-- @include('components.detail-page.appliances') --}}
             @else
                 @include('components.detail-page.property-details')
             @endif
