@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
     const toggleEditForm = () => {
         const basicInfo = document.getElementById('basicInfo');
@@ -171,9 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const reader = new FileReader();
         reader.readAsDataURL(file);
+
         reader.onloadend = function () {
             const container = document.createElement('div');
             container.className = 'image-container';
+
+            // Create div for image + delete button
+            const imageArea = document.createElement('div');
+            imageArea.className = 'image-area';
+            imageArea.style.zIndex = '10';
+            imageArea.style.position = 'relative';
 
             const img = document.createElement('img');
             img.src = reader.result;
@@ -182,17 +190,51 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.className = 'delete-btn';
             deleteBtn.innerHTML = '&times;';
             deleteBtn.setAttribute('aria-label', 'Delete image');
-            deleteBtn.onclick = e => {
-                e.stopPropagation();
+            deleteBtn.onclick = (e) => {
+                e.stopPropagation(); // Prevent event from bubbling up
+                e.preventDefault();  // Prevent form submission (if any)
                 deleteImage(container);
+
+                // After deleting an image, decrement imageCount to maintain continuity
+                imageCount--; // Decrement imageCount when an image is deleted
             };
 
-            container.appendChild(img);
-            container.appendChild(deleteBtn);
+            imageArea.appendChild(img);
+            imageArea.appendChild(deleteBtn);
+
+            // Create div for title input
+            const titleBox = document.createElement('div');
+            titleBox.className = 'titlebox';
+            titleBox.style.zIndex = '20';
+            titleBox.style.position = 'relative';
+
+            // Increment imageCount before setting the name
+            imageCount++;
+
+            const input = document.createElement('input');
+            input.name = 'title_' + imageCount; // Dynamically set name as 'title_1', 'title_2', etc.
+            input.className = 'form-control';
+            input.placeholder = 'Enter title';
+            input.style.marginTop = '10px';
+
+            titleBox.appendChild(input);
+
+            // Now assemble all parts
+            container.appendChild(imageArea);
+            container.appendChild(titleBox);
+
             imagePreview.appendChild(container);
 
-            container.addEventListener('click', () => toggleImageSelection(container));
+            // Add event listener to container for image selection toggle
+            container.addEventListener('click', (e) => {
+                // Ensure that the click inside input or delete button doesn't trigger toggle
+                if (e.target !== input && e.target !== deleteBtn) {
+                    toggleImageSelection(container);
+                }
+            });
         };
+
+
     }
 
     function toggleImageSelection(container) {
@@ -254,7 +296,7 @@ $(document).ready(function() {
     function initializeCropper(input, container, cropper) {
         const imageUrl = $(container).data('initial-image'); // Get initial image
         $(container).css('background-image', `url(${imageUrl})`);
-        
+
         // Store the original image URL for cancellation
         if (container === '#company-logo-cropper-container') {
             originalCompanyLogo = imageUrl;
@@ -270,7 +312,7 @@ $(document).ready(function() {
             if (file && validateFile(file)) {
                 onChangeLoadReader(file, cropper, container);
                 $(container).css('background-image', 'none');
-                
+
                 // Show confirm and cancel icons, hide pencil
                 $(container).siblings('.edit-icon').addClass('d-none');
                 $(container).siblings('.action-icons').removeClass('d-none');
@@ -345,12 +387,12 @@ $(document).ready(function() {
                 },
                 complete: function() {
                     // Hide loader when request completes
-                   $(container).closest('.image-wrapper').find('.loader').addClass('d-none');         
+                   $(container).closest('.image-wrapper').find('.loader').addClass('d-none');
                 }
             });
         });
     }
-        
+
 
     $('.delete-image').on('click', function() {
         var mediaId = $(this).data('media-id');
@@ -398,7 +440,7 @@ $(document).ready(function() {
         const type = $(this).data('type');
         const container = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
         const cropper = type === 'company-logo' ? companyLogoCropper : profilePhotoCropper;
-        
+
         uploadImage(cropper, type, container);
     });
 
@@ -412,6 +454,6 @@ $(document).ready(function() {
         initCropperCall();
         $(container).css('background-image', `url(${originalImage})`);
         $(container).siblings('.action-icons').addClass('d-none');
-        $(container).siblings('.edit-icon').removeClass('d-none');        
+        $(container).siblings('.edit-icon').removeClass('d-none');
     });
 });
