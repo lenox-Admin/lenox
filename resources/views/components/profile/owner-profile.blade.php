@@ -621,6 +621,7 @@ input[type='file'] {
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Main Video URL</label>
                             <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
+                            <div class="invalid-feedback">Please enter a valid Url</div>
                         </div>
                     </div>
                 </div>
@@ -683,13 +684,13 @@ input[type='file'] {
                                 @php
                                     $index = $key + 1;
                                     $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
-                                    $value = $userData->$field ?? '';
+                                    $value = $userData->$field ?? null;
                                 
                                     $soldField = $key === 0 ? 'agent_sold' : "agent_sold$index";
-                                    $soldValue = $userData->$soldField ?? '';
+                                    $soldValue = $userData->$soldField ?? null;
                                 
                                     $repField = $key === 0 ? 'agent_rep' : "agent_rep$index";
-                                    $repFieldValue = $userData->$repField ?? '';
+                                    $repFieldValue = $userData->$repField ?? null;
                                 
                                     $media = $userData->media->where("img$index", 1)->first();
                                     $image = ($media) ? asset('files/' . $media->media_name) : null;
@@ -698,25 +699,27 @@ input[type='file'] {
                                 @if (!empty($value) || !empty($soldValue) || !empty($repFieldValue) || !empty($image) || $loop->first)
                                     <div class="row">
                                         <div class="property-container">
-                                            <div class="addProperty" data-property-index="1">
+                                            <div class="addProperty" data-property-index="{{ $index }}">
                                                 <div class="col-sm-12">
                                                     <div class="header-row d-flex justify-content-between">
                                                         <h4 class="left-text">Property {{$key + 1}}</h4>
-                                                        <div class="right-text remove-property-btn delete-property">
-                                                            <i class="fa fa-trash" aria-hidden="true"></i>
-                                                        </div>
+                                                        @if (!$loop->first)                                                            
+                                                            <div class="right-text remove-property-btn delete-property">
+                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="address-input-1" class="form-label">Address</label>
-                                                        <input type="text" class="form-control" data="{{ $field }}" value="{{ $value }} " id="address-input-{{$index}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
+                                                        <input type="text" class="form-control" data="{{ $field }}" value="{{ $value }}" id="address-input-{{$index}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                                        <input type="text" data-type="number" value="{{ $soldValue }} " class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
+                                                        <input type="text" data-type="number" value="{{ $soldValue }}" class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6 col-md-6 d-flex justify-content-center position-relative" style="flex-direction:column">

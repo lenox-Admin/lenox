@@ -120,8 +120,9 @@
 
         $newProperty.attr('data-property-index', propertyIndex);
 
-        $newProperty.find('.left-text').text(`Property ${propertyIndex}`);
-
+        $newProperty.find('.left-text').text(`Property ${propertyIndex}`)
+        .after('<div class="right-text remove-property-btn delete-property"><i class="fa fa-trash" aria-hidden="true"></i></div>');
+        $newProperty.find('.delete-image-icon').remove();
         $newProperty.find('input, button, label').each(function () {
             const $this = $(this);
 
@@ -144,22 +145,24 @@
             // Update name
             if ($this.attr('name')) {
                 if ($this.attr('type') === 'radio') {
-                    // Update radio names
-                    const baseName = $this.attr('name').replace(/\[\d+\]/, '');
-                    $this.attr('name', `${baseName}[${propertyIndex - 1}]`);
+                    const baseName = $this.attr('name').replace(/\[\d+\]/, ''); // Remove existing property index
+                    $this.attr('name', `property[${propertyIndex}][representation]`); // Correct the name format
                 } else {
                     $this.attr('name', $this.attr('name').replace(/\[\d+\]/, `[${propertyIndex - 1}]`));
                 }
             }
 
-            // Reset values
+            // Reset values correctly
             if ($this.is('input')) {
                 if ($this.attr('type') === 'text' || $this.attr('type') === 'file') {
-                    $this.val('');
+                    $this.val(''); // Clear text and file input fields
                 }
                 if ($this.attr('type') === 'radio') {
-                    $this.prop('checked', false);
+                    $this.prop('checked', false); // Uncheck radio buttons
                 }
+            }
+            if ($this.is('select')) {
+                $this.val(''); // Reset select dropdown if applicable
             }
         });
 
@@ -176,6 +179,20 @@
         });
     });
 
+
+    $(document).on('click', '.remove-property-btn', function (e) {        
+        let propertyIndex = $(this).closest('.addProperty').data('property-index');
+
+        // Subtract 1 from the propertyIndex (which is a single number)
+        let updatedPropertyIndex = propertyIndex - 1;
+
+        // Append the hidden input with the updated index
+        $('#appendPropertyHere').before('<input type="hidden" name="property[' + updatedPropertyIndex + '][delete_image]" value="1">');
+        $(this).closest('.property-container').remove();
+        reindexProperties();
+    });
+
+
     // Image preview on file select
     $(document).on('change', '.hidden-file-input', function (e) {
         const input = this;
@@ -188,7 +205,7 @@
 
                 // If delete icon doesn't exist, add it
                 if (!$('#' + previewId).siblings('.delete-image-icon').length) {
-                    const deleteIcon = $('<span class="delete-image-icon" style="position:absolute; top:10px; right:10px; cursor:pointer; color:red; font-size:24px;">&times;</span>');
+                    const deleteIcon = $('<button style="position:absolute; top:10px; right:10px; font-size:14px;" class="btn btn-danger btn-sm delete-image-icon"><i class="fas fa-trash-alt"></i></button>');
                     $('#' + previewId).parent('.image-preview-wrapper').append(deleteIcon);
                 }
 
