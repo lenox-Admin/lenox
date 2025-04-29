@@ -1999,13 +1999,20 @@ p.big-text {
   line-height: normal;
 }
 
-.rating-section .rating-top p i {
-  font-size: 20px;
-  line-height: 30px;
+.rating-section .rating-top p.votes-no {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #021A47;
+  margin-top: 12px;
 }
 
 .rating-section .rating-top .rating-star {
   margin: 10px 0 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
 }
 
 .rating-section .rating-top .fa {
@@ -2024,17 +2031,46 @@ p.big-text {
   gap: 30px;
 }
 
-.votes .number {
-  font-size: 40px;
-  font-weight: 700;
-  color: #2a4089;
-  line-height: 50px;
+.rating-section .rating-top .rating-star .star-text {
+  font-size: 20px;
+  color: #000000;
+}
+
+.votes h3 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000;
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+}
+
+.votes .rating-top {
+  margin-bottom: 20px;
 }
 
 .votes .text {
-  font-size: 24px;
+  font-size: 20px;
   line-height: 30px;
   color: #000000;
+  overflow: hidden;
+  word-wrap: break-word;
+  margin-bottom: 18px;
+}
+
+.votes p.user-name, .votes-load-more {
+  font-size: 16px;
+  color: #2A4089;
+  font-weight: 700;
+  margin: 0;
+  line-height: 24px;
+  margin: 0 10px;
+}
+
+.votes .date-section p {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
 }
 
 .rating-section .white-box {
@@ -2138,8 +2174,11 @@ p.big-text {
 .rating-form textarea {
   width: 100%;
   border: 1px solid #1c3880;
-  border-radius: 13px;
+  border-radius: 14px;
   margin-bottom: 30px;
+  padding: 10px;
+  font-weight: 700;
+    color: #2a4089;
 }
 
 .rating-form .btn {
@@ -2775,7 +2814,6 @@ p.big-text {
     line-height: 24px;
   }
 
-  .votes .number,
   .rating-form h3 {
     font-size: 30px;
     line-height: 40px;
