@@ -70,7 +70,7 @@
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="office-phone-id-1" class="form-label">Secondary No. *</label>
-                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control input-phone" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234" required>
+                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control mobile" id="office-phone-id-1" name="office" placeholder="ex: (555) 555-1234" required>
                 <div class="invalid-feedback">Please enter a valid phone number.</div>
             </div>
         </div>
