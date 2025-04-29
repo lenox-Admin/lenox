@@ -343,7 +343,7 @@
                                     <div class="form-group {{ $errors->has('mobile')? 'has-error':'' }}">
                                         <label for="mobile" class="col-sm-4 control-label">@lang('app.mobile')</label>
                                         <div class="col-sm-8">
-                                            <input type="text" class="form-control" id="mobile" value="{{ old('mobile')? old('mobile') : $user->mobile }}" name="mobile" placeholder="@lang('app.mobile') Phone">
+                                            <input type="text" class="form-control mobile" id="mobile" value="{{ old('mobile')? old('mobile') : $user->mobile }}" name="mobile" placeholder="@lang('app.mobile') Phone">
                                             {!! $errors->has('mobile')? '<p class="help-block">'.$errors->first('mobile').'</p>':'' !!}
                                         </div>
                                     </div>

@@ -17,9 +17,9 @@
                                 <thead class="grey-text ">
                                     <tr>
                                         <th style="width: 20%">NAME</th>
-                                        <th style="width: 20%">CRITERIA SUMMARY</th>
-                                        <th style="width: 30%">ALERT FREQUENCY</th>
-                                        <th style="text-align:center">ACTION</th>
+                                        <th style="width: 35%">CRITERIA SUMMARY</th>
+                                        <th style="width: 35%">ALERT FREQUENCY</th>
+                                        <th style="text-align:center; width: 5%">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>

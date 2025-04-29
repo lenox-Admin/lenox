@@ -16,10 +16,10 @@
                             <table id="usersTableId" class="table-responsive table display">
                                 <thead class="grey-text ">
                                     <tr>
-                                        <th style="width: 20%">PHOTO</th>
-                                        <th style="width: 20%">COMPANY LOGO</th>
-                                        <th style="width: 30%">ADDRESS</th>
-                                        <th style="text-align:center">ACTION</th>
+                                        <th style="width: 25%">PHOTO</th>
+                                        <th style="width: 25%">COMPANY LOGO</th>
+                                        <th style="width: 45%">ADDRESS</th>
+                                        <th style="text-align:center; width: 5%;">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
