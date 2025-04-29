@@ -148,7 +148,7 @@
 
                 @foreach ($features as $feature)
                     @if ($feature)
-                        <div class="prop-detail-box w-50">{{ $feature }}</div>
+                        <div class="prop-detail-box w-25">{{ $feature }}</div>
                     @endif
                 @endforeach
             </div>
