@@ -1027,11 +1027,14 @@
     });
 
     $("input[data-type='number']").each(function() {
-        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
-        if (value.length && !isNaN(value)) {
-            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        const rawValue = $(this).val().trim().replace(/,/g, ''); // Trim and remove commas
+        if (rawValue.length && !isNaN(rawValue) && rawValue !== '0') {
+            $(this).val(new Intl.NumberFormat('en-US').format(rawValue)); // Add commas
+        } else {
+            $(this).val(''); // Clear the input if empty or zero
         }
     });
+
 </script>
 
 <script>

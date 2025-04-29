@@ -270,6 +270,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form) {
         form.addEventListener('submit', function (event) {
             if (!form.checkValidity()) {
+                const invalidFields = [...form.elements].filter(el => !el.checkValidity());
+
+                invalidFields.forEach(field => {
+                    console.warn('Invalid field:', {
+                        name: field.name,
+                        id: field.id,
+                        value: field.value,
+                        validationMessage: field.validationMessage
+                    });
+                });
                 event.preventDefault();
                 event.stopPropagation();
             }
