@@ -188,6 +188,7 @@ return [
 	    Yajra\Datatables\DataTablesServiceProvider::class,
 	    Maatwebsite\Excel\ExcelServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
+        Sichikawa\LaravelSendgridDriver\SendgridTransportServiceProvider::class,
     ],
 
     /*
