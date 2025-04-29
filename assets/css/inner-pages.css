@@ -1436,6 +1436,8 @@ p.big-text {
 
 .professional-tab-section .col-md-5.equal-height .firm-details {
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered {
@@ -1503,6 +1505,14 @@ p.big-text {
 .firm-social-media img {
   width: 38px;
   height: auto;
+}
+
+.professional-tab-section .firm-address {
+  flex: 0;
+}
+
+.professional-tab-section .firm-bottom {
+  margin-top: auto;
 }
 
 .firm-details .firm-bottom a.btn {
