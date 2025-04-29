@@ -297,6 +297,9 @@
                                 @if($hasSpeciality)
                                     <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
                                 @endif
+                                @if($myWorkPhoto->isNotEmpty())
+                                     <li><a class="tabs-list" data-target=".tab-content4" href="#">My Work Photos</a></li>
+                                 @endif
                             </ul>
                         </div>
                     </div>
@@ -333,6 +336,9 @@
                 @endif
                 @if($hasSpeciality)
                     @include('components.professional-detail-page.specialities')
+                @endif
+                @if($myWorkPhoto->isNotEmpty())
+                   @include('components.professional-detail-page.work-photos')
                 @endif
             </div>
         </div>
