@@ -71,7 +71,7 @@
                 //'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
                 //'county' => ($ad->county ? $ad->county : "No") . " County",
                 //'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
-                'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
+                //'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
             ];
         }
         $details += [
