@@ -471,6 +471,8 @@ input[type='file'] {
                                 @endforeach
                             </div>
                         @endforeach
+                    @elseif ($userData->is_agent())
+                        <p>No properties found.</p>
                     @else
                         <p>No media found.</p>
                     @endif
