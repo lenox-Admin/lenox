@@ -740,13 +740,14 @@ input[type='file'] {
                                                     </div>
                                                 
                                                     <label class="d-flex justify-content-center" for="image-input-{{ $index }}">
-                                                        <button type="button" class="btn btn-lg select-image-btn">Select logo</button>
+                                                        <button type="button" class="btn btn-lg select-image-btn">Select Image</button>
                                                         <input type="file"
                                                             id="image-input-{{ $index }}"
                                                             class="hidden-file-input" 
                                                             name="property[{{ $key }}][image]" 
                                                             data-preview-id="image-preview-{{ $key }}" 
                                                             data-delete-flag-name="property[{{ $key }}][delete_image]" 
+                                                            accept="image/*"
                                                             style="display:none;">
                                                     </label>
                                                 
