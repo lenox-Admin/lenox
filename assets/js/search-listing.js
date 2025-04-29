@@ -47,45 +47,167 @@ async function applyAndSubmitFilter(page = false) {
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
-    console.log('formData---', formData);
+    // console.log('formData---', formData);
     let params = new URLSearchParams(formData);
-    let summaryParts = [];
+    let summaryData = {};
 
+    const categoryFieldsMap = {
+        for_sale: [
+            'min_price', 'max_price',
+            'beds', 'attached_bath',
+            'sale_type[]',
+            'keyword',
+            'user_type[]',
+            'min_sqft', 'max_sqft',
+            'min_lot_size', 'max_lot_size',
+            'min_year_built', 'max_year_built'
+        ],
+        residential_sale: [
+            'min_price', 'max_price',
+            'beds', 'attached_bath',
+            'sale_type[]',
+            'keyword',
+            'user_type[]',
+            'min_sqft', 'max_sqft',
+            'min_lot_size', 'max_lot_size',
+            'min_year_built', 'max_year_built'
+        ],
+        commercial_sale: [
+            'min_price', 'max_price',
+            'comm_type[]',
+            'keyword',
+            'user_type[]',
+            'min_sqft', 'max_sqft',
+            'min_lot_size', 'max_lot_size',
+            'min_year_built', 'max_year_built'
+        ],
+        residential_rental: [
+            'min_price', 'max_price',
+            'beds', 'attached_bath',
+            'type[]',
+            'keyword',
+            'user_type[]',
+            'parking[]', 'laundry[]', 'pets[]', 'utilities[]'
+        ],
+        commercial_rental: [
+            'min_price', 'max_price',
+            'type[]',
+            'keyword',
+            'user_type[]',
+            'min_sqft', 'max_sqft',
+            'min_lot_size', 'max_lot_size',
+            'min_year_built', 'max_year_built'
+        ],
+        land_sale: [
+            'min_price', 'max_price'
+        ]
+    };
+
+    // Define friendly titles
+    const fieldMap = {
+        beds: "Beds",
+        attached_bath: "Attached Bath",
+        sale_type: "Sale Type",
+        user_type: "User Type",
+        comm_type: "Commercial Type",
+        type: "Type",
+        parking: "Parking",
+        laundry: "Laundry",
+        pets: "Pets",
+        utilities: "Utilities",
+        min_sqft: "Min Sqft",
+        max_sqft: "Max Sqft",
+        min_lot_size: "Min Lot Size",
+        max_lot_size: "Max Lot Size",
+        min_year_built: "Min Year Built",
+        max_year_built: "Max Year Built",
+        keyword: "Keyword"
+    };
+
+    const multiFields = [
+        "sale_type[]", "user_type[]", "comm_type[]", "type[]",
+        "parking[]", "laundry[]", "pets[]", "utilities[]"
+    ];
+
+    // Get allowed fields for current category
+    const allowedFields = categoryFieldsMap[selectedCategory] || [];
+
+    // Populate summary data
     for (let [key, value] of params.entries()) {
-        if (value.trim() !== '') {
-            // Optional: you can map certain keys to friendly labels or formatting
-            let formattedValue = '';
-    
-            switch (key) {
-                case 'min_price':
-                case 'max_price':
-                    // Just collect, we'll combine them later
-                    formattedValue = value;
-                    break;
-                case 'beds':
-                    formattedValue = `${value}+ Beds`;
-                    break;
-                case 'baths':
-                    formattedValue = `${value}+ Baths`;
-                    break;
-                case 'searchTerms':
-                    formattedValue = value;
-                    break;
-                default:
-                    formattedValue = value;
+        console.log('params.entries---KEY---',key);
+        console.log('params.entries---VALUE---',value);
+        if (!allowedFields.includes(key) || value.trim() === '') continue;
+        if (['min_price', 'max_price', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built'].includes(key)) continue;
+
+        const cleanKey = key.replace("[]", "");
+        const title = fieldMap[cleanKey] || cleanKey;
+        console.log('title---', title);
+        console.log('key---', key);
+        if (multiFields.includes(key)) {
+            console.log('---multiFields---');
+            if (!summaryData[title]) {
+                summaryData[title] = [];
             }
-    
-            summaryParts.push(formattedValue);
+            summaryData[title].push(value);
+        } else {
+            summaryData[title] = value;
         }
     }
-    
-    let minPrice = params.get('min_price');
-    let maxPrice = params.get('max_price');
-    if (minPrice && maxPrice) {
-        summaryParts.unshift(`$${parseInt(minPrice).toLocaleString()}–$${parseInt(maxPrice).toLocaleString()}`);
-        summaryParts = summaryParts.filter(part => part !== minPrice && part !== maxPrice);
+
+    // Format price range separately
+    const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
+        if (minVal && maxVal) {
+            return `${title}: ${prefix}${parseInt(minVal)}–${prefix}${parseInt(maxVal)}${suffix}`;
+        } else if (minVal) {
+            return `${title}: From ${prefix}${parseInt(minVal)}${suffix}`;
+        } else if (maxVal) {
+            return `${title}: Up to ${prefix}${parseInt(maxVal)}${suffix}`;
+        }
+        return null;
+    };    
+
+
+    // Format key ranges
+        if (allowedFields.includes('min_price') || allowedFields.includes('max_price')) {
+            const min = params.get('min_price');
+            const max = params.get('max_price');
+            const range = formatRange("Price", min, max, '$');
+            if (range) summaryData["Price"] = range.replace("Price: ", "");
+        }
+
+        if (allowedFields.includes('min_sqft') || allowedFields.includes('max_sqft')) {
+            const min = params.get('min_sqft');
+            const max = params.get('max_sqft');
+            const range = formatRange("Sqft", min, max);
+            if (range) summaryData["Sqft"] = range.replace("Sqft: ", "");
+        }
+
+        if (allowedFields.includes('min_lot_size') || allowedFields.includes('max_lot_size')) {
+            const min = params.get('min_lot_size');
+            const max = params.get('max_lot_size');
+            const range = formatRange("Lot Size", min, max);
+            if (range) summaryData["Lot Size"] = range.replace("Lot Size: ", "");
+        }
+
+        if (allowedFields.includes('min_year_built') || allowedFields.includes('max_year_built')) {
+            const min = params.get('min_year_built');
+            const max = params.get('max_year_built');
+            const range = formatRange("Year Built", min, max);
+            if (range) summaryData["Year Built"] = range.replace("Year Built: ", "");
+        }
+
+
+    // Build final summary
+    let summaryParts = [];
+    for (let title in summaryData) {
+        let value = summaryData[title];
+        if (Array.isArray(value)) {
+            summaryParts.push(`${title}: ${value.join(', ')}`);
+        } else {
+            summaryParts.push(`${title}: ${value}`);
+        }
     }
-    
+
     let summaryText = summaryParts.join(' | ');
     $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
     

@@ -34,6 +34,8 @@
     let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
+    const state = urlParams.get('state');
+    const city = urlParams.get('city');
     const category = urlParams.get('category');
     const minPrice = urlParams.get('min_price');
     const maxPrice = urlParams.get('max_price');
@@ -115,8 +117,17 @@
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
     const markers = [];
     const imageUrl = "{{ url('public/uploads/images') }}";
-    // var ads = {};
     
+    if (state && city) {
+        $('#searchkeyword').val(city + ', ' + state);
+    } else if (state) {
+        $('#searchkeyword').val(state);
+    } else if (city) {
+        $('#searchkeyword').val(city);
+    } else {
+        $('#searchkeyword').val('Rhodes Island');
+    }
+
 </script>
 <script src="{{ asset('assets/js/search-listing.js?version=1.0.2') }}"></script>
 <script>
