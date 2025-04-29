@@ -63,10 +63,10 @@
                                             style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089;">
 
                                             @if (!empty($data['phone_number']))
-                                                Phone Number : {{ $data['phone_number'] }} <br />
+                                                Phone Number : <br />
                                             @endif
                                             @if (!empty($data['question']))
-                                                Question : {{ $data['question'] }} <br />
+                                                Question : <br />
                                             @endif
                                         
                                         </h3>
