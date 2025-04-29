@@ -745,6 +745,7 @@ input[type='file'] {
                                                             name="property[{{ $key }}][image]" 
                                                             data-preview-id="image-preview-{{ $key }}" 
                                                             data-delete-flag-name="property[{{ $key }}][delete_image]" 
+                                                            accept="image/*"
                                                             style="display:none;">
                                                     </label>
                                                 
