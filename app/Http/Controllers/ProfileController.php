@@ -458,11 +458,11 @@ class ProfileController extends Controller
                 $index = $key+1;
                 $input += [
                     "agent_addy$columnNumber" => isset($property['address']) ? trim($property['address']) : null,
-                    "agent_sold$columnNumber" => isset($property['selling_price']) 
-                        ? str_replace(',', '', trim($property['selling_price'])) 
+                    "agent_sold$columnNumber" => isset($property['selling_price'])
+                        ? str_replace(',', '', trim($property['selling_price']))
                         : null,
                     "agent_rep$columnNumber"  => isset($property['representation']) ? trim($property['representation']) : null,
-                ];                
+                ];
 
                 $deleteFlag = $property['delete_image'] ?? 0;
                 $fileInputName = "property.$key.image";
@@ -538,12 +538,12 @@ class ProfileController extends Controller
             $media = Media::findOrFail($id);
 
             // Check if the authenticated user owns the media
-            if ($media->user_id !== Auth::id()) {
+            /*if ($media->user_id !== Auth::id()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You do not have permission to delete this media.',
                 ], 403);
-            }
+            }*/
 
             // Construct the file path
             $filePath = 'public/files/' . $media->media_name;
