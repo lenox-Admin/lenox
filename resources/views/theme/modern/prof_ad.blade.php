@@ -298,7 +298,7 @@
                                     <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
                                 @endif
                                 @if($myWorkPhoto->isNotEmpty())
-                                     <li><a class="tabs-list" data-target=".tab-content4" href="#">My Work Photos</a></li>
+                                     <li><a class="tabs-list" data-target=".tab-content4" href="#">Work Photos</a></li>
                                  @endif
                             </ul>
                         </div>
