@@ -325,15 +325,47 @@
             <div class="card-body">
                 <h2 class="card-title mb-4">My Business Settings</h2>
                 <div class="row g-3">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="sub-heading">Years in business</label>
+                            <p class="mb-0">{{ !empty($userData->years_bus) ? $userData->years_bus : '-' }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Specialities</label>
-                            <p class="mb-0">{{ implode(', ', array_filter([$userData->asp, $userData->asp2, $userData->asp3, $userData->asp4, $userData->asp5])) }}
+                            @php
+                                $specialities = collect([
+                                    $userData->asp ?? '',
+                                    $userData->asp2 ?? '',
+                                    $userData->asp3 ?? ''
+                                ]);
+                            @endphp
+                            <p class="mb-0">
+                                {{ $specialities->contains('') || $specialities->contains(null) ? '-' : $specialities->implode(', ') }}
                             </p>
                         </div>
-
                     </div>
-                    <div class="col-md-12">
+                    
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="sub-heading">Areas served</label>
+                            @php
+                                $areasServed = collect([
+                                    $userData->tsa ?? '',
+                                    $userData->tsa2 ?? '',
+                                    $userData->tsa3 ?? '',
+                                    $userData->tsa4 ?? '',
+                                    $userData->tsa5 ?? '',
+                                    $userData->tsa6 ?? ''
+                                ]);
+                            @endphp
+                            <p class="mb-0">
+                                {{ $areasServed->contains('') || $areasServed->contains(null) ? '-' : $areasServed->implode(', ') }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Accepted Payments</label>
                             <p class="mb-0">{{ implode(', ', array_filter([
@@ -432,7 +464,7 @@
                     <div class="row g-3">
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Company Name</label>
+                            <label class="form-label">Category</label>
                             <select class="form-control-select" id="category" name="category">
                                 <option value="" disabled>Select a category</option>
                                 @foreach (\App\Constants::PROF_CATEGORY as $key => $value)
@@ -664,9 +696,6 @@
                     </div>
                     @endforeach
                     @endif
-
-
-
                 </div>
             </div>
 
@@ -674,6 +703,15 @@
             <div class="card mb-4">
                 <div class="card-body">
                     <h2 class="card-title mb-4">My Business Settings</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="">
+                                <label class="sub-heading">Years in business</label>
+                            </div>
+                            <input type="number" class="form-control" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
+                        </div>
+                    </div>
+
                     <div class="row g-4">
                         <div class="col-md-12">
                             <div class="">
@@ -692,13 +730,37 @@
                             <label class="form-label">Speciality 3</label>
                             <input type="text" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Speciality 4</label>
-                            <input type="text" class="form-control" placeholder="Specialty 4" name="asp4" id="asp4" value="{{ $userData->asp4 }}">
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="">
+                                <label class="sub-heading">Areas served</label>
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Speciality 5</label>
-                            <input type="text" class="form-control" placeholder="Specialty 5" name="asp5" id="asp5" value="{{ $userData->asp5 }}">
+                            <label class="form-label">Area served 1</label>
+                            <input type="text" class="form-control" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 2</label>
+                            <input type="text" class="form-control" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 3</label>
+                            <input type="text" class="form-control" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 4</label>
+                            <input type="text" class="form-control" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 5</label>
+                            <input type="text" class="form-control" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 6</label>
+                            <input type="text" class="form-control" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
                         </div>
                     </div>
 

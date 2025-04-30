@@ -60,7 +60,9 @@ class ProfileController extends Controller
                 if($request->working_hours) {
                     $workingHours = [];
                     foreach($request->working_hours as $key => $val) {
-                        $workingHours[$key] = ($val['from'] && $val['to']) ? ($val['from'] ." TO ". $val['to']) : Null;
+                        $workingHours[$key] = (!empty($val['from']) && !empty($val['to'])) 
+                            ? (date('g:i A', strtotime($val['from'])) . ' TO ' . date('g:i A', strtotime($val['to'])))
+                            : null;
                     }
                     $input += $workingHours;
                 }
@@ -268,8 +270,13 @@ class ProfileController extends Controller
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
                 'asp3' => 'nullable|max:255',
-                'asp4' => 'nullable|max:255',
-                'asp5' => 'nullable|max:255',
+                'tsa' => 'nullable|max:255',
+                'tsa2' => 'nullable|max:255',
+                'tsa3' => 'nullable|max:255',
+                'tsa4' => 'nullable|max:255',
+                'tsa5' => 'nullable|max:255',
+                'tsa6' => 'nullable|max:255',
+                'years_bus' => 'nullable|max:255',
                 'mh' => 'nullable|max:255',
                 'th' => 'nullable|max:255',
                 'wh' => 'nullable|max:255',
@@ -287,58 +294,21 @@ class ProfileController extends Controller
                 'checks' => 'nullable|in:1',
             ]);
 
-            // Save user data
-            $user = $user->update([
-                'first_name' => $validatedData['first_name'],
-                'last_name' => $validatedData['last_name'],
-                'category' => $validatedData['category'] ?? null,
-                'company' => $validatedData['company'] ?? null,
-                'title' => $validatedData['title'] ?? null,
-                'street_num' => $validatedData['street_number'] ?? null,
-                'street_name' => $validatedData['street_name'] ?? null,
-                'street_type' => $validatedData['street_type'] ?? null,
-                'unit_no' => $validatedData['unit_no'] ?? null,
-                'state' => $validatedData['state'] ?? null,
-                'city' => $validatedData['city'] ?? null,
-                'zip' => $validatedData['zip_code'] ?? null,
-                'mobile' => $validatedData['mobile'] ?? null,
-                'office' => $validatedData['office_phone'] ?? null,
-                'description' => $validatedData['description'] ?? null,
-                'twitter' => $validatedData['twitter'] ?? null,
-                'facebook' => $validatedData['facebook'] ?? null,
-                'instagram' => $validatedData['instagram'] ?? null,
-                'pintrest' => $validatedData['pintrest'] ?? null,
-                'linkedin' => $validatedData['linkedin'] ?? null,
-                'tiktok' => $validatedData['tiktok'] ?? null,
-                'video' => $validatedData['video'] ?? null,
-                'video2' => $validatedData['video2'] ?? null,
-                'video3' => $validatedData['video3'] ?? null,
-                'video4' => $validatedData['video4'] ?? null,
-                'video2_title' => $validatedData['video2_title'] ?? null,
-                'video3_title' => $validatedData['video3_title'] ?? null,
-                'video4_title' => $validatedData['video4_title'] ?? null,
-                'asp' => $validatedData['asp'] ?? null,
-                'asp2' => $validatedData['asp2'] ?? null,
-                'asp3' => $validatedData['asp3'] ?? null,
-                'asp4' => $validatedData['asp4'] ?? null,
-                'asp5' => $validatedData['asp5'] ?? null,
-                'mh' => $validatedData['mh'] ?? null,
-                'th' => $validatedData['th'] ?? null,
-                'wh' => $validatedData['wh'] ?? null,
-                'rh' => $validatedData['rh'] ?? null,
-                'fh' => $validatedData['fh'] ?? null,
-                'sh' => $validatedData['sh'] ?? null,
-                'uh' => $validatedData['uh'] ?? null,
-                'visa' => $validatedData['visa'] ?? null,
-                'mastercard' => $validatedData['mastercard'] ?? null,
-                'zelle' => $validatedData['zelle'] ?? null,
-                'paypal' => $validatedData['paypal'] ?? null,
-                'venmo' => $validatedData['venmo'] ?? null,
-                'cashapp' => $validatedData['cashapp'] ?? null,
-                'cash' => $validatedData['cash'] ?? null,
-                'checks' => $validatedData['checks'] ?? null,
-            ]);
+            $fieldMappings = [
+                'street_number' => 'street_num',
+                'zip_code' => 'zip',
+                'office_phone' => 'office',
+            ];
+            
+            // Prepare data
+            $updateData = collect($validatedData)
+                ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
+                    $dbField = $fieldMappings[$key] ?? $key;
+                    return [$dbField => $value];
+                })->toArray();
 
+            $user->update($updateData);
+            
             // Save media (work photos)
             if ($request->hasFile('work_photos')) {
                 foreach ($request->file('work_photos') as $key => $photo) {
@@ -363,8 +333,7 @@ class ProfileController extends Controller
                 }
             }
 
-        }
-        else {
+        } else {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'nullable|string|max:50',
@@ -394,40 +363,39 @@ class ProfileController extends Controller
                 'video2_title' => 'nullable|max:255',
                 'video3_title' => 'nullable|max:255',
                 'video4_title' => 'nullable|max:255',
-                'work_photos.*' => 'nullable|image|max:2048',
+                'asp' => 'nullable|max:255',
+                'asp2' => 'nullable|max:255',
+                'asp3' => 'nullable|max:255',
+                'education' => 'nullable|max:255',
+                'education2' => 'nullable|max:255',
+                'education3' => 'nullable|max:255',
+                'tsa' => 'nullable|max:255',
+                'tsa2' => 'nullable|max:255',
+                'tsa3' => 'nullable|max:255',
+                'tsa4' => 'nullable|max:255',
+                'tsa5' => 'nullable|max:255',
+                'tsa6' => 'nullable|max:255',
+                'years_bus' => 'nullable|max:255',
+                'license_number' => 'nullable|max:255',
             ]);
 
-            // Save user data
-            $user->update([
-                'first_name' => $validatedData['first_name'],
-                'last_name' => $validatedData['last_name'],
-                'category' => $validatedData['category'] ?? null,
-                'company' => $validatedData['company'] ?? null,
-                'title' => $validatedData['title'] ?? null,
-                'street_num' => $validatedData['street_number'] ?? null,
-                'street_name' => $validatedData['street_name'] ?? null,
-                'street_type' => $validatedData['street_type'] ?? null,
-                'unit_no' => $validatedData['unit_no'] ?? null,
-                'state' => $validatedData['state'] ?? null,
-                'city' => $validatedData['city'] ?? null,
-                'zip' => $validatedData['zip_code'] ?? null,
-                'mobile' => $validatedData['mobile'] ?? null,
-                'office' => $validatedData['office_phone'] ?? null,
-                'description' => $validatedData['description'] ?? null,
-                'twitter' => $validatedData['twitter'] ?? null,
-                'facebook' => $validatedData['facebook'] ?? null,
-                'instagram' => $validatedData['instagram'] ?? null,
-                'pintrest' => $validatedData['pintrest'] ?? null,
-                'linkedin' => $validatedData['linkedin'] ?? null,
-                'tiktok' => $validatedData['tiktok'] ?? null,
-                'video' => $validatedData['video'] ?? null,
-                'video2' => $validatedData['video2'] ?? null,
-                'video3' => $validatedData['video3'] ?? null,
-                'video4' => $validatedData['video4'] ?? null,
-                'video2_title' => $validatedData['video2_title'] ?? null,
-                'video3_title' => $validatedData['video3_title'] ?? null,
-                'video4_title' => $validatedData['video4_title'] ?? null,
-            ]);
+            // Map input fields to database fields
+            $fieldMappings = [
+                'street_number' => 'street_num',
+                'zip_code' => 'zip',
+                'office_phone' => 'office',
+            ];
+
+            // Prepare update data
+            $updateData = collect($validatedData)
+                ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
+                    $dbField = $fieldMappings[$key] ?? $key;
+                    return [$dbField => $value];
+                })
+                ->toArray();
+
+            // Update user
+            $user->update($updateData);
 
             $this->storeSoldProperties($request, $user);
         }
