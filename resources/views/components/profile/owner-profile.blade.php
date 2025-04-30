@@ -240,7 +240,7 @@ input[type='file'] {
                 </div>
 
                 <div class="row g-4">
-                    <div class="col-md-6">
+                    <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Email</label>
                             <p class="mb-0">
@@ -266,7 +266,7 @@ input[type='file'] {
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
-                            <label class="text-muted small">Office Phone</label>
+                            <label class="text-muted small">{{ ($userData->is_landlord()) ? 'Secondary No.': 'Office Phone'}}</label>
                             <p class="mb-0">
                                 @if ($userData->office)
                                     {{ $userData->office }}
@@ -276,10 +276,8 @@ input[type='file'] {
                             </p>
                         </div>
                     </div>
-                </div>
 
-                <div class="row g-4">
-                    <div class="col-md-12">
+                    <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>
                             <p class="mb-0">
@@ -471,6 +469,8 @@ input[type='file'] {
                                 @endforeach
                             </div>
                         @endforeach
+                    @elseif ($userData->is_agent())
+                        <p>No sold properties.</p>
                     @else
                         <p>No media found.</p>
                     @endif
@@ -504,8 +504,9 @@ input[type='file'] {
                     <div class="row g-3">
                         @if (!$userData->is_landlord())
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Company Name</label>
-                                <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}">
+                                <label class="form-label">Company Name *</label>
+                                <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
+                                <div class="invalid-feedback">Please enter a valid company name</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Title</label>
@@ -514,16 +515,19 @@ input[type='file'] {
                         @else
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title-1" value="{{ $userData->title }}">
                             </div>
                         @endif
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Number</label>
-                            <input type="text" class="form-control" placeholder="ex: 123" name="street_number" id="street_number" value="{{ $userData->street_num }}">
+                            <label class="form-label">Street Number *</label>
+                            <input type="text" class="form-control" placeholder="ex: 123" name="street_number" id="street_number" value="{{ $userData->street_num }}" required>
+                            <div class="invalid-feedback">Please enter a valid street number</div>
+
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Name</label>
-                            <input type="text" class="form-control" placeholder="ex: Washington St" name="street_name" id="street_name" value="{{ $userData->street_name }}">
+                            <label class="form-label">Street Name *</label>
+                            <input type="text" class="form-control" placeholder="ex: Washington St" name="street_name" id="street_name" value="{{ $userData->street_name }}" required>
+                            <div class="invalid-feedback">Please enter a valid street name</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Type</label>
@@ -534,26 +538,29 @@ input[type='file'] {
                             <input type="text" class="form-control" placeholder="Enter Unit No." name="unit_no" id="unit_no" value="{{ $userData->unit_no }}">
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">City</label>
-                            <select class="form-control-select" id="city_select" name="city">
+                            <label class="form-label">City *</label>
+                            <select class="form-control-select" id="city_select" name="city" required>
                                 <option value="">@lang('app.select_a_city')</option>
                                 @foreach (\App\City::getAllCities() as $item)
                                     <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}</option>
                                 @endforeach
                             </select>
+                            <div class="invalid-feedback">Please select a valid city</div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">State</label>
-                            <select class="form-control-select" id="state_select" name="state">
+                            <label class="form-label">State *</label>
+                            <select class="form-control-select" id="state_select" name="state" required>
                                 <option value="">@lang('app.select_a_state')</option>
                                 <option {{ $userData->state == 'Rhode Island' ? 'selected':'' }}>Rhode Island</option>
                             </select>
+                            <div class="invalid-feedback">Please select a valid state</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Zip Code</label>
-                            <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}">
+                            <label class="form-label">Zip Code *</label>
+                            <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}" required>
+                            <div class="invalid-feedback">Please enter a valid zipcode</div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label">Email</label>
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
@@ -562,9 +569,14 @@ input[type='file'] {
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Office Phone</label>
-                            <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <label class="form-label">{{ ($userData->is_landlord()) ? 'Secondary No.': 'Office Phone'}}</label>
+                            <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter phone number" name="office_phone" id="office_phone" value="{{ $userData->office }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="website-id" class="form-label">Website</label>
+                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Description</label>

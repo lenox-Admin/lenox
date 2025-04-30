@@ -104,8 +104,11 @@
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
 <script src="{{ asset('assets/js/admin-profile.js') }}"></script>
+<script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
 
 <script>
+
+    CKEDITOR.replace('description');
     let propertyIndex = $('.addProperty').length; // Initialize based on how many already exist
     $('#addMoreProperty').on('click', function (e) {
         e.preventDefault();
