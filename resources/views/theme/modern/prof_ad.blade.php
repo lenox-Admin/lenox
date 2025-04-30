@@ -832,4 +832,28 @@
             }
         });
     </script>
+    <script>
+        $(document).ready(function () {
+            $('#loadMore').on('click', function () {
+                let $btn = $(this);
+                let offset = $btn.attr('data-offset');
+                let userId = $btn.attr('data-user');
+    
+                $.ajax({
+                    url: '/load-more-ratings',
+                    type: 'GET',
+                    data: { offset: offset, user_id: userId },
+                    success: function (response) {
+                        $('#ratings-container').append(response.html);
+    
+                        if (response.hasMore) {
+                            $btn.attr('data-offset', response.nextOffset);
+                        } else {
+                            $btn.css('visibility', 'hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
