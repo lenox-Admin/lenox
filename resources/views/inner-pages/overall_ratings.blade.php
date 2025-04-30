@@ -21,7 +21,7 @@
             <i class="fa fa-star-half-o" aria-hidden="true"></i>
         @endif
         </div>
-        <div class="star-text"><i>{{$user->averageRating}} out of 5</i></div>
+        <div class="star-text"><i>{{ number_format(round($user->averageRating * 2) / 2, 1) }} out of 5</i></div>
     </div>
 
     <p class="votes-no"><?php echo $count ?> votes</p>

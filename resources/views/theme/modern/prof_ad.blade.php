@@ -810,12 +810,25 @@
 
         $('#ratingForm').on('submit', function(e) {
             var isRatingSelected = $('input[name="rating"]:checked').length > 0;
+            var title = $('input[name="title"]').val().trim();
+            var hasError = false;
 
             if (!isRatingSelected) {
-                e.preventDefault(); // Stop form submission
                 $('#ratingError').text('Please select a rating.');
+                hasError = true;
             } else {
-                $('#ratingError').text(''); // Clear error if selected
+                $('#ratingError').text('');
+            }
+
+            if (title === '') {
+                $('#titleError').text('Please enter a title.');
+                hasError = true;
+            } else {
+                $('#titleError').text('');
+            }
+
+            if (hasError) {
+                e.preventDefault(); // Prevent submission if there are errors
             }
         });
     </script>
