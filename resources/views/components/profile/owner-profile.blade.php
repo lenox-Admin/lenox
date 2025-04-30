@@ -444,36 +444,57 @@ input[type='file'] {
             <div class="card">
                 <div class="card-body">
                     <h2 class="card-title mb-4">Sold Properties</h2>
-                    @if($userData->media->isNotEmpty())
+                    @php
+                         $hasProperty = false;
+                    @endphp
+                    @foreach (range(0,8) as $key)
                         @php
-                            if ($userData->is_agent()) {
-                                $medias = $userData->media->sortBy(function($media) {
-                                    foreach (range(1, 9) as $i) {
-                                        if (!empty($media->{"img$i"})) {
-                                            return $i; // Sort by the img number
-                                        }
-                                    }
-                                    return 999; // No imgX field found
-                                });
-                            } else {
-                                $medias = $userData->media;
-                            }
+                            $index = $key + 1;
+                            $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
+                            $soldField = $key === 0 ? 'agent_sold' : "agent_sold$index";
+                            $repField = $key === 0 ? 'agent_rep' : "agent_rep$index";
+
+                            $mediaItem = $userData->media->where("img$index", 1)->first();
+                            $imagePath = $mediaItem && file_exists(public_path('files/' . $mediaItem->media_name)) 
+                                            ? asset('files/' . $mediaItem->media_name) 
+                                            : asset('uploads/placeholder.png');
+
+                            $address = $userData->$field ?? null;
+                            $rep = $userData->$repField ?? null;
+                            $sold = $userData->$soldField ?? null;
                         @endphp
-                        @foreach($medias->chunk(6) as $chunk)
-                            <div class="row g-3">
-                                @foreach($chunk as $media)
-                                <div class="col-md-2" id="{{ $media->id }}">
-                                    <img src="{{ asset('files/' . $media->media_name) }}"
-                                        class="img-fluid rounded gallery-img" alt="Work photo">
-                                </div>
-                                @endforeach
+
+                        @if ($mediaItem || $address || $rep || $sold)
+                            @php
+                                $hasProperty = true;
+                            @endphp
+                            <div class="col-md-2 equal-height" style="margin:0 15px 30px;">
+                                <img src="{{ $imagePath }}" style="height: 180px" class="img-fluid rounded gallery-img" alt="Work photo">
+                                <p style="font-weight: 400; min-height:58px;">
+                                    Address:
+                                    @if (!empty($address))    
+                                        {{ $address }}
+                                    @endif
+                                </p>
+
+                                <p><strong>Rep:
+                                    @if (!empty($rep))
+                                        {{ $rep }}
+                                    @endif
+                                </strong></p>
+
+                                <p style="font-weight: 400;">
+                                    Price:
+                                    @if (!empty($sold))
+                                        ${{ number_format($sold) }}
+                                    @endif
+                                </p>
                             </div>
-                        @endforeach
-                    @elseif ($userData->is_agent())
+                        @endif
+                    @endforeach
+                    @if (!$hasProperty)
                         <p>No properties found.</p>
-                    @else
-                        <p>No media found.</p>
-                    @endif
+                    @endif 
                 </div>
             </div>
 

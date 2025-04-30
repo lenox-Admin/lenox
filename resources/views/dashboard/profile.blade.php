@@ -70,6 +70,9 @@
     100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
+.equal-height p {
+    font-size: 14px;
+}
 </style>
 
 
