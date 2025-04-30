@@ -278,6 +278,13 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
     Route::get('/', ['as' => 'new-dashboard', 'uses' => 'NewDashboardController@index']);
     
     Route::group(['as' => 'new-dashboard.'], function() {
+
+        Route::group(['prefix' => 'property', 'as' => 'property.'], function() {
+            Route::get('/saved-searches', ['as'=>'saved-searches', 'uses' => 'NewDashboardController@savedSearches']);
+            Route::get('/saved-searches/delete/{id}', ['as' => 'saved-searches.remove', 'uses' => 'NewDashboardController@removeSaveSearch']);
+            Route::POST('/saved-searches/edit/{id}', ['as' => 'saved-searches.edit', 'uses' => 'NewDashboardController@editSaveSearch']);
+        });
+
         Route::group(['prefix' => 'property', 'as' => 'property.', 'middleware' => 'only_seller_access'], function() {
             Route::get('/list', ['as'=>'list', 'uses' => 'NewDashboardController@myProperties']);
             Route::post('/change-status/{ad}', ['as'=>'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
@@ -291,9 +298,6 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
             Route::POST('/deleteMedia', 'PropertyController@deleteMedia')->name('deleteMedia');
             Route::POST('/uploadMedia/{ad}', 'PropertyController@uploadMedia')->name('uploadMedia');
             Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('updateMediaOrder');
-            Route::get('/saved-searches', ['as'=>'saved-searches', 'uses' => 'NewDashboardController@savedSearches']);
-            Route::get('/saved-searches/delete/{id}', ['as' => 'saved-searches.remove', 'uses' => 'NewDashboardController@removeSaveSearch']);
-            Route::POST('/saved-searches/edit/{id}', ['as' => 'saved-searches.edit', 'uses' => 'NewDashboardController@editSaveSearch']);
         });
         Route::group(['prefix'=>'favorite','as' => 'favorite.'], function() {
             Route::get('/properties', ['as'=>'properties', 'uses' => 'NewDashboardController@favoriteProperties']);

@@ -481,7 +481,11 @@
             <div class="custom-dropdown saveSearchContainer">
                     <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search<span
                             class="custom-caret"></span></div>
+
                     <div class="custom-dropdown-menu more-filter">
+                    <div class="criteria-saved-msg" style="padding-bottom:10px;font-size:16px;font-weight: bold; lign-items: center;display: none;">
+  Criteria Saved!
+</div>
                         <div class="form-group">
                             <label for="searchkeyword">Name your search below</label>
                             <input type="text" class="form-control" id="searchkeyword" name="searchkeyword"
