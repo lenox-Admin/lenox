@@ -86,7 +86,8 @@
                 'opercentage' => !empty($ad->opercentage) ? "$ad->opercentage % Occupancy" : "",
                 'county' => !empty($ad->county) ? $ad->county : "",
                 'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : "",
-                'building_size' => !empty($ad->building_size) ? "$ad->building_size Sq Ft" : ""
+                'building_size' => !empty($ad->building_size) ? "$ad->building_size Sq Ft" : "",
+                'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null
             ];
     } else if ($ad->sale_type == 'Rental') {
         foreach (\App\Constants::AMENITIES as $key => $value) {
