@@ -81,7 +81,7 @@
 
                                                                 <div class="form-group">
                                                                     <label>Alert Frequency</label>
-                                                                    <select name="alert_frequency" class="form-control">
+                                                                    <select name="alert_frequency">
                                                                         <option value="rightAway" {{ trim($row->alert) == 'rightAway' ? 'selected' : '' }}>Right Away</option>
                                                                         <option value="daily" {{ trim($row->alert) == 'daily' ? 'selected' : '' }}>Daily</option>
                                                                         <option value="weekly" {{ trim($row->alert) == 'weekly' ? 'selected' : '' }}>Weekly</option>
