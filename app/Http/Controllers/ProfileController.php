@@ -267,7 +267,7 @@ class ProfileController extends Controller
                 'video2_title' => 'nullable|max:255',
                 'video3_title' => 'nullable|max:255',
                 'video4_title' => 'nullable|max:255',
-                'work_photos.*' => 'nullable|image|max:2048',
+                // 'work_photos.*' => 'nullable|image|max:2048',
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
                 'asp3' => 'nullable|max:255',
