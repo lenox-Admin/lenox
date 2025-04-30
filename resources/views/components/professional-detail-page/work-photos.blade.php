@@ -6,9 +6,11 @@
                 @foreach ($myWorkPhoto as $key => $media)
                             <div class="slide">
                                 <img src="{{ asset('files/' . $media->media_name) }}" alt="Image {{ $key }}">
-                                <div class="property-price">
-                                    <div class="prop-address">{{$media->media_title}}</div>
-                                </div>
+                                @if(!empty($media->media_title))
+                                    <div class="property-price">
+                                        <div class="prop-address">{{ $media->media_title }}</div>
+                                    </div>
+                                @endif
                             </div>
                 @endforeach
             </div>

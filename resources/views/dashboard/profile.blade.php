@@ -200,8 +200,15 @@
     $(document).on('change', '.hidden-file-input', function (e) {
         const input = this;
         const previewId = $(this).data('preview-id');
-        const deleteFlagName = $(this).data('delete-flag-name');        
+        const deleteFlagName = $(this).data('delete-flag-name');
+
         if (input.files && input.files[0]) {
+            const file = this.files[0];
+            if (file && !file.type.startsWith('image/')) {
+                alert('Only image files are allowed.');
+                $(this).val(''); // Clear the input
+                return;
+            }
             const reader = new FileReader();
             reader.onload = function (e) {
                 $('#' + previewId).attr('src', e.target.result);
@@ -268,6 +275,5 @@
             });
         });
     }
-
 </script>
 @endsection

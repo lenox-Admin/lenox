@@ -470,7 +470,7 @@ input[type='file'] {
                             </div>
                         @endforeach
                     @elseif ($userData->is_agent())
-                        <p>No sold properties.</p>
+                        <p>No properties found.</p>
                     @else
                         <p>No media found.</p>
                     @endif
@@ -565,7 +565,7 @@ input[type='file'] {
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile*</label><input type="tel" class="form-control" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
@@ -750,13 +750,14 @@ input[type='file'] {
                                                     </div>
                                                 
                                                     <label class="d-flex justify-content-center" for="image-input-{{ $index }}">
-                                                        <button type="button" class="btn btn-lg select-image-btn">Select logo</button>
+                                                        <button type="button" class="btn btn-lg select-image-btn">Select Image</button>
                                                         <input type="file"
                                                             id="image-input-{{ $index }}"
                                                             class="hidden-file-input" 
                                                             name="property[{{ $key }}][image]" 
                                                             data-preview-id="image-preview-{{ $key }}" 
                                                             data-delete-flag-name="property[{{ $key }}][delete_image]" 
+                                                            accept="image/*"
                                                             style="display:none;">
                                                     </label>
                                                 

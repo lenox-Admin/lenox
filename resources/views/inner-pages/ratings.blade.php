@@ -15,65 +15,6 @@
                 @endforeach
 
                 <div class="row">
-                    <div class="col-md-7 left-pane">
-                        <div class="rating-top">
-                            @if ($user->averageRating != 0)
-                                <p>Rating:</p>
-                            @else
-                                <p>(No ratings yet)</p>
-                            @endif
-
-                            @php
-                                $rating = $user->averageRating ?? 0;
-                                $fullStars = floor($rating);
-                                $halfStar = ($rating - $fullStars) >= 0.5;
-                            @endphp
-
-                            <div class="rating-star">
-                                @for ($i = 0; $i < $fullStars; $i++)
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                @endfor
-
-                                @if ($halfStar)
-                                    <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                @endif
-                            </div>
-
-                            <p><i><?php echo $count ?> votes</i></p>
-                        </div>
-                        <div class="votes-list">
-
-                            @php $cnt = 1; @endphp
-                            @foreach ($user->ratings as $rate)
-                            @if (!empty($rate->comment))
-                                @php
-                                    $userDetails = null;
-                                    $userDetails = \App\User::find($rate->user_id);
-                                @endphp
-                                <div class="d-flex align-items-center votes mb-3">
-                                    <div class="number me-2">{{ $cnt }}</div>
-
-                                    @if($userDetails)
-                                        <div class="d-flex align-items-center me-3">
-                                            <img src="{{ $userDetails->photo ? asset('uploads/avatar/' . $userDetails->photo) : asset('assets/images/profile-avatar.svg') }}"
-                                                alt="Profile"
-                                                class="rounded-circle"
-                                                width="40"
-                                                height="40">
-                                        </div>
-                                        <div class="d-flex align-items-center me-3 min-width-100">
-                                            {{ $userDetails->name }}
-                                        </div>
-                                    @endif
-
-                                    <div class="text">{{ $rate->comment }}</div>
-                                </div>
-
-                            @php $cnt++; @endphp
-                            @endif
-                            @endforeach
-                        </div>
-                    </div>
                     @if (Auth::check())
                     @if ($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
                     <div class="col-md-5">
@@ -113,10 +54,14 @@
                                     </fieldset>
                                     <br>
                                     <p id="ratingError" class="comment" style="color:red; margin-top:5px;"></p> <!-- Error message -->
+                                    <p style="margin-top: 10px;" class="comment">
+                                        Title
+                                    </p>
+                                    <input class="form-control" type="text" placeholder="Enter title" >
                                     <p class="comment">
                                         Comment (optional):
                                     </p>
-                                    <textarea rows="8" name="comment"></textarea>
+                                    <textarea rows="8" name="comment" placeholder="Writer comment" ></textarea>
                                     <input class="btn btn-primary" type="submit" value="Submit">
                                 </form>
                             </div>
@@ -131,6 +76,95 @@
                         </div>
                     </div>
                     @endif
+
+                    <div class="col-md-7 left-pane">
+                        <div class="rating-top">
+                            @if ($user->averageRating != 0)
+                                <p>Overall Rating</p>
+                            @else
+                                <p>(No ratings yet)</p>
+                            @endif
+
+                            @php
+                                $rating = $user->averageRating ?? 0;
+                                $fullStars = floor($rating);
+                                $halfStar = ($rating - $fullStars) >= 0.5;
+                            @endphp
+
+                            <div class="rating-star">
+                                <div class="star">
+                                @for ($i = 0; $i < $fullStars; $i++)
+                                    <i class="fa fa-star" aria-hidden="true"></i>
+                                @endfor
+
+                                @if ($halfStar)
+                                    <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                @endif
+                                </div>
+                                <div class="star-text"><i>4.5 out of 5</i></div>
+                            </div>
+
+                            <p class="votes-no"><?php echo $count ?> votes</p>
+                        </div>
+                        <div class="votes-list">
+
+                            @php $cnt = 1; @endphp
+                            @foreach ($user->ratings as $rate)
+                            @if (!empty($rate->comment))
+                                @php
+                                    $userDetails = null;
+                                    $userDetails = \App\User::find($rate->user_id);
+                                @endphp
+                                <div class="votes mb-3">
+                                    {{-- <div class="number me-2">{{ $cnt }}</div> --}}
+                                    <h3 class="title-text">Lorem Ipsum is simply dummy text</h3>
+                                    <div class="rating-top">
+                                                  
+                                        @php
+                                            $rating = $user->averageRating ?? 0;
+                                            $fullStars = floor($rating);
+                                            $halfStar = ($rating - $fullStars) >= 0.5;
+                                        @endphp
+            
+                                        <div class="rating-star">
+                                            <div class="star">
+                                            @for ($i = 0; $i < $fullStars; $i++)
+                                                <i class="fa fa-star" aria-hidden="true"></i>
+                                            @endfor
+            
+                                            @if ($halfStar)
+                                                <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                            @endif
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="text">{{ $rate->comment }}</div>
+                                    @if($userDetails)
+                                        <div class="d-flex align-items-center justify-content-between me-3">
+                                            <div class="profile-section d-flex align-items-center">
+                                            <img src="{{ $userDetails->photo ? asset('uploads/avatar/' . $userDetails->photo) : asset('assets/images/profile-avatar.svg') }}"
+                                                alt="Profile"
+                                                class="rounded-circle"
+                                                width="40"
+                                                height="40">
+                                            <p class="user-name">{{ $userDetails->name }}</p>
+                                            </div>
+                                            <div class="date-section">
+                                            <p>29 April 2025</p>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+
+                            @php $cnt++; @endphp
+                            @endif
+                            @endforeach
+
+                            <a class="votes-load-more text-center d-block" href="#">Load More</a>
+                        </div>
+                    </div>
+                    
                 </div>
             </div>
         </div>
