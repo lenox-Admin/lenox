@@ -376,7 +376,8 @@ function submitSaveSearch() {
         },
         success: function(data) {
             if (data.status == 1) {
-                toastr.success("Search saved successfully!");
+                $('.criteria-saved-msg').show();
+                // toastr.success("Search saved successfully!");
             } else {
                 if (data.redirect_url){
                     location.href= data.redirect_url;
