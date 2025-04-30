@@ -50,7 +50,16 @@ async function applyAndSubmitFilter(page = false) {
     // console.log('formData---', formData);
     let params = new URLSearchParams(formData);
     let summaryData = {};
-
+    const selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+    let selectedCategoryLabel = '';
+    if (selectedCategory) {
+        let labelEl = document.querySelector(`label[for="${selectedCategory}"]`);
+        if (labelEl) {
+            selectedCategoryLabel = labelEl.textContent.trim();
+        }
+    }
+    console.log('selectedCategoryInput---',selectedCategoryLabel);
+    console.log('selectedCategory---',selectedCategory);
     const categoryFieldsMap = {
         for_sale: [
             'min_price', 'max_price',
@@ -96,7 +105,8 @@ async function applyAndSubmitFilter(page = false) {
             'user_type[]',
             'min_sqft', 'max_sqft',
             'min_lot_size', 'max_lot_size',
-            'min_year_built', 'max_year_built'
+            'min_year_built', 'max_year_built',
+            'min_building_size', 'max_building_size'
         ],
         land_sale: [
             'min_price', 'max_price'
@@ -134,17 +144,12 @@ async function applyAndSubmitFilter(page = false) {
 
     // Populate summary data
     for (let [key, value] of params.entries()) {
-        console.log('params.entries---KEY---',key);
-        console.log('params.entries---VALUE---',value);
         if (!allowedFields.includes(key) || value.trim() === '') continue;
-        if (['min_price', 'max_price', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built'].includes(key)) continue;
+        if (['min_price', 'max_price', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built', 'min_building_size', 'max_building_size'].includes(key)) continue;
 
         const cleanKey = key.replace("[]", "");
         const title = fieldMap[cleanKey] || cleanKey;
-        console.log('title---', title);
-        console.log('key---', key);
         if (multiFields.includes(key)) {
-            console.log('---multiFields---');
             if (!summaryData[title]) {
                 summaryData[title] = [];
             }
@@ -182,6 +187,13 @@ async function applyAndSubmitFilter(page = false) {
             if (range) summaryData["Sqft"] = range.replace("Sqft: ", "");
         }
 
+        if (allowedFields.includes('min_building_size') || allowedFields.includes('max_building_size')) {
+            const min = params.get('min_building_size');
+            const max = params.get('max_building_size');
+            const range = formatRange("Square footage", min, max);
+            if (range) summaryData["Square footage"] = range.replace("Square footage: ", "");
+        }
+
         if (allowedFields.includes('min_lot_size') || allowedFields.includes('max_lot_size')) {
             const min = params.get('min_lot_size');
             const max = params.get('max_lot_size');
@@ -206,6 +218,9 @@ async function applyAndSubmitFilter(page = false) {
         } else {
             summaryParts.push(`${title}: ${value}`);
         }
+    }
+    if (selectedCategoryLabel) {
+        summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
     }
 
     let summaryText = summaryParts.join(' | ');
