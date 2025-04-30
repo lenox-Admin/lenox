@@ -18,6 +18,7 @@
                     @if (Auth::check())
                     @if ($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>Already Voted</p>
                             <p class="thank-you">Thank You!</p>
@@ -25,6 +26,7 @@
                     </div>
                     @elseif($user->id == auth()->user()->id)
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>You cannot vote for yourself.</p>
                             <p class="thank-you">Thank You!</p>
@@ -32,6 +34,7 @@
                     </div>
                     @else
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <div class="rating-form">
                                 <h3>Leave a review for {{ $user->first_name }}</h3>
@@ -70,6 +73,7 @@
                     @endif
                     @else
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>Not logged in.</p>
                             <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
@@ -78,34 +82,6 @@
                     @endif
 
                     <div class="col-md-7 left-pane">
-                        <div class="rating-top">
-                            @if ($user->averageRating != 0)
-                                <p>Overall Rating</p>
-                            @else
-                                <p>(No ratings yet)</p>
-                            @endif
-
-                            @php
-                                $rating = $user->averageRating ?? 0;
-                                $fullStars = floor($rating);
-                                $halfStar = ($rating - $fullStars) >= 0.5;
-                            @endphp
-
-                            <div class="rating-star">
-                                <div class="star">
-                                @for ($i = 0; $i < $fullStars; $i++)
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                @endfor
-
-                                @if ($halfStar)
-                                    <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                @endif
-                                </div>
-                                <div class="star-text"><i>4.5 out of 5</i></div>
-                            </div>
-
-                            <p class="votes-no"><?php echo $count ?> votes</p>
-                        </div>
                         <div class="votes-list">
 
                             @php $cnt = 1; @endphp
@@ -119,24 +95,24 @@
                                     {{-- <div class="number me-2">{{ $cnt }}</div> --}}
                                     <h3 class="title-text">Lorem Ipsum is simply dummy text</h3>
                                     <div class="rating-top">
-                                                  
+
                                         @php
                                             $rating = $user->averageRating ?? 0;
                                             $fullStars = floor($rating);
                                             $halfStar = ($rating - $fullStars) >= 0.5;
                                         @endphp
-            
+
                                         <div class="rating-star">
                                             <div class="star">
                                             @for ($i = 0; $i < $fullStars; $i++)
                                                 <i class="fa fa-star" aria-hidden="true"></i>
                                             @endfor
-            
+
                                             @if ($halfStar)
                                                 <i class="fa fa-star-half-o" aria-hidden="true"></i>
                                             @endif
                                             </div>
-                                            
+
                                         </div>
                                     </div>
                                     <div class="text">{{ $rate->comment }}</div>
@@ -151,7 +127,10 @@
                                             <p class="user-name">{{ $userDetails->name }}</p>
                                             </div>
                                             <div class="date-section">
-                                            <p>29 April 2025</p>
+                                            @php
+                                                $date = $rate->created_at;
+                                            @endphp
+                                            <p>{{ \Carbon\Carbon::parse($date)->format('d F Y') }}</p>
                                             </div>
                                         </div>
                                     @endif
@@ -164,7 +143,7 @@
                             <a class="votes-load-more text-center d-block" href="#">Load More</a>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
         </div>
