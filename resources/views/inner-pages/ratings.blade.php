@@ -62,7 +62,6 @@
                                     </p>
                                     <input class="form-control" type="text" placeholder="Enter title" name="title">
                                     <p id="titleError" class="comment" style="color:red; margin-top:5px;"></p> <!-- Error message -->
-                                    <input class="form-control" type="text" placeholder="Enter title" >
                                     <p class="comment">
                                         Comment (optional):
                                     </p>
@@ -88,8 +87,13 @@
                             @foreach ($user->ratings->take(3) as $rate)
                                 @include('inner-pages.rating_comment')
                             @endforeach
+                            @php
+                                $ratingsCount = $user->ratings->count();
+                            @endphp
                             <div id="ratings-container"></div>
-                            <a data-offset="3" class="votes-load-more text-center d-block" href="javascript:;" data-user="{{ $user->id }}" id="loadMore">Load More</a>
+                            @if ($ratingsCount > 3)
+                                <a data-offset="3" class="votes-load-more text-center d-block" href="javascript:;" data-user="{{ $user->id }}" id="loadMore">Load More</a>
+                            @endif
                         </div>
                     </div>
                 </div>
