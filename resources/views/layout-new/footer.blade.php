@@ -1094,6 +1094,13 @@ function initMobileInput($input) {
         }
     });
 }
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('dblclick', function(e) {
+            this.checked = false;
+        });
+    });
+});
 </script>
 </body>
 </html>
