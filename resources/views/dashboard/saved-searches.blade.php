@@ -47,10 +47,11 @@
             <div class="row">
                 @include('components.sidebar')
                 <div class="main-content pt-3">
-                    <h3 class="fw-600">Saved Search</h3>
+                    <h3 class="fw-600">Saved Searches</h3>
                     <div class="row mt-5">
                         <div class="col-md-12">
-                            <table id="usersTableId" class="table-responsive table display">
+                        <div class="table-responsive">
+                            <table id="usersTableId" class="table display">
                                 <thead class="grey-text ">
                                     <tr>
                                         <th style="width: 20%">NAME</th>
@@ -60,12 +61,13 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($saveSearch as $row)                
+                                
+                                    @foreach ($saveSearch as $row)
                                         <tr>
                                             <td>
-                                            <a href="{{ url('/search-results?' . $row->query_param) }}" target="_blank">
-                                               {{ $row->name }}
-                                            </a>
+                                                <a href="{{ url('/search-results?' . $row->query_param) }}" target="_blank">
+                                                {{ $row->name }}
+                                                </a>
                                             </td>
                                             <td>
                                                 {{ $row->data }}
@@ -73,7 +75,6 @@
                                             <td>
                                                 {{ $row->alert }}
                                             </td>
-                                            
                                             <td>
                                                 <div class="d-inline">
                                                     <!-- Action Dropdown -->
@@ -99,10 +100,11 @@
                                 </tbody>
                             </table>
                         </div>
+                        </div>
                     </div>
                 </div>
                 <div id="editPopup" class="edit-popup">
-                <form method="POST" action="{{ route('new-dashboard.property.saved-searches.edit', $row->id) }}" class="edit-saved-search-form">
+                <form method="POST" action="" class="edit-saved-search-form">
                     @csrf
                     <input type="hidden" name="id" id="editId">
                     
@@ -125,8 +127,8 @@
                             <label>Alert Frequency</label>
                             <select name="alert_frequency" class="form-control" id="editAlert">
                                 <option value="rightAway">Right Away</option>
-                                <option value="daily">Daily</option>
-                                <option value="weekly">Weekly</option>
+                                <option value="daily">Once a Day</option>
+                                <option value="no">No e-mail notification please</option>
                             </select>
                         </div>
 
@@ -154,8 +156,8 @@ $(document).ready(function() {
     // Map database values to display values
     const alertFrequencyMap = {
             'rightAway': 'Right Away',
-            'daily': 'Daily',
-            'weekly': 'Weekly'
+            'daily': 'Once a Day',
+            'no': 'No e-mail notification please'
         };
         
         // Format alert frequency display in the table
@@ -168,7 +170,10 @@ $(document).ready(function() {
                 alertCell.text(alertFrequencyMap[dbValue]);
             }
         });
-
+        console.log("Rows count:", $('#usersTableId tbody tr').length);
+$('#usersTableId tbody tr').each(function(index) {
+    console.log(`Row ${index} - columns:`, $(this).find('td').length);
+});
         $('#usersTableId').DataTable({
             "bLengthChange": false,
             "bFilter": false,
@@ -186,7 +191,7 @@ $(document).ready(function() {
                     previous: '<i class="glyphicon glyphicon-chevron-left"></i>', // Left arrow
                     next: '<i class="glyphicon glyphicon-chevron-right"></i>'   // Right arrow
                 },
-                emptyTable: "You do not have any favorite agents" // Message for no data
+                emptyTable: "You do not have any saved search" // Message for no data
             },
             drawCallback: function (settings) {
                 const api = this.api();
@@ -245,6 +250,9 @@ $('#editPopup').on('click', function(e) {
         document.getElementById("editCriteria").value = criteria;
         document.getElementById("editAlert").value = alertValue;
         document.getElementById("editId").value = id;
+        const $form = $('.edit-saved-search-form');
+        $form.attr('action', "{{ route('new-dashboard.property.saved-searches.edit',"+ id+") }}");
+
         // Get position of the clicked button
         const rect = button.getBoundingClientRect();
         popup.style.top = `${window.scrollY + rect.top}px`;
