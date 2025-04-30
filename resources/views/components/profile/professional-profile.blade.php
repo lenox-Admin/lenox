@@ -307,9 +307,9 @@
                         <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
                             <br>
-                    @if(!empty($media->media_title))
-                        {{$media->media_title}}
-                    @endif
+                            @if(!empty($media->media_title))
+                                {{$media->media_title}}
+                            @endif
                     </div>
                     @endforeach
                 </div>
@@ -409,7 +409,7 @@
 
         <form id="profileForm" class="needs-validation" novalidate action="{{ route('ownerProfile.update', $userData->id) }}" method="post" enctype="multipart/form-data">
             @csrf
-
+            <input type="hidden" name="user"
             <!-- Basic Info Section -->
             <div class="card mb-4">
                 <div class="card-body">
@@ -652,7 +652,7 @@
                         @foreach($chunk as $key => $media)
                         <div class="col-md-2 position-relative">
                             <img src="{{ asset('files/' . $media->media_name) }}"
-                                class="img-fluid rounded gallery-img" alt="Work photo">
+                                class="img-fluid rounded gallery-img already_added" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">
                                 <i class="fas fa-trash-alt"></i>

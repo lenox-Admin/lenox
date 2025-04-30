@@ -1,4 +1,5 @@
 let selectedFiles = [];
+let totalFilesUploaded = $(".already_added").length || 0; // Keep track of already uploaded files globally
 document.addEventListener('DOMContentLoaded', () => {
     let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
@@ -146,13 +147,41 @@ document.addEventListener('DOMContentLoaded', () => {
         handleFiles({ target: { files } });
     }
 
-    function handleFiles(e) {
+    /*function handleFiles(e) {
         const files = [...e.target.files];
         files.forEach(file => {
             selectedFiles.push(file);
             previewFile(file); // existing function
         });
+    }*/
+
+    function handleFiles(e) {
+        const files = [...e.target.files];
+
+        // Calculate the total number of files (already uploaded + new files selected)
+        const totalFiles = totalFilesUploaded + files.length;
+
+        // If the total number of files exceeds 20, show an alert and stop the upload
+        if (totalFiles > 20) {
+            alert('You can only upload up to 20 files in total.');
+            return; // Exit the function early to prevent further processing
+        }
+
+        // Loop through the selected files and add them to the preview
+        files.forEach(file => {
+            selectedFiles.push(file);
+            previewFile(file); // existing function to preview the file
+        });
+
+        // Update the total files count after successfully uploading files
+        totalFilesUploaded += files.length;
+
+        // Optionally, update the user with the remaining slots
+        const remainingSlots = 20 - totalFilesUploaded;
+        console.log(`You can still upload ${remainingSlots} more files.`);
     }
+
+
 
     function previewFile(file) {
         if (!file.type.startsWith('image/')) return;
@@ -441,6 +470,7 @@ $(document).ready(function() {
                         if ($('.gallery-img').length === 0) {
                             $('.row.g-3').html('<p>No media found.</p>');
                         }
+                        totalFilesUploaded--;
                     } else {
                         alert('Failed to delete the image. Please try again.');
                     }

@@ -697,17 +697,17 @@ input[type='file'] {
                                     $index = $key + 1;
                                     $field = $key === 0 ? 'agent_addy' : "agent_addy$index";
                                     $value = $userData->$field ?? null;
-                                
+
                                     $soldField = $key === 0 ? 'agent_sold' : "agent_sold$index";
                                     $soldValue = $userData->$soldField ?? null;
-                                
+
                                     $repField = $key === 0 ? 'agent_rep' : "agent_rep$index";
                                     $repFieldValue = $userData->$repField ?? null;
-                                
+
                                     $media = $userData->media->where("img$index", 1)->first();
                                     $image = ($media) ? asset('files/' . $media->media_name) : null;
                                 @endphp
-                                
+
                                 @if (!empty($value) || !empty($soldValue) || !empty($repFieldValue) || !empty($image) || $loop->first)
                                     <div class="row">
                                         <div class="property-container">
@@ -715,7 +715,7 @@ input[type='file'] {
                                                 <div class="col-sm-12">
                                                     <div class="header-row d-flex justify-content-between">
                                                         <h4 class="left-text">Property {{$key + 1}}</h4>
-                                                        @if (!$loop->first)                                                            
+                                                        @if (!$loop->first)
                                                             <div class="right-text remove-property-btn delete-property">
                                                                 <i class="fa fa-trash" aria-hidden="true"></i>
                                                             </div>
@@ -736,35 +736,35 @@ input[type='file'] {
                                                 </div>
                                                 <div class="col-sm-6 col-md-6 d-flex justify-content-center position-relative" style="flex-direction:column">
                                                     <div class="image-preview-wrapper" style="position:relative; margin: 0 auto 10px;">
-                                                        <img id="image-preview-{{ $key }}" 
-                                                             src="{{ $image ?? asset('uploads/placeholder.png') }}" 
-                                                             class="w-100 img-fluid rounded gallery-img" 
+                                                        <img id="image-preview-{{ $key }}"
+                                                             src="{{ $image ?? asset('uploads/placeholder.png') }}"
+                                                             class="w-100 img-fluid rounded gallery-img"
                                                              alt="Work photo"
                                                              style="width: 200px;">
-                                                
+
                                                         @if (!empty($image))
                                                             <button style="position:absolute; top:10px; right:10px; font-size:14px;" class="btn btn-danger btn-sm delete-image-icon">
                                                                 <i class="fas fa-trash-alt"></i>
                                                             </button>
                                                         @endif
                                                     </div>
-                                                
+
                                                     <label class="d-flex justify-content-center" for="image-input-{{ $index }}">
                                                         <button type="button" class="btn btn-lg select-image-btn">Select Image</button>
                                                         <input type="file"
                                                             id="image-input-{{ $index }}"
-                                                            class="hidden-file-input" 
-                                                            name="property[{{ $key }}][image]" 
-                                                            data-preview-id="image-preview-{{ $key }}" 
-                                                            data-delete-flag-name="property[{{ $key }}][delete_image]" 
+                                                            class="hidden-file-input"
+                                                            name="property[{{ $key }}][image]"
+                                                            data-preview-id="image-preview-{{ $key }}"
+                                                            data-delete-flag-name="property[{{ $key }}][delete_image]"
                                                             accept="image/*"
                                                             style="display:none;">
                                                     </label>
-                                                
+
                                                     <!-- Hidden input for delete flag -->
                                                     <input type="hidden" name="property[{{ $key }}][delete_image]" value="0">
                                                 </div>
-                                                
+
                                                 <div class="col-sm-6">
                                                     <div>
                                                         <label class="d-block">Who did you represent?</label>
