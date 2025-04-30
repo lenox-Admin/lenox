@@ -2209,6 +2209,7 @@ class UserController extends Controller
         $rating->user_id = $user_id;
         $rating->rateable_id = $request->rateable_id;
         $rating->comment = $request->comment;
+        $rating->title = $request->title;
 
         $rating->save();
 
@@ -2243,6 +2244,27 @@ class UserController extends Controller
             'msg' => 'Criteria saved successfully!'
         ]);
         // return ['status'=>0, 'msg'=> trans('app.error_msg')];
+    }
+
+    public function loadMoreRatings(Request $request)
+    {
+        $offset = $request->get('offset');
+        $userId = $request->get('user_id');
+
+        $user = User::with('ratings')->findOrFail($userId);
+
+        $ratings = $user->ratings()->skip($offset)->take(3)->get();
+
+        $html = '';
+        foreach ($ratings as $rate) {
+            $html .= view('inner-pages.rating_comment', compact('rate','user'))->render();
+        }
+
+        return response()->json([
+            'html' => $html,
+            'nextOffset' => $offset + 3,
+            'hasMore' => $user->ratings->count() > $offset + 3,
+        ]);
     }
 
 }

@@ -11,13 +11,14 @@
                 <h2>{{ ucwords($user->first_name) }}'s Reviews</h2>
                 <?php $count = 0; ?>
                 @foreach ($user->ratings as $rate)
-                <?php $count++; ?>
+                    <?php $count++; ?>
                 @endforeach
 
                 <div class="row">
                     @if (Auth::check())
                     @if ($user->ratings->contains('user_id', auth()->user()->id) and $user->ratings->contains('rateable_id', $user->id))
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>Already Voted</p>
                             <p class="thank-you">Thank You!</p>
@@ -25,6 +26,7 @@
                     </div>
                     @elseif($user->id == auth()->user()->id)
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>You cannot vote for yourself.</p>
                             <p class="thank-you">Thank You!</p>
@@ -32,6 +34,7 @@
                     </div>
                     @else
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <div class="rating-form">
                                 <h3>Leave a review for {{ $user->first_name }}</h3>
@@ -57,7 +60,8 @@
                                     <p style="margin-top: 10px;" class="comment">
                                         Title
                                     </p>
-                                    <input class="form-control" type="text" placeholder="Enter title" >
+                                    <input class="form-control" type="text" placeholder="Enter title" name="title">
+                                    <p id="titleError" class="comment" style="color:red; margin-top:5px;"></p> <!-- Error message -->
                                     <p class="comment">
                                         Comment (optional):
                                     </p>
@@ -70,103 +74,55 @@
                     @endif
                     @else
                     <div class="col-md-5">
+                        @include('inner-pages.overall_ratings')
                         <div class="white-box">
                             <p>Not logged in.</p>
                             <p>Please <a href="{{ route('login') }}">login</a> to write a review.</p>
                         </div>
                     </div>
                     @endif
-
                     <div class="col-md-7 left-pane">
-                        <div class="rating-top">
-                            @if ($user->averageRating != 0)
-                                <p>Overall Rating</p>
-                            @else
-                                <p>(No ratings yet)</p>
-                            @endif
-
-                            @php
-                                $rating = $user->averageRating ?? 0;
-                                $fullStars = floor($rating);
-                                $halfStar = ($rating - $fullStars) >= 0.5;
-                            @endphp
-
-                            <div class="rating-star">
-                                <div class="star">
-                                @for ($i = 0; $i < $fullStars; $i++)
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                @endfor
-
-                                @if ($halfStar)
-                                    <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                @endif
-                                </div>
-                                <div class="star-text"><i>4.5 out of 5</i></div>
-                            </div>
-
-                            <p class="votes-no"><?php echo $count ?> votes</p>
-                        </div>
                         <div class="votes-list">
-
                             @php $cnt = 1; @endphp
-                            @foreach ($user->ratings as $rate)
-                            @if (!empty($rate->comment))
-                                @php
-                                    $userDetails = null;
-                                    $userDetails = \App\User::find($rate->user_id);
-                                @endphp
-                                <div class="votes mb-3">
-                                    {{-- <div class="number me-2">{{ $cnt }}</div> --}}
-                                    <h3 class="title-text">Lorem Ipsum is simply dummy text</h3>
-                                    <div class="rating-top">
-                                                  
-                                        @php
-                                            $rating = $user->averageRating ?? 0;
-                                            $fullStars = floor($rating);
-                                            $halfStar = ($rating - $fullStars) >= 0.5;
-                                        @endphp
-            
-                                        <div class="rating-star">
-                                            <div class="star">
-                                            @for ($i = 0; $i < $fullStars; $i++)
-                                                <i class="fa fa-star" aria-hidden="true"></i>
-                                            @endfor
-            
-                                            @if ($halfStar)
-                                                <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                            @endif
-                                            </div>
-                                            
-                                        </div>
-                                    </div>
-                                    <div class="text">{{ $rate->comment }}</div>
-                                    @if($userDetails)
-                                        <div class="d-flex align-items-center justify-content-between me-3">
-                                            <div class="profile-section d-flex align-items-center">
-                                            <img src="{{ $userDetails->photo ? asset('uploads/avatar/' . $userDetails->photo) : asset('assets/images/profile-avatar.svg') }}"
-                                                alt="Profile"
-                                                class="rounded-circle"
-                                                width="40"
-                                                height="40">
-                                            <p class="user-name">{{ $userDetails->name }}</p>
-                                            </div>
-                                            <div class="date-section">
-                                            <p>29 April 2025</p>
-                                            </div>
-                                        </div>
-                                    @endif
-                                </div>
-
-                            @php $cnt++; @endphp
-                            @endif
+                            @foreach ($user->ratings->take(3) as $rate)
+                                @include('inner-pages.rating_comment')
                             @endforeach
-
-                            <a class="votes-load-more text-center d-block" href="#">Load More</a>
+                            @php
+                                $ratingsCount = $user->ratings->count();
+                            @endphp
+                            <div id="ratings-container"></div>
+                            @if ($ratingsCount > 3)
+                                <a data-offset="3" class="votes-load-more text-center d-block" href="javascript:;" data-user="{{ $user->id }}" id="loadMore">Load More</a>
+                            @endif
                         </div>
                     </div>
-                    
                 </div>
             </div>
         </div>
     </div>
 </section>
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#loadMore').on('click', function () {
+            let $btn = $(this);
+            let offset = $btn.attr('data-offset');
+            let userId = $btn.attr('data-user');
+
+            $.ajax({
+                url: '/load-more-ratings',
+                type: 'GET',
+                data: { offset: offset, user_id: userId },
+                success: function (response) {
+                    $('#ratings-container').append(response.html);
+
+                    if (response.hasMore) {
+                        $btn.attr('data-offset', response.nextOffset);
+                    } else {
+                        $btn.css('visibility', 'hidden');
+                    }
+                }
+            });
+        });
+    });
+</script>
