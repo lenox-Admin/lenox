@@ -500,8 +500,8 @@
                                 <div class="form-group">
                                     <select class="form-control" name="alert_notification" id="alert_notification">
                                         <option value="rightAway">Right Away</option>
-                                        <option value="daily">Daily</option>
-                                        <option value="weekly">Weekly</option>
+                                        <option value="daily">Once a Day</option>
+                                        <option value="no">No e-mail notification please</option>
                                     </select>
                                 </div>
                             </div>
