@@ -1,3 +1,4 @@
+let selectedFiles = [];
 document.addEventListener('DOMContentLoaded', () => {
     let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
@@ -147,7 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function handleFiles(e) {
         const files = [...e.target.files];
-        files.forEach(previewFile);
+        files.forEach(file => {
+            selectedFiles.push(file);
+            previewFile(file); // existing function
+        });
     }
 
     function previewFile(file) {
@@ -193,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.onclick = (e) => {
                 e.stopPropagation(); // Prevent event from bubbling up
                 e.preventDefault();  // Prevent form submission (if any)
-                deleteImage(container);
+                deleteImage(container , file);
 
                 // After deleting an image, decrement imageCount to maintain continuity
                 imageCount--; // Decrement imageCount when an image is deleted
@@ -249,12 +253,27 @@ document.addEventListener('DOMContentLoaded', () => {
         deleteSelected.disabled = selectedImages.size === 0;
     }
 
-    function deleteImage(container) {
+    function deleteImage(container , file) {
+        // Remove from selectedFiles array if file is provided
+        if (file) {
+            selectedFiles = selectedFiles.filter(f => !(f.name === file.name && f.size === file.size));
+        }
         if (selectedImages.has(container)) {
             selectedImages.delete(container);
             deleteSelected.disabled = selectedImages.size === 0;
         }
         container.remove();
+        renumberWorkPhotoTitles();
+    }
+
+    function renumberWorkPhotoTitles() {
+        const entries = document.querySelectorAll('.titlebox');
+        entries.forEach((entry, index) => {
+            const titleInput = entry.querySelector('input[name^="title_"]');
+            if (titleInput) {
+                titleInput.name = `title_${index + 1}`;
+            }
+        });
     }
 
     document.addEventListener('click', event => {
@@ -467,6 +486,62 @@ $(document).ready(function() {
         $(container).siblings('.edit-icon').removeClass('d-none');
     });
 });
+
+const form = document.getElementById('profileForm');
+
+if (form) {
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // prevent default for async base64 handling
+        event.stopPropagation();
+
+        if (!form.checkValidity()) {
+            const invalidFields = [...form.elements].filter(el => !el.checkValidity());
+
+            invalidFields.forEach(field => {
+                console.warn('Invalid field:', {
+                    name: field.name,
+                    id: field.id,
+                    value: field.value,
+                    validationMessage: field.validationMessage
+                });
+            });
+
+            form.classList.add('was-validated');
+            return;
+        }
+
+        // Clean up previously added dynamic hidden inputs
+        const oldInputs = form.querySelectorAll('.dynamic-hidden-file');
+        oldInputs.forEach(input => input.remove());
+
+        // If no images, submit immediately
+        if (selectedFiles.length === 0) {
+            form.submit();
+            return;
+        }
+
+        // Convert selectedFiles to base64 and append as hidden inputs
+        let loaded = 0;
+        selectedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'work_photos_base64[]';
+                hiddenInput.value = e.target.result;
+                hiddenInput.classList.add('dynamic-hidden-file');
+                form.appendChild(hiddenInput);
+
+                loaded++;
+                if (loaded === selectedFiles.length) {
+                    form.submit(); // submit after all base64 strings added
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+}
+
 
 // Open file input when clicking on cropper area
 $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {

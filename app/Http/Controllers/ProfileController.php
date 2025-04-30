@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\File;
 
 class ProfileController extends Controller
 {
@@ -310,7 +311,7 @@ class ProfileController extends Controller
             $user->update($updateData);
             
             // Save media (work photos)
-            if ($request->hasFile('work_photos')) {
+            /*if ($request->hasFile('work_photos')) {
                 foreach ($request->file('work_photos') as $key => $photo) {
                     //$path = $photo->store('files', 'public');
                     $name = $photo->getClientOriginalName();
@@ -320,6 +321,31 @@ class ProfileController extends Controller
                     Media::create([
                         'user_id' => $id,
                         'media_name' => $name,
+                        'media_title' => $mediaTitle,
+                        'type' => 'image',
+                    ]);
+                }
+            }*/
+
+            $base64Images = $request->input('work_photos_base64', []);
+
+            foreach ($base64Images as $key => $base64Image) {
+                if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
+                    $imageData = substr($base64Image, strpos($base64Image, ',') + 1);
+                    $imageData = base64_decode($imageData);
+
+                    $extension = strtolower($type[1]); // e.g., jpg, png
+                    $fileName = Str::random(10) . '.' . $extension;
+                    $filePath = public_path('files/' . $fileName);
+
+                    File::put($filePath, $imageData); // Save the decoded image to the filesystem
+
+                    $titleKey = 'title_' . ($key + 1);
+                    $mediaTitle = $request->input($titleKey, '');
+
+                    Media::create([
+                        'user_id' => $id,
+                        'media_name' => $fileName,
                         'media_title' => $mediaTitle,
                         'type' => 'image',
                     ]);
