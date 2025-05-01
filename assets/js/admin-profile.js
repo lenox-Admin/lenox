@@ -611,8 +611,8 @@ if (form) {
             }
         }).catch(err => {
             console.error("Upload failed", err);
-            const errorText = await err?.response?.text?.() || '';
-            console.error("Upload failed", err, errorText);
+            //const errorText = await err?.response?.text?.() || '';
+            //console.error("Upload failed", err, errorText);
             alert("An error occurred while submitting the form.");
         });
 
