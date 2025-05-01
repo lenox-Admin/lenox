@@ -242,7 +242,7 @@ async function applyAndSubmitFilter(page = false) {
         if (allowedFields.includes('min_year_built') || allowedFields.includes('max_year_built')) {
             const min = params.get('min_year_built');
             const max = params.get('max_year_built');
-            const range = formatRange("Year Built", min, max);
+            const range = formatRange("Year Built", min, max, '', '', false);
             if (range) summaryData["Year Built"] = range.replace("Year Built: ", "");
         }
 
