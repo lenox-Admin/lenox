@@ -63,6 +63,7 @@
         background: #2a4089;
         transition: background 0.3s ease;
         width: 100%;
+        padding: 12px 12px;
     }
     button.btn-primary:hover, button.btn-primary:focus {
         background: #0db3c5;
