@@ -605,7 +605,7 @@ if (form) {
             }
         }).catch(err => {
             console.error("Upload failed", err);
-            alert("An error occurred while submitting the form.");
+            //alert("An error occurred while submitting the form.");
         });
 
         /*selectedFiles.forEach((file, index) => {
