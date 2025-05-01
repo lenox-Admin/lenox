@@ -525,20 +525,10 @@ if (form) {
         event.preventDefault(); // prevent default for async base64 handling
         event.stopPropagation();
 
+        // This checks all form elements for HTML5 validation (required, pattern, etc.)
         if (!form.checkValidity()) {
-            const invalidFields = [...form.elements].filter(el => !el.checkValidity());
-
-            invalidFields.forEach(field => {
-                console.warn('Invalid field:', {
-                    name: field.name,
-                    id: field.id,
-                    value: field.value,
-                    validationMessage: field.validationMessage
-                });
-            });
-
-            form.classList.add('was-validated');
-            return;
+            form.classList.add('was-validated'); // Bootstrap class (optional)
+            return; // Stop here if any field is invalid
         }
 
         // Clean up previously added dynamic hidden inputs
