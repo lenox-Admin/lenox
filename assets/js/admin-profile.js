@@ -613,7 +613,7 @@ if (form) {
             console.error("Upload failed", err);
             //const errorText = await err?.response?.text?.() || '';
             //console.error("Upload failed", err, errorText);
-            alert("An error occurred while submitting the form.");
+            //alert("An error occurred while submitting the form.");
         });
 
         /*selectedFiles.forEach((file, index) => {
