@@ -522,14 +522,13 @@ input[type='file'] {
                                 <label class="sub-heading">Education</label>
                                 @php
                                     $education = collect([
-                                        $userData->education ?? '',
-                                        $userData->education2 ?? '',
-                                        $userData->education3 ?? ''
-                                    ]);
+                                        $userData->education ?? null,
+                                        $userData->education2 ?? null,
+                                        $userData->education3 ?? null
+                                    ])->filter(fn($item) => trim($item) !== '');
                                 @endphp
-
                                 <p class="mb-0">
-                                    {{ $education->contains('') || $education->contains(null) ? '-' : $education->implode(', ') }}
+                                    {{ $education->isEmpty() ? '-' : $education->implode(', ') }}
                                 </p>
                             </div>
                         </div>
@@ -539,13 +538,13 @@ input[type='file'] {
                                 <label class="sub-heading">Specialities</label>
                                 @php
                                     $specialities = collect([
-                                        $userData->asp ?? '',
-                                        $userData->asp2 ?? '',
-                                        $userData->asp3 ?? ''
-                                    ]);
+                                        $userData->asp ?? null,
+                                        $userData->asp2 ?? null,
+                                        $userData->asp3 ?? null
+                                    ])->filter(fn($item) => trim($item) !== '');
                                 @endphp
                                 <p class="mb-0">
-                                    {{ $specialities->contains('') || $specialities->contains(null) ? '-' : $specialities->implode(', ') }}
+                                    {{ $specialities->isEmpty() ? '-' : $specialities->implode(', ') }}
                                 </p>
                             </div>
                         </div>
@@ -555,16 +554,16 @@ input[type='file'] {
                                 <label class="sub-heading">Areas served</label>
                                 @php
                                     $areasServed = collect([
-                                        $userData->tsa ?? '',
-                                        $userData->tsa2 ?? '',
-                                        $userData->tsa3 ?? '',
-                                        $userData->tsa4 ?? '',
-                                        $userData->tsa5 ?? '',
-                                        $userData->tsa6 ?? ''
-                                    ]);
+                                        $userData->tsa ?? null,
+                                        $userData->tsa2 ?? null,
+                                        $userData->tsa3 ?? null,
+                                        $userData->tsa4 ?? null,
+                                        $userData->tsa5 ?? null,
+                                        $userData->tsa6 ?? null
+                                    ])->filter(fn($item) => trim($item) !== '');
                                 @endphp
                                 <p class="mb-0">
-                                    {{ $areasServed->contains('') || $areasServed->contains(null) ? '-' : $areasServed->implode(', ') }}
+                                    {{ $areasServed->isEmpty() ? '-' : $areasServed->implode(', ') }}
                                 </p>
                             </div>
                         </div>

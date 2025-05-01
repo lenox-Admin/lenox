@@ -253,6 +253,7 @@ class ProfileController extends Controller
                 'zip_code' => 'nullable|string|max:20',
                 'mobile' => 'nullable|string|max:20',
                 'office_phone' => 'nullable|string|max:20',
+                'website' => 'nullable|string',
                 'description' => 'nullable|string|max:500',
                 'twitter' => 'nullable|max:255',
                 'facebook' => 'nullable|max:255',
@@ -305,7 +306,7 @@ class ProfileController extends Controller
             $updateData = collect($validatedData)
                 ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
                     $dbField = $fieldMappings[$key] ?? $key;
-                    return [$dbField => $value];
+                    return [$dbField => trim($value)];
                 })->toArray();
 
             $user->update($updateData);
@@ -375,6 +376,7 @@ class ProfileController extends Controller
                 'zip_code' => 'nullable|string|max:20',
                 'mobile' => 'nullable|string|max:20',
                 'office_phone' => 'nullable|string|max:20',
+                'website' => 'nullable|string',
                 'description' => 'nullable|string|max:500',
                 'twitter' => 'nullable|max:255',
                 'facebook' => 'nullable|max:255',
@@ -416,7 +418,7 @@ class ProfileController extends Controller
             $updateData = collect($validatedData)
                 ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
                     $dbField = $fieldMappings[$key] ?? $key;
-                    return [$dbField => $value];
+                    return [$dbField => trim($value)];
                 })
                 ->toArray();
 

@@ -336,13 +336,13 @@
                             <label class="sub-heading">Specialities</label>
                             @php
                                 $specialities = collect([
-                                    $userData->asp ?? '',
-                                    $userData->asp2 ?? '',
-                                    $userData->asp3 ?? ''
-                                ]);
+                                    $userData->asp ?? null,
+                                    $userData->asp2 ?? null,
+                                    $userData->asp3 ?? null
+                                ])->filter(fn($item) => trim($item) !== '');
                             @endphp
                             <p class="mb-0">
-                                {{ $specialities->contains('') || $specialities->contains(null) ? '-' : $specialities->implode(', ') }}
+                                {{ $specialities->isEmpty() ? '-' : $specialities->implode(', ') }}
                             </p>
                         </div>
                     </div>
@@ -352,16 +352,16 @@
                             <label class="sub-heading">Areas served</label>
                             @php
                                 $areasServed = collect([
-                                    $userData->tsa ?? '',
-                                    $userData->tsa2 ?? '',
-                                    $userData->tsa3 ?? '',
-                                    $userData->tsa4 ?? '',
-                                    $userData->tsa5 ?? '',
-                                    $userData->tsa6 ?? ''
-                                ]);
+                                    $userData->tsa ?? null,
+                                    $userData->tsa2 ?? null,
+                                    $userData->tsa3 ?? null,
+                                    $userData->tsa4 ?? null,
+                                    $userData->tsa5 ?? null,
+                                    $userData->tsa6 ?? null
+                                ])->filter(fn($item) => trim($item) !== '');
                             @endphp
                             <p class="mb-0">
-                                {{ $areasServed->contains('') || $areasServed->contains(null) ? '-' : $areasServed->implode(', ') }}
+                                {{ $areasServed->isEmpty() ? '-' : $areasServed->implode(', ') }}
                             </p>
                         </div>
                     </div>
@@ -583,7 +583,7 @@
                             <label class="form-label">Zip Code</label>
                             <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}">
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label">Email</label>
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
@@ -595,6 +595,11 @@
                             <label class="form-label">Office Phone</label>
                             <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="website-id" class="form-label">Website</label>
+                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Description</label>
