@@ -230,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // After deleting an image, decrement imageCount to maintain continuity
                 imageCount--; // Decrement imageCount when an image is deleted
+                totalFilesUploaded--;
             };
 
             imageArea.appendChild(img);
@@ -552,7 +553,62 @@ if (form) {
 
         // Convert selectedFiles to base64 and append as hidden inputs
         let loaded = 0;
+        const formData = new FormData(form); // get all fields
+
+        // Remove default file input if needed (optional)
+        formData.delete('work_photos[]');
+
+        // Add only selectedFiles
         selectedFiles.forEach((file, index) => {
+            formData.append('work_photos[]', file);
+        });
+
+        // Submit form manually by creating a temporary form
+        const tempForm = document.createElement('form');
+        tempForm.action = form.action;
+        tempForm.method = form.method;
+        tempForm.enctype = 'multipart/form-data';
+        tempForm.style.display = 'none';
+
+        // Convert FormData to actual inputs
+        for (const [key, value] of formData.entries()) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            if (value instanceof File) {
+                // For files, use a file input
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.name = key;
+                // Cannot set files directly in JS, skip and rely on server FormData
+                continue; // can't append File inputs this way, see below note
+            } else {
+                input.value = value;
+            }
+            tempForm.appendChild(input);
+        }
+
+        // Unfortunately, you cannot append File objects to a DOM form input directly in JS.
+        // So we must fallback to using `fetch` here if files must be submitted.
+
+        // Fallback to fetch
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+        }).then(response => {
+            if (response.redirected) {
+                window.location.href = response.url; // mimic normal submit
+            } else {
+                return response.text().then(html => {
+                    document.documentElement.innerHTML = html;
+                });
+            }
+        }).catch(err => {
+            console.error("Upload failed", err);
+            alert("An error occurred while submitting the form.");
+        });
+
+        /*selectedFiles.forEach((file, index) => {
             const reader = new FileReader();
             reader.onload = function (e) {
                 const hiddenInput = document.createElement('input');
@@ -568,7 +624,7 @@ if (form) {
                 }
             };
             reader.readAsDataURL(file);
-        });
+        });*/
     });
 }
 
