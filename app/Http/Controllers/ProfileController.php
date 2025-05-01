@@ -238,6 +238,16 @@ class ProfileController extends Controller
 
         } elseif ($request->input('profile-type') === 'professional')
         {
+            $checkboxFields = [
+                'visa', 'mastercard', 'zelle', 'paypal',
+                'venmo', 'cashapp', 'cash', 'checks'
+            ];
+
+            foreach ($checkboxFields as $field) {
+                if (!$request->has($field)) {
+                    $request->merge([$field => '0']);
+                }
+            }
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'nullable|string|max:50',
@@ -286,15 +296,16 @@ class ProfileController extends Controller
                 'fh' => 'nullable|max:255',
                 'sh' => 'nullable|max:255',
                 'uh' => 'nullable|max:255',
-                'visa' => 'nullable|in:1',
-                'mastercard' => 'nullable|in:1',
-                'zelle' => 'nullable|in:1',
-                'paypal' => 'nullable|in:1',
-                'venmo' => 'nullable|in:1',
-                'cashapp' => 'nullable|in:1',
-                'cash' => 'nullable|in:1',
-                'checks' => 'nullable|in:1',
+                'visa' => 'nullable|in:1,0',
+                'mastercard' => 'nullable|in:1,0',
+                'zelle' => 'nullable|in:1,0',
+                'paypal' => 'nullable|in:1,0',
+                'venmo' => 'nullable|in:1,0',
+                'cashapp' => 'nullable|in:1,0',
+                'cash' => 'nullable|in:1,0',
+                'checks' => 'nullable|in:1,0',
             ]);
+
 
             $fieldMappings = [
                 'street_number' => 'street_num',
