@@ -230,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // After deleting an image, decrement imageCount to maintain continuity
                 imageCount--; // Decrement imageCount when an image is deleted
+                totalFilesUploaded--;
             };
 
             imageArea.appendChild(img);
