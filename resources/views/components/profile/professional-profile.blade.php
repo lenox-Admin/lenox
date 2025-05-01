@@ -346,7 +346,7 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Areas served</label>
@@ -870,3 +870,30 @@
     <span class="close-btn">&times;</span>
     <img id="lightbox-img" src="/placeholder.svg" alt="Lightbox image">
 </div>
+
+<script>
+    window.onload = function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const successMessage = urlParams.get('successMessage');
+
+        if (successMessage) {
+            const toastHTML = `
+                <div id="toast-container" class="toast-top-right">
+                    <div class="toast toast-success" aria-live="polite" style="display: block;">
+                        <button type="button" class="toast-close-button" role="button" onclick="this.parentElement.remove()">×</button>
+                        <div class="toast-title">Success!</div>
+                        <div class="toast-message">${decodeURIComponent(successMessage)}</div>
+                    </div>
+                </div>
+            `;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHTML;
+            document.body.appendChild(wrapper);
+
+            // Auto-remove toast after 5 seconds
+            setTimeout(() => {
+                wrapper.remove();
+            }, 5000);
+        }
+    };
+</script>

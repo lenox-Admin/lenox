@@ -61,7 +61,7 @@ class ProfileController extends Controller
                 if($request->working_hours) {
                     $workingHours = [];
                     foreach($request->working_hours as $key => $val) {
-                        $workingHours[$key] = (!empty($val['from']) && !empty($val['to'])) 
+                        $workingHours[$key] = (!empty($val['from']) && !empty($val['to']))
                             ? (date('g:i A', strtotime($val['from'])) . ' TO ' . date('g:i A', strtotime($val['to'])))
                             : null;
                     }
@@ -267,7 +267,7 @@ class ProfileController extends Controller
                 'video2_title' => 'nullable|max:255',
                 'video3_title' => 'nullable|max:255',
                 'video4_title' => 'nullable|max:255',
-                // 'work_photos.*' => 'nullable|image|max:2048',
+                //'work_photos.*' => 'nullable|image|max:2048',
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
                 'asp3' => 'nullable|max:255',
@@ -300,7 +300,7 @@ class ProfileController extends Controller
                 'zip_code' => 'zip',
                 'office_phone' => 'office',
             ];
-            
+
             // Prepare data
             $updateData = collect($validatedData)
                 ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
@@ -309,9 +309,9 @@ class ProfileController extends Controller
                 })->toArray();
 
             $user->update($updateData);
-            
+
             // Save media (work photos)
-            /*if ($request->hasFile('work_photos')) {
+            if ($request->hasFile('work_photos')) {
                 foreach ($request->file('work_photos') as $key => $photo) {
                     //$path = $photo->store('files', 'public');
                     $name = $photo->getClientOriginalName();
@@ -325,9 +325,9 @@ class ProfileController extends Controller
                         'type' => 'image',
                     ]);
                 }
-            }*/
+            }
 
-            $base64Images = $request->input('work_photos_base64', []);
+            /*$base64Images = $request->input('work_photos_base64', []);
 
             foreach ($base64Images as $key => $base64Image) {
                 if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
@@ -350,7 +350,7 @@ class ProfileController extends Controller
                         'type' => 'image',
                     ]);
                 }
-            }
+            }*/
 
             foreach ($request->all() as $key => $value) {
                 if (Str::startsWith($key, 'media_title_')) {
@@ -358,6 +358,7 @@ class ProfileController extends Controller
                     Media::where('id', $id)->update(['media_title' => $value]);
                 }
             }
+            return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
 
         } else {
             $validatedData = $request->validate([
