@@ -372,16 +372,19 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Accepted Payments</label>
-                            <p class="mb-0">{{ implode(', ', array_filter([
-                                $userData->visa ? 'Visa' : '',
-                                $userData->mastercard ? 'Mastercard' : '',
-                                $userData->zelle ? 'Zelle' : '',
-                                $userData->paypal ? 'PayPal' : '',
-                                $userData->venmo ? 'Venmo' : '',
-                                $userData->cashapp ? 'CashApp' : '',
-                                $userData->cash ? 'Cash' : '',
-                                $userData->checks ? 'Checks' : '',
-                            ])) }}
+                            <p class="mb-0">
+                                {{ collect([
+                                    $userData->visa ? 'Visa' : null,
+                                    $userData->mastercard ? 'Mastercard' : null,
+                                    $userData->zelle ? 'Zelle' : null,
+                                    $userData->paypal ? 'PayPal' : null,
+                                    $userData->venmo ? 'Venmo' : null,
+                                    $userData->cashapp ? 'CashApp' : null,
+                                    $userData->cash ? 'Cash' : null,
+                                    $userData->checks ? 'Checks' : null,
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                })->implode(', ') ?: '-' }}
                             </p>
                         </div>
                     </div>
