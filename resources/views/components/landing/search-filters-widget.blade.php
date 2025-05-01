@@ -479,8 +479,8 @@
             </div>
         
             <div class="custom-dropdown saveSearchContainer">
-                    <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search<span
-                            class="custom-caret"></span></div>
+                    <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search
+                        </div>
 
                     <div class="custom-dropdown-menu more-filter">
                     <div class="criteria-saved-msg" style="padding-bottom:10px;font-size:16px;font-weight: bold; lign-items: center;display: none;">
