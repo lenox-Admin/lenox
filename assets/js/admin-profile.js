@@ -537,6 +537,9 @@ if (form) {
 
         // If no images, submit immediately
         if (selectedFiles.length === 0) {
+            // Remove any existing <input name="work_photos[]"> from the form
+            const inputsToRemove = form.querySelectorAll('input[name="work_photos[]"]');
+            inputsToRemove.forEach(input => input.remove());
             form.submit();
             return;
         }
