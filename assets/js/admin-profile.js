@@ -563,6 +563,11 @@ if (form) {
             formData.append('work_photos[]', file);
         });
 
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+        if (csrfToken) {
+            formData.append('_token', csrfToken);
+        }
+
         // Submit form manually by creating a temporary form
         const tempForm = document.createElement('form');
         tempForm.action = form.action;
@@ -598,6 +603,7 @@ if (form) {
         }).then(response => {
             if (response.redirected) {
                 window.location.href = response.url; // mimic normal submit
+                credentials: 'same-origin' // required for cookies and CSRF
             } else {
                 return response.text().then(html => {
                     document.documentElement.innerHTML = html;
@@ -605,7 +611,9 @@ if (form) {
             }
         }).catch(err => {
             console.error("Upload failed", err);
-            alert("An error occurred while submitting the form.");
+            //const errorText = await err?.response?.text?.() || '';
+            //console.error("Upload failed", err, errorText);
+            //alert("An error occurred while submitting the form.");
         });
 
         /*selectedFiles.forEach((file, index) => {
