@@ -149,6 +149,16 @@ async function applyAndSubmitFilter(page = false) {
 
         const cleanKey = key.replace("[]", "");
         const title = fieldMap[cleanKey] || cleanKey;
+
+        // Add "+" for bed and bath values
+        if (key === 'beds' && value !== '0') {
+            value = value + "+";
+        } else if (key === 'beds' && value === '0') {
+            value = "Studio";
+        } else if (key === 'attached_bath') {
+            value = value + "+";
+        }
+
         if (multiFields.includes(key)) {
             if (!summaryData[title]) {
                 summaryData[title] = [];
@@ -158,21 +168,38 @@ async function applyAndSubmitFilter(page = false) {
             summaryData[title] = value;
         }
     }
+     // Helper function to format numbers with commas
+        const formatNumber = (num) => {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        };
 
-    // Format price range separately
-    const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
-        if (minVal && maxVal) {
-            return `${title}: ${prefix}${parseInt(minVal)}–${prefix}${parseInt(maxVal)}${suffix}`;
-        } else if (minVal) {
-            return `${title}: From ${prefix}${parseInt(minVal)}${suffix}`;
-        } else if (maxVal) {
-            return `${title}: Up to ${prefix}${parseInt(maxVal)}${suffix}`;
-        }
-        return null;
-    };    
+        // Helper function to convert sq ft to acres with proper formatting
+        const sqFtToAcres = (sqFt) => {
+            const acres = sqFt / 43560;
+            if (acres < 1) {
+                // For less than 1 acre, show fractional representation
+                if (acres === 0.25) return "0.25 Acre";
+                if (acres === 0.5) return "0.5 Acre";
+                return acres.toFixed(2) + " Acres";
+            }
+            return acres.toFixed(acres % 1 === 0 ? 0 : 2) + " Acres";
+        };
+        // Format price range separately with proper number formatting
+        const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
+            const cleanMin = minVal ? parseInt(minVal.replace(/,/g, '')) : null;
+            const cleanMax = maxVal ? parseInt(maxVal.replace(/,/g, '')) : null;
+        
+            if (cleanMin && cleanMax) {
+                return `${title}: ${prefix}${formatNumber(cleanMin)}–${prefix}${formatNumber(cleanMax)}${suffix}`;
+            } else if (cleanMin) {
+                return `${title}: From ${prefix}${formatNumber(cleanMin)}${suffix}`;
+            } else if (cleanMax) {
+                return `${title}: Up to ${prefix}${formatNumber(cleanMax)}${suffix}`;
+            }
+            return null;
+        };        
 
-
-    // Format key ranges
+        // Format key ranges
         if (allowedFields.includes('min_price') || allowedFields.includes('max_price')) {
             const min = params.get('min_price');
             const max = params.get('max_price');
@@ -183,48 +210,58 @@ async function applyAndSubmitFilter(page = false) {
         if (allowedFields.includes('min_sqft') || allowedFields.includes('max_sqft')) {
             const min = params.get('min_sqft');
             const max = params.get('max_sqft');
-            const range = formatRange("Sqft", min, max);
+            const range = formatRange("Sqft", min, max, '', ' sq ft');
             if (range) summaryData["Sqft"] = range.replace("Sqft: ", "");
         }
 
         if (allowedFields.includes('min_building_size') || allowedFields.includes('max_building_size')) {
             const min = params.get('min_building_size');
             const max = params.get('max_building_size');
-            const range = formatRange("Square footage", min, max);
+            const range = formatRange("Square footage", min, max, '', ' sq ft');
             if (range) summaryData["Square footage"] = range.replace("Square footage: ", "");
         }
 
+        // Format lot size with special handling for acres vs sq ft
         if (allowedFields.includes('min_lot_size') || allowedFields.includes('max_lot_size')) {
             const min = params.get('min_lot_size');
             const max = params.get('max_lot_size');
-            const range = formatRange("Lot Size", min, max);
-            if (range) summaryData["Lot Size"] = range.replace("Lot Size: ", "");
+            
+            if (min && max) {
+                let minFormatted = parseInt(min) >= 10890 ? sqFtToAcres(parseInt(min)) : formatNumber(parseInt(min)) + " sq ft";
+                let maxFormatted = parseInt(max) >= 10890 ? sqFtToAcres(parseInt(max)) : formatNumber(parseInt(max)) + " sq ft";
+                summaryData["Lot Size"] = `${minFormatted}–${maxFormatted}`;
+            } else if (min) {
+                let minFormatted = parseInt(min) >= 10890 ? sqFtToAcres(parseInt(min)) : formatNumber(parseInt(min)) + " sq ft";
+                summaryData["Lot Size"] = `From ${minFormatted}`;
+            } else if (max) {
+                let maxFormatted = parseInt(max) >= 10890 ? sqFtToAcres(parseInt(max)) : formatNumber(parseInt(max)) + " sq ft";
+                summaryData["Lot Size"] = `Up to ${maxFormatted}`;
+            }
         }
 
         if (allowedFields.includes('min_year_built') || allowedFields.includes('max_year_built')) {
             const min = params.get('min_year_built');
             const max = params.get('max_year_built');
-            const range = formatRange("Year Built", min, max);
+            const range = formatRange("Year Built", min, max, '', '', false);
             if (range) summaryData["Year Built"] = range.replace("Year Built: ", "");
         }
 
-
-    // Build final summary
-    let summaryParts = [];
-    for (let title in summaryData) {
-        let value = summaryData[title];
-        if (Array.isArray(value)) {
-            summaryParts.push(`${title}: ${value.join(', ')}`);
-        } else {
-            summaryParts.push(`${title}: ${value}`);
+        // Build final summary
+        let summaryParts = [];
+        for (let title in summaryData) {
+            let value = summaryData[title];
+            if (Array.isArray(value)) {
+                summaryParts.push(`${title}: ${value.join(', ')}`);
+            } else {
+                summaryParts.push(`${title}: ${value}`);
+            }
         }
-    }
-    if (selectedCategoryLabel) {
-        summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
-    }
+        if (selectedCategoryLabel) {
+            summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
+        }
 
-    let summaryText = summaryParts.join(' | ');
-    $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
+        let summaryText = summaryParts.join(' | ');
+        $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
     
     try {
         let response = await $.ajax({
