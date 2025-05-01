@@ -8,7 +8,7 @@
             <!-- Company Logo Section -->
             <div class="image-wrapper">
                 <div id="company-logo-cropper-container" class="cropme-container"
-                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
+                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/img/lenox-round-logo.svg') }}">
                 </div>
                 <div class="loader d-none"></div>
                 <div class="action-icons d-none">
