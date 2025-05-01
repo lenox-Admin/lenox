@@ -39,6 +39,40 @@
     .popup-body .form-group {
       margin-bottom: 15px;
     }
+    .edit-popup .form-control {
+    padding: 23px 12px;
+    }
+    .edit-popup input#editCriteria {
+        background: #00000033;
+        color: #666666;
+        font-size: 14px;
+    }
+    .edit-popup {
+        width: 450px;
+    }
+    .edit-popup select.form-control {
+        padding: 0 12px;
+        min-height: 48px;
+        height: 100%;
+    }
+    button.btn-primary {
+        font-size: 20px;
+        padding: 16px 12px;
+        border-radius: 8px;
+        border: 1px solid #0db3c5;
+        background: #2a4089;
+        transition: background 0.3s ease;
+        width: 100%;
+        padding: 12px 12px;
+    }
+    button.btn-primary:hover, button.btn-primary:focus {
+        background: #0db3c5;
+        border-color: #0db3c5;
+        box-shadow: none;
+        outline: none !important;
+   }
+
+
   </style>
     @endsection
 @section('main')
@@ -256,7 +290,7 @@ $('#editPopup').on('click', function(e) {
         // Get position of the clicked button
         const rect = button.getBoundingClientRect();
         popup.style.top = `${window.scrollY + rect.top}px`;
-        const popupWidth = 320; // Same as .edit-popup width
+        const popupWidth = 450; // Same as .edit-popup width
         popup.style.left = `${window.scrollX + rect.left - popupWidth - 10}px`;
 
         // Show popup
