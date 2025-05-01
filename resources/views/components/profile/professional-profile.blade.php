@@ -339,7 +339,9 @@
                                     $userData->asp ?? null,
                                     $userData->asp2 ?? null,
                                     $userData->asp3 ?? null
-                                ])->filter(fn($item) => trim($item) !== '');
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                });
                             @endphp
                             <p class="mb-0">
                                 {{ $specialities->isEmpty() ? '-' : $specialities->implode(', ') }}
@@ -358,7 +360,9 @@
                                     $userData->tsa4 ?? null,
                                     $userData->tsa5 ?? null,
                                     $userData->tsa6 ?? null
-                                ])->filter(fn($item) => trim($item) !== '');
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                });
                             @endphp
                             <p class="mb-0">
                                 {{ $areasServed->isEmpty() ? '-' : $areasServed->implode(', ') }}

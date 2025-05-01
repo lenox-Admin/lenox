@@ -525,7 +525,9 @@ input[type='file'] {
                                         $userData->education ?? null,
                                         $userData->education2 ?? null,
                                         $userData->education3 ?? null
-                                    ])->filter(fn($item) => trim($item) !== '');
+                                    ])->filter(function ($item) {
+                                        return trim($item) !== '';
+                                    });
                                 @endphp
                                 <p class="mb-0">
                                     {{ $education->isEmpty() ? '-' : $education->implode(', ') }}
@@ -541,7 +543,9 @@ input[type='file'] {
                                         $userData->asp ?? null,
                                         $userData->asp2 ?? null,
                                         $userData->asp3 ?? null
-                                    ])->filter(fn($item) => trim($item) !== '');
+                                    ])->filter(function ($item) {
+                                        return trim($item) !== '';
+                                    });
                                 @endphp
                                 <p class="mb-0">
                                     {{ $specialities->isEmpty() ? '-' : $specialities->implode(', ') }}
@@ -560,7 +564,9 @@ input[type='file'] {
                                         $userData->tsa4 ?? null,
                                         $userData->tsa5 ?? null,
                                         $userData->tsa6 ?? null
-                                    ])->filter(fn($item) => trim($item) !== '');
+                                    ])->filter(function ($item) {
+                                        return trim($item) !== '';
+                                    });
                                 @endphp
                                 <p class="mb-0">
                                     {{ $areasServed->isEmpty() ? '-' : $areasServed->implode(', ') }}
