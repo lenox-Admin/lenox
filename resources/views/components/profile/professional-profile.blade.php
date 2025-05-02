@@ -600,8 +600,8 @@
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Office Phone</label>
-                            <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
-                            <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
+                            <input type="tel" class="form-control mobile" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            {{-- <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div> --}}
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="website-id" class="form-label">Website</label>
