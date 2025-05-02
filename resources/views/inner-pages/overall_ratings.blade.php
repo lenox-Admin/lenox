@@ -6,9 +6,9 @@
     @endif
 
     @php
-        $rating = $user->averageRating ?? 0;
+        $rating = floor(($user->averageRating ?? 0) * 2) / 2; // round to nearest 0.5
         $fullStars = floor($rating);
-        $halfStar = ($rating - $fullStars) >= 0.5;
+        $halfStar = ($rating - $fullStars) === 0.5;
     @endphp
 
     <div class="rating-star">
@@ -21,7 +21,7 @@
             <i class="fa fa-star-half-o" aria-hidden="true"></i>
         @endif
         </div>
-        <div class="star-text"><i>{{ number_format(round($user->averageRating * 2) / 2, 1) }} out of 5</i></div>
+        <div class="star-text"><i>{{ number_format($rating, 1) }} out of 5</i></div>
     </div>
 
     <p class="votes-no"><?php echo $count ?> votes</p>
