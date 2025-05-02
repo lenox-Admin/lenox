@@ -46,7 +46,7 @@
                         <span class="number">Two</span>
                         <h3>Look for your needs</h2>
                         <p>Research professionals such as photographers, videographers, contractors, appraisers or attorneys who may be of assistance to you.</p>
-                    </div>                    
+                    </div>
                 </div>
                 <div class="row align-items-center">
                     <div class="col-md-7 col-sm-12">
@@ -60,7 +60,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <a href="" class="btn btn-primary start-profile-btn">Start my Profile</a>
+                        <a href="{{ url('/dashboard/profile/setup') }}?user_type=landlord" class="btn btn-primary start-profile-btn">Start my Profile</a>
                     </div>
                 </div>
             </div>
