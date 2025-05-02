@@ -8,7 +8,7 @@
             <!-- Company Logo Section -->
             <div class="image-wrapper">
                 <div id="company-logo-cropper-container" class="cropme-container"
-                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/images/profile-avatar.svg') }}">
+                     data-initial-image="{{ $userData->agent_logo ? asset('uploads/avatar/' . $userData->agent_logo) : asset('assets/img/lenox-round-logo.svg') }}">
                 </div>
                 <div class="loader d-none"></div>
                 <div class="action-icons d-none">
@@ -307,9 +307,9 @@
                         <img src="{{ asset('files/' . $media->media_name) }}"
                             class="img-fluid rounded gallery-img" alt="Work photo">
                             <br>
-                    @if(!empty($media->media_title))
-                        {{$media->media_title}}
-                    @endif
+                            @if(!empty($media->media_title))
+                                {{$media->media_title}}
+                            @endif
                     </div>
                     @endforeach
                 </div>
@@ -325,27 +325,66 @@
             <div class="card-body">
                 <h2 class="card-title mb-4">My Business Settings</h2>
                 <div class="row g-3">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="sub-heading">Years in business</label>
+                            <p class="mb-0">{{ !empty($userData->years_bus) ? $userData->years_bus : '-' }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Specialities</label>
-                            <p class="mb-0">{{ implode(', ', array_filter([$userData->asp, $userData->asp2, $userData->asp3, $userData->asp4, $userData->asp5])) }}
+                            @php
+                                $specialities = collect([
+                                    $userData->asp ?? null,
+                                    $userData->asp2 ?? null,
+                                    $userData->asp3 ?? null
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                });
+                            @endphp
+                            <p class="mb-0">
+                                {{ $specialities->isEmpty() ? '-' : $specialities->implode(', ') }}
                             </p>
                         </div>
-
                     </div>
-                    <div class="col-md-12">
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="sub-heading">Areas served</label>
+                            @php
+                                $areasServed = collect([
+                                    $userData->tsa ?? null,
+                                    $userData->tsa2 ?? null,
+                                    $userData->tsa3 ?? null,
+                                    $userData->tsa4 ?? null,
+                                    $userData->tsa5 ?? null,
+                                    $userData->tsa6 ?? null
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                });
+                            @endphp
+                            <p class="mb-0">
+                                {{ $areasServed->isEmpty() ? '-' : $areasServed->implode(', ') }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
                         <div class="mb-3">
                             <label class="sub-heading">Accepted Payments</label>
-                            <p class="mb-0">{{ implode(', ', array_filter([
-                                $userData->visa ? 'Visa' : '',
-                                $userData->mastercard ? 'Mastercard' : '',
-                                $userData->zelle ? 'Zelle' : '',
-                                $userData->paypal ? 'PayPal' : '',
-                                $userData->venmo ? 'Venmo' : '',
-                                $userData->cashapp ? 'CashApp' : '',
-                                $userData->cash ? 'Cash' : '',
-                                $userData->checks ? 'Checks' : '',
-                            ])) }}
+                            <p class="mb-0">
+                                {{ collect([
+                                    $userData->visa ? 'Visa' : null,
+                                    $userData->mastercard ? 'Mastercard' : null,
+                                    $userData->zelle ? 'Zelle' : null,
+                                    $userData->paypal ? 'PayPal' : null,
+                                    $userData->venmo ? 'Venmo' : null,
+                                    $userData->cashapp ? 'CashApp' : null,
+                                    $userData->cash ? 'Cash' : null,
+                                    $userData->checks ? 'Checks' : null,
+                                ])->filter(function ($item) {
+                                    return trim($item) !== '';
+                                })->implode(', ') ?: '-' }}
                             </p>
                         </div>
                     </div>
@@ -407,9 +446,9 @@
 
     <div class="profile-edit-section">
 
-        <form id="profileForm" class="needs-validation" novalidate action="{{ route('ownerProfile.update', $userData->id) }}" method="post" enctype="multipart/form-data">
+        <form id="profileForm" class="needs-validation" novalidate action="{{ route('ownerProfile.update', $userData->id) }}" method="post" enctype="multipart/form-data" novalidate>
             @csrf
-
+            <input type="hidden" name="user"
             <!-- Basic Info Section -->
             <div class="card mb-4">
                 <div class="card-body">
@@ -432,7 +471,7 @@
                     <div class="row g-3">
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Company Name</label>
+                            <label class="form-label">Category</label>
                             <select class="form-control-select" id="category" name="category">
                                 <option value="" disabled>Select a category</option>
                                 @foreach (\App\Constants::PROF_CATEGORY as $key => $value)
@@ -551,18 +590,23 @@
                             <label class="form-label">Zip Code</label>
                             <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}">
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-3 mb-3">
                             <label class="form-label">Email</label>
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile*</label><input type="tel" class="form-control" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required pattern="^[\d\(\)\+\- ]{10,}$" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Office Phone</label>
                             <input type="tel" class="form-control" pattern="[\d\(\)\+\- ]+" placeholder="Enter office phone" name="office_phone" id="office_phone" value="{{ $userData->office }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="website-id" class="form-label">Website</label>
+                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Description</label>
@@ -652,7 +696,7 @@
                         @foreach($chunk as $key => $media)
                         <div class="col-md-2 position-relative">
                             <img src="{{ asset('files/' . $media->media_name) }}"
-                                class="img-fluid rounded gallery-img" alt="Work photo">
+                                class="img-fluid rounded gallery-img already_added" alt="Work photo">
                             <button class="btn btn-danger btn-sm delete-image"
                                 data-media-id="{{ $media->id }}">
                                 <i class="fas fa-trash-alt"></i>
@@ -664,9 +708,6 @@
                     </div>
                     @endforeach
                     @endif
-
-
-
                 </div>
             </div>
 
@@ -674,6 +715,15 @@
             <div class="card mb-4">
                 <div class="card-body">
                     <h2 class="card-title mb-4">My Business Settings</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="">
+                                <label class="sub-heading">Years in business</label>
+                            </div>
+                            <input type="number" class="form-control" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
+                        </div>
+                    </div>
+
                     <div class="row g-4">
                         <div class="col-md-12">
                             <div class="">
@@ -692,13 +742,37 @@
                             <label class="form-label">Speciality 3</label>
                             <input type="text" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Speciality 4</label>
-                            <input type="text" class="form-control" placeholder="Specialty 4" name="asp4" id="asp4" value="{{ $userData->asp4 }}">
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="">
+                                <label class="sub-heading">Areas served</label>
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Speciality 5</label>
-                            <input type="text" class="form-control" placeholder="Specialty 5" name="asp5" id="asp5" value="{{ $userData->asp5 }}">
+                            <label class="form-label">Area served 1</label>
+                            <input type="text" class="form-control" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 2</label>
+                            <input type="text" class="form-control" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 3</label>
+                            <input type="text" class="form-control" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 4</label>
+                            <input type="text" class="form-control" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 5</label>
+                            <input type="text" class="form-control" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Area served 6</label>
+                            <input type="text" class="form-control" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
                         </div>
                     </div>
 
@@ -808,3 +882,30 @@
     <span class="close-btn">&times;</span>
     <img id="lightbox-img" src="/placeholder.svg" alt="Lightbox image">
 </div>
+
+<script>
+    window.onload = function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const successMessage = urlParams.get('successMessage');
+
+        if (successMessage) {
+            const toastHTML = `
+                <div id="toast-container" class="toast-top-right">
+                    <div class="toast toast-success" aria-live="polite" style="display: block;">
+                        <button type="button" class="toast-close-button" role="button" onclick="this.parentElement.remove()">×</button>
+                        <div class="toast-title">Success!</div>
+                        <div class="toast-message">${decodeURIComponent(successMessage)}</div>
+                    </div>
+                </div>
+            `;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHTML;
+            document.body.appendChild(wrapper);
+
+            // Auto-remove toast after 5 seconds
+            setTimeout(() => {
+                wrapper.remove();
+            }, 5000);
+        }
+    };
+</script>

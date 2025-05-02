@@ -107,7 +107,7 @@
                                         </div>
                                         <div class="form-group mt-4 mb-0 d-flex">
                                             <div class="radio-inline custom-radio">
-                                                <label><input type="radio" name="property[0][representation]" value="buyer" checked>Buyer</label>
+                                                <label><input type="radio" name="property[0][representation]" value="buyer">Buyer</label>
                                             </div>
                                             <div class="radio-inline custom-radio">
                                                 <label><input type="radio" name="property[0][representation]" value="seller">Seller</label>

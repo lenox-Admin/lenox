@@ -1015,6 +1015,26 @@
             document.activeElement.blur();
         }
     });
+
+    // Format number with commas while typing
+    $(document).on('input', "input[data-type='number']", function() {
+        const value = $(this).val().replace(/,/g, ''); // Remove existing commas
+        if (!isNaN(value)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(value)); // Add commas
+        } else {
+            $(this).val(0);
+        }
+    });
+
+    $("input[data-type='number']").each(function() {
+        const rawValue = $(this).val().trim().replace(/,/g, ''); // Trim and remove commas
+        if (rawValue.length && !isNaN(rawValue) && rawValue !== '0') {
+            $(this).val(new Intl.NumberFormat('en-US').format(rawValue)); // Add commas
+        } else {
+            $(this).val(''); // Clear the input if empty or zero
+        }
+    });
+
 </script>
 
 <script>
@@ -1074,6 +1094,13 @@ function initMobileInput($input) {
         }
     });
 }
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('dblclick', function(e) {
+            this.checked = false;
+        });
+    });
+});
 </script>
 </body>
 </html>

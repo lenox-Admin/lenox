@@ -12,7 +12,7 @@ foreach (\App\Constants::APPLIANCES as $key => $value) {
             <h3>Included Appliances</h3>
         </div>
         <div class="col-lg-8 col-md-8 col-sm-12">
-            <p>{!! implode(" , ", $appliances) !!}</p>
+            <p>{!! implode(", ", $appliances) !!}</p>
         </div>
     </div>
 @endif

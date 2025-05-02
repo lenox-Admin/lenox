@@ -618,11 +618,18 @@ if (!function_exists('convert24to12BusinessHours')) {
 
 if (!function_exists('getWebsiteUrl')) {
     function getWebsiteUrl($website) {
-        if (!empty($website) && !preg_match('/^https?:\/\//i', $website)) {
-            return "https://{$website}";
+        if (empty($website)) {
+            return null;
         }
 
-        return $website;
+        // Remove any existing http:// or https://
+        $website = preg_replace('/^https?:\/\//i', '', $website);
+
+        // Remove any trailing slashes
+        $website = rtrim($website, '/');
+
+        // Always return https://
+        return "https://{$website}";
     }
 }
 

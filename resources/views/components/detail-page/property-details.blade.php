@@ -71,7 +71,7 @@
                 //'opercentage' => ($ad->opercentage ? $ad->opercentage : "0") . "% Occupancy",
                 //'county' => ($ad->county ? $ad->county : "No") . " County",
                 //'comm_sub' => ($ad->comm_sub ? $ad->comm_sub : null),
-                'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
+                //'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null,
             ];
         }
         $details += [
@@ -86,7 +86,8 @@
                 'opercentage' => !empty($ad->opercentage) ? "$ad->opercentage % Occupancy" : "",
                 'county' => !empty($ad->county) ? $ad->county : "",
                 'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : "",
-                'building_size' => !empty($ad->building_size) ? "$ad->building_size Sq Ft" : ""
+                'building_size' => !empty($ad->building_size) ? "$ad->building_size Sq Ft" : "",
+                'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null
             ];
     } else if ($ad->sale_type == 'Rental') {
         foreach (\App\Constants::AMENITIES as $key => $value) {
@@ -144,7 +145,7 @@
             @php
                 $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
             @endphp
-            <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
+            <div class="prop-detail-boxes property-feature {{ $hasFeatures ? 'property-feature' : '' }}">
 
                 @foreach ($features as $feature)
                     @if ($feature)

@@ -847,13 +847,50 @@
         });
         $('#ratingForm').on('submit', function(e) {
             var isRatingSelected = $('input[name="rating"]:checked').length > 0;
+            var title = $('input[name="title"]').val().trim();
+            var hasError = false;
 
             if (!isRatingSelected) {
-                e.preventDefault(); // Stop form submission
                 $('#ratingError').text('Please select a rating.');
+                hasError = true;
             } else {
-                $('#ratingError').text(''); // Clear error if selected
+                $('#ratingError').text('');
             }
+
+            if (title === '') {
+                $('#titleError').text('Please enter a title.');
+                hasError = true;
+            } else {
+                $('#titleError').text('');
+            }
+
+            if (hasError) {
+                e.preventDefault(); // Prevent submission if there are errors
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#loadMore').on('click', function () {
+                let $btn = $(this);
+                let offset = $btn.attr('data-offset');
+                let userId = $btn.attr('data-user');
+    
+                $.ajax({
+                    url: '/load-more-ratings',
+                    type: 'GET',
+                    data: { offset: offset, user_id: userId },
+                    success: function (response) {
+                        $('#ratings-container').append(response.html);
+    
+                        if (response.hasMore) {
+                            $btn.attr('data-offset', response.nextOffset);
+                        } else {
+                            $btn.css('visibility', 'hidden');
+                        }
+                    }
+                });
+            });
         });
     </script>
 @endsection

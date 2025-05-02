@@ -488,9 +488,13 @@ class UserController extends Controller
         $agent_images5 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg5( 1 )->get ();
         $agent_images6 = Media::whereUserId ( $user->id )->whereAdId ( 0 )->whereRef ( 'user' )->whereImg6( 1 )->get ();
 
+        $myWorkPhoto = Media::where('user_id', $user->id)
+                    ->where('ref', '!=', 'ad')
+                    ->get();
+
         $title = trans('app.profile');
 
-        return view('theme.modern.prof_ad', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
+        return view('theme.modern.prof_ad', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6','myWorkPhoto'));
     }
 
     public function profAdBkp($slug){
@@ -2205,6 +2209,7 @@ class UserController extends Controller
         $rating->user_id = $user_id;
         $rating->rateable_id = $request->rateable_id;
         $rating->comment = $request->comment;
+        $rating->title = $request->title;
 
         $rating->save();
 
@@ -2240,5 +2245,26 @@ class UserController extends Controller
         ]);
         // return ['status'=>0, 'msg'=> trans('app.error_msg')];
     }
-    
+
+    public function loadMoreRatings(Request $request)
+    {
+        $offset = $request->get('offset');
+        $userId = $request->get('user_id');
+
+        $user = User::with('ratings')->findOrFail($userId);
+
+        $ratings = $user->ratings()->skip($offset)->take(3)->get();
+
+        $html = '';
+        foreach ($ratings as $rate) {
+            $html .= view('inner-pages.rating_comment', compact('rate','user'))->render();
+        }
+
+        return response()->json([
+            'html' => $html,
+            'nextOffset' => $offset + 3,
+            'hasMore' => $user->ratings->count() > $offset + 3,
+        ]);
+    }
+
 }
