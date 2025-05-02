@@ -21,6 +21,13 @@
 
 @section('main')
 
+<div id="loading-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(255,255,255,0.8); z-index:9999; text-align:center; padding-top:20%;">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <div style="margin-top: 10px;">Please wait...</div>
+</div>
+
 <div class="container text-center padding-top" id="mainContainer">
     <h1 class="mt-6 pt-5 fw-900">Tell us a little about yourself</h1>
     <p class="fs-4">
@@ -102,6 +109,8 @@
 
 @endsection
 
+
+
 @section('page-js')
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
@@ -114,7 +123,7 @@
     function formatPhoneNumber(input) {
         // Remove all non-numeric characters
         let value = input.value.replace(/\D/g, '');
-        
+
         // Apply the phone number format (###-###-####)
         if (value.length <= 3) {
             input.value = value;
@@ -159,7 +168,7 @@
             });
         }
     });
-   
+
 </script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -255,5 +264,55 @@
     document.addEventListener("DOMContentLoaded", function () {
         initAutocomplete();
     });
+</script>
+
+<script>
+
+let isAutoClick = false;
+
+// Always bind this
+$(document).ready(function () {
+    $('input[name="user_type"]').on('click', function () {
+        if (isAutoClick) return;
+
+        const selectedValue = $(this).val();
+
+        // Avoid redirecting if already on final destination
+        const currentPath = window.location.pathname;
+
+        if (selectedValue === 'landlord' && !currentPath.includes('/owner-profile-setup')) {
+            document.getElementById('loading-overlay').style.display = 'block';
+            window.location.href = window.location.origin + '/owner-profile-setup';
+        } else if (selectedValue === 'agent' && !currentPath.includes('/realestateagent-profile-setup')) {
+            document.getElementById('loading-overlay').style.display = 'block';
+            window.location.href = window.location.origin + '/realestateagent-profile-setup';
+        } else if (selectedValue === 'prof' && !currentPath.includes('/business-profile-setup')) {
+            document.getElementById('loading-overlay').style.display = 'block';
+            window.location.href = window.location.origin + '/business-profile-setup';
+        }
+    });
+});
+
+// Trigger click based on param (auto setup)
+window.onload = function () {
+    const userTypeParam = new URLSearchParams(window.location.search).get('user_type');
+    if (userTypeParam) {
+        document.getElementById('loading-overlay').style.display = 'block';
+        const radio = $('input[name="user_type"][value="' + userTypeParam + '"]');
+        if (radio.length) {
+            isAutoClick = true;
+            if (userTypeParam === "landlord" || userTypeParam === "agent") {
+                currentTab = 1;
+            }
+            radio.prop('checked', true).trigger('click');
+            window.history.replaceState({}, '', '/dashboard/profile/setup');
+            setTimeout(() => {
+                document.getElementById('loading-overlay').style.display = 'none';
+                isAutoClick = false;
+            }, 500); // adjust delay as needed
+        }
+    }
+};
+
 </script>
 @endsection
