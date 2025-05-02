@@ -500,4 +500,5 @@ class Constants
         3 => 'Disabled',
         4 => 'Draft'
     ];
+    const RECIPIENTS = ['riya.mansuri@growexx.com', 'tapan.panda@growexx.com'];
 }
