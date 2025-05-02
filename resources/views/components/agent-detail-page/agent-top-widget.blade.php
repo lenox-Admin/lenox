@@ -45,9 +45,9 @@
                 <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
-            @if (!empty($user->website))                                            
+            @if (!empty($user->website))
                 <p>
-                    <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
+                    <img src="{{ asset('assets/img/Globe.svg') }}" alt="website">
                     <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="btn btn-small btn-primary-bordered">Agent Website</a>
                 </p>
             @endif
