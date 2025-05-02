@@ -494,7 +494,7 @@
                         <div class="dropdown-title search-criteria-summary"></div>
                         
                         <input type="hidden" class="form-control" id="search-query-param" name="search-query-param">
-                        <div class="row" id="lotSizeFilter">
+                        <div class="row" id="alert">
                         <div class="col-md-12"><label>How often do you want alerts?</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">

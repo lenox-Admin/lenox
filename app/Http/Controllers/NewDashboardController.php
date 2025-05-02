@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use Yajra\Datatables\Datatables;
 use App\SaveSearch;
+use \App\Constants;
 
 class NewDashboardController extends Controller
 {
@@ -264,6 +265,17 @@ class NewDashboardController extends Controller
     public function editSaveSearch(Request $request) {
         $user = Auth::user();
         SaveSearch::where('id', $request->id)->update(['alert' => $request->alert_frequency, 'name' => $request->name]);
+        try{
+            if ($request->alert_frequency === 'rightAway') {
+                $data = SaveSearch::where('id', $request->id)->first()->toArray();
+                Mail::send('emails.save_search_email', ['data' =>  $data], function ($m) {
+                    $m->from(get_option('email_address'), get_option('site_name'));
+                    $m->to(\App\Constants::RECIPIENTS)->subject('Save Search Alert');
+                });
+            }
+        } catch (\Exception $e)  {
+            Log::error($e);
+        }
         return redirect()->back()->with('success', "saved search updated successfully.");
     }
 }
