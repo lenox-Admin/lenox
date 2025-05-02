@@ -112,7 +112,8 @@
 
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control mobile"
+                            <input type="tel" placeholder="Enter phone number" class="form-control mobile"
+                                pattern="^\+?[\d\s\-\(\)]{10,20}$"
                                 id="phone_number" name="phone_number">
                         </div>
                     </div>

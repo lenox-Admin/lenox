@@ -595,7 +595,9 @@
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required pattern="^[\d\(\)\+\- ]{10,}$" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required 
+                                pattern="^\+?[\d\s\-\(\)]{10,20}$" 
+                                placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">

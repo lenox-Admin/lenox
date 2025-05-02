@@ -1060,14 +1060,33 @@ $(document).ready(function() {
 });
 
 function initMobileInput($input) {
-    // Set initial value
-    $input.val('1-');
+    let initialVal = $input.val().replace(/\D/g, '');
 
-    // When user types
+    if (initialVal.length === 0) {
+        $input.val('1-');
+    } else {
+        // Reformat existing value on load
+        if (initialVal.startsWith('1')) {
+            initialVal = initialVal.substring(1);
+        }
+
+        let formatted = '1-';
+        if (initialVal.length > 0) {
+            formatted += initialVal.slice(0, 3);
+        }
+        if (initialVal.length >= 4) {
+            formatted += '-' + initialVal.slice(3, 6);
+        }
+        if (initialVal.length >= 7) {
+            formatted += '-' + initialVal.slice(6, 10);
+        }
+
+        $input.val(formatted);
+    }
+
     $input.on('input', function() {
         let input = $(this).val().replace(/\D/g, '');
 
-        // Remove first "1" if user typed it themselves
         if (input.startsWith('1')) {
             input = input.substring(1);
         }
@@ -1086,7 +1105,6 @@ function initMobileInput($input) {
         $(this).val(formatted);
     });
 
-    // Prevent deleting the "1-"
     $input.on('keydown', function(e) {
         const cursorPos = this.selectionStart;
         if (cursorPos <= 2 && (e.key === 'Backspace' || e.key === 'Delete')) {
@@ -1094,6 +1112,7 @@ function initMobileInput($input) {
         }
     });
 }
+
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
         radio.addEventListener('dblclick', function(e) {

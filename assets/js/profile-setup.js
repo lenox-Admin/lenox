@@ -89,8 +89,8 @@ function validateCurrentTab($this) {
         $(this).removeClass('is-invalid');
         $(this).next('.invalid-feedback').hide();
     });
-    let valid = true;        
-    $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {    
+    let valid = true;
+    $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {
         if (!$(this).val()) {
             $(this).addClass('is-invalid');
             $(this).next('.invalid-feedback').show(); // Ensure there's a span or element with a class 'invalid-feedback'
@@ -100,8 +100,8 @@ function validateCurrentTab($this) {
             $(this).next('.invalid-feedback').hide();
         }
     });
-    $this.closest('.tab').find('.url-input').each(function() {        
-        if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {            
+    $this.closest('.tab').find('.url-input').each(function() {
+        if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {
             $(this).addClass('is-invalid');
             $(this).next('.invalid-feedback').show();
             valid = false;
