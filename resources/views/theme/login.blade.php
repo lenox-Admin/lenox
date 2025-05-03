@@ -35,7 +35,7 @@
                                     @csrf
                                     <input type="hidden" name="previous_url" value="{{ url()->previous() }}">
 
-                                    <div class="input-group w-100{{ $errors->has('email') ? 'has-error' : '' }}">
+                                    <div class="input-group w-100{{ $errors->has('email') ? ' has-error' : '' }}">
                                         <label>Email</label>
                                         <input type="email" class="form-control" name="email"
                                                value="{{ old('email') }}" placeholder="email address">
@@ -43,7 +43,7 @@
                                     {!! $errors->has('email') ? '<p class="help-block">' . $errors->first('email') . '</p>' : '' !!}
                                     <span class="help-block"></span>
 
-                                    <div class="input-group w-100{{ $errors->has('password') ? 'has-error' : '' }}">
+                                    <div class="input-group w-100{{ $errors->has('password') ? ' has-error' : '' }}">
                                         <label>Password</label>
                                         <input type="password" class="form-control" name="password" placeholder="Password">
                                     </div>
