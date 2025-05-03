@@ -42,8 +42,8 @@
     <div class="reel-container">
       <blockquote
         class="tiktok-embed"
-        cite="https://www.tiktok.com/@scout2015/video/7498852985586355487?is_from_webapp=1"
-        data-video-id="YOUR_VIDEO_ID_HERE"
+        cite="https://www.tiktok.com/@user/video/7406817742935821599"
+        data-video-id="7406817742935821599"
         style="width: 100%; height: 600px"
       >
         <section></section>
@@ -57,3 +57,4 @@
     <script async src="https://www.tiktok.com/embed.js"></script>
   </body>
 </html>
+ 
