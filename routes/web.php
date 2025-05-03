@@ -682,3 +682,6 @@ Route::get('/real-state-agent-listing', 'PagesController@realStateAgentListing')
 Route::get('/owner-profile-setup', 'PagesController@ownerprofileSetup');
 Route::get('/business-profile-setup', 'PagesController@businessprofileSetup');
 Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentprofileSetup');
+
+Route::get('/reels', 'TestController@reels');
+
