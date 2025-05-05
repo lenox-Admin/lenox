@@ -23,6 +23,7 @@ class SearchService
                 'price_unit',
                 'space_available', // For commercial_rental
                 'building_size',   // For commercial_sale
+                'half_bath',
                 \DB::raw("CASE 
                     WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
                     ELSE lot_size 
