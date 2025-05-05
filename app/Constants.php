@@ -501,4 +501,29 @@ class Constants
         4 => 'Draft'
     ];
     const RECIPIENTS = ['riya.mansuri@growexx.com', 'tapan.panda@growexx.com'];
+
+    const PROF_SUBCATEGORIES = [
+        'alarms'      => 'Alarm Companies',
+        'appliances'  => 'Appliances & Repair',
+        'carpets'     => 'Carpet Install/Cleaning',
+        'driveways'   => 'Driveway Paving/Sealing',
+        'eletricians' => 'Electrical Contractors',
+        'fences'      => 'Fencing Contractors',
+        'garages'     => 'Garage Doors',
+        'gutters'     => 'Gutter Install/Cleaning',
+        'handymen'    => 'Handymen',
+        'theaters'    => 'Home Theater',
+        'hvac'        => 'HVAC Specialists',
+        'landscapers' => 'Landscaping/Tree Service',
+        'painters'    => 'Painting Companies',
+        'pests'       => 'Pest Control',
+        'pools'       => 'Pool Companies',
+        'plumbers'    => 'Plumbing Companies',
+        'roofers'     => 'Roofing Companies',
+        'septic'      => 'Septic Services',
+        'siding'      => 'Siding Companies',
+        'tiles'       => 'Tile Contractors',
+        'windows'     => 'Window Contractors',
+    ];
+    
 }

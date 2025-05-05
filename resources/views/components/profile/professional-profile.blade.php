@@ -67,9 +67,29 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Category</label>
-                            <p class="mb-0">{{ $userData->category ?? '-' }}</p>
+                            <p class="mb-0">
+                                @if (!empty(\App\Constants::PROF_CATEGORY[$userData->category]))
+                                    {{ \App\Constants::PROF_CATEGORY[$userData->category] }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
+                    @if (@$userData->category == 'contractors')
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="text-muted small">Subcategory</label>
+                                <p class="mb-0">
+                                    @if (!empty(\App\Constants::PROF_SUBCATEGORIES[$userData->subcat]))
+                                        {{ \App\Constants::PROF_SUBCATEGORIES[$userData->subcat] }}
+                                    @else
+                                        -
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+                    @endif
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Company Name</label>
@@ -471,124 +491,78 @@
                     <div class="row g-3">
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Category</label>
-                            <select class="form-control-select" id="category" name="category">
+                            <label class="form-label">Category *</label>
+                            <select class="form-control-select" id="select-professional" name="category" required>
                                 <option value="" disabled>Select a category</option>
                                 @foreach (\App\Constants::PROF_CATEGORY as $key => $value)
-                                <option value="{{ $key }}" {{ $userData->category == $value ? 'selected':'' }}>{{ $value }}</option>
+                                    <option value="{{ $key }}" {{ $userData->category == $key ? 'selected':'' }}>{{ $value }}</option>
                                 @endforeach
                             </select>
+                            <div class="invalid-feedback">Please enter a valid category.</div>
                         </div>
+
+                        <div class="col-md-6 mb-3 d-none" id="subcat_wrap">
+                            <label for="subcat" class="form-label">Subcategory *</label>
+                            <select class="form-control form-control-select" id="subcat" name="subcat" required>
+                                <option value="" disabled selected>Subcategory Type</option>
+                                @foreach (\App\Constants::PROF_SUBCATEGORIES as $key => $value)
+                                    <option value="{{ $key }}" {{ $userData->subcat == $key ? 'selected':'' }}>{{ $value }}</option>
+                                @endforeach
+                            </select>
+                            <div class="invalid-feedback">Please enter a valid sub category.</div>
+                        </div>
+                        
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Company Name</label>
-                            <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}">
+                            <label class="form-label">Company Name *</label>
+                            <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
+                            <div class="invalid-feedback">Please enter a valid company name</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Slogan</label>
                             <input type="text" class="form-control" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}">
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Number</label>
-                            <input type="text" class="form-control" placeholder="ex: 123" name="street_number" id="street_number" value="{{ $userData->street_num }}">
+                            <label class="form-label">Street Number *</label>
+                            <input type="text" class="form-control" placeholder="ex: 123" name="street_number" id="street_number" value="{{ $userData->street_num }}" required>
+                            <div class="invalid-feedback">Please enter a valid street number</div>
+
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Name</label>
-                            <input type="text" class="form-control" placeholder="ex: Washington St" name="street_name" id="street_name" value="{{ $userData->street_name }}">
+                            <label class="form-label">Street Name *</label>
+                            <input type="text" class="form-control" placeholder="ex: Washington St" name="street_name" id="street_name" value="{{ $userData->street_name }}" required>
+                            <div class="invalid-feedback">Please enter a valid street name</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Type</label>
-                            <select class="form-control-select" id="street_type" name="street_type">
-                                <option value="">Street Type</option>
-                                <option value="Avenue" {{ $userData->street_type == 'Avenue' ? 'selected':'' }}>Avenue</option>
-                                <option value="Beach" {{ $userData->street_type == 'Beach' ? 'selected':'' }}>Beach</option>
-                                <option value="Bend" {{ $userData->street_type == 'Bend' ? 'selected':'' }}>Bend</option>
-                                <option value="Boulevard" {{ $userData->street_type == 'blvd' ? 'selected':'' }}>Boulevard</option>
-                                <option value="Circle" {{ $userData->street_type == 'Circle' ? 'selected':'' }}>Circle</option>
-                                <option value="Court" {{ $userData->street_type == 'Court' ? 'selected':'' }}>Court</option>
-                                <option value="Cove" {{ $userData->street_type == 'Cove' ? 'selected':'' }}>Cove</option>
-                                <option value="Crossing" {{ $userData->street_type == 'Crossing' ? 'selected':'' }}>Crossing</option>
-                                <option value="Drive" {{ $userData->street_type == 'Drive' ? 'selected':'' }}>Drive</option>
-                                <option value="Green" {{ $userData->street_type == 'Green' ? 'selected':'' }}>Green</option>
-                                <option value="Highway" {{ $userData->street_type == 'Highway' ? 'selected':'' }}>Highway</option>
-                                <option value="Hill" {{ $userData->street_type == 'Hill' ? 'selected':'' }}>Hill</option>
-                                <option value="Lane" {{ $userData->street_type == 'Lane' ? 'selected':'' }}>Lane</option>
-                                <option value="Meadow" {{ $userData->street_type == 'Meadow' ? 'selected':'' }}>Meadow</option>
-                                <option value="Parkway" {{ $userData->street_type == 'Parkway' ? 'selected':'' }}>Parkway</option>
-                                <option value="Passage" {{ $userData->street_type == 'Passage' ? 'selected':'' }}>Passage</option>
-                                <option value="Path" {{ $userData->street_type == 'Path' ? 'selected':'' }}>Path</option>
-                                <option value="Pike" {{ $userData->street_type == 'Pike' ? 'selected':'' }}>Pike</option>
-                                <option value="Place" {{ $userData->street_type == 'Place' ? 'selected':'' }}>Place</option>
-                                <option value="Point" {{ $userData->street_type == 'Point' ? 'selected':'' }}>Point</option>
-                                <option value="Ridge" {{ $userData->street_type == 'Ridge' ? 'selected':'' }}>Ridge</option>
-                                <option value="River" {{ $userData->street_type == 'River' ? 'selected':'' }}>River</option>
-                                <option value="Road" {{ $userData->street_type == 'Road' ? 'selected':'' }}>Road</option>
-                                <option value="Row" {{ $userData->street_type == 'Row' ? 'selected':'' }}>Row</option>
-                                <option value="Run" {{ $userData->street_type == 'Run' ? 'selected':'' }}>Run</option>
-                                <option value="Shore" {{ $userData->street_type == 'Shore' ? 'selected':'' }}>Shore</option>
-                                <option value="Shores" {{ $userData->street_type == 'Shores' ? 'selected':'' }}>Shores</option>
-                                <option value="Square" {{ $userData->street_type == 'Square' ? 'selected':'' }}>Square</option>
-                                <option value="Street" {{ $userData->street_type == 'Street' ? 'selected':'' }}>Street</option>
-                                <option value="Terrace" {{ $userData->street_type == 'Terrace' ? 'selected':'' }}>Terrace</option>
-                                <option value="Trail" {{ $userData->street_type == 'Trail' ? 'selected':'' }}>Trail</option>
-                                <option value="Turnpike" {{ $userData->street_type == 'Turnpike' ? 'selected':'' }}>Turnpike</option>
-                                <option value="View" {{ $userData->street_type == 'View' ? 'selected':'' }}>View</option>
-                                <option value="Way" {{ $userData->street_type == 'Way' ? 'selected':'' }}>Way</option>
-                                <option value="Wharf" {{ $userData->street_type == 'Wharf' ? 'selected':'' }}>Wharf</option>
-                            </select>
+                            <label class="form-label">Street Type *</label>
+                            <input type="text" class="form-control" placeholder="ex: Avenue" name="street_type" id="street_type" value="{{ $userData->street_type }}" required>
+                            <div class="invalid-feedback">Please enter a valid street type</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Unit No.</label>
                             <input type="text" class="form-control" placeholder="Enter Unit No." name="unit_no" id="unit_no" value="{{ $userData->unit_no }}">
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">City</label>
-                            <select class="form-control-select" id="city_select" name="city">
+                            <label class="form-label">City *</label>
+                            <select class="form-control form-control-select" id="city_select" name="city" required>
                                 <option value="">@lang('app.select_a_city')</option>
-                                <option value="Barrington" {{ $userData->city == 'Barrington' ? 'selected':'' }}>Barrington</option>
-                                <option value="Bristol" {{ $userData->city == 'test' ? 'selected':'' }}>Bristol</option>
-                                <option value="Burrillville" {{ $userData->city == 'Burrillville' ? 'selected':'' }}>Burrillville</option>
-                                <option value="Central Falls" {{ $userData->city == 'Central Falls' ? 'selected':'' }}>Central Falls</option>
-                                <option value="Charlestown" {{ $userData->city == 'Charlestown' ? 'selected':'' }}>Charlestown</option>
-                                <option value="Coventry" {{ $userData->city == 'Coventry' ? 'selected':'' }}>Coventry</option>
-                                <option value="Cranston" {{ $userData->city == 'Cranston' ? 'selected':'' }}>Cranston</option>
-                                <option value="Cumberland" {{ $userData->city == 'Cumberland' ? 'selected':'' }}>Cumberland</option>
-                                <option value="East Greenwich" {{ $userData->city == 'East Greenwich' ? 'selected':'' }}>East Greenwich</option>
-                                <option value="East Providence" {{ $userData->city == 'East Providence' ? 'selected':'' }}>East Providence</option>
-                                <option value="Glocester" {{ $userData->city == 'Glocester' ? 'selected':'' }}>Glocester</option>
-                                <option value="Hopkinton" {{ $userData->city == 'Hopkinton' ? 'selected':'' }}>Hopkinton</option>
-                                <option value="Johnston" {{ $userData->city == 'Johnston' ? 'selected':'' }}>Johnston</option>
-                                <option value="Lincoln" {{ $userData->city == 'Lincoln' ? 'selected':'' }}>Lincoln</option>
-                                <option value="Middletown" {{ $userData->city == 'Middletown' ? 'selected':'' }}>Middletown</option>
-                                <option value="Narragansett" {{ $userData->city == 'Narragansett' ? 'selected':'' }}>Narragansett</option>
-                                <option value="Newport" {{ $userData->city == 'Newport' ? 'selected':'' }}>Newport</option>
-                                <option value="North Kingstown" {{ $userData->city == 'North Kingstown' ? 'selected':'' }}>North Kingstown</option>
-                                <option value="North Providence" {{ $userData->city == 'North Providence' ? 'selected':'' }}>North Providence</option>
-                                <option value="North Smithfield" {{ $userData->city == 'North Smithfield' ? 'selected':'' }}>North Smithfield</option>
-                                <option value="Pawtucket" {{ $userData->city == 'Pawtucket' ? 'selected':'' }}>Pawtucket</option>
-                                <option value="Providence" {{ $userData->city == 'Providence' ? 'selected':'' }}>Providence</option>
-                                <option value="Portsmouth" {{ $userData->city == 'Portsmouth' ? 'selected':'' }}>Portsmouth</option>
-                                <option value="Richmond" {{ $userData->city == 'Richmond' ? 'selected':'' }}>Richmond</option>
-                                <option value="Scituate" {{ $userData->city == 'Scituate' ? 'selected':'' }}>Scituate</option>
-                                <option value="Smithfield" {{ $userData->city == 'Smithfield' ? 'selected':'' }}>Smithfield</option>
-                                <option value="South Kingstown" {{ $userData->city == 'South Kingstown' ? 'selected':'' }}>South Kingstown</option>
-                                <option value="Tiverton" {{ $userData->city == 'Tiverton' ? 'selected':'' }}>Tiverton</option>
-                                <option value="Warren" {{ $userData->city == 'Warren' ? 'selected':'' }}>Warren</option>
-                                <option value="Warwick" {{ $userData->city == 'Warwick' ? 'selected':'' }}>Warwick</option>
-                                <option value="West Warwick" {{ $userData->city == 'West Warwick' ? 'selected':'' }}>West Warwick</option>
-                                <option value="Westerly" {{ $userData->city == 'Westerly' ? 'selected':'' }}>Westerly</option>
-                                <option value="Woonsocket" {{ $userData->city == 'Woonsocket' ? 'selected':'' }}>Woonsocket</option>
+                                @foreach (\App\City::getAllCities() as $item)
+                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}</option>
+                                @endforeach
                             </select>
+                            <div class="invalid-feedback">Please select a valid city</div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">State</label>
-                            <select class="form-control-select" id="state_select" name="state">
+                            <label class="form-label">State *</label>
+                            <select class="form-control form-control-select" id="state_select" name="state" required>
                                 <option value="">@lang('app.select_a_state')</option>
                                 <option {{ $userData->state == 'Rhode Island' ? 'selected':'' }}>Rhode Island</option>
                             </select>
+                            <div class="invalid-feedback">Please select a valid state</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Zip Code</label>
-                            <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}">
+                            <label class="form-label">Zip Code *</label>
+                            <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}" required>
+                            <div class="invalid-feedback">Please enter a valid zipcode</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Email</label>
