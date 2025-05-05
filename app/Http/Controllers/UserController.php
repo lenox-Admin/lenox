@@ -2239,7 +2239,7 @@ class UserController extends Controller
         $search->query_param = $request->queryParam;
         $search->alert = $request->alert;
         $search->save();
-        try{
+        /*try{
             if ($request->alert === 'rightAway') {
                 Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
                     $m->from(get_option('email_address'), get_option('site_name'));
@@ -2248,7 +2248,7 @@ class UserController extends Controller
             }
         } catch (\Exception $e)  {
             Log::error($e);
-        }
+        }*/
         return response()->json([
             'status' => 1,
             'msg' => 'Criteria saved successfully!'
