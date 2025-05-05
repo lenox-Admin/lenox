@@ -188,7 +188,7 @@ async function applyAndSubmitFilter(page = false) {
         const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
             const cleanMin = minVal ? parseInt(minVal.replace(/,/g, '')) : null;
             const cleanMax = maxVal ? parseInt(maxVal.replace(/,/g, '')) : null;
-        
+
             if (cleanMin && cleanMax) {
                 return `${title}: ${prefix}${formatNumber(cleanMin)}–${prefix}${formatNumber(cleanMax)}${suffix}`;
             } else if (cleanMin) {
@@ -197,7 +197,7 @@ async function applyAndSubmitFilter(page = false) {
                 return `${title}: Up to ${prefix}${formatNumber(cleanMax)}${suffix}`;
             }
             return null;
-        };        
+        };
 
         // Format key ranges
         if (allowedFields.includes('min_price') || allowedFields.includes('max_price')) {
@@ -225,7 +225,7 @@ async function applyAndSubmitFilter(page = false) {
         if (allowedFields.includes('min_lot_size') || allowedFields.includes('max_lot_size')) {
             const min = params.get('min_lot_size');
             const max = params.get('max_lot_size');
-            
+
             if (min && max) {
                 let minFormatted = parseInt(min) >= 10890 ? sqFtToAcres(parseInt(min)) : formatNumber(parseInt(min)) + " sq ft";
                 let maxFormatted = parseInt(max) >= 10890 ? sqFtToAcres(parseInt(max)) : formatNumber(parseInt(max)) + " sq ft";
@@ -262,7 +262,7 @@ async function applyAndSubmitFilter(page = false) {
 
         let summaryText = summaryParts.join(' | ');
         $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
-    
+
     try {
         let response = await $.ajax({
             url: form.attr('action'),
@@ -296,7 +296,7 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
     prepareSearchQueryParams(formClass);
     await cloneInputToSubmitFilterForm($(this));
     applyAndSubmitFilter();
-    
+
 });
 
  function prepareSearchQueryParams(formClass) {
@@ -314,7 +314,7 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
         filters.property_types = [];
         $('.propertyTypeFilter:visible input[type="checkbox"]:checked').each(function() {
             filters.property_types.push($(this).val());
-        }); 
+        });
     }
     if (formClass.includes("moreFilters")) {
         filters.keyword = $('#keyword').val();
@@ -373,7 +373,7 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
         }
     });
 
-    const queryParam = params.toString(); 
+    const queryParam = params.toString();
     $('#search-query-param').val(queryParam);
 }
 
@@ -414,7 +414,15 @@ function submitSaveSearch() {
         success: function(data) {
             if (data.status == 1) {
                 $('.criteria-saved-msg').show();
-                // toastr.success("Search saved successfully!");
+                if(alertNotification == 'no') {
+                    toastr.success("Success!<br/> Your search has been saved");
+                } else {
+                    toastr.success("Success!<br/> Your search has been saved and you will now receive emails with any new properties.");
+                }
+                const toggleElement = document.getElementById('saveSearchToggle');
+                if (toggleElement) {
+                    toggleDropdown(toggleElement);
+                }
             } else {
                 if (data.redirect_url){
                     location.href= data.redirect_url;
@@ -451,8 +459,8 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
         let name = $input.attr("name");
         if (!name) return;
 
-        let value = ($input.is(":checkbox") || $input.is(":radio")) ? 
-                    ($input.is(":checked") ? $input.val() : null) : 
+        let value = ($input.is(":checkbox") || $input.is(":radio")) ?
+                    ($input.is(":checked") ? $input.val() : null) :
                     $input.val();
 
         let selector = name.endsWith("[]") ? `input[name='${name}'][value='${$input.val()}']` : `input[name='${name}']`;
@@ -506,7 +514,7 @@ function initMap() {
     });
 
     const geocoder = new google.maps.Geocoder();
-    let ads = $('#adsJsonForMap').val();    
+    let ads = $('#adsJsonForMap').val();
     if (ads) {
         ads = JSON.parse(ads); // Convert JSON string to an array
         ads.forEach(ad => {
@@ -688,22 +696,22 @@ function initListingSlider() {
         let $slides = $container.find(".slide");
         let slideCount = $slides.length;
         let currentIndex = 0;
-     
+
         // Hide navigation if only one slide exists
         if (slideCount <= 1) {
             $container.find(".slide-prev, .slide-next").hide();
             return; // Stop execution for this slider
         }
-     
+
         // Function to update slider position
         function updateSlider() {
             $slider.css("transform", `translateX(-${currentIndex * 100}%)`);
-     
+
             // Hide prev button on first slide, next button on last slide
             $container.find(".slide-prev").toggle(currentIndex > 0);
             $container.find(".slide-next").toggle(currentIndex < slideCount - 1);
         }
-     
+
         // Next Button (Stops at last slide)
         $container.find(".slide-next").click(function() {
             if (currentIndex < slideCount - 1) {
@@ -711,7 +719,7 @@ function initListingSlider() {
                 updateSlider();
             }
         });
-     
+
         // Prev Button (Stops at first slide)
         $container.find(".slide-prev").click(function() {
             if (currentIndex > 0) {
@@ -719,7 +727,7 @@ function initListingSlider() {
                 updateSlider();
             }
         });
-     
+
         // Hide prev button initially
         $container.find(".slide-prev").hide();
     });

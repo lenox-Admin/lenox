@@ -27,10 +27,10 @@ class NewDashboardController extends Controller
             ->with('city', 'country', 'state')
             ->orderBy ('id', 'desc')
             ->paginate ( 20 );
-		
+
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
-        
+
     /**
      * myProperties
      *
@@ -59,7 +59,7 @@ class NewDashboardController extends Controller
             if ($request->has('status') && $request->status != '') {
                 $userAdsBuilder->where('status', $request->status);
             }
-        
+
             return DataTables::of($userAdsBuilder)
                     ->addColumn('row_html', function ($ad) {
                         return view('components.dashboard.property-list-items', compact('ad'))->render();
@@ -67,10 +67,10 @@ class NewDashboardController extends Controller
                     ->rawColumns(['row_html'])
                     ->make(true);
         }
-		
+
 		return view('dashboard.property-list');
     }
-    
+
     /**
      * changePropertyStatus
      *
@@ -112,7 +112,7 @@ class NewDashboardController extends Controller
      */
     public function storeOpenHouseDetails(Request $request, Ad $ad) {
         $today = now()->format('Y-m-d'); // Get today's date
-    
+
         // Validate input fields
         $validatedData = $request->validate([
             'openhouse_date' => ['required', 'date', "after_or_equal:$today"], // Date must be today or future
@@ -122,25 +122,25 @@ class NewDashboardController extends Controller
             'openhouse_date.required' => 'The open house date is required.',
             'openhouse_date.date' => 'Please provide a valid date.',
             'openhouse_date.after_or_equal' => 'The open house date cannot be in the past.',
-            
+
             'openhouse_time.required' => 'The start time is required.',
             'openhouse_time.date_format' => 'Invalid time format. Use HH:MM.',
             'openhouse_time.not_in' => 'The start time cannot be 00:00.',
-    
+
             'openhouse_finish.required' => 'The finish time is required.',
             'openhouse_finish.date_format' => 'Invalid time format. Use HH:MM.',
             'openhouse_finish.not_in' => 'The finish time cannot be 00:00.',
         ]);
-    
+
         // Update Ad model with validated data
         $ad->update([
             'openhouse_date' => $validatedData['openhouse_date'],
             'openhouse_time' => $validatedData['openhouse_time'],
             'openhouse_finish' => $validatedData['openhouse_finish'],
         ]);
-    
+
         return response()->json(['success' => true, 'message' => 'Open house details updated successfully!']);
-    }    
+    }
 
     public function favoriteAgents() {
         $user = Auth::user();
@@ -149,7 +149,7 @@ class NewDashboardController extends Controller
             ->paginate (20);
 		return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
     }
-    
+
     public function favoriteProfessionals() {
         $user = Auth::user();
 		$favUsers = $user->favoriteProfessionals()
@@ -173,7 +173,7 @@ class NewDashboardController extends Controller
         } else {
             $leads = Contact_query::orderBy('id', 'desc')->get();
         }
-		
+
 		return view('dashboard.leads', ['leads' => $leads]);
     }
 
@@ -225,7 +225,7 @@ class NewDashboardController extends Controller
                     });
                 }
             }
-    
+
             if ($request->has('send_me_copy')) {
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
@@ -236,7 +236,7 @@ class NewDashboardController extends Controller
                         ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
                 });
             }
-    
+
             return response()->json(['success' => true]);
         }
         return response()->json(['success' => false]);
@@ -265,7 +265,7 @@ class NewDashboardController extends Controller
     public function editSaveSearch(Request $request) {
         $user = Auth::user();
         SaveSearch::where('id', $request->id)->update(['alert' => $request->alert_frequency, 'name' => $request->name]);
-        try{
+        /*try{
             if ($request->alert_frequency === 'rightAway') {
                 $data = SaveSearch::where('id', $request->id)->first()->toArray();
                 Mail::send('emails.save_search_email', ['data' =>  $data], function ($m) {
@@ -275,7 +275,7 @@ class NewDashboardController extends Controller
             }
         } catch (\Exception $e)  {
             Log::error($e);
-        }
+        }*/
         return redirect()->back()->with('success', "saved search updated successfully.");
     }
 }
