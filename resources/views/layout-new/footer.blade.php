@@ -1053,7 +1053,10 @@ $(document).ready(function() {
                 e.preventDefault();
                 $(this).closest('.form-group').find('.phone-error').remove();
                 $(this).closest('.form-group').append('<p class="help-block phone-error" style="color: #a94442;">Please enter a valid phone number</p>');
-                $(this).focus();
+                // Only focus if input is required
+                if ($(this).prop('required')) {
+                    $(this).focus();
+                }
                 return false; // stop validation
             }
         });
