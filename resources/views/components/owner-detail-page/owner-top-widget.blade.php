@@ -27,7 +27,7 @@
             @if (!empty($user->website))                                      
                 <p>
                     <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
-                    <a href="{{ $user->website }}" target="_blank" class="btn btn-small btn-primary-bordered">Website</a>
+                    <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="btn btn-small btn-primary-bordered">Website</a>
                 </p>
             @endif
             <div class="firm-social-media">
