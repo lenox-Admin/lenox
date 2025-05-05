@@ -48,7 +48,7 @@
             @if (!empty($user->website))                                            
                 <p>
                     <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
-                    <a href="{{ getWebsiteUrl($user->website) }}" data-toggle="modal" class="btn btn-small btn-primary-bordered">Company Website</a>
+                    <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" class="btn btn-small btn-primary-bordered">Company Website</a>
                 </p>
             @endif
             <div class="firm-social-media">

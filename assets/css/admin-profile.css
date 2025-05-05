@@ -196,6 +196,7 @@
 
 .was-validated .form-control:invalid~.invalid-feedback {
     display: block;
+    position: absolute;
 }
 
 .image-container .delete-btn {
@@ -245,6 +246,7 @@
     color: #1c3880;
     width: 100%;
     background: #fff;
+    height: unset;
 }
 
 .d-none {

@@ -23,32 +23,15 @@
             <div class="form-group">
                 <label for="subcat" class="form-label">Subcategory *</label>
                 <select class="form-control" id="subcat" name="subcat" required>
-                    <option value="">Subcategory Type</option>
-                    <option value="alarms">Alarm Companies</option>
-                    <option value="appliances">Appliances & Repair</option>
-                    <option value="carpets">Carpet Install/Cleaning</option>
-                    <option value="driveways">Driveway Paving/Sealing</option>
-                    <option value="eletricians">Electrical Contractors</option>
-                    <option value="fences">Fencing Contractors</option>
-                    <option value="garages">Garage Doors</option>
-                    <option value="gutters">Gutter Install/Cleaning</option>
-                    <option value="handymen">Handymen</option>
-                    <option value="theaters">Home Theater</option>
-                    <option value="hvac">HVAC Specialists</option>
-                    <option value="landscapers">Landscaping/Tree Service</option>
-                    <option value="painters">Painting Companies</option>
-                    <option value="pests">Pest Control</option>
-                    <option value="pools">Pool Companies</option>
-                    <option value="plumbers">Plumbing Companies</option>
-                    <option value="roofers">Roofing Companies</option>
-                    <option value="septic">Septic Services</option>
-                    <option value="siding">Siding Companies</option>
-                    <option value="tiles">Tile Contractors</option>
-                    <option value="windows">Window Contractors</option>
+                    <option value="" disabled selected>Subcategory Type</option>
+                    @foreach (\App\Constants::PROF_SUBCATEGORIES as $key => $value)
+                        <option value="{{ $key }}">{{ $value }}</option>
+                    @endforeach
                 </select>
                 <div class="invalid-feedback">Please enter a valid sub category.</div>
             </div>
         </div>
+        
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="company-name-id-2" class="form-label">Company Name *</label>
