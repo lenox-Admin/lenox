@@ -760,7 +760,8 @@
         toastr.error('{{ session('error') }}', '{{ trans('app.error') }}', toastr_options);
     @endif
 </script>
-@yield('page-js') 
+@yield('page-js')
+@stack('page-js')
 @if(get_option('additional_js')) {!! get_option('additional_js') !!} @endif
 <script>
     $(document).ready(function() {

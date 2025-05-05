@@ -338,6 +338,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 $(document).ready(function() {
+
+    $(document).on('change', '#select-professional', toggleSubCategoryForProf);
+    toggleSubCategoryForProf();
+
+    function toggleSubCategoryForProf() {
+        const $subcatWrap = $('#subcat_wrap');
+        const $subcatFields = $subcatWrap.find('input, textarea, select');
+
+        if ($('#select-professional').val() == "contractors") {
+            $subcatWrap.removeClass('d-none');
+            $subcatFields.prop('disabled', false);
+        } else {
+            $subcatWrap.addClass('d-none');
+            $subcatFields.prop('disabled', true);
+            $subcatFields.removeClass('is-invalid'); // Optional: reset invalid style if hidden
+        }
+    }
+
     // Cropper bindings
     const profileCropperBinding = {
         container: { width: 150, height: 150 },

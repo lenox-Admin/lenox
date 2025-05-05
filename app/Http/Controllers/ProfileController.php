@@ -252,6 +252,7 @@ class ProfileController extends Controller
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'nullable|string|max:50',
                 'category' => 'nullable|string|max:100',
+                'subcat' => 'nullable|string',
                 'company' => 'nullable|string|max:100',
                 'title' => 'nullable|string|max:255',
                 'street_number' => 'nullable|string|max:50',
