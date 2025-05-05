@@ -58,7 +58,7 @@
                     <div class="col-md-7 col-sm-12">
                         <span class="number">Three</span>
                         <h3>What are your specialties?</h2>
-                            <p>Put in up to 10 towns which you are really knowledgeable about. Then put in up to 5 types of real estate which you specialize in such as property management or buyers broker.</p>
+                            <p>Put in up to 6 towns which you are really knowledgeable about. Then put in up to 3 types of real estate which you specialize in such as property management or buyers broker.</p>
                     </div>
                 </div>
                 <div class="row align-items-center">
