@@ -282,34 +282,15 @@
             <div class="card-body">
                 <h2 class="card-title mb-4">My Videos</h2>
                 <div class="row g-4">
-                    @if(!empty($userData->video))
-                    <div class="col-md-6 mb-3">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video }}" allowfullscreen></iframe>
+                    @foreach (['video', 'video2', 'video3', 'video4'] as $field)    
+                        @if(!empty($userData->$field))
+                        <div class="col-md-6 mb-3">
+                            <div class="ratio ratio-16x9">
+                                {!! getIframeOnVideoUrl($userData->$field) !!}
+                            </div>
                         </div>
-                    </div>
-                    @endif
-                    @if(!empty($userData->video2))
-                    <div class="col-md-6 mb-3">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video2 }}" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                    @endif
-                    @if(!empty($userData->video3))
-                    <div class="col-md-6">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video3 }}" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                    @endif
-                    @if(!empty($userData->video4))
-                    <div class="col-md-6">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="{{ $userData->video4 }}" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                    @endif
+                        @endif
+                    @endforeach
                 </div>
             </div>
         </div>
