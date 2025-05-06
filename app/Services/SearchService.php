@@ -6,7 +6,8 @@ use App\Ad;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Builder;
-
+use App\SaveSearch;
+use App\User;
 
 class SearchService
 {
@@ -246,5 +247,200 @@ class SearchService
             $ads = $ads->orderBy($orderBy[0], $orderBy[1]);
         }
         return $ads;
+    }
+
+    public static function processNewProperty($propertyId) {//die('test');
+        // Get property details
+        $property = self::getPropertyDetails($propertyId);
+        if (!$property) {
+            return ['error' => 'Property not found'];
+        }
+        
+        // Get all saved searches
+        $savedSearches = self::getAllSavedSearches();
+        $notifiedUsers = [];
+        echo '<pre>property----';print_r($property);
+        foreach ($savedSearches as $search) {
+            // Parse the search criteria from query string format
+            $criteria = self::parseSearchCriteria($search['query_param']);
+            // Check if property matches the criteria
+            if (self::propertyMatchesCriteria($property, $criteria)) {
+                // Send notification email
+                $user = self::getUserDetails($search['user_id']);
+                if ($user) {
+                    echo '<pre>search----';print_r($search);
+                    // $this->sendNotificationEmail($user, $property, $search);
+                    $notifiedUsers[] = [
+                        'user_id' => $user['id'],
+                        'email' => $user['email'],
+                        'search_id' => $search['id']
+                    ];
+                }
+            }
+        }
+        
+        return $notifiedUsers;
+    }
+    
+    /**
+     * Get property details from the database
+     * 
+     * @param int $propertyId Property ID
+     * @return array|null Property details or null if not found
+     */
+    public static function getPropertyDetails($propertyId) {
+        return Ad::find($propertyId);
+    }
+    
+    /**
+     * Get all saved searches from the database
+     * 
+     * @return array List of saved searches
+     */
+    public static function getAllSavedSearches() {
+        return SaveSearch::all()->toArray();
+    }
+    
+    /**
+     * Get user details from the database
+     * 
+     * @param int $userId User ID
+     * @return array|null User details or null if not found
+     */
+    public static function getUserDetails($userId) {
+        $user = User::find($userId);
+        return $user ? $user->toArray() : null;
+    }
+    
+    /**
+     * Parse search criteria from query string format
+     * 
+     * @param string $queryParam Query string containing search criteria
+     * @return array Parsed search criteria
+     */
+    public static function parseSearchCriteria($queryParam) {
+        $criteria = [];
+        echo '<pre>QUERY PARAM----';print_r($queryParam);
+        echo '<pre>CRITERIA----';print_r($criteria);
+        parse_str($queryParam, $criteria);
+        
+        // Clean up and normalize criteria
+        return self::normalizeCriteria($criteria);
+    }
+    
+    /**
+     * Normalize criteria for consistent comparison
+     * 
+     * @param array $criteria Raw criteria from query string
+     * @return array Normalized criteria
+     */
+    public static function normalizeCriteria($criteria) {
+        $normalized = [];
+        echo '<pre>CRITERIA----';print_r($criteria);
+        // Handle various criteria types and convert them to a comparable format
+        foreach ($criteria as $key => $value) {
+            // Skip undefined values
+            if ($value === 'undefined' || $value === 'null') {
+                continue;
+            }
+            
+            // Handle property types array
+            if ($key === 'property_types' && is_array($value)) {
+                $normalized[$key] = array_map('strtolower', $value);
+            }
+            // Handle user types array
+            elseif ($key === 'user_type' && is_array($value)) {
+                $normalized[$key] = array_map('strtolower', $value);
+            }
+            // Handle beds and baths - convert to numeric for comparison
+            elseif (in_array($key, ['beds', 'attached_bath'])) {
+                if (is_numeric($value)) {
+                    $normalized[$key] = (int)$value;
+                }
+            }
+            // Handle price range
+            elseif ($key === 'price_min') {
+                $normalized['price_min'] = (int)$value;
+            }
+            elseif ($key === 'price_max') {
+                $normalized['price_max'] = (int)$value;
+            }
+            // Handle category (for_sale, for_rent, etc.)
+            elseif ($key === 'category') {
+                $normalized[$key] = strtolower($value);
+            }
+            else {
+                $normalized[$key] = $value;
+            }
+        }
+        
+        return $normalized;
+    }
+    
+    /**
+     * Check if a property matches the search criteria
+     * 
+     * @param array $property Property details
+     * @param array $criteria Search criteria
+     * @return bool True if property matches criteria
+     */
+    public static function propertyMatchesCriteria($property, $criteria) {
+        // Check category (for_sale, for_rent)
+        if (isset($criteria['category'])) {
+            if ($criteria['category'] === 'for_sale' && $property['type'] !== 'for_sale') {
+                return false;
+            }
+            if ($criteria['category'] === 'for_rent' && $property['type'] !== 'for_rent') {
+                return false;
+            }
+        }
+        
+        // Check property types
+        if (isset($criteria['property_types']) && !empty($criteria['property_types'])) {
+            $propertyType = strtolower($property['type']);
+            $matchesType = false;
+            
+            foreach ($criteria['property_types'] as $type) {
+                // Check if any of the selected property types match
+                if (strpos($propertyType, strtolower($type)) !== false) {
+                    $matchesType = true;
+                    break;
+                }
+            }
+            
+            if (!$matchesType) {
+                return false;
+            }
+        }
+        
+        // Check beds
+        if (isset($criteria['beds']) && is_numeric($criteria['beds'])) {
+            if ((int)$property['beds'] < (int)$criteria['beds']) {
+                return false;
+            }
+        }
+        
+        // Check baths
+        if (isset($criteria['attached_bath']) && is_numeric($criteria['attached_bath'])) {
+            if ((int)$property['attached_bath'] < (int)$criteria['attached_bath']) {
+                return false;
+            }
+        }
+        
+        // Check price range
+        if (isset($criteria['price_min']) && (int)$property['price'] < (int)$criteria['price_min']) {
+            return false;
+        }
+        
+        if (isset($criteria['price_max']) && (int)$criteria['price_max'] > 0 && 
+            (int)$property['price'] > (int)$criteria['price_max']) {
+            return false;
+        }
+        
+        // Add more criteria checks as needed
+        // For example: square_foot_min, square_foot_max, etc.
+        
+        // If we've passed all checks, the property matches
+        return true;
     }
 }
