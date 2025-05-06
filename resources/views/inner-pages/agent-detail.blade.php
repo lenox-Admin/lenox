@@ -536,32 +536,58 @@
 
                 $lightbox.hide();
 
-                // ✅ Enhance each slide that contains video
-                $slides.each(function() {
+                $slides.each(function () {
                     let $slide = $(this);
                     let videoUrl = $slide.data("video-url");
                     let videoTitle = $slide.data("video-title");
-                    if (videoUrl && !$slide.hasClass("video-prepared")) {
-                        let thumb = getVideoThumbnail(videoUrl);
 
-                        // Preserve inner content like <h3>
-                        let originalContent = $slide.html();
-                        $slide
-                            .addClass("video-prepared video-slide")
-                            .html(`
-                    <div class="slide-title">
-                        <h3>${videoTitle}</h3>
-                    </div>
-                    <div class="video-wrapper">
-                        <div class="video-thumbnail" data-video-url="${videoUrl}">
-                            <img src="${thumb}" alt="Video Thumbnail">
-                            <div class="play-button">
-                                <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                    if (!videoUrl || $slide.hasClass("video-prepared")) return;
+
+                    $slide.addClass("video-prepared video-slide");
+
+                    let contentHtml = '';
+                    if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                        // For YouTube: Use thumbnail
+                        const thumb = getVideoThumbnail(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                    <img src="${thumb}" alt="Video Thumbnail">
+                                    <div class="play-button">
+                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                `);
+                        `;
+                    } else {
+                        // For others: Direct iframe
+                        const iframe = getIframeOnVideoUrl(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                    ${iframe}
+                                    <div class="play-button-overlay" data-video-url="${videoUrl}">
+                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                    </div>
+                                </div>
+                            </div>
+                        `;
                     }
+
+                    $slide.html(`
+                        <div class="slide-title">
+                            <h3>${videoTitle}</h3>
+                        </div>
+                        <div class="slide-content">
+                            ${contentHtml}
+                        </div>
+                    `);
+                });
+
+                $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
+                    const videoUrl = $(this).data('video-url');
+                    if (!videoUrl) return;
+                    updateLightbox();
                 });
 
                 function calculateVisibleSlides() {
@@ -622,41 +648,57 @@
                     return "/default-thumb.jpg";
                 }
 
-                function getIframeOnVideoUrl(videoUrl) {
+                function getIframeOnVideoUrl(videoUrl, autoplay = true) {
                     let iframe = "";
+                    const autoplayParam = autoplay ? "1" : "0";
+
                     if (/youtube\.com|youtu\.be/.test(videoUrl)) {
-                        let match = videoUrl.match(
-                            /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                        let match = videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
                         if (match && match[1]) {
-                            iframe =
-                                `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                            iframe = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=${autoplayParam}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
                         }
                     } else if (/vimeo/.test(videoUrl)) {
                         let match = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
                         if (match && match[1]) {
-                            iframe =
-                                `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                            iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=${autoplayParam}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                         }
+                    } else if (/instagram\.com/.test(videoUrl)) {
+                        iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
+                    } else if (/tiktok\.com/.test(videoUrl)) {
+                        iframe = `<blockquote class="tiktok-embed" cite="${videoUrl}" style="width: 100%; height: 600px"><section></section></blockquote>`;
                     }
+
                     return iframe;
                 }
 
+
                 function updateLightbox() {
                     let $currentSlide = $slides.eq(lightboxIndex);
-                    let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail")
-                        .data("video-url");
+                    
+                    let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail").data("video-url");
+
                     let contentHtml = videoUrl ? getIframeOnVideoUrl(videoUrl) :
                         `<img src="${$currentSlide.find("img").attr("src")}" alt="Slide Image">`;
 
                     $lightboxContent.html(`
-            <button class="lightbox-prev">&#10094;</button>
-            ${contentHtml}
-            <button class="lightbox-next">&#10095;</button>
-        `);
+                        <button class="lightbox-prev">&#10094;</button>
+                        ${contentHtml}
+                        <button class="lightbox-next">&#10095;</button>
+                    `);
 
                     $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
                     $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
+                    if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
+                        instgrm.Embeds.process(); // process blockquote
+                    } else {
+                        // Load script again if needed
+                        let script = document.createElement('script');
+                        script.src = "https://www.instagram.com/embed.js";
+                        script.async = true;
+                        document.body.appendChild(script);
+                    }
                 }
+
 
                 // ✅ Open lightbox for video or image
                 $wrapper.on("click", ".video-thumbnail", function() {
@@ -857,6 +899,7 @@
                 window.open($link.attr('href'), '_blank'); // open in new tab
             }
         });
+
         $('#ratingForm').on('submit', function(e) {
             var isRatingSelected = $('input[name="rating"]:checked').length > 0;
             var title = $('input[name="title"]').val().trim();

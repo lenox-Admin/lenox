@@ -529,9 +529,11 @@
                         const iframe = getIframeOnVideoUrl(videoUrl);
                         contentHtml = `
                             <div class="video-wrapper">
-                                ${iframe}
-                                <div class="play-button-overlay" data-video-url="${videoUrl}">
-                                    <img src="/assets/img/play-button.svg" alt="Play" />
+                                <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                    ${iframe}
+                                    <div class="play-button-overlay" data-video-url="${videoUrl}">
+                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -548,17 +550,10 @@
                 });
 
                 $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
-    const videoUrl = $(this).data('video-url');
-    if (!videoUrl) return;
-
-    const lightboxHtml = getIframeOnVideoUrl(videoUrl);
-    $('.lightbox-content').html(`
-        <button class="lightbox-prev">&#10094;</button>
-        ${lightboxHtml}
-        <button class="lightbox-next">&#10095;</button>
-    `);
-    $('.lightbox-custom').show();
-});
+                    const videoUrl = $(this).data('video-url');
+                    if (!videoUrl) return;
+                    updateLightbox();
+                });
 
                 function calculateVisibleSlides() {
                     let windowWidth = $(window).width();
@@ -644,6 +639,7 @@
 
                 function updateLightbox() {
                     let $currentSlide = $slides.eq(lightboxIndex);
+                    
                     let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail").data("video-url");
 
                     let contentHtml = videoUrl ? getIframeOnVideoUrl(videoUrl) :
@@ -657,18 +653,14 @@
 
                     $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
                     $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
-
-                    // 🔁 Instagram specific fix
-                    if (videoUrl.includes('instagram.com')) {
-                        if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
-                            instgrm.Embeds.process(); // process blockquote
-                        } else {
-                            // Load script again if needed
-                            let script = document.createElement('script');
-                            script.src = "https://www.instagram.com/embed.js";
-                            script.async = true;
-                            document.body.appendChild(script);
-                        }
+                    if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
+                        instgrm.Embeds.process(); // process blockquote
+                    } else {
+                        // Load script again if needed
+                        let script = document.createElement('script');
+                        script.src = "https://www.instagram.com/embed.js";
+                        script.async = true;
+                        document.body.appendChild(script);
                     }
                 }
 
