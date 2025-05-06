@@ -174,7 +174,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <h3>Property Features</h3>
-                    <div class="prop-detail-boxes property-feature d-block">
+                    <div class="prop-detail-boxes property-feature">
                         @foreach ($features as $feature)
                             @if ($feature)
                                 <div class="prop-detail-box w-50">{{ $feature }}</div>
