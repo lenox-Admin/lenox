@@ -269,6 +269,18 @@
         .mt-100 {
             margin-top: 100px
         }
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+        .slide-content, .video-wrapper {
+            position: relative;
+            height: 100%;
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
