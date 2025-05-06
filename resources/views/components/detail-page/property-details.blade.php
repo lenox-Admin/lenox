@@ -151,7 +151,7 @@
             @php
                 $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
             @endphp
-            <div class="prop-detail-boxes property-feature {{ $hasFeatures ? 'property-feature' : '' }}">
+            <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
 
                 @foreach ($features as $feature)
                     @if ($feature)
@@ -174,7 +174,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <h3>Property Features</h3>
-                    <div class="prop-detail-boxes property-feature">
+                    <div class="prop-detail-boxes property-feature d-block">
                         @foreach ($features as $feature)
                             @if ($feature)
                                 <div class="prop-detail-box w-50">{{ $feature }}</div>
