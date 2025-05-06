@@ -420,7 +420,7 @@ function submitSaveSearch() {
                     location.href= data.redirect_url;
                 }
                 if (data.status !== 1) {
-                    toastr.error("Something went wrong. Please try again.");
+                    //toastr.error("Something went wrong. Please try again.");
                 }
             }
         },
