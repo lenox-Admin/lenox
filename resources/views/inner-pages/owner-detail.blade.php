@@ -282,7 +282,7 @@
         $hasHelpfulVideos = !empty($user->video)
        
     @endphp
-    <main class="innerpage innerpage-content">
+    <main class="innerpage innerpage-content notab">
         <div class="professional-tab-section">
             <div class="container">
                 <div class="row">
