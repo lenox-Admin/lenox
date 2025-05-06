@@ -143,5 +143,5 @@
 @endsection
 
 @section('page-js')
-    <script src="{{ asset('assets/js/property.js') }}"></script>
+    <script src="{{ asset('assets/js/property.js?version=1.0.0') }}"></script>
 @endsection

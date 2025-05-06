@@ -27,8 +27,8 @@
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
             'reg_adult' => ($ad->reg_adult && $ad->reg_adult != 'No') ? 'Adult Community' : null,
-            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Bathroom' : 'Bathrooms') : null,
-            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half Bathroom' : 'Half Bathrooms') : null,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
         ];
 
     // For Multi Family For Sale
@@ -55,8 +55,8 @@
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'sewer' => $ad->sewer_detail_text,
-            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Bathroom' : 'Bathrooms') : null,
-            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half Bathroom' : 'Half Bathrooms') : null,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
         ];
     } else if (in_array($ad->sale_type, ['Commercial_Rental', 'Commercial_Sale']) ) {
         foreach (range(1,12) as $key) {
@@ -128,8 +128,8 @@
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             'sewer' => $ad->sewer_detail_text,
-            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Bathroom' : 'Bathrooms') : null,
-            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half Bathroom' : 'Half Bathrooms') : null,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
             // 'pool' => $ad->pool_type ? (($ad->pool_type == 'None') ? 'No' : $ad->pool_type) . " Pool" : null,
         ];
     }
