@@ -93,7 +93,11 @@
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Company Name</label>
-                            <p class="mb-0">{{ $userData->company }}</p>
+                            @if (!empty($userData->company))
+                                <p class="mb-0">{{ $userData->company }}</p>
+                            @else
+                                -
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -102,7 +106,11 @@
                         <div class="mb-3">
                             <label class="text-muted small">Slogan</label>
                             <p class="text-muted small mt-2">
-                                {{ $userData->title }}
+                                @if (!empty($userData->title))
+                                    {{ $userData->title }}
+                                @else
+                                    -
+                                @endif
                             </p>
                         </div>
                     </div>
@@ -111,25 +119,49 @@
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Number</label>
-                            <p class="mb-0">{{ $userData->street_num }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_num)
+                                    {{ $userData->street_num }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Name</label>
-                            <p class="mb-0">{{ $userData->street_name }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_name)
+                                    {{ $userData->street_name }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Street Type</label>
-                            <p class="mb-0">{{ $userData->street_type }}</p>
+                            <p class="mb-0">
+                                @if ($userData->street_type)
+                                    {{ $userData->street_type }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Unit Number</label>
-                            <p class="mb-0">{{ $userData->unit_no }}</p>
+                            <p class="mb-0">
+                                @if ($userData->unit_no)
+                                    {{ $userData->unit_no }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -137,19 +169,37 @@
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">City</label>
-                            <p class="mb-0">{{ $userData->city }}</p>
+                            <p class="mb-0">
+                                @if ($userData->city)
+                                    {{ $userData->city }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">State</label>
-                            <p class="mb-0">{{ $userData->state }}</p>
+                            <p class="mb-0">
+                                @if ($userData->state)
+                                    {{ $userData->state }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Zip</label>
-                            <p class="mb-0">{{ $userData->zip }}</p>
+                            <p class="mb-0">
+                                @if ($userData->zip)
+                                    {{ $userData->zip }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -163,13 +213,25 @@
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Mobile</label>
-                            <p class="mb-0">{{ $userData->mobile }}</p>
+                            <p class="mb-0">
+                                @if ($userData->mobile)
+                                    {{ $userData->mobile }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="mb-3">
                             <label class="text-muted small">Office Phone</label>
-                            <p class="mb-0">{{ $userData->office }}</p>
+                            <p class="mb-0">
+                                @if ($userData->office)
+                                    {{ $userData->office }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -177,10 +239,15 @@
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Website</label>
-                            <p class="mb-0">{{ $userData->website }}</p>
+                            <p class="mb-0">
+                                @if ($userData->website)
+                                    {{ $userData->website }}
+                                @else
+                                    -
+                                @endif
+                            </p>
                         </div>
                     </div>
-
                 </div>
 
                 <div class="mt-3">
@@ -411,52 +478,52 @@
                 </div>
 
                 <div class="row g-3">
-
                     <div class="col-md-12">
                         <div class="">
                             <label class="sub-heading">Hours</label>
                         </div>
                     </div>
+                
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Monday</label>
-                            <p class="mb-0">{{ $userData->mh }}</p>
+                            <p class="mb-0">{{ $userData->mh ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label class="text-muted small">Tuseday</label>
-                            <p class="mb-0">{{ $userData->th }}</p>
+                            <label class="text-muted small">Tuesday</label>
+                            <p class="mb-0">{{ $userData->th ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label class="text-muted small">Wendnesday</label>
-                            <p class="mb-0">{{ $userData->wh }}</p>
+                            <label class="text-muted small">Wednesday</label>
+                            <p class="mb-0">{{ $userData->wh ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Thursday</label>
-                            <p class="mb-0">{{ $userData->rh }}</p>
+                            <p class="mb-0">{{ $userData->rh ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Friday</label>
-                            <p class="mb-0">{{ $userData->fh }}</p>
+                            <p class="mb-0">{{ $userData->fh ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Saturday</label>
-                            <p class="mb-0">{{ $userData->sh }}</p>
+                            <p class="mb-0">{{ $userData->sh ?: '-' }}</p>
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="mb-3">
                             <label class="text-muted small">Sunday</label>
-                            <p class="mb-0">{{ $userData->uh }}</p>
+                            <p class="mb-0">{{ $userData->uh ?: '-' }}</p>
                         </div>
                     </div>
                 </div>
