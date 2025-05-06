@@ -117,7 +117,7 @@ async function applyAndSubmitFilter(page = false) {
     const fieldMap = {
         beds: "Beds",
         attached_bath: "Attached Bath",
-        sale_type: "Sale Type",
+        sale_type: "Property Type",
         user_type: "User Type",
         comm_type: "Commercial Type",
         type: "Type",
