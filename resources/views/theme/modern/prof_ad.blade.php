@@ -295,7 +295,7 @@
                                     <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
                                 @endif
                                 @if($hasSpeciality)
-                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
+                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Expertise</a></li>
                                 @endif
                                 @if($myWorkPhoto->isNotEmpty())
                                      <li><a class="tabs-list" data-target=".tab-content4" href="#">Work Photos</a></li>
