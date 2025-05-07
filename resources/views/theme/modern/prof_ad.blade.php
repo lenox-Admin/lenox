@@ -448,7 +448,7 @@
                         <textarea class="form-control" id="message" name="message"></textarea>
                     </div>
 
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com 
+                    <p class="terms">By clicking “Send” below you are agreeing to the {{ \App\Constants::WEB_URL }} 
                         <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a> and 
                         <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>. 
                     </p>
