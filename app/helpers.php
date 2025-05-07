@@ -786,23 +786,28 @@ if (!function_exists('formateOpenHouseTime')) {
 }
 
 if (!function_exists('getIframeOnVideoUrl')) {
-    function getIframeOnVideoUrl($videoUrl) {
+    function getIframeOnVideoUrl($videoUrl, $autoplay = true) {
         $iframe = '';
+        $auto = $autoplay ? '1' : '0';
+
         if (strpos($videoUrl, 'youtube') !== false || strpos($videoUrl, 'youtu.be') !== false) {
             preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&\"'>]+)/", $videoUrl, $matches);
             if (!empty($matches[1])) {
-                $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches[1] . '" allow="autoplay" frameborder="0" allowfullscreen></iframe>';
+                $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches[1] . '?autoplay=' . $auto . '" allow="autoplay" frameborder="0" allowfullscreen></iframe>';
             }
         } elseif (strpos($videoUrl, 'vimeo') !== false) {
             if (preg_match('%vimeo\.com/(?:video/)?(\d+)%', $videoUrl, $regs)) {
                 if (!empty($regs[1])) {
-                    $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://player.vimeo.com/video/' . $regs[1] . '" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+                    $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://player.vimeo.com/video/' . $regs[1] . '?autoplay=' . $auto . '" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
                 }
             }
-        } elseif (strpos($videoUrl, 'instagram.com') !== false || strpos($videoUrl, 'tiktok.com') !== false) {
-            $iframe = '<a href="' . htmlspecialchars($videoUrl) . '" target="_blank" rel="noopener">View on ' . (strpos($videoUrl, 'instagram') !== false ? 'Instagram' : 'TikTok') . '</a>';
+        } elseif (strpos($videoUrl, 'instagram.com') !== false) {
+            $iframe = "<blockquote class='instagram-media' data-instgrm-permalink='$videoUrl' data-instgrm-version='14' style='width: 100%'></blockquote>";
+        } elseif (strpos($videoUrl, 'tiktok.com') !== false) {
+            $iframe = "<blockquote class='tiktok-embed' cite='$videoUrl' style='width: 100%; height: 600px'><section></section></blockquote>";
         }
-    
+
         return $iframe;
-    }    
+    }
+
 }

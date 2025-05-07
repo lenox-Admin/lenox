@@ -39,12 +39,12 @@
     </div>
  
     <!-- TikTok Reel -->
-    <div class="reel-container">
+    <div class='reel-container'>
       <blockquote
-        class="tiktok-embed"
-        cite="https://www.tiktok.com/@user/video/7406817742935821599"
-        data-video-id="7406817742935821599"
-        style="width: 100%; height: 600px"
+        class='tiktok-embed'
+        cite='https://www.tiktok.com/@user/video/7406817742935821599'
+        data-video-id='7406817742935821599'
+        style='width: 100%; height: 600px'
       >
         <section></section>
       </blockquote>

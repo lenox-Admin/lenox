@@ -748,6 +748,16 @@
 <script src="{{ asset('assets/js/vendor/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
 <script src="{{ asset('assets/select2-3.5.3/select2.min.js') }}"></script>
+<!-- Instagram Embed Script -->
+<script async src="https://www.instagram.com/embed.js"></script>
+ 
+<!-- TikTok Embed Script -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script>
+    if (window.instgrm) instgrm.Embeds.process();
+if (window.tiktok) window.tiktok.load();
+
+</script>
 
 <script>
     var toastr_options = {

@@ -9,7 +9,7 @@
                             $titleKey = $videoKey . '_title';
                             $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : 'Untitled Video';
                             $videoUrl = $user->$videoKey;
-                            $iframe = getIframeOnVideoUrl($videoUrl);
+                            $iframe = getIframeOnVideoUrl($videoUrl, false);
                         @endphp
 
                         @if (!empty($iframe))
@@ -28,13 +28,10 @@
         </div>
         <button class="slide-next">&#10095;</button>
     </div>
-    <!-- Lightbox Popup -->
+
+    <!-- Lightbox -->
     <div class="lightbox-custom">
         <span class="lightbox-close">&times;</span>
-
-        <div class="lightbox-content">
-
-        </div>
-
+        <div class="lightbox-content"></div>
     </div>
 </div>
