@@ -1702,6 +1702,22 @@ h3.property-price {
   margin-top: 10px;
 }
 
+.firm-address .btn.btn-small.btn-primary {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 10px 16px 8px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.firm-address .btn.btn-small.btn-primary:hover, 
+.firm-address .btn.btn-small.btn-primary:focus {
+  border: 1px solid #0db3c5;
+  background: #2a4089;
+}
+
 .property-details .agent-section p {
   font-size: 13px;
   line-height: 16px;

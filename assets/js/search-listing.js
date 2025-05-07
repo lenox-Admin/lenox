@@ -427,8 +427,8 @@ function submitSaveSearch() {
                 if (data.redirect_url){
                     location.href= data.redirect_url;
                 }
-                if (data.status !== 1) {
-                    toastr.error("Something went wrong. Please try again.");
+                if (data.status !== 1 && data.login == 1) {
+                    toastr.error(data.msg);
                 }
             }
         },

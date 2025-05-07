@@ -2229,9 +2229,26 @@ class UserController extends Controller
     public function saveSearchAd(Request $request)
     {
          if ( ! Auth::check())
-            return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login')];
+            return ['status'=>0, 'msg'=> trans('app.error_msg'), 'redirect_url' => route('login'), 'login' => 0];
 
         $user = Auth::user();
+
+
+        // Check if a record already exists with the same user_id, name, and query_param
+        $existing = SaveSearch::where('user_id', $user->id)
+                    ->where(function ($query) use ($request) {
+                        $query->where('name', $request->name)
+                                ->orWhere('query_param', $request->queryParam);
+                    })
+                    ->first();
+
+        if ($existing) {
+            return [
+                'status' => 0,
+                'login' => 1,
+                'msg' => 'You already have a saved search with the same name or query.'
+            ];
+        }
 
         $search = new SaveSearch();
         $search->user_id = $user->id;
@@ -2252,6 +2269,7 @@ class UserController extends Controller
         }*/
         return response()->json([
             'status' => 1,
+            'login' => 1,
             'msg' => 'Criteria saved successfully!'
         ]);
     }
