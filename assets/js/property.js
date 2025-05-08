@@ -68,12 +68,12 @@ $(document).on('ready', function() {
             const value = $(this).val()?.trim();
             let isValid = true;
         
-            if (this.tagName === 'SELECT') {
+            if (this.tagName === 'SELECT') {                
                 // For selects: valid if value is not empty or null (0 is acceptable)
-                isValid = value !== "" && value !== null;
+                isValid = value !== "" && value !== null && value != undefined;
             } else {
                 // For other inputs/textareas: invalid if empty or "0"
-                isValid = value !== "" && value !== null && value !== "0";
+                isValid = value !== "" && value !== null && value !== "0" && value != undefined;
             }
         
             $(this).toggleClass('is-invalid', !isValid);
