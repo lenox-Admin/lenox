@@ -554,7 +554,7 @@
                                 <div class="video-thumbnail" data-video-url="${videoUrl}">
                                     <img src="${thumb}" alt="Video Thumbnail">
                                     <div class="play-button">
-                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
                                     </div>
                                 </div>
                             </div>
@@ -567,7 +567,7 @@
                                 <div class="video-thumbnail" data-video-url="${videoUrl}">
                                     ${iframe}
                                     <div class="play-button-overlay" data-video-url="${videoUrl}">
-                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
                                     </div>
                                 </div>
                             </div>

@@ -1407,6 +1407,13 @@ h3.property-price {
   height: 100%;
 }
 
+/* .custom-banner-slider-container .video-thumbnail iframe.instagram-media,
+.lightbox-custom .lightbox-content iframe.instagram-media {
+  width: auto !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+} */
+
 .custom-banner-slider-container .slide img,
 .custom-banner-slider-container .slide video {
   width: 100%;
@@ -1426,6 +1433,7 @@ h3.property-price {
   position: relative;
   cursor: pointer;
   height: 100%;
+  /* background: #000; */
 }
 .professional-tab-section .custom-banner-slider-container .video-thumbnail {
     height: 422px;

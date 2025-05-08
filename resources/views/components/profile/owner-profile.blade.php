@@ -1,4 +1,18 @@
 <style>
+.view-profile-button {
+    position: absolute;
+    right: 88px;
+    top: 270px;
+    background-color: #2A4089;
+    text-decoration: none;
+    color: #fff;
+}
+.view-profile-button:hover, .view-profile-button:focus,
+.edit-button:hover, .edit-button:focus {
+    background-color: #2A4089;
+    text-decoration: none;
+    color: #fff;
+}
 .file-input-container {
     border-radius: 10px;
     border: 1px solid #1c3880;
@@ -58,6 +72,7 @@ input[type='file'] {
 
     <h1 class="text-center">My Profile</h1>
     <button class="btn btn-lg edit-button editProfileBtn">Edit</button>
+    <button class="btn btn-lg view-profile-button view-profileBtn">View My Profile</button>
 
     <div class="profile-container">
         <div class="profile-images">
