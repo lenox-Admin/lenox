@@ -6,6 +6,20 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{{ asset('assets/css/cropme.min.css') }}">
 <style>
+    .view-profile-button {
+        position: absolute;
+        right: 88px;
+        top: 270px;
+        background-color: #2A4089;
+        text-decoration: none;
+        color: #fff;
+    }
+    .view-profile-button:hover, .view-profile-button:focus,
+    .edit-button:hover, .edit-button:focus {
+        background-color: #2A4089;
+        text-decoration: none;
+        color: #fff;
+    }
     .delete-icon{
     position: absolute;
     top: 0;
