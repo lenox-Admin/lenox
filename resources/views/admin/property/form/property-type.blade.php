@@ -128,7 +128,7 @@
 @endsection
 
 @section('page-js')
-<script src="{{ asset('assets/js/property.js?version=1.0.0') }}"></script>
+<script src="{{ asset('assets/js/property.js?version=1.0.1') }}"></script>
 <script>
     $('.property-type-radio input[type="radio"]').on('change', function () {
         // Remove the 'selected' class from all elements

@@ -122,7 +122,7 @@
 
 @section('page-js')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
-<script src="{{ asset('assets/js/property.js?version=1.0.0') }}"></script>
+<script src="{{ asset('assets/js/property.js?version=1.0.1') }}"></script>
 <script>
 
     let map, marker, autocomplete;
