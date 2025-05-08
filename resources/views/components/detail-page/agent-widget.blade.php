@@ -2,7 +2,11 @@
     <div class="user-details {{ (@$fullInfo) ? 'bottom-user-details' : '' }}">
         <div class="img-container">
             <div class="owner-image">
-            <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank"><img src="{{ $ad->user->get_photo() }}"
+            <a @if(@$ad->user->is_landlord())
+                href="{{ route('owner_ad', $ad->user->id) }}"
+                @else 
+                href="{{ route('agent_ad', $ad->user->id) }}" 
+                @endif target="_blank"><img src="{{ $ad->user->get_photo() }}"
                     alt="user image"></a>
             </div>
             <div class="owner-company">
