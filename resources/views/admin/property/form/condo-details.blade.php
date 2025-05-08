@@ -44,8 +44,8 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="num-of-bathrooms" class="form-label">Number of Bathrooms * </label>
-                                                        <select class="form-control" id="num-of-bathrooms" name="attached_bath" required>
+                                                        <label for="num-of-bathrooms" class="form-label">Number of Bathrooms </label>
+                                                        <select class="form-control" id="num-of-bathrooms" name="attached_bath">
                                                             <option value="" disabled selected>Select number of bathrooms</option>
                                                             @foreach (range(1,10) as $item)
                                                                 <option value="{{ $item }}" @if(@$ad->attached_bath == $item) selected @endif>{{ $item }}</option>
@@ -56,8 +56,8 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms * </label>
-                                                        <select class="form-control" id="num-of-half-bathrooms" name="half_bath" required>
+                                                        <label for="num-of-half-bathrooms" class="form-label">Number of half bathrooms</label>
+                                                        <select class="form-control" id="num-of-half-bathrooms" name="half_bath">
                                                             <option value="" disabled selected>Select number of half bathrooms</option>
                                                             @foreach (range(0, 10) as $item)
                                                                 <option value="{{ $item }}" 

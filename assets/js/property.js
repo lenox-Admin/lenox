@@ -70,10 +70,10 @@ $(document).on('ready', function() {
         
             if (this.tagName === 'SELECT') {
                 // For selects: valid if value is not empty or null (0 is acceptable)
-                isValid = value !== null && value !== "";
+                isValid = value !== "" && value !== null && value !== "0";
             } else {
                 // For other inputs/textareas: invalid if empty or "0"
-                isValid = value !== "" && value !== "0";
+                isValid = value !== "" && value !== null && value !== "0";
             }
         
             $(this).toggleClass('is-invalid', !isValid);
