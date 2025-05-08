@@ -754,9 +754,13 @@
 <!-- TikTok Embed Script -->
 <script async src="https://www.tiktok.com/embed.js"></script>
 <script>
-    if (window.instgrm) instgrm.Embeds.process();
-if (window.tiktok) window.tiktok.load();
+    if (window.instgrm && typeof instgrm.Embeds.process === 'function') {
+        instgrm.Embeds.process();
+    }
 
+    if (window.tiktok && typeof window.tiktok.load === 'function') {
+        window.tiktok.load();
+    }
 </script>
 
 <script>

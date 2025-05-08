@@ -371,8 +371,8 @@
                             <div class="agent-section-container">
                                 <div class="agent-section w-100">
                                     <div class="dflex">
-                                        <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
-                                        <p>{{ ucwords($user->company) }}</p>
+                                        <h4>{{ !empty($user->company) ? $user->company : $user->company }}</h4>
+                                        <p>{{ $user->title }}</p>
                                         <p>{{ formatPhoneNumber($user->mobile) }}</p>
                                     </div>
                                 </div>
