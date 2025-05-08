@@ -2,6 +2,7 @@
 
     <h1 class="text-center">My Profile</h1>
     <button class="btn btn-lg edit-button editProfileBtn">Edit</button>
+    <a href="{{ route('prof_ad', $userData->id) }}" target="_blank" class="btn btn-lg view-profile-button view-profileBtn">View My Profile</a>
 
     <div class="profile-container">
         <div class="profile-images">
