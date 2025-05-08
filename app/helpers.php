@@ -788,7 +788,8 @@ if (!function_exists('formateOpenHouseTime')) {
 if (!function_exists('getIframeOnVideoUrl')) {
     function getIframeOnVideoUrl($videoUrl, $autoplay = true) {
         $iframe = '';
-        $auto = $autoplay ? '1' : '0';
+        // $auto = $autoplay ? '1' : '0';
+        $auto = 0;
 
         if (strpos($videoUrl, 'youtube') !== false || strpos($videoUrl, 'youtu.be') !== false) {
             preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&\"'>]+)/", $videoUrl, $matches);

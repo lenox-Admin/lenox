@@ -362,7 +362,7 @@
                         <div class="row">
                             <div class="col-md-7 text-center agent-video-container">
                                 @php
-                                    $iframe = getIframeOnVideoUrl($user->video);
+                                    $iframe = getIframeOnVideoUrl($user->video, false);
                                 @endphp
                                 <div class="video-cover">
                                     <div class="cover-main">
