@@ -399,7 +399,7 @@ input[type='file'] {
                     @if(!empty($userData->video))
                     <div class="col-md-6 mb-3">
                         <div class="ratio ratio-16x9">
-                            {!! getIframeOnVideoUrl($userData->video) !!}
+                            {!! getIframeOnVideoUrl($userData->video, false) !!}
                         </div>
                     </div>
                     @endif
@@ -419,7 +419,7 @@ input[type='file'] {
                             @if(!empty($userData->$field))
                             <div class="col-md-6 mb-3">
                                 <div class="ratio ratio-16x9">
-                                    {!! getIframeOnVideoUrl($userData->$field) !!}
+                                    {!! getIframeOnVideoUrl($userData->$field, false) !!}
                                 </div>
                             </div>
                             @endif
