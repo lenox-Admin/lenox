@@ -53,13 +53,13 @@
             position: absolute;
             width: 240px;
             bottom: 0;
-            right: 0;
+            left: 0;
             padding: 10px 14px;
             color: #FFF;
         }
 
         .slide .property-price .prop-address {
-            text-align: right;
+            text-align: left;
             font-size: 20px;
             font-style: normal;
             font-weight: 400;
@@ -70,7 +70,7 @@
 
         .slide .property-price p {
 
-            text-align: right;
+            text-align: left;
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
@@ -80,7 +80,7 @@
         .slide .property-price .price {
 
 
-            text-align: right;
+            text-align: left;
             font-size: 36px;
             font-style: normal;
             font-weight: 600;
