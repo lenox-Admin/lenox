@@ -534,7 +534,7 @@ class PropertyController extends Controller
         $ad->end_date = Carbon::parse($ad->end_date)->addDays(50);
 
         // Invalidate the token
-        // $ad->extend_token = null;
+        $ad->extend_token = null;
         $ad->save();
 
         if (Auth::check()) {
@@ -557,7 +557,7 @@ class PropertyController extends Controller
         }
         $ad->end_date = Carbon::now();
         $ad->status = 3;
-        // $ad->extend_token = null;
+        $ad->extend_token = null;
         $ad->save();
 
         if (Auth::check()) {
