@@ -287,6 +287,10 @@ async function applyAndSubmitFilter(page = false) {
     } catch (error) {
         console.error("AJAX request failed:", error);
     }
+    updatePriceDropdownLabels();
+    updateBedsBathsDropdownLabels();
+    updateMoreFiltersCount();
+    updatePropertyTypeCount();
 }
 
 $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e) {
@@ -296,7 +300,6 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
     prepareSearchQueryParams(formClass);
     await cloneInputToSubmitFilterForm($(this));
     applyAndSubmitFilter();
-
 });
 
  function prepareSearchQueryParams(formClass) {
@@ -496,6 +499,159 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
         }
     });
 }
+
+function formatCurrency(value) {
+    if (!value) return '';
+
+    // Remove commas and parse the number
+    let num = parseFloat(value.toString().replace(/,/g, ''));
+    if (isNaN(num)) return '';
+
+    if (num >= 1_000_000) {
+        return '$' + (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 2) + 'M';
+    } else if (num >= 1_000) {
+        return '$' + (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 2) + 'K';
+    } else {
+        return '$' + num.toString();
+    }
+}
+
+function updatePriceDropdownLabels() {
+    // --- PRICE ---
+    let minPrice = $('#min_price').val();
+    let maxPrice = $('#max_price').val();
+    let priceText = 'Price';
+    if (minPrice && maxPrice) {
+        priceText = `${formatCurrency(minPrice)} - ${formatCurrency(maxPrice)}`;
+    } else if (minPrice) {
+        priceText = `${formatCurrency(minPrice)}`;
+    } else if (maxPrice) {
+        priceText = `$0 - ${formatCurrency(maxPrice)}`;
+    }
+    $('.price-filter-label').text(priceText);
+}
+
+function updateBedsBathsDropdownLabels() {
+    let selectedBeds = $('input[name="beds"]:checked').next('label').text();
+    let selectedBaths = $('input[name="attached_bath"]:checked').next('label').text();
+    let labelText = 'Beds/Baths';
+
+    // Check for "Any" selection in Beds
+    if (selectedBeds === 'Any') {
+        selectedBeds = null; // Do not include "Any" in the label
+    }
+
+    // Check for "Any" selection in Baths
+    if (selectedBaths === 'Any') {
+        selectedBaths = null; // Do not include "Any" in the label
+    }
+    // If both are selected, display them in the label
+    if (selectedBeds && selectedBaths) {
+        labelText = `Beds: ${selectedBeds} / Baths: ${selectedBaths}`;
+    } else if (selectedBeds) {
+        labelText = "Beds:" + selectedBeds;
+    } else if (selectedBaths) {
+        labelText = "Baths:" +selectedBaths;
+    }
+
+    // Update the dropdown label
+    $('.bads-baths-filter-label').text(labelText);
+}
+
+function updateMoreFiltersCount() {
+    let appliedFiltersCount = 0;
+
+    // Handle 'Listing type' section separately
+    const allUserChecked = $('#allUser').prop('checked');
+    const byAgentChecked = $('#byAgent').prop('checked');
+    const byOwnerChecked = $('#byOwner').prop('checked');
+
+    // If 'All' is not checked, count "By Agent" or "By Owner" as applied filters
+    if (!allUserChecked) {
+        if (byAgentChecked) appliedFiltersCount++;
+        if (byOwnerChecked) appliedFiltersCount++;
+    }
+
+    // Count selected checkboxes in the 'More filters' section, considering visibility of residentialMoreFilters divs
+    $('#moreFiltersContainer input[type="checkbox"]:checked').each(function() {
+        // Check if the parent .residentialMoreFilters is visible
+        if ($(this).closest('.residentialMoreFilters').is(':visible')) {
+            // Exclude 'All', 'By Agent', and 'By Owner' checkboxes
+            if (!$(this).is('#allUser, #byAgent, #byOwner')) {
+                appliedFiltersCount++;
+            }
+        }
+    });
+
+    // Count non-empty input fields (like keyword, square footage, etc.)
+    appliedFiltersCount += $('#moreFiltersContainer input[type="text"], #moreFiltersContainer input[type="number"]').filter(function() {
+        return $(this).val() !== ''; // Non-empty input
+    }).length;
+
+    // Update the "More" dropdown label with the count
+    let labelText = appliedFiltersCount > 0 ? `More (${appliedFiltersCount})` : 'More';
+    $('.more-filter-label').text(labelText);
+}
+
+function updatePropertyTypeCount() {
+    $('.propertyType-filter-container').each(function() {
+        let selectedValues = [];
+
+        // Loop through each checked checkbox, excluding the "All" checkbox        
+        $(this).find('input[type="checkbox"]:checked').each(function() {
+            console.log($(this), "SelectedValues");
+            if ($(this).attr('name') !== 'allBtn') { // Ignore 'All'
+                let label = $(this).siblings('label').find('span').first().text().trim();
+                selectedValues.push(label);
+            }
+        });
+
+        // Update the label
+        if (selectedValues.length > 0) {
+            let lastSelected = selectedValues[selectedValues.length - 1]; // get LAST selected
+            let extraCount = selectedValues.length - 1;
+
+            let labelText = lastSelected;
+            if (extraCount > 0) {
+                labelText += ` +${extraCount}`;
+            }
+            $(this).find('.custom-dropdown-toggle').html(`${labelText}<span class="custom-caret"></span>`);
+        } else {
+            // Nothing selected (or only "All")
+            $(this).find('.custom-dropdown-toggle').html('Property type<span class="custom-caret"></span>');
+        }
+    });
+}
+
+// function updateDropdownLabels() {
+//     // --- PRICE ---
+//     let minPrice = $('#min_price').val();
+//     let maxPrice = $('#max_price').val();
+//     let priceText = 'Price';
+//     if (minPrice && maxPrice) {
+//         priceText = `${formatCurrency(minPrice)} - ${formatCurrency(maxPrice)}`;
+//     } else if (minPrice) {
+//         priceText = `${formatCurrency(minPrice)}`;
+//     } else if (maxPrice) {
+//         priceText = `$0 - ${formatCurrency(maxPrice)}`;
+//     }
+//     $('.price-filter-label').text(priceText);
+
+//     // --- BEDS / BATHS ---
+//     let bedLabel = $('input[name="beds"]:checked').next('label').text() || 'Any';
+//     let bathLabel = $('input[name="attached_bath"]:checked').next('label').text() || 'Any';
+
+//     let bedBathText = 'Any';
+//     if (bedLabel !== 'Any' && bathLabel !== 'Any') {
+//         bedBathText = `${bedLabel} Beds, ${bathLabel} Baths`;
+//     } else if (bedLabel !== 'Any') {
+//         bedBathText = `${bedLabel} Beds`;
+//     } else if (bathLabel !== 'Any') {
+//         bedBathText = `${bathLabel} Baths`;
+//     }
+
+//     $('.selected-bedbath-label').text(bedBathText);
+// }
 
 // Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {

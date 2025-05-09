@@ -43,8 +43,8 @@
             </div>
 
             <div class="custom-dropdown price-filter-container">
-                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Price<span
-                        class="custom-caret"></span></div>
+                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
+                    <span class="price-filter-label">Price</span><span class="custom-caret"></span></div>
                 <div class="custom-dropdown-menu Price-dropdown">
                     <form action="" class="priceFilter">
                         <h3 class="dropdown-title">Price range</h3>
@@ -56,14 +56,14 @@
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="min_price" id="min_price">
+                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='number' name="max_price" id="max_price">
+                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price">
                                 </div>
                             </div>
                         </div>
@@ -76,8 +76,7 @@
             </div>
 
             <div class="custom-dropdown beds-filter-container">
-                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Beds/Baths<span
-                        class="custom-caret"></span></div>
+                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)"><span class="bads-baths-filter-label">Beds/Baths</span><span class="custom-caret"></span></div>
                 <form action="" class="bedsNBathFilter">
                     <div class="custom-dropdown-menu bed-bath">
                         <h3 class="dropdown-title">Bedrooms & Bathrooms</h3>
@@ -234,8 +233,8 @@
                         (( in_array($category, ['for_sale', 'residential_sale']) ) ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
                 @endphp
                 <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
-                    <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Property type<span
-                            class="custom-caret"></span></div>
+                    <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
+                        Property type<span class="custom-caret"></span></div>
                     <form action="" class="propertyTypeFilter">
                         <div class="custom-dropdown-menu property-type">
                             <h3 class="dropdown-title">Property type</h3>
@@ -247,8 +246,7 @@
                                     <span>All</span>
                                 </label>
                                 @foreach ($types as $type)
-                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}"
-                                        name="{{ $name }}[]" value="{{ $type['value'] }}"
+                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}" name="{{ $name }}[]" value="{{ $type['value'] }}"
                                         @if (request()->has('sale_type') && in_array($type['value'], (array) request()->sale_type)) checked @endif >
                                     <label for="{{ $type['id'] }}" class="checkbox-label">
                                         <div class="checkbox-custom"></div>
@@ -272,7 +270,8 @@
 
             <div class="custom-dropdown" id="moreFiltersContainer">
                 <form action="" class="moreFilters">
-                    <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">More<span
+                    <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
+                        <span class="more-filter-label">More</span><span
                             class="custom-caret"></span></div>
                     <div class="custom-dropdown-menu more-filter">
                         <h3 class="dropdown-title">More filters</h3>
