@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Ad;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use App\Mail\AdExpiryReminder;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
 
 class CheckAdExpiry extends Command
 {
@@ -23,12 +24,16 @@ class CheckAdExpiry extends Command
             ->update(['status' => 3]);
 
         // Ads expiring in 5 days
-        $reminderDate = $today->copy()->addDays(5);
-        $adsExpiringSoon = Ad::whereDate('end_date', $reminderDate)
-            ->where('status', 1)
-            ->get();
-
+        $reminderFiveDays = $today->copy()->addDays(5);
+        $reminderOneDay = $today->copy()->addDays(1);
+        $adsExpiringSoon = Ad::selectRaw('id, extend_token, end_date, status, user_id, slug, sale_type')->where('status', 1)
+            ->where(function ($query) use ($reminderFiveDays, $reminderOneDay) {
+                $query->whereDate('end_date', $reminderFiveDays)
+                    ->orWhereDate('end_date', $reminderOneDay);
+            })->get();
         foreach ($adsExpiringSoon as $ad) {
+            $ad->extend_token = Str::random(40); // Or 60 if you want longer
+            $ad->save();
             if ($ad->user && $ad->user->email) {
                 Mail::to($ad->user->email)
                 ->from(get_option('email_address'), get_option('site_name'))

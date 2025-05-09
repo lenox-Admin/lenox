@@ -685,3 +685,5 @@ Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentpro
 
 Route::get('/reels', 'TestController@reels');
 
+Route::get('property/{ad}/extend-expiry/{token}', 'PropertyController@extendExpiryFromEmail')->name('extendExpiryFromEmail');
+Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyFromEmail')->name('disablePropertyFromEmail');

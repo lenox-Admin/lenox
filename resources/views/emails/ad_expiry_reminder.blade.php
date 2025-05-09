@@ -23,8 +23,8 @@
         <tr>
             <td>
                 <img src="{{ asset('assets/img/alert-triangle.png') }}" alt="Logo" style="height: 50px; width: auto; text-align: center; margin-top: 30px;">
-                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">Is your property still for rent?</h3>
-                <p style="font-size: 20px; line-height:30px; font-weight: 400; text-align: center; color: #000000; width:80%; margin: 0 auto;">If you have already rented your property please disable it.  if it is still available you can extend the listing with one click!</p>
+                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">Is your property still for {{ in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'rent' : 'sell' }}?</h3>
+                <p style="font-size: 20px; line-height:30px; font-weight: 400; text-align: center; color: #000000; width:80%; margin: 0 auto;">If you have already {{ in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'rented' : 'sold' }} your property please disable it. if it is still available you can extend the listing with one click!</p>
             </td>
         </tr>
         <tr>
@@ -87,11 +87,11 @@
                                             <tr>
                                                 <td style="width: 48%;margin-right: 2%;">
                                                     <a style="background: #021A47; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-right: 7px;" href="#">Yes, I would like to extend</a>
+                                                text-decoration: none; margin-right: 7px;" href="{{ route('extendExpiryFromEmail', ['ad' => $ad->id, 'token' => $ad->extend_token]) }}">Yes, I would like to extend</a>
                                                 </td>
                                                 <td style="width: 48%;margin-left: 2%;">
                                                     <a style="background: #fff; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #2A4089;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-left: 7px;" href="#">Disable listing</a>
+                                                text-decoration: none; margin-left: 7px;" href="{{ route('disablePropertyFromEmail', ['ad' => $ad->id, 'token' => $ad->extend_token]) }}">Disable listing</a>
                                                 </td>
                                             </tr>
                                         </table>
