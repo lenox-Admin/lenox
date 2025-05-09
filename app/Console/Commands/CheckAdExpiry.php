@@ -36,9 +36,8 @@ class CheckAdExpiry extends Command
             $ad->save();
             if ($ad->user && $ad->user->email) {
                 Mail::to($ad->user->email)
-                ->from(get_option('email_address'), get_option('site_name'))
-                ->send(new AdExpiryReminder($ad));
-            }
+                    ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
+            }            
         }
 
         $this->info('Checked ads for expiry and sent reminders.');
