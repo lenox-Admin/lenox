@@ -246,7 +246,7 @@
                                     <span>All</span>
                                 </label>
                                 @foreach ($types as $type)
-                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}" name="{{ $name }}[]" value="{{ $type['value'] }}"
+                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}" name="{{ $name }}[]" data-label="{{ $type['label'] }}" value="{{ $type['value'] }}"
                                         @if (request()->has('sale_type') && in_array($type['value'], (array) request()->sale_type)) checked @endif >
                                     <label for="{{ $type['id'] }}" class="checkbox-label">
                                         <div class="checkbox-custom"></div>

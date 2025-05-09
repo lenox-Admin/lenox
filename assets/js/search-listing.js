@@ -599,16 +599,15 @@ function updatePropertyTypeCount() {
 
         // Loop through each checked checkbox, excluding the "All" checkbox        
         $(this).find('input[type="checkbox"]:checked').each(function() {
-            console.log($(this), "SelectedValues");
             if ($(this).attr('name') !== 'allBtn') { // Ignore 'All'
-                let label = $(this).siblings('label').find('span').first().text().trim();
+                let label = $(this).attr('data-label').trim();
                 selectedValues.push(label);
             }
         });
 
         // Update the label
         if (selectedValues.length > 0) {
-            let lastSelected = selectedValues[selectedValues.length - 1]; // get LAST selected
+            let lastSelected = selectedValues[0]; // get LAST selected
             let extraCount = selectedValues.length - 1;
 
             let labelText = lastSelected;
@@ -622,36 +621,6 @@ function updatePropertyTypeCount() {
         }
     });
 }
-
-// function updateDropdownLabels() {
-//     // --- PRICE ---
-//     let minPrice = $('#min_price').val();
-//     let maxPrice = $('#max_price').val();
-//     let priceText = 'Price';
-//     if (minPrice && maxPrice) {
-//         priceText = `${formatCurrency(minPrice)} - ${formatCurrency(maxPrice)}`;
-//     } else if (minPrice) {
-//         priceText = `${formatCurrency(minPrice)}`;
-//     } else if (maxPrice) {
-//         priceText = `$0 - ${formatCurrency(maxPrice)}`;
-//     }
-//     $('.price-filter-label').text(priceText);
-
-//     // --- BEDS / BATHS ---
-//     let bedLabel = $('input[name="beds"]:checked').next('label').text() || 'Any';
-//     let bathLabel = $('input[name="attached_bath"]:checked').next('label').text() || 'Any';
-
-//     let bedBathText = 'Any';
-//     if (bedLabel !== 'Any' && bathLabel !== 'Any') {
-//         bedBathText = `${bedLabel} Beds, ${bathLabel} Baths`;
-//     } else if (bedLabel !== 'Any') {
-//         bedBathText = `${bedLabel} Beds`;
-//     } else if (bathLabel !== 'Any') {
-//         bedBathText = `${bathLabel} Baths`;
-//     }
-
-//     $('.selected-bedbath-label').text(bedBathText);
-// }
 
 // Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
