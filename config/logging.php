@@ -89,6 +89,11 @@ return [
             'driver' => 'errorlog',
             'level' => 'debug',
         ],
+        'expiry-emails' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/expiry-emails.log'),
+            'level' => 'info',
+        ],
     ],
 
 ];

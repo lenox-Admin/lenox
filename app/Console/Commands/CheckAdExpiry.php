@@ -17,6 +17,7 @@ class CheckAdExpiry extends Command
     public function handle()
     {
         $today = Carbon::today();
+        \Log::channel('expiry-emails')->info("------ Expiry Email Started ------ $today");
 
         // Expire ads
         Ad::where('end_date', '<', $today)
@@ -35,11 +36,14 @@ class CheckAdExpiry extends Command
             $ad->extend_token = Str::random(40); // Or 60 if you want longer
             $ad->save();
             if ($ad->user && $ad->user->email) {
+                \Log::channel('expiry-emails')->info("Email sent to: " . $ad->user->email . " For Property : $ad->id");
+
                 Mail::to($ad->user->email)
                     ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
             }            
         }
 
         $this->info('Checked ads for expiry and sent reminders.');
+        \Log::channel('expiry-emails')->info("------ Expiry Email Ended ------ $today");
     }
 }
