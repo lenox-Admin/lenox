@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Builder;
 use App\SaveSearch;
 use App\User;
-
+use Illuminate\Support\Facades\View;
 class SearchService
 {
     public static function getSearchResults($request) {
@@ -24,9 +24,9 @@ class SearchService
                 'price_unit',
                 'space_available', // For commercial_rental
                 'building_size',   // For commercial_sale
-                \DB::raw("CASE 
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
-                    ELSE lot_size 
+                \DB::raw("CASE
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+                    ELSE lot_size
                 END AS lot_size_in_sqft") // Alias created
             ])
             ->with(['city:id,city_name', 'state:id,state_name', 'user', 'media_img'])
@@ -35,16 +35,16 @@ class SearchService
 
             // Use `WHERE` instead of `HAVING`
             ->when($request->has('min_lot_size') && !empty($request->min_lot_size), function ($query) use ($request) {
-                return $query->whereRaw("(CASE 
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
-                    ELSE lot_size 
+                return $query->whereRaw("(CASE
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+                    ELSE lot_size
                 END) >= ?", [$request->min_lot_size]);
             })
 
             ->when($request->has('max_lot_size') && !empty($request->max_lot_size), function ($query) use ($request) {
-                return $query->whereRaw("(CASE 
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
-                    ELSE lot_size 
+                return $query->whereRaw("(CASE
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+                    ELSE lot_size
                 END) <= ?", [$request->max_lot_size]);
             });
 
@@ -140,7 +140,7 @@ class SearchService
                 }
             }
         }
-        
+
         if(!empty($request->openhouse)) {
             $currentDate = date('Y-m-d');
             $ads->where('openhouse_date', '>=', $currentDate);
@@ -202,14 +202,14 @@ class SearchService
         if ($request->has('keyword') && isNotEmpty($request->keyword)) {
             $keywords = explode(',', $request->keyword);
             $keywords = array_map('trim', $keywords); // Remove extra spaces
-        
+
             $ads->where(function ($query) use ($keywords) {
                 foreach ($keywords as $word) {
                     $query->orWhere('description', 'LIKE', "%{$word}%");
                 }
             });
         }
-        
+
         // Optimized category-based ordering
         $categoryOrder = [
             'residential_rental',
@@ -238,9 +238,9 @@ class SearchService
         $sortBy = $request->get('sortBy', 'desc');
         // Handle lot_size separately due to the alias
         if ($sortBy === 'lot_size') {
-            $ads = $ads->orderByRaw("(CASE 
-                WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
-                ELSE lot_size 
+            $ads = $ads->orderByRaw("(CASE
+                WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+                ELSE lot_size
             END) DESC");
         } else {
             $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
@@ -255,55 +255,64 @@ class SearchService
         if (!$property) {
             return ['error' => 'Property not found'];
         }
-        
+
         // Get all saved searches
         $savedSearches = self::getAllSavedSearches();
         $notifiedUsers = [];
-        echo '<pre>property----';print_r($property);
+        //echo '<pre>property----';print_r($property);
         foreach ($savedSearches as $search) {
             // Parse the search criteria from query string format
             $criteria = self::parseSearchCriteria($search['query_param']);
+
             // Check if property matches the criteria
             if (self::propertyMatchesCriteria($property, $criteria)) {
                 // Send notification email
                 $user = self::getUserDetails($search['user_id']);
                 if ($user) {
-                    echo '<pre>search----';print_r($search);
-                    // $this->sendNotificationEmail($user, $property, $search);
-                    $notifiedUsers[] = [
-                        'user_id' => $user['id'],
-                        'email' => $user['email'],
-                        'search_id' => $search['id']
-                    ];
+                    //echo '<pre>search----';print_r($search);
+                    // Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
+                    //     $m->from(get_option('email_address'), get_option('site_name'));
+                    //     $m->to($user['email'])->subject('Save Search Alert');
+                    // });
+                    //$this->sendNotificationEmail($user, $property, $search);
+                    return View::make('emails.savesearch_rightaway', compact('property', 'user', 'search'))->render();
+
+                    // $notifiedUsers[] = [
+                    //     'user_id' => $user['id'],
+                    //     'email' => $user['email'],
+                    //     'search_id' => $search['id']
+                    // ];
                 }
             }
         }
-        
-        return $notifiedUsers;
+
+        //echo '<pre>notified user----';print_r($notifiedUsers);
+
+        //return $notifiedUsers;
     }
-    
+
     /**
      * Get property details from the database
-     * 
+     *
      * @param int $propertyId Property ID
      * @return array|null Property details or null if not found
      */
     public static function getPropertyDetails($propertyId) {
         return Ad::find($propertyId);
     }
-    
+
     /**
      * Get all saved searches from the database
-     * 
+     *
      * @return array List of saved searches
      */
     public static function getAllSavedSearches() {
         return SaveSearch::all()->toArray();
     }
-    
+
     /**
      * Get user details from the database
-     * 
+     *
      * @param int $userId User ID
      * @return array|null User details or null if not found
      */
@@ -311,39 +320,39 @@ class SearchService
         $user = User::find($userId);
         return $user ? $user->toArray() : null;
     }
-    
+
     /**
      * Parse search criteria from query string format
-     * 
+     *
      * @param string $queryParam Query string containing search criteria
      * @return array Parsed search criteria
      */
     public static function parseSearchCriteria($queryParam) {
         $criteria = [];
-        echo '<pre>QUERY PARAM----';print_r($queryParam);
-        echo '<pre>CRITERIA----';print_r($criteria);
+        //echo '<pre>QUERY PARAM----';print_r($queryParam);
+        //echo '<pre>CRITERIA----';print_r($criteria);
         parse_str($queryParam, $criteria);
-        
+
         // Clean up and normalize criteria
         return self::normalizeCriteria($criteria);
     }
-    
+
     /**
      * Normalize criteria for consistent comparison
-     * 
+     *
      * @param array $criteria Raw criteria from query string
      * @return array Normalized criteria
      */
     public static function normalizeCriteria($criteria) {
         $normalized = [];
-        echo '<pre>CRITERIA----';print_r($criteria);
+        //echo '<pre>CRITERIA----';print_r($criteria);
         // Handle various criteria types and convert them to a comparable format
         foreach ($criteria as $key => $value) {
             // Skip undefined values
             if ($value === 'undefined' || $value === 'null') {
                 continue;
             }
-            
+
             // Handle property types array
             if ($key === 'property_types' && is_array($value)) {
                 $normalized[$key] = array_map('strtolower', $value);
@@ -373,33 +382,33 @@ class SearchService
                 $normalized[$key] = $value;
             }
         }
-        
+
         return $normalized;
     }
-    
+
     /**
      * Check if a property matches the search criteria
-     * 
+     *
      * @param array $property Property details
      * @param array $criteria Search criteria
      * @return bool True if property matches criteria
      */
-    public static function propertyMatchesCriteria($property, $criteria) {
+    public static function propertyMatchesCriteriaOld($property, $criteria) {
         // Check category (for_sale, for_rent)
         if (isset($criteria['category'])) {
-            if ($criteria['category'] === 'for_sale' && $property['type'] !== 'for_sale') {
+            if ($criteria['category'] === 'for_sale' && !in_array($property['category'], ['residential_sale', 'commercial_sale', 'land_sale'])) {
                 return false;
             }
             if ($criteria['category'] === 'for_rent' && $property['type'] !== 'for_rent') {
                 return false;
             }
         }
-        
+
         // Check property types
         if (isset($criteria['property_types']) && !empty($criteria['property_types'])) {
             $propertyType = strtolower($property['type']);
             $matchesType = false;
-            
+
             foreach ($criteria['property_types'] as $type) {
                 // Check if any of the selected property types match
                 if (strpos($propertyType, strtolower($type)) !== false) {
@@ -407,40 +416,170 @@ class SearchService
                     break;
                 }
             }
-            
+
             if (!$matchesType) {
                 return false;
             }
         }
-        
+
         // Check beds
         if (isset($criteria['beds']) && is_numeric($criteria['beds'])) {
             if ((int)$property['beds'] < (int)$criteria['beds']) {
                 return false;
             }
         }
-        
+
         // Check baths
         if (isset($criteria['attached_bath']) && is_numeric($criteria['attached_bath'])) {
             if ((int)$property['attached_bath'] < (int)$criteria['attached_bath']) {
                 return false;
             }
         }
-        
+
         // Check price range
-        if (isset($criteria['price_min']) && (int)$property['price'] < (int)$criteria['price_min']) {
+        if (isset($criteria['min_price']) && (int)$property['price'] < (int)$criteria['min_price']) {
             return false;
         }
-        
-        if (isset($criteria['price_max']) && (int)$criteria['price_max'] > 0 && 
-            (int)$property['price'] > (int)$criteria['price_max']) {
+
+        if (isset($criteria['max_price']) && (int)$criteria['max_price'] > 0 &&
+            (int)$property['price'] > (int)$criteria['max_price']) {
             return false;
         }
-        
+
         // Add more criteria checks as needed
         // For example: square_foot_min, square_foot_max, etc.
-        
+
         // If we've passed all checks, the property matches
         return true;
     }
+
+    public static function propertyMatchesCriteria($property, $criteria)
+    {
+
+        $property = $property->toArray();
+
+        // Check category
+        if (isset($criteria['category'])) {
+            if ($criteria['category'] === 'for_sale' &&
+                !in_array($property['category'], ['residential_sale', 'commercial_sale', 'land_sale'])) {
+                return false;
+            }
+            if ($criteria['category'] === 'for_rent' &&
+                $property['category'] !== 'residential_rental' && $property['category'] !== 'commercial_rental') {
+                return false;
+            }
+        }
+
+        // Property types
+        if (!empty($criteria['property_types'] ?? [])) {
+            $propertyType = strtolower($property['type'] ?? '');
+            $matchesType = false;
+            foreach ($criteria['property_types'] as $type) {
+                if (stripos($propertyType, strtolower($type)) !== false) {
+                    $matchesType = true;
+                    break;
+                }
+            }
+            exit("E");
+            if (!$matchesType) return false;
+        }
+
+        // Beds
+        if (isset($criteria['beds']) && is_numeric($criteria['beds'])) {
+            if ((int)($property['beds'] ?? 0) < (int)$criteria['beds']) return false;
+        }
+
+        // Attached bath (includes half bath logic if needed)
+        if (isset($criteria['attached_bath']) && is_numeric($criteria['attached_bath'])) {
+            $baths = (float)($property['attached_bath'] ?? 0) + (float)($property['half_bath'] ?? 0) * 0.5;
+            if ($baths < (float)$criteria['attached_bath']) return false;
+        }
+
+        $propertyPrice = (float)($property['price'] ?? 0);
+        $minPrice = isset($criteria['min_price']) ? (float)str_replace(',', '', $criteria['min_price']) : null;
+        $maxPrice = isset($criteria['max_price']) ? (float)str_replace(',', '', $criteria['max_price']) : null;
+
+
+        if (!is_null($minPrice) && $propertyPrice < $minPrice) return false;
+        if (!is_null($maxPrice) && $maxPrice > 0 && $propertyPrice > $maxPrice) return false;
+
+        // Lot size (handle unit conversion if needed)
+        if (isset($criteria['min_lot_size'])) {
+            $lotSize = $property['lot_size'] ?? 0;
+            if (($property['lot_size_unit'] ?? '') === 'acre') {
+                $lotSize *= 43560;
+            }
+            if ($lotSize < (float)$criteria['min_lot_size']) return false;
+        }
+        if (isset($criteria['max_lot_size'])) {
+            $lotSize = $property['lot_size'] ?? 0;
+            if (($property['lot_size_unit'] ?? '') === 'acre') {
+                $lotSize *= 43560;
+            }
+            if ($lotSize > (float)$criteria['max_lot_size']) return false;
+        }
+
+        // Building size
+        if (isset($criteria['min_building_size']) &&
+            (float)($property['building_size'] ?? 0) < (float)$criteria['min_building_size']) {
+            return false;
+        }
+        if (isset($criteria['max_building_size']) &&
+            (float)($property['building_size'] ?? 0) > (float)$criteria['max_building_size']) {
+            return false;
+        }
+
+        // Year built
+        if (isset($criteria['min_year_built']) &&
+            (int)($property['year_built'] ?? 0) < (int)$criteria['min_year_built']) {
+            return false;
+        }
+        if (isset($criteria['max_year_built']) &&
+            (int)($property['year_built'] ?? 0) > (int)$criteria['max_year_built']) {
+            return false;
+        }
+
+        // Pets
+        if (!empty($criteria['pets'])) {
+            foreach ($criteria['pets'] as $pet) {
+                switch ($pet) {
+                    case 'dogs':
+                        if (($property['dogs'] ?? '') !== 'Dogs Allowed') return false;
+                        break;
+                    case 'cats':
+                        if (($property['cats'] ?? '') !== 'Cats Allowed') return false;
+                        break;
+                    case 'both':
+                        if (
+                            ($property['dogs'] ?? '') !== 'Dogs Allowed' &&
+                            ($property['cats'] ?? '') !== 'Cats Allowed'
+                        ) return false;
+                        break;
+                    case 'no':
+                        if (
+                            ($property['dogs'] ?? '') !== 'Dogs NOT Allowed' ||
+                            ($property['cats'] ?? '') !== 'Cats NOT Allowed'
+                        ) return false;
+                        break;
+                }
+            }
+        }
+
+        // Keyword search in description
+        if (!empty($criteria['keyword'])) {
+            $found = false;
+            $keywords = array_map('trim', explode(',', $criteria['keyword']));
+            foreach ($keywords as $word) {
+                if (stripos($property['description'] ?? '', $word) !== false) {
+                    $found = true;
+                    break;
+                }
+            }
+            if (!$found) return false;
+        }
+
+        // Passed all checks
+        return true;
+    }
+
 }
