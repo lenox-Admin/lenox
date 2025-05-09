@@ -94,7 +94,7 @@
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
-                                                        <img src="{{ $ad->user->get_photo() }}"
+                                                        <img src="{{ @$ad->user->get_photo() }}"
                                                             alt="user image">
                                                     </div>
                                                     <div class="owner-company">

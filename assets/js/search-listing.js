@@ -583,10 +583,15 @@ function updateMoreFiltersCount() {
         }
     });
 
-    // Count non-empty input fields (like keyword, square footage, etc.)
-    appliedFiltersCount += $('#moreFiltersContainer input[type="text"], #moreFiltersContainer input[type="number"]').filter(function() {
-        return $(this).val() !== ''; // Non-empty input
-    }).length;
+    appliedFiltersCount += $('#moreFiltersContainer input[type="text"], #moreFiltersContainer input[type="number"], #moreFiltersContainer select').filter(function() {
+        if ($(this).is('select')) {
+            let val = $(this).val();
+            if (val === null) return false; // null means nothing selected
+            return val !== '' && val !== '0' && val.toLowerCase() !== 'any';
+        } else {
+            return $(this).val() !== '';
+        }
+    }).length;    
 
     // Update the "More" dropdown label with the count
     let labelText = appliedFiltersCount > 0 ? `More (${appliedFiltersCount})` : 'More';
