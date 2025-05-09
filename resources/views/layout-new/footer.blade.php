@@ -1041,6 +1041,18 @@
         }
     });
 
+    $(document).on('input', "input[data-type='price-number']", function () {
+        const raw = $(this).val().replace(/,/g, '').trim();
+        if (raw === '') {
+            $(this).val(''); // Keep it empty if input is empty
+            return;
+        }
+        if (!isNaN(raw)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(raw));
+        }
+    });
+
+
     $("input[data-type='number']").each(function() {
         const rawValue = $(this).val().trim().replace(/,/g, ''); // Trim and remove commas
         if (rawValue.length && !isNaN(rawValue) && rawValue !== '0') {
