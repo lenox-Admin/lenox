@@ -43,6 +43,38 @@ if (!function_exists('media_url')) {
 
 }
 
+if (!function_exists('media_url_without_public')) {
+    /**
+     * @param string $img (object)
+     * @param bool $full_size
+     * @return \Illuminate\Contracts\Routing\UrlGenerator|string
+     */
+    function media_url_without_public($img = '', $full_size = false) {
+        $url_path = asset('uploads/placeholder.png'); // Default placeholder image
+
+        if ($img && $img->type == 'image') {
+            if ($img->storage == 'public') {
+                $file_path = $full_size ? 'uploads/images/' . $img->media_name : 'uploads/images/thumbs/' . $img->media_name;
+
+                // Check if file exists in local storage
+                if (file_exists(public_path($file_path))) {
+                    $url_path = asset($file_path);
+                }
+            } elseif ($img->storage == 's3') {
+                $file_path = $full_size ? 'uploads/images/' . $img->media_name : 'uploads/images/thumbs/' . $img->media_name;
+
+                // Check if file exists in S3 storage
+                if (\Illuminate\Support\Facades\Storage::disk('s3')->exists($file_path)) {
+                    $url_path = \Illuminate\Support\Facades\Storage::disk('s3')->url($file_path);
+                }
+            }
+        }
+
+        return $url_path;
+    }
+
+}
+
 if (!function_exists('slider_url')) {
     function slider_url($img = ''){
         $url_path = '';
