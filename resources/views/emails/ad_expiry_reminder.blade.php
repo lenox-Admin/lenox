@@ -38,7 +38,11 @@
                         <td style="width:30%; vertical-align: top;">
                             <div style="position: relative;border-radius: 12px; overflow: hidden;">
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                    <img src="{{ media_url($ad->feature_img) }}" alt="Property Image" style="width: 100%; display: block;">
+                                    @php
+                                        $imgUrl = media_url($ad->feature_img);
+                                        $imgUrl = str_replace('/public/public/', '/public/', $imgUrl);
+                                    @endphp
+                                    <img src="{{ $imgUrl }}" alt="Property Image" style="width: 100%; display: block;">
                                 </a>
                             </div>
                         </td>
