@@ -193,7 +193,7 @@
                     },
                     error: function(xhr, error, thrown) {
                         console.error("Error loading data:", error, thrown);
-                        location.reload(); // Reload the page on error
+                        // location.reload(); // Reload the page on error
                     }
                 },
                 columns: [
