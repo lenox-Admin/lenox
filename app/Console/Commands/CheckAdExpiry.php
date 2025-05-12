@@ -27,8 +27,7 @@ class CheckAdExpiry extends Command
         // Ads expiring in 5 days
         $reminderFiveDays = $today->copy()->addDays(5);
         $reminderOneDay = $today->copy()->addDays(1);
-        $adsExpiringSoon = Ad::select('id', 'extend_token', 'end_date', 'status', 'user_id', 'slug', 'sale_type', 'price', 'title')
-            ->where(function ($query) use ($reminderFiveDays, $reminderOneDay) {
+        $adsExpiringSoon = Ad::where(function ($query) use ($reminderFiveDays, $reminderOneDay) {
                 $query->whereDate('end_date', $reminderFiveDays)
                     ->orWhereDate('end_date', $reminderOneDay);
             })->with('media_img')->get();
