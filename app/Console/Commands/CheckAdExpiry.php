@@ -31,7 +31,7 @@ class CheckAdExpiry extends Command
             ->where(function ($query) use ($reminderFiveDays, $reminderOneDay) {
                 $query->whereDate('end_date', $reminderFiveDays)
                     ->orWhereDate('end_date', $reminderOneDay);
-            })->get();
+            })->with('media_img')->get();
         foreach ($adsExpiringSoon as $ad) {
             $ad->extend_token = Str::random(40); // Or 60 if you want longer
             $ad->save();
