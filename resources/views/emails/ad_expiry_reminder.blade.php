@@ -55,7 +55,7 @@
                                         <table width="100%" style="border-collapse: collapse;">
                                             <tr>
                                                 <td style="width: 70%; vertical-align: top; text-align: left;">
-                                                    <h4 style="margin: 0; color: #2A4089;">{{ @$ad->title }}</h4>
+                                                    <h3 style="margin: 0; color: #2A4089;">{{ @$ad->title }}</h3>
                                                     <p style="color: #666666; font-size: 20px; margin: 0 0 15px;">
                                                         {{ $ad->sale_type_text }}</p>
                                                     <p style="color: #666666; font-size: 16px; margin: 0 0 15px;">
