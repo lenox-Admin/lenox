@@ -58,7 +58,7 @@ if (!function_exists('media_url_without_public')) {
 
                 // Check if file exists in local storage
                 if (file_exists(public_path($file_path))) {
-                    $url_path = asset($file_path);
+                    $url_path = asset('public/', $file_path);
                 }
             } elseif ($img->storage == 's3') {
                 $file_path = $full_size ? 'uploads/images/' . $img->media_name : 'uploads/images/thumbs/' . $img->media_name;
