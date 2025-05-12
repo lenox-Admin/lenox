@@ -141,8 +141,19 @@
             align-items: center;
             justify-content: center;
         }
-
-        .lightbox-custom img,
+        .lightbox-content.instagram-wrapper:after {
+            content: "";
+            background: url(http://localhost:8000/assets/img/play-button.svg);
+            height: 138px;
+            width: 138px;
+            z-index: 1;
+            left: 0;
+            position: absolute;
+            right: 0;
+            margin: 0 auto;
+            pointer-events: none;
+        }
+                .lightbox-custom img,
         .lightbox-custom video {
             width: 100%;
             max-height: 100%;
@@ -969,6 +980,42 @@
                         }
                     }
                 });
+            });
+        });
+        $(document).ready(function () {
+            function markLightboxIfInstagram(node) {
+                const $node = $(node);
+                const src = $node.attr('src') || '';
+                if (src.includes('instagram.com')) {
+                    const $lightbox = $node.closest('.lightbox-content');
+                    if ($lightbox.length && !$lightbox.hasClass('instagram-wrapper')) {
+                        $lightbox.addClass('instagram-wrapper');
+                        console.log('✅ .instagram-wrapper added to .lightbox-content');
+                    }
+                }
+            }
+
+            const observer = new MutationObserver((mutationsList) => {
+                mutationsList.forEach((mutation) => {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.nodeType === 1) {
+                            
+                            if (node.tagName === 'IFRAME') {
+                                markLightboxIfInstagram(node);
+                            }
+
+                            const iframes = node.querySelectorAll?.('iframe') || [];
+                            iframes.forEach((iframe) => {
+                                markLightboxIfInstagram(iframe);
+                            });
+                        }
+                    });
+                });
+            });
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
             });
         });
     </script>
