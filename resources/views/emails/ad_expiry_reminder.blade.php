@@ -39,6 +39,7 @@
                             <div style="position: relative;border-radius: 12px; overflow: hidden;">
                                 @php
                                     $propertyImg = asset('uploads/placeholder.png');
+                                    $ad->load('media_img');
                                     if ($ad->media_img->count() != 0) {
                                         $propertyImg = media_url($ad->media_img->first());
                                     }
