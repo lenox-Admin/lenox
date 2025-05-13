@@ -441,7 +441,9 @@
                     ];
                 @endphp
 
-                @if(collect($hoursMap)->filter(fn($day, $key) => !empty($user->{$key}))->isNotEmpty())
+                @if(collect($hoursMap)->filter(function($day, $key) use ($user) {
+                        return !empty($user->{$key});
+                    })->isNotEmpty())
                     <div class="row mb-5">
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <h3>Hours</h3>
