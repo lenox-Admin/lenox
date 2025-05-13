@@ -399,6 +399,64 @@
                     </div>
                 </div>
                 @php
+                    $paymentOptions = [
+                        'visa' => 'Visa',
+                        'mastercard' => 'Mastercard',
+                        'zelle' => 'Zelle',
+                        'paypal' => 'PayPal',
+                        'venmo' => 'Venmo',
+                        'cashapp' => 'CashApp',
+                        'cash' => 'Cash',
+                        'checks' => 'Checks',
+                    ];
+
+                    $acceptedPayments = [];
+
+                    foreach ($paymentOptions as $key => $label) {
+                        if (!empty($user->{$key}) && $user->{$key} == '1') {
+                            $acceptedPayments[] = $label;
+                        }
+                    }
+                @endphp
+                @if(count($acceptedPayments))
+                    <div class="row mb-4 mx-0 included-appliances">
+                        <div class="col-lg-3 col-md-4 col-sm-12">
+                            <h3>Accepted Payments</h3>
+                        </div>
+                        <div class="col-lg-9 col-md-8 col-sm-12">
+                            <p>{{ implode(', ', $acceptedPayments) }}</p>
+                        </div>
+                    </div>
+                @endif
+
+                @php
+                    $hoursMap = [
+                        'mh' => 'Monday',
+                        'th' => 'Tuesday',
+                        'wh' => 'Wednesday',
+                        'rh' => 'Thursday',
+                        'fh' => 'Friday',
+                        'sh' => 'Saturday',
+                        'uh' => 'Sunday',
+                    ];
+                @endphp
+
+                @if(collect($hoursMap)->filter(fn($day, $key) => !empty($user->{$key}))->isNotEmpty())
+                    <div class="row mb-5">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <h3>Hours</h3>
+                            <div class="prop-detail-boxes hours">
+                                @foreach ($hoursMap as $key => $day)
+                                    @if (!empty($user->{$key}))
+                                        <div class="prop-detail-box w-50"><b>{{ $day }} :</b> {{ $user->{$key} }}</div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                @php
                     $description = trim($user->description);
                 @endphp
                 <p id="read-more-text">{!! $description !!}</p>
