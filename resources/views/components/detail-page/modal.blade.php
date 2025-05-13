@@ -122,12 +122,10 @@
                         <label for="message-text" class="control-label">@lang('app.message'):</label>
                         <textarea class="form-control" placeholder="Writer message" id="message" name="message"></textarea>
                     </div>
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
-                            href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #2A4089;">Terms of Use</a> and <a
-                            href="{{ url('/page/privacy-policy') }}"
-                            style="color: #2A4089; text-decoration: none;">Privacy
-                            Policy</a>. </p>
+                    <p class="terms">By clicking “Send” below you are agreeing to the {{ \App\Constants::WEB_URL }} 
+                        <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a> and 
+                        <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>. 
+                    </p>
 
                     <div>
                         <input type="hidden" name="ad_id" value="{{ $ad->id }}" />

@@ -525,5 +525,6 @@ class Constants
         'tiles'       => 'Tile Contractors',
         'windows'     => 'Window Contractors',
     ];
-    
+
+    const WEB_URL = "1-800Realestate.com";
 }
