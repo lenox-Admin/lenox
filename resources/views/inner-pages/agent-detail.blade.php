@@ -447,30 +447,6 @@
                 @php
                     $description = trim($user->description);
                 @endphp
-                <div class="row mb-4 mx-0 included-appliances">
-                    <div class="col-lg-3 col-md-4 col-sm-12">
-                        <h3>Accepted Payments</h3>
-                    </div>
-                    <div class="col-lg-9 col-md-8 col-sm-12">
-                        <p>Mastercard, Zelle, Paypal, Cash</p>
-                    </div>
-                </div>
-                <div class="row mb-5">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
-                        <h3>
-                            Hours
-                        </h3>
-                    <div class="prop-detail-boxes hours">
-                            <div class="prop-detail-box w-50"><b>Monday :</b> 09:00 to 18:00</div>
-                            <div class="prop-detail-box w-50"><b>Tuesday :</b> 09:00 to 18:00</div>
-                            <div class="prop-detail-box w-50"><b>Wednesday :</b> 09:00 to 18:00</div>
-                            <div class="prop-detail-box w-50"><b>Thursday :</b> 09:00 to 18:00</div>
-                            <div class="prop-detail-box w-50"><b>Friday :</b> 09:00 to 18:00</div>
-                            <div class="prop-detail-box w-50"><b>Saturday :</b> 09:00 to 14:00</div>
-                            <div class="prop-detail-box w-50"><b>Sunday :</b> 09:00 to 12:00</div>
-                        </div>
-                    </div>
-                </div>
                 <p id="read-more-text">{!! $description !!}</p>
                 <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
             </div>
