@@ -12,8 +12,12 @@ class Kernel extends ConsoleKernel
      *
      * @var array
      */
+    // protected $commands = [
+    //     \App\Console\Commands\CheckAdExpiry::class,
+    // ];
+
     protected $commands = [
-        \App\Console\Commands\CheckAdExpiry::class,
+        \App\Console\Commands\TestCron::class,
     ];
 
     /**
@@ -26,6 +30,8 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
+
+        $schedule->command('cron:test')->everyMinute();
     }
 
     /**
