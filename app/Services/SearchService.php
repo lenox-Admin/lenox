@@ -262,33 +262,65 @@ class SearchService
         //echo '<pre>property----';print_r($property);
         foreach ($savedSearches as $search) {
             // Parse the search criteria from query string format
-            $criteria = self::parseSearchCriteria($search['query_param']);
-
-            // Check if property matches the criteria
-            if (self::propertyMatchesCriteria($property, $criteria)) {
-                // Send notification email
-                $user = self::getUserDetails($search['user_id']);
-                if ($user) {
-                    //echo '<pre>search----';print_r($search);
-                    // Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
-                    //     $m->from(get_option('email_address'), get_option('site_name'));
-                    //     $m->to($user['email'])->subject('Save Search Alert');
-                    // });
-                    //$this->sendNotificationEmail($user, $property, $search);
-                    return View::make('emails.savesearch_rightaway', compact('property', 'user', 'search'))->render();
-
-                    // $notifiedUsers[] = [
-                    //     'user_id' => $user['id'],
-                    //     'email' => $user['email'],
-                    //     'search_id' => $search['id']
-                    // ];
+            // $criteria = self::parseQueryString($search['query_param']);
+            $request = self::requestFromQueryString($search['query_param']);
+            $results = self::getSearchResults($request);
+            if($results->isNotEmpty()) {
+                foreach($results as $property) {
+                    $user = self::getUserDetails($search['user_id']);
+                    if ($user) {
+                        return View::make('emails.savesearch_rightaway', compact('property', 'user', 'search'))->render();
+                    }        
                 }
             }
+            // // Check if property matches the criteria
+            // if (self::propertyMatchesCriteria($property, $criteria)) {
+            //     // Send notification email
+            //     $user = self::getUserDetails($search['user_id']);
+            //     if ($user) {
+            //         //echo '<pre>search----';print_r($search);
+            //         // Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
+            //         //     $m->from(get_option('email_address'), get_option('site_name'));
+            //         //     $m->to($user['email'])->subject('Save Search Alert');
+            //         // });
+            //         //$this->sendNotificationEmail($user, $property, $search);
+            //         return View::make('emails.savesearch_rightaway', compact('property', 'user', 'search'))->render();
+
+            //         // $notifiedUsers[] = [
+            //         //     'user_id' => $user['id'],
+            //         //     'email' => $user['email'],
+            //         //     'search_id' => $search['id']
+            //         // ];
+            //     }
+            // }
         }
+    }
 
-        //echo '<pre>notified user----';print_r($notifiedUsers);
+    public static function requestFromQueryString($queryString): Request
+    {
+        $params = [];
 
-        //return $notifiedUsers;
+        foreach (explode('&', $queryString) as $pair) {
+            [$key, $value] = array_pad(explode('=', $pair, 2), 2, null);
+            $key = urldecode($key);
+            $value = urldecode($value);
+    
+            // Skip undefined and null strings
+            if ($value === 'undefined' || $value === 'null') {
+                continue;
+            }
+    
+            if (array_key_exists($key, $params)) {
+                // Convert to array if already set
+                if (!is_array($params[$key])) {
+                    $params[$key] = [$params[$key]];
+                }
+                $params[$key][] = $value;
+            } else {
+                $params[$key] = $value;
+            }
+        }
+        return new Request($params);
     }
 
     /**
@@ -329,13 +361,34 @@ class SearchService
      */
     public static function parseSearchCriteria($queryParam) {
         $criteria = [];
-        //echo '<pre>QUERY PARAM----';print_r($queryParam);
-        //echo '<pre>CRITERIA----';print_r($criteria);
         parse_str($queryParam, $criteria);
+        dd($criteria);
 
-        // Clean up and normalize criteria
         return self::normalizeCriteria($criteria);
     }
+
+    public static function parseQueryString($queryString) {
+        $criteria = [];
+    
+        foreach (explode('&', $queryString) as $pair) {
+            [$key, $value] = array_pad(explode('=', $pair, 2), 2, null);
+            $key = urldecode($key);
+            $value = urldecode($value);
+    
+            if (isset($criteria[$key])) {
+                // Convert to array if duplicate key found
+                if (!is_array($criteria[$key])) {
+                    $criteria[$key] = [$criteria[$key]];
+                }
+                $criteria[$key][] = $value;
+            } else {
+                $criteria[$key] = $value;
+            }
+        }
+    
+        return $criteria;
+    }
+    
 
     /**
      * Normalize criteria for consistent comparison
@@ -345,46 +398,39 @@ class SearchService
      */
     public static function normalizeCriteria($criteria) {
         $normalized = [];
-        //echo '<pre>CRITERIA----';print_r($criteria);
-        // Handle various criteria types and convert them to a comparable format
+        DD($criteria);
         foreach ($criteria as $key => $value) {
-            // Skip undefined values
+            // Skip undefined or null string values
             if ($value === 'undefined' || $value === 'null') {
                 continue;
             }
-
-            // Handle property types array
-            if ($key === 'property_types' && is_array($value)) {
+    
+            // Normalize arrays (e.g., user_type[], property_types[])
+            if (is_array($value)) {
                 $normalized[$key] = array_map('strtolower', $value);
+                continue;
             }
-            // Handle user types array
-            elseif ($key === 'user_type' && is_array($value)) {
-                $normalized[$key] = array_map('strtolower', $value);
+    
+            // Normalize specific numeric fields
+            if (in_array($key, ['beds', 'attached_bath']) && is_numeric($value)) {
+                $normalized[$key] = (int)$value;
             }
-            // Handle beds and baths - convert to numeric for comparison
-            elseif (in_array($key, ['beds', 'attached_bath'])) {
-                if (is_numeric($value)) {
-                    $normalized[$key] = (int)$value;
-                }
-            }
-            // Handle price range
-            elseif ($key === 'price_min') {
-                $normalized['price_min'] = (int)$value;
-            }
-            elseif ($key === 'price_max') {
-                $normalized['price_max'] = (int)$value;
-            }
-            // Handle category (for_sale, for_rent, etc.)
+            // Normalize category
             elseif ($key === 'category') {
                 $normalized[$key] = strtolower($value);
             }
+            // Normalize price ranges
+            elseif ($key === 'price_min' || $key === 'price_max') {
+                $normalized[$key] = (int)$value;
+            }
+            // Catch-all
             else {
                 $normalized[$key] = $value;
             }
         }
-
+    
         return $normalized;
-    }
+    }    
 
     /**
      * Check if a property matches the search criteria

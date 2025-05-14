@@ -686,5 +686,6 @@ Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentpro
 use App\Services\SearchService;
 
 Route::get('/test-email', function () {
-    return SearchService::processNewProperty(1330);
+    return SearchService::processNewProperty(1318);
 });
+ 
