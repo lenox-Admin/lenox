@@ -41,14 +41,14 @@
             <p>{{ ucwords($user->company) }}</p>
             <p> {{ abbreviateAddress($user->street_num . ' ' . $user->street_name . ' ' . $user->street_type_text . "\n" .
                 $user->city . ', ' . $user->state . ' ' . $user->zipcode) }}</p>
-            <p>
+            <p class="d-flex align-items-center" style="gap: 10px">
                 <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
-            @if (!empty($user->website))                                            
-                <p>
-                    <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
-                    <a href="{{ $user->website }}" target="_blank" class="btn btn-small btn-primary-bordered">Agent Website</a>
+            @if (!empty($user->website))
+                <p class="d-flex align-items-center" style="gap:8px; margin-top: 7px;">
+                    <img src="{{ asset('assets/img/Globe.svg') }}" alt="website">
+                    <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-primary">Agent Website</a>
                 </p>
             @endif
             <div class="firm-social-media">

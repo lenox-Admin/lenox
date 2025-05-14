@@ -2,8 +2,11 @@
     $dateStart = \Carbon\Carbon::parse($ad->start_date);
     $dateEnd = \Carbon\Carbon::parse($ad->end_date);
     $now = \Carbon\Carbon::now();
-    $dayLeft = $dateEnd->isPast() ? 0 : $dateEnd->diffInDays($now);
+    $dayLeft = $dateEnd->isPast() ? 0 : ceil($now->floatDiffInDays($dateEnd));
     $totalDays = $dateEnd->diffInDays($dateStart);
+    $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+    $halfBath = is_numeric($ad->half_bath) ? $ad->half_bath : 0;
+    $totalBaths = $attachedBath + ($halfBath * 0.5);
 @endphp
 <td>
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
@@ -86,7 +89,7 @@
                             'zip' => $ad->zipcode,
                             'price' => $ad->price,
                             'beds' => $ad->beds,
-                            'baths' => $ad->attached_bath + ($ad->half_bath * 0.5), // Assuming half_bath exists
+                            'baths' => (intval($totalBaths) == $totalBaths) ? intval($totalBaths) : $totalBaths,
                             'square_unit_space' => $ad->square_unit_space,
                             'sale_type' => $ad->sale_type,
                             'lot_size' => $ad->lot_size,

@@ -15,6 +15,7 @@ class AdExpiryReminder extends Mailable
 
     public function __construct(Ad $ad)
     {
+        $ad = $ad->load('media_img');
         $this->ad = $ad;
     }
 

@@ -748,6 +748,20 @@
 <script src="{{ asset('assets/js/vendor/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/toastr/toastr.min.js') }}"></script>
 <script src="{{ asset('assets/select2-3.5.3/select2.min.js') }}"></script>
+<!-- Instagram Embed Script -->
+<script async src="https://www.instagram.com/embed.js"></script>
+ 
+<!-- TikTok Embed Script -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script>
+    if (window.instgrm && typeof instgrm.Embeds.process === 'function') {
+        instgrm.Embeds.process();
+    }
+
+    if (window.tiktok && typeof window.tiktok.load === 'function') {
+        window.tiktok.load();
+    }
+</script>
 
 <script>
     var toastr_options = {
@@ -760,7 +774,8 @@
         toastr.error('{{ session('error') }}', '{{ trans('app.error') }}', toastr_options);
     @endif
 </script>
-@yield('page-js') 
+@yield('page-js')
+@stack('page-js')
 @if(get_option('additional_js')) {!! get_option('additional_js') !!} @endif
 <script>
     $(document).ready(function() {
@@ -1026,6 +1041,18 @@
         }
     });
 
+    $(document).on('input', "input[data-type='price-number']", function () {
+        const raw = $(this).val().replace(/,/g, '').trim();
+        if (raw === '') {
+            $(this).val(''); // Keep it empty if input is empty
+            return;
+        }
+        if (!isNaN(raw)) {
+            $(this).val(new Intl.NumberFormat('en-US').format(raw));
+        }
+    });
+
+
     $("input[data-type='number']").each(function() {
         const rawValue = $(this).val().trim().replace(/,/g, ''); // Trim and remove commas
         if (rawValue.length && !isNaN(rawValue) && rawValue !== '0') {
@@ -1052,7 +1079,10 @@ $(document).ready(function() {
                 e.preventDefault();
                 $(this).closest('.form-group').find('.phone-error').remove();
                 $(this).closest('.form-group').append('<p class="help-block phone-error" style="color: #a94442;">Please enter a valid phone number</p>');
-                $(this).focus();
+                // Only focus if input is required
+                if ($(this).prop('required')) {
+                    $(this).focus();
+                }
                 return false; // stop validation
             }
         });
@@ -1060,14 +1090,33 @@ $(document).ready(function() {
 });
 
 function initMobileInput($input) {
-    // Set initial value
-    $input.val('1-');
+    let initialVal = $input.val().replace(/\D/g, '');
 
-    // When user types
+    if (initialVal.length === 0) {
+        $input.val('1-');
+    } else {
+        // Reformat existing value on load
+        if (initialVal.startsWith('1')) {
+            initialVal = initialVal.substring(1);
+        }
+
+        let formatted = '1-';
+        if (initialVal.length > 0) {
+            formatted += initialVal.slice(0, 3);
+        }
+        if (initialVal.length >= 4) {
+            formatted += '-' + initialVal.slice(3, 6);
+        }
+        if (initialVal.length >= 7) {
+            formatted += '-' + initialVal.slice(6, 10);
+        }
+
+        $input.val(formatted);
+    }
+
     $input.on('input', function() {
         let input = $(this).val().replace(/\D/g, '');
 
-        // Remove first "1" if user typed it themselves
         if (input.startsWith('1')) {
             input = input.substring(1);
         }
@@ -1086,7 +1135,6 @@ function initMobileInput($input) {
         $(this).val(formatted);
     });
 
-    // Prevent deleting the "1-"
     $input.on('keydown', function(e) {
         const cursorPos = this.selectionStart;
         if (cursorPos <= 2 && (e.key === 'Backspace' || e.key === 'Delete')) {
@@ -1094,6 +1142,14 @@ function initMobileInput($input) {
         }
     });
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('dblclick', function(e) {
+            this.checked = false;
+        });
+    });
+});
 </script>
 </body>
 </html>

@@ -17,6 +17,10 @@ class Kernel extends ConsoleKernel
         \App\Console\Commands\CheckSavedSearchAlert::class,
     ];
 
+    // protected $commands = [
+    //     \App\Console\Commands\TestCron::class,
+    // ];
+
     /**
      * Define the application's command schedule.
      *
@@ -27,6 +31,8 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
+
+        $schedule->command('ads:check-expiry')->everyMinute();
     }
 
     /**

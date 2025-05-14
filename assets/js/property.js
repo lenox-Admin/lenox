@@ -65,13 +65,21 @@ $(document).on('ready', function() {
 
         // Validate all required inputs, selects, and textareas
         $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function () {
-            const value = $(this).val()?.trim(); // Get and trim value in one step
-            const isValid = value && value.trim() !== "" && value !== "0";
-
-            $(this).toggleClass('is-invalid', !isValid); // Add/remove 'is-invalid' class based on validity
-            $(this).closest('.form-group').find('.invalid-feedback').toggle(!isValid); // Show/hide feedback
-
-            if (!isValid) valid = false; // Update the form's validity flag
+            const value = $(this).val()?.trim();
+            let isValid = true;
+        
+            if (this.tagName === 'SELECT') {                
+                // For selects: valid if value is not empty or null (0 is acceptable)
+                isValid = value !== "" && value !== null && value != undefined;
+            } else {
+                // For other inputs/textareas: invalid if empty or "0"
+                isValid = value !== "" && value !== null && value !== "0" && value != undefined;
+            }
+        
+            $(this).toggleClass('is-invalid', !isValid);
+            $(this).closest('.form-group').find('.invalid-feedback').toggle(!isValid);
+        
+            if (!isValid) valid = false;
         });
     
         // Validate URL fields if needed

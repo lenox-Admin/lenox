@@ -107,7 +107,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <a href="" class="btn btn-primary start-profile-btn">Start my Profile</a>
+                        <a href="{{ url('/dashboard/profile/setup') }}?user_type=prof" class="btn btn-primary start-profile-btn">Start my Profile</a>
                     </div>
                 </div>
             </div>

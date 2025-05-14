@@ -53,13 +53,13 @@
             position: absolute;
             width: 240px;
             bottom: 0;
-            right: 0;
+            left: 0;
             padding: 10px 14px;
             color: #FFF;
         }
 
         .slide .property-price .prop-address {
-            text-align: right;
+            text-align: left;
             font-size: 20px;
             font-style: normal;
             font-weight: 400;
@@ -70,7 +70,7 @@
 
         .slide .property-price p {
 
-            text-align: right;
+            text-align: left;
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
@@ -80,7 +80,7 @@
         .slide .property-price .price {
 
 
-            text-align: right;
+            text-align: left;
             font-size: 36px;
             font-style: normal;
             font-weight: 600;
@@ -266,6 +266,19 @@
         .mt-100 {
             margin-top: 100px
         }
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+        .slide-content, .video-wrapper {
+            position: relative;
+            height: 100%;
+        }
+
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
@@ -295,7 +308,7 @@
                                     <li><a class="tabs-list" data-target=".tab-content2" href="#">Helpful Videos</a></li>
                                 @endif
                                 @if($hasSpeciality)
-                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Specialties</a></li>
+                                    <li><a class="tabs-list" data-target=".tab-content3" href="#">Expertise</a></li>
                                 @endif
                                 @if($myWorkPhoto->isNotEmpty())
                                      <li><a class="tabs-list" data-target=".tab-content4" href="#">Work Photos</a></li>
@@ -358,8 +371,8 @@
                             <div class="agent-section-container">
                                 <div class="agent-section w-100">
                                     <div class="dflex">
-                                        <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
-                                        <p>{{ ucwords($user->company) }}</p>
+                                        <h4>{{ !empty($user->company) ? $user->company : $user->company }}</h4>
+                                        <p>{{ $user->title }}</p>
                                         <p>{{ formatPhoneNumber($user->mobile) }}</p>
                                     </div>
                                 </div>
@@ -385,6 +398,66 @@
                         </div>
                     </div>
                 </div>
+                @php
+                    $paymentOptions = [
+                        'visa' => 'Visa',
+                        'mastercard' => 'Mastercard',
+                        'zelle' => 'Zelle',
+                        'paypal' => 'PayPal',
+                        'venmo' => 'Venmo',
+                        'cashapp' => 'CashApp',
+                        'cash' => 'Cash',
+                        'checks' => 'Checks',
+                    ];
+
+                    $acceptedPayments = [];
+
+                    foreach ($paymentOptions as $key => $label) {
+                        if (!empty($user->{$key}) && $user->{$key} == '1') {
+                            $acceptedPayments[] = $label;
+                        }
+                    }
+                @endphp
+                @if(count($acceptedPayments))
+                    <div class="row mb-4 mx-0 included-appliances">
+                        <div class="col-lg-3 col-md-4 col-sm-12">
+                            <h3>Accepted Payments</h3>
+                        </div>
+                        <div class="col-lg-9 col-md-8 col-sm-12">
+                            <p>{{ implode(', ', $acceptedPayments) }}</p>
+                        </div>
+                    </div>
+                @endif
+
+                @php
+                    $hoursMap = [
+                        'mh' => 'Monday',
+                        'th' => 'Tuesday',
+                        'wh' => 'Wednesday',
+                        'rh' => 'Thursday',
+                        'fh' => 'Friday',
+                        'sh' => 'Saturday',
+                        'uh' => 'Sunday',
+                    ];
+                @endphp
+
+                @if(collect($hoursMap)->filter(function($day, $key) use ($user) {
+                        return !empty($user->{$key});
+                    })->isNotEmpty())
+                    <div class="row mb-5">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <h3>Hours</h3>
+                            <div class="prop-detail-boxes hours">
+                                @foreach ($hoursMap as $key => $day)
+                                    @if (!empty($user->{$key}))
+                                        <div class="prop-detail-box w-50"><b>{{ $day }} :</b> {{ $user->{$key} }}</div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
                 @php
                     $description = trim($user->description);
                 @endphp
@@ -438,7 +511,9 @@
 
                     <div class="form-group">
                         <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                        <input type="text" class="form-control" id="phone_number" name="phone_number">
+                        <input type="tel" placeholder="Enter phone number" class="form-control mobile"
+                            pattern="^\+?[\d\s\-\(\)]{10,20}$"
+                            id="phone_number" name="phone_number">
                     </div>
 
                     <div class="form-group">
@@ -446,11 +521,10 @@
                         <textarea class="form-control" id="message" name="message"></textarea>
                     </div>
 
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
-                            href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #000; text-decoration: none;">Terms of Use</a> and <a
-                            href="{{ url('/page/privacy-policy') }}" style="color: #000; text-decoration: none;">Privacy
-                            Policy</a>. </p>
+                    <p class="terms">By clicking “Send” below you are agreeing to the {{ \App\Constants::WEB_URL }} 
+                        <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a> and 
+                        <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>. 
+                    </p>
 
                     <div>
                         <input type="hidden" name="agent_id" value="{{ $user->id }}" />
@@ -486,32 +560,58 @@
 
                 $lightbox.hide();
 
-                // ✅ Enhance each slide that contains video
-                $slides.each(function() {
+                $slides.each(function () {
                     let $slide = $(this);
                     let videoUrl = $slide.data("video-url");
                     let videoTitle = $slide.data("video-title");
-                    if (videoUrl && !$slide.hasClass("video-prepared")) {
-                        let thumb = getVideoThumbnail(videoUrl);
 
-                        // Preserve inner content like <h3>
-                        let originalContent = $slide.html();
-                        $slide
-                            .addClass("video-prepared video-slide")
-                            .html(`
-                    <div class="slide-title">
-                        <h3>${videoTitle}</h3>
-                    </div>
-                    <div class="video-wrapper">
-                        <div class="video-thumbnail" data-video-url="${videoUrl}">
-                            <img src="${thumb}" alt="Video Thumbnail">
-                            <div class="play-button">
-                                <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                    if (!videoUrl || $slide.hasClass("video-prepared")) return;
+
+                    $slide.addClass("video-prepared video-slide");
+
+                    let contentHtml = '';
+                    if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                        // For YouTube: Use thumbnail
+                        const thumb = getVideoThumbnail(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                    <img src="${thumb}" alt="Video Thumbnail">
+                                    <div class="play-button">
+                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                `);
+                        `;
+                    } else {
+                        // For others: Direct iframe
+                        const iframe = getIframeOnVideoUrl(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                    ${iframe}
+                                    <div class="play-button-overlay" data-video-url="${videoUrl}">
+                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                    </div>
+                                </div>
+                            </div>
+                        `;
                     }
+
+                    $slide.html(`
+                        <div class="slide-title">
+                            <h3>${videoTitle}</h3>
+                        </div>
+                        <div class="slide-content">
+                            ${contentHtml}
+                        </div>
+                    `);
+                });
+
+                $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
+                    const videoUrl = $(this).data('video-url');
+                    if (!videoUrl) return;
+                    updateLightbox();
                 });
 
                 function calculateVisibleSlides() {
@@ -572,41 +672,57 @@
                     return "/default-thumb.jpg";
                 }
 
-                function getIframeOnVideoUrl(videoUrl) {
+                function getIframeOnVideoUrl(videoUrl, autoplay = true) {
                     let iframe = "";
+                    const autoplayParam = autoplay ? "1" : "0";
+
                     if (/youtube\.com|youtu\.be/.test(videoUrl)) {
-                        let match = videoUrl.match(
-                            /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                        let match = videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
                         if (match && match[1]) {
-                            iframe =
-                                `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                            iframe = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=${autoplayParam}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
                         }
                     } else if (/vimeo/.test(videoUrl)) {
                         let match = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
                         if (match && match[1]) {
-                            iframe =
-                                `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                            iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=${autoplayParam}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                         }
+                    } else if (/instagram\.com/.test(videoUrl)) {
+                        iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
+                    } else if (/tiktok\.com/.test(videoUrl)) {
+                        iframe = `<blockquote class="tiktok-embed" cite="${videoUrl}" style="width: 100%; height: 600px"><section></section></blockquote>`;
                     }
+
                     return iframe;
                 }
 
+
                 function updateLightbox() {
                     let $currentSlide = $slides.eq(lightboxIndex);
-                    let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail")
-                        .data("video-url");
+                    
+                    let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail").data("video-url");
+
                     let contentHtml = videoUrl ? getIframeOnVideoUrl(videoUrl) :
                         `<img src="${$currentSlide.find("img").attr("src")}" alt="Slide Image">`;
 
                     $lightboxContent.html(`
-            <button class="lightbox-prev">&#10094;</button>
-            ${contentHtml}
-            <button class="lightbox-next">&#10095;</button>
-        `);
+                        <button class="lightbox-prev">&#10094;</button>
+                        ${contentHtml}
+                        <button class="lightbox-next">&#10095;</button>
+                    `);
 
                     $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
                     $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
+                    if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
+                        instgrm.Embeds.process(); // process blockquote
+                    } else {
+                        // Load script again if needed
+                        let script = document.createElement('script');
+                        script.src = "https://www.instagram.com/embed.js";
+                        script.async = true;
+                        document.body.appendChild(script);
+                    }
                 }
+
 
                 // ✅ Open lightbox for video or image
                 $wrapper.on("click", ".video-thumbnail", function() {
@@ -810,13 +926,50 @@
 
         $('#ratingForm').on('submit', function(e) {
             var isRatingSelected = $('input[name="rating"]:checked').length > 0;
+            var title = $('input[name="title"]').val().trim();
+            var hasError = false;
 
             if (!isRatingSelected) {
-                e.preventDefault(); // Stop form submission
                 $('#ratingError').text('Please select a rating.');
+                hasError = true;
             } else {
-                $('#ratingError').text(''); // Clear error if selected
+                $('#ratingError').text('');
             }
+
+            if (title === '') {
+                $('#titleError').text('Please enter a title.');
+                hasError = true;
+            } else {
+                $('#titleError').text('');
+            }
+
+            if (hasError) {
+                e.preventDefault(); // Prevent submission if there are errors
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#loadMore').on('click', function () {
+                let $btn = $(this);
+                let offset = $btn.attr('data-offset');
+                let userId = $btn.attr('data-user');
+    
+                $.ajax({
+                    url: '/load-more-ratings',
+                    type: 'GET',
+                    data: { offset: offset, user_id: userId },
+                    success: function (response) {
+                        $('#ratings-container').append(response.html);
+    
+                        if (response.hasMore) {
+                            $btn.attr('data-offset', response.nextOffset);
+                        } else {
+                            $btn.css('visibility', 'hidden');
+                        }
+                    }
+                });
+            });
         });
     </script>
 @endsection

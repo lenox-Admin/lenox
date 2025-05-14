@@ -94,7 +94,7 @@
                                             <div class="owner-details">
                                                 <div class="img-container">
                                                     <div class="owner-image">
-                                                        <img src="{{ $ad->user->get_photo() }}"
+                                                        <img src="{{ @$ad->user->get_photo() }}"
                                                             alt="user image">
                                                     </div>
                                                     <div class="owner-company">
@@ -161,7 +161,7 @@
                                                     @if ($ad->space_available)
                                                         <div class="additional-info">
                                                             <div class="info-value">{{ number_format($ad->space_available) }}</div>
-                                                            <p>Bldg Sq Ft</p>
+                                                            <p>Sq Ft</p>
                                                         </div>
                                                     @endif
                                                     @if ($ad->sale_type_text)
@@ -197,7 +197,9 @@
                                                 @endif
 
                                                 @php
-                                                    $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                    $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
+                                                    $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+                                                    $baths = $attachedBath + $halfBath;
                                                 @endphp
                                                 @if ($baths)
                                                     <div class="additional-info">

@@ -20,14 +20,14 @@
                 : '')
             )
         ) }}</p>
-            <p>
+            <p class="d-flex align-items-center" style="gap: 10px">
                 <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
             @if (!empty($user->website))                                      
-                <p>
+                <p class="d-flex align-items-center" style="gap:8px; margin-top: 7px;">
                     <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
-                    <a href="{{ $user->website }}" target="_blank" class="btn btn-small btn-primary-bordered">Website</a>
+                    <a href="{{ getWebsiteUrl($user->website) }}" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-primary">Website</a>
                 </p>
             @endif
             <div class="firm-social-media">

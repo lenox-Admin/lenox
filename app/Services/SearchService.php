@@ -24,9 +24,10 @@ class SearchService
                 'price_unit',
                 'space_available', // For commercial_rental
                 'building_size',   // For commercial_sale
-                \DB::raw("CASE
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
-                    ELSE lot_size
+                'half_bath',
+                \DB::raw("CASE 
+                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+                    ELSE lot_size 
                 END AS lot_size_in_sqft") // Alias created
             ])
             ->with(['city:id,city_name', 'state:id,state_name', 'user', 'media_img'])

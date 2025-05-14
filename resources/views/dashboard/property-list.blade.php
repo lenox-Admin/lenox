@@ -193,7 +193,7 @@
                     },
                     error: function(xhr, error, thrown) {
                         console.error("Error loading data:", error, thrown);
-                        location.reload(); // Reload the page on error
+                        // location.reload(); // Reload the page on error
                     }
                 },
                 columns: [
@@ -470,5 +470,27 @@
         });
 
         
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var dateInput = document.getElementById('customDateInput');
+
+            var today = new Date();
+            
+            // Set min date = today + 1 day
+            var minDate = new Date();
+            minDate.setDate(today.getDate() + 1);
+            
+            // Set max date = today + 365 days
+            var maxDate = new Date();
+            maxDate.setDate(today.getDate() + 365);
+
+            // Format dates to yyyy-mm-dd
+            var minDateStr = minDate.toISOString().split('T')[0];
+            var maxDateStr = maxDate.toISOString().split('T')[0];
+
+            dateInput.min = minDateStr;
+            dateInput.max = maxDateStr;
+        });
     </script>
 @endsection

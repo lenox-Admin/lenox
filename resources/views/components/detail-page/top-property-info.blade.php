@@ -7,7 +7,9 @@
         </div>
     @endif
     @php
-        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+        $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
+        $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+        $baths = $attachedBath + $halfBath;
     @endphp
     @if ($baths)
         <div class="additional-info">
@@ -68,7 +70,8 @@
         </div>
     @endif
     @php
-        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+        $halfBath = ($ad->half_bath && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : $ad->half_bath;
+        $baths = ($ad->half_bath) ? ($ad->attached_bath + $halfBath) : $ad->attached_bath;
     @endphp
     @if ($baths)
         <div class="additional-info">

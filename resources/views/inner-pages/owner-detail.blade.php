@@ -272,6 +272,18 @@
         .row {
             margin-top:30px;
         }
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+        .slide-content, .video-wrapper {
+            position: relative;
+            height: 100%;
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
@@ -282,7 +294,7 @@
         $hasHelpfulVideos = !empty($user->video)
        
     @endphp
-    <main class="innerpage innerpage-content">
+    <main class="innerpage innerpage-content notab">
         <div class="professional-tab-section">
             <div class="container">
                 <div class="row">
@@ -410,7 +422,8 @@
 
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control"
+                            <input type="tel" placeholder="Enter phone number" class="form-control mobile"
+                                pattern="^\+?[\d\s\-\(\)]{10,20}$"
                                 id="phone_number" name="phone_number">
                         </div>
                     </div>
@@ -420,11 +433,10 @@
                         <textarea class="form-control" placeholder="Write message" id="message" name="message"></textarea>
                     </div>
 
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com <a
-                            href="{{ url('/page/terms-and-conditions') }}"
-                            style="color: #2A4089; text-decoration: none;">Terms of Use</a> and <a
-                            href="{{ url('/page/privacy-policy') }}" style="color: #2A4089; text-decoration: none;">Privacy
-                            Policy</a>. </p>
+                    <p class="terms">By clicking “Send” below you are agreeing to the {{ \App\Constants::WEB_URL }} 
+                        <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a> and 
+                        <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>. 
+                    </p>
 
                     <div>
                         <input type="hidden" name="agent_id" value="{{ $user->id }}" />

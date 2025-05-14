@@ -6,7 +6,7 @@
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
-                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
+                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : null,
             'heating_type' => $ad->heating_type ? "{$ad->heating_type} Heating" : null,
             'water' => $ad->water_detail_text,
 
@@ -27,6 +27,8 @@
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
             'reg_adult' => ($ad->reg_adult && $ad->reg_adult != 'No') ? 'Adult Community' : null,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
         ];
 
     // For Multi Family For Sale
@@ -34,7 +36,7 @@
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
-                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
+                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : null,
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none')
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
 
@@ -53,6 +55,8 @@
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
             'sewer' => $ad->sewer_detail_text,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
         ];
     } else if (in_array($ad->sale_type, ['Commercial_Rental', 'Commercial_Sale']) ) {
         foreach (range(1,12) as $key) {
@@ -105,7 +109,7 @@
         $features = [
             'num_rooms' => $ad->num_rooms ? "{$ad->num_rooms} " . ($ad->num_rooms == 1 ? 'Room' : 'Rooms') : null,
             'garage_type' => ($ad->garage_type && $ad->garage_type != 'none' && $ad->num_garage)
-                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : 'No Garage',
+                ?  "$ad->num_garage Car " . ucfirst($ad->garage_type) ." Garage" : null,
             'heating_fuel' => (isset(\App\Constants::HEATING_FUEL[$ad->heating_fuel]) && $ad->heating_fuel != 'none')
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'above' => $ad->above ? "$ad->above Above Grade Sq Ft" : null,
@@ -124,6 +128,8 @@
             'county' => $ad->county ? "{$ad->county} County" : null,
             'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             'sewer' => $ad->sewer_detail_text,
+            'attached_bath' => $ad->attached_bath ? "{$ad->attached_bath} " . ($ad->attached_bath == 1 ? 'Full bath' : 'Full baths') : null,
+            'half_bath' => $ad->half_bath ? "{$ad->half_bath} " . ($ad->half_bath == 1 ? 'Half bath' : 'Half baths') : null,
             // 'pool' => $ad->pool_type ? (($ad->pool_type == 'None') ? 'No' : $ad->pool_type) . " Pool" : null,
         ];
     }
@@ -145,7 +151,7 @@
             @php
                 $hasFeatures = in_array($ad->sale_type, ['Commercial_Sale', 'Commercial_Rental']);
             @endphp
-            <div class="prop-detail-boxes property-feature {{ $hasFeatures ? 'property-feature' : '' }}">
+            <div class="prop-detail-boxes {{ $hasFeatures ? 'property-feature' : '' }}">
 
                 @foreach ($features as $feature)
                     @if ($feature)

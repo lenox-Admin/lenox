@@ -11,8 +11,10 @@
 |
 */
 
-use App\Http\Controllers\NewDashboardController;
+use App\Ad;
+use App\Mail\AdExpiryReminder;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NewDashboardController;
 
 Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeController@buyerInformation']);
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
@@ -69,6 +71,7 @@ Route::get('/co-free-leases-and-other-documents', 'PagesController@coDocuments')
 
 Route::post('set-rating', ['as' => 'set-rating', 'uses'=>'UserController@setRating']);
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses'=>'UserController@aveRating']);
+Route::get('load-more-ratings', ['as' => 'load-more-ratings', 'uses'=>'UserController@loadMoreRatings']);
 
 Route::get('/old-design', ['as' => 'home', 'uses'=>'HomeController@index']);
 Route::get('/', ['as' => 'home', 'uses'=>'HomeController@indexNew']);
@@ -689,3 +692,7 @@ Route::get('/test-email', function () {
     return SearchService::processNewProperty(1318);
 });
  
+Route::get('/reels', 'TestController@reels');
+
+Route::get('property/{ad}/extend-expiry/{token}', 'PropertyController@extendExpiryFromEmail')->name('extendExpiryFromEmail');
+Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyFromEmail')->name('disablePropertyFromEmail');

@@ -1,3 +1,5 @@
+let selectedFiles = [];
+let totalFilesUploaded = $(".already_added").length || 0; // Keep track of already uploaded files globally
 document.addEventListener('DOMContentLoaded', () => {
     let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
@@ -145,10 +147,41 @@ document.addEventListener('DOMContentLoaded', () => {
         handleFiles({ target: { files } });
     }
 
+    /*function handleFiles(e) {
+        const files = [...e.target.files];
+        files.forEach(file => {
+            selectedFiles.push(file);
+            previewFile(file); // existing function
+        });
+    }*/
+
     function handleFiles(e) {
         const files = [...e.target.files];
-        files.forEach(previewFile);
+
+        // Calculate the total number of files (already uploaded + new files selected)
+        const totalFiles = totalFilesUploaded + files.length;
+
+        // If the total number of files exceeds 20, show an alert and stop the upload
+        if (totalFiles > 20) {
+            alert('You can only upload up to 20 files in total.');
+            return; // Exit the function early to prevent further processing
+        }
+
+        // Loop through the selected files and add them to the preview
+        files.forEach(file => {
+            selectedFiles.push(file);
+            previewFile(file); // existing function to preview the file
+        });
+
+        // Update the total files count after successfully uploading files
+        totalFilesUploaded += files.length;
+
+        // Optionally, update the user with the remaining slots
+        const remainingSlots = 20 - totalFilesUploaded;
+        console.log(`You can still upload ${remainingSlots} more files.`);
     }
+
+
 
     function previewFile(file) {
         if (!file.type.startsWith('image/')) return;
@@ -193,10 +226,11 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.onclick = (e) => {
                 e.stopPropagation(); // Prevent event from bubbling up
                 e.preventDefault();  // Prevent form submission (if any)
-                deleteImage(container);
+                deleteImage(container , file);
 
                 // After deleting an image, decrement imageCount to maintain continuity
                 imageCount--; // Decrement imageCount when an image is deleted
+                totalFilesUploaded--;
             };
 
             imageArea.appendChild(img);
@@ -249,12 +283,27 @@ document.addEventListener('DOMContentLoaded', () => {
         deleteSelected.disabled = selectedImages.size === 0;
     }
 
-    function deleteImage(container) {
+    function deleteImage(container , file) {
+        // Remove from selectedFiles array if file is provided
+        if (file) {
+            selectedFiles = selectedFiles.filter(f => !(f.name === file.name && f.size === file.size));
+        }
         if (selectedImages.has(container)) {
             selectedImages.delete(container);
             deleteSelected.disabled = selectedImages.size === 0;
         }
         container.remove();
+        renumberWorkPhotoTitles();
+    }
+
+    function renumberWorkPhotoTitles() {
+        const entries = document.querySelectorAll('.titlebox');
+        entries.forEach((entry, index) => {
+            const titleInput = entry.querySelector('input[name^="title_"]');
+            if (titleInput) {
+                titleInput.name = `title_${index + 1}`;
+            }
+        });
     }
 
     document.addEventListener('click', event => {
@@ -289,6 +338,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 $(document).ready(function() {
+
+    $(document).on('change', '#select-professional', toggleSubCategoryForProf);
+    toggleSubCategoryForProf();
+
+    function toggleSubCategoryForProf() {
+        const $subcatWrap = $('#subcat_wrap');
+        const $subcatFields = $subcatWrap.find('input, textarea, select');
+
+        if ($('#select-professional').val() == "contractors") {
+            $subcatWrap.removeClass('d-none');
+            $subcatFields.prop('disabled', false);
+        } else {
+            $subcatWrap.addClass('d-none');
+            $subcatFields.prop('disabled', true);
+            $subcatFields.removeClass('is-invalid'); // Optional: reset invalid style if hidden
+        }
+    }
+
     // Cropper bindings
     const profileCropperBinding = {
         container: { width: 150, height: 150 },
@@ -422,6 +489,7 @@ $(document).ready(function() {
                         if ($('.gallery-img').length === 0) {
                             $('.row.g-3').html('<p>No media found.</p>');
                         }
+                        totalFilesUploaded--;
                     } else {
                         alert('Failed to delete the image. Please try again.');
                     }
@@ -467,6 +535,118 @@ $(document).ready(function() {
         $(container).siblings('.edit-icon').removeClass('d-none');
     });
 });
+
+const form = document.getElementById('profileForm');
+
+if (form) {
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // prevent default for async base64 handling
+        event.stopPropagation();
+
+        // This checks all form elements for HTML5 validation (required, pattern, etc.)
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated'); // Bootstrap class (optional)
+            return; // Stop here if any field is invalid
+        }
+
+        // Clean up previously added dynamic hidden inputs
+        const oldInputs = form.querySelectorAll('.dynamic-hidden-file');
+        oldInputs.forEach(input => input.remove());
+
+        // If no images, submit immediately
+        if (selectedFiles.length === 0) {
+            // Remove any existing <input name="work_photos[]"> from the form
+            const inputsToRemove = form.querySelectorAll('input[name="work_photos[]"]');
+            inputsToRemove.forEach(input => input.remove());
+            form.submit();
+            return;
+        }
+
+        // Convert selectedFiles to base64 and append as hidden inputs
+        let loaded = 0;
+        const formData = new FormData(form); // get all fields
+
+        // Remove default file input if needed (optional)
+        formData.delete('work_photos[]');
+
+        // Add only selectedFiles
+        selectedFiles.forEach((file, index) => {
+            formData.append('work_photos[]', file);
+        });
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+        if (csrfToken) {
+            formData.append('_token', csrfToken);
+        }
+
+        // Submit form manually by creating a temporary form
+        const tempForm = document.createElement('form');
+        tempForm.action = form.action;
+        tempForm.method = form.method;
+        tempForm.enctype = 'multipart/form-data';
+        tempForm.style.display = 'none';
+
+        // Convert FormData to actual inputs
+        for (const [key, value] of formData.entries()) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            if (value instanceof File) {
+                // For files, use a file input
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.name = key;
+                // Cannot set files directly in JS, skip and rely on server FormData
+                continue; // can't append File inputs this way, see below note
+            } else {
+                input.value = value;
+            }
+            tempForm.appendChild(input);
+        }
+
+        // Unfortunately, you cannot append File objects to a DOM form input directly in JS.
+        // So we must fallback to using `fetch` here if files must be submitted.
+
+        // Fallback to fetch
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+        }).then(response => {
+            if (response.redirected) {
+                window.location.href = response.url; // mimic normal submit
+                credentials: 'same-origin' // required for cookies and CSRF
+            } else {
+                return response.text().then(html => {
+                    document.documentElement.innerHTML = html;
+                });
+            }
+        }).catch(err => {
+            console.error("Upload failed", err);
+            //const errorText = await err?.response?.text?.() || '';
+            //console.error("Upload failed", err, errorText);
+            //alert("An error occurred while submitting the form.");
+        });
+
+        /*selectedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'work_photos_base64[]';
+                hiddenInput.value = e.target.result;
+                hiddenInput.classList.add('dynamic-hidden-file');
+                form.appendChild(hiddenInput);
+
+                loaded++;
+                if (loaded === selectedFiles.length) {
+                    form.submit(); // submit after all base64 strings added
+                }
+            };
+            reader.readAsDataURL(file);
+        });*/
+    });
+}
+
 
 // Open file input when clicking on cropper area
 $(document).on('click', '.select-image-btn, .choose-image-btn', function(e) {

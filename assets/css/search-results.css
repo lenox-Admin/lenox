@@ -1407,6 +1407,13 @@ h3.property-price {
   height: 100%;
 }
 
+/* .custom-banner-slider-container .video-thumbnail iframe.instagram-media,
+.lightbox-custom .lightbox-content iframe.instagram-media {
+  width: auto !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+} */
+
 .custom-banner-slider-container .slide img,
 .custom-banner-slider-container .slide video {
   width: 100%;
@@ -1426,6 +1433,7 @@ h3.property-price {
   position: relative;
   cursor: pointer;
   height: 100%;
+  /* background: #000; */
 }
 .professional-tab-section .custom-banner-slider-container .video-thumbnail {
     height: 422px;
@@ -1702,6 +1710,22 @@ h3.property-price {
   margin-top: 10px;
 }
 
+.firm-address .btn.btn-small.btn-primary {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 10px 16px 8px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.firm-address .btn.btn-small.btn-primary:hover, 
+.firm-address .btn.btn-small.btn-primary:focus {
+  border: 1px solid #0db3c5;
+  background: #2a4089;
+}
+
 .property-details .agent-section p {
   font-size: 13px;
   line-height: 16px;
@@ -1731,7 +1755,7 @@ h3.property-price {
   padding: 9px 10px 8px;
 }
 
-.property-details h3 {
+.property-details h3, .professional-bottom-section h3 {
   font-size: 24px;
   line-height: 36px;
   color: #2a4089;
@@ -1763,7 +1787,9 @@ h3.property-price {
   flex: 1 1 calc(50% - 10px);
   /* Default: half width */
 }
-
+.hours .prop-detail-box.w-50{
+  flex: 0 0 calc(50% - 10px);
+}
 .prop-detail-box.w-25 {
   /* flex: 1 1 calc(25% - 10px); */
   width: calc(25% - 10px);

@@ -519,4 +519,55 @@ class PropertyController extends Controller
 
         return view('inner-pages.property-detail', $data);
     }
+
+    public function extendExpiryFromEmail(Request $request, Ad $ad, $token)
+    {
+        if (!$ad || !$ad->extend_token || $ad->extend_token !== $token) {
+            if (Auth::check()) {
+                return redirect()->route('new-dashboard.property.list')->with('error', 'This link is invalid or has already been used!');
+            } else {
+                return redirect()->route('login')->with('error', 'This link is invalid or has already been used!');
+            }
+        }
+
+        // Extend the end_date by 50 days
+        $ad->end_date = Carbon::parse($ad->end_date)->addDays(50);
+
+        // Invalidate the token
+        $ad->extend_token = null;
+        $ad->save();
+
+        if (Auth::check()) {
+            return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully extended by 50 days!');
+        } else {
+            return redirect()->route('login')->with('success', 
+                'Your ad has been successfully extended by 50 days!Please login to check your property.'
+            );
+        }
+    }
+
+    public function disablePropertyFromEmail(Request $request, Ad $ad = null, $token)
+    {
+        if (!$ad || !$ad->extend_token || $ad->extend_token !== $token) {
+            if (Auth::check()) {
+                return redirect()->route('new-dashboard.property.list')->with('error', 'This link is invalid or has already been used!');
+            } else {
+                return redirect()->route('login')->with('error', 'This link is invalid or has already been used!');
+            }
+        }
+        $ad->end_date = Carbon::now();
+        $ad->status = 3;
+        $ad->extend_token = null;
+        $ad->save();
+
+        if (Auth::check()) {
+            return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully disabled.');
+        } else {
+            return redirect()->route('login')->with('success', 
+                'Your ad has been successfully disabled, Please login to check your property.'
+            );
+        }
+    }
+
+
 }

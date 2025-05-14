@@ -10,8 +10,7 @@
 </head>
 <body
     style="margin: 0; padding: 20px; background-color: #f5f5f5; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
-    <table width="850" align="center"
-        style="background: #ffffff; border-radius: 8px; padding: 30px; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif;">
+    <table width="850" align="center" style="background: #ffffff; border-radius: 8px; padding: 30px; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif;">
         <!-- Header -->
         <tr>
             <td style="border-bottom: 1px solid #ddd; padding: 30px; text-align: center;">
@@ -23,8 +22,8 @@
         <tr>
             <td>
                 <img src="{{ asset('assets/img/alert-triangle.png') }}" alt="Logo" style="height: 50px; width: auto; text-align: center; margin-top: 30px;">
-                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">Is your property still for rent?</h3>
-                <p style="font-size: 20px; line-height:30px; font-weight: 400; text-align: center; color: #000000; width:80%; margin: 0 auto;">If you have already rented your property please disable it.  if it is still available you can extend the listing with one click!</p>
+                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">Is your property still for {{ in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'rent' : 'sell' }}?</h3>
+                <p style="font-size: 20px; line-height:30px; font-weight: 400; text-align: center; color: #000000; width:80%; margin: 0 auto;">If you have already {{ in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'rented' : 'sold' }} your property please disable it. if it is still available you can extend the listing with one click!</p>
             </td>
         </tr>
         <tr>
@@ -38,14 +37,8 @@
                     <tr style="border-radius: 8px; overflow: hidden; background: #fff; margin-bottom: 30px;">
                         <td style="width:30%; vertical-align: top;">
                             <div style="position: relative;border-radius: 12px; overflow: hidden;">
-                                @php
-                                    $propertyImg = asset('uploads/placeholder.png');
-                                    if ($ad->media_img->count() != 0) {
-                                        $propertyImg = media_url($ad->media_img->first());
-                                    }
-                                @endphp
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                    <img src="{{ $propertyImg }}" alt="Property Image" style="width: 100%; display: block;">
+                                    <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" style="width: 100%; display: block;">
                                 </a>
                             </div>
                         </td>
@@ -56,10 +49,10 @@
                                         <table width="100%" style="border-collapse: collapse;">
                                             <tr>
                                                 <td style="width: 70%; vertical-align: top; text-align: left;">
-                                                    <h4 style="margin: 0; color: #2A4089;">{{ @$ad->title }}</h4>
+                                                    <h3 style="font-size:24px; margin: 0; color: #2A4089;">{{ @$ad->title }}</h3>
                                                     <p style="color: #666666; font-size: 20px; margin: 0 0 15px;">
                                                         {{ $ad->sale_type_text }}</p>
-                                                    <p style="color: #666666; font-size: 20px; margin: 0 0 15px;">
+                                                    <p style="color: #666666; font-size: 16px; margin: 0 0 15px;">
                                                         Expiring
                                                         on: <span
                                                             style="color: #DB4D44; font-weight: 700;">{{ \Carbon\Carbon::parse($ad->end_date)->format('d/m/Y') }}
@@ -87,11 +80,11 @@
                                             <tr>
                                                 <td style="width: 48%;margin-right: 2%;">
                                                     <a style="background: #021A47; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-right: 7px;" href="#">Yes, I would like to extend</a>
+                                                text-decoration: none; margin-right: 7px; text-align:center;" href="{{ route('extendExpiryFromEmail', ['ad' => $ad->id, 'token' => $ad->extend_token]) }}">Yes, I would like to extend</a>
                                                 </td>
                                                 <td style="width: 48%;margin-left: 2%;">
                                                     <a style="background: #fff; border: 2px solid #0DB3C5;border-radius: 12px; font-size: 16px; font-weight: 700; color: #2A4089;display: block; padding: 8px 10px;
-                                                text-decoration: none; margin-left: 7px;" href="#">Disable listing</a>
+                                                text-decoration: none; margin-left: 7px; text-align:center;" href="{{ route('disablePropertyFromEmail', ['ad' => $ad->id, 'token' => $ad->extend_token]) }}">Disable listing</a>
                                                 </td>
                                             </tr>
                                         </table>

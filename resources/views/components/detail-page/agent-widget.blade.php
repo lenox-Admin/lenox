@@ -2,7 +2,11 @@
     <div class="user-details {{ (@$fullInfo) ? 'bottom-user-details' : '' }}">
         <div class="img-container">
             <div class="owner-image">
-            <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank"><img src="{{ $ad->user->get_photo() }}"
+            <a @if(@$ad->user->is_landlord())
+                href="{{ route('owner_ad', $ad->user->id) }}"
+                @else 
+                href="{{ route('agent_ad', $ad->user->id) }}" 
+                @endif target="_blank"><img src="{{ $ad->user->get_photo() }}"
                     alt="user image"></a>
             </div>
             <div class="owner-company">
@@ -38,12 +42,21 @@
                         @endif
                     </div>
                     @if (@$fullInfo)    
-                        <div class="right-item">
-                            @if ($ad->user->is_agent())                                
-                                <a href="{{ route('agent_ad', $ad->user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
-                            @endif
-                            <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">Contact {{ $userType }}</a>
-                        </div>
+                    <div class="right-item">
+                        @if(isset($ad->user) && method_exists($ad->user, 'is_landlord') && $ad->user->is_landlord())
+                            <a href="{{ route('owner_ad', $ad->user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">
+                                VIEW PROFILE
+                            </a>
+                        @elseif(isset($ad->user) && method_exists($ad->user, 'is_agent') && $ad->user->is_agent())
+                            <a href="{{ route('agent_ad', $ad->user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">
+                                VIEW PROFILE
+                            </a>
+                        @endif
+
+                        <a href="#replyByEmail" data-toggle="modal" class="btn btn-small btn-primary-bordered">
+                            Contact {{ $userType ?? 'Owner' }}
+                        </a>
+                    </div>
                     @endif
                 </div>
                 <div class="social-media">
