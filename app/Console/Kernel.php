@@ -12,13 +12,13 @@ class Kernel extends ConsoleKernel
      *
      * @var array
      */
-    // protected $commands = [
-    //     \App\Console\Commands\CheckAdExpiry::class,
-    // ];
-
     protected $commands = [
-        \App\Console\Commands\TestCron::class,
+        \App\Console\Commands\CheckAdExpiry::class,
     ];
+
+    // protected $commands = [
+    //     \App\Console\Commands\TestCron::class,
+    // ];
 
     /**
      * Define the application's command schedule.
@@ -31,7 +31,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')
         //          ->hourly();
 
-        $schedule->command('cron:test')->everyMinute();
+        $schedule->command('ads:check-expiry')->everyMinute();
     }
 
     /**
