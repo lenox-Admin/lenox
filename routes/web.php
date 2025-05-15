@@ -12,9 +12,9 @@
 */
 
 use App\Ad;
+use App\SaveSearch;
 use App\Mail\AdExpiryReminder;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\NewDashboardController;
+use App\Services\SearchService;
 
 Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeController@buyerInformation']);
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
@@ -686,10 +686,37 @@ Route::get('/business-profile-setup', 'PagesController@businessprofileSetup');
 Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentprofileSetup');
 
 
-use App\Services\SearchService;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NewDashboardController;
 
 Route::get('/test-email', function () {
     return SearchService::processNewProperty(1318);
+});
+
+Route::get('/test-emails', function () {
+    try{
+    $html = null;
+    $builder = SaveSearch::join('users', 'save_search.user_id', '=', 'users.id')
+        ->where('save_search.alert', 'daily')
+        ->select('users.email', 'save_search.*')
+        ->orderBy('users.id');
+    $builder->chunk(100, function ($savedSearches) use (&$html) {
+        $grouped = $savedSearches->groupBy('email');
+        foreach ($grouped as $email => $searches) {
+            foreach ($searches as $searcheItem) {
+                $html = SearchService::processRecentPropertiesEmailOnSaveSearches($searcheItem);
+                dd();
+                // Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
+                //     $m->from(get_option('email_address'), get_option('site_name'));
+                //     $m->to(\App\Constants::RECIPIENTS)->subject('Save Search Alert');
+                // });
+            }
+        }
+    });
+    return $html ?? 'No HTML generated.';
+}catch(Exception $e) {
+    dd($e);
+}
 });
  
 Route::get('/reels', 'TestController@reels');
