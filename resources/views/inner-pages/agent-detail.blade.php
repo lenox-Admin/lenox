@@ -141,7 +141,7 @@
             align-items: center;
             justify-content: center;
         }
-        .lightbox-content.instagram-wrapper:after {
+        .lightbox-content.instagram-wrapper:after, .lightbox-content .facebook-thumb:after {
             content: "";
             background: url(http://localhost:8000/assets/img/play-button.svg);
             height: 138px;
@@ -152,6 +152,21 @@
             right: 0;
             margin: 0 auto;
             pointer-events: none;
+        }
+        .lightbox-content .facebook-thumb:after {
+            content: "";
+            background: url(http://localhost:8000/assets/img/play-button.svg);
+            height: 138px;
+            width: 138px;
+            z-index: 1;
+            left: 0;
+            position: absolute;
+            right: 0;
+            margin: auto;
+            pointer-events: none;
+            top:0;
+            bottom:0;
+
         }
                 .lightbox-custom img,
         .lightbox-custom video {
@@ -291,6 +306,17 @@
         .slide-content, .video-wrapper {
             position: relative;
             height: 100%;
+        }
+        .facebook-thumb+.play-button-overlay {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .facebook-thumb+.play-button-overlay img{
+            width: 138px;
+            height: 138px;
         }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
@@ -679,14 +705,9 @@
                     } else if (/facebook\.com/.test(videoUrl)) {
                         // Show a thumbnail with play icon, open video URL in new tab
                         iframe = `
-                            <div onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; padding-top: 56.25%; background-color: #000;">
-                                <img src="https://www.facebook.com/images/fb_icon_325x325.png" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3;">
-                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
-                                    <svg width="64" height="64" viewBox="0 0 64 64" fill="#fff" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="32" cy="32" r="32" fill="rgba(0,0,0,0.6)"/>
-                                        <polygon points="26,20 46,32 26,44" fill="#fff"/>
-                                    </svg>
-                                </div>
+                            <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 56.25%; background-color: #000;">
+                                <img src="{{ asset('assets/img/facebook-thumb.jpg') }}" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                                
                             </div>
                         `;
                     }
