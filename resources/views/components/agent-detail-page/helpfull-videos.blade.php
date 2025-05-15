@@ -9,10 +9,10 @@
                             $titleKey = $videoKey . '_title';
                             $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : 'Untitled Video';
                             $videoUrl = $user->$videoKey;
-                            $iframe = getIframeOnVideoUrl($videoUrl, false);
+                            // $iframe = getIframeOnVideoUrl($videoUrl, false);
                         @endphp
 
-                        @if (!empty($iframe))
+                        {{-- @if (!empty($iframe)) --}}
                             <div class="slide" data-video-url="{{ $videoUrl }}" data-video-title="{{ $videoTitle }}">
                                 <div class="slide-title">
                                     <h3>{{ $videoTitle }}</h3>
@@ -21,7 +21,7 @@
                                     {!! $iframe !!}
                                 </div>
                             </div>
-                        @endif
+                        {{-- @endif --}}
                     @endif
                 @endforeach
             </div>

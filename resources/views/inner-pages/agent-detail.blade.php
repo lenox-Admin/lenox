@@ -676,6 +676,19 @@
                         iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
                     } else if (/tiktok\.com/.test(videoUrl)) {
                         iframe = `<blockquote class="tiktok-embed" cite="${videoUrl}" style="width: 100%; height: 600px"><section></section></blockquote>`;
+                    } else if (/facebook\.com/.test(videoUrl)) {
+                        // Show a thumbnail with play icon, open video URL in new tab
+                        iframe = `
+                            <div onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; padding-top: 56.25%; background-color: #000;">
+                                <img src="https://www.facebook.com/images/fb_icon_325x325.png" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3;">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                    <svg width="64" height="64" viewBox="0 0 64 64" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="32" cy="32" r="32" fill="rgba(0,0,0,0.6)"/>
+                                        <polygon points="26,20 46,32 26,44" fill="#fff"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        `;
                     }
 
                     return iframe;
