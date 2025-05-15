@@ -60,7 +60,7 @@
                                                         <td width="270" style="padding:15px;">
                                                             <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                                                 {{-- <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;"> --}}
-                                                                <img src="{{ media_url($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;">
+                                                                <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;">
                                                             </a>
                                                         </td>
                                                         <td style="padding:15px; vertical-align: top;">
@@ -79,9 +79,36 @@
                                                                     optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                                                             </p>
                                                             <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
-                                                                {{-- Key Features:
-                                                                <span style="color:#E63946; font-weight: 700;">Feature1,
-                                                                    Feature2, Feature3</span> --}}
+                                                                @if ($ad->beds != '')                                                                    
+                                                                    Beds: 
+                                                                    <span style="color:#2A4089; font-weight: 700;">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</span>,
+                                                                @endif
+                                                                @php
+                                                                    $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
+                                                                    $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+                                                                    $baths = $attachedBath + $halfBath;
+                                                                @endphp
+                                                                @if ($baths)
+                                                                    Baths:
+                                                                    <span style="color:#2A4089; font-weight: 700;">{{ $baths }}</span>,
+                                                                @endif
+                                                                @php
+                                                                    $sqFtValue = '';
+                                                                    if ($ad->category == 'commercial_rental' && $ad->space_available) {
+                                                                        $sqFtValue = $ad->space_available;
+                                                                    } else if ($ad->category == 'commercial_sale' && $ad->building_size) {
+                                                                        $sqFtValue = $ad->building_size;
+                                                                    } else if ($ad->square_unit_space) {
+                                                                        $sqFtValue = $ad->square_unit_space;
+                                                                    }
+                                                                @endphp
+                                                                @if ($sqFtValue)                                                                    
+                                                                    Sq Ft:
+                                                                    <span style="color:#2A4089; font-weight: 700;">{{ $sqFtValue }}</span>
+                                                                @endif
+                                                                <br>
+                                                                Property Type:
+                                                                <span style="color:#2A4089; font-weight: 700;">{{ $ad->sale_type_text }}</span>
                                                             </p>
                                                         </td>
                                                     </tr>
@@ -116,15 +143,36 @@
                                                                 optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
                                                         </p>
                                                         <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
-                                                            Beds: 
-                                                            <span style="color:#2A4089; font-weight: 700;">123</span>,
-                                                            Baths:
-                                                            <span style="color:#2A4089; font-weight: 700;">123</span>,
-                                                            Sq Ft:
-                                                            <span style="color:#2A4089; font-weight: 700;">123</span>
+                                                            @if ($ad->beds != '')                                                                    
+                                                                Beds: 
+                                                                <span style="color:#2A4089; font-weight: 700;">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</span>,
+                                                            @endif
+                                                            @php
+                                                                $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
+                                                                $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+                                                                $baths = $attachedBath + $halfBath;
+                                                            @endphp
+                                                            @if ($baths)
+                                                                Baths:
+                                                                <span style="color:#2A4089; font-weight: 700;">{{ $baths }}</span>,
+                                                            @endif
+                                                            @php
+                                                                $sqFtValue = '';
+                                                                if ($ad->category == 'commercial_rental' && $ad->space_available) {
+                                                                    $sqFtValue = $ad->space_available;
+                                                                } else if ($ad->category == 'commercial_sale' && $ad->building_size) {
+                                                                    $sqFtValue = $ad->building_size;
+                                                                } else if ($ad->square_unit_space) {
+                                                                    $sqFtValue = $ad->square_unit_space;
+                                                                }
+                                                            @endphp
+                                                            @if ($sqFtValue)                                                                    
+                                                                Sq Ft:
+                                                                <span style="color:#2A4089; font-weight: 700;">{{ $sqFtValue }}</span>
+                                                            @endif
                                                             <br>
                                                             Property Type:
-                                                            <span style="color:#2A4089; font-weight: 700;">Feature1</span>
+                                                            <span style="color:#2A4089; font-weight: 700;">{{ $ad->sale_type_text }}</span>
                                                         </p>
                                                     </td>
                                                 </tr>

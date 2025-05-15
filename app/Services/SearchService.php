@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Ad;
 use App\User;
+use Carbon\Carbon;
 use App\SaveSearch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -53,11 +54,16 @@ class SearchService
 
             ->when($request->has('id') && !empty($request->id), function ($query) use ($request) {
                 return $query->where('id', $request->id);
+            })
+            ->when($request->has('last24hrs') && !empty($request->last24hrs), function ($query) {
+                return $query->where(function ($q) {
+                    $q->where('created_at', '>=', Carbon::now()->subDay())
+                      ->orWhere('updated_at', '>=', Carbon::now()->subDay());
+                });
             });
 
 
         $ads = self::applyFilters($ads, $request);
-
         // TODO change in DB and then use
 		// $ads_per_page = get_option('ads_per_page');
 		$ads = $ads->paginate(10);
@@ -78,12 +84,6 @@ class SearchService
      */
     public static function applyFilters($ads, Request $request)
     {
-        // Helper function to check if a value is not empty
-        function isNotEmpty($value): bool
-        {
-            return !empty($value);
-        }
-
         if($request->street_number) {
             $ads = $ads->where ( function ($ads) use ($request) {
                 $ads->where('street_num', 'LIKE', "%$request->street_number%")
@@ -258,65 +258,80 @@ class SearchService
     }
 
     public static function processNewProperty($propertyId) {
-        try{
+        \Log::channel('saveSearchEmails')->info("------ Right Away Email Started ------ " . Carbon::now());
+    
+        try {
             // Get property details
             $property = self::getPropertyDetails($propertyId);
             if (!$property) {
                 return ['error' => 'Property not found'];
             }
-
+    
             // Get all saved searches
             $savedSearches = self::getAllSavedSearches();
-            $notifiedUsers = [];
+            $notifiedUsers = []; // Store notified emails here
+    
             foreach ($savedSearches as $saveSearch) {
                 $queryParam = $saveSearch->query_param . "&id=$property->id";
                 $request = self::requestFromQueryString($queryParam);
                 $results = self::getSearchResults($request);
-                if($results->isNotEmpty()) {
-                    foreach($results as $ad) {
+    
+                if (!$results->isEmpty()) {
+                    foreach ($results as $ad) {
                         $user = $saveSearch->user;
-                        // $user = self::getUserDetails($search['user_id']);
-                        // if (!empty($user) && !empty($user['email'])) {
-                        //     $mail = Mail::send('emails.savesearch_email', compact('ad', 'user', 'saveSearch', 'request'), function ($m) {
-                        //         $m->from(get_option('email_address'), get_option('site_name'));
-                        //         // $m->to($user->email)->subject('Save Search Alert');
-                        //         $m->to('karan.jadav@growexx.com')->subject('Save Search Alert');
-                        //     });
-                        return View::make('emails.savesearch_email', compact('ad', 'user', 'saveSearch', 'request'))->render();
-                        // }
+    
+                        if (!empty($user) && !empty($user->email)) {
+                            if (in_array($user->email, $notifiedUsers)) {
+                                \Log::channel('saveSearchEmails')->info("Skipped duplicate email for " . $user->email);
+                                continue;
+                            }
+    
+                            \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode(['id' => $ad->id, 'slug' => $ad->slug]));
+                            \Log::channel('saveSearchEmails')->info("------ Sending Email To ------ " . $user->email);
+    
+                            Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user) {
+                                $m->from(get_option('email_address'), get_option('site_name'));
+                                $m->to($user->email)->subject('Save Search Alert');
+                            });
+    
+                            $notifiedUsers[] = $user->email; // Mark as notified
+                        }
                     }
                 }
             }
-        }catch(Exception $e) {
-            dd($e);
+        } catch (Exception $e) {
+            \Log::channel('saveSearchEmails')->error($e);
         }
-    }
+    
+        \Log::channel('saveSearchEmails')->info("------ Right Away Email End ------ " . Carbon::now());
+    }    
 
     public static function processRecentPropertiesEmailOnSaveSearches($saveSearch) {
+        \Log::channel('saveSearchEmails')->info("------ Once A Day Email Started ------ " . Carbon::now());
         try{
             if (!$saveSearch && !$saveSearch->query_param) {
                 return false;
             }
-            $queryParam = $saveSearch->query_param;
+            \Log::channel('saveSearchEmails')->info("------ Save Search Details ------ " . json_encode($saveSearch));
+
+            $queryParam = $saveSearch->query_param . '&last24hrs=true';
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
-            // if($ads->isNotEmpty()) {
-            if($ads) {
-                return View::make('emails.savesearch_email', compact('ads', 'saveSearch', 'request'))->render();
-
-                // $user = $saveSearch->user;
-                // if (!empty($user) && !empty($user->email)) {
-                //     $mail = Mail::send('emails.savesearch_email', compact('ad', 'user', 'search', 'request'), function ($m) {
-                //         $m->from(get_option('email_address'), get_option('site_name'));
-                //         // $m->to($user->email)->subject('Save Search Alert');
-                //         $m->to('karan.jadav@growexx.com')->subject('Save Search Alert');
-                //     });
-                //     // return View::make('emails.savesearch_email', compact('ad', 'user', 'search', 'request'))->render();
-                // }
+            $user = $saveSearch->user;
+            if(!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
+                \Log::channel('saveSearchEmails')->info("------ User Email ------ " . $user->email);
+                $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user) {
+                    $m->from(get_option('email_address'), get_option('site_name'));
+                    $m->to($user->email)->subject('Save Search Alert');
+                    // $m->to('karan.jadav@growexx.com')->subject('Save Search Alert');
+                });
+                \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode($ads->pluck('slug', 'id')));
+                // return View::make('emails.savesearch_email', compact('ads', 'saveSearch', 'request'))->render();
             }
         }catch(Exception $e) {
-            dd($e);
+            \Log::channel('saveSearchEmails')->error($e);
         }
+        \Log::channel('saveSearchEmails')->info("------ Once A Day Email Ended ------ " . Carbon::now());
     }
 
     public static function requestFromQueryString($queryString): Request

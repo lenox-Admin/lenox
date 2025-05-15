@@ -94,6 +94,11 @@ return [
             'path' => storage_path('logs/expiry-emails.log'),
             'level' => 'info',
         ],
+        'saveSearchEmails' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/saveSearchEmails.log'),
+            'level' => 'info',
+        ],
     ],
 
 ];

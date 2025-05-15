@@ -842,5 +842,12 @@ if (!function_exists('getIframeOnVideoUrl')) {
 
         return $iframe;
     }
+}
 
+if (!function_exists('isNotEmpty')) {
+    // Helper function to check if a value is not empty
+    function isNotEmpty($value): bool
+    {
+        return !empty($value);
+    }
 }
