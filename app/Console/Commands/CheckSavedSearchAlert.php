@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
-use App\SaveSearch;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Mail;
+use App\SaveSearch;
 use App\Mail\AdExpiryReminder;
+use App\Services\SearchService;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
 
 class CheckSavedSearchAlert extends Command
 {
@@ -15,21 +16,24 @@ class CheckSavedSearchAlert extends Command
 
     public function handle()
     {
-        die('test');
-        SavedSearch::join('users', 'saved_searches.user_id', '=', 'users.id')
-        ->where('saved_searches.alert', 'daily')
-        ->select('users.email', 'saved_searches.*')
-        ->orderBy('users.id')
-        ->chunk(100, function ($savedSearches) {
-            $grouped = $savedSearches->groupBy('email');
-            foreach ($grouped as $email => $searches) {
-                Mail::send('emails.save_search_email', ['data' =>  $request->all()], function ($m) {
-                    $m->from(get_option('email_address'), get_option('site_name'));
-                    $m->to(\App\Constants::RECIPIENTS)->subject('Save Search Alert');
-                });
-            }
-        });
+        try{
+            $builder = SaveSearch::join('users', 'save_search.user_id', '=', 'users.id')
+                ->where('save_search.alert', 'daily')
+                ->select('users.email', 'save_search.*')
+                ->orderBy('users.id');
+            $builder->chunk(100, function ($savedSearches) use (&$html) {
+                $grouped = $savedSearches->groupBy('email');
+                foreach ($grouped as $email => $searches) {
+                    foreach ($searches as $searcheItem) {
+                        SearchService::processRecentPropertiesEmailOnSaveSearches($searcheItem);
+                    }
+                }
+            });
+        }catch(Exception $e) {
+            \Log::channel('saveSearchEmails')->error($e);
+            $this->error('Something went wrong! Please check logs.');
+        }
 
-        $this->info('Checked ads for expiry and sent reminders.');
+        $this->info('Saved search properties emails are sent!');
     }
 }

@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Yajra\Datatables\Datatables;
 use App\SaveSearch;
 use \App\Constants;
+use App\Services\SearchService;
+use Illuminate\Support\Facades\View;
 
 class NewDashboardController extends Controller
 {
