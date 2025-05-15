@@ -161,8 +161,7 @@
                                                             <label for="assoc_fee" class="form-label">HOA Fee Frequency * </label>
                                                             <select class="form-control" id="assoc_fee" name="assoc_fee" required>
                                                                 <option value="" disabled selected>Select HOA Fee Frequency</option>
-                                                                @foreach (["Per Month", "Quarterly", "
-                                                                "] as $item)
+                                                                @foreach (["Per Month", "Quarterly"] as $item)
                                                                     <option value="{{ $item }}" @if(@$ad->assoc_fee == $item) selected @endif>{{ $item }}</option>
                                                                 @endforeach
                                                             </select>

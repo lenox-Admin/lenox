@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use App\Ad;
 use DB;
-use App\Media;
-use App\Neighborhood;
+use App\Ad;
 use App\User;
+use App\Media;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Storage;
+use App\Neighborhood;
+use Illuminate\Http\Request;
+use App\Services\SearchService;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Input;
 use Intervention\Image\Facades\Image;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 
 class PropertyController extends Controller
@@ -26,6 +27,7 @@ class PropertyController extends Controller
             if($step == 'success' && isset($ad->id)) {
                 $ad->status = 1;
                 $ad->save();
+                SearchService::processNewProperty($ad->id);
                 return redirect()->route('new-dashboard.property.success');
             }
             $data['ad'] = $ad;

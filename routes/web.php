@@ -12,9 +12,9 @@
 */
 
 use App\Ad;
+use App\SaveSearch;
 use App\Mail\AdExpiryReminder;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\NewDashboardController;
+use App\Services\SearchService;
 
 Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeController@buyerInformation']);
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
@@ -685,18 +685,9 @@ Route::get('/owner-profile-setup', 'PagesController@ownerprofileSetup');
 Route::get('/business-profile-setup', 'PagesController@businessprofileSetup');
 Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentprofileSetup');
 
+
+ 
 Route::get('/reels', 'TestController@reels');
 
 Route::get('property/{ad}/extend-expiry/{token}', 'PropertyController@extendExpiryFromEmail')->name('extendExpiryFromEmail');
 Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyFromEmail')->name('disablePropertyFromEmail');
-
-
-Route::get('/test-expiry-email', function () {
-    $ad = Ad::select('id', 'extend_token', 'end_date', 'status', 'user_id', 'slug', 'sale_type', 'price', 'title')
-    ->with('media_img')->where('id', 1318)->first(); // Replace 123 with a real ad ID that you want to test
-    if (!$ad) {
-        abort(404, 'Ad not found');
-    }
-
-    return new AdExpiryReminder($ad);
-});

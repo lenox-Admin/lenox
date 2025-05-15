@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Input;
 use Intervention\Image\Facades\Image;
+use App\Services\SearchService;
 
 class AdsController extends Controller {
 
@@ -1185,6 +1186,11 @@ public function upload(Request $request) {
 		 * iF add created
 		 */
 		if ($created_ad) {
+			//check save search alert
+
+			$result = SearchService::processNewProperty($created_ad->id);
+
+
 			// Attach all unused media with this ad
 			Media::whereUserId ( $user_id )->whereAdId ( 0 )->whereRef ( 'ad' )->update ( [ 
 					'ad_id' => $created_ad->id 
