@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use App\SaveSearch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -55,8 +56,8 @@ class SearchService
             ->when($request->has('id') && !empty($request->id), function ($query) use ($request) {
                 return $query->where('id', $request->id);
             })
-            ->when($request->has('excludeUser') && !empty($request->excludeUser), function ($query) use ($request) {
-                return $query->where('user_id', '!=', $request->excludeUser);
+            ->when($request->has('excludeUserId') && !empty($request->excludeUserId), function ($query) use ($request) {
+                return $query->where('user_id', '!=', $request->excludeUserId);
             })
             ->when($request->has('last24hrs') && !empty($request->last24hrs), function ($query) {
                 return $query->where(function ($q) {
@@ -271,18 +272,16 @@ class SearchService
             }
     
             // Get all saved searches
-            $savedSearches = self::getAllSavedSearches();
+            $savedSearches = self::getAllSavedSearches(Auth::user());
             $notifiedUsers = []; // Store notified emails here
-            dd($savedSearches);
             foreach ($savedSearches as $saveSearch) {
                 $user = $saveSearch->user;
                 if (!$user) {
                     return ['error' => 'Save search user not found'];
                 }
-                $queryParam = $saveSearch->query_param . "&id=$property->id&excludeUser=$user->email";
+                $queryParam = $saveSearch->query_param . "&id=$property->id";
                 $request = self::requestFromQueryString($queryParam);
                 $results = self::getSearchResults($request);
-    
                 if (!$results->isEmpty()) {
                     foreach ($results as $ad) {
     
@@ -320,7 +319,7 @@ class SearchService
             }
             \Log::channel('saveSearchEmails')->info("------ Save Search Details ------ " . json_encode($saveSearch));
 
-            $queryParam = $saveSearch->query_param . '&last24hrs=true';
+            $queryParam = $saveSearch->query_param . "&last24hrs=true&excludeUserId=$saveSearch->user_id";
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
             $user = $saveSearch->user;
@@ -329,10 +328,8 @@ class SearchService
                 $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user) {
                     $m->from(get_option('email_address'), get_option('site_name'));
                     $m->to($user->email)->subject('Save Search Alert');
-                    // $m->to('karan.jadav@growexx.com')->subject('Save Search Alert');
                 });
                 \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode($ads->pluck('slug', 'id')));
-                // return View::make('emails.savesearch_email', compact('ads', 'saveSearch', 'request'))->render();
             }
         }catch(Exception $e) {
             \Log::channel('saveSearchEmails')->error($e);
@@ -382,8 +379,11 @@ class SearchService
      *
      * @return array List of saved searches
      */
-    public static function getAllSavedSearches() {
-        return SaveSearch::with('user')->whereNotNull('query_param')->get();
+    public static function getAllSavedSearches($excludeUser = null) {
+        return SaveSearch::with('user')
+            ->when(!empty($excludeUser->id), function($query) use ($excludeUser){
+                $query->where('user_id', '!=', $excludeUser->id);
+            })->whereNotNull('query_param')->get();
     }
 
     /**
