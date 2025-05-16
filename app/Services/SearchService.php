@@ -55,6 +55,9 @@ class SearchService
             ->when($request->has('id') && !empty($request->id), function ($query) use ($request) {
                 return $query->where('id', $request->id);
             })
+            ->when($request->has('excludeUser') && !empty($request->excludeUser), function ($query) use ($request) {
+                return $query->where('user_id', '!=', $request->excludeUser);
+            })
             ->when($request->has('last24hrs') && !empty($request->last24hrs), function ($query) {
                 return $query->where(function ($q) {
                     $q->where('created_at', '>=', Carbon::now()->subDay())
@@ -270,17 +273,20 @@ class SearchService
             // Get all saved searches
             $savedSearches = self::getAllSavedSearches();
             $notifiedUsers = []; // Store notified emails here
-    
+            dd($savedSearches);
             foreach ($savedSearches as $saveSearch) {
-                $queryParam = $saveSearch->query_param . "&id=$property->id";
+                $user = $saveSearch->user;
+                if (!$user) {
+                    return ['error' => 'Save search user not found'];
+                }
+                $queryParam = $saveSearch->query_param . "&id=$property->id&excludeUser=$user->email";
                 $request = self::requestFromQueryString($queryParam);
                 $results = self::getSearchResults($request);
     
                 if (!$results->isEmpty()) {
                     foreach ($results as $ad) {
-                        $user = $saveSearch->user;
     
-                        if (!empty($user) && !empty($user->email)) {
+                        if (!empty($user->email)) {
                             if (in_array($user->email, $notifiedUsers)) {
                                 \Log::channel('saveSearchEmails')->info("Skipped duplicate email for " . $user->email);
                                 continue;

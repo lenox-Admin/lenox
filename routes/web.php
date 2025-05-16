@@ -691,3 +691,7 @@ Route::get('/reels', 'TestController@reels');
 
 Route::get('property/{ad}/extend-expiry/{token}', 'PropertyController@extendExpiryFromEmail')->name('extendExpiryFromEmail');
 Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyFromEmail')->name('disablePropertyFromEmail');
+
+Route::get('/test-email', function () {
+    return SearchService::processNewProperty(1318);
+});
