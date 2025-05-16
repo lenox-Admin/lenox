@@ -386,6 +386,7 @@ class SearchService
      */
     public static function getAllSavedSearches($excludeUser = null) {
         return SaveSearch::with('user')
+            ->where('alert', 'rightAway')
             ->when(!empty($excludeUser->id), function($query) use ($excludeUser){
                 $query->where('user_id', '!=', $excludeUser->id);
             })->whereNotNull('query_param')->get();
