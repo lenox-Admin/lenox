@@ -143,7 +143,7 @@
         }
         .lightbox-content.instagram-wrapper:after, .lightbox-content .facebook-thumb:after {
             content: "";
-            background: url(http://localhost:8000/assets/img/play-button.svg);
+            background: url("{{ asset('assets/img/play-button.svg') }}");
             height: 138px;
             width: 138px;
             z-index: 1;
@@ -155,7 +155,7 @@
         }
         .lightbox-content .facebook-thumb:after {
             content: "";
-            background: url(http://localhost:8000/assets/img/play-button.svg);
+            background: url("{{ asset('assets/img/play-button.svg') }}");
             height: 138px;
             width: 138px;
             z-index: 1;
@@ -595,6 +595,20 @@
                                 </div>
                             </div>
                         `;
+                    } else if (/facebook\.com/.test(videoUrl)) {
+                       // For others: Direct iframe
+                       const iframe = getIframeOnVideoUrl(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail">
+                                    ${iframe}
+                                    <div class="play-button-overlay" onclick="window.open('${videoUrl}', '_blank')">
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
                     } else {
                         // For others: Direct iframe
                         const iframe = getIframeOnVideoUrl(videoUrl);
@@ -608,8 +622,7 @@
                                 </div>
                             </div>
                         `;
-                    }
-
+                    } 
                     $slide.html(`
                         <div class="slide-title">
                             <h3>${videoTitle}</h3>
@@ -623,6 +636,7 @@
                 $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
                     const videoUrl = $(this).data('video-url');
                     if (!videoUrl) return;
+                    if (/facebook\.com/.test(videoUrl)) return;
                     updateLightbox();
                 });
 
@@ -707,7 +721,6 @@
                         iframe = `
                             <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 56.25%; background-color: #000;">
                                 <img src="{{ asset('assets/img/facebook-thumb.jpg') }}" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
-                                
                             </div>
                         `;
                     }
@@ -746,6 +759,8 @@
 
                 // ✅ Open lightbox for video or image
                 $wrapper.on("click", ".video-thumbnail", function() {
+                    const videoUrl = $(this).data("video-url");
+                    if (!videoUrl) return;
                     let $clickedSlide = $(this).closest(".slide");
                     lightboxIndex = $clickedSlide.index();
                     updateLightbox();

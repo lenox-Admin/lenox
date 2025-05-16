@@ -114,12 +114,12 @@
     position: relative;
     width: 100%;
     /* Ensures the container takes up the full width of its parent */
-    height: 0;
+    /* height: 0; */
     /* Initial height is set to 0 to maintain the aspect ratio */
 }
 
 .ratio-16x9 {
-    padding-top: 90.25%;
+    padding-top: 56.25%;
     /* Aspect ratio = (9 / 16) * 100 */
 }
 

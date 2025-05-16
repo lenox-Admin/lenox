@@ -838,7 +838,18 @@ if (!function_exists('getIframeOnVideoUrl')) {
             $iframe = "<blockquote class='instagram-media' data-instgrm-permalink='$videoUrl' data-instgrm-version='14' style='width: 100%'></blockquote>";
         } elseif (strpos($videoUrl, 'tiktok.com') !== false) {
             $iframe = "<blockquote class='tiktok-embed' cite='$videoUrl' style='width: 100%; height: 600px'><section></section></blockquote>";
+        } elseif (strpos($videoUrl, 'facebook.com') !== false) {
+            $thumbnail = asset('assets/img/facebook-thumb.jpg');
+            $playIcon = asset('assets/img/play-button.svg');
+        
+            $iframe = '<div class="facebook-video" style="position: relative; width: 100%; padding-top: 56.25%; background-color: #000; cursor: pointer;" onclick="window.open(`' .$videoUrl .'`, `_blank`)">
+                <img src="'.$thumbnail.'" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                <div class="play-button-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <img src="'.$playIcon.'" alt="Play" style="width: 150px; height: 150px;">
+                </div>
+            </div>';
         }
+        
 
         return $iframe;
     }
