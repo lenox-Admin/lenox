@@ -294,18 +294,23 @@ class SearchService
                             \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode(['id' => $ad->id, 'slug' => $ad->slug]));
                             \Log::channel('saveSearchEmails')->info("------ Sending Email To ------ " . $user->email);
     
-                            Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user) {
-                                $m->from(get_option('email_address'), get_option('site_name'));
-                                $m->to($user->email)->subject('Save Search Alert');
-                            });
+                            // Email sending block with try-catch
+                            try {
+                                Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user) {
+                                    $m->from(get_option('email_address'), get_option('site_name'));
+                                    $m->to($user->email)->subject('Save Search Alert');
+                                });
     
-                            $notifiedUsers[] = $user->email; // Mark as notified
+                                $notifiedUsers[] = $user->email; // Mark as notified
+                            } catch (\Exception $mailEx) {
+                                \Log::channel('saveSearchEmails')->error("Failed to send email to " . $user->email . ": " . $mailEx->getMessage());
+                            }
                         }
                     }
                 }
             }
-        } catch (Exception $e) {
-            \Log::channel('saveSearchEmails')->error($e);
+        } catch (\Exception $e) {
+            \Log::channel('saveSearchEmails')->error("General error: " . $e->getMessage());
         }
     
         \Log::channel('saveSearchEmails')->info("------ Right Away Email End ------ " . Carbon::now());

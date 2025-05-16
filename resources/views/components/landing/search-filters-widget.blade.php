@@ -500,7 +500,7 @@
                                     <select class="form-control" name="alert_notification" id="alert_notification">
                                         <option value="rightAway">Right Away</option>
                                         <option value="daily">Once a Day</option>
-                                        <option value="no">No e-mail notification please</option>
+                                        <option value="no">No email notification please</option>
                                     </select>
                                 </div>
                             </div>
