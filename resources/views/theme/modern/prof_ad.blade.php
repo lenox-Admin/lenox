@@ -139,8 +139,34 @@
             align-items: center;
             justify-content: center;
         }
+        .lightbox-content.instagram-wrapper:after, .lightbox-content .facebook-thumb:after {
+            content: "";
+            background: url("{{ asset('assets/img/play-button.svg') }}");
+            height: 138px;
+            width: 138px;
+            z-index: 1;
+            left: 0;
+            position: absolute;
+            right: 0;
+            margin: 0 auto;
+            pointer-events: none;
+        }
+        .lightbox-content .facebook-thumb:after {
+            content: "";
+            background: url("{{ asset('assets/img/play-button.svg') }}");
+            height: 138px;
+            width: 138px;
+            z-index: 1;
+            left: 0;
+            position: absolute;
+            right: 0;
+            margin: auto;
+            pointer-events: none;
+            top:0;
+            bottom:0;
 
-        .lightbox-custom img,
+        }
+                .lightbox-custom img,
         .lightbox-custom video {
             width: 100%;
             max-height: 100%;
@@ -263,6 +289,7 @@
         #read-more-text hr {
             margin: 0;
         }
+
         .mt-100 {
             margin-top: 100px
         }
@@ -278,7 +305,17 @@
             position: relative;
             height: 100%;
         }
-
+        .facebook-thumb+.play-button-overlay {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .facebook-thumb+.play-button-overlay img{
+            width: 138px;
+            height: 138px;
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
@@ -324,7 +361,7 @@
                         <div class="row">
                             <div class="col-md-7 text-center agent-video-container">
                                 @php
-                                    $iframe = getIframeOnVideoUrl($user->video);
+                                    $iframe = getIframeOnVideoUrl($user->video, false);
                                 @endphp
                                 <div class="video-cover">
                                     <div class="cover-main">
@@ -578,11 +615,25 @@
                                 <div class="video-thumbnail" data-video-url="${videoUrl}">
                                     <img src="${thumb}" alt="Video Thumbnail">
                                     <div class="play-button">
-                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
                                     </div>
                                 </div>
                             </div>
                         `;
+                    } else if (/facebook\.com/.test(videoUrl)) {
+                       // For others: Direct iframe
+                       const iframe = getIframeOnVideoUrl(videoUrl);
+                        contentHtml = `
+                            <div class="video-wrapper">
+                                <div class="video-thumbnail">
+                                    ${iframe}
+                                    <div class="play-button-overlay" onclick="window.open('${videoUrl}', '_blank')">
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
                     } else {
                         // For others: Direct iframe
                         const iframe = getIframeOnVideoUrl(videoUrl);
@@ -591,13 +642,12 @@
                                 <div class="video-thumbnail" data-video-url="${videoUrl}">
                                     ${iframe}
                                     <div class="play-button-overlay" data-video-url="${videoUrl}">
-                                        <img src="/assets/img/play-button.svg" alt="Play" />
+                                        <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
                                     </div>
                                 </div>
                             </div>
                         `;
-                    }
-
+                    } 
                     $slide.html(`
                         <div class="slide-title">
                             <h3>${videoTitle}</h3>
@@ -611,6 +661,7 @@
                 $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
                     const videoUrl = $(this).data('video-url');
                     if (!videoUrl) return;
+                    if (/facebook\.com/.test(videoUrl)) return;
                     updateLightbox();
                 });
 
@@ -684,12 +735,19 @@
                     } else if (/vimeo/.test(videoUrl)) {
                         let match = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
                         if (match && match[1]) {
-                            iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}?autoplay=${autoplayParam}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                            iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                         }
                     } else if (/instagram\.com/.test(videoUrl)) {
                         iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
                     } else if (/tiktok\.com/.test(videoUrl)) {
                         iframe = `<blockquote class="tiktok-embed" cite="${videoUrl}" style="width: 100%; height: 600px"><section></section></blockquote>`;
+                    } else if (/facebook\.com/.test(videoUrl)) {
+                        // Show a thumbnail with play icon, open video URL in new tab
+                        iframe = `
+                            <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 56.25%; background-color: #000;">
+                                <img src="{{ asset('assets/img/facebook-thumb.jpg') }}" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"> 
+                            </div>
+                        `;
                     }
 
                     return iframe;
@@ -726,6 +784,8 @@
 
                 // ✅ Open lightbox for video or image
                 $wrapper.on("click", ".video-thumbnail", function() {
+                    const videoUrl = $(this).data("video-url");
+                    if (!videoUrl) return;
                     let $clickedSlide = $(this).closest(".slide");
                     lightboxIndex = $clickedSlide.index();
                     updateLightbox();
@@ -969,6 +1029,42 @@
                         }
                     }
                 });
+            });
+        });
+        $(document).ready(function () {
+            function markLightboxIfInstagram(node) {
+                const $node = $(node);
+                const src = $node.attr('src') || '';
+                if (src.includes('instagram.com')) {
+                    const $lightbox = $node.closest('.lightbox-content');
+                    if ($lightbox.length && !$lightbox.hasClass('instagram-wrapper')) {
+                        $lightbox.addClass('instagram-wrapper');
+                        console.log('✅ .instagram-wrapper added to .lightbox-content');
+                    }
+                }
+            }
+
+            const observer = new MutationObserver((mutationsList) => {
+                mutationsList.forEach((mutation) => {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.nodeType === 1) {
+                            
+                            if (node.tagName === 'IFRAME') {
+                                markLightboxIfInstagram(node);
+                            }
+
+                            const iframes = node.querySelectorAll?.('iframe') || [];
+                            iframes.forEach((iframe) => {
+                                markLightboxIfInstagram(iframe);
+                            });
+                        }
+                    });
+                });
+            });
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
             });
         });
     </script>
