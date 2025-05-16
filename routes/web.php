@@ -695,4 +695,6 @@ Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyF
 
 Route::get('/call-save-search-cron', function() {
     Artisan::call("ads:save-search-alert");
+
+    return false;
 });
