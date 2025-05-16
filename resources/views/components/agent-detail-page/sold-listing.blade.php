@@ -21,7 +21,7 @@
                                         <div class="prop-address">{{ $user->{"agent_addy$fieldKey"} }}</div>
                                     @endif
                                     @if ($user->{"agent_rep$fieldKey"})
-                                        <p>Sale role: {{ ucwords($user->{"agent_rep$fieldKey"}) }}</p>
+                                        <p>Assisted {{ ucwords($user->{"agent_rep$fieldKey"}) }}</p>
                                     @endif
                                     @if ($user->{"agent_sold$fieldKey"})
                                         <div class="price">${{ number_format($user->{"agent_sold$fieldKey"}) }}</div>
