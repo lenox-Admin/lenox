@@ -15,6 +15,7 @@ use App\Ad;
 use App\SaveSearch;
 use App\Mail\AdExpiryReminder;
 use App\Services\SearchService;
+use App\Http\Controllers\ProfileController;
 
 Route::get('buyer-information', ['as' => 'buyer_information', 'uses'=>'HomeController@buyerInformation']);
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses'=>'HomeController@sellerInformation']);
