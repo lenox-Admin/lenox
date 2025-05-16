@@ -162,7 +162,7 @@
                             <select name="alert_frequency" class="form-control" id="editAlert">
                                 <option value="rightAway">Right Away</option>
                                 <option value="daily">Once a Day</option>
-                                <option value="no">No e-mail notification please</option>
+                                <option value="no">No email notification please</option>
                             </select>
                         </div>
 
@@ -191,7 +191,7 @@ $(document).ready(function() {
     const alertFrequencyMap = {
             'rightAway': 'Right Away',
             'daily': 'Once a Day',
-            'no': 'No e-mail notification please'
+            'no': 'No email notification please'
         };
         
         // Format alert frequency display in the table
