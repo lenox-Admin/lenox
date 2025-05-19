@@ -322,9 +322,9 @@ class SearchService
             if (!$saveSearch && !$saveSearch->query_param) {
                 return false;
             }
-            \Log::channel('saveSearchEmails')->info("------ Save Search Details ------ " . json_encode($saveSearch));
-
-            $queryParam = $saveSearch->query_param . "&excludeUserId=$saveSearch->user_id";
+            $queryParam = $saveSearch->query_param . "&last24hrs=true&excludeUserId=$saveSearch->user_id";
+            \Log::channel('saveSearchEmails')->info("------ Save Search Query Param ------ " . $queryParam);
+            
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
             $user = $saveSearch->user;
