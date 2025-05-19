@@ -34,7 +34,7 @@
                                     <td align="center"
                                         style="padding: 15px 15px 60px; font-size:20px; font-weight: 400; line-height: 30px; color:#000000;">
                                         @php
-                                            $forSaleOrRent = (strpos($request->category, 'sale') === false) ? 'for sale' : 'for rent'; 
+                                            $forSaleOrRent = (strpos($request->category, 'sale') !== false) ? 'for sale' : 'for rent';
                                         @endphp
                                         <p style="margin: 0;">New Listing {{ $forSaleOrRent }} in Rhode Island from
                                             1-800RealEstate.com
