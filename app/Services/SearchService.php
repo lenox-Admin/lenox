@@ -328,10 +328,10 @@ class SearchService
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
             foreach($ads as $ad) {
-                dump(media_url_without_public($ad->feature_img));
-                dump(media_url($ad->feature_img));
+                \Log::channel('saveSearchEmails')->info("------ media_url_without_public ------ " . media_url_without_public($ad->feature_img));
+                \Log::channel('saveSearchEmails')->info("------ media_url ------ " . media_url($ad->feature_img));
             }
-            exit;
+            dd(111);
             $user = $saveSearch->user;
             if(!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
                 \Log::channel('saveSearchEmails')->info("------ User Email ------ " . $user->email);
