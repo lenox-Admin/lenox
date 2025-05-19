@@ -59,6 +59,10 @@
                                                     <tr>
                                                         <td width="270" style="padding:15px;">
                                                             <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                @php
+                \Log::channel('saveSearchEmails')->info("------ shared images ------ " . media_url_without_public($ad->feature_img));
+
+                                                                @endphp
                                                                 {{-- <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;"> --}}
                                                                 <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;">
                                                             </a>
