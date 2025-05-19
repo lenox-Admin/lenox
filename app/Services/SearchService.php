@@ -324,9 +324,14 @@ class SearchService
             }
             \Log::channel('saveSearchEmails')->info("------ Save Search Details ------ " . json_encode($saveSearch));
 
-            $queryParam = $saveSearch->query_param . "&last24hrs=true&excludeUserId=$saveSearch->user_id";
+            $queryParam = $saveSearch->query_param . "&excludeUserId=$saveSearch->user_id";
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
+            foreach($ads as $ad) {
+                dump(media_url_without_public($ad->feature_img));
+                dump(media_url($ad->feature_img));
+            }
+            exit;
             $user = $saveSearch->user;
             if(!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
                 \Log::channel('saveSearchEmails')->info("------ User Email ------ " . $user->email);
