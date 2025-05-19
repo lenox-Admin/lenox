@@ -331,16 +331,16 @@ class SearchService
                 \Log::channel('saveSearchEmails')->info("------ media_url_without_public ------ " . media_url_without_public($ad->feature_img));
                 \Log::channel('saveSearchEmails')->info("------ media_url ------ " . media_url($ad->feature_img));
             }
-            dd(111);
-            $user = $saveSearch->user;
-            if(!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
-                \Log::channel('saveSearchEmails')->info("------ User Email ------ " . $user->email);
-                $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user) {
-                    $m->from(get_option('email_address'), get_option('site_name'));
-                    $m->to($user->email)->subject('Save Search Alert');
-                });
-                \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode($ads->pluck('slug', 'id')));
-            }
+            // dd(111);
+            // $user = $saveSearch->user;
+            // if(!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
+            //     \Log::channel('saveSearchEmails')->info("------ User Email ------ " . $user->email);
+            //     $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user) {
+            //         $m->from(get_option('email_address'), get_option('site_name'));
+            //         $m->to($user->email)->subject('Save Search Alert');
+            //     });
+            //     \Log::channel('saveSearchEmails')->info("------ Property Details ------ " . json_encode($ads->pluck('slug', 'id')));
+            // }
         }catch(Exception $e) {
             \Log::channel('saveSearchEmails')->error($e);
         }
