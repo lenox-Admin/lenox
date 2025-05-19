@@ -745,17 +745,32 @@
 
                     $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
                     $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
+
+                    // Instagram embed handling
                     if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
-                        instgrm.Embeds.process(); // process blockquote
+                        instgrm.Embeds.process();
                     } else {
-                        // Load script again if needed
-                        let script = document.createElement('script');
-                        script.src = "https://www.instagram.com/embed.js";
-                        script.async = true;
-                        document.body.appendChild(script);
+                        let instaScript = document.createElement('script');
+                        instaScript.src = "https://www.instagram.com/embed.js";
+                        instaScript.async = true;
+                        document.body.appendChild(instaScript);
+                    }
+
+                    // TikTok embed handling
+                    if (window.tiktokEmbedLoad === undefined) {
+                        let tiktokScript = document.createElement('script');
+                        tiktokScript.src = "https://www.tiktok.com/embed.js";
+                        tiktokScript.async = true;
+                        tiktokScript.onload = () => {
+                            window.tiktokEmbedLoad = true;
+                        };
+                        document.body.appendChild(tiktokScript);
+                    } else {
+                        if (typeof window.tiktok !== 'undefined' && typeof window.tiktok.load === 'function') {
+                            window.tiktok.load();
+                        }
                     }
                 }
-
 
                 // ✅ Open lightbox for video or image
                 $wrapper.on("click", ".video-thumbnail", function() {
