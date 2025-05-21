@@ -9,7 +9,7 @@
                             $titleKey = $videoKey . '_title';
                             $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : 'Untitled Video';
                             $videoUrl = $user->$videoKey;
-                            $iframe = getIframeOnVideoUrl($videoUrl, false);
+                            // $iframe = getIframeOnVideoUrl($videoUrl, false);
                         @endphp
 
                         @if (!empty($iframe))

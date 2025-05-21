@@ -166,8 +166,6 @@ class SearchService
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
-            'min_sqft' => 'space_available',
-            'max_sqft' => 'space_available',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
@@ -176,6 +174,18 @@ class SearchService
             'min_building_size' => 'building_size',
             'max_building_size' => 'building_size',
         ];
+
+        if (!empty($request->category) && $request->category == 'commercial_rental') {
+            $filterableFields += [
+                'min_sqft' => 'space_available',
+                'max_sqft' => 'space_available',
+            ];
+        } else {
+            $filterableFields += [
+                'min_sqft' => 'square_unit_space',
+                'max_sqft' => 'square_unit_space',
+            ];
+        }
 
         foreach ($filterableFields as $requestField => $dbField) {
             if ($request->has($requestField) && isNotEmpty($request->$requestField)) {

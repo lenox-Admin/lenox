@@ -47,7 +47,6 @@ async function applyAndSubmitFilter(page = false) {
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
     let searchTerms = $('#searchTerms').val();
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
-    // console.log('formData---', formData);
     let params = new URLSearchParams(formData);
     let summaryData = {};
     const selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();

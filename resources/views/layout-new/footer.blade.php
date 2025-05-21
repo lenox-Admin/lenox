@@ -750,9 +750,6 @@
 <script src="{{ asset('assets/select2-3.5.3/select2.min.js') }}"></script>
 <!-- Instagram Embed Script -->
 <script async src="https://www.instagram.com/embed.js"></script>
- 
-<!-- TikTok Embed Script -->
-<script async src="https://www.tiktok.com/embed.js"></script>
 <script>
     if (window.instgrm && typeof instgrm.Embeds.process === 'function') {
         instgrm.Embeds.process();

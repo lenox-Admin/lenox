@@ -22,9 +22,14 @@
                                 {{ $ad->{"multi_sqft$key"} . " sq. ft." }}
                             @endif
                         </p>
-                        @if (!empty($ad->{"multi_rent$key"}) && !empty($ad->{"multi_lease$key"}))
+                        @if (!empty($ad->{"multi_rent$key"}) || !empty($ad->{"multi_lease$key"}))
                             <p>
-                                ${{ $ad->{"multi_rent$key"} }} per mo. {{ ucwords($ad->{"multi_lease$key"}) }}
+                                @if (!empty($ad->{"multi_rent$key"}))
+                                    ${{ $ad->{"multi_rent$key"} }} per mo.
+                                @endif
+                                @if (!empty($ad->{"multi_lease$key"}))
+                                    {{ ucwords($ad->{"multi_lease$key"}) }}
+                                @endif
                             </p>
                         @endif
                     </div>

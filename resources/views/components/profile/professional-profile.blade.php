@@ -353,7 +353,11 @@
                     @foreach (['video', 'video2', 'video3', 'video4'] as $field)    
                         @if(!empty($userData->$field))
                         <div class="col-md-6 mb-3">
-                            <div class="ratio {{ (strpos($userData->$field, 'facebook.com') !== false) ? 'p-0' : 'ratio-16x9' }}">
+                            @if (strpos($userData->$field, 'facebook.com') !== false || strpos($userData->$field, 'tiktok.com') !== false)
+                                <div class="ratio p-0">
+                            @else
+                                <div class="ratio ratio-16x9">
+                            @endif
                                 {!! getIframeOnVideoUrl($userData->$field, false) !!}
                             </div>
                         </div>

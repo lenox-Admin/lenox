@@ -35,7 +35,7 @@
         Please select your main area of interest today from the choices below.
     </p>
     <div class="container">
-        <form action="" method="POST">
+        <form action="" method="POST" id="submitForm">
             @csrf
             <!-- Main Box -->
             <div class="custom-box">
@@ -137,10 +137,9 @@
     $(document).on('input', '.input-phone', function () {
         formatPhoneNumber(this);
     });
-    $('#submit-btn').on('click', function (e) {
-        e.preventDefault(); // Prevent the default form submission behavior
-        // Update CKEditor instances
-        if(validateCurrentTab($(this))) {
+
+    function submitProfileForm($noValidate = false) {        
+        if(validateCurrentTab($('#submit-btn')) || $noValidate) {
             $('.input-phone').each(function () {
                 $(this).val($(this).val().replace(/-/g, ''));
             });
@@ -148,7 +147,8 @@
             for (instance in CKEDITOR.instances) {
                 CKEDITOR.instances[instance].updateElement();
             }
-            var form_data = $(this).closest('form').serialize();
+
+            var form_data = $('#submitForm').serialize();
 
             $.ajax({
                 url: '{{ route('profile.setup') }}',
@@ -167,8 +167,12 @@
                 }
             });
         }
-    });
+    }
 
+    $('#submit-btn').on('click', function (e) {
+        e.preventDefault();
+        submitProfileForm();
+    });
 </script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -276,7 +280,10 @@ $(document).ready(function () {
         if (isAutoClick) return;
 
         const selectedValue = $(this).val();
-
+        if (selectedValue === 'saveuser') {
+            submitProfileForm(true);
+            return;
+        }
         // Avoid redirecting if already on final destination
         const currentPath = window.location.pathname;
 

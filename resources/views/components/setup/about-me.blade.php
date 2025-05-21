@@ -65,7 +65,7 @@
         </div>
         <div class="col-sm-12">
             <div class="form-group">
-                <button class="form-control next-btn" id="submit-btn">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                <button class="form-control next-btn" type="submit" id="submit-btn">Submit <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </div>

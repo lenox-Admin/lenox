@@ -367,12 +367,17 @@
                                     <div class="cover-main">
                                         <img src="{{ $user->get_photo() }}" alt="">
                                     </div>
-                                    @if ($iframe)
+                                    @if(strpos($user->video, 'facebook.com') !== false || strpos($user->video, 'tiktok.com') !== false)
+                                        <div class="play-button" onclick='window.open("{{ $user->video }}", "_blank")'>
+                                            <img src="{{ asset('assets/img/play-button.svg') }}" alt="play button">
+                                        </div>
+                                    </div>
+                                    @elseif ($iframe)
                                         <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}"
-                                                alt="play button"></div>
+                                            alt="play button"></div>
+                                    </div>
+                                    {!! $iframe !!}
                                     @endif
-                                </div>
-                                {!! $iframe !!}
                             </div>
                             @include('components.professional-detail-page.professional-top-widget')
                         </div>
@@ -620,7 +625,7 @@
                                 </div>
                             </div>
                         `;
-                    } else if (/facebook\.com/.test(videoUrl)) {
+                    } else if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl)) {
                        // For others: Direct iframe
                        const iframe = getIframeOnVideoUrl(videoUrl);
                         contentHtml = `
@@ -661,7 +666,7 @@
                 $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
                     const videoUrl = $(this).data('video-url');
                     if (!videoUrl) return;
-                    if (/facebook\.com/.test(videoUrl)) return;
+                    if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl)) return;
                     updateLightbox();
                 });
 
@@ -740,7 +745,12 @@
                     } else if (/instagram\.com/.test(videoUrl)) {
                         iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
                     } else if (/tiktok\.com/.test(videoUrl)) {
-                        iframe = `<blockquote class="tiktok-embed" cite="${videoUrl}" style="width: 100%; height: 600px"><section></section></blockquote>`;
+                        // Show a thumbnail with play icon, open video URL in new tab
+                        iframe = `
+                            <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 56.25%; background-color: #000;">
+                                <img src="{{ asset('assets/img/tiktok-thumb.jpg') }}" alt="Tiktok Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"> 
+                            </div>
+                        `;
                     } else if (/facebook\.com/.test(videoUrl)) {
                         // Show a thumbnail with play icon, open video URL in new tab
                         iframe = `
