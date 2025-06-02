@@ -21,7 +21,7 @@ class ProfileController extends Controller
     public function setup(Request $request) {
         $user = Auth::user();
         if(!$user->is_basic()) {
-            return redirect()->to('dashboard');
+            return redirect()->to('new-dashboard');
         }
         if($request->ajax()) {
             $input = $request->except(['_token']);
@@ -211,10 +211,10 @@ class ProfileController extends Controller
 
         $userData = $userData->load('media');
 
-        $userData->video = $this->convertToEmbedUrl($userData->video);
-        $userData->video2 = $this->convertToEmbedUrl($userData->video2);
-        $userData->video3 = $this->convertToEmbedUrl($userData->video3);
-        $userData->video4 = $this->convertToEmbedUrl($userData->video4);
+        // $userData->video = $this->convertToEmbedUrl($userData->video);
+        // $userData->video2 = $this->convertToEmbedUrl($userData->video2);
+        // $userData->video3 = $this->convertToEmbedUrl($userData->video3);
+        // $userData->video4 = $this->convertToEmbedUrl($userData->video4);
 
         if (!$userData) {
             return redirect()->route('login')->with('error', 'User not found.');
@@ -584,30 +584,39 @@ class ProfileController extends Controller
 
     public function changePasswordPost(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'old_password' => 'required',
-            'new_password' => 'required|min:6',
+            'new_password' => 'required',
             'new_password_confirmation' => 'required|same:new_password',
         ]);
+
+        if ($validator->fails()) {
+            return redirect()
+                ->route('new-dashboard.change-password') // or URL path
+                ->withErrors($validator)
+                ->withInput();
+        }
 
         // Assuming you have a logged-in user
         $user = auth()->user();
 
-        // Check if the old password matches the user's current password
+        // Check if old password is correct
         if (!Hash::check($request->old_password, $user->password)) {
-            return response()->json([
-                'errors' => ['old_password' => ['The old password is incorrect.']],
-            ], 422);
+            return redirect()
+                ->route('new-dashboard.change-password') // route to your Blade form
+                ->withErrors(['old_password' => 'The old password is incorrect.'])
+                ->withInput();
         }
 
         // Update the user's password
         $user->password = Hash::make($request->new_password);
         $user->save();
 
-        return response()->json([
-            'message' => 'Password changed successfully!',
-        ]);
-    }
+        // Redirect with success flash message
+        return redirect()
+            ->route('new-dashboard.change-password')
+            ->with('success', 'Password changed successfully!');
+        }
 
     // Function to convert YouTube, Dailymotion, Vimeo, TikTok, and Instagram URLs to embed links
     private function convertToEmbedUrl($url)
@@ -628,7 +637,7 @@ class ProfileController extends Controller
         }
 
         if (strpos($url, 'tiktok.com') !== false) {
-            return str_replace("www.tiktok.com/", "www.tiktok.com/embed/", $url);
+            return str_replace("www.tiktok.com/", "www.tiktok.com/", $url);
         }
 
         if (strpos($url, 'instagram.com') !== false) {

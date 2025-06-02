@@ -350,10 +350,10 @@
             <div class="card-body">
                 <h2 class="card-title mb-4">My Videos</h2>
                 <div class="row g-4">
-                    @foreach (['video', 'video2', 'video3', 'video4'] as $field)    
+                    @foreach (['video', 'video2', 'video3', 'video4'] as $field)
                         @if(!empty($userData->$field))
                         <div class="col-md-6 mb-3">
-                            @if (strpos($userData->$field, 'facebook.com') !== false || strpos($userData->$field, 'tiktok.com') !== false)
+                            @if (strpos($userData->$field, 'facebook.com') !== false || strpos($userData->$field, 'tiktok.com') !== false || strpos($userData->$field, 'instagram.com') !== false)
                                 <div class="ratio p-0">
                             @else
                                 <div class="ratio ratio-16x9">
@@ -469,7 +469,7 @@
                             <label class="sub-heading">Hours</label>
                         </div>
                     </div>
-                
+
                     <div class="col-md-6">
                         <div class="mb-3">
                             <label class="text-muted small">Monday</label>
@@ -564,7 +564,7 @@
                             </select>
                             <div class="invalid-feedback">Please enter a valid sub category.</div>
                         </div>
-                        
+
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Company Name *</label>
                             <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
@@ -572,7 +572,7 @@
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Slogan</label>
-                            <input type="text" class="form-control" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}">
+                            <input type="text" class="form-control limit100" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}" pattern="^[a-zA-Z0-9]*$">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number *</label>
@@ -608,7 +608,9 @@
                             <label class="form-label">State *</label>
                             <select class="form-control form-control-select" id="state_select" name="state" required>
                                 <option value="">@lang('app.select_a_state')</option>
-                                <option {{ $userData->state == 'Rhode Island' ? 'selected':'' }}>Rhode Island</option>
+                                @foreach (\App\State::getAllStates() as $item)
+                                    <option value="{{ $item->state_name }}" @if ($userData->state == $item->state_name) selected @endif>{{ $item->state_name }}</option>
+                                @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid state</div>
                         </div>
@@ -622,8 +624,8 @@
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required 
-                                pattern="^\+?[\d\s\-\(\)]{10,20}$" 
+                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required
+                                pattern="^\+?[\d\s\-\(\)]{10,20}$"
                                 placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
@@ -634,7 +636,7 @@
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="website-id" class="form-label">Website</label>
-                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <input type="url" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
                             <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
@@ -653,26 +655,32 @@
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Twitter</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <div class="invalid-feedback">Please enter a valid Twitter URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Facebook</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
+                            <div class="invalid-feedback">Please enter a valid Facebook URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Instagram</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
+                            <div class="invalid-feedback">Please enter a valid Instagram URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Pinterest</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
+                            <div class="invalid-feedback">Please enter a valid Pinterest URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Linkedin</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
+                            <div class="invalid-feedback">Please enter a valid Linkedin URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Tiktok</label>
                             <input type="url" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
+                            <div class="invalid-feedback">Please enter a valid Tiktok URL.</div>
                         </div>
                     </div>
                 </div>
@@ -749,7 +757,7 @@
                             <div class="">
                                 <label class="sub-heading">Years in business</label>
                             </div>
-                            <input type="number" class="form-control" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
+                            <input type="number" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
                         </div>
                     </div>
 
@@ -761,15 +769,15 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 1</label>
-                            <input type="text" class="form-control" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
+                            <input type="text" class="form-control limit50" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 2</label>
-                            <input type="text" class="form-control" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
+                            <input type="text" class="form-control limit50" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 3</label>
-                            <input type="text" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
+                            <input type="text" class="form-control limit50" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
                         </div>
                     </div>
 
@@ -781,27 +789,27 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 1</label>
-                            <input type="text" class="form-control" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 2</label>
-                            <input type="text" class="form-control" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 3</label>
-                            <input type="text" class="form-control" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 4</label>
-                            <input type="text" class="form-control" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 5</label>
-                            <input type="text" class="form-control" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 6</label>
-                            <input type="text" class="form-control" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
+                            <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
                         </div>
                     </div>
 
@@ -914,7 +922,7 @@
 
 @push('page-js')
     <script>
-        window.onload = function () {            
+        window.onload = function () {
             const urlParams = new URLSearchParams(window.location.search);
             const successMessage = urlParams.get('successMessage');
             if(successMessage) {

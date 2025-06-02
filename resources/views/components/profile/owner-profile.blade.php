@@ -62,8 +62,8 @@ input[type='file'] {
     <a target="_blank" class="btn btn-lg view-profile-button view-profileBtn"
         @if ($userData->is_landlord())
             href="{{ route('owner_ad', $userData->id) }}"
-        @else 
-            href="{{ route('agent_ad', $userData->id) }}" 
+        @else
+            href="{{ route('agent_ad', $userData->id) }}"
         @endif >View My Profile
     </a>
 
@@ -427,10 +427,14 @@ input[type='file'] {
                         Helpful Tip Videos
                     </h2>
                     <div class="row g-4">
-                        @foreach (['video2', 'video3', 'video4'] as $field)    
+                        @foreach (['video2', 'video3', 'video4'] as $field)
                             @if(!empty($userData->$field))
                             <div class="col-md-6 mb-3">
-                                <div class="ratio {{ (strpos($userData->$field, 'facebook.com') !== false) ? 'p-0' : 'ratio-16x9' }}">
+                                @if (strpos($userData->$field, 'facebook.com') !== false || strpos($userData->$field, 'tiktok.com') !== false || strpos($userData->$field, 'instagram.com') !== false)
+                                    <div class="ratio p-0">
+                                @else
+                                    <div class="ratio ratio-16x9">
+                                @endif
                                     {!! getIframeOnVideoUrl($userData->$field, false) !!}
                                 </div>
                             </div>
@@ -455,8 +459,8 @@ input[type='file'] {
                             $repField = $key === 0 ? 'agent_rep' : "agent_rep$index";
 
                             $mediaItem = $userData->media->where("img$index", 1)->first();
-                            $imagePath = $mediaItem && file_exists(public_path('files/' . $mediaItem->media_name)) 
-                                            ? asset('files/' . $mediaItem->media_name) 
+                            $imagePath = $mediaItem && file_exists(public_path('files/' . $mediaItem->media_name))
+                                            ? asset('files/' . $mediaItem->media_name)
                                             : asset('uploads/placeholder.png');
 
                             $address = $userData->$field ?? null;
@@ -472,7 +476,7 @@ input[type='file'] {
                                 <img src="{{ $imagePath }}" style="height: 180px" class="img-fluid rounded gallery-img" alt="Work photo">
                                 <p style="font-weight: 400; min-height:58px;">
                                     Address:
-                                    @if (!empty($address))    
+                                    @if (!empty($address))
                                         {{ $address }}
                                     @endif
                                 </p>
@@ -494,7 +498,7 @@ input[type='file'] {
                     @endforeach
                     @if (!$hasProperty)
                         <p>No properties found.</p>
-                    @endif 
+                    @endif
                 </div>
             </div>
 
@@ -509,7 +513,7 @@ input[type='file'] {
                                 <p class="mb-0">{{ !empty($userData->years_bus) ? $userData->years_bus : '-' }}</p>
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="sub-heading">License Number</label>
@@ -534,7 +538,7 @@ input[type='file'] {
                                 </p>
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="sub-heading">Specialities</label>
@@ -552,7 +556,7 @@ input[type='file'] {
                                 </p>
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="sub-heading">Areas served</label>
@@ -610,7 +614,8 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}" maxlength="100" pattern="^[a-zA-Z0-9]*$">
+                                <div class="invalid-feedback">Please enter a valid Title</div>
                             </div>
                         @else
                             <div class="col-md-12 mb-3">
@@ -651,7 +656,9 @@ input[type='file'] {
                             <label class="form-label">State *</label>
                             <select class="form-control-select" id="state_select" name="state" required>
                                 <option value="">@lang('app.select_a_state')</option>
-                                <option {{ $userData->state == 'Rhode Island' ? 'selected':'' }}>Rhode Island</option>
+                                @foreach (\App\State::getAllStates() as $item)
+                                    <option value="{{ $item->state_name }}" @if ($userData->state == $item->state_name) selected @endif>{{ $item->state_name }}</option>
+                                @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid state</div>
                         </div>
@@ -675,7 +682,7 @@ input[type='file'] {
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="website-id" class="form-label">Website</label>
-                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <input type="url" class="form-control url-input" id="website-id" pattern="https?://.+" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
                             <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
@@ -693,27 +700,33 @@ input[type='file'] {
                     <div class="row g-4">
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Twitter</label>
-                            <input type="text" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <input type="url" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <div class="invalid-feedback">Please enter a valid Twitter URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Facebook</label>
                             <input type="text" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
+                            <div class="invalid-feedback">Please enter a valid Facebook URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Instagram</label>
                             <input type="text" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
+                            <div class="invalid-feedback">Please enter a valid Instagram URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Pintrest</label>
                             <input type="text" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
+                            <div class="invalid-feedback">Please enter a valid Pinterest URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Linkedin</label>
                             <input type="text" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
+                            <div class="invalid-feedback">Please enter a valid Linkedin URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Tiktok</label>
                             <input type="text" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
+                            <div class="invalid-feedback">Please enter a valid Tiktok URL.</div>
                         </div>
                     </div>
                 </div>
@@ -732,7 +745,7 @@ input[type='file'] {
                     <div class="row g-3">
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Main Video URL</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
+                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}" >
                             <div class="invalid-feedback">Please enter a valid Url</div>
                         </div>
                     </div>
@@ -825,13 +838,13 @@ input[type='file'] {
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="address-input-1" class="form-label">Address</label>
-                                                        <input type="text" class="form-control" data="{{ $field }}" value="{{ $value }}" id="address-input-{{$index}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
+                                                        <input type="text" class="form-control autocomplete" data="{{ $field }}" value="{{ $value }}" id="address-input-{{$index}}" name="property[{{$key}}][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                                        <input type="text" data-type="number" value="{{ $soldValue }}" class="form-control" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
+                                                        <input type="text" data-type="number" value="{{ $soldValue }}" class="form-control limit-9-digits" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6 col-md-6 d-flex justify-content-center position-relative" style="flex-direction:column">
@@ -933,13 +946,13 @@ input[type='file'] {
                                 <div class="">
                                     <label class="sub-heading">Years in business</label>
                                 </div>
-                                <input type="number" class="form-control" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
+                                <input type="number" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="">
                                     <label class="sub-heading">License Number</label>
                                 </div>
-                                <input type="text" class="form-control" placeholder="Enter License Number" name="license_number" id="license_number" value="{{ $userData->license_number }}">
+                                <input type="text" class="form-control limit-license" placeholder="Enter License Number" name="license_number" id="license_number" value="{{ $userData->license_number }}">
                             </div>
                         </div>
 
@@ -951,15 +964,15 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 1</label>
-                                <input type="text" class="form-control" placeholder="Education" name="education" id="education" value="{{ $userData->education }}">
+                                <input type="text" class="form-control limit50" placeholder="Education" name="education" id="education" value="{{ $userData->education }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 2</label>
-                                <input type="text" class="form-control" placeholder="Education 2" name="education2" id="education2" value="{{ $userData->education2 }}">
+                                <input type="text" class="form-control limit50" placeholder="Education 2" name="education2" id="education2" value="{{ $userData->education2 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 3</label>
-                                <input type="text" class="form-control" placeholder="Education 3" name="education3" id="education3" value="{{ $userData->education3 }}">
+                                <input type="text" class="form-control limit50" placeholder="Education 3" name="education3" id="education3" value="{{ $userData->education3 }}">
                             </div>
                         </div>
 
@@ -971,18 +984,18 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Speciality 1</label>
-                                <input type="text" class="form-control" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
+                                <input type="text" class="form-control limit50" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Speciality 2</label>
-                                <input type="text" class="form-control" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
+                                <input type="text" class="form-control limit50" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Speciality 3</label>
-                                <input type="text" class="form-control" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
+                                <input type="text" class="form-control limit50" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}">
                             </div>
                         </div>
-    
+
                         <div class="row g-4">
                             <div class="col-md-12">
                                 <div class="">
@@ -991,27 +1004,27 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 1</label>
-                                <input type="text" class="form-control" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 2</label>
-                                <input type="text" class="form-control" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 3</label>
-                                <input type="text" class="form-control" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 4</label>
-                                <input type="text" class="form-control" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 5</label>
-                                <input type="text" class="form-control" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 6</label>
-                                <input type="text" class="form-control" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
+                                <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}">
                             </div>
                         </div>
                     </div>

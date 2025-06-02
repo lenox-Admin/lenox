@@ -29,7 +29,7 @@ class PagesController extends Controller
     public function aboutUs(){
         return view('inner-pages.about-us');
     }
-    
+
     public function contactUs(){
         return view('inner-pages.contact-us');
     }
@@ -70,7 +70,7 @@ class PagesController extends Controller
     public function realestateagent(){
         return view('inner-pages.realestateagent');
     }
-    
+
     /**
      * getUserListingPages
      *
@@ -90,9 +90,12 @@ class PagesController extends Controller
         if($request->category) {
             $users->where('category', $request->category);
         }
-        
+        if($request->subcat) {
+            $users->where('subcat', $request->subcat);
+        }
+
         if (!empty($request->street_number)) {
-            $users->where(function($query) use ($request) {               
+            $users->where(function($query) use ($request) {
                 $query->where('street_num', 'LIKE', "%$request->street_number%")
                     ->where('street_name','LIKE', "%$request->street_name%")
                     ->where('street_type','LIKE', "%$request->street_type%")
@@ -115,7 +118,7 @@ class PagesController extends Controller
                     ->orWhere('zip', 'LIKE', "%{$request->q}%");
             });
         }
-        
+
         $users = $users->get();
         return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug]);
         // return view($this->theme . $pageSlug, compact('users'));
@@ -127,6 +130,15 @@ class PagesController extends Controller
             'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
         ];
         return view('inner-pages.agent-detail', $data);
+    }
+
+
+    public function shareAgentAd(User $user){
+        $data = [
+            'user' => $user,
+            'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        ];
+        return view('components.dashboard.share-agent-modal', $data);
     }
 
     public function brokers(){
@@ -167,145 +179,214 @@ class PagesController extends Controller
 
     public function alarms(){
         $data = trans('inner-pages.home-improvements.alarm-companies');
-        
+        $data += [
+            'subcat' => 'alarms',
+            'listing' => 'alarmlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function appliances(){
         $data = trans('inner-pages.home-improvements.appliance-repair');
-        
+        $data += [
+            'subcat' => 'appliances',
+            'listing' => 'appliancelisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function carpets(){
         $data = trans('inner-pages.home-improvements.carpet-install-cleaning');
-        
+        $data += [
+            'subcat' => 'carpets',
+            'listing' => 'carpetlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function driveways(){
         $data = trans('inner-pages.home-improvements.driveway-paving-sealing');
-        
+        $data += [
+            'subcat' => 'driveways',
+            'listing' => 'drivewaylisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function electricians(){
         $data = trans('inner-pages.home-improvements.electrical-contractors');
-        
+        $data += [
+            'subcat' => 'electricians',
+            'listing' => 'electricianlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function fences(){
         $data = trans('inner-pages.home-improvements.fencing-companies');
-
+        $data += [
+            'subcat' => 'fences',
+            'listing' => 'fencelisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function garages(){
         $data = trans('inner-pages.home-improvements.garage-door-companies');
-        
+        $data += [
+            'subcat' => 'garages',
+            'listing' => 'garagelisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function contractors(){
         $data = trans('inner-pages.home-improvements.general-contractors');
-        
+        $data += [
+            'subcat' => 'contractors',
+            'listing' => 'contractorlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function gutters(){
         $data = trans('inner-pages.home-improvements.gutter-install-cleaning');
-        
+        $data += [
+            'subcat' => 'gutters',
+            'listing' => 'gutterlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function handymen(){
         $data = trans('inner-pages.home-improvements.handyman');
-        
+        $data += [
+            'subcat' => 'handymen',
+            'listing' => 'handymenlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function theaters(){
         $data = trans('inner-pages.home-improvements.home-theater');
-        
+        $data += [
+            'subcat' => 'theaters',
+            'listing' => 'theaterlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function hvac(){
         $data = trans('inner-pages.home-improvements.hvac-specialists');
-        
+        $data += [
+            'subcat' => 'hvac',
+            'listing' => 'hvaclisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function landscaping(){
         $data = trans('inner-pages.home-improvements.landscaping-tree-service');
-        
-        return view('inner-pages.home-improvements-inner', $data);
+        $data += [
+            'subcat' => 'landscaping',
+            'listing' => 'landscapinglisting',
+        ];
+            return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function moving(){
         $data = trans('inner-pages.home-improvements.moving-companies');
-        
+        $data += [
+            'subcat' => 'moving',
+            'listing' => 'movinglisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function painting(){
         $data = trans('inner-pages.home-improvements.painting-companies');
-        
+        $data += [
+            'subcat' => 'painting',
+            'listing' => 'paintinglisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function pest(){
         $data = trans('inner-pages.home-improvements.pest-control');
-        
+        $data += [
+            'subcat' => 'pest',
+            'listing' => 'pestlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function plumbing(){
         $data = trans('inner-pages.home-improvements.plumbing-companies');
-        
+        $data += [
+            'subcat' => 'plumbing',
+            'listing' => 'plumbinglisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function pool(){
         $data = trans('inner-pages.home-improvements.pool-companies');
-        
+        $data += [
+            'subcat' => 'pool',
+            'listing' => 'poollisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function roofing(){
         $data = trans('inner-pages.home-improvements.roofing-companies');
-        
+        $data += [
+            'subcat' => 'roofing',
+            'listing' => 'roofinglisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function septic(){
         $data = trans('inner-pages.home-improvements.septic-services');
-        
+        $data += [
+            'subcat' => 'septic',
+            'listing' => 'septiclisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
     }
 
     public function siding(){
         $data = trans('inner-pages.home-improvements.siding-companies');
-        
+        $data += [
+            'subcat' => 'siding',
+            'listing' => 'sidinglisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
-    } 
-    
+    }
+
     public function tile(){
         $data = trans('inner-pages.home-improvements.tile-contractors');
-        
+        $data += [
+            'subcat' => 'tile',
+            'listing' => 'tilelisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
-    } 
+    }
 
     public function window(){
         $data = trans('inner-pages.home-improvements.window-contractors');
-        
+        $data += [
+            'subcat' => 'window',
+            'listing' => 'windowlisting',
+        ];
         return view('inner-pages.home-improvements-inner', $data);
-    } 
+    }
 
     public function propDetail(){
         $data = trans('inner-pages.home-improvements.window-contractors');
-        
+
         return view('inner-pages.property-detail', $data);
     }
 
@@ -336,7 +417,7 @@ class PagesController extends Controller
     public function riLeadFire(){
         return view('inner-pages.ri-lead-and-fire-law');
     }
-    
+
     public function maLeadFire(){
         return view('inner-pages.ma-lead-and-fire-law');
     }
@@ -368,7 +449,7 @@ class PagesController extends Controller
     public function coEviction(){
         return view('inner-pages.co-eviction');
     }
-    
+
     public function riCityTownInfo(){
         return view('inner-pages.ri-city-and-town-info');
     }

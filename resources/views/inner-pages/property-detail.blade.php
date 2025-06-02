@@ -52,6 +52,29 @@
         #read-more-text hr {
             margin: 0;
         }
+        .slide-content, .video-wrapper {
+            position: relative;
+            height: 100%;
+        }
+        .facebook-thumb+.play-button-overlay {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+        }
+        .facebook-thumb+.play-button-overlay img{
+            width: 138px;
+            height: 138px;
+        }
+        .iframe-video iframe {
+            height: 478px;
+        }
+        .facebook-video {
+            padding-top: 76.25% !important; 
+        }
     </style>
 @endsection
 
@@ -284,45 +307,123 @@
                 }
             });
         });
-
-        $(document).ready(function () {
-            let $bannerSlider = $(".banner-slider");
-            let $slides = $(".slide");
+</script>
+<script>
+    $(document).ready(function() {
+        $(".banner-slider").each(function() {
+            let $bannerSlider = $(this);
+            let sliderId = $bannerSlider.attr("id");
+            let $slides = $bannerSlider.find(".slide");
             let totalSlides = $slides.length;
             let currentIndex = 0;
             let visibleSlides = calculateVisibleSlides();
-            let slideWidth = $(".slide").outerWidth(true);
+            let slideWidth = $slides.outerWidth(true);
             let maxIndex = totalSlides - visibleSlides;
             let autoplayInterval;
 
+            let $wrapper = $bannerSlider.closest(".custom-banner-slider-container");
+            let $lightbox = $wrapper.next(".lightbox-custom");
+            let $lightboxContent = $lightbox.find(".lightbox-content");
+            let lightboxIndex = 0;
+
+            $lightbox.hide();
+
+            $slides.each(function () {
+                let $slide = $(this);
+                let videoUrl = $slide.data("video-url");
+                let videoTitle = $slide.data("video-title");
+                let thumb = $slide.data("video-thumb") || $slide.find('img').attr('src') || '{{ asset("uploads/placeholder.png") }}';
+
+                if (!videoUrl || $slide.hasClass("video-prepared")) return;
+
+                $slide.addClass("video-prepared video-slide");
+
+                let contentHtml = '';
+
+                if (/youtube\.com|youtu\.be/.test(videoUrl) || /vimeo/.test(videoUrl)) {
+                    // Use Blade-provided thumbnail
+                    contentHtml = `
+                        <div class="video-wrapper">
+                            <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                <img src="${thumb}" alt="Video Thumbnail">
+                                <div class="play-button">
+                                    <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl) || /instagram\.com/.test(videoUrl)) {
+                    const iframe = getIframeOnVideoUrl(videoUrl, thumb);
+                    contentHtml = `
+                        <div class="video-wrapper">
+                            <div class="video-thumbnail">
+                                ${iframe}
+                                <div class="play-button-overlay" onclick="window.open('${videoUrl}', '_blank')">
+                                    <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const iframe = getIframeOnVideoUrl(videoUrl);
+                    contentHtml = `
+                        <div class="video-wrapper">
+                            <div class="video-thumbnail" data-video-url="${videoUrl}">
+                                ${iframe}
+                                <div class="play-button-overlay" data-video-url="${videoUrl}">
+                                    <img src="{{ asset('assets/img/play-button.svg') }}" alt="Play" />
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                $slide.html(`<div class="slide-content">${contentHtml}</div>`);
+            });
+
+
+            $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
+                const videoUrl = $(this).data('video-url');
+                if (!videoUrl) return;
+                if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl)) return;
+                updateLightbox();
+            });
+
             function calculateVisibleSlides() {
                 let windowWidth = $(window).width();
-                return totalSlides < 3 ? totalSlides : windowWidth > 1024 ? 3 : windowWidth > 768 ? 2 : 1;
+                return totalSlides < 3 ? totalSlides : windowWidth > 1024 ? 3 : windowWidth > 768 ? 2 :
+                    1;
             }
 
             function updateSlider() {
                 visibleSlides = calculateVisibleSlides();
-                slideWidth = $(".slide").outerWidth(true);
+                slideWidth = $slides.outerWidth(true);
                 maxIndex = Math.max(totalSlides - visibleSlides, 0);
 
                 if (totalSlides < 3) {
-                let widthPercentage = 100 / totalSlides + "%";
-                $slides.css({ width: widthPercentage, flex: `1 1 ${widthPercentage}` });
-                $bannerSlider.css("justify-content", "center");
+                    let widthPercentage = 100 / totalSlides + "%";
+                    $slides.css({
+                        width: widthPercentage,
+                        flex: `1 1 ${widthPercentage}`
+                    });
+                    $bannerSlider.css("justify-content", "center");
                 } else {
-                $slides.css({ width: "", flex: "" });
-                $bannerSlider.css("justify-content", "flex-start");
+                    $slides.css({
+                        width: "",
+                        flex: ""
+                    });
+                    $bannerSlider.css("justify-content", "flex-start");
                 }
 
                 $bannerSlider.css("transform", `translateX(-${currentIndex * slideWidth}px)`);
-                $(".slide-prev").toggle(currentIndex > 0);
-                $(".slide-next").toggle(currentIndex < maxIndex);
+                $wrapper.find(".slide-prev").toggle(currentIndex > 0);
+                $wrapper.find(".slide-next").toggle(currentIndex < maxIndex);
             }
 
             function startAutoplay() {
                 autoplayInterval = setInterval(() => {
-                currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
-                updateSlider();
+                    currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+                    updateSlider();
                 }, 20000);
             }
 
@@ -330,121 +431,142 @@
                 clearInterval(autoplayInterval);
             }
 
-            $(".slide-next").click(() => { currentIndex < maxIndex && currentIndex++; updateSlider(); stopAutoplay(); startAutoplay(); });
-            $(".slide-prev").click(() => { currentIndex > 0 && currentIndex--; updateSlider(); stopAutoplay(); startAutoplay(); });
-
-            $(".slide-prev").hide();
-
-            // Lightbox Functionality
-            let $lightbox = $(".lightbox-custom");
-            let $lightboxContent = $(".lightbox-content");
-            let lightboxIndex = 0;
-            $lightbox.hide();
-
             function stopVideo() {
-                $lightboxContent.find("iframe").remove(); // Completely removes the YouTube iframe
+                $lightboxContent.find("iframe").remove();
             }
+
+            function getVideoThumbnail(videoUrl) {
+                if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                    let match = videoUrl.match(
+                        /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                    return match && match[1] ? `https://img.youtube.com/vi/${match[1]}/0.jpg` :
+                        "/default-thumb.jpg";
+                } else if (/vimeo/.test(videoUrl)) {
+                    return "/default-vimeo-thumb.jpg"; // Optional: fetch real Vimeo thumbnail
+                }
+                return "/default-thumb.jpg";
+            }
+
+            function getIframeOnVideoUrl(videoUrl, thumb = '') {
+                let iframe = "";
+                // const autoplayParam = autoplay ? "1" : "0";
+
+                if (/youtube\.com|youtu\.be/.test(videoUrl)) {
+                    let match = videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"'>]+)/);
+                    if (match && match[1]) {
+                        iframe = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${match[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                    }
+                } else if (/vimeo/.test(videoUrl)) {
+                    let match = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+                    if (match && match[1]) {
+                        iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                    }
+                } else if (/facebook\.com/.test(videoUrl)|| /tiktok\.com/.test(videoUrl) || /instagram\.com/.test(videoUrl)) {
+                    // Show a thumbnail with play icon, open video URL in new tab
+                    iframe = `
+                        <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 94.25%; background-color: #000;">
+                            <img src="${thumb}" alt="Tiktok Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"> 
+                        </div>
+                    `;
+                }
+
+                return iframe;
+            }
+
 
             function updateLightbox() {
                 let $currentSlide = $slides.eq(lightboxIndex);
-                let contentHtml = "";
+                
+                let videoUrl = $currentSlide.data("video-url") || $currentSlide.find(".video-thumbnail").data("video-url");
 
-                if ($currentSlide.hasClass("video-slide")) {
-                // YouTube Video Handling
-                let youtubeId = $currentSlide.attr("data-youtube-id");
-                let autoplaySrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1`;
-
-                contentHtml = `<iframe width="100%" height="100%" src="${autoplaySrc}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-                } else {
-                // Image Handling
-                let imgSrc = $currentSlide.find("img").attr("src");
-                contentHtml = `<img src="${imgSrc}" alt="Lightbox Image">`;
-                }
+                let contentHtml = videoUrl ? getIframeOnVideoUrl(videoUrl) :
+                    `<img src="${$currentSlide.find("img").attr("src")}" alt="Slide Image">`;
 
                 $lightboxContent.html(`
-            <button class="lightbox-prev">&#10094;</button>
-            ${contentHtml}
-            <button class="lightbox-next">&#10095;</button>
-            `);
+                    <button class="lightbox-prev">&#10094;</button>
+                    ${contentHtml}
+                    <button class="lightbox-next">&#10095;</button>
+                `);
 
-                $(".lightbox-prev").toggle(lightboxIndex > 0);
-                $(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
+                $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
+                $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
             }
 
-            $(".slide").click(function () {
+            // ✅ Open lightbox for video or image
+            $wrapper.on("click", ".video-thumbnail", function() {
+                const videoUrl = $(this).data("video-url");
+                if (!videoUrl) return;
+                let $clickedSlide = $(this).closest(".slide");
+                lightboxIndex = $clickedSlide.index();
+                updateLightbox();
+                $lightbox.fadeIn();
+                stopAutoplay();
+            });
+
+            // Optional: if image slides should open too
+            $slides.not(".video-slide").click(function() {
                 lightboxIndex = $(this).index();
                 updateLightbox();
                 $lightbox.fadeIn();
                 stopAutoplay();
             });
 
-            $(".lightbox-close").click(() => {
+            $lightbox.find(".lightbox-close").click(() => {
                 $lightbox.fadeOut();
-                stopVideo(); // 🚀 Stops YouTube Video when Popup Closes
+                stopVideo();
                 startAutoplay();
             });
 
-            $(document).on("click", ".lightbox-next", () => {
-                if (lightboxIndex < totalSlides - 1) { lightboxIndex++; updateLightbox(); }
+            $lightbox.on("click", ".lightbox-next", () => {
+                if (lightboxIndex < totalSlides - 1) {
+                    lightboxIndex++;
+                    updateLightbox();
+                }
             });
 
-            $(document).on("click", ".lightbox-prev", () => {
-                if (lightboxIndex > 0) { lightboxIndex--; updateLightbox(); }
+            $lightbox.on("click", ".lightbox-prev", () => {
+                if (lightboxIndex > 0) {
+                    lightboxIndex--;
+                    updateLightbox();
+                }
+            });
+            // ✅ Close lightbox when clicking outside the content area
+            $lightbox.on("click", function(e) {
+                if ($(e.target).is($lightbox)) {
+                    $lightbox.fadeOut();
+                    stopVideo();
+                    startAutoplay();
+                }
             });
 
-            $(window).resize(() => {
+            $wrapper.find(".slide-next").click(() => {
+                currentIndex < maxIndex && currentIndex++;
+                updateSlider();
+                stopAutoplay();
+                startAutoplay();
+            });
+
+            $wrapper.find(".slide-prev").click(() => {
+                currentIndex > 0 && currentIndex--;
+                updateSlider();
+                stopAutoplay();
+                startAutoplay();
+            });
+
+            $wrapper.find(".slide-prev").hide();
+
+            $(window).on("resize." + sliderId, function() {
                 clearTimeout(this.resizeTimer);
-                this.resizeTimer = setTimeout(() => { currentIndex = 0; updateSlider(); }, 200);
+                this.resizeTimer = setTimeout(() => {
+                    currentIndex = 0;
+                    updateSlider();
+                }, 200);
             });
 
             updateSlider();
             startAutoplay();
-
-            // Handle YouTube Thumbnail
-            $(".slide iframe").each(function () {
-                let videoSrc = $(this).attr("src");
-                let youtubeId = getYouTubeId(videoSrc);
-                let videoThumb = $(this).attr("data-thumb");
-
-                $(this).closest(".slide").addClass("video-slide").attr("data-youtube-id", youtubeId).html(`
-            <div class="video-thumbnail" data-youtube-id="${youtubeId}">
-                <img src="${videoThumb}" alt="YouTube Video Thumbnail">
-                <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}" alt="play button" /></div>
-            </div>
-            `);
-            });
-
-            $(document).on("click", ".video-thumbnail", function () {
-                let youtubeId = $(this).attr("data-youtube-id");
-                lightboxIndex = $(".video-thumbnail").index(this);
-                stopVideo(); // 🚀 Stops YouTube Video when another opens
-
-                let autoplaySrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1`;
-
-                $lightboxContent.html(`
-            <button class="lightbox-prev">&#10094;</button>
-            <iframe width="100%" height="100%" src="${autoplaySrc}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            <button class="lightbox-next">&#10095;</button>
-            `);
-
-                $lightbox.fadeIn();
-                stopAutoplay();
-            });
-
-            // Close Lightbox When Clicking Outside Content
-            $lightbox.click(function (e) {
-                if ($(e.target).is(".lightbox-custom")) {
-                $lightbox.fadeOut();
-                stopVideo(); // 🚀 Stops YouTube Video when clicking outside
-                startAutoplay();
-                }
-            });
-
-            //  Extract YouTube Video ID
-            function getYouTubeId(url) {
-                let match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
-                return match ? match[1] : null;
-            }
         });
-    </script>
+
+    });
+</script>
 @endsection

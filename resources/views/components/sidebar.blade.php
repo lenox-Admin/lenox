@@ -61,8 +61,9 @@
       </ul>
     </li>
     <li>
-      <a href="#">
-        <span class="menu-icon"><img src="{{ asset('assets/img/icon-add-search.svg') }}"
+      <a href="{{ route('search.results') }}" target="_blank">
+        <span class="menu-icon">
+          <img src="{{ asset('assets/img/icon-add-search.svg') }}"
             alt="Icon Add New Search to be Saved" /></span>
         Add New Search to be Saved
       </a>
@@ -76,7 +77,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('new-dashboard.shared.properties') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-shared-properties.svg') }}"
             alt="Icon Shared Properties" /></span>
         Shared Properties

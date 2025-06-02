@@ -8,7 +8,7 @@
     position: absolute !important;
 }
     </style>
-@endsection 
+@endsection
 @section('main')
 <main>
     @include('components.landing.search-filters-widget')
@@ -20,7 +20,7 @@
         </div>
     </section>
 </main>
-@endsection 
+@endsection
 @section('page-js')
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
@@ -49,13 +49,15 @@
     const maxLotSize = urlParams.get('max_lot_size');
     const minYearBuilt = urlParams.get('min_year_built');
     const maxYearBuilt = urlParams.get('max_year_built');
-    const userType = urlParams.get('user_type[]'); 
+    const userType = urlParams.get('user_type[]');
     const parking = urlParams.get('parking[]');
     const laundry = urlParams.get('laundry[]');
     const pets = urlParams.get('pets[]');
     const utilities = urlParams.get('utilities[]');
     const commType = urlParams.get('comm_type[]');
-    const type = urlParams.get('type[]'); 
+    const type = urlParams.get('type[]');
+    const propertyTypes = urlParams.getAll('property_types');
+
     if (selectedCategory == 'for_sale' || selectedCategory == 'residential_sale') {
         $("#min_price").val(minPrice);
         $("#max_price").val(maxPrice);
@@ -70,6 +72,12 @@
         $('#max_lot_size').val(maxLotSize);
         $('#min_year_built').val(minYearBuilt);
         $('#max_year_built').val(maxYearBuilt);
+        propertyTypes.forEach(type => {
+            $('input[name="sale_type[]"][value="'+ type +'"]').prop('checked', true);
+        });
+        if (propertyTypes.includes('all')) {
+            $('input[name="allBtn"][value="all"]').prop('checked', true);
+        }
     }
     if (selectedCategory == 'commercial_sale') {
         $("#min_price").val(minPrice);
@@ -83,6 +91,12 @@
         $('#max_lot_size').val(maxLotSize);
         $('#min_year_built').val(minYearBuilt);
         $('#max_year_built').val(maxYearBuilt);
+        propertyTypes.forEach(type => {
+            $('input[name="comm_type[]"][value="'+ type +'"]').prop('checked', true);
+        });
+        if (propertyTypes.includes('all')) {
+            $('input[name="allBtn"][value="all"]').prop('checked', true);
+        }
     }
     if (selectedCategory == 'residential_rental') {
         $("#min_price").val(minPrice);
@@ -96,6 +110,12 @@
         $('input[name="laundry[]"][value="'+ laundry +'"]').prop('checked', true);
         $('input[name="pets[]"][value="'+ pets +'"]').prop('checked', true);
         $('input[name="utilities[]"][value="'+ utilities +'"]').prop('checked', true);
+        propertyTypes.forEach(type => {
+            $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
+        });
+        if (propertyTypes.includes('all')) {
+            $('input[name="allBtn"][value="all"]').prop('checked', true);
+        }
     }
     if (selectedCategory == 'commercial_rental') {
         $("#min_price").val(minPrice);
@@ -109,6 +129,12 @@
         $('#max_lot_size').val(maxLotSize);
         $('#min_year_built').val(minYearBuilt);
         $('#max_year_built').val(maxYearBuilt);
+        propertyTypes.forEach(type => {
+            $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
+        });
+        if (propertyTypes.includes('all')) {
+            $('input[name="allBtn"][value="all"]').prop('checked', true);
+        }
     }
     if (selectedCategory == 'land_sale') {
         $("#min_price").val(minPrice);
@@ -117,7 +143,7 @@
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
     const markers = [];
     const imageUrl = "{{ url('public/uploads/images') }}";
-    
+
     if (state && city) {
         $('#searchkeyword').val(city + ', ' + state);
     } else if (state) {
@@ -131,11 +157,11 @@
 </script>
 <script src="{{ asset('assets/js/search-listing.js?version=1.0.2') }}"></script>
 <script>
-    
+
     $(document).on('click', ".save_as_favorite", function(){
         var selector = $(this);
         var slug = selector.data('slug');
- 
+
         $.ajax({
             type : 'POST',
             url : '{{ route('save_favorite_ad') }}',
@@ -183,7 +209,7 @@
             if ($(this).attr("name") !== "category" && $(this).attr("name") !== "user_type[]" && !$(this).hasClass('keep-values')) {
                 $(this).remove();
         }});
-        
+
         if (selectedCategory === 'residential_rental' || selectedCategory === 'residential_sale') {
                 let queryParams = getQueryParams();
                 if (queryParams.sale_type) {
@@ -336,7 +362,7 @@
         minSelect.addEventListener("change", disableInvalidMaxOptions);
         disableInvalidMaxOptions(); // Run on load
     });
-    
+
     document.getElementById('reset-filters').addEventListener('click', function(e) {
         e.preventDefault(); // Prevent the default link click action
         // Get the category value from the hidden input

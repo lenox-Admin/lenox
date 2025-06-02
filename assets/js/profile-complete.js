@@ -205,6 +205,7 @@ $(document).ready(function() {
             $newProperty.remove();
             reindexProperties();
         });
+        initAutocomplete();
     });
 
     function reindexProperties() {
@@ -257,10 +258,30 @@ function addField(containerId, namePrefix, maxFields) {
     if (fieldCount <= maxFields) {
         const inputGroup = document.createElement('div');
         inputGroup.className = 'input-group mb-2';
-        inputGroup.innerHTML = `
-            <input type="text" class="form-control border-radius-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+        if (namePrefix.includes('asp')) {
+            inputGroup.innerHTML = `
+            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
+            inputGroup.classList.add('limit-50'); // add extra class
+        } else if (namePrefix.includes('tsa')) {
+            inputGroup.innerHTML = `
+            <input type="text" class="form-control border-radius-100 limit-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+            <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
+        `;
+            inputGroup.classList.add('limit-50'); // add extra class
+        } else if (namePrefix.includes('education')) {
+            inputGroup.innerHTML = `
+            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+            <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
+        `;
+            inputGroup.classList.add('limit-50'); // add extra class
+        } else {
+            inputGroup.innerHTML = `
+                <input type="text" class="form-control border-radius-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value">
+                <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
+            `;
+        }
         container.appendChild(inputGroup);
     }
     updateIcons(containerId, namePrefix, maxFields);

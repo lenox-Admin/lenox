@@ -122,7 +122,27 @@
 <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
 <script src="{{ asset('assets/js/admin-profile.js') }}"></script>
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        initAutocomplete();
 
+        // Prevent form submission when pressing Enter in autocomplete fields
+        document.querySelectorAll(".autocomplete").forEach((input) => {
+            input.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault(); // Prevent form submission
+                }
+            });
+        });
+    });
+    function initAutocomplete() {
+        document.querySelectorAll('input.autocomplete').forEach((input) => {
+            let autocomplete = new google.maps.places.Autocomplete(input, { types: ['geocode'] });
+            autocomplete.setFields(['address_component']);
+        });
+    }
+</script>
 <script>
 
     CKEDITOR.replace('description');
@@ -197,6 +217,7 @@
             $newProperty.remove();
             reindexProperties();
         });
+        initAutocomplete();
     });
 
 

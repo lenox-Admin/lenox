@@ -138,7 +138,7 @@
         formatPhoneNumber(this);
     });
 
-    function submitProfileForm($noValidate = false) {        
+    function submitProfileForm($noValidate = false) {
         if(validateCurrentTab($('#submit-btn')) || $noValidate) {
             $('.input-phone').each(function () {
                 $(this).val($(this).val().replace(/-/g, ''));
@@ -146,6 +146,26 @@
 
             for (instance in CKEDITOR.instances) {
                 CKEDITOR.instances[instance].updateElement();
+            }
+
+            const userType = document.querySelector('input[name="user_type"]:checked')?.value;
+
+            if (userType === 'agent' || userType === 'prof') {
+                // CKEditor 200-character limit validation
+                let $description = $('#description-textarea');
+                let plainText = $description.val().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+
+                if (plainText.length > 200) {
+                    $description.addClass('is-invalid');
+                    $description.next('.invalid-feedback').text('Maximum 200 characters allowed.').show();
+                    $('html, body').animate({
+                        scrollTop: $description.offset().top - 500
+                    }, 500);
+                    return false;
+                } else {
+                    $description.removeClass('is-invalid');
+                    $description.next('.invalid-feedback').hide();
+                }
             }
 
             var form_data = $('#submitForm').serialize();

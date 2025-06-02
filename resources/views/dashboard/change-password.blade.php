@@ -34,7 +34,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>           
+                        </div>
                         <button type="button" onclick="$('form').trigger('reset');" class="btn btn-lg btn-default btn-cancel">Cancel</button>
                         <button type="submit" class="btn btn-lg btn-primary btn-save">Save Changes</button>
                     </form>
@@ -51,4 +51,27 @@
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
     <script src="{{ asset('assets/js/admin-profile.js') }}"></script>
     <script src="{{ asset('assets/js/submit-form.js') }}"></script>
+    @if($errors->any())
+        <script>
+            // Collect all errors into a JS array
+            let errors = @json($errors->all());
+
+            // Example: Show errors in alert
+            toastr.error(errors.join("\n"));
+
+            // Or you could do something else with the errors array here
+            // e.g., display in a custom div, modal, console.log, etc.
+        </script>
+    @endif
+
+    @if(session('success'))
+        <script>
+            // Get the success message from PHP and display it in alert or elsewhere
+            let successMessage = @json(session('success'));
+            //toastr.success(successMessage);
+
+            // Or you could display it in a custom div or modal, etc.
+            // Example: document.getElementById('successDiv').innerText = successMessage;
+        </script>
+    @endif
 @endsection

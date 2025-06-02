@@ -18,7 +18,7 @@
                                     <h3>{{ $videoTitle }}</h3>
                                 </div>
                                 <div class="slide-content">
-                                    {!! $iframe !!}
+                                    {{-- {!! $iframe !!} --}}
                                 </div>
                             </div>
                         {{-- @endif --}}

@@ -3,6 +3,42 @@ label#email-error {
     color: red;
     display: block;
 }
+.form-group label {
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 8px;
+}
+label {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 25px;
+    color: #000000;
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased;
+    margin-bottom: 0;
+}
+label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.modal-body {
+    position: relative;
+    padding: 15px;
+}
+.modal-header {
+    min-height: 16.43px;
+    padding: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.modal-content {
+    padding: 20px;
+}
+p.p-warning {
+    background: none;
+    padding: 0;
+}
 </style>
 <!-- Modal -->
 <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
@@ -30,7 +66,7 @@ label#email-error {
                             </div>
                         </div>
                     </div>
-                    @if(Auth::check())     
+                    @if(Auth::check())
                         <div class="form-group">
                             <label for="email">Email address*</label>
                             <input type="text" class="form-control" id="email" name="email" placeholder="Enter email" required>
@@ -44,22 +80,22 @@ label#email-error {
                             <a id="facebook-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/fb.svg') }}" alt="Facebook">
                             </a>
-                        
+
                             {{-- <!-- Instagram -->
                             <a id="instagram-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/instagram.svg') }}" alt="instagram">
                             </a> --}}
-                        
+
                             <!-- LinkedIn -->
                             <a id="linkedin-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/linkedin.svg') }}" alt="LinkedIn">
                             </a>
-                        
+
                             <!-- Pinterest -->
                             <a id="pinterest-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/pintrest-icon.svg') }}" alt="Pinterest">
                             </a>
-                        
+
                             <!-- X (formerly Twitter) -->
                             <a id="x-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/x-icon.svg') }}" alt="X (Twitter)">
@@ -69,12 +105,12 @@ label#email-error {
                              <a id="whatsapp-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/messanger.svg') }}" alt="WhatsApp">
                             </a>
-                        
+
                             <!-- Messenger -->
                             <a id="messenger-share" href="#" target="_blank">
                                 <img src="{{ asset('assets/img/whatsapp.svg') }}" alt="Messenger">
                             </a>
-                        </div>                        
+                        </div>
                         <div class="share-link">
                             <a href="javascript:void(0);" id="get-shareable-link">
                                 <img src="{{ asset('assets/img/link-icon.svg') }}" alt="Shareable Link">
@@ -98,7 +134,7 @@ label#email-error {
                         <button type="submit" class="btn btn-primary blue-button">Submit</button>
                         </div>
                     @endif
-                    
+
                     <!-- Loader -->
                     <div id="loader" class="loader" style="display: none;"></div>
 

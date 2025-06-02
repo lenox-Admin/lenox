@@ -409,12 +409,12 @@
                             <div class="col-md-12"><label>Square footage</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft">
+                                    <input type="text" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft" data-type="price-number">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="number" class="form-control" name="max_sqft" placeholder="No Max" id="max_sqft">
+                                    <input type="text" class="form-control" name="max_sqft" placeholder="No Max" id="max_sqft" data-type="price-number">
                                 </div>
                             </div>
                         </div>
@@ -476,7 +476,7 @@
                         </div>
                     </div>
             </div>
-        
+
             <div class="custom-dropdown saveSearchContainer">
                     <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search
                         <span class="custom-caret"></span></div>
@@ -491,7 +491,7 @@
                                 placeholder="e.g.,Providence, RI">
                         </div>
                         <div class="dropdown-title search-criteria-summary"></div>
-                        
+
                         <input type="hidden" class="form-control" id="search-query-param" name="search-query-param">
                         <div class="row" id="alert">
                         <div class="col-md-12"><label>How often do you want alerts?</label></div>
@@ -509,7 +509,7 @@
                                 <button type="button" class="blue-button" id="saveSearchSubmit">Submit</button>
                         </div>
                     </div>
-                
+
         </div>
         </div>
 </section>

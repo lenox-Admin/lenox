@@ -712,27 +712,106 @@ if (!function_exists('formatPhoneNumber')) {
     }    
 }
 
+if (!function_exists('getEmbeddedVideoHtml')) {
+    function getEmbeddedVideoHtml($videoUrl, $thumbnail = null) {
+        $html = '';
+        $playIcon = asset('assets/img/play-button.svg');
+    
+        $defaultThumbs = [
+            'facebook' => asset('assets/img/facebook-thumb.jpg'),
+            'tiktok'   => asset('assets/img/tiktok-thumb.jpg'),
+            'instagram'=> asset('assets/img/instagram-thumb.jpg'),
+            'vimeo'    => asset('assets/img/vimeo-thumb.jpg'),
+        ];
+    
+        // YouTube
+        if (preg_match('/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&"\'>]+)/', $videoUrl, $matches)) {
+            $videoId = $matches[1];
+            $thumb = $thumbnail ?: "https://img.youtube.com/vi/{$videoId}/hqdefault.jpg";
+            $embedUrl = "https://www.youtube.com/embed/{$videoId}?autoplay=1";
+            $html = <<<HTML
+    <div class="video-thumb" onclick="openVideoLightbox('{$embedUrl}')" style="position: relative; width: 100%; height:100%; cursor: pointer;">
+        <img src="{$thumb}" alt="YouTube Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div class="play-button-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <img src="{$playIcon}" alt="Play" style="width: 100px; height: 100px;">
+        </div>
+    </div>
+    HTML;
+        }
+    
+        // Vimeo
+        elseif (preg_match('/vimeo\.com\/(?:video\/)?(\d+)/', $videoUrl, $matches)) {
+            $videoId = $matches[1];
+            $thumb = $thumbnail ?: $defaultThumbs['vimeo'];
+            $embedUrl = "https://player.vimeo.com/video/{$videoId}?autoplay=1";
+            $html = <<<HTML
+    <div class="video-thumb" onclick="openVideoLightbox('{$embedUrl}')" style="position: relative; width: 100%; height:100%; cursor: pointer;">
+        <img src="{$thumb}" alt="Vimeo Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div class="play-button-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <img src="{$playIcon}" alt="Play" style="width: 100px; height: 100px;">
+        </div>
+    </div>
+    HTML;
+        }
+    
+        // Instagram, TikTok, Facebook
+        elseif (preg_match('/(instagram\.com|tiktok\.com|facebook\.com)/', $videoUrl, $matches)) {
+            $platform = $matches[1];
+            $key = strpos($platform, 'instagram') !== false ? 'instagram' :
+                   (strpos($platform, 'tiktok') !== false ? 'tiktok' : 'facebook');
+            $thumb = $thumbnail ?: $defaultThumbs[$key];
+            $alt = ucfirst($key) . ' Video';
+    
+            $html = <<<HTML
+    <div class="video-thumb" onclick="window.open('{$videoUrl}', '_blank')" style="position: relative; width: 100%; padding-top: 94.25%; background-color: #000; cursor: pointer;">
+        <img src="{$thumb}" alt="{$alt}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div class="play-button-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <img src="{$playIcon}" alt="Play" style="width: 100px; height: 100px;">
+        </div>
+    </div>
+    HTML;
+        }
+    
+        return $html;
+    }
+}
+
 if (!function_exists('getEmbeddedVideoUrl')) {
 
-    function getEmbeddedVideoUrl($url)
-    {
-        if (!$url) {
-            return '';
-        }
+    function getEmbeddedVideoUrl($videoUrl, $autoplay = true) {
+        $iframe = '';
+        // $auto = $autoplay ? '1' : '0';
+        $auto = 0;
 
-        // Check for YouTube URL
-        if (strpos($url, 'youtube') !== false || strpos($url, 'youtu.be') !== false) {
-            preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $url, $matches);
-            return !empty($matches[1]) ? "https://www.youtube.com/embed/{$matches[1]}" : '';
+        if (strpos($videoUrl, 'youtube') !== false || strpos($videoUrl, 'youtu.be') !== false) {
+            preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([^\?&\"'>]+)/", $videoUrl, $matches);
+            if (!empty($matches[1])) {
+                $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://www.youtube.com/embed/' . $matches[1] . '?autoplay=' . $auto . '" allow="autoplay" frameborder="0" allowfullscreen></iframe>';
+            }
+        } elseif (strpos($videoUrl, 'vimeo') !== false) {
+            if (preg_match('%vimeo\.com/(?:video/)?(\d+)%', $videoUrl, $regs)) {
+                if (!empty($regs[1])) {
+                    $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://player.vimeo.com/video/' . $regs[1] . '?autoplay=' . $auto . '" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+                }
+            }
+        } elseif (strpos($videoUrl, 'instagram.com') !== false) {
+            $iframe = "<blockquote class='instagram-media' data-instgrm-permalink='$videoUrl' data-instgrm-version='14' style='width: 100%'></blockquote>";
+        } elseif (strpos($videoUrl, 'facebook.com') !== false || strpos($videoUrl, 'tiktok.com') !== false) {
+            $thumbnail = asset('assets/img/facebook-thumb.jpg');
+            $playIcon = asset('assets/img/play-button.svg');
+            if(strpos($videoUrl, 'tiktok.com') !== false) {
+                $thumbnail = asset('assets/img/tiktok-thumb.jpg');
+            }
+            $iframe = '<div class="facebook-video" style="position: relative; width: 100%; padding-top: 94.25%; background-color: #000; cursor: pointer;" onclick="window.open(`' .$videoUrl .'`, `_blank`)">
+                <img src="'.$thumbnail.'" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                <div class="play-button-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <img src="'.$playIcon.'" alt="Play" style="width: 150px; height: 150px;">
+                </div>
+            </div>';
         }
+        
 
-        // Check for Vimeo URL
-        if (strpos($url, 'vimeo') !== false) {
-            preg_match('%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $url, $regs);
-            return !empty($regs[3]) ? "https://player.vimeo.com/video/{$regs[3]}" : '';
-        }
-
-        return '';
+        return $iframe;
     }
 }
 
@@ -834,15 +913,17 @@ if (!function_exists('getIframeOnVideoUrl')) {
                     $iframe = '<iframe class="embed-responsive-item" width="100%" src="https://player.vimeo.com/video/' . $regs[1] . '?autoplay=' . $auto . '" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
                 }
             }
-        } elseif (strpos($videoUrl, 'instagram.com') !== false) {
-            $iframe = "<blockquote class='instagram-media' data-instgrm-permalink='$videoUrl' data-instgrm-version='14' style='width: 100%'></blockquote>";
+        // } elseif (strpos($videoUrl, 'instagram.com') !== false) {
+        //     $iframe = "<blockquote class='instagram-media' data-instgrm-permalink='$videoUrl' data-instgrm-version='14' style='width: 100%'></blockquote>";
         // } elseif (strpos($videoUrl, 'tiktok.com') !== false) {
         //     $iframe = "<blockquote class='tiktok-embed' cite='$videoUrl' style='width: 100%; height: 600px'><section></section></blockquote>";
-        } elseif (strpos($videoUrl, 'facebook.com') !== false || strpos($videoUrl, 'tiktok.com') !== false) {
+        } elseif (strpos($videoUrl, 'instagram.com') !== false || strpos($videoUrl, 'facebook.com') !== false || strpos($videoUrl, 'tiktok.com') !== false) {
             $thumbnail = asset('assets/img/facebook-thumb.jpg');
             $playIcon = asset('assets/img/play-button.svg');
             if(strpos($videoUrl, 'tiktok.com') !== false) {
                 $thumbnail = asset('assets/img/tiktok-thumb.jpg');
+            } else if (strpos($videoUrl, 'instagram.com') !== false) {
+                $thumbnail = asset('assets/img/instagram-thumb.jpg');
             }
             $iframe = '<div class="facebook-video" style="position: relative; width: 100%; padding-top: 56.25%; background-color: #000; cursor: pointer;" onclick="window.open(`' .$videoUrl .'`, `_blank`)">
                 <img src="'.$thumbnail.'" alt="Facebook Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">

@@ -43,6 +43,10 @@ class PropertyController extends Controller
         $data['ad'] = $ad;
         $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
         if($step == 'success') {
+            $recentlyUpdated = $ad->updated_at && $ad->updated_at->gt(now()->subMinutes(5));
+            if ($recentlyUpdated) {
+                SearchService::processNewProperty($ad->id);
+            }
             $ad->status = 1;
             $ad->save();
             return redirect()->route('new-dashboard.property.list')->with('success', "Propety has been updated!");

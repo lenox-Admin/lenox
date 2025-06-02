@@ -79,18 +79,24 @@
             ];
         }
         $details += [
-                'total_units' => ($ad->total_units ? $ad->total_units . " Units" : ""),
-                'comm_units' => !empty($ad->comm_units)  ? $ad->comm_units . ' Commercial Unit' .
-                    ($ad->comm_units > 1 ? 's' : '')
+                'total_units' => $ad->total_units
+                    ? number_format($ad->total_units) . ' Units'
                     : '',
-                'res_units' => !empty($ad->res_units) ? $ad->res_units . ' Residential Unit' .
-                ($ad->res_units > 1 ? 's' : '') : '',
+
+                'comm_units' => !empty($ad->comm_units)
+                    ? number_format($ad->comm_units) . ' Commercial Unit' . ($ad->comm_units > 1 ? 's' : '')
+                    : '',
+                'res_units' => !empty($ad->res_units)
+                    ? number_format($ad->res_units) . ' Residential Unit' . ($ad->res_units > 1 ? 's' : '')
+                    : '',
                 'caprate' => ($ad->caprate ? "$ad->caprate % Cap Rate" : ""),
                 'prop_zoning' => !empty($ad->prop_zoning) ? "$ad->prop_zoning Zoning" : "",
                 'opercentage' => !empty($ad->opercentage) ? "$ad->opercentage % Occupancy" : "",
                 'county' => !empty($ad->county) ? $ad->county : "",
                 'comm_sub' => !empty($ad->comm_sub) ? "$ad->comm_sub" : "",
-                'building_size' => !empty($ad->building_size) ? "$ad->building_size Sq Ft" : "",
+                'building_size' => !empty($ad->building_size)
+                    ? number_format($ad->building_size) . ' Sq Ft'
+                    : '',
                 'tenancy' => !empty($ad->tenancy) ? "$ad->tenancy Tenant" : null
             ];
     } else if ($ad->sale_type == 'Rental') {

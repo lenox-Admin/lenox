@@ -3,17 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Ad;
-use App\Contact_query;
 use App\User;
+use \App\Constants;
+use App\SaveSearch;
+use App\Contact_query;
+use App\SharedProperty;
 use Illuminate\Http\Request;
+use App\Services\SearchService;
+use Yajra\Datatables\Datatables;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\DB;
-use Yajra\Datatables\Datatables;
-use App\SaveSearch;
-use \App\Constants;
-use App\Services\SearchService;
 use Illuminate\Support\Facades\View;
+use App\Media;
 
 class NewDashboardController extends Controller
 {
@@ -33,6 +35,17 @@ class NewDashboardController extends Controller
 		return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
 
+    public function sharedProperties() {
+        $title = trans ('app.favorite_ads');
+		$user = Auth::user();
+		$sharedProperties = $user->sharedProperties()
+            ->with('ad')
+            ->orderBy ('id', 'desc')
+            ->paginate ( 20 );
+
+		return view('dashboard.shared-properties', ['sharedProperties' => $sharedProperties]);
+    }
+
     /**
      * myProperties
      *
@@ -43,16 +56,40 @@ class NewDashboardController extends Controller
 		$user = Auth::user();
         if($request->ajax()) {
             $userAdsBuilder = $user->ads()
-                ->with('city', 'country', 'state')
-                ->orderBy ('id', 'desc');
+                    ->with('city', 'country', 'state')
+                    ->orderByRaw("CASE WHEN status = 1 THEN 0 ELSE 1 END") // 👈 put status=1 first
+                    ->orderBy('status') // 👈 dynamic sort for all other statuses
+                    ->orderByDesc('updated_at')  // Sort active ads by most recent activity
+                    ->orderByDesc('id');             // Then sort by id descending for others
                 // ->paginate ( 20 );
-            if ($request->has('search') && !empty($request->search)) {
-                $userAdsBuilder->where(function($subQuery) use ($request) {
-                    $subQuery->where('title', 'like', '%' . $request->search . '%')
-                        ->orWhere('street_num', 'like', '%' . $request->search . '%')
-                        ->orWhere('street_name', 'like', '%' . $request->search . '%');
-                });
-            }
+                if ($request->has('search') && !empty($request->search)) {
+                    // Normalize input: remove new lines, extra spaces
+                    $normalizedSearch = preg_replace('/\s+/', ' ', trim($request->search));
+                    // Split by commas or spaces
+                    $searchTerms = preg_split('/[\s,]+/', $normalizedSearch);
+
+                    $userAdsBuilder->where(function ($subQuery) use ($searchTerms) {
+                        foreach ($searchTerms as $term) {
+                            $term = trim($term);
+                            if ($term === '') {
+                                continue;
+                            }
+
+                            $subQuery->orWhere('title', 'like', "%{$term}%")
+                                ->orWhere('street_num', 'like', "%{$term}%")
+                                ->orWhere('street_type', 'like', "%{$term}%")
+                                ->orWhereHas('city', function ($query) use ($term) {
+                                    $query->where('city_name', 'like', "%{$term}%");
+                                })
+                                ->orWhereHas('state', function ($query) use ($term) {
+                                    $query->where('state_name', 'like', "%{$term}%");
+                                })
+                                ->orWhere('zipcode', 'like', "%{$term}%")
+                                ->orWhere('price', 'like', "%{$term}%")
+                                ->orWhere('street_name', 'like', "%{$term}%");
+                        }
+                    });
+                }
 
             if(!empty($request->sale_type)) {
                 $userAdsBuilder->where('sale_type', $request->sale_type);
@@ -225,6 +262,12 @@ class NewDashboardController extends Controller
                             ->from(get_option('email_address'), get_option('site_name'))
                             ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
                     });
+                    SharedProperty::create([
+                        'ad_id' => $ad->id,
+                        'user_id' => $user->id,
+                        'sent_copy' => $request->has('send_me_copy'),
+                        'to_email' => $email
+                    ]);
                 }
             }
 
@@ -236,6 +279,53 @@ class NewDashboardController extends Controller
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
                         ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
+                });
+            }
+
+            return response()->json(['success' => true]);
+        }
+        return response()->json(['success' => false]);
+    }
+
+    public function shareAgent(Request $request)
+    {
+        $validatedData = $request->validate([
+            'agent_id' => 'required',
+            'email' => 'required|string',
+            'send_me_copy' => 'sometimes|accepted',
+        ]);
+
+        $loginUser = Auth::user();
+        $user = User::find($request->agent_id);
+        $data = [
+            'user' => $user,
+            'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        ];
+        if(!empty($data)) {
+            $emails = array_map('trim', explode(';', $validatedData['email']));
+            foreach ($emails as $email) {
+                if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    Mail::send('emails.share-agent', [
+                        'user' => $user,
+                        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+                        'loginUser' => $loginUser
+                    ], function ($message) use ($email, $user) {
+                        $message->to($email)
+                            ->from(get_option('email_address'), get_option('site_name'))
+                            ->subject($user->full_name . ' has shared this agent with you from 1-800RealEstate.com');
+                    });
+                }
+            }
+
+            if ($request->has('send_me_copy')) {
+                Mail::send('emails.share-agent', [
+                    'user' => $user,
+                    'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+                    'loginUser' => $loginUser
+                ], function ($message) use ($request, $user) {
+                    $message->to(auth()->user()->email)
+                        ->from(get_option('email_address'), get_option('site_name'))
+                        ->subject($user->full_name . ' has shared this agent with you from 1-800RealEstate.com');
                 });
             }
 
@@ -266,7 +356,34 @@ class NewDashboardController extends Controller
 
     public function editSaveSearch(Request $request) {
         $user = Auth::user();
-        SaveSearch::where('id', $request->id)->update(['alert' => $request->alert_frequency, 'name' => $request->name]);
+        // Check if another record exists with the same name or query_param
+        $existing = SaveSearch::where('user_id', $user->id)
+            ->where('id', '!=', $request->id)
+            ->where(function ($query) use ($request) {
+                $query->where('name', $request->name)
+                    ->orWhere('query_param', $request->queryParam);
+            })
+            ->first();
+
+        if ($existing) {
+            return [
+                'status' => 0,
+                'login' => 1,
+                'msg' => 'Another saved search already exists with the same name or query.'
+            ];
+        }
+
+        // If no duplicate, update the record
+        SaveSearch::where('id', $request->id)->update([
+            'alert' => $request->alert_frequency,
+            'name' => $request->name
+        ]);
+
+        return [
+                'status' => 1,
+                'login' => 1,
+                'msg' => 'Saved search updated successfully.'
+            ];
         /*try{
             if ($request->alert_frequency === 'rightAway') {
                 $data = SaveSearch::where('id', $request->id)->first()->toArray();
@@ -278,6 +395,6 @@ class NewDashboardController extends Controller
         } catch (\Exception $e)  {
             Log::error($e);
         }*/
-        return redirect()->back()->with('success', "saved search updated successfully.");
+
     }
 }

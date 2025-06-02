@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Support\Facades\Auth;
 
 class ResetPasswordController extends Controller
 {
@@ -17,9 +18,30 @@ class ResetPasswordController extends Controller
         );
     }
 
-
     protected function redirectTo()
     {
+        $user = Auth::user();
+
+        // If the user is not authenticated, redirect to login
+        if (!$user) {
+            return '/login';
+        }
+
+        // If user_temp is null, go to dashboard
+        if (is_null($user->user_temp)) {
+            // Otherwise, go to profile setup
+            return '/dashboard/profile/setup';
+        }
         return '/login';
+    }
+
+
+    protected function rules()
+    {
+        return [
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|confirmed'
+        ];
     }
 }

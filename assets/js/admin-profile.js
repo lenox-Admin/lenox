@@ -537,15 +537,270 @@ $(document).ready(function() {
 });
 
 const form = document.getElementById('profileForm');
+const companyInput = document.getElementById('company_name');
+const fields = ['video2_title', 'video3_title', 'video4_title'];
+const limit9digit = document.querySelectorAll('.limit-9-digits');
+const limit99 = document.querySelectorAll('.limit-0-99');
+const license_number = document.querySelectorAll('.license_number');
+const limit50 = document.querySelectorAll('.limit50');
+const limit100 = document.querySelectorAll('.limit100');
 
 if (form) {
+
+    function isValidVideoUrl(url) {
+        const platforms = {
+            youtube: /youtube\.com\/(watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\//,
+            vimeo: /vimeo\.com\//,
+            dailymotion: /dailymotion\.com\/(video\/|embed\/video\/)|dai\.ly\//,
+            facebook: /facebook\.com\/(watch\/?\?v=|.+\/videos\/)|fb\.watch\//
+        };
+
+        return Object.values(platforms).some(regex => regex.test(url));
+    }
     form.addEventListener('submit', function (event) {
         event.preventDefault(); // prevent default for async base64 handling
         event.stopPropagation();
 
+        const videoInput = document.getElementById('video');
+        const url = videoInput.value.trim();
+
+        if (url && !isValidVideoUrl(url)) {
+            videoInput.setCustomValidity('Please enter a valid video URL');
+            videoInput.classList.add('is-invalid');
+            videoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            videoInput.focus();
+        }
+        else {
+            // Clear validation if empty or valid
+            videoInput.setCustomValidity('');
+            videoInput.classList.remove('is-invalid');
+        }
+
+        const value = companyInput.value.trim();
+        const pattern = /^[a-zA-Z0-9 &\-.]{1,100}$/;
+
+        // Clear previous error
+        companyInput.setCustomValidity('');
+        companyInput.classList.remove('is-invalid');
+
+        // Only validate if input is not empty
+        if (value !== "" && !pattern.test(value)) {
+            companyInput.setCustomValidity('Please enter a valid company name.');
+            companyInput.classList.add('is-invalid');
+            companyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            companyInput.focus();
+        }
+
+        fields.forEach(id => {
+            const inputList = document.getElementsByName(id);
+            const input = inputList[0]; // get the actual input element
+
+            if (!input) return;
+
+            const value = input.value.trim();
+
+            // Clear previous validation
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            if (value !== "" && value.length > 20) {
+                input.setCustomValidity('Max 20 characters allowed.');
+                input.classList.add('is-invalid');
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                input.focus();
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerText = 'Max 20 characters allowed.';
+                input.insertAdjacentElement('afterend', feedback);
+            }
+        });
+
+        limit9digit.forEach(input => {
+            const value = input.value.trim();
+
+            // Reset previous validation state
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            // Validate only if not empty
+            if (value !== "") {
+                const numericValue = value.replace(/,/g, '');
+                const isValidNumber = /^\d{1,9}$/.test(numericValue);
+                if (!isValidNumber) {
+                    input.setCustomValidity('Please enter a number with up to 9 digits.');
+                    input.classList.add('is-invalid');
+
+                    const feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    feedback.innerText = 'Please enter a valid number (1–9 digits, max 999,999,999).';
+                    input.insertAdjacentElement('afterend', feedback);
+
+                    isValid = false;
+                }
+            }
+        });
+
+        limit99.forEach(input => {
+            const value = input.value.trim();
+
+            // Reset previous validation state
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            // Validate only if not empty
+            if (value !== "") {
+                const isNumeric = /^\d{1,2}$/.test(value);
+                const numValue = parseInt(value, 10);
+                if (!isNumeric || numValue < 0 || numValue > 99) {
+                    input.setCustomValidity('Please enter a number between 0 and 99.');
+                    input.classList.add('is-invalid');
+
+                    const feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    feedback.innerText = 'Only positive numbers from 0 to 99 are allowed.';
+                    input.insertAdjacentElement('afterend', feedback);
+                }
+            }
+        });
+
+        license_number.forEach(input => {
+            const value = input.value.trim();
+
+            // Reset previous validation state
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            // Validate only if not empty
+            if (value !== "" && value.length > 50) {
+                input.setCustomValidity('length must be 50 characters or fewer.');
+                input.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerText = 'Education must be 50 characters or fewer.';
+                input.insertAdjacentElement('afterend', feedback);
+            }
+        });
+
+        limit50.forEach(input => {
+            const value = input.value.trim();
+
+            // Reset previous validation state
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            // Validate only if not empty
+            if (value !== "" && value.length > 50) {
+                input.setCustomValidity('Max 50 characters allowed.');
+                input.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerText = 'Max 50 characters allowed.';
+                input.insertAdjacentElement('afterend', feedback);
+            }
+        });
+
+        limit100.forEach(input => {
+            const value = input.value.trim();
+
+            // Reset previous validation state
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            const existingFeedback = input.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+
+            // Validate only if not empty
+            if (value !== "" && value.length > 100) {
+                input.setCustomValidity('Max 50 characters allowed.');
+                input.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerText = 'Max 50 characters allowed.';
+                input.insertAdjacentElement('afterend', feedback);
+            }
+        });
+
+        for (instance in CKEDITOR.instances) {
+            CKEDITOR.instances[instance].updateElement();
+        }
+
+        let $description = $('#description');
+
+        if ($description.length > 0) {  // ✅ Only run if element exists in DOM
+        let plainText = $description.val().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+
+        let descriptionEl = $description[0]; // Native DOM element
+
+        if (plainText.length < 1000 || plainText.length > 1500) {
+            // Clear any previous feedback
+            const existingFeedback = descriptionEl.nextElementSibling;
+            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+            existingFeedback.remove();
+            }
+
+            descriptionEl.setCustomValidity('Please enter a description between 1000 and 1500 characters.');
+            descriptionEl.classList.add('is-invalid');
+
+            const feedback = document.createElement('div');
+            feedback.className = 'invalid-feedback';
+            feedback.innerText = 'Please enter a description between 1000 and 1500 characters.';
+            document.getElementById('cke_description')?.insertAdjacentElement('afterend', feedback);
+        } else {
+            // Clear errors if input is valid
+            descriptionEl.setCustomValidity('');
+            descriptionEl.classList.remove('is-invalid');
+                const existingFeedback = descriptionEl.nextElementSibling;
+                if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
+                existingFeedback.remove();
+            }
+        }
+        }
+
         // This checks all form elements for HTML5 validation (required, pattern, etc.)
         if (!form.checkValidity()) {
             form.classList.add('was-validated'); // Bootstrap class (optional)
+            // Find first invalid element
+            const firstInvalid = form.querySelector(':invalid');
+
+            if (firstInvalid) {
+                // Scroll to and focus the first invalid input
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid.focus();
+                // You can add specific handling for pattern errors:
+                if (firstInvalid.validity.patternMismatch) {
+                    firstInvalid.setCustomValidity('Please match the requested format');
+                    firstInvalid.reportValidity();
+                }
+            }
             return; // Stop here if any field is invalid
         }
 

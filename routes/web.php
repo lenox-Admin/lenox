@@ -1,13 +1,9 @@
 <?php
 
 /*
+|--------------------------------------------------------------------------|Application Routes
 |--------------------------------------------------------------------------
-| Application Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register all of the routes for an application.
-| It's a breeze. Simply tell Laravel the URIs it should respond to
-| and give it the controller to call when that URI is requested.
+||Here is where you can register all of the routes for an application.|It's a breeze. Simply tell Laravel the URIs it should respond to|and give it the controller to call when that URI is requested.
 |
 */
 
@@ -93,6 +89,7 @@ Route::get('agent/{user}', ['as'=>'agent_ad', 'uses' => 'PagesController@agentAd
 Route::get('professional/{slug}', ['as'=>'prof_ad', 'uses' => 'UserController@profAd']);
 Route::get('professional_backup/{slug}', ['as'=>'prof_ad_backup', 'uses' => 'UserController@profAdBkp']);
 Route::get('owner/{user}', ['as'=>'owner_ad', 'uses' => 'PagesController@ownerAd']);
+Route::get('shareagent/{user}', ['as'=>'shareagent', 'uses' => 'PagesController@shareAgentAd']);
 
 Route::get('pmc', ['as' => 'pmc', 'uses'=>'HomeController@pmc']);
 
@@ -143,7 +140,7 @@ Route::get('cat-listing', ['as' => 'cat-listing', 'uses'=>'AdsController@catList
 //Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
 Route::get('/realestateagent', 'PagesController@realestateagent');
 Route::get('{pageSlug}', ['uses' => 'PagesController@getUserListingPages', 'as' => 'users.listing'])
-    ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting');
+    ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting|alarmlistin|alarmlisting|appliancelisting|carpetlisting|drivewaylisting|electricianlisting|fencelisting|garagelisting|contractorlisting|gutterlisting|handymenlisting|theaterlisting|hvaclisting|landscapinglisting|movinglisting|paintinglisting|pestlisting|plumbinglisting|poollisting|roofinglisting|septiclisting|sidinglisting|tilelisting|windowlisting');
 // Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=>'AdsController@realestateagentlisting']);
 
 Route::get('professionals', ['as' => 'professionals', 'uses'=>'UserController@professionals']);
@@ -155,53 +152,53 @@ Route::get('/property-management', 'PagesController@propertymanagement');
 Route::get('appraiserlisting', ['as' => 'appraiser-listing', 'uses'=>'AdsController@appraiserlisting']);
 
 //Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'AdsController@alarms']);
-Route::get('alarmlisting', ['as' => 'alarm-listing', 'uses'=>'AdsController@alarmlisting']);
+// Route::get('alarmlisting', ['as' => 'alarm-listing', 'uses'=>'AdsController@alarmlisting']);
 //Route::get('home-improvement/appliance-repair', ['as' => 'appliances', 'uses'=>'AdsController@appliances']);
-Route::get('appliancelisting', ['as' => 'appliance-listing', 'uses'=>'AdsController@appliancelisting']);
+// Route::get('appliancelisting', ['as' => 'appliance-listing', 'uses'=>'AdsController@appliancelisting']);
 //Route::get('home-improvement/carpet-install-cleaning', ['as' => 'carpets', 'uses'=>'AdsController@carpets']);
-Route::get('carpetlisting', ['as' => 'carpet-listing', 'uses'=>'AdsController@carpetlisting']);
+// Route::get('carpetlisting', ['as' => 'carpet-listing', 'uses'=>'AdsController@carpetlisting']);
 //Route::get('home-improvement/driveway-paving-sealing', ['as' => 'driveways', 'uses'=>'AdsController@driveways']);
-Route::get('drivewaylisting', ['as' => 'driveway-listing', 'uses'=>'AdsController@drivewaylisting']);
+// Route::get('drivewaylisting', ['as' => 'driveway-listing', 'uses'=>'AdsController@drivewaylisting']);
 //Route::get('home-improvement/electrical-contractors', ['as' => 'electricians', 'uses'=>'AdsController@electricians']);
-Route::get('electricianlisting', ['as' => 'electrician-listing', 'uses'=>'AdsController@electricianlisting']);
+// Route::get('electricianlisting', ['as' => 'electrician-listing', 'uses'=>'AdsController@electricianlisting']);
 //Route::get('home-improvement/fencing-companies', ['as' => 'fences', 'uses'=>'AdsController@fences']);
-Route::get('fencelisting', ['as' => 'fence-listing', 'uses'=>'AdsController@fencelisting']);
+// Route::get('fencelisting', ['as' => 'fence-listing', 'uses'=>'AdsController@fencelisting']);
 //Route::get('home-improvement/garage-door-companies', ['as' => 'garages', 'uses'=>'AdsController@garages']);
-Route::get('garagelisting', ['as' => 'garage-listing', 'uses'=>'AdsController@garagelisting']);
+// Route::get('garagelisting', ['as' => 'garage-listing', 'uses'=>'AdsController@garagelisting']);
 //Route::get('home-improvement/general-contractors', ['as' => 'contractors', 'uses'=>'AdsController@contractors']);
-Route::get('contractorlisting', ['as' => 'contractor-listing', 'uses'=>'AdsController@contractorlisting']);
+// Route::get('contractorlisting', ['as' => 'contractor-listing', 'uses'=>'AdsController@contractorlisting']);
 //Route::get('home-improvement/gutter-install-cleaning', ['as' => 'gutters', 'uses'=>'AdsController@gutters']);
-Route::get('gutterlisting', ['as' => 'gutter-listing', 'uses'=>'AdsController@gutterlisting']);
+// Route::get('gutterlisting', ['as' => 'gutter-listing', 'uses'=>'AdsController@gutterlisting']);
 //Route::get('home-improvement/handyman', ['as' => 'handymen', 'uses'=>'AdsController@handymen']);
-Route::get('handymenlisting', ['as' => 'handymen-listing', 'uses'=>'AdsController@handymenlisting']);
+// Route::get('handymenlisting', ['as' => 'handymen-listing', 'uses'=>'AdsController@handymenlisting']);
 //Route::get('home-improvement/home-theater', ['as' => 'theaters', 'uses'=>'AdsController@theaters']);
-Route::get('theaterlisting', ['as' => 'theater-listing', 'uses'=>'AdsController@theaterlisting']);
+// Route::get('theaterlisting', ['as' => 'theater-listing', 'uses'=>'AdsController@theaterlisting']);
 //Route::get('home-improvement/hvac-specialists', ['as' => 'hvac', 'uses'=>'AdsController@hvac']);
-Route::get('hvaclisting', ['as' => 'hvac-listing', 'uses'=>'AdsController@hvaclisting']);
+// Route::get('hvaclisting', ['as' => 'hvac-listing', 'uses'=>'AdsController@hvaclisting']);
 //Route::get('home-improvement/landscaping-tree-service', ['as' => 'landscaping', 'uses'=>'AdsController@landscaping']);
-Route::get('landscapinglisting', ['as' => 'landscaping-listing', 'uses'=>'AdsController@landscapinglisting']);
+// Route::get('landscapinglisting', ['as' => 'landscaping-listing', 'uses'=>'AdsController@landscapinglisting']);
 //Route::get('home-improvement/moving-companies', ['as' => 'moving', 'uses'=>'AdsController@moving']);
-Route::get('movinglisting', ['as' => 'moving-listing', 'uses'=>'AdsController@movinglisting']);
+// Route::get('movinglisting', ['as' => 'moving-listing', 'uses'=>'AdsController@movinglisting']);
 Route::get('paving', ['as' => 'paving', 'uses'=>'AdsController@paving']);
-Route::get('pavinglisting', ['as' => 'paving-listing', 'uses'=>'AdsController@pavinglisting']);
+// Route::get('pavinglisting', ['as' => 'paving-listing', 'uses'=>'AdsController@pavinglisting']);
 //Route::get('home-improvement/painting-companies', ['as' => 'painting', 'uses'=>'AdsController@painting']);
-Route::get('paintinglisting', ['as' => 'painting-listing', 'uses'=>'AdsController@paintinglisting']);
+// Route::get('paintinglisting', ['as' => 'painting-listing', 'uses'=>'AdsController@paintinglisting']);
 //Route::get('home-improvement/pest-control', ['as' => 'pest', 'uses'=>'AdsController@pest']);
-Route::get('pestlisting', ['as' => 'pest-listing', 'uses'=>'AdsController@pestlisting']);
+// Route::get('pestlisting', ['as' => 'pest-listing', 'uses'=>'AdsController@pestlisting']);
 //Route::get('home-improvement/pool-companies', ['as' => 'pool', 'uses'=>'AdsController@pool']);
-Route::get('poollisting', ['as' => 'pool-listing', 'uses'=>'AdsController@poollisting']);
+// Route::get('poollisting', ['as' => 'pool-listing', 'uses'=>'AdsController@poollisting']);
 //Route::get('home-improvement/plumbing-companies', ['as' => 'plumbing', 'uses'=>'AdsController@plumbing']);
-Route::get('plumbinglisting', ['as' => 'plumbing-listing', 'uses'=>'AdsController@plumbinglisting']);
+// Route::get('plumbinglisting', ['as' => 'plumbing-listing', 'uses'=>'AdsController@plumbinglisting']);
 //Route::get('home-improvement/roofing-companies', ['as' => 'roofing', 'uses'=>'AdsController@roofing']);
-Route::get('roofinglisting', ['as' => 'roofing-listing', 'uses'=>'AdsController@roofinglisting']);
+// Route::get('roofinglisting', ['as' => 'roofing-listing', 'uses'=>'AdsController@roofinglisting']);
 //Route::get('home-improvement/septic-services', ['as' => 'septic', 'uses'=>'UserController@septic']);
-Route::get('septiclisting', ['as' => 'septic-listing', 'uses'=>'AdsController@septiclisting']);
+// Route::get('septiclisting', ['as' => 'septic-listing', 'uses'=>'AdsController@septiclisting']);
 //Route::get('home-improvement/siding-companies', ['as' => 'siding', 'uses'=>'AdsController@siding']);
-Route::get('sidinglisting', ['as' => 'siding-listing', 'uses'=>'AdsController@sidinglisting']);
+// Route::get('sidinglisting', ['as' => 'siding-listing', 'uses'=>'AdsController@sidinglisting']);
 //Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses'=>'AdsController@tile']);
-Route::get('tilelisting', ['as' => 'tile-listing', 'uses'=>'AdsController@tilelisting']);
+// Route::get('tilelisting', ['as' => 'tile-listing', 'uses'=>'AdsController@tilelisting']);
 //Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses'=>'AdsController@window']);
-Route::get('windowlisting', ['as' => 'window-listing', 'uses'=>'AdsController@windowlisting']);
+// Route::get('windowlisting', ['as' => 'window-listing', 'uses'=>'AdsController@windowlisting']);
 
 //Route::get('home-inspection-companies', ['as' => 'home-inspection-companies', 'uses'=>'AdsController@inspectors']);
 // Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
@@ -311,8 +308,10 @@ Route::group(['prefix'=>'new-dashboard','middleware' => 'dashboard'], function()
             Route::get('/professionals', ['as'=>'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
             Route::get('/user/delete/{favUser}', ['as'=>'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
             Route::post('/share-property', ['as' => 'share-property', 'uses' => 'NewDashboardController@shareProperty']);
+            Route::post('/share-agent', ['as' => 'share-agent', 'uses' => 'NewDashboardController@shareAgent']);
 
         });
+        Route::get('/shared-properties', ['as'=>'shared.properties', 'uses' => 'NewDashboardController@sharedProperties']);
         Route::group(['prefix'=>'leads','as' => 'leads.'], function() {
             Route::get('/', ['as'=>'list', 'uses' => 'NewDashboardController@leadsList']);
             Route::get('/delete/{lead}', ['as'=>'remove', 'uses' => 'NewDashboardController@removeLead']);
@@ -687,14 +686,40 @@ Route::get('/business-profile-setup', 'PagesController@businessprofileSetup');
 Route::get('/realestateagent-profile-setup', 'PagesController@realestateagentprofileSetup');
 
 
- 
+
 Route::get('/reels', 'TestController@reels');
 
 Route::get('property/{ad}/extend-expiry/{token}', 'PropertyController@extendExpiryFromEmail')->name('extendExpiryFromEmail');
 Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyFromEmail')->name('disablePropertyFromEmail');
 
-Route::get('/call-save-search-cron', function() {
-    Artisan::call("ads:save-search-alert");
+// Route::get('/call-save-search-cron', function() {
+//     Artisan::call("ads:save-search-alert");
 
-    return false;
+//     return false;
+// });
+
+
+
+use Illuminate\Support\Facades\Auth;
+use App\User;
+use App\Media;
+
+Route::get('/test-email', function () {
+    // Simulate logged in user
+    $loginUser = Auth::user();
+
+    // Target user to share
+    $user = User::find(6749);
+
+    // Example $data passed to the view
+    $data = [
+        'user' => $user,
+        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+    ];
+
+    return view('emails.share-agent', [
+        'user' => $user,
+        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+        'loginUser' => $loginUser
+    ]);
 });

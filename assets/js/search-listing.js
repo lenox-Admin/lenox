@@ -35,6 +35,7 @@ function initBxSlider() {
 const filters = {};
 async function applyAndSubmitFilter(page = false) {
     // alert('---1---');
+
     let form = $('#submitFilter');
     if (!form.length) {
         console.error("Form not found");
@@ -590,7 +591,7 @@ function updateMoreFiltersCount() {
         } else {
             return $(this).val() !== '';
         }
-    }).length;    
+    }).length;
 
     // Update the "More" dropdown label with the count
     let labelText = appliedFiltersCount > 0 ? `More (${appliedFiltersCount})` : 'More';
@@ -601,7 +602,7 @@ function updatePropertyTypeCount() {
     $('.propertyType-filter-container').each(function() {
         let selectedValues = [];
 
-        // Loop through each checked checkbox, excluding the "All" checkbox        
+        // Loop through each checked checkbox, excluding the "All" checkbox
         $(this).find('input[type="checkbox"]:checked').each(function() {
             if ($(this).attr('name') !== 'allBtn') { // Ignore 'All'
                 let label = $(this).attr('data-label').trim();

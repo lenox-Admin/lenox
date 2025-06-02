@@ -51,7 +51,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video2_title-input-id" class="form-label">Video 1: Title</label>
-                                    <input type="text" class="form-control" id="video2_title-input-id"
+                                    <input type="text" class="form-control limit-20" id="video2_title-input-id"
                                         name="video2_title" placeholder="Enter title your video">
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video3_title-input-id" class="form-label">Video 2: Title</label>
-                                    <input type="text" class="form-control" id="video3_title-input-id"
+                                    <input type="text" class="form-control limit-20" id="video3_title-input-id"
                                         name="video3_title" placeholder="Enter title your video">
                                 </div>
                             </div>
@@ -81,7 +81,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video4_title-input-id" class="form-label">Video 3: Title</label>
-                                    <input type="text" class="form-control" id="video4_title-input-id"
+                                    <input type="text" class="form-control limit-20" id="video4_title-input-id"
                                         name="video4_title" placeholder="Enter title your video">
                                 </div>
                             </div>
@@ -181,8 +181,8 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="form-label">Years in business</label>
-                                    <input type="number" class="form-control" name="years_bus"
-                                        placeholder="Enter Year">
+                                    <input type="number" class="form-control limit-0-99" name="years_bus"
+                                        placeholder="Enter Year" min="0" max="99" step="1" inputmode="numeric" >
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -191,7 +191,7 @@
                                             you specialize in)</span></label>
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="asp"
+                                            <input type="text" class="form-control border-radius-100 limit-50" name="asp"
                                                 placeholder="Enter Value">
                                             <button type="button"
                                                 onclick="addField('specialties-container', 'asp', 3)">+</button>
@@ -206,7 +206,7 @@
                                             serve)</span></label>
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="tsa"
+                                            <input type="text" class="form-control border-radius-100 limit-100" name="tsa"
                                                 placeholder="Enter Value">
                                             <button type="button"
                                                 onclick="addField('areas-container', 'tsa', 6)">+</button>

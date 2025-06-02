@@ -17,6 +17,7 @@ class State extends Model
     }
 
     public static function getAllStates() {
-        return self::whereIn('id', \App\Constants::ACTIVE_STATES)->orderBy('state_name')->get();
+        // return self::whereIn('id', \App\Constants::ACTIVE_STATES)->orderBy('state_name')->get();
+        return self::whereIn('country_id', \App\Constants::ACTIVE_COUNTRIES)->orderBy('state_name')->get();
     }
 }

@@ -32,9 +32,101 @@
                     @case('appraiserlisting')
                         <h1><span class="blue-text font-gendy">Rhode Island</span> Appraisers</h1>
                         @break
+                        @case('alarmlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Alarm Companies</h1>
+                        @break
+                    
+                    @case('appliancelisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Appliance & Repair</h1>
+                        @break
+                    
+                    @case('carpetlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Carpet Install/Cleaning</h1>
+                        @break
+                    
+                    @case('drivewaylisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Driveway Paving/Sealing</h1>
+                        @break
+                    
+                    @case('electricianlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Electrical Contractors</h1>
+                        @break
+                    
+                    @case('fencelisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Fencing Companies</h1>
+                        @break
+                    
+                    @case('garagelisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Garage Doors</h1>
+                        @break
+                    
+                    @case('contractorlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> General Contractors</h1>
+                        @break
+                    
+                    @case('gutterlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Gutter Install/Cleaning</h1>
+                        @break
+                    
+                    @case('handymenlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Handymen</h1>
+                        @break
+                    
+                    @case('theaterlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Home Theater</h1>
+                        @break
+                    
+                    @case('hvaclisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> HVAC Specialists</h1>
+                        @break
+                    
+                    @case('landscapinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Landscaping/Tree Service</h1>
+                        @break
+                    
+                    @case('movinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Moving Companies</h1>
+                        @break
+                    
+                    @case('paintinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Painting Companies</h1>
+                        @break
+                    
+                    @case('pestlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Pest Control</h1>
+                        @break
+                    
+                    @case('plumbinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Plumbing Companies</h1>
+                        @break
+                    
+                    @case('poollisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Pool Companies</h1>
+                        @break
+                    
+                    @case('roofinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Roofing Companies</h1>
+                        @break
+                    
+                    @case('septiclisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Septic Services</h1>
+                        @break
+                    
+                    @case('sidinglisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Siding Companies</h1>
+                        @break
+                    
+                    @case('tilelisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Tile Contractors</h1>
+                        @break
+                    
+                    @case('windowlisting')
+                        <h1><span class="blue-text font-gendy">Rhode Island</span> Window Contractors</h1>
+                        @break                    
                     @default
                         <h1>Real Estate Agents in <span class="blue-text font-gendy">Rhode Island</span></h1>
                 @endswitch
+
             </div>
         </div>
         <section class="landing-section3 do-homework">

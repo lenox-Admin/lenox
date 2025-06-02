@@ -14,6 +14,8 @@ class City extends Model
     }
 
     public static function getAllCities() {
-        return self::whereIn('state_id', \App\Constants::ACTIVE_STATES)->orderBy('city_name')->get();
+        return self::whereHas('state', function($query) {
+            return $query->whereIn('country_id', \App\Constants::ACTIVE_COUNTRIES);
+        })->orderBy('city_name')->get();
     }
 }

@@ -1,7 +1,7 @@
 <div class="col-sm-6">
     <div class="form-group">
         <label for="building_size">Building Size in Sq Ft *</label>
-        <input type="text" data-type="number" class="form-control" name="building_size" id="building_size" 
+        <input type="text" data-type="number" class="form-control" name="building_size" id="building_size"
             placeholder="Enter Building Size" value="{{ $ad->building_size ?? null }}" required>
         <div class="invalid-feedback">Please enter a valid space</div>
     </div>
@@ -10,19 +10,19 @@
     <div class="form-group">
         <label for="lot_size" class="form-label">Lot Size *</label>
         <div class="input-group ">
-            <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}">
-            <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit" required>
+            <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}"  required>
+            <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
                 <option value="sq_ft" selected>Sq Ft.</option>
                 <option value="acre" @if($ad->lot_size_unit == 'acre') selected @endif>Acre</option>
             </select>
-            <div class="invalid-feedback">Please enter a valid space</div>
         </div>
+        <div class="invalid-feedback">Please enter a valid lot size and unit.</div>
     </div>
 </div>
 <div class="col-sm-6">
     <div class="form-group">
         <label for="total_units">Number of Units</label>
-        <input type="text" data-type="number" class="form-control" name="total_units" id="total_units" 
+        <input type="text" data-type="number" class="form-control" name="total_units" id="total_units"
             placeholder="Enter Total Units" value="{{ $ad->total_units ?? null }}">
     </div>
 </div>

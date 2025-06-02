@@ -95,7 +95,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                
+
                                     @foreach ($saveSearch as $row)
                                         <tr>
                                             <td>
@@ -117,7 +117,7 @@
                                                             <i class="fa fa-ellipsis-v"></i>
                                                         </button>
                                                         <ul class="dropdown-menu dropdown-menu-right">
-                                                            <li><a href="#" 
+                                                            <li><a href="#"
                                                                 onclick="event.preventDefault(); openEditPopup(this, '{{ $row->id }}','{{ $row->name }}', '{{ $row->data }}', '{{ $row->alert }}');">
                                                                 <i class="fa fa-edit"></i> Edit
                                                                 </a>
@@ -141,7 +141,7 @@
                 <form method="POST" action="" class="edit-saved-search-form">
                     @csrf
                     <input type="hidden" name="id" id="editId">
-                    
+
                     <div class="popup-header">
                         <h5>Edit Saved Search</h5>
                     </div>
@@ -172,9 +172,9 @@
                     </div>
                 </form>
             </div>
-           
+
             </div>
-        </div>  
+        </div>
     </main>
 @endsection
 
@@ -193,12 +193,12 @@ $(document).ready(function() {
             'daily': 'Once a Day',
             'no': 'No email notification please'
         };
-        
+
         // Format alert frequency display in the table
         $('.table tbody tr').each(function() {
             const alertCell = $(this).find('td:nth-child(3)');
             const dbValue = alertCell.text().trim();
-            
+
             // Update the display value if a mapping exists
             if (alertFrequencyMap[dbValue]) {
                 alertCell.text(alertFrequencyMap[dbValue]);
@@ -259,13 +259,13 @@ $(document).on('click', '.dropdown-menu a[href="#"]', function(e) {
 $(document).on('click', function(e) {
     const popup = $('#editPopup');
     const target = $(e.target);
-    
+
     // If clicking outside both the popup and the dropdown
-    if (!popup.is(e.target) && 
-        popup.has(e.target).length === 0 && 
-        !target.closest('.dropdown-menu').length && 
+    if (!popup.is(e.target) &&
+        popup.has(e.target).length === 0 &&
+        !target.closest('.dropdown-menu').length &&
         !target.hasClass('dropdown-toggle')) {
-        
+
         popup.hide();
         // Close all dropdowns
         $('.dropdown-menu').removeClass('show');
@@ -309,16 +309,20 @@ $('#editPopup').on('click', function(e) {
                 method: 'POST',
                 data: formData,
                 success: function (response) {
-                    toastr.success("Changes saved successfully!");
-                    setTimeout(function() {
-                        location.reload();
-                    }, 1000);
+                    if(response.status == 0) {
+                        toastr.error(response.msg);
+                    } else {
+                        toastr.success(response.msg);
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
+                    }
                 },
                 error: function (xhr) {
                     toastr.error("Something went wrong. Please try again.");
                 }
             });
-        }); 
-        
+        });
+
     </script>
 @endsection

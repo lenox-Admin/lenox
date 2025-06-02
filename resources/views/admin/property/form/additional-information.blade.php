@@ -34,7 +34,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="taxes">Taxes *</label>
-                                                            <input type="text" data-type="number" class="form-control" name="taxes" id="taxes" 
+                                                            <input type="text" data-type="number" class="form-control" name="taxes" id="taxes"
                                                                 placeholder="Enter Taxes" value="{{ $ad->taxes ?? null }}" required>
                                                             <div class="invalid-feedback">Please enter taxes.</div>
                                                         </div>
@@ -42,7 +42,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="tax_year">Tax Year</label>
-                                                            <input type="number" class="form-control validate-year" min="0" maxlength="4" name="tax_year" id="tax_year" 
+                                                            <input type="number" class="form-control validate-year" min="0" maxlength="4" name="tax_year" id="tax_year"
                                                                 placeholder="Enter Property Tax Year" value="{{ $ad->tax_year ?? null }}">
                                                             <div class="invalid-feedback">Please enter a valid tax year.</div>
                                                         </div>
@@ -51,7 +51,7 @@
                                                         <div class="col-sm-6">
                                                             <div class="form-group">
                                                                 <label for="year_built">Year Built *</label>
-                                                                <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built" 
+                                                                <input type="number" class="form-control validate-year" min="0" maxlength="4" name="year_built" id="year_built"
                                                                     placeholder="Enter Year Built" value="{{ $ad->year_built ?? null }}" required>
                                                                 <div class="invalid-feedback">Please enter a valid year built.</div>
                                                             </div>
@@ -60,7 +60,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="assessment">Assessment *</label>
-                                                            <input type="text" data-type="number" class="form-control" name="assessment" id="assessment" 
+                                                            <input type="text" data-type="number" class="form-control" name="assessment" id="assessment"
                                                                 placeholder="Enter Assessment" value="{{ $ad->assessment ?? null }}" required>
                                                             <div class="invalid-feedback">Please enter assesment</div>
                                                         </div>
@@ -68,11 +68,12 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="county">County</label>
-                                                            <input type="text" class="form-control" name="county" id="county" 
+                                                            <input type="text" class="form-control" name="county" id="county"
                                                                 placeholder="Enter County" value="{{ $ad->county ?? null }}">
+                                                            <div class="invalid-feedback"></div>
                                                         </div>
                                                     </div>
-                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
+                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="water" class="form-label">Water *</label>
@@ -89,7 +90,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')    
+                                                    @if ($ad->sale_type != 'land_sale' && $ad->sale_type != 'Commercial_Sale')
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="sewer" class="form-label">Sewer *</label>
@@ -125,7 +126,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title">PDF Title</label>
-                                                            <input type="text" class="form-control" name="pdf_title" id="pdf_title" 
+                                                            <input type="text" class="form-control" name="pdf_title" id="pdf_title"
                                                                 placeholder="Enter PDF Title" value="{{ $ad->pdf_title ?? null }}">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
@@ -144,7 +145,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF Title</label>
-                                                            <input type="text" class="form-control" name="pdf_title2" id="pdf_title2" 
+                                                            <input type="text" class="form-control" name="pdf_title2" id="pdf_title2"
                                                                 placeholder="Enter PDF Title" value="{{ $ad->pdf_title2 ?? null }}">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
@@ -163,7 +164,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title3">PDF Title</label>
-                                                            <input type="text" class="form-control" name="pdf_title3" id="pdf_title3" 
+                                                            <input type="text" class="form-control" name="pdf_title3" id="pdf_title3"
                                                                 placeholder="Enter PDF Title" value="{{ $ad->pdf_title3 ?? null }}">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
@@ -177,7 +178,7 @@
                             </div>
                         </div>
                     </div>
-                </div>        
+                </div>
             </div>
         </div>
     </div>
@@ -199,7 +200,7 @@
         $(".hidden-file-input").on("change", function () {
             if(this.files[0]) {
                 const fileName = this.files[0].name ;
-                const $titleElement = $("#" + $(this).data('target')); 
+                const $titleElement = $("#" + $(this).data('target'));
                 $(this).siblings(".file-name").text(fileName);
                 $(this).siblings(".remove-file-icon").show();
                 makeRequired($titleElement);
@@ -210,7 +211,7 @@
         $(".remove-file-icon").on("click", function () {
             const fileInput = $(this).siblings(".hidden-file-input");
             const fileNameElement = $(this).siblings(".file-name");
-            const $titleElement = $("#" + fileInput.data('target')); 
+            const $titleElement = $("#" + fileInput.data('target'));
             makeRequired($titleElement, true);
             fileInput.val(""); // Clear the file input
             fileNameElement.text("No file chosen");

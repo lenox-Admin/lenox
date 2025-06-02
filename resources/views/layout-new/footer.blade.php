@@ -809,7 +809,7 @@
         $('#navbar-collapse').on('shown.bs.collapse', function() {
             $('#menu-icon').html('&times;');
         });
-        
+
     });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
@@ -1038,7 +1038,7 @@
         }
     });
 
-    $(document).on('input', "input[data-type='price-number']", function () {
+    /*$(document).on('input', "input[data-type='price-number']", function () {
         const raw = $(this).val().replace(/,/g, '').trim();
         if (raw === '') {
             $(this).val(''); // Keep it empty if input is empty
@@ -1046,6 +1046,18 @@
         }
         if (!isNaN(raw)) {
             $(this).val(new Intl.NumberFormat('en-US').format(raw));
+        }
+    });*/
+
+    $(document).on('input', "input[data-type='price-number']", function () {
+        // Keep only digits from the input
+        const numericOnly = $(this).val().replace(/[^\d]/g, '');
+
+        // Format the number with commas (if not empty)
+        if (numericOnly !== '') {
+            $(this).val(new Intl.NumberFormat('en-US').format(numericOnly));
+        } else {
+            $(this).val('');
         }
     });
 
@@ -1135,6 +1147,42 @@ function initMobileInput($input) {
     $input.on('keydown', function(e) {
         const cursorPos = this.selectionStart;
         if (cursorPos <= 2 && (e.key === 'Backspace' || e.key === 'Delete')) {
+            e.preventDefault();
+        }
+    });
+}
+
+function initMobileInput($input) {
+    function formatNumber(raw) {
+        raw = raw.replace(/\D/g, '');
+
+        if (raw.startsWith('1')) {
+            raw = raw.substring(1);
+        }
+
+        let formatted = '1-';
+        if (raw.length > 0) formatted += raw.slice(0, 3);
+        if (raw.length > 3) formatted += '-' + raw.slice(3, 6);
+        if (raw.length > 6) formatted += '-' + raw.slice(6, 10);
+
+        return formatted;
+    }
+
+    // Initial formatting
+    let initial = $input.val();
+    $input.val(initial.length ? formatNumber(initial) : '1-');
+
+    // Format on input
+    $input.on('input', function () {
+        const raw = $(this).val();
+        $(this).val(formatNumber(raw));
+    });
+
+    // Prevent deleting the "1-"
+    $input.on('keydown', function (e) {
+        const cursor = this.selectionStart;
+        const blockedKeys = ['Backspace', 'Delete'];
+        if (cursor <= 2 && blockedKeys.includes(e.key)) {
             e.preventDefault();
         }
     });

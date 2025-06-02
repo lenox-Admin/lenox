@@ -63,7 +63,7 @@ $('.back-btn').on('click', function(e) {
 
 $('.next-btn-click').on('click', function(e) {
     e.preventDefault();
-    $('#titleContainer label').html('Title');
+    $('#titleContainer label').html('Title *');
     $('#titleContainer input').attr('placeholder', 'Enter your title ex. Owner, Property Manager, Friend of the owner');
 
     let text = "Are you an owner or a Landlord or some other type of owner looking to sell or lease property? Enter a brief description about yourself so people feel comfortable buying or renting from you.";
@@ -85,28 +85,63 @@ $('.next-btn-click').on('click', function(e) {
 });
 
 function validateCurrentTab($this) {
-    $('input, select').each(function() {
+    $('input, select').each(function () {
         $(this).removeClass('is-invalid');
         $(this).next('.invalid-feedback').hide();
     });
+
     let valid = true;
-    $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function() {
+    let firstInvalidElement = null;
+
+    // Required field validation
+    $this.closest('.tab').find('input[required]:not(:disabled), select[required]:not(:disabled)').each(function () {
         if (!$(this).val()) {
             $(this).addClass('is-invalid');
-            $(this).next('.invalid-feedback').show(); // Ensure there's a span or element with a class 'invalid-feedback'
+            $(this).next('.invalid-feedback').show();
             valid = false;
+            if (!firstInvalidElement) {
+                firstInvalidElement = $(this);
+            }
         } else {
             $(this).removeClass('is-invalid');
             $(this).next('.invalid-feedback').hide();
         }
     });
-    $this.closest('.tab').find('.url-input').each(function() {
-        if ($(this).val() && $(this).hasClass('url-input') && !isValidUrl($(this).val())) {
+
+    // URL validation
+    $this.closest('.tab').find('.url-input').each(function () {
+        if ($(this).val() && !isValidUrl($(this).val())) {
             $(this).addClass('is-invalid');
             $(this).next('.invalid-feedback').show();
             valid = false;
+            if (!firstInvalidElement) {
+                firstInvalidElement = $(this);
+            }
         }
     });
+
+    // Character limit validation (30 chars max)
+    $this.closest('.tab').find('.limit-30').each(function () {
+        const value = $(this).val();
+        if (value && value.length > 30) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Maximump 30 characters allowed.</div>');
+            }
+            $(this).next('.invalid-feedback').show().text('Maximum 30 characters allowed.');
+            valid = false;
+            firstInvalidElement = $(this);
+        }
+    });
+
+    // Focus on the first invalid element
+    if (firstInvalidElement) {
+        $('html, body').animate({
+            scrollTop: firstInvalidElement.offset().top - 100 // adjust offset as needed
+        }, 300, function() {
+            firstInvalidElement.focus();
+        });
+    }
 
     return valid;
 }
@@ -150,3 +185,77 @@ $(document).on('input', "input[data-type='number']", function() {
         $(this).val(0);
     }
 });
+
+document.addEventListener('input', function (e) {
+  const el = e.target;
+  const val = el.value;
+
+  // Get selected user type
+  const userType = document.querySelector('input[name="user_type"]:checked')?.value;
+
+  // Only apply restrictions if user type is 'agent' or 'prof'
+  if (userType === 'agent' || userType === 'prof') {
+    if (el.classList.contains('limit-20-alpha-numeric')) {
+      el.value = val.replace(/[^a-zA-Z0-9&., ]/g, '').slice(0, 20);
+    } else if (el.classList.contains('limit-20')) {
+      el.value = val.slice(0, 20);
+    } else if (el.classList.contains('limit-0-99')) {
+      el.value = val.replace(/[^0-9]/g, '').slice(0, 2);
+    } else if (el.classList.contains('limit-50')) {
+      el.value = val.slice(0, 50);
+    } else if (el.classList.contains('limit-100')) {
+      el.value = val.slice(0, 100);
+    } else if (el.classList.contains('limit-9-digits')) {
+      el.value = val.replace(/\D/g, '').slice(0, 9);
+    } else if (el.classList.contains('limit-license')) {
+      el.value = val.replace(/[^a-zA-Z0-9\-\/]/g, '').slice(0, 20);
+    }
+  }
+});
+
+/*document.querySelectorAll('.limit-20-alpha-numeric').forEach(function (input) {
+    input.addEventListener('input', function () {
+        const allowedPattern = /[^a-zA-Z0-9&., ]/g; // Allow letters, numbers, &, ., and space
+        this.value = this.value.replace(allowedPattern, '').slice(0, 20);
+    });
+});
+
+document.querySelectorAll('.limit-20').forEach(function (input) {
+    input.addEventListener('input', function () {
+        this.value = this.value.slice(0, 20);
+    });
+});
+
+document.querySelectorAll('.limit-0-99').forEach(function (input) {
+    input.addEventListener('input', function () {
+        const allowedPattern = /[^0-9]/g; // matches anything that is NOT a digit
+        this.value = this.value.replace(allowedPattern, '').slice(0, 2);
+    });
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.classList.contains('limit-50')) {
+    e.target.value = e.target.value.slice(0, 50);
+  }
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.classList.contains('limit-100')) {
+    e.target.value = e.target.value.slice(0, 100);
+  }
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.classList.contains('limit-9-digits')) {
+    // Remove all non-digit characters
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9);
+  }
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.classList.contains('limit-license')) {
+    // Allow only letters, numbers, hyphen, slash
+    const allowedPattern = /[^a-zA-Z0-9\-\/]/g;
+    e.target.value = e.target.value.replace(allowedPattern, '').slice(0, 20);
+  }
+});*/

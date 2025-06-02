@@ -30,7 +30,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video2_title-input-id" class="form-label">Video 1: Title</label>
-                                    <input type="text" class="form-control" id="video2_title-input-id" name="video2_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video2_title-input-id" name="video2_title" placeholder="Enter title your video">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -43,7 +43,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video3_title-input-id" class="form-label">Video 2: Title</label>
-                                    <input type="text" class="form-control" id="video3_title-input-id" name="video3_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video3_title-input-id" name="video3_title" placeholder="Enter title your video">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -56,7 +56,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video4_title-input-id" class="form-label">Video 3: Title</label>
-                                    <input type="text" class="form-control" id="video4_title-input-id" name="video4_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video4_title-input-id" name="video4_title" placeholder="Enter title your video">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -66,7 +66,7 @@
                                     <div class="invalid-feedback">Please enter video URL.</div>
                                 </div>
                             </div>
-                            <div class="col-sm-12"> 
+                            <div class="col-sm-12">
                                 <div class="form-group">
                                     <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
@@ -91,13 +91,13 @@
                                             </div>
                                         </div>
                                         <label for="address-input-1" class="form-label">Address</label>
-                                        <input type="text" class="form-control" id="address-input-1" name="property[0][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
+                                        <input type="text" class="form-control autocomplete" id="address-input-1" name="property[0][address]" placeholder="Please enter the street number, street, town, state, and zip code.">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="form-group">
                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                        <input type="text" data-type="number" class="form-control" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
+                                        <input type="text" data-type="number" class="form-control limit-9-digits" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -115,7 +115,7 @@
                                             <div class="radio-inline custom-radio">
                                                 <label><input type="radio" name="property[0][representation]" value="Buyer & Seller">Both</label>
                                             </div>
-                                        </div>                               
+                                        </div>
                                     {{-- </div> --}}
                                 </div>
                                 <div class="col-sm-12">
@@ -141,7 +141,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-12"> 
+                            <div class="col-sm-12">
                                 <div class="form-group">
                                     <button class="form-control next-btn next-btn-click">Next <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
@@ -157,13 +157,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Years Experience</label>
-                                    <input type="number" class="form-control" name="years_bus" placeholder="Enter Year">
+                                    <input type="number" class="form-control limit-0-99" name="years_bus" placeholder="Enter Year">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">License Number</label>
-                                    <input type="text" class="form-control" name="license_number" placeholder="Enter License Number">
+                                    <input type="text" class="form-control limit-license" name="license_number" placeholder="Enter License Number">
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -171,25 +171,25 @@
                                     <label class="form-label">Education <span>(Enter up to 3 degrees or certificates which you hold)</span></label>
                                     <div id="education-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="education" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100 limit-50" name="education" placeholder="Enter Value">
                                             <button type="button" onclick="addField('education-container', 'education', 3)">+</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="form-label">Specialties <span>(Enter up to 3 Areas of real estate which you specialize in. These are text boxes)</span></label>
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="asp" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100 limit-50" name="asp" placeholder="Enter Value">
                                             <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="form-label">Areas <span>(Enter up to 6 Towns where you mainly focus your business. This is a text box)</span></label>
@@ -202,7 +202,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12">  
+                            <div class="col-sm-12">
                                 <div class="form-group">
                                     <button class="form-control next-btn" id="submit-btn">Complete Setup <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
                                 </div>
@@ -228,8 +228,27 @@
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
     <script src="{{ asset('assets/js/profile-complete.js?version=1.0.1') }}"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
 
     <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            initAutocomplete();
+
+            // Prevent form submission when pressing Enter in autocomplete fields
+            document.querySelectorAll(".autocomplete").forEach((input) => {
+                input.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault(); // Prevent form submission
+                    }
+                });
+            });
+        });
+        function initAutocomplete() {
+            document.querySelectorAll('input.autocomplete').forEach((input) => {
+                let autocomplete = new google.maps.places.Autocomplete(input, { types: ['geocode'] });
+                autocomplete.setFields(['address_component']);
+            });
+        }
         // Update the file name when a file is selected
         $(document).on('change', '.hidden-file-input', function(e) {
             if(this.files[0]) {

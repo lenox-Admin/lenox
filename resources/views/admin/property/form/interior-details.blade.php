@@ -28,7 +28,8 @@
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="num_rooms" class="form-label">Number of Rooms </label>
-                                                        <input type="text" data-type="number" class="form-control" id="num_rooms" name="num_rooms" placeholder="Enter number of rooms" value="{{ $ad->num_rooms ?? null }}">
+                                                        <input type="number" data-type="number" class="form-control" id="num_rooms" name="num_rooms" placeholder="Enter number of rooms" value="{{ $ad->num_rooms ?? null }}" max="100">
+                                                        <div class="invalid-feedback">Please enter a valid number (1–100).</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
@@ -77,7 +78,7 @@
                                                         <div class="invalid-feedback">Please select basement access.</div>
                                                     </div>
                                                 </div> --}}
-                
+
                                                 {{-- <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Flooring Types</p>
                                                 </div>
@@ -90,7 +91,7 @@
                                                         @endforeach
                                                     </div>
                                                 </div> --}}
-                
+
                                                 <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Appliances</p>
                                                 </div>
@@ -103,7 +104,7 @@
                                                         @endforeach
                                                     </div>
                                                 </div>
-                                                
+
                                                 @include('admin.property.include.buttons')
                                             </div>
                                         </div>

@@ -50,10 +50,10 @@ $(document).on('ready', function() {
                     instance.updateElement(); // Updates the underlying <textarea>
                     const value = instance.getData().trim(); // Get the trimmed data from the editor
                     const textarea = $(`#${instance.element.$.id}`); // Find the associated textarea
-    
+
                     if (!value) {
                         textarea.closest('.form-group').find('.cke_editor_description-textarea').addClass('is-invalid');
-                        textarea.closest('.form-group').find('.invalid-feedback').show();                            
+                        textarea.closest('.form-group').find('.invalid-feedback').show();
                         valid = false;
                     } else {
                         textarea.removeClass('is-invalid');
@@ -67,21 +67,114 @@ $(document).on('ready', function() {
         $(form).find('input[required]:not(:disabled), select[required]:not(:disabled), textarea[required]:not(:disabled)').each(function () {
             const value = $(this).val()?.trim();
             let isValid = true;
-        
-            if (this.tagName === 'SELECT') {                
+
+            if (this.tagName === 'SELECT') {
                 // For selects: valid if value is not empty or null (0 is acceptable)
                 isValid = value !== "" && value !== null && value != undefined;
             } else {
                 // For other inputs/textareas: invalid if empty or "0"
                 isValid = value !== "" && value !== null && value !== "0" && value != undefined;
             }
-        
+
             $(this).toggleClass('is-invalid', !isValid);
             $(this).closest('.form-group').find('.invalid-feedback').toggle(!isValid);
-        
+
             if (!isValid) valid = false;
         });
-    
+
+        // Taxes validation
+
+        $(form).find('input[name="taxes"], input[name="assessment"]').each(function () {
+            const $field = $(this);
+            const fieldName = this.name.charAt(0).toUpperCase() + this.name.slice(1); // "Taxes" or "Assessment"
+            const valueRaw = $field.val();
+            const value = valueRaw.replace(/,/g, '').trim();
+            let isValid = true;
+            let errorMsg = '';
+
+            if (value === "" || isNaN(value)) {
+                isValid = false;
+                errorMsg = `Please enter a valid ${fieldName.toLowerCase()} amount.`;
+            } else if (parseFloat(value) <= 0) {
+                isValid = false;
+                errorMsg = `${fieldName} amount must be greater than 0.`;
+            } else if (value.length >= 10) {
+                isValid = false;
+                errorMsg = `You entered ${value}. Maximum 9 digits allowed for ${fieldName.toLowerCase()}.`;
+            }
+
+            $field.toggleClass('is-invalid', !isValid);
+            $field.toggleClass('is-valid', isValid);
+
+            const $feedback = $field.closest('.form-group').find('.invalid-feedback');
+            $feedback.text(errorMsg).toggle(!isValid);
+
+            if (!isValid) valid = false;
+        });
+
+        $(form).find('input[name="county"]').each(function () {
+            const $field = $(this);
+            const value = $field.val()?.trim();
+            let isValid = true;
+            let errorMsg = '';
+
+            // Skip if empty (field is optional)
+            if (value === "") {
+                $field.removeClass('is-invalid').removeClass('is-valid');
+                $field.closest('.form-group').find('.invalid-feedback').hide();
+                return;
+            }
+
+            // Check max length
+            if (value.length > 100) {
+                isValid = false;
+                errorMsg = "County name must not exceed 100 characters.";
+            }
+
+            // Check allowed characters (letters and spaces only)
+            else if (!/^[A-Za-z\s]+$/.test(value)) {
+                isValid = false;
+                errorMsg = "Only letters and spaces are allowed in county name.";
+            }
+
+            $field.toggleClass('is-invalid', !isValid);
+            $field.toggleClass('is-valid', isValid);
+            $field.closest('.form-group').find('.invalid-feedback').text(errorMsg).toggle(!isValid);
+
+            if (!isValid) valid = false;
+        });
+
+        $(form).find('input[name="num_rooms"]').each(function () {
+            const $field = $(this);
+            const value = $field.val()?.trim();
+            let isValid = true;
+            let errorMsg = '';
+
+            if (isNaN(value)) {
+                isValid = false;
+                errorMsg = "Value must be a number.";
+            } else {
+                const num = parseInt(value);
+                if (num <= 0) {
+                    isValid = false;
+                    errorMsg = "Number of rooms must be greater than 0.";
+                } else if (num > 100) {
+                    isValid = false;
+                    errorMsg = `You entered ${num}. Maximum allowed is 100.`;
+                }
+            }
+
+            $field.toggleClass('is-invalid', !isValid);
+            $field.toggleClass('is-valid', isValid);
+            $field.closest('.form-group').find('.invalid-feedback').text(errorMsg).toggle(!isValid);
+
+            if (!isValid) valid = false;
+        });
+
+
+
+
+
         // Validate URL fields if needed
         $(form).find('.url-input').each(function() {
             const urlValue = $(this).val().trim();
@@ -112,7 +205,7 @@ $(document).on('ready', function() {
         $(form).find('.validate-year').each(function() {
             const year = $(this).val().trim();
             const currentYear = new Date().getFullYear();
-            const yearPattern = /^\d{4}$/; // Matches years from 1900-2099            
+            const yearPattern = /^\d{4}$/; // Matches years from 1900-2099
             if(year || $(this).prop('required')) {
                 if (!yearPattern.test(year) || parseInt(year) > currentYear) {
                     $(this).addClass('is-invalid');
@@ -127,7 +220,34 @@ $(document).on('ready', function() {
                 $(this).next('.invalid-feedback').hide();
             }
         });
-    
+
+        const currentStep = $('input[name="currentStep"]').val();
+
+        if (currentStep === 'media') {
+            const imageCount = $('.img-container img').length;
+
+            if (imageCount === 0) {
+                $('.drag-box').css('border', '2px dashed red');
+                // Remove previous error message if any
+                $('.drag-box').next('.image-upload-error').remove();
+
+                // Append error message after drag-box
+                $('.drag-box').after(`
+                    <div class="image-upload-error text-danger" style="
+                        position: absolute;
+                        bottom: 13%;
+                        left: 3%;
+                    ">
+                        Please upload at least one image.
+                    </div>
+                `);
+                valid = false;
+            } else {
+                 $('.drag-box').next('.image-upload-error').remove();
+                $('.drag-box').css('border', '2px dashed #80808080');
+            }
+        }
+
         return valid;
     }
 
@@ -188,7 +308,7 @@ $(document).on('ready', function() {
     }
 
     // Handle changes in the multi_units dropdown
-    $multiUnitsDropdown.on('change', function () {        
+    $multiUnitsDropdown.on('change', function () {
         const selectedUnits = parseInt($(this).val(), 5); // Get the selected value
         const existingUnitSections = $('.unit-section');
 
@@ -203,7 +323,7 @@ $(document).on('ready', function() {
         }
         if ($('#all-unit-same:checked').val() == 1) {
             hideOtherUnits();
-        }    
+        }
     });
 
     // Handle the "All Units are Same" checkbox
@@ -215,9 +335,9 @@ $(document).on('ready', function() {
             $('.unit-section').show();
         }
     });
-    
+
     $multiUnitsDropdown.trigger('change');
-    
+
 });
 
 function hideOtherUnits() {
@@ -246,7 +366,7 @@ function copyUnitData(element) {
             $this.val(value);
         }
     });
-}  
+}
 
 // Function to append a new unit section
 function appendUnitSection(unitNumber) {
@@ -259,7 +379,7 @@ function appendUnitSection(unitNumber) {
         for (let i = 1; i < unitNumber; i++) {
             checkboxTemplate += `<div class="checkbox-group mt-3">
                     <label for="copy-unit-data-${i}-${unitNumber}" class="checkbox-label" style="width:100% !important">
-                        <input type="checkbox" class="copy-unit-data" onclick="copyUnitData(this)" data-source="${i}" data-target="${unitNumber}" 
+                        <input type="checkbox" class="copy-unit-data" onclick="copyUnitData(this)" data-source="${i}" data-target="${unitNumber}"
                         id="copy-unit-data-${i}-${unitNumber}">Unit ${i}
                     </label>
                 </div>`;
@@ -305,7 +425,7 @@ function appendUnitSection(unitNumber) {
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="multi_sqft_${unitNumber}">Square Footage</label>
-                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_sqft]" id="multi_sqft_${unitNumber}" 
+                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_sqft]" id="multi_sqft_${unitNumber}"
                     placeholder="Enter Sq. Footage">
             </div>
         </div>
@@ -321,7 +441,7 @@ function appendUnitSection(unitNumber) {
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="multi_rent_${unitNumber}">Rent</label>
-                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_rent]" id="multi_rent_${unitNumber}" 
+                <input type="number" class="form-control" name="unit_details[${unitNumber}][multi_rent]" id="multi_rent_${unitNumber}"
                     placeholder="Enter Rent">
             </div>
         </div>
@@ -335,7 +455,7 @@ function appendUnitSection(unitNumber) {
             </div>
         </div>
     `;
-    
+
     $('#appendUnitDetails').append(unitTemplate);
 }
 
@@ -345,16 +465,16 @@ $('#addMoreProperty').on('click', function (e) {
     e.preventDefault();
 
     var currentFields = $('.addFeatures').length;
-    
+
     // Only allow adding new property field if it's less than 12
     if (currentFields < 12) {
         var newProperty = $('#addFeatures').clone();
-        
+
         // Find the next available pf number
         let existingNumbers = $('.addFeatures input[name^="pf"]').map(function () {
             return parseInt(this.name.replace('pf', ''), 10);
         }).get();
-        
+
         let nextNumber = 1;
         while (existingNumbers.includes(nextNumber)) {
             nextNumber++;

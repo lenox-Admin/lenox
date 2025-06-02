@@ -10,7 +10,7 @@ $(document).on('ready', function() {
                 _token: $('meta[name="csrf-token"]').attr('content'),
                 media_id: $this.parent('.image-wrap').data("id"),
             },
-            success: function (respone) {                
+            success: function (respone) {
                 $this.parent().parent().remove();
                 toastr.success("Image delete succesfully");
             },
@@ -71,7 +71,7 @@ $(document).on('ready', function() {
                 toastr.error("Only JPG and PNG files are allowed.");
                 return; // Skip non-image files
             }
-            
+
             if (file.size > 2 * 1024 * 1024) { // 2MB limit
                 toastr.error("File size must not exceed 2MB.");
                 return;
@@ -105,6 +105,9 @@ $(document).on('ready', function() {
                     `;
                     $(".img-container").append(imgHtml);
                 });
+                $('.drag-box').next('.image-upload-error').remove();
+                $('.drag-box').css('border', '2px dashed #80808080');
+                $('#submit-btn').removeAttr('disabled');
                 toastr.success("Images uploaded successfully!");
             },
             error: function (xhr) {

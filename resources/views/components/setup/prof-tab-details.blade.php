@@ -2,7 +2,7 @@
 <div class="row" id="businessOwnerFormTab">
     <button class="back-btn"><i class="fa fa-solid fa-angle-left"></i> &nbsp; Back </button>
     <p class="center-line">My Business
-        <span>Enter your companies address and not the address of the property you want to sell/lease. 
+        <span>Enter your companies address and not the address of the property you want to sell/lease.
                 You can also put in a secondary contact number or office line and you can link to your individual page or company website</span>
     </p>
     <div class="company-container">
@@ -31,11 +31,11 @@
                 <div class="invalid-feedback">Please enter a valid sub category.</div>
             </div>
         </div>
-        
+
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="company-name-id-2" class="form-label">Company Name *</label>
-                <input type="text" class="form-control" id="company-name-id-2" name="company" placeholder="ex: Lenox Property" required>
+                <input type="text" class="form-control limit-20-alpha-numeric" id="company-name-id-2" name="company" placeholder="ex: Lenox Property" required>
                 <div class="invalid-feedback">Please enter a valid company name.</div>
             </div>
         </div>
@@ -85,8 +85,8 @@
                 <select class="form-control" id="city-select-id-2" name="city" required>
                     <option value="" disabled selected>Select a City</option>
                     @foreach (\App\City::getAllCities() as $item)
-                    <option value="{{ $item->city_name }}">{{ $item->city_name }}</option>
-                @endforeach
+                        <option value="{{ $item->city_name }}">{{ $item->city_name }}</option>
+                    @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a city.</div>
             </div>
@@ -96,7 +96,9 @@
                 <label for="state-select-id-2" class="form-label">State *</label>
                 <select class="form-control" id="state-select-id-2" name="state" required>
                     <option value="" disabled selected>Select a State</option>
-                    <option value="Rhode Island">Rhode Island</option>
+                    @foreach (\App\State::getAllStates() as $item)
+                        <option value="{{ $item->state_name }}">{{ $item->state_name }}</option>
+                    @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a state.</div>
             </div>

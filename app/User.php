@@ -2,11 +2,14 @@
 
 namespace App;
 
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Support\Facades\Auth;
+use App\Ad;
+use App\Country;
+use App\SharedProperty;
 use willvincent\Rateable\Rateable;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Notifications\Notifiable;
 use App\Notifications\CustomResetPassword;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
 
 class User extends Authenticatable
@@ -214,6 +217,10 @@ class User extends Authenticatable
         });
     }
 
+    public function sharedProperties() {
+        return $this->hasMany(SharedProperty::class, 'user_id', 'id')->with('ad');
+    }
+    
     public function signed_up_datetime(){
         $created_date_time = $this->created_at->timezone(get_option('default_timezone'))->format(get_option('date_format_custom').' '.get_option('time_format_custom'));
         return $created_date_time;
@@ -366,7 +373,7 @@ class User extends Authenticatable
         return [
             'total_properties'  => $this->ads()->count(),
             'active_properties' => $this->ads()->where('status', 1)->count(),
-            'inactive_properties' => $this->ads()->whereIn('status', [0,2])->count(),
+            'inactive_properties' => $this->ads()->where('status','!=' ,1)->count(),
         ];
     }
 

@@ -117,10 +117,15 @@ class SearchService
 		}
 
         if (!empty($request->user_type)) {
-			$ads = $ads->whereHas('user', function ($query) use ($request) {
-				$query->whereIn('user_type', $request->user_type);
-			});
-		}
+            $ads = $ads->whereHas('user', function ($query) use ($request) {
+                if (is_array($request->user_type)) {
+                    $query->whereIn('user_type', $request->user_type);
+                } else {
+                    $query->where('user_type', $request->user_type);
+                }
+            });
+        }
+        
         // to check whether its studio
         if (isset($request->beds)) {
             if($request->beds == "0") {

@@ -405,17 +405,23 @@
                                     <div class="cover-main">
                                         <img src="{{ $user->get_photo() }}" alt="">
                                     </div>
-                                    @if(strpos($user->video, 'facebook.com') !== false || strpos($user->video, 'tiktok.com') !== false)
+                                @if (strpos($user->video, 'facebook.com') !== false ||
+                                        strpos($user->video, 'tiktok.com') !== false ||
+                                        strpos($user->video, 'instagram.com') !== false)
                                         <div class="play-button" onclick='window.open("{{ $user->video }}", "_blank")'>
                                             <img src="{{ asset('assets/img/play-button.svg') }}" alt="play button">
                                         </div>
                                     </div>
-                                    @elseif ($iframe)
-                                        <div class="play-button"><img src="{{ asset('assets/img/play-button.svg') }}"
-                                            alt="play button"></div>
+                                @elseif ($iframe)
+                                        <div class="play-button">
+                                            <img src="{{ asset('assets/img/play-button.svg') }}"
+                                            alt="play button">
+                                        </div>
                                     </div>
-                                    {!! $iframe !!}
-                                    @endif
+                                        {!! $iframe !!}
+                                @else
+                                    </div>
+                                @endif
                             </div>
                             @include('components.agent-detail-page.agent-top-widget')
                         </div>
@@ -600,7 +606,7 @@
                                 </div>
                             </div>
                         `;
-                    } else if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl)) {
+                    } else if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl) || /instagram\.com/.test(videoUrl)) {
                        // For others: Direct iframe
                        const iframe = getIframeOnVideoUrl(videoUrl);
                         contentHtml = `
@@ -641,7 +647,7 @@
                 $(document).on('click', '.video-thumbnail, .play-button-overlay', function () {
                     const videoUrl = $(this).data('video-url');
                     if (!videoUrl) return;
-                    if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl)) return;
+                    if (/facebook\.com/.test(videoUrl) || /tiktok\.com/.test(videoUrl) || /instagram\.com/.test(videoUrl)) return;
                     updateLightbox();
                 });
 
@@ -718,7 +724,12 @@
                             iframe = `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${match[1]}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                         }
                     } else if (/instagram\.com/.test(videoUrl)) {
-                        iframe = `<blockquote class="instagram-media" data-instgrm-permalink="${videoUrl}" data-instgrm-version="14" style="width: 100%"></blockquote>`;
+                        // Show a thumbnail with play icon, open video URL in new tab
+                        iframe = `
+                            <div class="facebook-thumb" onclick="window.open('${videoUrl}', '_blank')" style="cursor: pointer; position: relative; width: 100%; height: 100%; padding-top: 56.25%; background-color: #000;">
+                                <img src="{{ asset('assets/img/instagram-thumb.jpg') }}" alt="Tiktok Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"> 
+                            </div>
+                        `;
                     } else if (/tiktok\.com/.test(videoUrl)) {
                         // Show a thumbnail with play icon, open video URL in new tab
                         iframe = `
@@ -755,31 +766,6 @@
 
                     $lightbox.find(".lightbox-prev").toggle(lightboxIndex > 0);
                     $lightbox.find(".lightbox-next").toggle(lightboxIndex < totalSlides - 1);
-
-                    // Instagram embed handling
-                    if (window.instgrm && window.instgrm.Embeds && typeof instgrm.Embeds.process === 'function') {
-                        instgrm.Embeds.process();
-                    } else {
-                        let instaScript = document.createElement('script');
-                        instaScript.src = "https://www.instagram.com/embed.js";
-                        instaScript.async = true;
-                        document.body.appendChild(instaScript);
-                    }
-
-                    // TikTok embed handling
-                    if (window.tiktokEmbedLoad === undefined) {
-                        let tiktokScript = document.createElement('script');
-                        tiktokScript.src = "https://www.tiktok.com/embed.js";
-                        tiktokScript.async = true;
-                        tiktokScript.onload = () => {
-                            window.tiktokEmbedLoad = true;
-                        };
-                        document.body.appendChild(tiktokScript);
-                    } else {
-                        if (typeof window.tiktok !== 'undefined' && typeof window.tiktok.load === 'function') {
-                            window.tiktok.load();
-                        }
-                    }
                 }
 
                 // ✅ Open lightbox for video or image

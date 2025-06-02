@@ -50,8 +50,8 @@
                 <label for="city-select-id-1" class="form-label">City *</label>
                 <select class="form-control" id="city-select-id-1" name="city" required>
                     <option value="" disabled selected>Select a City</option>
-                    @foreach (\App\Constants::CITIES as $item)
-                        <option value="{{ $item }}">{{ $item }}</option>
+                    @foreach (\App\City::getAllCities() as $item)
+                        <option value="{{ $item->city_name }}">{{ $item->city_name }}</option>
                     @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a city.</div>
@@ -62,7 +62,9 @@
                 <label for="state-select-id-1" class="form-label">State *</label>
                 <select class="form-control" id="state-select-id-1" name="state" required>
                     <option value="" disabled selected>Select a State</option>
-                    <option value="Rhode Island">Rhode Island</option>
+                    @foreach (\App\State::getAllStates() as $item)
+                        <option value="{{ $item->state_name }}">{{ $item->state_name }}</option>
+                    @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a state.</div>
             </div>
