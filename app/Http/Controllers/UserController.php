@@ -2391,7 +2391,7 @@ class UserController extends Controller
 
         $rating->save();
 
-        return back()->with('message','Review Submitted!');
+        return back()->with('message', 'Review Submitted!');
     }
 
     public function redirectTo()
@@ -2463,7 +2463,7 @@ class UserController extends Controller
 
         $html = '';
         foreach ($ratings as $rate) {
-            $html .= view('inner-pages.rating_comment', compact('rate','user'))->render();
+            $html .= view('inner-pages.rating_comment', compact('rate', 'user'))->render();
         }
 
         return response()->json([
