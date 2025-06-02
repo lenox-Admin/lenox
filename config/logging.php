@@ -1,5 +1,6 @@
 <?php
 
+use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
 
@@ -89,15 +90,26 @@ return [
             'driver' => 'errorlog',
             'level' => 'debug',
         ],
+
         'expiry-emails' => [
             'driver' => 'single',
             'path' => storage_path('logs/expiry-emails.log'),
             'level' => 'info',
         ],
+
         'saveSearchEmails' => [
             'driver' => 'daily',
             'path' => storage_path('logs/saveSearchEmails.log'),
             'level' => 'info',
+        ],
+
+        'null' => [
+            'driver' => 'monolog',
+            'handler' => NullHandler::class,
+        ],
+
+        'emergency' => [
+            'path' => storage_path('logs/laravel.log'),
         ],
     ],
 
