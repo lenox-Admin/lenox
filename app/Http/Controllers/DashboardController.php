@@ -7,15 +7,13 @@ use App\Contact_query;
 use App\Payment;
 use App\Report_ad;
 use App\User;
-use Illuminate\Http\Request;
-use Session;
-
-use App\Http\Requests;
 use Illuminate\Support\Facades\Auth;
+use Session;
 
 class DashboardController extends Controller
 {
-    public function dashboard(){
+    public function dashboard()
+    {
         $user = Auth::user();
         $user_id = $user->id;
 
@@ -26,14 +24,14 @@ class DashboardController extends Controller
         $reports = 0;
         $total_payments_amount = 0;
 
-        if ($user->is_admin()){
-            $approved_ads = Ad::whereStatus(1)->whereIn( 'type', ['apartment','condo','loft','single-family','multi-family'] )->count();
+        if ($user->is_admin()) {
+            $approved_ads = Ad::whereStatus(1)->whereIn('type', ['apartment', 'condo', 'loft', 'single-family', 'multi-family'])->count();
             $pending_ads = Ad::whereStatus(0)->count();
             $blocked_ads = Ad::whereStatus(2)->count();
 
-	        $pmc_ads = Ad::whereType('pmc')->count();
-            $pmc_live_ads = Ad::whereType('pmc')->whereStatus( 1 )->count();
-	        $comm_ads = Ad::whereIn( 'type', ['office','flex','medical','restaurant','retail','storefront','industrial','warehouse'] )->count();
+            $pmc_ads = Ad::whereType('pmc')->count();
+            $pmc_live_ads = Ad::whereType('pmc')->whereStatus(1)->count();
+            $comm_ads = Ad::whereIn('type', ['office', 'flex', 'medical', 'restaurant', 'retail', 'storefront', 'industrial', 'warehouse'])->count();
             $apt_ads = Ad::whereType('apartment')->count();
 
             $single_sale_ads = Ad::whereSaleType('single-family')->count();
@@ -50,53 +48,59 @@ class DashboardController extends Controller
             $total_payments_amount = Payment::whereStatus('success')->sum('amount');
             $ten_contact_messages = Contact_query::take(10)->orderBy('id', 'desc')->get();
             $reports = Report_ad::orderBy('id', 'desc')->with('ad')->take(10)->get();
-        }else{
+        } else {
             $approved_ads = Ad::whereStatus(1)->whereUserId($user_id)->count();
             $pending_ads = Ad::whereStatus(0)->whereUserId($user_id)->count();
             $blocked_ads = Ad::whereStatus(2)->whereUserId($user_id)->count();
         }
-        
+
         $ads = Ad::all();
 
         return view('admin.dashboard', compact('ads', 'user'));
     }
 
-
-    public function logout(){
-        if (Auth::check()){
+    public function logout()
+    {
+        if (Auth::check()) {
             Session::flush();
             Auth::logout();
         }
 
         return redirect(route('login'));
     }
-    
-    public function leasorDashboard() {
+
+    public function leasorDashboard()
+    {
         return view('admin.leasor_dashboard');
     }
-    
-    public function sellerDashboard() {
+
+    public function sellerDashboard()
+    {
         return view('admin.seller_dashboard');
     }
-    
-    public function pmcDashboard() {
+
+    public function pmcDashboard()
+    {
         return view('admin.pmc_dashboard');
     }
-    
-    public function profDashboard() {
+
+    public function profDashboard()
+    {
         return view('admin.prof_dashboard');
     }
-    
-    public function agentDashboard() {
+
+    public function agentDashboard()
+    {
         return view('admin.agent_dashboard');
     }
-    
-    public function landlordDashboard() {
+
+    public function landlordDashboard()
+    {
         return view('admin.landlord_dashboard');
     }
-    
-    public function storyboard() {
+
+    public function storyboard()
+    {
         return view('admin.storyboard');
     }
-    
 }

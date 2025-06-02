@@ -17,5 +17,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:api');*/
 
-Route::post('/send-sms','SmsController@store');
-Route::post('/verify-user','SmsController@verifyContact');
+Route::post('/send-sms', 'SmsController@store');
+Route::post('/verify-user', 'SmsController@verifyContact');

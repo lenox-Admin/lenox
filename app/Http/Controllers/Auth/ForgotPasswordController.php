@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\User;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
-use App\User; // or App\Models\User depending on Laravel version
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password; // or App\Models\User depending on Laravel version
 
 class ForgotPasswordController extends Controller
 {
@@ -29,11 +29,11 @@ class ForgotPasswordController extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        if (!$user) {
+        if (! $user) {
             return response()->json([
                 'errors' => [
                     'email' => [trans('passwords.user')],
-                ]
+                ],
             ], 422);
         }
 
@@ -61,17 +61,20 @@ class ForgotPasswordController extends Controller
             });
 
             return response()->json([
-                'message' => trans('passwords.sent')
+                'message' => trans('passwords.sent'),
             ], 200);
 
         } catch (\Exception $e) {
-            print_r($e->getMessage());print_r($e->getFile());print_r($e->getLine());exit;
+            print_r($e->getMessage());
+            print_r($e->getFile());
+            print_r($e->getLine());
+            exit;
             Log::error($e);
 
             return response()->json([
                 'errors' => [
-                    'email' => ['Failed to send reset link. Please try again.']
-                ]
+                    'email' => ['Failed to send reset link. Please try again.'],
+                ],
             ], 500);
         }
     }

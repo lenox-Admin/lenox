@@ -17,17 +17,17 @@ class SocialAccountService
         } else {
             $account = new SocialAccount([
                 'provider_user_id' => $providerUser->getId(),
-                'provider' => 'facebook'
+                'provider' => 'facebook',
             ]);
 
             $user = User::whereEmail($providerUser->getEmail())->first();
 
-            if (!$user) {
+            if (! $user) {
                 $user = User::create([
-                    'email'         => $providerUser->getEmail(),
-                    'name'          => $providerUser->getName(),
-                    'gender'        => $providerUser->user['gender'],
-                    'user_type'     => 'user',
+                    'email' => $providerUser->getEmail(),
+                    'name' => $providerUser->getName(),
+                    'gender' => $providerUser->user['gender'],
+                    'user_type' => 'user',
                     'active_status' => '1',
                 ]);
             }
@@ -39,7 +39,6 @@ class SocialAccountService
 
         }
     }
-
 
     public function createOrGetGoogleUser(ProviderUser $providerUser)
     {
@@ -52,17 +51,17 @@ class SocialAccountService
         } else {
             $account = new SocialAccount([
                 'provider_user_id' => $providerUser->getId(),
-                'provider' => 'google'
+                'provider' => 'google',
             ]);
 
             $user = User::whereEmail($providerUser->getEmail())->first();
 
-            if (!$user) {
+            if (! $user) {
                 $user = User::create([
-                    'email'         => $providerUser->getEmail(),
-                    'name'          => $providerUser->getName(),
-                    'gender'     => $providerUser->user['gender'],
-                    'user_type'     => 'user',
+                    'email' => $providerUser->getEmail(),
+                    'name' => $providerUser->getName(),
+                    'gender' => $providerUser->user['gender'],
+                    'user_type' => 'user',
                     'active_status' => '1',
                 ]);
             }
@@ -73,6 +72,4 @@ class SocialAccountService
             return $user;
         }
     }
-
-
 }

@@ -50,14 +50,14 @@ return [
 
         'public' => [
             'driver' => 'local',
-            //'root' => storage_path('app'),
+            // 'root' => storage_path('app'),
             'root' => public_path(),
             'visibility' => 'public',
         ],
 
         'logo_storage' => [
             'driver' => 'local',
-            //'root' => storage_path('app'),
+            // 'root' => storage_path('app'),
             'root' => public_path(),
             'visibility' => 'public',
         ],
@@ -69,7 +69,6 @@ return [
                 'region' => get_option('amazon_region'),
                 'bucket' => get_option('bucket'),
             ],*/
-
 
     ],
 

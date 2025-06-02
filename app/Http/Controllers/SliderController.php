@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Slider;
 use Illuminate\Http\Request;
-
-use App\Http\Requests;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 
@@ -20,6 +18,7 @@ class SliderController extends Controller
     {
         $title = trans('app.sliders');
         $sliders = Slider::orderBy('short_by', 'asc')->get();
+
         return view('admin.sliders', compact('title', 'sliders'));
     }
 
@@ -31,13 +30,13 @@ class SliderController extends Controller
     public function create()
     {
         $title = trans('app.create_slider');
+
         return view('admin.sliders_create', compact('title'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -58,40 +57,39 @@ class SliderController extends Controller
 
         $photo = $form_data['img'];
 
-        $valid_extensions = ['jpg','jpeg','png'];
+        $valid_extensions = ['jpg', 'jpeg', 'png'];
 
-        if ( ! in_array(strtolower($photo->getClientOriginalExtension()), $valid_extensions) ){
+        if (! in_array(strtolower($photo->getClientOriginalExtension()), $valid_extensions)) {
             return ['success' => 0, 'msg' => implode(',', $valid_extensions).' '.trans('app.valid_extension_msg')];
         }
 
         $original_name_without_ext = str_replace('.'.$photo->getClientOriginalExtension(), '', $photo->getClientOriginalName());
 
-        $filename_ext = strtolower(time().str_random(5).'-'.str_slug($original_name_without_ext)).'.' . $photo->getClientOriginalExtension();
+        $filename_ext = strtolower(time().str_random(5).'-'.str_slug($original_name_without_ext)).'.'.$photo->getClientOriginalExtension();
 
-        $manager = new ImageManager();
-        $read_image = $manager->make( $photo );
+        $manager = new ImageManager;
+        $read_image = $manager->make($photo);
         $image = $read_image->stream();
-
 
         $imageFileName = '/uploads/sliders/'.$filename_ext;
 
-        //Upload original image
+        // Upload original image
         $is_uploaded = current_disk()->put($imageFileName, $image->__toString(), 'public');
 
-        if( !$image) {
+        if (! $image) {
             return [
                 'status' => 'error',
                 'message' => 'Server error while uploading',
             ];
         }
 
-        $database_image = Slider::create(['media_name' => $filename_ext, 'storage'=>get_option('default_storage')]);
+        $database_image = Slider::create(['media_name' => $filename_ext, 'storage' => get_option('default_storage')]);
 
         return [
-            'status'    => 'success',
-            'url'       => slider_url($database_image),
-            'width'     => $read_image->width(),
-            'height'    => $read_image->height()
+            'status' => 'success',
+            'url' => slider_url($database_image),
+            'width' => $read_image->width(),
+            'height' => $read_image->height(),
         ];
     }
 
@@ -120,7 +118,6 @@ class SliderController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -144,15 +141,17 @@ class SliderController extends Controller
         $media = Slider::find($media_id);
 
         $storage = Storage::disk($media->storage);
-        if ($storage->has('uploads/sliders/'.$media->media_name)){
+        if ($storage->has('uploads/sliders/'.$media->media_name)) {
             $storage->delete('uploads/sliders/'.$media->media_name);
         }
-        
+
         $media->delete();
-        return ['success'=>1, 'msg'=>trans('app.media_deleted_msg')];
+
+        return ['success' => 1, 'msg' => trans('app.media_deleted_msg')];
     }
-    
-    public function postCrop(Request $request){
+
+    public function postCrop(Request $request)
+    {
         $form_data = $request->all();
         $image_url = $form_data['imgUrl'];
 
@@ -171,14 +170,14 @@ class SliderController extends Controller
         $filename_array = explode('sliders/', $image_url);
         $imageFileName = '/uploads/sliders/'.$filename_array[1];
 
-        $manager = new ImageManager();
-        $image = $manager->make( $image_url );
+        $manager = new ImageManager;
+        $image = $manager->make($image_url);
         $image->resize($imgW, $imgH)->rotate(-$angle)->crop($cropW, $cropH, $imgX1, $imgY1)->stream();
 
-        //Upload original image
+        // Upload original image
         $is_uploaded = current_disk()->put($imageFileName, $image->__toString(), 'public');
 
-        if( !$image) {
+        if (! $image) {
             return [
                 'status' => 'error',
                 'message' => 'Server error while uploading',
@@ -187,8 +186,7 @@ class SliderController extends Controller
 
         return [
             'status' => 'success',
-            'url' => asset($imageFileName)
+            'url' => asset($imageFileName),
         ];
     }
-    
 }

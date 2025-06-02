@@ -2,10 +2,10 @@
 
 namespace App\Mail;
 
+use App\Ad;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Ad;
 
 class AdExpiryReminder extends Mailable
 {
@@ -22,6 +22,6 @@ class AdExpiryReminder extends Mailable
     public function build()
     {
         return $this->subject('Your Property is Expiring Soon')
-                    ->view('emails.ad_expiry_reminder', ['ad', $this->ad]);
+            ->view('emails.ad_expiry_reminder', ['ad', $this->ad]);
     }
 }

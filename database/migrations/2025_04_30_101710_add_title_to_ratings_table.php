@@ -18,7 +18,6 @@ class AddTitleToRatingsTable extends Migration
         });
     }
 
-
     /**
      * Reverse the migrations.
      *

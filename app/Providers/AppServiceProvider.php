@@ -2,12 +2,11 @@
 
 namespace App\Providers;
 
+use App\Constants;
 use App\Option;
-use App\Post;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
-use App\Constants;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
 
-        try{
+        try {
             DB::connection()->getPdo();
 
             $options = Option::all()->pluck('option_value', 'option_key')->toArray();
@@ -32,35 +31,31 @@ class AppServiceProvider extends ServiceProvider
              * Set dynamic configuration for third party services
              */
             $amazonS3Config = [
-                'filesystems.disks.s3' =>
-                    [
-                        'driver' => 's3',
-                        'key' => get_option('amazon_key'),
-                        'secret' => get_option('amazon_secret'),
-                        'region' => get_option('amazon_region'),
-                        'bucket' => get_option('bucket'),
-                    ]
+                'filesystems.disks.s3' => [
+                    'driver' => 's3',
+                    'key' => get_option('amazon_key'),
+                    'secret' => get_option('amazon_secret'),
+                    'region' => get_option('amazon_region'),
+                    'bucket' => get_option('bucket'),
+                ],
             ];
             $facebookConfig = [
-                'services.facebook' =>
-                    [
-                        'client_id'     => get_option('fb_app_id'),
-                        'client_secret' => get_option('fb_app_secret'),
-                        'redirect'      => url('login/facebook-callback'),
-                    ]
+                'services.facebook' => [
+                    'client_id' => get_option('fb_app_id'),
+                    'client_secret' => get_option('fb_app_secret'),
+                    'redirect' => url('login/facebook-callback'),
+                ],
             ];
             $googleConfig = [
-                'services.google' =>
-                    [
-                        'client_id'     => get_option('google_client_id'),
-                        'client_secret' => get_option('google_client_secret'),
-                        'redirect'      => url('login/google-callback'),
-                    ]
+                'services.google' => [
+                    'client_id' => get_option('google_client_id'),
+                    'client_secret' => get_option('google_client_secret'),
+                    'redirect' => url('login/google-callback'),
+                ],
             ];
 
-
             $generalConfig = [
-                'app.name' => get_option('site_name')
+                'app.name' => get_option('site_name'),
             ];
 
             config($amazonS3Config);
@@ -68,20 +63,20 @@ class AppServiceProvider extends ServiceProvider
             config($googleConfig);
             config($generalConfig);
 
-            //dd(config('app.name'));
+            // dd(config('app.name'));
 
-            view()->composer('*', function($view) {
+            view()->composer('*', function ($view) {
                 $header_menu_pages = config('header_menu_pages');
                 $show_in_footer_menu = config('show_in_footer_menu');
 
                 $enable_monetize = get_option('enable_monetize');
                 $loggedUser = null;
-                if(Auth::check()) {
+                if (Auth::check()) {
                     $loggedUser = Auth::user();
                 }
                 $view->with(['lUser' => $loggedUser, 'enable_monetize' => $enable_monetize]);
             });
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             //
         }
 
@@ -95,7 +90,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton('constants', function () {
-            return new Constants();
+            return new Constants;
         });
     }
 }

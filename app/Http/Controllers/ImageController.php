@@ -1,11 +1,8 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
-
 use Illuminate\Http\Request;
-
 
 class ImageController extends Controller
 {
@@ -19,7 +16,6 @@ class ImageController extends Controller
         return view('theme.modern.imageCrop');
     }
 
-
     /**
      * Show the application dashboard.
      *
@@ -29,19 +25,15 @@ class ImageController extends Controller
     {
         $data = $request->image;
 
-
-        list($type, $data) = explode(';', $data);
-        list(, $data)      = explode(',', $data);
-
+        [$type, $data] = explode(';', $data);
+        [, $data] = explode(',', $data);
 
         $data = base64_decode($data);
-        $image_name= time().'.png';
-        $path = public_path() . "/upload/" . $image_name;
-
+        $image_name = time().'.png';
+        $path = public_path().'/upload/'.$image_name;
 
         file_put_contents($path, $data);
 
-
-        return response()->json(['success'=>'done']);
+        return response()->json(['success' => 'done']);
     }
 }

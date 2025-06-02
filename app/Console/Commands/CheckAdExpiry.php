@@ -3,15 +3,16 @@
 namespace App\Console\Commands;
 
 use App\Ad;
-use Carbon\Carbon;
-use Illuminate\Support\Str;
 use App\Mail\AdExpiryReminder;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class CheckAdExpiry extends Command
 {
     protected $signature = 'ads:check-expiry';
+
     protected $description = 'Update expired ads and send reminders for ads expiring in 5 days';
 
     public function handle()
@@ -36,11 +37,11 @@ class CheckAdExpiry extends Command
             $ad->extend_token = Str::random(40); // Or 60 if you want longer
             $ad->save();
             if ($ad->user && $ad->user->email) {
-                \Log::channel('expiry-emails')->info("Email sent to: " . $ad->user->email . " For Property : $ad->id");
+                \Log::channel('expiry-emails')->info('Email sent to: '.$ad->user->email." For Property : $ad->id");
 
                 Mail::to($ad->user->email)
                     ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
-            }            
+            }
         }
 
         $this->info('Checked ads for expiry and sent reminders.');
