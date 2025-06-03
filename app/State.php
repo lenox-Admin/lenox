@@ -7,16 +7,21 @@ use Illuminate\Database\Eloquent\Model;
 class State extends Model
 {
     protected $guarded = [];
+
     public $timestamps = false;
-    
-    public function country(){
+
+    public function country()
+    {
         return $this->belongsTo(Country::class);
     }
-    public function cities(){
+
+    public function cities()
+    {
         return $this->hasMany(City::class);
     }
 
-    public static function getAllStates() {
+    public static function getAllStates()
+    {
         // return self::whereIn('id', \App\Constants::ACTIVE_STATES)->orderBy('state_name')->get();
         return self::whereIn('country_id', \App\Constants::ACTIVE_COUNTRIES)->orderBy('state_name')->get();
     }

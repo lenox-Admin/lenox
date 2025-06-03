@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Category;
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
-
 class CategoriesController extends Controller
 {
     /**
@@ -37,24 +35,24 @@ class CategoriesController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         $rules = [
-            'category_name' => 'required'
+            'category_name' => 'required',
         ];
         $this->validate($request, $rules);
 
         $data = [
             'category_name' => $request->category_name,
-            'category_type'   => $request->category_type,
-            'color_class'   => $request->color_class,
-            'description'   => $request->description,
+            'category_type' => $request->category_type,
+            'color_class' => $request->color_class,
+            'description' => $request->description,
         ];
 
         Category::create($data);
+
         return back()->with('success', trans('app.category_created'));
     }
 
@@ -80,8 +78,9 @@ class CategoriesController extends Controller
         $title = trans('app.edit_category');
         $edit_category = Category::find($id);
 
-        if ( ! $edit_category)
+        if (! $edit_category) {
             return redirect(route('parent_categories'))->with('error', trans('app.request_url_not_found'));
+        }
 
         return view('admin.edit_category', compact('title', 'categories', 'edit_category'));
 
@@ -90,22 +89,21 @@ class CategoriesController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
         $rules = [
-            'category_name' => 'required'
+            'category_name' => 'required',
         ];
         $this->validate($request, $rules);
 
         $data = [
             'category_name' => $request->category_name,
-            'category_type'   => $request->category_type,
-            'color_class'   => $request->color_class,
-            'description'   => $request->description,
+            'category_type' => $request->category_type,
+            'color_class' => $request->color_class,
+            'description' => $request->description,
         ];
         Category::whereId($id)->update($data);
 
@@ -121,11 +119,12 @@ class CategoriesController extends Controller
     public function destroy(Request $request)
     {
         $id = $request->data_id;
-        
+
         $delete = Category::where('id', $id)->delete();
-        if ($delete){
+        if ($delete) {
             return ['success' => 1, 'msg' => trans('app.category_deleted_success')];
         }
+
         return ['success' => 0, 'msg' => trans('app.error_msg')];
 
     }

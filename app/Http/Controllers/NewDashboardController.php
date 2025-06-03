@@ -3,95 +3,96 @@
 namespace App\Http\Controllers;
 
 use App\Ad;
-use App\User;
-use \App\Constants;
-use App\SaveSearch;
 use App\Contact_query;
+use App\Media;
+use App\SaveSearch;
 use App\SharedProperty;
+use App\User;
 use Illuminate\Http\Request;
-use App\Services\SearchService;
-use Yajra\Datatables\Datatables;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\View;
-use App\Media;
+use Yajra\Datatables\Datatables;
 
 class NewDashboardController extends Controller
 {
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         $user = Auth::user();
+
         return view('dashboard.index', compact('user'));
     }
 
-    public function favoriteProperties() {
-        $title = trans ('app.favorite_ads');
-		$user = Auth::user();
-		$ads = $user->favourite_ads()
+    public function favoriteProperties()
+    {
+        $title = trans('app.favorite_ads');
+        $user = Auth::user();
+        $ads = $user->favourite_ads()
             ->with('city', 'country', 'state')
-            ->orderBy ('id', 'desc')
-            ->paginate ( 20 );
+            ->orderBy('id', 'desc')
+            ->paginate(20);
 
-		return view('dashboard.favorite.properties', ['ads' => $ads]);
+        return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
 
-    public function sharedProperties() {
-        $title = trans ('app.favorite_ads');
-		$user = Auth::user();
-		$sharedProperties = $user->sharedProperties()
+    public function sharedProperties()
+    {
+        $title = trans('app.favorite_ads');
+        $user = Auth::user();
+        $sharedProperties = $user->sharedProperties()
             ->with('ad')
-            ->orderBy ('id', 'desc')
-            ->paginate ( 20 );
+            ->orderBy('id', 'desc')
+            ->paginate(20);
 
-		return view('dashboard.shared-properties', ['sharedProperties' => $sharedProperties]);
+        return view('dashboard.shared-properties', ['sharedProperties' => $sharedProperties]);
     }
 
     /**
      * myProperties
      *
-     * @param  mixed $request
+     * @param  mixed  $request
      * @return void
      */
-    public function myProperties(Request $request) {
-		$user = Auth::user();
-        if($request->ajax()) {
+    public function myProperties(Request $request)
+    {
+        $user = Auth::user();
+        if ($request->ajax()) {
             $userAdsBuilder = $user->ads()
-                    ->with('city', 'country', 'state')
-                    ->orderByRaw("CASE WHEN status = 1 THEN 0 ELSE 1 END") // 👈 put status=1 first
-                    ->orderBy('status') // 👈 dynamic sort for all other statuses
-                    ->orderByDesc('updated_at')  // Sort active ads by most recent activity
-                    ->orderByDesc('id');             // Then sort by id descending for others
-                // ->paginate ( 20 );
-                if ($request->has('search') && !empty($request->search)) {
-                    // Normalize input: remove new lines, extra spaces
-                    $normalizedSearch = preg_replace('/\s+/', ' ', trim($request->search));
-                    // Split by commas or spaces
-                    $searchTerms = preg_split('/[\s,]+/', $normalizedSearch);
+                ->with('city', 'country', 'state')
+                ->orderByRaw('CASE WHEN status = 1 THEN 0 ELSE 1 END') // 👈 put status=1 first
+                ->orderBy('status') // 👈 dynamic sort for all other statuses
+                ->orderByDesc('updated_at')  // Sort active ads by most recent activity
+                ->orderByDesc('id');             // Then sort by id descending for others
+            // ->paginate ( 20 );
+            if ($request->has('search') && ! empty($request->search)) {
+                // Normalize input: remove new lines, extra spaces
+                $normalizedSearch = preg_replace('/\s+/', ' ', trim($request->search));
+                // Split by commas or spaces
+                $searchTerms = preg_split('/[\s,]+/', $normalizedSearch);
 
-                    $userAdsBuilder->where(function ($subQuery) use ($searchTerms) {
-                        foreach ($searchTerms as $term) {
-                            $term = trim($term);
-                            if ($term === '') {
-                                continue;
-                            }
-
-                            $subQuery->orWhere('title', 'like', "%{$term}%")
-                                ->orWhere('street_num', 'like', "%{$term}%")
-                                ->orWhere('street_type', 'like', "%{$term}%")
-                                ->orWhereHas('city', function ($query) use ($term) {
-                                    $query->where('city_name', 'like', "%{$term}%");
-                                })
-                                ->orWhereHas('state', function ($query) use ($term) {
-                                    $query->where('state_name', 'like', "%{$term}%");
-                                })
-                                ->orWhere('zipcode', 'like', "%{$term}%")
-                                ->orWhere('price', 'like', "%{$term}%")
-                                ->orWhere('street_name', 'like', "%{$term}%");
+                $userAdsBuilder->where(function ($subQuery) use ($searchTerms) {
+                    foreach ($searchTerms as $term) {
+                        $term = trim($term);
+                        if ($term === '') {
+                            continue;
                         }
-                    });
-                }
 
-            if(!empty($request->sale_type)) {
+                        $subQuery->orWhere('title', 'like', "%{$term}%")
+                            ->orWhere('street_num', 'like', "%{$term}%")
+                            ->orWhere('street_type', 'like', "%{$term}%")
+                            ->orWhereHas('city', function ($query) use ($term) {
+                                $query->where('city_name', 'like', "%{$term}%");
+                            })
+                            ->orWhereHas('state', function ($query) use ($term) {
+                                $query->where('state_name', 'like', "%{$term}%");
+                            })
+                            ->orWhere('zipcode', 'like', "%{$term}%")
+                            ->orWhere('price', 'like', "%{$term}%")
+                            ->orWhere('street_name', 'like', "%{$term}%");
+                    }
+                });
+            }
+
+            if (! empty($request->sale_type)) {
                 $userAdsBuilder->where('sale_type', $request->sale_type);
             }
 
@@ -100,56 +101,61 @@ class NewDashboardController extends Controller
             }
 
             return DataTables::of($userAdsBuilder)
-                    ->addColumn('row_html', function ($ad) {
-                        return view('components.dashboard.property-list-items', compact('ad'))->render();
-                    })
-                    ->rawColumns(['row_html'])
-                    ->make(true);
+                ->addColumn('row_html', function ($ad) {
+                    return view('components.dashboard.property-list-items', compact('ad'))->render();
+                })
+                ->rawColumns(['row_html'])
+                ->make(true);
         }
 
-		return view('dashboard.property-list');
+        return view('dashboard.property-list');
     }
 
     /**
      * changePropertyStatus
      *
-     * @param  mixed $request
-     * @param  mixed $ad
+     * @param  mixed  $request
+     * @param  mixed  $ad
      * @return void
      */
-    public function changePropertyStatus(Request $request, Ad $ad) {
+    public function changePropertyStatus(Request $request, Ad $ad)
+    {
         $ad->status = $request->status ?? 0;
         $ad->save();
+
         return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
     }
 
     /**
      * extendMarketingDays
      *
-     * @param  mixed $request
-     * @param  mixed $ad
+     * @param  mixed  $request
+     * @param  mixed  $ad
      * @return void
      */
-    public function extendMarketingDays(Request $request, Ad $ad) {
-        if (!$request->filled('marketing_date')) {
+    public function extendMarketingDays(Request $request, Ad $ad)
+    {
+        if (! $request->filled('marketing_date')) {
             return response()->json([
                 'success' => false,
-                'message' => 'Please enter a valid date!'
+                'message' => 'Please enter a valid date!',
             ]);
         }
         $ad->end_date = $request->marketing_date;
         $ad->save();
-        return response()->json(['success' => true, 'message' => 'Marketing campaign successfully extended until '. $request->marketing_date]);
+
+        return response()->json(['success' => true, 'message' => 'Marketing campaign successfully extended until '.$request->marketing_date]);
     }
 
     /**
      * storeOpenHouseDetails
      *
-     * @param  mixed $request
-     * @param  mixed $ad
+     * @param  mixed  $request
+     * @param  mixed  $ad
      * @return void
      */
-    public function storeOpenHouseDetails(Request $request, Ad $ad) {
+    public function storeOpenHouseDetails(Request $request, Ad $ad)
+    {
         $today = now()->format('Y-m-d'); // Get today's date
 
         // Validate input fields
@@ -181,51 +187,62 @@ class NewDashboardController extends Controller
         return response()->json(['success' => true, 'message' => 'Open house details updated successfully!']);
     }
 
-    public function favoriteAgents() {
+    public function favoriteAgents()
+    {
         $user = Auth::user();
-		$favUsers = $user->favoriteAgents()
-            ->orderBy ('id', 'desc')
-            ->paginate (20);
-		return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
+        $favUsers = $user->favoriteAgents()
+            ->orderBy('id', 'desc')
+            ->paginate(20);
+
+        return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
     }
 
-    public function favoriteProfessionals() {
+    public function favoriteProfessionals()
+    {
         $user = Auth::user();
-		$favUsers = $user->favoriteProfessionals()
-            ->orderBy ('id', 'desc')
-            ->paginate (20);
-		return view('dashboard.favorite.professionals', ['favUsers' => $favUsers]);
+        $favUsers = $user->favoriteProfessionals()
+            ->orderBy('id', 'desc')
+            ->paginate(20);
+
+        return view('dashboard.favorite.professionals', ['favUsers' => $favUsers]);
     }
 
-    public function removeFavoriteProperties(Ad $ad) {
-		$user = Auth::user();
+    public function removeFavoriteProperties(Ad $ad)
+    {
+        $user = Auth::user();
         $user->favourite_ads()->detach($ad);
+
         return redirect()->route('new-dashboard.favorite.properties')
-            ->with('success', "Your favorite property has been removed!");
+            ->with('success', 'Your favorite property has been removed!');
     }
 
-    public function leadsList() {
-        $user = Auth::user ();
+    public function leadsList()
+    {
+        $user = Auth::user();
         $user_id = $user->id;
-        if($user->user_type != "admin") {
+        if ($user->user_type != 'admin') {
             $leads = Contact_query::orderBy('id', 'desc')->where('user_id', $user_id)->get();
         } else {
             $leads = Contact_query::orderBy('id', 'desc')->get();
         }
 
-		return view('dashboard.leads', ['leads' => $leads]);
+        return view('dashboard.leads', ['leads' => $leads]);
     }
 
-    public function removeLead(Contact_query $lead) {
+    public function removeLead(Contact_query $lead)
+    {
         $lead->delete();
+
         return redirect()->route('new-dashboard.leads.list')
-            ->with('success', "Your lead has been removed!");
+            ->with('success', 'Your lead has been removed!');
     }
 
-    public function removeFavoriteUser(User $favUser) {
+    public function removeFavoriteUser(User $favUser)
+    {
         $user = Auth::user();
         $userType = ($favUser->user_type == 'agent') ? 'Agent' : 'Professional';
         $user->favoriteUsers()->detach($favUser);
+
         return redirect()->back()->with('success', "$userType removed from favorites.");
     }
 
@@ -235,7 +252,7 @@ class NewDashboardController extends Controller
      * This function allows a user to share a favorite property with multiple email recipients.
      * The user can also request to receive a copy of the email.
      *
-     * @param Request $request The HTTP request containing ad ID, recipient email(s), description, and optional copy request.
+     * @param  Request  $request  The HTTP request containing ad ID, recipient email(s), description, and optional copy request.
      * @return \Illuminate\Http\JsonResponse JSON response indicating success or failure.
      */
     public function shareProperty(Request $request)
@@ -250,23 +267,23 @@ class NewDashboardController extends Controller
         $ad = Ad::with('city', 'country', 'state')
             ->where('id', $validatedData['adId'])
             ->first();
-        if(!empty($ad)) {
+        if (! empty($ad)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
             foreach ($emails as $email) {
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     Mail::send('emails.share-property', [
                         'ad' => $ad,
-                        'user' => $user
-                    ], function ($message) use ($email, $ad, $user) {
+                        'user' => $user,
+                    ], function ($message) use ($email, $user) {
                         $message->to($email)
                             ->from(get_option('email_address'), get_option('site_name'))
-                            ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
+                            ->subject($user->full_name.' has shared this listing with you from 1-800RealEstate.com');
                     });
                     SharedProperty::create([
                         'ad_id' => $ad->id,
                         'user_id' => $user->id,
                         'sent_copy' => $request->has('send_me_copy'),
-                        'to_email' => $email
+                        'to_email' => $email,
                     ]);
                 }
             }
@@ -274,16 +291,17 @@ class NewDashboardController extends Controller
             if ($request->has('send_me_copy')) {
                 Mail::send('emails.share-property', [
                     'ad' => $ad,
-                    'user' => $user
-                ], function ($message) use ($request, $ad, $user) {
+                    'user' => $user,
+                ], function ($message) use ($user) {
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
-                        ->subject($user->full_name . ' has shared this listing with you from 1-800RealEstate.com');
+                        ->subject($user->full_name.' has shared this listing with you from 1-800RealEstate.com');
                 });
             }
 
             return response()->json(['success' => true]);
         }
+
         return response()->json(['success' => false]);
     }
 
@@ -301,18 +319,18 @@ class NewDashboardController extends Controller
             'user' => $user,
             'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
         ];
-        if(!empty($data)) {
+        if (! empty($data)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
             foreach ($emails as $email) {
                 if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     Mail::send('emails.share-agent', [
                         'user' => $user,
                         'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-                        'loginUser' => $loginUser
+                        'loginUser' => $loginUser,
                     ], function ($message) use ($email, $user) {
                         $message->to($email)
                             ->from(get_option('email_address'), get_option('site_name'))
-                            ->subject($user->full_name . ' has shared this agent with you from 1-800RealEstate.com');
+                            ->subject($user->full_name.' has shared this agent with you from 1-800RealEstate.com');
                     });
                 }
             }
@@ -321,40 +339,46 @@ class NewDashboardController extends Controller
                 Mail::send('emails.share-agent', [
                     'user' => $user,
                     'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-                    'loginUser' => $loginUser
-                ], function ($message) use ($request, $user) {
+                    'loginUser' => $loginUser,
+                ], function ($message) use ($user) {
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
-                        ->subject($user->full_name . ' has shared this agent with you from 1-800RealEstate.com');
+                        ->subject($user->full_name.' has shared this agent with you from 1-800RealEstate.com');
                 });
             }
 
             return response()->json(['success' => true]);
         }
+
         return response()->json(['success' => false]);
     }
 
     /**
      * savedSearches
      *
-     * @param  mixed $request
+     * @param  mixed  $request
      * @return void
      */
-    public function savedSearches(Request $request) {
+    public function savedSearches(Request $request)
+    {
         $user = Auth::user();
         $saveSearch = SaveSearch::where('user_id', $user->id)
-            ->orderBy ('id', 'desc')
-            ->paginate (20);
-		return view('dashboard.saved-searches', ['saveSearch' => $saveSearch]);
+            ->orderBy('id', 'desc')
+            ->paginate(20);
+
+        return view('dashboard.saved-searches', ['saveSearch' => $saveSearch]);
     }
 
-    public function removeSaveSearch($id) {
+    public function removeSaveSearch($id)
+    {
         $user = Auth::user();
         SaveSearch::where('id', $id)->delete();
-        return redirect()->back()->with('success', "saved search removed successfully.");
+
+        return redirect()->back()->with('success', 'saved search removed successfully.');
     }
 
-    public function editSaveSearch(Request $request) {
+    public function editSaveSearch(Request $request)
+    {
         $user = Auth::user();
         // Check if another record exists with the same name or query_param
         $existing = SaveSearch::where('user_id', $user->id)
@@ -369,21 +393,21 @@ class NewDashboardController extends Controller
             return [
                 'status' => 0,
                 'login' => 1,
-                'msg' => 'Another saved search already exists with the same name or query.'
+                'msg' => 'Another saved search already exists with the same name or query.',
             ];
         }
 
         // If no duplicate, update the record
         SaveSearch::where('id', $request->id)->update([
             'alert' => $request->alert_frequency,
-            'name' => $request->name
+            'name' => $request->name,
         ]);
 
         return [
-                'status' => 1,
-                'login' => 1,
-                'msg' => 'Saved search updated successfully.'
-            ];
+            'status' => 1,
+            'login' => 1,
+            'msg' => 'Saved search updated successfully.',
+        ];
         /*try{
             if ($request->alert_frequency === 'rightAway') {
                 $data = SaveSearch::where('id', $request->id)->first()->toArray();

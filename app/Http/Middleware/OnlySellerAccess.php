@@ -11,19 +11,19 @@ class OnlySellerAccess
      * Handle an incoming request.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
      * @return mixed
      */
     public function handle($request, Closure $next)
     {
-        if ( ! Auth::check()){
+        if (! Auth::check()) {
             return redirect()->guest(route('login'));
         }
 
         $user = Auth::user();
 
-        if ( ! $user->is_agent() && !$user->is_landlord())
+        if (! $user->is_agent() && ! $user->is_landlord()) {
             return redirect(route('new-dashboard'));
+        }
 
         return $next($request);
     }

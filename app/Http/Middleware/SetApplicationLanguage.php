@@ -13,19 +13,17 @@ class SetApplicationLanguage
      * Handle an incoming request.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
      * @return mixed
      */
     public function handle($request, Closure $next)
     {
-        //Set Language
+        // Set Language
         App::setLocale(session('lang') ? session('lang') : Config::get('app.locale'));
 
-        //Share Logged In User
-        if (Auth::check()){
+        // Share Logged In User
+        if (Auth::check()) {
             view()->share('logged_user', Auth::user());
         }
-
 
         return $next($request);
     }

@@ -15,7 +15,7 @@ class AddImgInMedia extends Migration
     {
         Schema::table('media', function (Blueprint $table) {
             $previous = 6;
-            foreach(range(7,9) as $key) {
+            foreach (range(7, 9) as $key) {
                 $table->tinyInteger("img$key")->after("img$previous")->nullable();
                 $previous++;
             }
@@ -30,7 +30,7 @@ class AddImgInMedia extends Migration
     public function down()
     {
         Schema::table('media', function (Blueprint $table) {
-            foreach(range(7,9) as $key) {
+            foreach (range(7, 9) as $key) {
                 $table->dropColumn(["img$key"]);
             }
         });

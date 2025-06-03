@@ -2,192 +2,198 @@
 
 namespace App\Http\Controllers;
 
-use DB;
 use App\Ad;
-use App\User;
 use App\Media;
-use Carbon\Carbon;
-use App\Neighborhood;
-use Illuminate\Http\Request;
 use App\Services\SearchService;
-use Illuminate\Support\Facades\Log;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Input;
-use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-
+use Intervention\Image\Facades\Image;
 
 class PropertyController extends Controller
 {
-    public function create(Request $request, $step) {
+    public function create(Request $request, $step)
+    {
         $ad = $request->session()->get('ad');
-        if(empty($ad) && $step != 'address') {
+        if (empty($ad) && $step != 'address') {
             return redirect()->route('new-dashboard.property.create', 'address');
         } else {
-            if($step == 'success' && isset($ad->id)) {
+            if ($step == 'success' && isset($ad->id)) {
                 $ad->status = 1;
                 $ad->save();
                 SearchService::processNewProperty($ad->id);
+
                 return redirect()->route('new-dashboard.property.success');
             }
             $data['ad'] = $ad;
-            $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
+            $data['images'] = ($step == 'media' && ! empty($ad->id)) ? $ad->load('media_img') : [];
+
             return view("admin.property.form.$step", $data);
         }
     }
 
-    public function edit($step, Ad $ad) {
-        if($ad->user_id != Auth::user()->id) {
-            return redirect()->route('new-dashboard.property.list')->with('error', "You do not have permission!");
+    public function edit($step, Ad $ad)
+    {
+        if ($ad->user_id != Auth::user()->id) {
+            return redirect()->route('new-dashboard.property.list')->with('error', 'You do not have permission!');
         }
         $data['ad'] = $ad;
-        $data['images']  = ($step == 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
-        if($step == 'success') {
+        $data['images'] = ($step == 'media' && ! empty($ad->id)) ? $ad->load('media_img') : [];
+        if ($step == 'success') {
             $recentlyUpdated = $ad->updated_at && $ad->updated_at->gt(now()->subMinutes(5));
             if ($recentlyUpdated) {
                 SearchService::processNewProperty($ad->id);
             }
             $ad->status = 1;
             $ad->save();
-            return redirect()->route('new-dashboard.property.list')->with('success', "Propety has been updated!");
+
+            return redirect()->route('new-dashboard.property.list')->with('success', 'Propety has been updated!');
         }
 
         return view("admin.property.form.$step", $data);
     }
-    
+
     /**
      * store
      *
-     * @param  mixed $request
-     * @param  mixed $currentStep
+     * @param  mixed  $request
+     * @param  mixed  $currentStep
      * @return void
      */
-    public function store(Request $request, $currentStep) {
-    try{
-        $data = $request->only(self::getOnlyArray($currentStep));
-        $ad = $this->firstOrCreateAd($request, $data);
-        $ad = $this->storeOrUpdate($request, $currentStep, $data, $ad);
-        $request->session()->put('ad', $ad);
-        
-        return response()->json(['success' => true, 'data' => $ad], 200);
-    } catch(\Exception $e) {
-        Log::error($e);
-    } 
+    public function store(Request $request, $currentStep)
+    {
+        try {
+            $data = $request->only(self::getOnlyArray($currentStep));
+            $ad = $this->firstOrCreateAd($request, $data);
+            $ad = $this->storeOrUpdate($request, $currentStep, $data, $ad);
+            $request->session()->put('ad', $ad);
+
+            return response()->json(['success' => true, 'data' => $ad], 200);
+        } catch (\Exception $e) {
+            Log::error($e);
+        }
     }
 
     /**
      * update
      *
-     * @param  mixed $request
-     * @param  mixed $currentStep
-     * @param  mixed $ad
+     * @param  mixed  $request
+     * @param  mixed  $currentStep
+     * @param  mixed  $ad
      * @return void
      */
-    public function update(Request $request, $currentStep, Ad $ad) {
-        try{
+    public function update(Request $request, $currentStep, Ad $ad)
+    {
+        try {
             $data = $request->only(self::getOnlyArray($currentStep));
             $ad = $this->storeOrUpdate($request, $currentStep, $data, $ad);
-            
+
             return response()->json(['success' => true, 'data' => $ad], 200);
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             Log::error($e);
-        } 
+        }
     }
-    
+
     /**
      * storeOrUpdate
      *
-     * @param  Request $request
-     * @param  string $currentStep
-     * @param  array $data
-     * @param  mixed $ad
+     * @param  Request  $request
+     * @param  string  $currentStep
+     * @param  array  $data
+     * @param  mixed  $ad
      * @return mixed $ad
      */
-    protected function storeOrUpdate($request, $currentStep, $data, $ad) {
-        if($currentStep == 'unit-details' && $request->has('unit_details')) {
+    protected function storeOrUpdate($request, $currentStep, $data, $ad)
+    {
+        if ($currentStep == 'unit-details' && $request->has('unit_details')) {
             $data = $this->setUnitDetailsData($request, $data);
         }
-        if($request->has('pf1')) {
-            foreach(range(1, 12) as $index) {
+        if ($request->has('pf1')) {
+            foreach (range(1, 12) as $index) {
                 $fieldName = "pf$index";
-                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
+                $ad->$fieldName = ! empty($request->$fieldName) ? $request->$fieldName : null;
             }
         }
-        if($currentStep == 'interior-details'){
-            foreach(\App\Constants::APPLIANCES as $key => $value) {
-                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+        if ($currentStep == 'interior-details') {
+            foreach (\App\Constants::APPLIANCES as $key => $value) {
+                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
             }
         }
-        if($currentStep == 'land-details'){
-            foreach(\App\Constants::LAND_UTILITIES as $key => $value) {
-                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+        if ($currentStep == 'land-details') {
+            foreach (\App\Constants::LAND_UTILITIES as $key => $value) {
+                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
             }
         }
-        if($currentStep == 'additional-information'){
-            foreach(\App\Constants::AMENITIES as $key => $value) {
-                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+        if ($currentStep == 'additional-information') {
+            foreach (\App\Constants::AMENITIES as $key => $value) {
+                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
             }
         }
-        if($currentStep == 'condo-details'){
-            foreach(\App\Constants::PETS as $key => $value) {
-                $data[$key] = !empty($request->{$key}) ? 1 : 0;
+        if ($currentStep == 'condo-details') {
+            foreach (\App\Constants::PETS as $key => $value) {
+                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
             }
         }
         $ad->fill($data);
 
-        if(!empty($ad->id) || $currentStep == 'basic-info') {
+        if (! empty($ad->id) || $currentStep == 'basic-info') {
             $ad->save();
         }
 
-        if($currentStep == 'additional-information') {
+        if ($currentStep == 'additional-information') {
             self::storeUploadedPDF($request, $ad);
         }
 
         return $ad;
     }
-    
+
     /**
      * setUnitDetailsData
      *
-     * @param  mixed $request
-     * @param  mixed $data
+     * @param  mixed  $request
+     * @param  mixed  $data
      * @return mixed $data
      */
-    public function setUnitDetailsData($request, $data) {
-        foreach(range(1, $request->total_units) as $unitNo) {
+    public function setUnitDetailsData($request, $data)
+    {
+        foreach (range(1, $request->total_units) as $unitNo) {
             $key = ($unitNo > 1) ? $unitNo : null;
             $detailsData = ($request->all_units_same) ? $request->unit_details[1] : $request->unit_details[$unitNo];
             $data += [
-                "multi_type$key"    => $detailsData['multi_type'] ?? null,
-                "multi_beds$key"    => $detailsData['multi_beds'] ?? null,
-                "multi_sqft$key"    => $detailsData['multi_sqft'] ?? null,
-                "multi_baths$key"   => $detailsData['multi_baths'] ?? null,
-                "multi_rent$key"    => $detailsData['multi_rent'] ?? null,
-                "multi_lease$key"   => $detailsData['multi_lease'] ?? null,
+                "multi_type$key" => $detailsData['multi_type'] ?? null,
+                "multi_beds$key" => $detailsData['multi_beds'] ?? null,
+                "multi_sqft$key" => $detailsData['multi_sqft'] ?? null,
+                "multi_baths$key" => $detailsData['multi_baths'] ?? null,
+                "multi_rent$key" => $detailsData['multi_rent'] ?? null,
+                "multi_lease$key" => $detailsData['multi_lease'] ?? null,
             ];
         }
 
         return $data;
     }
 
-    public function firstOrCreateAd(Request $request, &$data) {
-        if(empty($request->session()->get('ad'))){
-            $ad = new Ad();
+    public function firstOrCreateAd(Request $request, &$data)
+    {
+        if (empty($request->session()->get('ad'))) {
+            $ad = new Ad;
             $data += [
                 'start_date' => Carbon::now()->toDateTimeString(),              // Current datetime
-                'end_date'   => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
-                'user_id'    => Auth::user()->id
+                'end_date' => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
+                'user_id' => Auth::user()->id,
             ];
             $ad->fill($data);
             $request->session()->put('ad', $ad);
-        }else{
+        } else {
             $ad = $request->session()->get('ad');
         }
-        
-        return $ad; 
+
+        return $ad;
     }
 
-    public function getOnlyArray($currentStep) {
+    public function getOnlyArray($currentStep)
+    {
         $only = [];
         switch ($currentStep) {
             case 'address':
@@ -207,7 +213,7 @@ class PropertyController extends Controller
             case 'property-type':
                 $only = [
                     'category',
-                    'sale_type'
+                    'sale_type',
                 ];
                 break;
             case 'basic-info':
@@ -223,8 +229,8 @@ class PropertyController extends Controller
                     'description',
                     'condo_fee',
                     'assoc_fee',
-                    "year_built",
-                    "price_unit",
+                    'year_built',
+                    'price_unit',
                 ];
                 break;
             case 'property-details':
@@ -239,10 +245,10 @@ class PropertyController extends Controller
                     'pandl',
                     'owner_exp',
                     'owner_inc',
-                    "space_available",
-                    "building_size",
-                    "lease_type",
-                    "total_units",
+                    'space_available',
+                    'building_size',
+                    'lease_type',
+                    'total_units',
                     'prop_zoning',
                 ];
                 break;
@@ -257,16 +263,16 @@ class PropertyController extends Controller
                     'pool_type',
                     'reg_adult',
                     'timeshare',
-                    'prop_mgmt'
+                    'prop_mgmt',
                 ], array_keys(\App\Constants::PETS));
                 break;
             case 'land-details':
                 $only = array_merge_recursive([
-                    "lot_sqft",
-                    "lot_acres",
-                    "lot_frontage",
-                    "prop_zoning",
-                    "approved_lots",
+                    'lot_sqft',
+                    'lot_acres',
+                    'lot_frontage',
+                    'prop_zoning',
+                    'approved_lots',
                     'lot_size',
                     'lot_size_unit',
                 ], array_keys(\App\Constants::LAND_UTILITIES));
@@ -278,29 +284,29 @@ class PropertyController extends Controller
                 break;
             case 'residential-rental-details':
                 $only = [
-                    "beds",
-                    "attached_bath",
-                    "half_bath",
-                    "utilities",
-                    "square_unit_space",
+                    'beds',
+                    'attached_bath',
+                    'half_bath',
+                    'utilities',
+                    'square_unit_space',
                 ];
                 break;
             case 'supplementary-details':
                 $only = [
-                    "stories",
-                    "comm_units",
-                    "res_units",
-                    "tenancy",
-                    "opercentage",
-                    "caprate",
-                    "comm_use",
-                    "building_class",
-                    "location",
-                    "land_status",
-                    "approved_lots",
-                    "prop_zoning",
-                    "road",
-                    "topography",
+                    'stories',
+                    'comm_units',
+                    'res_units',
+                    'tenancy',
+                    'opercentage',
+                    'caprate',
+                    'comm_use',
+                    'building_class',
+                    'location',
+                    'land_status',
+                    'approved_lots',
+                    'prop_zoning',
+                    'road',
+                    'topography',
                 ];
                 break;
             case 'ameneties':
@@ -329,7 +335,7 @@ class PropertyController extends Controller
                 $only = [
                     'property_video_url',
                     'neighborhood_video_url',
-                    'matterport'
+                    'matterport',
                 ];
                 break;
 
@@ -342,17 +348,17 @@ class PropertyController extends Controller
                     'county',
                     'water',
                     'sewer',
-                    "heat",
-                    "parking",
-                    "cats",
-                    "dogs",
-                    "laundry",
-                    "sqft_price",
-                    "comm_use",
-                    "location",
-                    "building_class",
+                    'heat',
+                    'parking',
+                    'cats',
+                    'dogs',
+                    'laundry',
+                    'sqft_price',
+                    'comm_use',
+                    'location',
+                    'building_class',
                     'year_built',
-                    'heating_fuel'
+                    'heating_fuel',
                 ], array_keys(\App\Constants::AMENITIES));
                 break;
         }
@@ -366,77 +372,80 @@ class PropertyController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function storeUploadedPDF(Request $request, $ad)
-    {        
+    {
         $uniqueFileName = $uniqueFileName2 = $uniqueFileName3 = null;
-        
-        if($request->company_pdf) {
-            $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
+
+        if ($request->company_pdf) {
+            $uniqueFileName = uniqid().$request->company_pdf->getClientOriginalName();
             $request->company_pdf->move(public_path().'/pdf/', $uniqueFileName);
         }
-        
-        if($request->company_pdf2) {
-            $uniqueFileName2 = uniqid() . $request->company_pdf2->getClientOriginalName();
+
+        if ($request->company_pdf2) {
+            $uniqueFileName2 = uniqid().$request->company_pdf2->getClientOriginalName();
             $request->company_pdf2->move(public_path().'/pdf/', $uniqueFileName2);
         }
-        
-        if($request->company_pdf3) {
-            $uniqueFileName3 = uniqid() . $request->company_pdf3->getClientOriginalName();
+
+        if ($request->company_pdf3) {
+            $uniqueFileName3 = uniqid().$request->company_pdf3->getClientOriginalName();
             $request->company_pdf3->move(public_path().'/pdf/', $uniqueFileName3);
         }
-        
+
         $ad->company_pdf = $uniqueFileName;
         $ad->company_pdf2 = $uniqueFileName2;
         $ad->company_pdf3 = $uniqueFileName3;
         $ad->pdf_title = $request->pdf_title;
         $ad->pdf_title2 = $request->pdf_title2;
         $ad->pdf_title3 = $request->pdf_title3;
-        
+
         $ad->save();
 
         return true;
     }
-    
+
     /**
      * success
      *
-     * @param  mixed $request
+     * @param  mixed  $request
      * @return void
      */
-    public function success(Request $request) {
+    public function success(Request $request)
+    {
         $ad = $request->session()->get('ad');
 
-        if(!empty($ad)) {
+        if (! empty($ad)) {
             session()->forget('ad');
+
             return view('admin.property.form.success', compact('ad'));
         }
-        
+
         return redirect()->to('new-dashboard');
     }
-	
-	/**
+
+    /**
      * uploadMedia
      *
-     * @param  mixed $request
+     * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function uploadMedia(Request $request, Ad $ad) {
+    public function uploadMedia(Request $request, Ad $ad)
+    {
         try {
             // Validate the request
             $request->validate([
                 'images.*' => 'required|mimes:jpg,png|max:2048', // Only JPG & PNG, max 2MB
-                'order.*'  => 'integer' // Ensure order is an integer
+                'order.*' => 'integer', // Ensure order is an integer
             ]);
 
             $uploadedImages = [];
 
-            if (!empty($ad)) {
+            if (! empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
                 $width = 432 * 2;
                 $height = 288 * 2;
                 $quality = 90;
                 foreach ($files as $index => $livefile) {
-                    $name = Carbon::now()->valueOf() . "-" . $livefile->getClientOriginalName();
+                    $name = Carbon::now()->valueOf().'-'.$livefile->getClientOriginalName();
                     $resized_thumb = Image::make($livefile)
                         ->resize($width, $height, function ($constraint) {
                             $constraint->aspectRatio();
@@ -444,10 +453,10 @@ class PropertyController extends Controller
                         })
                         ->sharpen(8)  // Adjust this value if needed
                         ->encode('jpg', $quality);
-                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
-                    
+                    $imageThumbName = 'public/uploads/images/thumbs/'.$name;
+
                     // Move the main image
-                    $livefile->move(public_path() . '/public/uploads/images/', $name);
+                    $livefile->move(public_path().'/public/uploads/images/', $name);
                     current_disk()->put($imageThumbName, $resized_thumb->__toString(), 'public');
 
                     $media = Media::create([
@@ -457,13 +466,13 @@ class PropertyController extends Controller
                         'type' => 'image',
                         'storage' => get_option('default_storage'),
                         'ref' => 'ad',
-                        'image_order' => $order[$index] ?? 0
+                        'image_order' => $order[$index] ?? 0,
                     ]);
 
                     // Push uploaded image details
                     $uploadedImages[] = [
                         'id' => $media->id,
-                        'image_url' => media_url($media, true)
+                        'image_url' => media_url($media, true),
                     ];
                 }
             }
@@ -473,15 +482,15 @@ class PropertyController extends Controller
             return response()->json(['error' => $e->errors()], 422);
         } catch (\Exception $e) {
             Log::error($e);
+
             return response()->json(['error' => 'Something went wrong. Please try again.'], 500);
         }
     }
 
-    
     /**
      * updateMediaOrder
      *
-     * @param  mixed $request
+     * @param  mixed  $request
      * @return void
      */
     public function updateMediaOrder(Request $request)
@@ -498,29 +507,30 @@ class PropertyController extends Controller
     }
 
     /**
-	 *
-	 * @param Request $request        	
-	 * @return array
-	 */
-	public function deleteMedia(Request $request) {
-		$media_id = $request->media_id;
-		$media = Media::find ( $media_id );
-		$storage = Storage::disk ( $media->storage );
-		if ($storage->has('uploads/images/'.$media->media_name)) {
-			$storage->delete('uploads/images/'.$media->media_name);
-		}
-		
-		if ($media->type=='image'){
-			if ($storage->has('uploads/images/thumbs/'.$media->media_name)) {
-				$storage->delete('uploads/images/thumbs/'.$media->media_name);
-			}
-		}
-		
-		$media->delete();
-        return response()->json(['success' => true], 200);
-	}
+     * @return array
+     */
+    public function deleteMedia(Request $request)
+    {
+        $media_id = $request->media_id;
+        $media = Media::find($media_id);
+        $storage = Storage::disk($media->storage);
+        if ($storage->has('uploads/images/'.$media->media_name)) {
+            $storage->delete('uploads/images/'.$media->media_name);
+        }
 
-    public function detailPage(Request $request, Ad $ad) {
+        if ($media->type == 'image') {
+            if ($storage->has('uploads/images/thumbs/'.$media->media_name)) {
+                $storage->delete('uploads/images/thumbs/'.$media->media_name);
+            }
+        }
+
+        $media->delete();
+
+        return response()->json(['success' => true], 200);
+    }
+
+    public function detailPage(Request $request, Ad $ad)
+    {
         $data['ad'] = $ad;
 
         return view('inner-pages.property-detail', $data);
@@ -528,7 +538,7 @@ class PropertyController extends Controller
 
     public function extendExpiryFromEmail(Request $request, Ad $ad, $token)
     {
-        if (!$ad || !$ad->extend_token || $ad->extend_token !== $token) {
+        if (! $ad || ! $ad->extend_token || $ad->extend_token !== $token) {
             if (Auth::check()) {
                 return redirect()->route('new-dashboard.property.list')->with('error', 'This link is invalid or has already been used!');
             } else {
@@ -546,15 +556,15 @@ class PropertyController extends Controller
         if (Auth::check()) {
             return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully extended by 50 days!');
         } else {
-            return redirect()->route('login')->with('success', 
+            return redirect()->route('login')->with('success',
                 'Your ad has been successfully extended by 50 days!Please login to check your property.'
             );
         }
     }
 
-    public function disablePropertyFromEmail(Request $request, Ad $ad = null, $token)
+    public function disablePropertyFromEmail(Request $request, ?Ad $ad, $token)
     {
-        if (!$ad || !$ad->extend_token || $ad->extend_token !== $token) {
+        if (! $ad || ! $ad->extend_token || $ad->extend_token !== $token) {
             if (Auth::check()) {
                 return redirect()->route('new-dashboard.property.list')->with('error', 'This link is invalid or has already been used!');
             } else {
@@ -569,11 +579,9 @@ class PropertyController extends Controller
         if (Auth::check()) {
             return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully disabled.');
         } else {
-            return redirect()->route('login')->with('success', 
+            return redirect()->route('login')->with('success',
                 'Your ad has been successfully disabled, Please login to check your property.'
             );
         }
     }
-
-
 }

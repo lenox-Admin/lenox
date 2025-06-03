@@ -24,5 +24,4 @@ class AddExtendTokenToAdsTable extends Migration
             $table->dropColumn('extend_token');
         });
     }
-
 }

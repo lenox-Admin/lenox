@@ -2,23 +2,21 @@
 
 namespace App;
 
-use App\Ad;
 use Illuminate\Database\Eloquent\Model;
 
 class SharedProperty extends Model
 {
-    protected $table = "shared_property";
+    protected $table = 'shared_property';
 
     protected $fillable = [
         'ad_id',
         'user_id',
         'sent_copy',
-        'to_email'
+        'to_email',
     ];
 
     /**
      * Get the user that owns the SharedProperty
-     *
      */
     public function user()
     {
@@ -27,7 +25,6 @@ class SharedProperty extends Model
 
     /**
      * Get the user that owns the SharedProperty
-     *
      */
     public function ad()
     {

@@ -12,7 +12,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    //'name' => 'Laravel',
+    // 'name' => 'Laravel',
 
     /*
     |--------------------------------------------------------------------------
@@ -162,7 +162,6 @@ return [
         Illuminate\Translation\TranslationServiceProvider::class,
         Illuminate\Validation\ValidationServiceProvider::class,
         Illuminate\View\ViewServiceProvider::class,
-	
 
         /*
          * Package Service Providers...
@@ -180,13 +179,13 @@ return [
         App\Providers\MetaTagsServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
-        //Debugbar
+        // Debugbar
         Barryvdh\Debugbar\ServiceProvider::class,
-        //Image Processor
+        // Image Processor
         Intervention\Image\ImageServiceProvider::class,
         Laravel\Socialite\SocialiteServiceProvider::class,
-	    Yajra\Datatables\DataTablesServiceProvider::class,
-	    Maatwebsite\Excel\ExcelServiceProvider::class,
+        Yajra\Datatables\DataTablesServiceProvider::class,
+        Maatwebsite\Excel\ExcelServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
         Sichikawa\LaravelSendgridDriver\SendgridTransportServiceProvider::class,
     ],
@@ -219,6 +218,7 @@ return [
         'File' => Illuminate\Support\Facades\File::class,
         'Gate' => Illuminate\Support\Facades\Gate::class,
         'Hash' => Illuminate\Support\Facades\Hash::class,
+        'Http' => Illuminate\Support\Facades\Http::class,
         'Lang' => Illuminate\Support\Facades\Lang::class,
         'Log' => Illuminate\Support\Facades\Log::class,
         'Mail' => Illuminate\Support\Facades\Mail::class,
@@ -239,18 +239,18 @@ return [
         'Constants' => App\Facades\ConstantsFacade::class,
         'Captcha' => Mews\Captcha\Facades\Captcha::class,
 
-        //Debugbar
+        // Debugbar
         'Debugbar' => Barryvdh\Debugbar\Facade::class,
-        //Image Processor
+        // Image Processor
         'Image' => Intervention\Image\Facades\Image::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
-	    'Datatables' => Yajra\Datatables\Facades\DataTables::class,
-	    'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+        'Datatables' => Yajra\Datatables\Facades\DataTables::class,
+        'Excel' => Maatwebsite\Excel\Facades\Excel::class,
     ],
 
-        'twilio' => [
-        'TWILIO_AUTH_TOKEN'  => env('TWILIO_AUTH_TOKEN'),
-        'TWILIO_ACCOUNT_SID' => env('TWILIO_ACCOUNT_SID')
+    'twilio' => [
+        'TWILIO_AUTH_TOKEN' => env('TWILIO_AUTH_TOKEN'),
+        'TWILIO_ACCOUNT_SID' => env('TWILIO_ACCOUNT_SID'),
     ],
 
 ];

@@ -33,7 +33,6 @@ class PasswordController extends Controller
         $this->middleware('guest');
     }
 
-
     public function postEmail(Request $request)
     {
         return $this->sendResetLinkEmail($request);
@@ -42,22 +41,19 @@ class PasswordController extends Controller
     /**
      * Send a reset link to the given user.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function sendResetLinkEmail(Request $request)
     {
         $this->validate($request, ['email' => 'required|email']);
 
-/*
-        //Send email to Merchant about this joined
-        Mail::send('emails.join_confirmation_merchant', ['user' => $user, 'shop' => $shop], function ($m) use ($user, $shop) {
-            $m->from('support@buzzrefer.com', 'BuzzRefer.com');
-            $m->replyTo($user->email, $user->get_fullname());
-            $m->to($shop->email, $shop->name)->subject($user->get_fullname().' joined your referral program');
-        });*/
-
-
+        /*
+                //Send email to Merchant about this joined
+                Mail::send('emails.join_confirmation_merchant', ['user' => $user, 'shop' => $shop], function ($m) use ($user, $shop) {
+                    $m->from('support@buzzrefer.com', 'BuzzRefer.com');
+                    $m->replyTo($user->email, $user->get_fullname());
+                    $m->to($shop->email, $shop->name)->subject($user->get_fullname().' joined your referral program');
+                });*/
 
     }
 
@@ -66,18 +62,16 @@ class PasswordController extends Controller
      *
      * @return \Closure
      */
-    protected function resetEmailBuilder(){
+    protected function resetEmailBuilder()
+    {
         return function (Message $message) {
             $message->from(get_option('email_address'), 'Reset your '.get_option('site_name').' password');
             $message->subject($this->getEmailSubject());
         };
     }
 
-
     public function redirectPath()
     {
-       return route('dashboard');
+        return route('dashboard');
     }
-
-
 }

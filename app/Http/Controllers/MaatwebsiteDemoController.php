@@ -1,17 +1,15 @@
 <?php
- 
+
 namespace App\Http\Controllers;
- 
-use Illuminate\Http\Request;
+
 use App\Exports\AdsExport;
 use App\Exports\UsersExport;
 use App\Imports\AdsImport;
 use App\Imports\UsersImport;
 use Maatwebsite\Excel\Facades\Excel;
- 
+
 class MaatwebsiteDemoController extends Controller
 {
- 
     /**
      * Display a listing of the resource.
      *
@@ -43,14 +41,14 @@ class MaatwebsiteDemoController extends Controller
      */
     public function importAds()
     {
-        Excel::import(new AdsImport,request()->file('file'));
+        Excel::import(new AdsImport, request()->file('file'));
 
         return back();
     }
 
     public function importUsers()
     {
-        Excel::import(new UsersImport,request()->file('file'));
+        Excel::import(new UsersImport, request()->file('file'));
 
         return back();
     }

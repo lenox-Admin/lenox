@@ -31,7 +31,7 @@ class AddPf12InAdsTable extends Migration
     public function down()
     {
         Schema::table('ads', function (Blueprint $table) {
-            $table->dropColumn(['pf7','pf8', 'pf9', 'pf10', 'pf11', 'pf12']);
+            $table->dropColumn(['pf7', 'pf8', 'pf9', 'pf10', 'pf11', 'pf12']);
         });
     }
 }
