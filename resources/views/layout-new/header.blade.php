@@ -479,7 +479,7 @@
                             <li>
                                 <a href="{{ route('new-dashboard') }}"><span class="menu-icon"><img src="{{ asset('assets/img/icon-home.svg') }}" alt="Icon Dahboard" /></span>Dashboard</a>
                             </li> 
-                            <li><a class="text-red" href="{{ route('logout') }}">
+                            <li><a class="text-red" href="{{ route('dashboard.logout') }}">
                                     <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out-red.svg') }}" alt="Icon Logout" /></span>Logout
                                 </a></li>
                         </ul>
@@ -488,7 +488,7 @@
                 @else
                 <ul class="nav navbar-nav navbar-right">
                     @if (Auth::check())
-                    <li><a href="{{ route('logout') }}">
+                    <li><a href="{{ route('dashboard.logout') }}">
                             <p class="nav-header">Logout</p>
                         </a>
                     </li>

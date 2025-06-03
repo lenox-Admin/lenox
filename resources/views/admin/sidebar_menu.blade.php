@@ -38,7 +38,7 @@
                 <ul class="nav nav-second-level">
                     <li> <a href="{{ route('profile_edit') }}"><img src="{{ url('') }}/assets/img/logout.png" width="16px" height="16px" />&nbsp;&nbsp;&nbsp;@lang('app.profile')</a>  </li>
                     <li> <a href="{{ route('change_password') }}"><img src="{{ url('') }}/assets/img/logout.png" width="16px" height="16px" />&nbsp;&nbsp;&nbsp;@lang('app.change_password')</a>  </li>
-                    <li><a href="{{ route('logout') }}"><img src="{{ url('') }}/assets/img/logout.png" width="16px" height="16px" />&nbsp;&nbsp;&nbsp;@lang('app.logout')</a></li>
+                    <li><a href="{{ route('dashboard.logout') }}"><img src="{{ url('') }}/assets/img/logout.png" width="16px" height="16px" />&nbsp;&nbsp;&nbsp;@lang('app.logout')</a></li>
                 </ul>
             </li>
             @if($lUser->is_landlord())

@@ -346,7 +346,7 @@
             <i class="fa fa-dashboard"></i>
             Dashboard
         </a>&nbsp;
-        <a href="{{ route('logout') }}">
+        <a href="{{ route('dashboard.logout') }}">
             <i class="fa fa-sign-out"></i>
             @lang('app.logout')
         </a>
@@ -523,7 +523,7 @@
               <li><a href="{{ url('/') }}/user/create"><p class="nav-header">Sign Up</p></a></li>
               @endif
               @if(Auth::check())
-                <li><a href="{{ route('logout') }}"><p class="nav-header">Logout</p></a></li>
+                <li><a href="{{ route('dashboard.logout') }}"><p class="nav-header">Logout</p></a></li>
                 @else
                 <li>
                     <a href="{{ route('login') }}" >Login</a>
