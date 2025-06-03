@@ -14,12 +14,6 @@ Route::get('buyer-information', ['as' => 'buyer_information', 'uses' => 'HomeCon
 Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses' => 'HomeController@sellerInformation']);
 Route::get('what-is-my-home-worth', ['as' => 'what_is_my_home_worth', 'uses' => 'HomeController@homeWorth']);
 Route::get('real-estate-professionals', ['as' => 'real_estate_professionals', 'uses' => 'HomeController@realEstateProfessionals']);
-// Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses'=>'HomeController@realEstateAgent']);
-// Route::get('landlord-tenant-information', ['as' => 'landlord_tenant_information', 'uses'=>'HomeController@landlordTenantInformation']);
-// Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses'=>'HomeController@realEstateAgentSell']);
-// Route::get('landlord-information', ['as' => 'landlord_information', 'uses'=>'HomeController@landlordInformation']);
-// Route::get('tenant-information', ['as' => 'tenant_information', 'uses'=>'HomeController@tenantInformation']);
-// Route::get('landlord-all-you-need-to-know', ['as' => 'landlord_all_you_need_to_know', 'uses'=>'HomeController@landlordAll']);
 Route::get('/landlord-information', 'PagesController@landlordInformation');
 Route::get('/tenant-information', 'PagesController@tenantInformation');
 Route::get('/landlord-tenant-information', 'PagesController@landlordTenantInformation');
@@ -67,7 +61,7 @@ Route::post('set-rating', ['as' => 'set-rating', 'uses' => 'UserController@setRa
 Route::get('ave-rating', ['as' => 'ave-rating', 'uses' => 'UserController@aveRating']);
 Route::get('load-more-ratings', ['as' => 'load-more-ratings', 'uses' => 'UserController@loadMoreRatings']);
 
-Route::get('/old-design', ['as' => 'home', 'uses' => 'HomeController@index']);
+Route::get('/old-design', ['as' => 'home-old', 'uses' => 'HomeController@index']);
 Route::get('/', ['as' => 'home', 'uses' => 'HomeController@indexNew']);
 
 Route::get('advanced_search', ['as' => 'advanced_search', 'uses' => 'AdsController@advanced_search']);
@@ -122,10 +116,10 @@ Route::get('advanced-search', ['as' => 'advanced-search', 'uses' => 'AdsControll
 Route::get('filter', ['as' => 'filter', 'uses' => 'AdsController@filter']);
 Route::get('pmclisting', ['as' => 'pmc-listing', 'uses' => 'AdsController@pmclisting']);
 Route::get('commlisting', ['as' => 'comm-listing', 'uses' => 'AdsController@commlisting']);
-Route::get('real-estate-old/{slug}', ['as' => 'single_ad', 'uses' => 'AdsController@singleAd']);
+Route::get('real-estate-old/{slug}', ['as' => 'old_single_ad', 'uses' => 'AdsController@singleAd']);
 Route::get('real-estate/{ad}', ['as' => 'single_ad', 'uses' => 'PropertyController@detailPage']);
 Route::get('embedded/{slug}', ['as' => 'embedded_ad', 'uses' => 'AdsController@embeddedAd']);
-Route::get('real-estate/{category}', ['as' => 'real-estate', 'uses' => 'AdsController@catListing']);
+// Route::get('real-estate/{category}', ['as' => 'real-estate', 'uses' => 'AdsController@catListing']);
 Route::get('cat-listing', ['as' => 'cat-listing', 'uses' => 'AdsController@catListing']);
 
 // Service Page Routes
@@ -223,7 +217,7 @@ Route::get('directory', ['as' => 'directory', 'uses' => 'DirectoryController@dir
 Route::get('directory_cat', ['as' => 'directory_cat', 'uses' => 'DirectoryController@category']);
 Route::get('directory_ad', ['as' => 'directory_ad', 'uses' => 'DirectoryController@ad']);
 
-Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
+// Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 
 Route::post('save-ad-as-favorite', ['as' => 'save_ad_as_favorite', 'uses' => 'UserController@saveAdAsFavorite']);
 // New
@@ -356,7 +350,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
             Route::get('social', ['as' => 'social_settings', 'uses' => 'SettingsController@SocialSettings']);
             Route::get('blog', ['as' => 'blog_settings', 'uses' => 'SettingsController@BlogSettings']);
             Route::get('other', ['as' => 'other_settings', 'uses' => 'SettingsController@OtherSettings']);
-            Route::post('other', ['as' => 'other_settings', 'uses' => 'SettingsController@OtherSettingsPost']);
+            Route::post('other', ['uses' => 'SettingsController@OtherSettingsPost']);
 
             // Save settings / options
             Route::post('save-settings', ['as' => 'save_settings', 'uses' => 'SettingsController@update']);
@@ -506,7 +500,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
 
     Route::group(['prefix' => 'u'], function () {
         Route::group(['prefix' => 'posts'], function () {
-            Route::get('/', ['as' => 'my_ads', 'uses' => 'AdsController@myAds']);
+            // Route::get('/', ['as' => 'my_ads', 'uses' => 'AdsController@myAds']);
             Route::get('create_pmc', ['as' => 'create_pmc_ad', 'uses' => 'AdsController@create_pmc']);
             Route::post('create_pmc', ['uses' => 'AdsController@store_pmc']);
             Route::get('create_res', ['as' => 'create_res_ad', 'uses' => 'AdsController@create_res']);
@@ -539,10 +533,10 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
             Route::post('upload-ajax-images', ['as' => 'upload_ajax_images', 'uses' => 'AdsController@ajaxImages']);
 
             Route::get('images-upload', 'AdsController@dropzone');
-            Route::post('images-upload/store/{id}', ['as' => 'dropzone.store', 'uses' => 'AdsController@dropzoneStore']);
+            // Route::post('images-upload/store/{id}', ['as' => 'dropzone.store', 'uses' => 'AdsController@dropzoneStore']);
 
             // Standalone image upload
-            Route::get('images', ['as' => 'images', 'uses' => 'AdsController@images']);
+            // Route::get('images', ['as' => 'images', 'uses' => 'AdsController@images']);
 
             Route::get('images/{id}', ['as' => 'images', 'uses' => 'AdsController@images']);
 
@@ -620,7 +614,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
 
 // Route::get('/how-it-works', 'HomeController@howitworks');
 Route::get('/how-it-works', 'PagesController@howitworks');
-Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses' => 'PagesController@needAgentToSellProperty']);
+Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses' => 'PagesController@needAgentToSellProperty']);
 Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses' => 'PagesController@needAgentToBuyProperty']);
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
@@ -686,27 +680,3 @@ Route::get('property/{ad}/disable/{token}', 'PropertyController@disablePropertyF
 
 //     return false;
 // });
-
-use App\Media;
-use App\User;
-use Illuminate\Support\Facades\Auth;
-
-Route::get('/test-email', function () {
-    // Simulate logged in user
-    $loginUser = Auth::user();
-
-    // Target user to share
-    $user = User::find(6749);
-
-    // Example $data passed to the view
-    $data = [
-        'user' => $user,
-        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-    ];
-
-    return view('emails.share-agent', [
-        'user' => $user,
-        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-        'loginUser' => $loginUser,
-    ]);
-});
