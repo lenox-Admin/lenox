@@ -32,6 +32,7 @@ use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\NewDashboardController;
 use App\Http\Controllers\MaatwebsiteDemoController;
+use App\Http\Controllers\Auth\VerificationController;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
@@ -239,6 +240,12 @@ Route::get('service/{slug}', [AdsController::class, 'serviceAd'])->name('service
 Route::get('directory', [DirectoryController::class, 'directory'])->name('directory');
 Route::get('directory_cat', [DirectoryController::class, 'category'])->name('directory_cat');
 Route::get('directory_ad', [DirectoryController::class, 'ad'])->name('directory_ad');
+
+
+//email verification route
+//Route::get('verify/{email_token}', ['as' => 'verify.email','uses' => 'Auth\VerificationController@verifyEmail']);
+Route::get('verify/{email_token}', [VerificationController::class, 'verifyEmail'])->name('verify.email');
+
 
 // Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 

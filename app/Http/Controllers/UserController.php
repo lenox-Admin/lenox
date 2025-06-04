@@ -23,6 +23,7 @@ use Intervention\Image\Facades\Image;
 use Session;
 use willvincent\Rateable\Rating;
 use Yajra\Datatables\Datatables;
+use App\Services\EmailVerificationService;
 
 class UserController extends Controller
 {
@@ -410,11 +411,9 @@ class UserController extends Controller
         DB::beginTransaction();
         try {
             $user_create = User::create($data);
-            // After creating the user send an email with the random token generated in the create method above
-            $email = new EmailVerification(new User(['email_token' => $user_create->email_token, 'name' => $user_create->name]));
-            // Mail::to($user_create->email)->send($email);
-            // Mail::to('karan.jadav@growexx.com')->send($email);
-            // dd("Mail sent!");
+            $verificationService = new EmailVerificationService();
+            $verificationService->sendVerificationEmail($user_create);
+            // After creating the user send an email with the random token generated in the create method above            
             DB::commit();
 
             return redirect(route('login'))->with('success', trans('We have sent you a verification email!'));
@@ -1152,6 +1151,13 @@ class UserController extends Controller
         // Get input value
         $email = $request->email;
         $password = $request->password;
+
+        $user = User::where('email', $email)->first();
+
+        // Check email verification BEFORE attempting to login
+        // if (!$user->is_email_verified) {
+        //     return redirect(route('login'))->with('error', 'Please verify your email before logging in.');
+        // }
 
         // Authenticating
         if (Auth::attempt(['email' => $email, 'password' => $password, 'active_status' => '1'])) {
