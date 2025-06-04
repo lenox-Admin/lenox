@@ -86,7 +86,8 @@ return [
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        // This should be always storage_path('app') due to index file exist in main file.
+        public_path('storage') => storage_path('app'),
     ],
 
 ];
