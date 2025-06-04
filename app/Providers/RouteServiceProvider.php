@@ -2,11 +2,11 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Http\Request;
-use Illuminate\Cache\RateLimiting\Limit;
 use App\Ad;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
 class RouteServiceProvider extends ServiceProvider
@@ -27,11 +27,10 @@ class RouteServiceProvider extends ServiceProvider
 
             //
         });
-Route::model('ad', Ad::class, function ($value) {
+        Route::model('ad', Ad::class, function ($value) {
             return Ad::where('slug', $value)->firstOrFail();
-        });    }
-
-
+        });
+    }
 
     /**
      * Define the "web" routes for the application.

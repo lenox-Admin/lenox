@@ -7,6 +7,7 @@
 |
 */
 
+use App\Ad;
 use App\Http\Controllers\AdsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\BrandsController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\NewDashboardController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingsController;
@@ -30,8 +32,6 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-use App\Ad;
-use App\Http\Controllers\ProfileController;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
