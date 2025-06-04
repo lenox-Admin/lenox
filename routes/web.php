@@ -8,31 +8,31 @@
 */
 
 use App\Ad;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\SocialLogin;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdsController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\PostController;
-use App\Http\Controllers\TestController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PagesController;
+use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\BrandsController;
-use App\Http\Controllers\SearchController;
-use App\Http\Controllers\SliderController;
-use App\Http\Controllers\UploadController;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\LocationController;
-use App\Http\Controllers\PropertyController;
-use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DirectoryController;
-use App\Http\Controllers\CategoriesController;
-use App\Http\Controllers\NewDashboardController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\MaatwebsiteDemoController;
-use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\NewDashboardController;
+use App\Http\Controllers\PagesController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SliderController;
+use App\Http\Controllers\SocialLogin;
+use App\Http\Controllers\TestController;
+use App\Http\Controllers\UploadController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
@@ -241,11 +241,9 @@ Route::get('directory', [DirectoryController::class, 'directory'])->name('direct
 Route::get('directory_cat', [DirectoryController::class, 'category'])->name('directory_cat');
 Route::get('directory_ad', [DirectoryController::class, 'ad'])->name('directory_ad');
 
-
-//email verification route
-//Route::get('verify/{email_token}', ['as' => 'verify.email','uses' => 'Auth\VerificationController@verifyEmail']);
+// email verification route
+// Route::get('verify/{email_token}', ['as' => 'verify.email','uses' => 'Auth\VerificationController@verifyEmail']);
 Route::get('verify/{email_token}', [VerificationController::class, 'verifyEmail'])->name('verify.email');
-
 
 // Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 

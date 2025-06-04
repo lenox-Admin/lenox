@@ -17,7 +17,7 @@
                 @endif
                 <p class="additional-info address-info">
                     {{ abbreviateAddress($ad->street_num .' '. ($ad->street_num2 ? ' - ' . $ad->street_num2 : '') . ' ' . $ad->street_name . ' ' . $ad->street_type . "\n" .
-                        optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
+                        $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
                 </p>
             </div>
             
@@ -43,9 +43,9 @@
                             'image' => media_url($ad->feature_img),
                             'detail_page' => route('single_ad', $ad->slug),
                             'address' => abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode),
-                            'city' => optional($ad->city)->city_name,
-                            'state' => optional($ad->state)->state_name,
+                                $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode),
+                            'city' => $ad->city?->city_name,
+                            'state' => $ad->state?->state_name,
                             'zip' => $ad->zipcode,
                             'price' => $ad->price,
                             'beds' => $ad->beds,

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddPf12InAdsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -34,4 +34,4 @@ class AddPf12InAdsTable extends Migration
             $table->dropColumn(['pf7', 'pf8', 'pf9', 'pf10', 'pf11', 'pf12']);
         });
     }
-}
+};

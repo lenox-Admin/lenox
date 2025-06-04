@@ -80,7 +80,7 @@
         
                                                             <p style="margin:0; font-size:20px; color:#666666; font-weight: 400; line-height: 30px; margin-bottom: 16px;">
                                                                 {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                                                    optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
+                                                                    $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
                                                             </p>
                                                             <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
                                                                 @if ($ad->beds != '')                                                                    
@@ -144,7 +144,7 @@
 
                                                         <p style="margin:0; font-size:20px; color:#666666; font-weight: 400; line-height: 30px; margin-bottom: 16px;">
                                                             {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                                                optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
+                                                                $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
                                                         </p>
                                                         <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
                                                             @if ($ad->beds != '')                                                                    

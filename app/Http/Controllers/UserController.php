@@ -6,9 +6,9 @@ use App\Ad;
 use App\Contact_query;
 use App\Country;
 use App\Favorite;
-use App\Mail\EmailVerification;
 use App\Media;
 use App\SaveSearch;
+use App\Services\EmailVerificationService;
 use App\User;
 use Carbon\Carbon;
 use DB;
@@ -23,7 +23,6 @@ use Intervention\Image\Facades\Image;
 use Session;
 use willvincent\Rateable\Rating;
 use Yajra\Datatables\Datatables;
-use App\Services\EmailVerificationService;
 
 class UserController extends Controller
 {
@@ -411,9 +410,9 @@ class UserController extends Controller
         DB::beginTransaction();
         try {
             $user_create = User::create($data);
-            $verificationService = new EmailVerificationService();
+            $verificationService = new EmailVerificationService;
             $verificationService->sendVerificationEmail($user_create);
-            // After creating the user send an email with the random token generated in the create method above            
+            // After creating the user send an email with the random token generated in the create method above
             DB::commit();
 
             return redirect(route('login'))->with('success', trans('We have sent you a verification email!'));
@@ -1154,8 +1153,8 @@ class UserController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        //Check email verification BEFORE attempting to login
-        if (!$user->is_email_verified) {
+        // Check email verification BEFORE attempting to login
+        if (! $user->is_email_verified) {
             return redirect(route('login'))->with('error', 'Please verify your email before logging in.');
         }
 

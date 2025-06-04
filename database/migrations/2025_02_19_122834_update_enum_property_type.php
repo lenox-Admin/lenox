@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class UpdateEnumPropertyType extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -53,4 +53,4 @@ class UpdateEnumPropertyType extends Migration
             'commercial'
         ) NULL");
     }
-}
+};

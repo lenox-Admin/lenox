@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class EmailVerificationService
 {
     public function sendVerificationEmail($user): bool
     {
-        if (!$user->email_token) {
+        if (! $user->email_token) {
             $user->email_token = Str::random(10);
             $user->save();
         }
@@ -29,14 +29,15 @@ class EmailVerificationService
                 $fromName = get_option('site_name') ?? 'Default Site';
 
                 $message->from($fromEmail, $fromName)
-                        ->to($data['email'])
-                        ->subject('Verify Your Email')
-                        ->replyTo($data['email'], $data['name']);
+                    ->to($data['email'])
+                    ->subject('Verify Your Email')
+                    ->replyTo($data['email'], $data['name']);
             });
 
             return true;
         } catch (\Throwable $e) {
-            Log::error("Verification email send failed: " . $e->getMessage());
+            Log::error('Verification email send failed: '.$e->getMessage());
+
             return false;
         }
     }

@@ -221,7 +221,7 @@
                                 <div class="inline-details sub-details">
                                     <div class="additional-info address-info">
                                         {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                            optional($ad->city)->city_name . ', ' . optional($ad->state)->state_name . ' ' . $ad->zipcode) }}
+                                            $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
                                     </div>
                                     @if (!in_array($ad->category, ['commercial_rental', 'commercial_sale']))
                                         <div class="additional-info">
