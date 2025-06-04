@@ -10,10 +10,10 @@
 use App\Ad;
 use App\Http\Controllers\ProfileController;
 
-Route::get('buyer-information', ['as' => 'buyer_information', 'uses' => 'HomeController@buyerInformation']);
-Route::get('home-selling-tips', ['as' => 'home-selling-tips', 'uses' => 'HomeController@sellerInformation']);
-Route::get('what-is-my-home-worth', ['as' => 'what_is_my_home_worth', 'uses' => 'HomeController@homeWorth']);
-Route::get('real-estate-professionals', ['as' => 'real_estate_professionals', 'uses' => 'HomeController@realEstateProfessionals']);
+Route::get('buyer-information', 'HomeController@buyerInformation')->name('buyer_information');
+Route::get('home-selling-tips', 'HomeController@sellerInformation')->name('home-selling-tips');
+Route::get('what-is-my-home-worth', 'HomeController@homeWorth')->name('what_is_my_home_worth');
+Route::get('real-estate-professionals', 'HomeController@realEstateProfessionals')->name('real_estate_professionals');
 Route::get('/landlord-information', 'PagesController@landlordInformation');
 Route::get('/tenant-information', 'PagesController@tenantInformation');
 Route::get('/landlord-tenant-information', 'PagesController@landlordTenantInformation');
@@ -57,14 +57,14 @@ Route::get('/ri-free-leases-and-other-documents', 'PagesController@riDocuments')
 Route::get('/ma-free-leases-and-other-documents', 'PagesController@maDocuments');
 Route::get('/co-free-leases-and-other-documents', 'PagesController@coDocuments');
 
-Route::post('set-rating', ['as' => 'set-rating', 'uses' => 'UserController@setRating']);
-Route::get('ave-rating', ['as' => 'ave-rating', 'uses' => 'UserController@aveRating']);
-Route::get('load-more-ratings', ['as' => 'load-more-ratings', 'uses' => 'UserController@loadMoreRatings']);
+Route::post('set-rating', 'UserController@setRating')->name('set-rating');
+Route::get('ave-rating', 'UserController@aveRating')->name('ave-rating');
+Route::get('load-more-ratings', 'UserController@loadMoreRatings')->name('load-more-ratings');
 
-Route::get('/old-design', ['as' => 'home-old', 'uses' => 'HomeController@index']);
-Route::get('/', ['as' => 'home', 'uses' => 'HomeController@indexNew']);
+Route::get('/old-design', 'HomeController@index')->name('home-old');
+Route::get('/', 'HomeController@indexNew')->name('home');
 
-Route::get('advanced_search', ['as' => 'advanced_search', 'uses' => 'AdsController@advanced_search']);
+Route::get('advanced_search', 'AdsController@advanced_search')->name('advanced_search');
 
 Auth::routes(['verify' => true]);
 
@@ -76,51 +76,51 @@ Route::get('upload', 'UploadController@uploadForm');
 Route::post('upload', 'UploadController@upload');
 
 // Route::get('agent/{slug}', ['as'=>'agent_ad', 'uses' => 'UserController@agentAd']);
-Route::get('agent/{user}', ['as' => 'agent_ad', 'uses' => 'PagesController@agentAd']);
-Route::get('professional/{slug}', ['as' => 'prof_ad', 'uses' => 'UserController@profAd']);
-Route::get('professional_backup/{slug}', ['as' => 'prof_ad_backup', 'uses' => 'UserController@profAdBkp']);
-Route::get('owner/{user}', ['as' => 'owner_ad', 'uses' => 'PagesController@ownerAd']);
-Route::get('shareagent/{user}', ['as' => 'shareagent', 'uses' => 'PagesController@shareAgentAd']);
+Route::get('agent/{user}', 'PagesController@agentAd')->name('agent_ad');
+Route::get('professional/{slug}', 'UserController@profAd')->name('prof_ad');
+Route::get('professional_backup/{slug}', 'UserController@profAdBkp')->name('prof_ad_backup');
+Route::get('owner/{user}', 'PagesController@ownerAd')->name('owner_ad');
+Route::get('shareagent/{user}', 'PagesController@shareAgentAd')->name('shareagent');
 
-Route::get('pmc', ['as' => 'pmc', 'uses' => 'HomeController@pmc']);
+Route::get('pmc', 'HomeController@pmc')->name('pmc');
 
-Route::get('LanguageSwitch/{lang}', ['as' => 'switch_language', 'uses' => 'HomeController@switchLang']);
+Route::get('LanguageSwitch/{lang}', 'HomeController@switchLang')->name('switch_language');
 
 // Listing Page Routes
 
 // Route::get('contact-us', ['as' => 'contact_us_page', 'uses'=>'HomeController@contactUs']);
-Route::get('/contact-us', ['uses' => 'PagesController@contactUs', 'as' => 'contact_us']);
-Route::post('/contact-us', ['uses' => 'PagesController@contactUsPost']);
-Route::get('/reload-captcha', ['uses' => 'PagesController@reloadCaptcha', 'as' => 'reload_captcha']);
+Route::get('/contact-us', 'PagesController@contactUs')->name('contact_us');
+Route::post('/contact-us', 'PagesController@contactUsPost');
+Route::get('/reload-captcha', 'PagesController@reloadCaptcha')->name('reload_captcha');
 
 // Route::get('about-us', ['as' => 'about_us_page', 'uses'=>'HomeController@aboutUs']);
 Route::get('/about-us', 'PagesController@aboutUs');
 
-Route::get('page/{slug}', ['as' => 'single_page', 'uses' => 'PostController@showPage']);
+Route::get('page/{slug}', 'PostController@showPage')->name('single_page');
 
-Route::get('blog', ['as' => 'blog', 'uses' => 'PostController@blogIndex']);
-Route::get('blog/{slug}', ['as' => 'blog_single', 'uses' => 'PostController@blogSingle']);
-Route::get('blog/author/{id}', ['as' => 'author_blog_posts', 'uses' => 'PostController@authorPosts']);
+Route::get('blog', 'PostController@blogIndex')->name('blog');
+Route::get('blog/{slug}', 'PostController@blogSingle')->name('blog_single');
+Route::get('blog/author/{id}', 'PostController@authorPosts')->name('author_blog_posts');
 
-Route::get('new-listing', ['as' => 'new-listing', 'uses' => 'AdsController@newListing']);
-Route::get('real-estate-properties', ['as' => 'listing', 'uses' => 'AdsController@listing']);
-Route::get('search-results', ['as' => 'search.results', 'uses' => 'SearchController@index']);
-Route::get('residential-rentals', ['as' => 'resrentallisting', 'uses' => 'AdsController@resRentalListing']);
-Route::get('residential-sales', ['as' => 'ressalelisting', 'uses' => 'AdsController@resSaleListing']);
-Route::get('commercial-rentals', ['as' => 'commrentallisting', 'uses' => 'AdsController@commRentalListing']);
-Route::get('commercial-sales', ['as' => 'commsalelisting', 'uses' => 'AdsController@commSaleListing']);
-Route::get('real-estate-properties/land-sales', ['as' => 'landsalelisting', 'uses' => 'AdsController@landSaleListing']);
-Route::get('advlisting', ['as' => 'advlisting', 'uses' => 'AdsController@advlisting']);
-Route::get('search-listing', ['as' => 'search-listing', 'uses' => 'AdsController@searchListing']);
-Route::get('advanced-search', ['as' => 'advanced-search', 'uses' => 'AdsController@search']);
-Route::get('filter', ['as' => 'filter', 'uses' => 'AdsController@filter']);
-Route::get('pmclisting', ['as' => 'pmc-listing', 'uses' => 'AdsController@pmclisting']);
-Route::get('commlisting', ['as' => 'comm-listing', 'uses' => 'AdsController@commlisting']);
-Route::get('real-estate-old/{slug}', ['as' => 'old_single_ad', 'uses' => 'AdsController@singleAd']);
-Route::get('real-estate/{ad}', ['as' => 'single_ad', 'uses' => 'PropertyController@detailPage']);
-Route::get('embedded/{slug}', ['as' => 'embedded_ad', 'uses' => 'AdsController@embeddedAd']);
+Route::get('new-listing', 'AdsController@newListing')->name('new-listing');
+Route::get('real-estate-properties', 'AdsController@listing')->name('listing');
+Route::get('search-results', 'SearchController@index')->name('search.results');
+Route::get('residential-rentals', 'AdsController@resRentalListing')->name('resrentallisting');
+Route::get('residential-sales', 'AdsController@resSaleListing')->name('ressalelisting');
+Route::get('commercial-rentals', 'AdsController@commRentalListing')->name('commrentallisting');
+Route::get('commercial-sales', 'AdsController@commSaleListing')->name('commsalelisting');
+Route::get('real-estate-properties/land-sales', 'AdsController@landSaleListing')->name('landsalelisting');
+Route::get('advlisting', 'AdsController@advlisting')->name('advlisting');
+Route::get('search-listing', 'AdsController@searchListing')->name('search-listing');
+Route::get('advanced-search', 'AdsController@search')->name('advanced-search');
+Route::get('filter', 'AdsController@filter')->name('filter');
+Route::get('pmclisting', 'AdsController@pmclisting')->name('pmc-listing');
+Route::get('commlisting', 'AdsController@commlisting')->name('comm-listing');
+Route::get('real-estate-old/{slug}', 'AdsController@singleAd')->name('old_single_ad');
+Route::get('real-estate/{ad}', 'PropertyController@detailPage')->name('single_ad');
+Route::get('embedded/{slug}', 'AdsController@embeddedAd')->name('embedded_ad');
 // Route::get('real-estate/{category}', ['as' => 'real-estate', 'uses' => 'AdsController@catListing']);
-Route::get('cat-listing', ['as' => 'cat-listing', 'uses' => 'AdsController@catListing']);
+Route::get('cat-listing', 'AdsController@catListing')->name('cat-listing');
 
 // Service Page Routes
 
@@ -128,17 +128,17 @@ Route::get('cat-listing', ['as' => 'cat-listing', 'uses' => 'AdsController@catLi
 
 // Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
 Route::get('/realestateagent', 'PagesController@realestateagent');
-Route::get('{pageSlug}', ['uses' => 'PagesController@getUserListingPages', 'as' => 'users.listing'])
+Route::get('{pageSlug}', 'PagesController@getUserListingPages')->name('users.listing')
     ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting|alarmlistin|alarmlisting|appliancelisting|carpetlisting|drivewaylisting|electricianlisting|fencelisting|garagelisting|contractorlisting|gutterlisting|handymenlisting|theaterlisting|hvaclisting|landscapinglisting|movinglisting|paintinglisting|pestlisting|plumbinglisting|poollisting|roofinglisting|septiclisting|sidinglisting|tilelisting|windowlisting');
 // Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=>'AdsController@realestateagentlisting']);
 
-Route::get('professionals', ['as' => 'professionals', 'uses' => 'UserController@professionals']);
-Route::get('professionallisting', ['as' => 'professional-listing', 'uses' => 'UserController@professionallisting']);
+Route::get('professionals', 'UserController@professionals')->name('professionals');
+Route::get('professionallisting', 'UserController@professionallisting')->name('professional-listing');
 
 // Route::get('appraisers', ['as' => 'appraisers', 'uses'=>'AdsController@appraisers']);
 Route::get('/appraisers', 'PagesController@appraisers');
 Route::get('/property-management', 'PagesController@propertymanagement');
-Route::get('appraiserlisting', ['as' => 'appraiser-listing', 'uses' => 'AdsController@appraiserlisting']);
+Route::get('appraiserlisting', 'AdsController@appraiserlisting')->name('appraiser-listing');
 
 // Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'AdsController@alarms']);
 // Route::get('alarmlisting', ['as' => 'alarm-listing', 'uses'=>'AdsController@alarmlisting']);
@@ -168,7 +168,7 @@ Route::get('appraiserlisting', ['as' => 'appraiser-listing', 'uses' => 'AdsContr
 // Route::get('landscapinglisting', ['as' => 'landscaping-listing', 'uses'=>'AdsController@landscapinglisting']);
 // Route::get('home-improvement/moving-companies', ['as' => 'moving', 'uses'=>'AdsController@moving']);
 // Route::get('movinglisting', ['as' => 'moving-listing', 'uses'=>'AdsController@movinglisting']);
-Route::get('paving', ['as' => 'paving', 'uses' => 'AdsController@paving']);
+Route::get('paving', 'AdsController@paving')->name('paving');
 // Route::get('pavinglisting', ['as' => 'paving-listing', 'uses'=>'AdsController@pavinglisting']);
 // Route::get('home-improvement/painting-companies', ['as' => 'painting', 'uses'=>'AdsController@painting']);
 // Route::get('paintinglisting', ['as' => 'painting-listing', 'uses'=>'AdsController@paintinglisting']);
@@ -193,93 +193,93 @@ Route::get('paving', ['as' => 'paving', 'uses' => 'AdsController@paving']);
 // Route::get('inspectorlisting', ['as' => 'inspector-listing', 'uses'=>'AdsController@inspectorlisting']);
 // Route::get('insurance-agent', ['as' => 'insurance-agent', 'uses'=>'AdsController@agents']);
 Route::get('/insurance-agent', 'PagesController@insuranceAgent');
-Route::get('agentlisting', ['as' => 'agent-listing', 'uses' => 'AdsController@agentlisting']);
+Route::get('agentlisting', 'AdsController@agentlisting')->name('agent-listing');
 // Route::get('brokers', ['as' => 'brokers', 'uses'=>'AdsController@brokers']);
 Route::get('/brokers', 'PagesController@brokers');
-Route::get('brokerlisting', ['as' => 'broker-listing', 'uses' => 'AdsController@brokerlisting']);
+Route::get('brokerlisting', 'AdsController@brokerlisting')->name('broker-listing');
 // Route::get('photographers', ['as' => 'photographers', 'uses'=>'AdsController@photographers']);
 Route::get('/photographers', 'PagesController@photographers');
-Route::get('photographerlisting', ['as' => 'photographer-listing', 'uses' => 'AdsController@photographerlisting']);
+Route::get('photographerlisting', 'AdsController@photographerlisting')->name('photographer-listing');
 // Route::get('real-estate-attorneys', ['as' => 'real-estate-attorneys', 'uses'=>'AdsController@attorneys']);
 Route::get('/real-estate-attorneys', 'PagesController@realEstateAttorneys');
-Route::get('attorneylisting', ['as' => 'attorney-listing', 'uses' => 'AdsController@attorneylisting']);
+Route::get('attorneylisting', 'AdsController@attorneylisting')->name('attorney-listing');
 // Route::get('videographers', ['as' => 'videographers', 'uses'=>'AdsController@videographers']);
 Route::get('/videographers', 'PagesController@videographers');
-Route::get('videographerlisting', ['as' => 'videographer-listing', 'uses' => 'AdsController@videographerlisting']);
+Route::get('videographerlisting', 'AdsController@videographerlisting')->name('videographer-listing');
 
 // Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
 Route::get('/open-houses', 'PagesController@openhouses');
-Route::get('open-house-rhode-island-', ['as' => 'open-house', 'uses' => 'AdsController@openhouselisting']);
+Route::get('open-house-rhode-island-', 'AdsController@openhouselisting')->name('open-house');
 
-Route::get('service/{slug}', ['as' => 'service_ad', 'uses' => 'AdsController@serviceAd']);
+Route::get('service/{slug}', 'AdsController@serviceAd')->name('service_ad');
 
-Route::get('directory', ['as' => 'directory', 'uses' => 'DirectoryController@directory']);
-Route::get('directory_cat', ['as' => 'directory_cat', 'uses' => 'DirectoryController@category']);
-Route::get('directory_ad', ['as' => 'directory_ad', 'uses' => 'DirectoryController@ad']);
+Route::get('directory', 'DirectoryController@directory')->name('directory');
+Route::get('directory_cat', 'DirectoryController@category')->name('directory_cat');
+Route::get('directory_ad', 'DirectoryController@ad')->name('directory_ad');
 
 // Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 
-Route::post('save-ad-as-favorite', ['as' => 'save_ad_as_favorite', 'uses' => 'UserController@saveAdAsFavorite']);
+Route::post('save-ad-as-favorite', 'UserController@saveAdAsFavorite')->name('save_ad_as_favorite');
 // New
-Route::post('save-favorite-ad', ['as' => 'save_favorite_ad', 'uses' => 'SearchController@saveAdAsFavorite']);
-Route::post('save-user-as-favorite', ['as' => 'save_user_as_favorite', 'uses' => 'UserController@saveUserAsFavorite']);
-Route::post('report-post', ['as' => 'report_ads_pos', 'uses' => 'AdsController@reportAds']);
-Route::post('reply-by-email', ['as' => 'reply_by_email_post', 'uses' => 'UserController@replyByEmailPost']);
-Route::post('recommend', ['as' => 'recommend_post', 'uses' => 'UserController@recommendPost']);
-Route::post('share-by-email', ['as' => 'share_by_email_post', 'uses' => 'UserController@shareByEmailPost']);
-Route::post('save-search-ad', ['as' => 'save_search_ad', 'uses' => 'UserController@saveSearchAd']);
+Route::post('save-favorite-ad', 'SearchController@saveAdAsFavorite')->name('save_favorite_ad');
+Route::post('save-user-as-favorite', 'UserController@saveUserAsFavorite')->name('save_user_as_favorite');
+Route::post('report-post', 'AdsController@reportAds')->name('report_ads_pos');
+Route::post('reply-by-email', 'UserController@replyByEmailPost')->name('reply_by_email_post');
+Route::post('recommend', 'UserController@recommendPost')->name('recommend_post');
+Route::post('share-by-email', 'UserController@shareByEmailPost')->name('share_by_email_post');
+Route::post('save-search-ad', 'UserController@saveSearchAd')->name('save_search_ad');
 
 // Password reset routes...
 // Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
-Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses' => 'Auth\ForgotPasswordController@sendResetLinkEmail']);
+Route::post('send-password-reset-link', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('send_reset_link');
 // Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
 Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
 Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
-Route::post('get-sub-category-by-category', ['as' => 'get_sub_category_by_category', 'uses' => 'AdsController@getSubCategoryByCategory']);
-Route::post('get-brand-by-category', ['as' => 'get_brand_by_category', 'uses' => 'AdsController@getBrandByCategory']);
-Route::post('get-category-info', ['as' => 'get_category_info', 'uses' => 'AdsController@getParentCategoryInfo']);
-Route::post('get-state-by-country', ['as' => 'get_state_by_country', 'uses' => 'AdsController@getStateByCountry']);
-Route::post('get-city-by-state', ['as' => 'get_city_by_state', 'uses' => 'AdsController@getCityByState']);
-Route::post('get-neighborhood-by-city', ['as' => 'get_neighborhood_by_city', 'uses' => 'AdsController@getNeighborhoodByCity']);
-Route::post('switch/product-view', ['as' => 'switch_grid_list_view', 'uses' => 'AdsController@switchGridListView']);
+Route::post('get-sub-category-by-category', 'AdsController@getSubCategoryByCategory')->name('get_sub_category_by_category');
+Route::post('get-brand-by-category', 'AdsController@getBrandByCategory')->name('get_brand_by_category');
+Route::post('get-category-info', 'AdsController@getParentCategoryInfo')->name('get_category_info');
+Route::post('get-state-by-country', 'AdsController@getStateByCountry')->name('get_state_by_country');
+Route::post('get-city-by-state', 'AdsController@getCityByState')->name('get_city_by_state');
+Route::post('get-neighborhood-by-city', 'AdsController@getNeighborhoodByCity')->name('get_neighborhood_by_city');
+Route::post('switch/product-view', 'AdsController@switchGridListView')->name('switch_grid_list_view');
 
-Route::group(['prefix' => 'login'], function () {
+Route::prefix('login')->group(function () {
     // Native login route
-    Route::get('/', ['as' => 'login', 'uses' => 'UserController@login']);
-    Route::post('/', ['uses' => 'UserController@loginPost']);
+    Route::get('/', 'UserController@login')->name('login');
+    Route::post('/', 'UserController@loginPost');
 
     // Social login route
 
-    Route::get('facebook', ['as' => 'facebook_redirect', 'uses' => 'SocialLogin@redirectFacebook']);
-    Route::get('facebook-callback', ['as' => 'facebook_callback', 'uses' => 'SocialLogin@callbackFacebook']);
+    Route::get('facebook', 'SocialLogin@redirectFacebook')->name('facebook_redirect');
+    Route::get('facebook-callback', 'SocialLogin@callbackFacebook')->name('facebook_callback');
 
-    Route::get('google', ['as' => 'google_redirect', 'uses' => 'SocialLogin@redirectGoogle']);
-    Route::get('google-callback', ['as' => 'google_callback', 'uses' => 'SocialLogin@callbackGoogle']);
+    Route::get('google', 'SocialLogin@redirectGoogle')->name('google_redirect');
+    Route::get('google-callback', 'SocialLogin@callbackGoogle')->name('google_callback');
 
-    Route::get('login-review', ['as' => 'login_review', 'uses' => 'UserController@loginReviewPost']);
+    Route::get('login-review', 'UserController@loginReviewPost')->name('login_review');
 
 });
 
 Route::resource('user', 'UserController');
 
 // New Dashboard Route
-Route::group(['prefix' => 'new-dashboard', 'middleware' => 'dashboard'], function () {
-    Route::get('/', ['as' => 'new-dashboard', 'uses' => 'NewDashboardController@index']);
+Route::prefix('new-dashboard')->middleware('dashboard')->group(function () {
+    Route::get('/', 'NewDashboardController@index')->name('new-dashboard');
 
-    Route::group(['as' => 'new-dashboard.'], function () {
+    Route::name('new-dashboard.')->group(function () {
 
-        Route::group(['prefix' => 'property', 'as' => 'property.'], function () {
-            Route::get('/saved-searches', ['as' => 'saved-searches', 'uses' => 'NewDashboardController@savedSearches']);
-            Route::get('/saved-searches/delete/{id}', ['as' => 'saved-searches.remove', 'uses' => 'NewDashboardController@removeSaveSearch']);
-            Route::POST('/saved-searches/edit/{id}', ['as' => 'saved-searches.edit', 'uses' => 'NewDashboardController@editSaveSearch']);
+        Route::prefix('property')->name('property.')->group(function () {
+            Route::get('/saved-searches', 'NewDashboardController@savedSearches')->name('saved-searches');
+            Route::get('/saved-searches/delete/{id}', 'NewDashboardController@removeSaveSearch')->name('saved-searches.remove');
+            Route::POST('/saved-searches/edit/{id}', 'NewDashboardController@editSaveSearch')->name('saved-searches.edit');
         });
 
-        Route::group(['prefix' => 'property', 'as' => 'property.', 'middleware' => 'only_seller_access'], function () {
-            Route::get('/list', ['as' => 'list', 'uses' => 'NewDashboardController@myProperties']);
-            Route::post('/change-status/{ad}', ['as' => 'change-status', 'uses' => 'NewDashboardController@changePropertyStatus']);
-            Route::post('/extend-marketing/{ad}', ['as' => 'extend-marketing', 'uses' => 'NewDashboardController@extendMarketingDays']);
-            Route::post('/store-open-house/{ad}', ['as' => 'store-open-house', 'uses' => 'NewDashboardController@storeOpenHouseDetails']);
+        Route::prefix('property')->name('property.')->middleware('only_seller_access')->group(function () {
+            Route::get('/list', 'NewDashboardController@myProperties')->name('list');
+            Route::post('/change-status/{ad}', 'NewDashboardController@changePropertyStatus')->name('change-status');
+            Route::post('/extend-marketing/{ad}', 'NewDashboardController@extendMarketingDays')->name('extend-marketing');
+            Route::post('/store-open-house/{ad}', 'NewDashboardController@storeOpenHouseDetails')->name('store-open-house');
             Route::get('/create/{step}', 'PropertyController@create')->name('create');
             Route::post('/create/{step}', 'PropertyController@store')->name('store');
             Route::get('/edit/{step}/{ad}', 'PropertyController@edit')->name('edit');
@@ -289,25 +289,25 @@ Route::group(['prefix' => 'new-dashboard', 'middleware' => 'dashboard'], functio
             Route::POST('/uploadMedia/{ad}', 'PropertyController@uploadMedia')->name('uploadMedia');
             Route::POST('/updateMediaOrder', 'PropertyController@updateMediaOrder')->name('updateMediaOrder');
         });
-        Route::group(['prefix' => 'favorite', 'as' => 'favorite.'], function () {
-            Route::get('/properties', ['as' => 'properties', 'uses' => 'NewDashboardController@favoriteProperties']);
-            Route::get('/property/delete/{ad}', ['as' => 'property.remove', 'uses' => 'NewDashboardController@removeFavoriteProperties']);
+        Route::prefix('favorite')->name('favorite.')->group(function () {
+            Route::get('/properties', 'NewDashboardController@favoriteProperties')->name('properties');
+            Route::get('/property/delete/{ad}', 'NewDashboardController@removeFavoriteProperties')->name('property.remove');
 
-            Route::get('/agents', ['as' => 'agents', 'uses' => 'NewDashboardController@favoriteAgents']);
-            Route::get('/professionals', ['as' => 'professionals', 'uses' => 'NewDashboardController@favoriteProfessionals']);
-            Route::get('/user/delete/{favUser}', ['as' => 'user.remove', 'uses' => 'NewDashboardController@removeFavoriteUser']);
-            Route::post('/share-property', ['as' => 'share-property', 'uses' => 'NewDashboardController@shareProperty']);
-            Route::post('/share-agent', ['as' => 'share-agent', 'uses' => 'NewDashboardController@shareAgent']);
+            Route::get('/agents', 'NewDashboardController@favoriteAgents')->name('agents');
+            Route::get('/professionals', 'NewDashboardController@favoriteProfessionals')->name('professionals');
+            Route::get('/user/delete/{favUser}', 'NewDashboardController@removeFavoriteUser')->name('user.remove');
+            Route::post('/share-property', 'NewDashboardController@shareProperty')->name('share-property');
+            Route::post('/share-agent', 'NewDashboardController@shareAgent')->name('share-agent');
 
         });
-        Route::get('/shared-properties', ['as' => 'shared.properties', 'uses' => 'NewDashboardController@sharedProperties']);
-        Route::group(['prefix' => 'leads', 'as' => 'leads.'], function () {
-            Route::get('/', ['as' => 'list', 'uses' => 'NewDashboardController@leadsList']);
-            Route::get('/delete/{lead}', ['as' => 'remove', 'uses' => 'NewDashboardController@removeLead']);
+        Route::get('/shared-properties', 'NewDashboardController@sharedProperties')->name('shared.properties');
+        Route::prefix('leads')->name('leads.')->group(function () {
+            Route::get('/', 'NewDashboardController@leadsList')->name('list');
+            Route::get('/delete/{lead}', 'NewDashboardController@removeLead')->name('remove');
         });
 
-        Route::post('change-password', ['uses' => 'ProfileController@changePasswordPost']);
-        Route::get('change-password', ['as' => 'change-password', 'uses' => 'ProfileController@changePassword']);
+        Route::post('change-password', 'ProfileController@changePasswordPost');
+        Route::get('change-password', 'ProfileController@changePassword')->name('change-password');
     });
     Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
@@ -316,221 +316,221 @@ Route::group(['prefix' => 'new-dashboard', 'middleware' => 'dashboard'], functio
 });
 
 // Dashboard Route
-Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function () {
-    Route::get('/', ['as' => 'dashboard', 'uses' => 'DashboardController@dashboard']);
-    Route::post('register_user', ['as' => 'register_user', 'uses' => 'UserController@registerUser']);
+Route::prefix('dashboard')->middleware('dashboard')->group(function () {
+    Route::get('/', 'DashboardController@dashboard')->name('dashboard');
+    Route::post('register_user', 'UserController@registerUser')->name('register_user');
 
-    Route::get('leasor_dashboard', ['as' => 'leasor_dashboard', 'uses' => 'DashboardController@leasorDashboard']);
-    Route::get('seller_dashboard', ['as' => 'seller_dashboard', 'uses' => 'DashboardController@sellerDashboard']);
+    Route::get('leasor_dashboard', 'DashboardController@leasorDashboard')->name('leasor_dashboard');
+    Route::get('seller_dashboard', 'DashboardController@sellerDashboard')->name('seller_dashboard');
     // Route::get('pmc_dashboard', ['as'=>'pmc_dashboard', 'uses' => 'DashboardController@pmcDashboard']);
-    Route::get('prof_dashboard', ['as' => 'prof_dashboard', 'uses' => 'DashboardController@profDashboard']);
+    Route::get('prof_dashboard', 'DashboardController@profDashboard')->name('prof_dashboard');
 
-    Route::get('agent_dashboard', ['as' => 'agent_dashboard', 'uses' => 'DashboardController@agentDashboard']);
-    Route::get('landlord_dashboard', ['as' => 'landlord_dashboard', 'uses' => 'DashboardController@landlordDashboard']);
+    Route::get('agent_dashboard', 'DashboardController@agentDashboard')->name('agent_dashboard');
+    Route::get('landlord_dashboard', 'DashboardController@landlordDashboard')->name('landlord_dashboard');
 
-    Route::get('storyboard', ['as' => 'storyboard', 'uses' => 'DashboardController@storyboard']);
+    Route::get('storyboard', 'DashboardController@storyboard')->name('storyboard');
     Route::get('profile/setup', 'ProfileController@setup');
-    Route::post('profile/setup', ['as' => 'profile.setup', 'uses' => 'ProfileController@setup']);
+    Route::post('profile/setup', 'ProfileController@setup')->name('profile.setup');
     Route::get('profile/complete', 'ProfileController@complete');
-    Route::post('profile/complete', ['as' => 'profile.complete', 'uses' => 'ProfileController@complete']);
+    Route::post('profile/complete', 'ProfileController@complete')->name('profile.complete');
 
-    Route::group(['middleware' => 'only_admin_access'], function () {
-        Route::group(['prefix' => 'settings'], function () {
-            Route::get('theme-settings', ['as' => 'theme_settings', 'uses' => 'SettingsController@ThemeSettings']);
-            Route::get('modern-theme-settings', ['as' => 'modern_theme_settings', 'uses' => 'SettingsController@modernThemeSettings']);
-            Route::get('social-url-settings', ['as' => 'social_url_settings', 'uses' => 'SettingsController@SocialUrlSettings']);
-            Route::get('general', ['as' => 'general_settings', 'uses' => 'SettingsController@GeneralSettings']);
-            Route::get('payments', ['as' => 'payment_settings', 'uses' => 'SettingsController@PaymentSettings']);
-            Route::get('ad', ['as' => 'ad_settings', 'uses' => 'SettingsController@AdSettings']);
-            Route::get('languages', ['as' => 'language_settings', 'uses' => 'LanguageController@index']);
-            Route::post('languages', ['uses' => 'LanguageController@store']);
-            Route::post('languages-delete', ['as' => 'delete_language', 'uses' => 'LanguageController@destroy']);
+    Route::middleware('only_admin_access')->group(function () {
+        Route::prefix('settings')->group(function () {
+            Route::get('theme-settings', 'SettingsController@ThemeSettings')->name('theme_settings');
+            Route::get('modern-theme-settings', 'SettingsController@modernThemeSettings')->name('modern_theme_settings');
+            Route::get('social-url-settings', 'SettingsController@SocialUrlSettings')->name('social_url_settings');
+            Route::get('general', 'SettingsController@GeneralSettings')->name('general_settings');
+            Route::get('payments', 'SettingsController@PaymentSettings')->name('payment_settings');
+            Route::get('ad', 'SettingsController@AdSettings')->name('ad_settings');
+            Route::get('languages', 'LanguageController@index')->name('language_settings');
+            Route::post('languages', 'LanguageController@store');
+            Route::post('languages-delete', 'LanguageController@destroy')->name('delete_language');
 
-            Route::get('storage', ['as' => 'file_storage_settings', 'uses' => 'SettingsController@StorageSettings']);
-            Route::get('social', ['as' => 'social_settings', 'uses' => 'SettingsController@SocialSettings']);
-            Route::get('blog', ['as' => 'blog_settings', 'uses' => 'SettingsController@BlogSettings']);
-            Route::get('other', ['as' => 'other_settings', 'uses' => 'SettingsController@OtherSettings']);
-            Route::post('other', ['uses' => 'SettingsController@OtherSettingsPost']);
+            Route::get('storage', 'SettingsController@StorageSettings')->name('file_storage_settings');
+            Route::get('social', 'SettingsController@SocialSettings')->name('social_settings');
+            Route::get('blog', 'SettingsController@BlogSettings')->name('blog_settings');
+            Route::get('other', 'SettingsController@OtherSettings')->name('other_settings');
+            Route::post('other', 'SettingsController@OtherSettingsPost');
 
             // Save settings / options
-            Route::post('save-settings', ['as' => 'save_settings', 'uses' => 'SettingsController@update']);
-            Route::get('monetization', ['as' => 'monetization', 'uses' => 'SettingsController@monetization']);
+            Route::post('save-settings', 'SettingsController@update')->name('save_settings');
+            Route::get('monetization', 'SettingsController@monetization')->name('monetization');
         });
 
-        Route::group(['prefix' => 'location'], function () {
-            Route::get('country', ['as' => 'country_list', 'uses' => 'LocationController@countries']);
-            Route::get('country-data', ['as' => 'get_countries_data', 'uses' => 'LocationController@getCountriesData']);
-            Route::get('states', ['as' => 'state_list', 'uses' => 'LocationController@stateList']);
-            Route::post('states', ['uses' => 'LocationController@saveState']);
-            Route::get('states/{id}/edit', ['as' => 'edit_state', 'uses' => 'LocationController@stateEdit']);
-            Route::post('states/{id}/edit', ['uses' => 'LocationController@stateEditPost']);
-            Route::post('states/delete', ['as' => 'delete_state', 'uses' => 'LocationController@stateDestroy']);
-            Route::get('state-data', ['as' => 'get_state_data', 'uses' => 'LocationController@getStatesData']);
-            Route::get('cities', ['as' => 'city_list', 'uses' => 'LocationController@cityList']);
-            Route::post('cities', ['uses' => 'LocationController@saveCity']);
-            Route::get('city-data', ['as' => 'get_city_data', 'uses' => 'LocationController@getCityData']);
+        Route::prefix('location')->group(function () {
+            Route::get('country', 'LocationController@countries')->name('country_list');
+            Route::get('country-data', 'LocationController@getCountriesData')->name('get_countries_data');
+            Route::get('states', 'LocationController@stateList')->name('state_list');
+            Route::post('states', 'LocationController@saveState');
+            Route::get('states/{id}/edit', 'LocationController@stateEdit')->name('edit_state');
+            Route::post('states/{id}/edit', 'LocationController@stateEditPost');
+            Route::post('states/delete', 'LocationController@stateDestroy')->name('delete_state');
+            Route::get('state-data', 'LocationController@getStatesData')->name('get_state_data');
+            Route::get('cities', 'LocationController@cityList')->name('city_list');
+            Route::post('cities', 'LocationController@saveCity');
+            Route::get('city-data', 'LocationController@getCityData')->name('get_city_data');
 
-            Route::get('cities/{id}/edit', ['as' => 'edit_city', 'uses' => 'LocationController@cityEdit']);
-            Route::post('cities/{id}/edit', ['uses' => 'LocationController@cityEditPost']);
-            Route::post('city/delete', ['as' => 'delete_city', 'uses' => 'LocationController@cityDestroy']);
+            Route::get('cities/{id}/edit', 'LocationController@cityEdit')->name('edit_city');
+            Route::post('cities/{id}/edit', 'LocationController@cityEditPost');
+            Route::post('city/delete', 'LocationController@cityDestroy')->name('delete_city');
         });
 
-        Route::group(['prefix' => 'categories'], function () {
-            Route::get('/', ['as' => 'parent_categories', 'uses' => 'CategoriesController@index']);
-            Route::post('/', ['uses' => 'CategoriesController@store']);
+        Route::prefix('categories')->group(function () {
+            Route::get('/', 'CategoriesController@index')->name('parent_categories');
+            Route::post('/', 'CategoriesController@store');
 
-            Route::get('edit/{id}', ['as' => 'edit_categories', 'uses' => 'CategoriesController@edit']);
-            Route::post('edit/{id}', ['uses' => 'CategoriesController@update']);
+            Route::get('edit/{id}', 'CategoriesController@edit')->name('edit_categories');
+            Route::post('edit/{id}', 'CategoriesController@update');
 
-            Route::post('delete-categories', ['as' => 'delete_categories', 'uses' => 'CategoriesController@destroy']);
+            Route::post('delete-categories', 'CategoriesController@destroy')->name('delete_categories');
         });
 
-        Route::group(['prefix' => 'distances'], function () {
-            Route::get('/', ['as' => 'admin_brands', 'uses' => 'BrandsController@index']);
-            Route::post('/', ['uses' => 'BrandsController@store']);
-            Route::get('edit/{id}', ['as' => 'edit_brands', 'uses' => 'BrandsController@edit']);
-            Route::post('edit/{id}', ['uses' => 'BrandsController@update']);
-            Route::post('delete-distances', ['as' => 'delete_brands', 'uses' => 'BrandsController@destroy']);
+        Route::prefix('distances')->group(function () {
+            Route::get('/', 'BrandsController@index')->name('admin_brands');
+            Route::post('/', 'BrandsController@store');
+            Route::get('edit/{id}', 'BrandsController@edit')->name('edit_brands');
+            Route::post('edit/{id}', 'BrandsController@update');
+            Route::post('delete-distances', 'BrandsController@destroy')->name('delete_brands');
         });
 
-        Route::group(['prefix' => 'posts'], function () {
-            Route::get('/', ['as' => 'posts', 'uses' => 'PostController@posts']);
-            Route::get('data', ['as' => 'posts_data', 'uses' => 'PostController@postsData']);
+        Route::prefix('posts')->group(function () {
+            Route::get('/', 'PostController@posts')->name('posts');
+            Route::get('data', 'PostController@postsData')->name('posts_data');
 
-            Route::get('create', ['as' => 'create_new_post', 'uses' => 'PostController@createPost']);
-            Route::post('create', ['uses' => 'PostController@storePost']);
-            Route::post('delete', ['as' => 'delete_post', 'uses' => 'PostController@destroyPost']);
+            Route::get('create', 'PostController@createPost')->name('create_new_post');
+            Route::post('create', 'PostController@storePost');
+            Route::post('delete', 'PostController@destroyPost')->name('delete_post');
 
-            Route::get('edit/{slug}', ['as' => 'edit_post', 'uses' => 'PostController@editPost']);
-            Route::post('edit/{slug}', ['uses' => 'PostController@updatePost']);
+            Route::get('edit/{slug}', 'PostController@editPost')->name('edit_post');
+            Route::post('edit/{slug}', 'PostController@updatePost');
         });
 
-        Route::group(['prefix' => 'pages'], function () {
-            Route::get('/', ['as' => 'pages', 'uses' => 'PostController@index']);
-            Route::get('data', ['as' => 'pages_data', 'uses' => 'PostController@pagesData']);
+        Route::prefix('pages')->group(function () {
+            Route::get('/', 'PostController@index')->name('pages');
+            Route::get('data', 'PostController@pagesData')->name('pages_data');
 
-            Route::get('create', ['as' => 'create_new_page', 'uses' => 'PostController@create']);
-            Route::post('create', ['uses' => 'PostController@store']);
-            Route::post('delete', ['as' => 'delete_page', 'uses' => 'PostController@destroy']);
+            Route::get('create', 'PostController@create')->name('create_new_page');
+            Route::post('create', 'PostController@store');
+            Route::post('delete', 'PostController@destroy')->name('delete_page');
 
-            Route::get('edit/{slug}', ['as' => 'edit_page', 'uses' => 'PostController@edit']);
-            Route::post('edit/{slug}', ['uses' => 'PostController@updatePage']);
+            Route::get('edit/{slug}', 'PostController@edit')->name('edit_page');
+            Route::post('edit/{slug}', 'PostController@updatePage');
         });
 
-        Route::group(['prefix' => 'slider'], function () {
-            Route::get('/', ['as' => 'slider', 'uses' => 'SliderController@index']);
-            Route::get('create', ['as' => 'create_slider', 'uses' => 'SliderController@create']);
-            Route::post('create', ['uses' => 'SliderController@store']);
-            Route::post('crop', ['as' => 'create_crop', 'uses' => 'SliderController@postCrop']);
-            Route::post('delete', ['as' => 'delete_slider', 'uses' => 'SliderController@destroy']);
-            Route::post('update-caption', ['as' => 'update_slider_caption', 'uses' => 'SliderController@update']);
+        Route::prefix('slider')->group(function () {
+            Route::get('/', 'SliderController@index')->name('slider');
+            Route::get('create', 'SliderController@create')->name('create_slider');
+            Route::post('create', 'SliderController@store');
+            Route::post('crop', 'SliderController@postCrop')->name('create_crop');
+            Route::post('delete', 'SliderController@destroy')->name('delete_slider');
+            Route::post('update-caption', 'SliderController@update')->name('update_slider_caption');
         });
 
-        Route::post('save-usertype', ['as' => 'save_usertype', 'uses' => 'UserController@saveType']);
+        Route::post('save-usertype', 'UserController@saveType')->name('save_usertype');
 
-        Route::get('importExport', ['as' => 'import-export', 'uses' => 'MaatwebsiteDemoController@importExport']);
+        Route::get('importExport', 'MaatwebsiteDemoController@importExport')->name('import-export');
         Route::get('exportAds', 'MaatwebsiteDemoController@exportAds')->name('exportAds');
         Route::get('exportUsers', 'MaatwebsiteDemoController@exportUsers')->name('exportUsers');
         Route::post('importAds', 'MaatwebsiteDemoController@importAds')->name('importAds');
         Route::post('importUsers', 'MaatwebsiteDemoController@importUsers')->name('importUsers');
 
-        Route::get('approved', ['as' => 'approved_ads', 'uses' => 'AdsController@index']);
-        Route::get('pending', ['as' => 'admin_pending_ads', 'uses' => 'AdsController@adminPendingAds']);
-        Route::get('blocked', ['as' => 'admin_blocked_ads', 'uses' => 'AdsController@adminBlockedAds']);
-        Route::get('pmc', ['as' => 'admin_pmc_ads', 'uses' => 'AdsController@adminPMCAds']);
-        Route::get('comm', ['as' => 'admin_comm_ads', 'uses' => 'AdsController@adminCommAds']);
-        Route::get('sale', ['as' => 'admin_sale_ads', 'uses' => 'AdsController@adminSaleAds']);
-        Route::get('single-family-sale', ['as' => 'admin_single_family_sale_ads', 'uses' => 'AdsController@adminSingleFamilySaleAds']);
-        Route::get('multi-family-sale', ['as' => 'admin_multi_family_sale_ads', 'uses' => 'AdsController@adminMultiFamilySaleAds']);
-        Route::get('condo-sale', ['as' => 'admin_condo_sale_ads', 'uses' => 'AdsController@adminCondoSaleAds']);
-        Route::get('land-sale', ['as' => 'admin_land_sale_ads', 'uses' => 'AdsController@adminLandSaleAds']);
-        Route::get('comm-sale', ['as' => 'admin_comm_sale_ads', 'uses' => 'AdsController@adminCommSaleAds']);
-        Route::get('res-sales', ['as' => 'admin_res_sale_ads', 'uses' => 'AdsController@adminResSaleAds']);
-        Route::get('mixed-sale', ['as' => 'admin_mixed_sale_ads', 'uses' => 'AdsController@adminMixedSaleAds']);
-        Route::post('status-change', ['as' => 'ads_status_change', 'uses' => 'AdsController@adStatusChange']);
+        Route::get('approved', 'AdsController@index')->name('approved_ads');
+        Route::get('pending', 'AdsController@adminPendingAds')->name('admin_pending_ads');
+        Route::get('blocked', 'AdsController@adminBlockedAds')->name('admin_blocked_ads');
+        Route::get('pmc', 'AdsController@adminPMCAds')->name('admin_pmc_ads');
+        Route::get('comm', 'AdsController@adminCommAds')->name('admin_comm_ads');
+        Route::get('sale', 'AdsController@adminSaleAds')->name('admin_sale_ads');
+        Route::get('single-family-sale', 'AdsController@adminSingleFamilySaleAds')->name('admin_single_family_sale_ads');
+        Route::get('multi-family-sale', 'AdsController@adminMultiFamilySaleAds')->name('admin_multi_family_sale_ads');
+        Route::get('condo-sale', 'AdsController@adminCondoSaleAds')->name('admin_condo_sale_ads');
+        Route::get('land-sale', 'AdsController@adminLandSaleAds')->name('admin_land_sale_ads');
+        Route::get('comm-sale', 'AdsController@adminCommSaleAds')->name('admin_comm_sale_ads');
+        Route::get('res-sales', 'AdsController@adminResSaleAds')->name('admin_res_sale_ads');
+        Route::get('mixed-sale', 'AdsController@adminMixedSaleAds')->name('admin_mixed_sale_ads');
+        Route::post('status-change', 'AdsController@adStatusChange')->name('ads_status_change');
 
-        Route::get('ad-reports', ['as' => 'ad_reports', 'uses' => 'AdsController@reports']);
-        Route::get('users', ['as' => 'users', 'uses' => 'UserController@index']);
-        Route::get('ratings', ['as' => 'ratings', 'uses' => 'UserController@ratings']);
-        Route::post('delete-rating', ['as' => 'delete_rating', 'uses' => 'UserController@ratingDestroy']);
+        Route::get('ad-reports', 'AdsController@reports')->name('ad_reports');
+        Route::get('users', 'UserController@index')->name('users');
+        Route::get('ratings', 'UserController@ratings')->name('ratings');
+        Route::post('delete-rating', 'UserController@ratingDestroy')->name('delete_rating');
 
-        Route::get('current-data', ['as' => 'get_current_data', 'uses' => 'UserController@currentUsersData']);
-        Route::get('currentusers', ['as' => 'currentusers', 'uses' => 'UserController@current']);
-        Route::get('saveuser-data', ['as' => 'get_saveuser_data', 'uses' => 'UserController@saveuserUsersData']);
-        Route::get('saveusersall', ['as' => 'saveusersall', 'uses' => 'UserController@saveusers']);
-        Route::get('agents-data', ['as' => 'get_agent_data', 'uses' => 'UserController@agentUsersData']);
-        Route::get('agentsall', ['as' => 'agentsall', 'uses' => 'UserController@agents']);
-        Route::get('landlord-data', ['as' => 'get_landlord_data', 'uses' => 'UserController@landlordUsersData']);
-        Route::get('landlordsall', ['as' => 'landlordsall', 'uses' => 'UserController@landlords']);
-        Route::get('prof-data', ['as' => 'get_prof_data', 'uses' => 'UserController@profUsersData']);
-        Route::get('profsall', ['as' => 'profsall', 'uses' => 'UserController@profs']);
+        Route::get('current-data', 'UserController@currentUsersData')->name('get_current_data');
+        Route::get('currentusers', 'UserController@current')->name('currentusers');
+        Route::get('saveuser-data', 'UserController@saveuserUsersData')->name('get_saveuser_data');
+        Route::get('saveusersall', 'UserController@saveusers')->name('saveusersall');
+        Route::get('agents-data', 'UserController@agentUsersData')->name('get_agent_data');
+        Route::get('agentsall', 'UserController@agents')->name('agentsall');
+        Route::get('landlord-data', 'UserController@landlordUsersData')->name('get_landlord_data');
+        Route::get('landlordsall', 'UserController@landlords')->name('landlordsall');
+        Route::get('prof-data', 'UserController@profUsersData')->name('get_prof_data');
+        Route::get('profsall', 'UserController@profs')->name('profsall');
 
-        Route::get('users-data', ['as' => 'get_users_data', 'uses' => 'UserController@usersData']);
-        Route::get('prof-data', ['as' => 'get_prof_data', 'uses' => 'UserController@profData']);
-        Route::get('ads-data', ['as' => 'get_ads_data', 'uses' => 'AdsController@adsData']);
-        Route::get('users-info/{id}', ['as' => 'user_info', 'uses' => 'UserController@userInfo']);
-        Route::get('user/edit/{id}', ['as' => 'user_edit', 'uses' => 'UserController@userEdit']);
-        Route::post('user/edit/{id}', ['uses' => 'UserController@userEditPost']);
-        Route::post('change-user-status', ['as' => 'change_user_status', 'uses' => 'UserController@changeStatus']);
-        Route::post('change-user-feature', ['as' => 'change_user_feature', 'uses' => 'UserController@changeFeature']);
-        Route::post('delete-reports', ['as' => 'delete_report', 'uses' => 'AdsController@deleteReports']);
-        Route::get('ratings-data', ['as' => 'get_ratings_data', 'uses' => 'UserController@ratingsData']);
+        Route::get('users-data', 'UserController@usersData')->name('get_users_data');
+        Route::get('prof-data', 'UserController@profData')->name('get_prof_data');
+        Route::get('ads-data', 'AdsController@adsData')->name('get_ads_data');
+        Route::get('users-info/{id}', 'UserController@userInfo')->name('user_info');
+        Route::get('user/edit/{id}', 'UserController@userEdit')->name('user_edit');
+        Route::post('user/edit/{id}', 'UserController@userEditPost');
+        Route::post('change-user-status', 'UserController@changeStatus')->name('change_user_status');
+        Route::post('change-user-feature', 'UserController@changeFeature')->name('change_user_feature');
+        Route::post('delete-reports', 'AdsController@deleteReports')->name('delete_report');
+        Route::get('ratings-data', 'UserController@ratingsData')->name('get_ratings_data');
 
-        Route::post('delete', ['as' => 'delete_contact', 'uses' => 'HomeController@destroyContact']);
+        Route::post('delete', 'HomeController@destroyContact')->name('delete_contact');
 
-        Route::group(['prefix' => 'administrators'], function () {
-            Route::get('/', ['as' => 'administrators', 'uses' => 'UserController@administrators']);
-            Route::get('create', ['as' => 'add_administrator', 'uses' => 'UserController@addAdministrator']);
-            Route::post('create', ['uses' => 'UserController@storeAdministrator']);
+        Route::prefix('administrators')->group(function () {
+            Route::get('/', 'UserController@administrators')->name('administrators');
+            Route::get('create', 'UserController@addAdministrator')->name('add_administrator');
+            Route::post('create', 'UserController@storeAdministrator');
 
-            Route::post('block-unblock', ['as' => 'administratorBlockUnblock', 'uses' => 'UserController@administratorBlockUnblock']);
+            Route::post('block-unblock', 'UserController@administratorBlockUnblock')->name('administratorBlockUnblock');
 
         });
 
     });
 
-    Route::get('contact-messages', ['as' => 'contact_messages', 'uses' => 'HomeController@contactMessages']);
-    Route::get('contact-messages-data', ['as' => 'contact_messages_data', 'uses' => 'HomeController@contactMessagesData']);
+    Route::get('contact-messages', 'HomeController@contactMessages')->name('contact_messages');
+    Route::get('contact-messages-data', 'HomeController@contactMessagesData')->name('contact_messages_data');
 
     // All user can access this route
-    Route::get('payments', ['as' => 'payments', 'uses' => 'PaymentController@index']);
-    Route::get('payments-data', ['as' => 'get_payments_data', 'uses' => 'PaymentController@paymentsData']);
-    Route::get('payments-info/{trand_id}', ['as' => 'payment_info', 'uses' => 'PaymentController@paymentInfo']);
+    Route::get('payments', 'PaymentController@index')->name('payments');
+    Route::get('payments-data', 'PaymentController@paymentsData')->name('get_payments_data');
+    Route::get('payments-info/{trand_id}', 'PaymentController@paymentInfo')->name('payment_info');
     // End all users access
 
-    Route::group(['prefix' => 'u'], function () {
-        Route::group(['prefix' => 'posts'], function () {
+    Route::prefix('u')->group(function () {
+        Route::prefix('posts')->group(function () {
             // Route::get('/', ['as' => 'my_ads', 'uses' => 'AdsController@myAds']);
-            Route::get('create_pmc', ['as' => 'create_pmc_ad', 'uses' => 'AdsController@create_pmc']);
-            Route::post('create_pmc', ['uses' => 'AdsController@store_pmc']);
-            Route::get('create_res', ['as' => 'create_res_ad', 'uses' => 'AdsController@create_res']);
-            Route::post('create_res', ['uses' => 'AdsController@store_res']);
-            Route::get('create_comm', ['as' => 'create_comm_ad', 'uses' => 'AdsController@create_comm']);
-            Route::post('create_comm', ['uses' => 'AdsController@store_comm']);
-            Route::get('create_res_sale', ['as' => 'create_res_sale_ad', 'uses' => 'AdsController@create_res_sale']);
-            Route::post('create_res_sale', ['uses' => 'AdsController@store_res_sale']);
-            Route::get('create_multi_family_sale', ['as' => 'create_multi_family_sale_ad', 'uses' => 'AdsController@create_multi_family_sale']);
-            Route::post('create_multi_family_sale', ['uses' => 'AdsController@store_multi_family_sale']);
-            Route::get('create_condo_sale', ['as' => 'create_condo_sale_ad', 'uses' => 'AdsController@create_condo_sale']);
-            Route::post('create_condo_sale', ['uses' => 'AdsController@store_condo_sale']);
-            Route::get('create_land_sale', ['as' => 'create_land_sale_ad', 'uses' => 'AdsController@create_land_sale']);
-            Route::post('create_land_sale', ['uses' => 'AdsController@store_land_sale']);
-            Route::get('create_comm_sale', ['as' => 'create_comm_sale_ad', 'uses' => 'AdsController@create_comm_sale']);
-            Route::post('create_comm_sale', ['uses' => 'AdsController@store_comm_sale']);
-            Route::post('delete', ['as' => 'delete_ads', 'uses' => 'AdsController@destroy']);
-            Route::get('edit/{id}', ['as' => 'edit_ad', 'uses' => 'AdsController@edit']);
-            Route::post('edit/{id}', ['uses' => 'AdsController@update']);
-            Route::get('my-lists', ['as' => 'my_ads', 'uses' => 'AdsController@myAds']);
-            Route::get('favorite-lists', ['as' => 'favorite_ads', 'uses' => 'AdsController@favoriteAds']);
-            Route::post('reply-by-email-favorite', ['as' => 'reply_by_email_favorite_post', 'uses' => 'UserController@replyByEmailPost']);
-            Route::get('business-listings', ['as' => 'business_listings', 'uses' => 'UserController@businessListings']);
-            Route::get('business-info/edit', ['as' => 'business_info', 'uses' => 'UserController@businessInfo']);
-            Route::post('business-info/edit', ['uses' => 'UserController@businessEditPost']);
+            Route::get('create_pmc', 'AdsController@create_pmc')->name('create_pmc_ad');
+            Route::post('create_pmc', 'AdsController@store_pmc');
+            Route::get('create_res', 'AdsController@create_res')->name('create_res_ad');
+            Route::post('create_res', 'AdsController@store_res');
+            Route::get('create_comm', 'AdsController@create_comm')->name('create_comm_ad');
+            Route::post('create_comm', 'AdsController@store_comm');
+            Route::get('create_res_sale', 'AdsController@create_res_sale')->name('create_res_sale_ad');
+            Route::post('create_res_sale', 'AdsController@store_res_sale');
+            Route::get('create_multi_family_sale', 'AdsController@create_multi_family_sale')->name('create_multi_family_sale_ad');
+            Route::post('create_multi_family_sale', 'AdsController@store_multi_family_sale');
+            Route::get('create_condo_sale', 'AdsController@create_condo_sale')->name('create_condo_sale_ad');
+            Route::post('create_condo_sale', 'AdsController@store_condo_sale');
+            Route::get('create_land_sale', 'AdsController@create_land_sale')->name('create_land_sale_ad');
+            Route::post('create_land_sale', 'AdsController@store_land_sale');
+            Route::get('create_comm_sale', 'AdsController@create_comm_sale')->name('create_comm_sale_ad');
+            Route::post('create_comm_sale', 'AdsController@store_comm_sale');
+            Route::post('delete', 'AdsController@destroy')->name('delete_ads');
+            Route::get('edit/{id}', 'AdsController@edit')->name('edit_ad');
+            Route::post('edit/{id}', 'AdsController@update');
+            Route::get('my-lists', 'AdsController@myAds')->name('my_ads');
+            Route::get('favorite-lists', 'AdsController@favoriteAds')->name('favorite_ads');
+            Route::post('reply-by-email-favorite', 'UserController@replyByEmailPost')->name('reply_by_email_favorite_post');
+            Route::get('business-listings', 'UserController@businessListings')->name('business_listings');
+            Route::get('business-info/edit', 'UserController@businessInfo')->name('business_info');
+            Route::post('business-info/edit', 'UserController@businessEditPost');
             // Upload ads image
-            Route::post('upload-a-image', ['as' => 'upload_ads_image', 'uses' => 'AdsController@uploadAdsImage']);
-            Route::post('upload-post-image', ['as' => 'upload_post_image', 'uses' => 'PostController@uploadPostImage']);
+            Route::post('upload-a-image', 'AdsController@uploadAdsImage')->name('upload_ads_image');
+            Route::post('upload-post-image', 'PostController@uploadPostImage')->name('upload_post_image');
 
-            Route::post('upload-ajax-images', ['as' => 'upload_ajax_images', 'uses' => 'AdsController@ajaxImages']);
+            Route::post('upload-ajax-images', 'AdsController@ajaxImages')->name('upload_ajax_images');
 
             Route::get('images-upload', 'AdsController@dropzone');
             // Route::post('images-upload/store/{id}', ['as' => 'dropzone.store', 'uses' => 'AdsController@dropzoneStore']);
@@ -538,37 +538,37 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
             // Standalone image upload
             // Route::get('images', ['as' => 'images', 'uses' => 'AdsController@images']);
 
-            Route::get('images/{id}', ['as' => 'images', 'uses' => 'AdsController@images']);
+            Route::get('images/{id}', 'AdsController@images')->name('images');
 
             // Delete media
-            Route::post('delete-media', ['as' => 'delete_media', 'uses' => 'AdsController@deleteMedia']);
-            Route::post('delete-ajax-media', ['as' => 'delete_ajax_media', 'uses' => 'AdsController@ajaxDeleteMedia']);
-            Route::post('feature-media-creating', ['as' => 'feature_media_creating_ads', 'uses' => 'AdsController@featureMediaCreatingAds']);
-            Route::get('append-media-image', ['as' => 'append_media_image', 'uses' => 'AdsController@appendMediaImage']);
-            Route::get('append-post-media-image', ['as' => 'append_post_media_image', 'uses' => 'PostController@appendPostMediaImage']);
-            Route::get('pending-lists', ['as' => 'pending_ads', 'uses' => 'AdsController@pendingAds']);
-            Route::get('archive-lists', ['as' => 'favorite_ad', 'uses' => 'AdsController@create']);
+            Route::post('delete-media', 'AdsController@deleteMedia')->name('delete_media');
+            Route::post('delete-ajax-media', 'AdsController@ajaxDeleteMedia')->name('delete_ajax_media');
+            Route::post('feature-media-creating', 'AdsController@featureMediaCreatingAds')->name('feature_media_creating_ads');
+            Route::get('append-media-image', 'AdsController@appendMediaImage')->name('append_media_image');
+            Route::get('append-post-media-image', 'PostController@appendPostMediaImage')->name('append_post_media_image');
+            Route::get('pending-lists', 'AdsController@pendingAds')->name('pending_ads');
+            Route::get('archive-lists', 'AdsController@create')->name('favorite_ad');
             // Checkout payment
-            Route::get('checkout/{transaction_id}', ['as' => 'payment_checkout', 'uses' => 'PaymentController@checkout']);
-            Route::post('checkout/{transaction_id}', ['uses' => 'PaymentController@chargePayment']);
+            Route::get('checkout/{transaction_id}', 'PaymentController@checkout')->name('payment_checkout');
+            Route::post('checkout/{transaction_id}', 'PaymentController@chargePayment');
             // Payment success url
-            Route::post('checkout/{transaction_id}/payment-success', ['as' => 'payment_success_url', 'uses' => 'PaymentController@paymentSuccess']);
-            Route::post('checkout/{transaction_id}/paypal-notify', ['as' => 'paypal_notify_url', 'uses' => 'PaymentController@paypalNotify']);
-            Route::get('reports-by/{slug}', ['as' => 'reports_by_ads', 'uses' => 'AdsController@reportsByAds']);
-            Route::get('profile', ['as' => 'profile', 'uses' => 'UserController@showProfile']);
-            Route::get('profile/edit', ['as' => 'profile_edit', 'uses' => 'UserController@profileEdit']);
-            Route::post('profile/edit', ['uses' => 'UserController@profileEditPost']);
-            Route::get('profile/change-avatar', ['as' => 'change_avatar', 'uses' => 'UserController@changeAvatar']);
-            Route::post('upload-avatar', ['as' => 'upload_avatar',  'uses' => 'UserController@uploadAvatar']);
-            Route::get('profile/change-agent-logo', ['as' => 'change_agent_logo', 'uses' => 'UserController@changeAgentLogo']);
-            Route::post('upload-agent-logo', ['as' => 'upload_agent_logo',  'uses' => 'UserController@uploadAgentLogo']);
+            Route::post('checkout/{transaction_id}/payment-success', 'PaymentController@paymentSuccess')->name('payment_success_url');
+            Route::post('checkout/{transaction_id}/paypal-notify', 'PaymentController@paypalNotify')->name('paypal_notify_url');
+            Route::get('reports-by/{slug}', 'AdsController@reportsByAds')->name('reports_by_ads');
+            Route::get('profile', 'UserController@showProfile')->name('profile');
+            Route::get('profile/edit', 'UserController@profileEdit')->name('profile_edit');
+            Route::post('profile/edit', 'UserController@profileEditPost');
+            Route::get('profile/change-avatar', 'UserController@changeAvatar')->name('change_avatar');
+            Route::post('upload-avatar', 'UserController@uploadAvatar')->name('upload_avatar');
+            Route::get('profile/change-agent-logo', 'UserController@changeAgentLogo')->name('change_agent_logo');
+            Route::post('upload-agent-logo', 'UserController@uploadAgentLogo')->name('upload_agent_logo');
 
             Route::get('image-crop', 'UserController@imageCrop');
             Route::post('image-crop', 'UserController@imageCropPost');
 
-            Route::get('agent_profile', ['as' => 'agent_profile', 'uses' => 'UserController@agentProfile']);
+            Route::get('agent_profile', 'UserController@agentProfile')->name('agent_profile');
 
-            Route::post('images-store/{id}', ['as' => 'images_store', 'uses' => 'AdsController@imagesStore']);
+            Route::post('images-store/{id}', 'AdsController@imagesStore')->name('images_store');
 
             Route::get('/multi/intro-info', 'AdsController@introInfo')->name('property.add');
 
@@ -601,27 +601,27 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
             /**
              * Change Password route
              */
-            Route::group(['prefix' => 'account'], function () {
-                Route::get('change-password', ['as' => 'change_password', 'uses' => 'UserController@changePassword']);
+            Route::prefix('account')->group(function () {
+                Route::get('change-password', 'UserController@changePassword')->name('change_password');
                 Route::post('change-password', 'UserController@changePasswordPost');
             });
 
         });
     });
 
-    Route::get('logout', ['as' => 'dashboard.logout', 'uses' => 'DashboardController@logout']);
+    Route::get('logout', 'DashboardController@logout')->name('dashboard.logout');
 });
 
 // Route::get('/how-it-works', 'HomeController@howitworks');
 Route::get('/how-it-works', 'PagesController@howitworks');
-Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property', 'uses' => 'PagesController@needAgentToSellProperty']);
-Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', ['as' => 'so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property', 'uses' => 'PagesController@needAgentToBuyProperty']);
+Route::get('so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property', 'PagesController@needAgentToSellProperty')->name('so_do_i_need_a_real_estate_agent_in_order_to_sell_a_property');
+Route::get('so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property', 'PagesController@needAgentToBuyProperty')->name('so_do_i_need_a_real_estate_agent_in_order_to_buy_a_property');
 
 Route::get('/home-buyer-information', 'HomeController@homebuyerinformation');
 Route::get('/home-sale-information', 'HomeController@homesellerinformation');
 
 Route::get('/reorderimages', 'AdsController@reorderImages');
-Route::post('/uploadimages/{id}', ['as' => 'dropzone.store', 'uses' => 'AdsController@dropzoneStore']);
+Route::post('/uploadimages/{id}', 'AdsController@dropzoneStore')->name('dropzone.store');
 
 Route::get('/ajaximages', 'AdsController@ajaxImages');
 
@@ -636,33 +636,33 @@ Route::post('search/servicecity', 'AdsController@process')->name('processService
 
 Route::get('open-house/rhode-island/{city}', 'AdsController@anotherMethod');
 
-Route::get('newsearch/{search}', ['as' => 'search', 'uses' => 'AdsController@newsearch']);
+Route::get('newsearch/{search}', 'AdsController@newsearch')->name('search');
 
 Route::get('/home-inspection-companies', 'PagesController@inspectors');
 Route::get('/home-improvement', 'PagesController@homeimprovement');
-Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses' => 'PagesController@alarms']);
-Route::get('home-improvement/appliance-repair', ['as' => 'appliances', 'uses' => 'PagesController@appliances']);
-Route::get('home-improvement/carpet-install-cleaning', ['as' => 'carpets', 'uses' => 'PagesController@carpets']);
-Route::get('home-improvement/driveway-paving-sealing', ['as' => 'driveways', 'uses' => 'PagesController@driveways']);
-Route::get('home-improvement/electrical-contractors', ['as' => 'electricians', 'uses' => 'PagesController@electricians']);
-Route::get('home-improvement/fencing-companies', ['as' => 'fences', 'uses' => 'PagesController@fences']);
-Route::get('home-improvement/garage-door-companies', ['as' => 'garages', 'uses' => 'PagesController@garages']);
-Route::get('home-improvement/general-contractors', ['as' => 'contractors', 'uses' => 'PagesController@contractors']);
-Route::get('home-improvement/gutter-install-cleaning', ['as' => 'gutters', 'uses' => 'PagesController@gutters']);
-Route::get('home-improvement/handyman', ['as' => 'handymen', 'uses' => 'PagesController@handymen']);
-Route::get('home-improvement/home-theater', ['as' => 'theaters', 'uses' => 'PagesController@theaters']);
-Route::get('home-improvement/hvac-specialists', ['as' => 'hvac', 'uses' => 'PagesController@hvac']);
-Route::get('home-improvement/landscaping-tree-service', ['as' => 'landscaping', 'uses' => 'PagesController@landscaping']);
-Route::get('home-improvement/moving-companies', ['as' => 'moving', 'uses' => 'PagesController@moving']);
-Route::get('home-improvement/painting-companies', ['as' => 'painting', 'uses' => 'PagesController@painting']);
-Route::get('home-improvement/pest-control', ['as' => 'pest', 'uses' => 'PagesController@pest']);
-Route::get('home-improvement/plumbing-companies', ['as' => 'plumbing', 'uses' => 'PagesController@plumbing']);
-Route::get('home-improvement/pool-companies', ['as' => 'pool', 'uses' => 'PagesController@pool']);
-Route::get('home-improvement/roofing-companies', ['as' => 'roofing', 'uses' => 'PagesController@roofing']);
-Route::get('home-improvement/septic-services', ['as' => 'septic', 'uses' => 'PagesController@septic']);
-Route::get('home-improvement/siding-companies', ['as' => 'siding', 'uses' => 'PagesController@siding']);
-Route::get('home-improvement/tile-contractors', ['as' => 'tile', 'uses' => 'PagesController@tile']);
-Route::get('home-improvement/window-contractors', ['as' => 'window', 'uses' => 'PagesController@window']);
+Route::get('home-improvement/alarm-companies', 'PagesController@alarms')->name('alarms');
+Route::get('home-improvement/appliance-repair', 'PagesController@appliances')->name('appliances');
+Route::get('home-improvement/carpet-install-cleaning', 'PagesController@carpets')->name('carpets');
+Route::get('home-improvement/driveway-paving-sealing', 'PagesController@driveways')->name('driveways');
+Route::get('home-improvement/electrical-contractors', 'PagesController@electricians')->name('electricians');
+Route::get('home-improvement/fencing-companies', 'PagesController@fences')->name('fences');
+Route::get('home-improvement/garage-door-companies', 'PagesController@garages')->name('garages');
+Route::get('home-improvement/general-contractors', 'PagesController@contractors')->name('contractors');
+Route::get('home-improvement/gutter-install-cleaning', 'PagesController@gutters')->name('gutters');
+Route::get('home-improvement/handyman', 'PagesController@handymen')->name('handymen');
+Route::get('home-improvement/home-theater', 'PagesController@theaters')->name('theaters');
+Route::get('home-improvement/hvac-specialists', 'PagesController@hvac')->name('hvac');
+Route::get('home-improvement/landscaping-tree-service', 'PagesController@landscaping')->name('landscaping');
+Route::get('home-improvement/moving-companies', 'PagesController@moving')->name('moving');
+Route::get('home-improvement/painting-companies', 'PagesController@painting')->name('painting');
+Route::get('home-improvement/pest-control', 'PagesController@pest')->name('pest');
+Route::get('home-improvement/plumbing-companies', 'PagesController@plumbing')->name('plumbing');
+Route::get('home-improvement/pool-companies', 'PagesController@pool')->name('pool');
+Route::get('home-improvement/roofing-companies', 'PagesController@roofing')->name('roofing');
+Route::get('home-improvement/septic-services', 'PagesController@septic')->name('septic');
+Route::get('home-improvement/siding-companies', 'PagesController@siding')->name('siding');
+Route::get('home-improvement/tile-contractors', 'PagesController@tile')->name('tile');
+Route::get('home-improvement/window-contractors', 'PagesController@window')->name('window');
 // Route::get('prop-detail', ['as' => 'window', 'uses'=>'PagesController@propDetail']);
 Route::get('/agent-detail', 'PagesController@agentDetail');
 Route::get('/real-state-agent-listing', 'PagesController@realStateAgentListing');
