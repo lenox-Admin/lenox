@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
-use Illuminate\Support\Collection;
 use App\Exports\AdsExport;
 use App\Exports\UsersExport;
 use App\Imports\AdsImport;
 use App\Imports\UsersImport;
+use Illuminate\Support\Collection;
+use Illuminate\View\View;
 use Maatwebsite\Excel\Facades\Excel;
 
 class MaatwebsiteDemoController extends Controller

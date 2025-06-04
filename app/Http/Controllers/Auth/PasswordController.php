@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Closure;
 use App\Http\Controllers\Controller;
+use Closure;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Message;

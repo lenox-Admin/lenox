@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
-use App\Models\User; // If you're using Laravel 8 default namespace structure
+use App\Models\User;
+use Illuminate\Http\RedirectResponse; // If you're using Laravel 8 default namespace structure
 use Illuminate\Support\Facades\Auth;
 
 class VerificationController extends Controller
