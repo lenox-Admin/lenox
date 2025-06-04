@@ -609,7 +609,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => 'dashboard'], function ()
         });
     });
 
-    Route::get('logout', ['as'=>'dashboard.logout', 'uses' => 'DashboardController@logout']);
+    Route::get('logout', ['as' => 'dashboard.logout', 'uses' => 'DashboardController@logout']);
 });
 
 // Route::get('/how-it-works', 'HomeController@howitworks');

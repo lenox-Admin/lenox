@@ -5000,7 +5000,7 @@ class AdsController extends Controller
         session()->forget('ad');
 
         // return redirect('/dashboard/u/posts/edit/' . $temp_id );
-        return view('admin.multi.create-success',compact('ad',$ad,'temp_id', $temp_id));
+        return view('admin.multi.create-success', compact('ad', $ad, 'temp_id', $temp_id));
     }
 
     /**

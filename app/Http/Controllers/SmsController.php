@@ -30,8 +30,8 @@ class SmsController extends Controller
         $smsVerifcation =
 $this->smsVerifcation::where('contact_number', '=',
     $request->contact_number)
-           ->latest() // show the latest if there are multiple
-           ->first();
+    ->latest() // show the latest if there are multiple
+    ->first();
         if ($request->code == $smsVerifcation->code) {
             $request['status'] = 'verified';
             $smsVerifcation->updateModel($request);
