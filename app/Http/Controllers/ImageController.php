@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ImageController extends Controller
@@ -11,7 +13,7 @@ class ImageController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function imageCrop()
+    public function imageCrop(): View
     {
         return view('theme.modern.imageCrop');
     }
@@ -21,7 +23,7 @@ class ImageController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function imageCropPost(Request $request)
+    public function imageCropPost(Request $request): JsonResponse
     {
         $data = $request->image;
 

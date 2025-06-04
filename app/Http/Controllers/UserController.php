@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
 use App\Ad;
 use App\Contact_query;
 use App\Country;
@@ -31,7 +34,7 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(): View
     {
         $title = trans('app.users');
         $users = User::all()->where('user_type', '!=', 'admin');
@@ -44,7 +47,7 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function ratings()
+    public function ratings(): View
     {
         $title = 'Ratings';
         $users = User::all();
@@ -54,35 +57,35 @@ class UserController extends Controller
         return view('admin.ratings', compact('title', 'ratings', 'users'));
     }
 
-    public function current()
+    public function current(): View
     {
         $title = trans('app.users');
 
         return view('theme.modern.currentlisting', compact('title'));
     }
 
-    public function saveusers()
+    public function saveusers(): View
     {
         $title = trans('app.users');
 
         return view('theme.modern.saveuserlisting', compact('title'));
     }
 
-    public function reagents()
+    public function reagents(): View
     {
         $title = trans('app.users');
 
         return view('theme.modern.agentlisting', compact('title'));
     }
 
-    public function landlords()
+    public function landlords(): View
     {
         $title = trans('app.users');
 
         return view('theme.modern.landlordlisting', compact('title'));
     }
 
-    public function profs()
+    public function profs(): View
     {
         $title = trans('app.users');
 
@@ -255,7 +258,7 @@ class UserController extends Controller
             ->make();
     }
 
-    public function userInfo($id)
+    public function userInfo($id): View
     {
         $title = trans('app.user_info');
         $user = User::find($id);
@@ -429,7 +432,7 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(int $id)
     {
         //
     }
@@ -440,7 +443,7 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(int $id)
     {
         //
     }
@@ -451,7 +454,7 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         //
     }
@@ -462,7 +465,7 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(int $id)
     {
         //
     }
@@ -480,7 +483,7 @@ class UserController extends Controller
         return ['success' => 0, 'msg' => trans('app.error_msg')];
     }
 
-    public function profile()
+    public function profile(): View
     {
         $title = trans('app.profile');
         $user = Auth::user();
@@ -488,12 +491,12 @@ class UserController extends Controller
         return view('admin.profile', compact('title', 'user'));
     }
 
-    public function showSidebar()
+    public function showSidebar(): View
     {
         return view('theme.modern.sidebar');
     }
 
-    public function agentAd($slug)
+    public function agentAd($slug): View
     {
         $user = User::find($slug);
         $user_id = $user->id;
@@ -510,7 +513,7 @@ class UserController extends Controller
         return view('theme.modern.agent_ad', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
     }
 
-    public function profAd($slug)
+    public function profAd($slug): View
     {
         $user = User::find($slug);
         $user_id = $user->id;
@@ -531,7 +534,7 @@ class UserController extends Controller
         return view('theme.modern.prof_ad', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6', 'myWorkPhoto'));
     }
 
-    public function profAdBkp($slug)
+    public function profAdBkp($slug): View
     {
         $user = User::find($slug);
         $user_id = $user->id;
@@ -548,7 +551,7 @@ class UserController extends Controller
         return view('theme.modern.prof_ad_backup', compact('user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
     }
 
-    public function profileEdit()
+    public function profileEdit(): View
     {
         $title = trans('app.profile_edit');
         $user = Auth::user();
@@ -563,7 +566,7 @@ class UserController extends Controller
         return view('admin.profile_edit', compact('title', 'user', 'agent_images', 'agent_images1', 'agent_images2', 'agent_images3', 'agent_images4', 'agent_images5', 'agent_images6'));
     }
 
-    public function userEdit($id)
+    public function userEdit($id): View
     {
         $title = trans('app.profile_edit');
         $user = User::find($id);
@@ -572,7 +575,7 @@ class UserController extends Controller
         return view('admin.user_edit', compact('title', 'user', 'countries'));
     }
 
-    public function userEditPost(Request $request, $id)
+    public function userEditPost(Request $request, $id): View
     {
         $user = User::find($id);
 
@@ -687,7 +690,7 @@ class UserController extends Controller
         return view('admin.user_info', compact('title', 'user'));
     }
 
-    public function imageCrop()
+    public function imageCrop(): View
     {
         return view('admin.imageCrop');
     }
@@ -697,7 +700,7 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function imageCropPost(Request $request)
+    public function imageCropPost(Request $request): JsonResponse
     {
         $user = Auth::user();
         $data = $request->image;
@@ -718,7 +721,7 @@ class UserController extends Controller
         return response()->json(['success' => 'done']);
     }
 
-    public function profileEditPost(Request $request)
+    public function profileEditPost(Request $request): RedirectResponse
     {
         $user = Auth::user();
 
@@ -1048,7 +1051,7 @@ class UserController extends Controller
         return redirect(route('profile_edit'))->with('success', trans('app.profile_edit_success_msg'));
     }
 
-    public function businessEditPost(Request $request)
+    public function businessEditPost(Request $request): RedirectResponse
     {
         $user = Auth::user();
         $inputs = $request->input();
@@ -1057,7 +1060,7 @@ class UserController extends Controller
         return redirect(route('business_info'))->with('success', trans('Business listing has been updated'));
     }
 
-    public function administrators()
+    public function administrators(): View
     {
         $title = trans('app.administrators');
         $users = User::whereUserType('admin')->get();
@@ -1065,7 +1068,7 @@ class UserController extends Controller
         return view('admin.administrators', compact('title', 'users'));
     }
 
-    public function addAdministrator()
+    public function addAdministrator(): View
     {
         $title = trans('app.add_administrator');
         $countries = Country::all();
@@ -1073,7 +1076,7 @@ class UserController extends Controller
         return view('admin.add_administrator', compact('title'));
     }
 
-    public function storeAdministrator(Request $request)
+    public function storeAdministrator(Request $request): RedirectResponse
     {
 
         $rules = [
@@ -1133,7 +1136,7 @@ class UserController extends Controller
     }
 
     // Login action
-    public function loginPost(Request $request)
+    public function loginPost(Request $request): RedirectResponse
     {
         $rules = [
             'email' => 'required|email',
@@ -1179,7 +1182,7 @@ class UserController extends Controller
     }
 
     // Login review action
-    public function loginReviewPost(Request $request)
+    public function loginReviewPost(Request $request): RedirectResponse
     {
         $rules = [
             'email' => 'required|email',
@@ -1212,14 +1215,14 @@ class UserController extends Controller
 
     }
 
-    public function changePassword()
+    public function changePassword(): View
     {
         $title = trans('app.change_password');
 
         return view('admin.change_password', compact('title'));
     }
 
-    public function changePasswordPost(Request $request)
+    public function changePasswordPost(Request $request): RedirectResponse
     {
         $rules = [
             'old_password' => 'required',
@@ -1405,7 +1408,7 @@ class UserController extends Controller
     /**
      * Real Estate Agent Listing
      */
-    public function professionallisting(Request $request)
+    public function professionallisting(Request $request): View
     {
         $title = 'Professionals Listing';
         if ($request->q) {
@@ -1429,7 +1432,7 @@ class UserController extends Controller
     /**
      * Appraiser Listing
      */
-    public function appraiserlisting(Request $request)
+    public function appraiserlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('agent')->where('name', 'LIKE', "%{$request->q}%");
@@ -1452,7 +1455,7 @@ class UserController extends Controller
     /**
      * Real Estate Agent Listing
      */
-    public function realestateagentlisting(Request $request)
+    public function realestateagentlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('agent')->where('name', 'LIKE', "%{$request->q}%");
@@ -1475,7 +1478,7 @@ class UserController extends Controller
     /**
      * Contractor Listing
      */
-    public function contractorlisting(Request $request)
+    public function contractorlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('city', 'LIKE', "%{$request->city}%")->where('category', 'LIKE', 'contractors');
@@ -1493,7 +1496,7 @@ class UserController extends Controller
     /**
      * Inspector Listing
      */
-    public function inspectorlisting(Request $request)
+    public function inspectorlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'inspectors');
@@ -1513,7 +1516,7 @@ class UserController extends Controller
     /**
      * Agent Listing
      */
-    public function agentlisting(Request $request)
+    public function agentlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'agents');
@@ -1533,7 +1536,7 @@ class UserController extends Controller
     /**
      * Broker Listing
      */
-    public function brokerlisting(Request $request)
+    public function brokerlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'brokers');
@@ -1553,7 +1556,7 @@ class UserController extends Controller
     /**
      * Photographers Main
      */
-    public function photographers(Request $request)
+    public function photographers(Request $request): View
     {
         return view($this->theme.'photographers');
     }
@@ -1561,7 +1564,7 @@ class UserController extends Controller
     /**
      * Photographer Listing
      */
-    public function photographerlisting(Request $request)
+    public function photographerlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('photographers')->where('city', 'LIKE', "%{$request->city}%");
@@ -1580,7 +1583,7 @@ class UserController extends Controller
     /**
      * Home Improvement Main
      */
-    public function homeimprovement(Request $request)
+    public function homeimprovement(Request $request): View
     {
         return view($this->theme.'homeimprovement');
     }
@@ -1588,7 +1591,7 @@ class UserController extends Controller
     /**
      * Alarms Main
      */
-    public function alarms(Request $request)
+    public function alarms(Request $request): View
     {
         return view($this->theme.'alarms');
     }
@@ -1596,7 +1599,7 @@ class UserController extends Controller
     /**
      * Alarm Listing
      */
-    public function alarmlisting(Request $request)
+    public function alarmlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('alarms')->where('city', 'LIKE', "%{$request->city}%");
@@ -1614,7 +1617,7 @@ class UserController extends Controller
     /**
      * Appliances Main
      */
-    public function appliances(Request $request)
+    public function appliances(Request $request): View
     {
         return view($this->theme.'appliances');
     }
@@ -1622,7 +1625,7 @@ class UserController extends Controller
     /**
      * Appliance Listing
      */
-    public function appliancelisting(Request $request)
+    public function appliancelisting(Request $request): View
     {
         dd($request);
         if ($request->city) {
@@ -1641,7 +1644,7 @@ class UserController extends Controller
     /**
      * Carpets Main
      */
-    public function carpets(Request $request)
+    public function carpets(Request $request): View
     {
         return view($this->theme.'carpets');
     }
@@ -1649,7 +1652,7 @@ class UserController extends Controller
     /**
      * Carpet Listing
      */
-    public function carpetlisting(Request $request)
+    public function carpetlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('carpets')->where('city', 'LIKE', "%{$request->city}%");
@@ -1667,7 +1670,7 @@ class UserController extends Controller
     /**
      * Driveways Main
      */
-    public function driveways(Request $request)
+    public function driveways(Request $request): View
     {
         return view($this->theme.'driveways');
     }
@@ -1675,7 +1678,7 @@ class UserController extends Controller
     /**
      * Driveway Listing
      */
-    public function drivewaylisting(Request $request)
+    public function drivewaylisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('driveways')->where('city', 'LIKE', "%{$request->city}%");
@@ -1693,7 +1696,7 @@ class UserController extends Controller
     /**
      * Electricians Main
      */
-    public function electricians(Request $request)
+    public function electricians(Request $request): View
     {
         return view($this->theme.'electricians');
     }
@@ -1701,7 +1704,7 @@ class UserController extends Controller
     /**
      * Electrician Listing
      */
-    public function electricianlisting(Request $request)
+    public function electricianlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('electricians')->where('city', 'LIKE', "%{$request->city}%");
@@ -1719,7 +1722,7 @@ class UserController extends Controller
     /**
      * Fences Main
      */
-    public function fences(Request $request)
+    public function fences(Request $request): View
     {
         return view($this->theme.'fences');
     }
@@ -1727,7 +1730,7 @@ class UserController extends Controller
     /**
      * Fence Listing
      */
-    public function fencelisting(Request $request)
+    public function fencelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('fences')->where('city', 'LIKE', "%{$request->city}%");
@@ -1745,7 +1748,7 @@ class UserController extends Controller
     /**
      * Garages Main
      */
-    public function garages(Request $request)
+    public function garages(Request $request): View
     {
         return view($this->theme.'garages');
     }
@@ -1753,7 +1756,7 @@ class UserController extends Controller
     /**
      * Garage Listing
      */
-    public function garagelisting(Request $request)
+    public function garagelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('garages')->where('city', 'LIKE', "%{$request->city}%");
@@ -1771,7 +1774,7 @@ class UserController extends Controller
     /**
      * Gutters Main
      */
-    public function gutters(Request $request)
+    public function gutters(Request $request): View
     {
         return view($this->theme.'gutters');
     }
@@ -1779,7 +1782,7 @@ class UserController extends Controller
     /**
      * Gutter Listing
      */
-    public function gutterlisting(Request $request)
+    public function gutterlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('gutters')->where('city', 'LIKE', "%{$request->city}%");
@@ -1797,7 +1800,7 @@ class UserController extends Controller
     /**
      * Handymen Main
      */
-    public function handymen(Request $request)
+    public function handymen(Request $request): View
     {
         return view($this->theme.'handymen');
     }
@@ -1805,7 +1808,7 @@ class UserController extends Controller
     /**
      * Handymen Listing
      */
-    public function handymenlisting(Request $request)
+    public function handymenlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('handymen')->where('city', 'LIKE', "%{$request->city}%");
@@ -1823,7 +1826,7 @@ class UserController extends Controller
     /**
      * Theater Main
      */
-    public function theaters(Request $request)
+    public function theaters(Request $request): View
     {
         return view($this->theme.'theaters');
     }
@@ -1831,7 +1834,7 @@ class UserController extends Controller
     /**
      * Handymen Listing
      */
-    public function theaterlisting(Request $request)
+    public function theaterlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('theaters')->where('city', 'LIKE', "%{$request->city}%");
@@ -1849,7 +1852,7 @@ class UserController extends Controller
     /**
      * HVAC Main
      */
-    public function hvac(Request $request)
+    public function hvac(Request $request): View
     {
         return view($this->theme.'hvac');
     }
@@ -1857,7 +1860,7 @@ class UserController extends Controller
     /**
      * HVAC Listing
      */
-    public function hvaclisting(Request $request)
+    public function hvaclisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('hvac')->where('city', 'LIKE', "%{$request->city}%");
@@ -1875,7 +1878,7 @@ class UserController extends Controller
     /**
      * Landscaping Main
      */
-    public function landscaping(Request $request)
+    public function landscaping(Request $request): View
     {
         return view($this->theme.'landscaping');
     }
@@ -1883,7 +1886,7 @@ class UserController extends Controller
     /**
      * Landscaping Listing
      */
-    public function landscapinglisting(Request $request)
+    public function landscapinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('landscaping')->where('city', 'LIKE', "%{$request->city}%");
@@ -1901,7 +1904,7 @@ class UserController extends Controller
     /**
      * Moving Main
      */
-    public function moving(Request $request)
+    public function moving(Request $request): View
     {
         return view($this->theme.'moving');
     }
@@ -1909,7 +1912,7 @@ class UserController extends Controller
     /**
      * Moving Listing
      */
-    public function movinglisting(Request $request)
+    public function movinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('moving')->where('city', 'LIKE', "%{$request->city}%");
@@ -1927,7 +1930,7 @@ class UserController extends Controller
     /**
      * Paving Main
      */
-    public function paving(Request $request)
+    public function paving(Request $request): View
     {
         return view($this->theme.'paving');
     }
@@ -1935,7 +1938,7 @@ class UserController extends Controller
     /**
      * Paving Listing
      */
-    public function pavinglisting(Request $request)
+    public function pavinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('paving')->where('city', 'LIKE', "%{$request->city}%");
@@ -1953,7 +1956,7 @@ class UserController extends Controller
     /**
      * Painting Main
      */
-    public function painting(Request $request)
+    public function painting(Request $request): View
     {
         return view($this->theme.'painting');
     }
@@ -1961,7 +1964,7 @@ class UserController extends Controller
     /**
      * Painting Listing
      */
-    public function paintinglisting(Request $request)
+    public function paintinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('painting')->where('city', 'LIKE', "%{$request->city}%");
@@ -1979,7 +1982,7 @@ class UserController extends Controller
     /**
      * Pest Main
      */
-    public function pest(Request $request)
+    public function pest(Request $request): View
     {
         return view($this->theme.'pest');
     }
@@ -1987,7 +1990,7 @@ class UserController extends Controller
     /**
      * Pest Listing
      */
-    public function pestlisting(Request $request)
+    public function pestlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('pest')->where('city', 'LIKE', "%{$request->city}%");
@@ -2005,7 +2008,7 @@ class UserController extends Controller
     /**
      * Pool Main
      */
-    public function pool(Request $request)
+    public function pool(Request $request): View
     {
         return view($this->theme.'pool');
     }
@@ -2013,7 +2016,7 @@ class UserController extends Controller
     /**
      * Pool Listing
      */
-    public function poollisting(Request $request)
+    public function poollisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('pool')->where('city', 'LIKE', "%{$request->city}%");
@@ -2031,7 +2034,7 @@ class UserController extends Controller
     /**
      * Plumbing Main
      */
-    public function plumbing(Request $request)
+    public function plumbing(Request $request): View
     {
         return view($this->theme.'plumbing');
     }
@@ -2039,7 +2042,7 @@ class UserController extends Controller
     /**
      * Plumbing Listing
      */
-    public function plumbinglisting(Request $request)
+    public function plumbinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('plumbing')->where('city', 'LIKE', "%{$request->city}%");
@@ -2057,7 +2060,7 @@ class UserController extends Controller
     /**
      * Roofing Main
      */
-    public function roofing(Request $request)
+    public function roofing(Request $request): View
     {
         return view($this->theme.'roofing');
     }
@@ -2065,7 +2068,7 @@ class UserController extends Controller
     /**
      * Roofing Listing
      */
-    public function roofinglisting(Request $request)
+    public function roofinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('roofing')->where('city', 'LIKE', "%{$request->city}%");
@@ -2083,7 +2086,7 @@ class UserController extends Controller
     /**
      * Septic Main
      */
-    public function septic(Request $request)
+    public function septic(Request $request): View
     {
         return view($this->theme.'septic');
     }
@@ -2091,7 +2094,7 @@ class UserController extends Controller
     /**
      * Septic Listing
      */
-    public function septiclisting(Request $request)
+    public function septiclisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('septic')->where('city', 'LIKE', "%{$request->city}%");
@@ -2109,7 +2112,7 @@ class UserController extends Controller
     /**
      * Siding Main
      */
-    public function siding(Request $request)
+    public function siding(Request $request): View
     {
         return view($this->theme.'siding');
     }
@@ -2117,7 +2120,7 @@ class UserController extends Controller
     /**
      * Siding Listing
      */
-    public function sidinglisting(Request $request)
+    public function sidinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('siding')->where('city', 'LIKE', "%{$request->city}%");
@@ -2135,7 +2138,7 @@ class UserController extends Controller
     /**
      * Tile Main
      */
-    public function tile(Request $request)
+    public function tile(Request $request): View
     {
         return view($this->theme.'tile');
     }
@@ -2143,7 +2146,7 @@ class UserController extends Controller
     /**
      * Tile Listing
      */
-    public function tilelisting(Request $request)
+    public function tilelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('tile')->where('city', 'LIKE', "%{$request->city}%");
@@ -2161,7 +2164,7 @@ class UserController extends Controller
     /**
      * Window Main
      */
-    public function window(Request $request)
+    public function window(Request $request): View
     {
         return view($this->theme.'window');
     }
@@ -2169,7 +2172,7 @@ class UserController extends Controller
     /**
      * Window Listing
      */
-    public function windowlisting(Request $request)
+    public function windowlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('window')->where('city', 'LIKE', "%{$request->city}%");
@@ -2187,7 +2190,7 @@ class UserController extends Controller
     /**
      * Attorney Listing
      */
-    public function attorneylisting(Request $request)
+    public function attorneylisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'attorneys');
@@ -2207,7 +2210,7 @@ class UserController extends Controller
     /**
      * Videographer Listing
      */
-    public function videographerlisting(Request $request)
+    public function videographerlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('videographers')->where('name', 'LIKE', "%{$request->q}%");
@@ -2230,7 +2233,7 @@ class UserController extends Controller
     /**
      * Professionals
      */
-    public function professionals(Request $request)
+    public function professionals(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('prof');
         $users = $users->get();
@@ -2241,7 +2244,7 @@ class UserController extends Controller
     /**
      * Appraisers
      */
-    public function appraisers(Request $request)
+    public function appraisers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser');
         $users = $users->get();
@@ -2252,7 +2255,7 @@ class UserController extends Controller
     /**
      * Real Estate Agents
      */
-    public function realestateagents(Request $request)
+    public function realestateagents(Request $request): View
     {
         return view($this->theme.'realestateagents', compact('top_categories', 'ads', 'title', 'countries', 'selected_categories', 'selected_sub_categories', 'selected_countries', 'selected_states', 'premium_ads', 'agents'));
     }
@@ -2260,7 +2263,7 @@ class UserController extends Controller
     /**
      * Contractors
      */
-    public function contractors(Request $request)
+    public function contractors(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('contractors');
         $users = $users->get();
@@ -2271,7 +2274,7 @@ class UserController extends Controller
     /**
      * Inspectors
      */
-    public function inspectors(Request $request)
+    public function inspectors(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('inspectors');
         $users = $users->get();
@@ -2282,7 +2285,7 @@ class UserController extends Controller
     /**
      * Agents
      */
-    public function agents(Request $request)
+    public function agents(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('agents');
         $users = $users->get();
@@ -2293,7 +2296,7 @@ class UserController extends Controller
     /**
      * Brokers
      */
-    public function brokers(Request $request)
+    public function brokers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('brokers');
         $users = $users->get();
@@ -2304,7 +2307,7 @@ class UserController extends Controller
     /**
      * Attorneys
      */
-    public function attorneys(Request $request)
+    public function attorneys(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('attorneys');
         $users = $users->get();
@@ -2315,7 +2318,7 @@ class UserController extends Controller
     /**
      * Videographers
      */
-    public function videographers(Request $request)
+    public function videographers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('videographers');
         $users = $users->get();
@@ -2323,7 +2326,7 @@ class UserController extends Controller
         return view($this->theme.'videographers', compact('users'));
     }
 
-    public function verify($token)
+    public function verify($token): RedirectResponse
     {
 
         // The verified method has been added to the user model and chained here
@@ -2333,7 +2336,7 @@ class UserController extends Controller
         return redirect('login');
     }
 
-    public function businessListings()
+    public function businessListings(): View
     {
         $title = 'All Business Listings';
         $user = Auth::user();
@@ -2342,7 +2345,7 @@ class UserController extends Controller
         return view('admin.business_listings', compact('title', 'users'));
     }
 
-    public function businessInfo()
+    public function businessInfo(): View
     {
         $title = 'Business Info';
         $user = Auth::user();
@@ -2352,7 +2355,7 @@ class UserController extends Controller
         return view('admin.business_info', compact('title', 'user'));
     }
 
-    public function registerUser(Request $request)
+    public function registerUser(Request $request): View
     {
         $user = Auth::user();
         $user_temp = $request->user_type;
@@ -2457,7 +2460,7 @@ class UserController extends Controller
         ]);
     }
 
-    public function loadMoreRatings(Request $request)
+    public function loadMoreRatings(Request $request): JsonResponse
     {
         $offset = $request->get('offset');
         $userId = $request->get('user_id');

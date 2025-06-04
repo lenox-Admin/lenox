@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 use App\Ad;
 use App\Contact_query;
 use App\Media;
@@ -15,14 +18,14 @@ use Yajra\Datatables\Datatables;
 
 class NewDashboardController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $user = Auth::user();
 
         return view('dashboard.index', compact('user'));
     }
 
-    public function favoriteProperties()
+    public function favoriteProperties(): View
     {
         $title = trans('app.favorite_ads');
         $user = Auth::user();
@@ -34,7 +37,7 @@ class NewDashboardController extends Controller
         return view('dashboard.favorite.properties', ['ads' => $ads]);
     }
 
-    public function sharedProperties()
+    public function sharedProperties(): View
     {
         $title = trans('app.favorite_ads');
         $user = Auth::user();
@@ -118,7 +121,7 @@ class NewDashboardController extends Controller
      * @param  mixed  $ad
      * @return void
      */
-    public function changePropertyStatus(Request $request, Ad $ad)
+    public function changePropertyStatus(Request $request, Ad $ad): JsonResponse
     {
         $ad->status = $request->status ?? 0;
         $ad->save();
@@ -133,7 +136,7 @@ class NewDashboardController extends Controller
      * @param  mixed  $ad
      * @return void
      */
-    public function extendMarketingDays(Request $request, Ad $ad)
+    public function extendMarketingDays(Request $request, Ad $ad): JsonResponse
     {
         if (! $request->filled('marketing_date')) {
             return response()->json([
@@ -154,7 +157,7 @@ class NewDashboardController extends Controller
      * @param  mixed  $ad
      * @return void
      */
-    public function storeOpenHouseDetails(Request $request, Ad $ad)
+    public function storeOpenHouseDetails(Request $request, Ad $ad): JsonResponse
     {
         $today = now()->format('Y-m-d'); // Get today's date
 
@@ -187,7 +190,7 @@ class NewDashboardController extends Controller
         return response()->json(['success' => true, 'message' => 'Open house details updated successfully!']);
     }
 
-    public function favoriteAgents()
+    public function favoriteAgents(): View
     {
         $user = Auth::user();
         $favUsers = $user->favoriteAgents()
@@ -197,7 +200,7 @@ class NewDashboardController extends Controller
         return view('dashboard.favorite.agents', ['favUsers' => $favUsers]);
     }
 
-    public function favoriteProfessionals()
+    public function favoriteProfessionals(): View
     {
         $user = Auth::user();
         $favUsers = $user->favoriteProfessionals()
@@ -207,7 +210,7 @@ class NewDashboardController extends Controller
         return view('dashboard.favorite.professionals', ['favUsers' => $favUsers]);
     }
 
-    public function removeFavoriteProperties(Ad $ad)
+    public function removeFavoriteProperties(Ad $ad): RedirectResponse
     {
         $user = Auth::user();
         $user->favourite_ads()->detach($ad);
@@ -216,7 +219,7 @@ class NewDashboardController extends Controller
             ->with('success', 'Your favorite property has been removed!');
     }
 
-    public function leadsList()
+    public function leadsList(): View
     {
         $user = Auth::user();
         $user_id = $user->id;
@@ -229,7 +232,7 @@ class NewDashboardController extends Controller
         return view('dashboard.leads', ['leads' => $leads]);
     }
 
-    public function removeLead(Contact_query $lead)
+    public function removeLead(Contact_query $lead): RedirectResponse
     {
         $lead->delete();
 
@@ -237,7 +240,7 @@ class NewDashboardController extends Controller
             ->with('success', 'Your lead has been removed!');
     }
 
-    public function removeFavoriteUser(User $favUser)
+    public function removeFavoriteUser(User $favUser): RedirectResponse
     {
         $user = Auth::user();
         $userType = ($favUser->user_type == 'agent') ? 'Agent' : 'Professional';
@@ -255,7 +258,7 @@ class NewDashboardController extends Controller
      * @param  Request  $request  The HTTP request containing ad ID, recipient email(s), description, and optional copy request.
      * @return \Illuminate\Http\JsonResponse JSON response indicating success or failure.
      */
-    public function shareProperty(Request $request)
+    public function shareProperty(Request $request): JsonResponse
     {
         $validatedData = $request->validate([
             'adId' => 'required|exists:ads,id',
@@ -305,7 +308,7 @@ class NewDashboardController extends Controller
         return response()->json(['success' => false]);
     }
 
-    public function shareAgent(Request $request)
+    public function shareAgent(Request $request): JsonResponse
     {
         $validatedData = $request->validate([
             'agent_id' => 'required',
@@ -359,7 +362,7 @@ class NewDashboardController extends Controller
      * @param  mixed  $request
      * @return void
      */
-    public function savedSearches(Request $request)
+    public function savedSearches(Request $request): View
     {
         $user = Auth::user();
         $saveSearch = SaveSearch::where('user_id', $user->id)
@@ -369,7 +372,7 @@ class NewDashboardController extends Controller
         return view('dashboard.saved-searches', ['saveSearch' => $saveSearch]);
     }
 
-    public function removeSaveSearch($id)
+    public function removeSaveSearch($id): RedirectResponse
     {
         $user = Auth::user();
         SaveSearch::where('id', $id)->delete();

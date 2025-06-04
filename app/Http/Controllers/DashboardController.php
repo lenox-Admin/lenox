@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 use App\Ad;
 use App\Contact_query;
 use App\Payment;
@@ -12,7 +14,7 @@ use Session;
 
 class DashboardController extends Controller
 {
-    public function dashboard()
+    public function dashboard(): View
     {
         $user = Auth::user();
         $user_id = $user->id;
@@ -59,7 +61,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact('ads', 'user'));
     }
 
-    public function logout()
+    public function logout(): RedirectResponse
     {
         if (Auth::check()) {
             Session::flush();
@@ -69,37 +71,37 @@ class DashboardController extends Controller
         return redirect(route('login'));
     }
 
-    public function leasorDashboard()
+    public function leasorDashboard(): View
     {
         return view('admin.leasor_dashboard');
     }
 
-    public function sellerDashboard()
+    public function sellerDashboard(): View
     {
         return view('admin.seller_dashboard');
     }
 
-    public function pmcDashboard()
+    public function pmcDashboard(): View
     {
         return view('admin.pmc_dashboard');
     }
 
-    public function profDashboard()
+    public function profDashboard(): View
     {
         return view('admin.prof_dashboard');
     }
 
-    public function agentDashboard()
+    public function agentDashboard(): View
     {
         return view('admin.agent_dashboard');
     }
 
-    public function landlordDashboard()
+    public function landlordDashboard(): View
     {
         return view('admin.landlord_dashboard');
     }
 
-    public function storyboard()
+    public function storyboard(): View
     {
         return view('admin.storyboard');
     }

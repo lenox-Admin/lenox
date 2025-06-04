@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 use App\Media;
 use App\Post;
 use App\User;
@@ -17,7 +19,7 @@ class PostController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(): View
     {
         $title = trans('app.pages');
         $pages = Post::select('id', 'title', 'slug', 'created_at', 'user_id')->whereType('page')->orderBy('created_at', 'desc')->paginate(50);
@@ -47,7 +49,7 @@ class PostController extends Controller
             ->make();
     }
 
-    public function posts()
+    public function posts(): View
     {
         $title = trans('app.posts');
         $posts = Post::select('id', 'title', 'slug', 'created_at')->whereType('post')->orderBy('id', 'desc')->paginate(20);
@@ -55,7 +57,7 @@ class PostController extends Controller
         return view('admin.posts', compact('title', 'posts'));
     }
 
-    public function createPost()
+    public function createPost(): View
     {
         $user_id = Auth::user()->id;
         $title = trans('app.create_new_post');
@@ -69,7 +71,7 @@ class PostController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function storePost(Request $request)
+    public function storePost(Request $request): RedirectResponse
     {
         $user_id = Auth::user()->id;
         $user = Auth::user();
@@ -100,7 +102,7 @@ class PostController extends Controller
         return redirect()->back()->with('error', trans('app.error_msg'));
     }
 
-    public function editPost($slug)
+    public function editPost($slug): View
     {
         $user_id = Auth::user()->id;
         $title = trans('app.edit_post');
@@ -109,7 +111,7 @@ class PostController extends Controller
         return view('admin.edit_post', compact('title', 'post'));
     }
 
-    public function updatePost(Request $request, $slug)
+    public function updatePost(Request $request, $slug): RedirectResponse
     {
         $user_id = Auth::user()->id;
         $rules = [
@@ -190,7 +192,7 @@ class PostController extends Controller
         }
     }
 
-    public function appendPostMediaImage()
+    public function appendPostMediaImage(): View
     {
         $user_id = Auth::user()->id;
         $ads_images = Media::whereUserId($user_id)->wherePostId('0')->whereRef('blog')->get();
@@ -203,7 +205,7 @@ class PostController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(): View
     {
         $title = trans('app.pages');
 
@@ -215,7 +217,7 @@ class PostController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $user = Auth::user();
         $rules = [
@@ -254,7 +256,7 @@ class PostController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(int $id)
     {
         //
     }
@@ -265,7 +267,7 @@ class PostController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($slug)
+    public function edit($slug): View
     {
         $title = trans('app.edit_page');
         $page = Post::whereSlug($slug)->first();
@@ -273,7 +275,7 @@ class PostController extends Controller
         return view('admin.edit_page', compact('title', 'page'));
     }
 
-    public function updatePage(Request $request, $slug)
+    public function updatePage(Request $request, $slug): RedirectResponse
     {
         $rules = [
             'title' => 'required',
@@ -301,7 +303,7 @@ class PostController extends Controller
         return redirect()->back()->with('error', trans('app.error_msg'));
     }
 
-    public function showPage($slug)
+    public function showPage($slug): View
     {
         $page = Post::whereSlug($slug)->first();
 
@@ -313,7 +315,7 @@ class PostController extends Controller
         return view('theme.single_page', compact('title', 'page'));
     }
 
-    public function blogIndex()
+    public function blogIndex(): View
     {
         $posts = Post::whereType('post')->whereStatus('1')->with('author', 'feature_img')->paginate(20);
         $title = trans('app.blog');
@@ -321,7 +323,7 @@ class PostController extends Controller
         return view('theme.blog', compact('title', 'posts'));
     }
 
-    public function blogSingle($slug)
+    public function blogSingle($slug): View
     {
         $post = Post::whereSlug($slug)->first();
         $title = $post->title;
@@ -331,7 +333,7 @@ class PostController extends Controller
         return view('theme.blog_single', compact('title', 'post', 'enable_discuss'));
     }
 
-    public function authorPosts($id)
+    public function authorPosts($id): View
     {
         $posts = Post::whereType('post')->whereUserId($id)->whereStatus('1')->paginate(20);
         $user = User::find($id);
@@ -346,7 +348,7 @@ class PostController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         //
     }

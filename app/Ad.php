@@ -105,7 +105,7 @@ class Ad extends Model
     /**
      * @return bool
      */
-    public function is_published()
+    public function is_published(): bool
     {
         if ($this->status == 1) {
             return true;
@@ -286,7 +286,7 @@ class Ad extends Model
      *
      * @return string $status
      */
-    public function getAdStatusBadgeAttribute()
+    public function getAdStatusBadgeAttribute(): string
     {
         $status = \App\Constants::AD_STATUS[$this->status] ?? 'Pending';
 

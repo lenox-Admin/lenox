@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
 use App\City;
 use App\Country;
 use App\State;
@@ -9,7 +10,7 @@ use Illuminate\Http\Request;
 
 class LocationController extends Controller
 {
-    public function countries()
+    public function countries(): View
     {
         $title = trans('app.countries');
         $countries = Country::select('id', 'country_name', 'country_code')->get();
@@ -17,7 +18,7 @@ class LocationController extends Controller
         return view('admin.countries', compact('title', 'countries'));
     }
 
-    public function stateList()
+    public function stateList(): View
     {
         $title = trans('app.states');
         $countries = Country::all();
@@ -55,7 +56,7 @@ class LocationController extends Controller
         return back()->with('success', trans('app.state_created'));
     }
 
-    public function stateEdit($id)
+    public function stateEdit($id): View
     {
         $state = State::find($id);
         $title = trans('app.edit_state');
@@ -99,7 +100,7 @@ class LocationController extends Controller
         return ['success' => 1, 'msg' => trans('app.state_deleted')];
     }
 
-    public function cityList()
+    public function cityList(): View
     {
         $title = trans('app.cities');
         $countries = Country::all();
@@ -138,7 +139,7 @@ class LocationController extends Controller
         return back()->with('success', trans('app.city_created'));
     }
 
-    public function cityEdit($id)
+    public function cityEdit($id): View
     {
         $city = City::find($id);
 

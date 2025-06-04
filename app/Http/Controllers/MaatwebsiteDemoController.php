@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
+use Illuminate\Support\Collection;
 use App\Exports\AdsExport;
 use App\Exports\UsersExport;
 use App\Imports\AdsImport;
@@ -15,7 +17,7 @@ class MaatwebsiteDemoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function importExport()
+    public function importExport(): View
     {
         return view('admin.importExport');
     }
@@ -23,7 +25,7 @@ class MaatwebsiteDemoController extends Controller
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function exportAds()
+    public function exportAds(): Collection
     {
         return Excel::download(new AdsExport, 'properties.csv');
     }
@@ -31,7 +33,7 @@ class MaatwebsiteDemoController extends Controller
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function exportUsers()
+    public function exportUsers(): Collection
     {
         return Excel::download(new UsersExport, 'users.csv');
     }
@@ -39,7 +41,7 @@ class MaatwebsiteDemoController extends Controller
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function importAds()
+    public function importAds(): Collection
     {
         Excel::import(new AdsImport, request()->file('file'));
 

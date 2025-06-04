@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 use App\Media;
 use App\User;
 use Auth;
@@ -517,7 +520,7 @@ class ProfileController extends Controller
         return $user;
     }
 
-    public function uploadProfileImage(Request $request)
+    public function uploadProfileImage(Request $request): JsonResponse
     {
         $request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -546,7 +549,7 @@ class ProfileController extends Controller
         return response()->json(['success' => false], 400);
     }
 
-    public function deleteMedia($id)
+    public function deleteMedia($id): JsonResponse
     {
         try {
             // Find the media record
@@ -584,12 +587,12 @@ class ProfileController extends Controller
         }
     }
 
-    public function changePassword(Request $request)
+    public function changePassword(Request $request): View
     {
         return view('dashboard.change-password');
     }
 
-    public function changePasswordPost(Request $request)
+    public function changePasswordPost(Request $request): RedirectResponse
     {
         $validator = Validator::make($request->all(), [
             'old_password' => 'required',

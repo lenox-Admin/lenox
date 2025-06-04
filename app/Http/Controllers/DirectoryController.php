@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
 use Illuminate\Http\Request;
 
 class DirectoryController extends Controller
@@ -9,7 +10,7 @@ class DirectoryController extends Controller
     /**
      * Directory
      */
-    public function directory(Request $request)
+    public function directory(Request $request): View
     {
         return view($this->theme.'directory');
     }
@@ -17,7 +18,7 @@ class DirectoryController extends Controller
     /**
      * Directory Category
      */
-    public function category(Request $request)
+    public function category(Request $request): View
     {
         return view($this->theme.'directory_cat');
     }
@@ -25,7 +26,7 @@ class DirectoryController extends Controller
     /**
      * Directory Ad
      */
-    public function ad(Request $request)
+    public function ad(Request $request): View
     {
         return view($this->theme.'directory_ad');
     }

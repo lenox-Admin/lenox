@@ -85,7 +85,7 @@ class SearchService
      * @param  Request  $request  The request object containing filter parameters.
      * @return Ad The filtered Ad query builder instance.
      */
-    public static function applyFilters($ads, Request $request)
+    public static function applyFilters(Ad $ads, Request $request): Ad
     {
         if ($request->street_number) {
             $ads = $ads->where(function ($ads) use ($request) {
@@ -394,7 +394,7 @@ class SearchService
      * @param  int  $propertyId  Property ID
      * @return array|null Property details or null if not found
      */
-    public static function getPropertyDetails($propertyId)
+    public static function getPropertyDetails(int $propertyId): ?array
     {
         return Ad::find($propertyId);
     }
@@ -404,7 +404,7 @@ class SearchService
      *
      * @return array List of saved searches
      */
-    public static function getAllSavedSearches($excludeUser = null)
+    public static function getAllSavedSearches($excludeUser = null): array
     {
         return SaveSearch::with('user')
             ->where('alert', 'rightAway')
@@ -419,7 +419,7 @@ class SearchService
      * @param  int  $userId  User ID
      * @return array|null User details or null if not found
      */
-    public static function getUserDetails($userId)
+    public static function getUserDetails(int $userId): ?array
     {
         $user = User::find($userId);
 

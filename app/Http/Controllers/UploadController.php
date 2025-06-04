@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Storage;
 
 class UploadController extends Controller
 {
-    public function uploadForm()
+    public function uploadForm(): View
     {
         return view('theme.modern.upload_form');
     }

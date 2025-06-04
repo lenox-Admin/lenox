@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use App\SocialAccountService;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -13,7 +14,7 @@ class SocialLogin extends Controller
         return Socialite::driver('facebook')->redirect();
     }
 
-    public function callbackFacebook(SocialAccountService $service)
+    public function callbackFacebook(SocialAccountService $service): RedirectResponse
     {
         try {
             $fb_user = Socialite::driver('facebook')->user();
@@ -34,7 +35,7 @@ class SocialLogin extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function callbackGoogle(SocialAccountService $service)
+    public function callbackGoogle(SocialAccountService $service): RedirectResponse
     {
         try {
             $fb_user = Socialite::driver('google')->user();

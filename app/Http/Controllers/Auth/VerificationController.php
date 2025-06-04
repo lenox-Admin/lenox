@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User; // If you're using Laravel 8 default namespace structure
 use Illuminate\Support\Facades\Auth;
@@ -26,7 +27,7 @@ class VerificationController extends Controller
         // $this->middleware('throttle:6,1')->only('verify', 'resend');
     }
 
-    public function verifyEmail($email_token)
+    public function verifyEmail($email_token): RedirectResponse
     {
         $user = User::where('email_token', $email_token)->first();
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
 use App\Category;
 use Illuminate\Http\Request;
 
@@ -14,7 +15,7 @@ class CategoriesController extends Controller
      *
      * parent categories
      */
-    public function index()
+    public function index(): View
     {
         $title = trans('app.categories');
         $categories = Category::all();
@@ -62,7 +63,7 @@ class CategoriesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(int $id)
     {
         //
     }
@@ -73,7 +74,7 @@ class CategoriesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(int $id)
     {
         $title = trans('app.edit_category');
         $edit_category = Category::find($id);
@@ -92,7 +93,7 @@ class CategoriesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $rules = [
             'category_name' => 'required',

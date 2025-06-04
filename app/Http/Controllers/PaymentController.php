@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 use App\Ad;
 use App\Payment;
 use Illuminate\Http\Request;
@@ -9,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PaymentController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $title = trans('app.payments');
 
@@ -23,7 +25,7 @@ class PaymentController extends Controller
         return view('admin.payments', compact('title', 'payments'));
     }
 
-    public function paymentInfo($tran_id)
+    public function paymentInfo($tran_id): View
     {
         $payment = Payment::where('local_transaction_id', $tran_id)->first();
 
@@ -37,7 +39,7 @@ class PaymentController extends Controller
 
     }
 
-    public function checkout($transaction_id)
+    public function checkout($transaction_id): View
     {
         $payment = Payment::whereLocalTransactionId($transaction_id)->whereStatus('initial')->first();
         $title = trans('app.checkout');
@@ -152,7 +154,7 @@ class PaymentController extends Controller
      *
      * Payment success url receive from paypal
      */
-    public function paymentSuccess(Request $request, $transaction_id)
+    public function paymentSuccess(Request $request, $transaction_id): RedirectResponse
     {
 
         /**
@@ -256,7 +258,7 @@ class PaymentController extends Controller
      *
      * Ipn notify, receive from paypal
      */
-    public function paypalNotify(Request $request, $transaction_id)
+    public function paypalNotify(Request $request, $transaction_id): RedirectResponse
     {
         $payment = Payment::whereLocalTransactionId($transaction_id)->whereStatus('initial')->first();
         $ad = $payment->ad;

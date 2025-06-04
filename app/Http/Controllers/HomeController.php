@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 use App\Ad;
 use App\Contact_query;
 use App\Country;
@@ -14,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         // $limit_premium_ads = get_option('number_of_premium_ads_in_home');
         // $limit_regular_ads = get_option('number_of_free_ads_in_home');
@@ -31,19 +33,19 @@ class HomeController extends Controller
         return view($this->theme.'index');
     }
 
-    public function indexNew()
+    public function indexNew(): View
     {
         return view('landing.index');
     }
 
-    public function contactUs()
+    public function contactUs(): View
     {
         $title = trans('app.contact_us');
 
         return view('theme.contact_us', compact('title'));
     }
 
-    public function contactUsPost(Request $request)
+    public function contactUsPost(Request $request): RedirectResponse
     {
         $rules = [
             'name' => 'required',
@@ -59,7 +61,7 @@ class HomeController extends Controller
         return redirect()->back()->with('success', trans('app.your_message_has_been_sent'));
     }
 
-    public function contactMessages()
+    public function contactMessages(): View
     {
         $title = trans('app.contact_messages');
         $user = Auth::user();
@@ -130,7 +132,7 @@ class HomeController extends Controller
      *
      * Clear all cache
      */
-    public function clearCache()
+    public function clearCache(): RedirectResponse
     {
         Artisan::call('debugbar:clear');
         Artisan::call('view:clear');
@@ -181,143 +183,143 @@ class HomeController extends Controller
         return ['success' => 0, 'msg' => trans('app.error_msg')];
     }
 
-    public function howitworks()
+    public function howitworks(): View
     {
         return view('theme.modern.how-it-works');
     }
 
-    public function homebuyerinformation()
+    public function homebuyerinformation(): View
     {
         // return view('theme.modern.home-buyer-information');
         return view('inner-pages.home-buyer-information');
     }
 
-    public function homesellerinformation()
+    public function homesellerinformation(): View
     {
         return view('inner-pages.home-sale-information');
     }
 
-    public function buyerInformation()
+    public function buyerInformation(): View
     {
         return view('inner-pages.buyer-information');
     }
 
-    public function sellerInformation()
+    public function sellerInformation(): View
     {
         return view('inner-pages.home-selling-tips');
     }
 
-    public function homeWorth()
+    public function homeWorth(): View
     {
         return view('inner-pages.what-is-my-home-worth');
     }
 
-    public function realEstateProfessionals()
+    public function realEstateProfessionals(): View
     {
         return view('inner-pages.real-estate-professionals');
     }
 
-    public function realEstateAgent()
+    public function realEstateAgent(): View
     {
         return view('theme.modern.so-do-i-need-a-real-estate-agent-in-order-to-buy-a-property');
     }
 
-    public function landlordTenantInformation()
+    public function landlordTenantInformation(): View
     {
         return view('theme.modern.landlord-tenant-information');
     }
 
-    public function realEstateAgentSell()
+    public function realEstateAgentSell(): View
     {
         return view('theme.modern.so-do-i-need-a-real-estate-agent-in-order-to-sell-a-property');
     }
 
-    public function landlordInformation()
+    public function landlordInformation(): View
     {
         return view('theme.modern.landlord-information');
     }
 
-    public function tenantInformation()
+    public function tenantInformation(): View
     {
         return view('theme.modern.tenant-information');
     }
 
-    public function landlordAll()
+    public function landlordAll(): View
     {
         return view('theme.modern.landlord-all-you-need-to-know');
     }
 
-    public function tenantAll()
+    public function tenantAll(): View
     {
         return view('theme.modern.tenant-all-you-need-to-know');
     }
 
-    public function riCityTownInfo()
+    public function riCityTownInfo(): View
     {
         return view('theme.modern.ri-city-and-town-info');
     }
 
-    public function maCityTownInfo()
+    public function maCityTownInfo(): View
     {
         return view('theme.modern.ma-city-and-town-info');
     }
 
-    public function riEviction()
+    public function riEviction(): View
     {
         return view('theme.modern.ri-eviction');
     }
 
-    public function maEviction()
+    public function maEviction(): View
     {
         return view('theme.modern.ma-eviction');
     }
 
-    public function riDocuments()
+    public function riDocuments(): View
     {
         return view('theme.modern.ri-free-leases-and-other-documents');
     }
 
-    public function maDocuments()
+    public function maDocuments(): View
     {
         return view('theme.modern.ma-free-leases-and-other-documents');
     }
 
-    public function riLeadFire()
+    public function riLeadFire(): View
     {
         return view('theme.modern.ri-lead-and-fire-law');
     }
 
-    public function maLeadFire()
+    public function maLeadFire(): View
     {
         return view('theme.modern.ma-lead-and-fire-law');
     }
 
-    public function riLocalLaws()
+    public function riLocalLaws(): View
     {
         return view('theme.modern.ri-links-to-local-laws');
     }
 
-    public function maLocalLaws()
+    public function maLocalLaws(): View
     {
         return view('theme.modern.ma-links-to-local-laws');
     }
 
-    public function riScreeningTools()
+    public function riScreeningTools(): View
     {
         return view('theme.modern.ri-screening-tools');
     }
 
-    public function maScreeningTools()
+    public function maScreeningTools(): View
     {
         return view('theme.modern.ma-screening-tools');
     }
 
-    public function riUtilities()
+    public function riUtilities(): View
     {
         return view('theme.modern.ri-utility-information');
     }
 
-    public function maUtilities()
+    public function maUtilities(): View
     {
         return view('theme.modern.ma-utility-information');
     }
