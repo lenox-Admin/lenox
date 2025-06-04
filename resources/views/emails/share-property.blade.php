@@ -133,9 +133,9 @@
                                                     ' ' .
                                                     $ad->street_type_text .
                                                     "\n" .
-                                                    optional($ad->city)->city_name .
+                                                    $ad->city?->city_name .
                                                     ', ' .
-                                                    optional($ad->state)->state_name .
+                                                    $ad->state?->state_name .
                                                     ' ' .
                                                     $ad->zipcode,
                                             ) }}
