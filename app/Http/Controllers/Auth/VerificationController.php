@@ -30,7 +30,7 @@ class VerificationController extends Controller
     {
         $user = User::where('email_token', $email_token)->first();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login')->with('error', 'Invalid or expired verification link.');
         }
 
