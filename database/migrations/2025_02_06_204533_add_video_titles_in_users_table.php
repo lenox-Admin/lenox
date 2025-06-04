@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddVideoTitlesInUsersTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -31,4 +31,4 @@ class AddVideoTitlesInUsersTable extends Migration
             $table->dropColumn(['video2_title', 'video3_title', 'video4_title']);
         });
     }
-}
+};
