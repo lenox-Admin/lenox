@@ -12,15 +12,6 @@ use Illuminate\Support\Facades\Route;
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * This namespace is applied to your controller routes.
-     *
-     * In addition, it is set as the URL generator's root namespace.
-     *
-     * @var string
-     */
-    protected $namespace = 'App\Http\Controllers';
-
-    /**
      * Define your route model bindings, pattern filters, etc.
      *
      * @return void
@@ -51,7 +42,7 @@ Route::model('ad', Ad::class, function ($value) {
      */
     protected function mapWebRoutes()
     {
-        Route::middleware('web')->namespace($this->namespace)->group(function ($router) {
+        Route::middleware('web')->group(function ($router) {
             require base_path('routes/web.php');
         });
     }
@@ -65,7 +56,7 @@ Route::model('ad', Ad::class, function ($value) {
      */
     protected function mapApiRoutes()
     {
-        Route::middleware('api')->namespace($this->namespace)->prefix('api')->group(function ($router) {
+        Route::middleware('api')->prefix('api')->group(function ($router) {
             require base_path('routes/api.php');
         });
     }
