@@ -928,8 +928,6 @@ class AdsController extends Controller
 
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function index(): View
     {
@@ -1084,8 +1082,6 @@ class AdsController extends Controller
 
     /**
      * Show the form for creating a new residential resource.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function create_pmc(): View
     {
@@ -1366,7 +1362,6 @@ class AdsController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function show(int $id)
@@ -1376,9 +1371,6 @@ class AdsController extends Controller
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
      */
     public function edit(int $id): View
     {
@@ -1417,7 +1409,6 @@ class AdsController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, int $id)
@@ -2301,9 +2292,6 @@ class AdsController extends Controller
         ];
     }
 
-    /**
-     * @return mixed
-     */
     public function appendMediaImage(): View
     {
         $user_id = Auth::user()->id;
@@ -3834,7 +3822,6 @@ class AdsController extends Controller
     /**
      * @param
      *        	$slug
-     * @return mixed
      */
     public function singleAd($slug): View
     {
@@ -3881,9 +3868,6 @@ class AdsController extends Controller
         return view($this->theme.'single_ad', compact('ad', 'title', 'red_flag'));
     }
 
-    /**
-     * @return mixed
-     */
     public function serviceAd($id): View
     {
         $user = User::find($id);
@@ -3974,8 +3958,6 @@ class AdsController extends Controller
 
     /**
      * Generate Image upload View
-     *
-     * @return void
      */
     public function dropzone(): View
     {
@@ -4038,8 +4020,6 @@ class AdsController extends Controller
 
     /**
      * Generate Image upload View
-     *
-     * @return void
      */
     public function images($id): View
     {
@@ -4117,8 +4097,6 @@ class AdsController extends Controller
 
     /**
      * Generate mortgage calculator View
-     *
-     * @return void
      */
     public function mortgage(): View
     {
@@ -4127,8 +4105,6 @@ class AdsController extends Controller
 
     /**
      * Show the info Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function introInfo(Request $request): View
     {
@@ -4140,8 +4116,6 @@ class AdsController extends Controller
 
     /**
      * Show the info Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function createInfo(Request $request): View
     {
@@ -4156,8 +4130,6 @@ class AdsController extends Controller
 
     /**
      * Post Request to store the info in session
-     *
-     * @return \Illuminate\Http\Response
      */
     public function postCreateInfo(Request $request, $category, $sale_type): RedirectResponse
     {
@@ -4288,8 +4260,6 @@ class AdsController extends Controller
 
     /**
      * Show the detail Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function createDetail(Request $request): View
     {
@@ -4301,8 +4271,6 @@ class AdsController extends Controller
 
     /**
      * Post Request to store detail info in session
-     *
-     * @return \Illuminate\Http\Response
      */
     public function postCreateDetail(Request $request): RedirectResponse
     {
@@ -4646,8 +4614,6 @@ class AdsController extends Controller
 
     /**
      * Show the PMC units page
-     *
-     * @return \Illuminate\Http\Response
      */
     public function pmcUnits(Request $request): View
     {
@@ -4659,8 +4625,6 @@ class AdsController extends Controller
 
     /**
      * Store PMC units
-     *
-     * @return \Illuminate\Http\Response
      */
     public function postPMCUnits(Request $request): RedirectResponse
     {
@@ -4737,8 +4701,6 @@ class AdsController extends Controller
 
     /**
      * Show the Multi units page
-     *
-     * @return \Illuminate\Http\Response
      */
     public function multiUnits(Request $request): View
     {
@@ -4749,8 +4711,6 @@ class AdsController extends Controller
 
     /**
      * Store Multi units
-     *
-     * @return \Illuminate\Http\Response
      */
     public function postMultiUnits(Request $request): RedirectResponse
     {
@@ -4846,8 +4806,6 @@ class AdsController extends Controller
 
     /**
      * Show the Property Review page
-     *
-     * @return \Illuminate\Http\Response
      */
     public function createReview(Request $request): View
     {
@@ -4858,8 +4816,6 @@ class AdsController extends Controller
 
     /**
      * Store property
-     *
-     * @return \Illuminate\Http\Response
      */
     public function postCreateReview(Request $request): RedirectResponse
     {
@@ -4873,8 +4829,6 @@ class AdsController extends Controller
 
     /**
      * Show the Property images page
-     *
-     * @return \Illuminate\Http\Response
      */
     public function createImages(Request $request): View
     {
@@ -4886,8 +4840,6 @@ class AdsController extends Controller
 
     /**
      * Show the Property Review page
-     *
-     * @return \Illuminate\Http\Response
      */
     public function createSuccess(Request $request): View
     {

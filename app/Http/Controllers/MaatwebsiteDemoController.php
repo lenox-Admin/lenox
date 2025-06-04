@@ -14,33 +14,22 @@ class MaatwebsiteDemoController extends Controller
 {
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function importExport(): View
     {
         return view('admin.importExport');
     }
 
-    /**
-     * @return \Illuminate\Support\Collection
-     */
     public function exportAds(): Collection
     {
         return Excel::download(new AdsExport, 'properties.csv');
     }
 
-    /**
-     * @return \Illuminate\Support\Collection
-     */
     public function exportUsers(): Collection
     {
         return Excel::download(new UsersExport, 'users.csv');
     }
 
-    /**
-     * @return \Illuminate\Support\Collection
-     */
     public function importAds(): Collection
     {
         Excel::import(new AdsImport, request()->file('file'));

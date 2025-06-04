@@ -9,9 +9,6 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class AdsImport implements ToModel, WithHeadingRow
 {
-    /**
-     * @return \Illuminate\Database\Eloquent\Model|null
-     */
     public function model(array $row): ?Model
     {
         return new Ad([

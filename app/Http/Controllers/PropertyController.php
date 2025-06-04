@@ -61,9 +61,7 @@ class PropertyController extends Controller
     /**
      * store
      *
-     * @param  mixed  $request
      * @param  mixed  $currentStep
-     * @return void
      */
     public function store(Request $request, $currentStep): JsonResponse
     {
@@ -82,10 +80,7 @@ class PropertyController extends Controller
     /**
      * update
      *
-     * @param  mixed  $request
      * @param  mixed  $currentStep
-     * @param  mixed  $ad
-     * @return void
      */
     public function update(Request $request, $currentStep, Ad $ad): JsonResponse
     {
@@ -102,9 +97,6 @@ class PropertyController extends Controller
     /**
      * storeOrUpdate
      *
-     * @param  Request  $request
-     * @param  string  $currentStep
-     * @param  array  $data
      * @param  mixed  $ad
      * @return mixed $ad
      */
@@ -408,7 +400,6 @@ class PropertyController extends Controller
     /**
      * success
      *
-     * @param  mixed  $request
      * @return void
      */
     public function success(Request $request)
@@ -426,9 +417,6 @@ class PropertyController extends Controller
 
     /**
      * uploadMedia
-     *
-     * @param  mixed  $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function uploadMedia(Request $request, Ad $ad): JsonResponse
     {
@@ -492,9 +480,6 @@ class PropertyController extends Controller
 
     /**
      * updateMediaOrder
-     *
-     * @param  mixed  $request
-     * @return void
      */
     public function updateMediaOrder(Request $request): JsonResponse
     {
@@ -509,9 +494,6 @@ class PropertyController extends Controller
         return response()->json(['status' => 'success']);
     }
 
-    /**
-     * @return array
-     */
     public function deleteMedia(Request $request): JsonResponse
     {
         $media_id = $request->media_id;

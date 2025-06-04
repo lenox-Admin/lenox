@@ -81,9 +81,7 @@ class PagesController extends Controller
     /**
      * getUserListingPages
      *
-     * @param  mixed  $request
      * @param  mixed  $pageSlug
-     * @return void
      */
     public function getUserListingPages(Request $request, $pageSlug): View
     {

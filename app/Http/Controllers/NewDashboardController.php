@@ -52,7 +52,6 @@ class NewDashboardController extends Controller
     /**
      * myProperties
      *
-     * @param  mixed  $request
      * @return void
      */
     public function myProperties(Request $request)
@@ -116,10 +115,6 @@ class NewDashboardController extends Controller
 
     /**
      * changePropertyStatus
-     *
-     * @param  mixed  $request
-     * @param  mixed  $ad
-     * @return void
      */
     public function changePropertyStatus(Request $request, Ad $ad): JsonResponse
     {
@@ -131,10 +126,6 @@ class NewDashboardController extends Controller
 
     /**
      * extendMarketingDays
-     *
-     * @param  mixed  $request
-     * @param  mixed  $ad
-     * @return void
      */
     public function extendMarketingDays(Request $request, Ad $ad): JsonResponse
     {
@@ -152,10 +143,6 @@ class NewDashboardController extends Controller
 
     /**
      * storeOpenHouseDetails
-     *
-     * @param  mixed  $request
-     * @param  mixed  $ad
-     * @return void
      */
     public function storeOpenHouseDetails(Request $request, Ad $ad): JsonResponse
     {
@@ -358,9 +345,6 @@ class NewDashboardController extends Controller
 
     /**
      * savedSearches
-     *
-     * @param  mixed  $request
-     * @return void
      */
     public function savedSearches(Request $request): View
     {

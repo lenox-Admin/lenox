@@ -60,8 +60,6 @@ class PasswordController extends Controller
 
     /**
      * Get the Closure which is used to build the password reset email message.
-     *
-     * @return \Closure
      */
     protected function resetEmailBuilder(): Closure
     {

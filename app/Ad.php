@@ -102,9 +102,6 @@ class Ad extends Model
         return $this->hasMany(Media::class)->whereType('image');
     }
 
-    /**
-     * @return bool
-     */
     public function is_published(): bool
     {
         if ($this->status == 1) {

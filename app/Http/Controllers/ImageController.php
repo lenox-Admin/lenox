@@ -10,8 +10,6 @@ class ImageController extends Controller
 {
     /**
      * Show the application dashboard.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function imageCrop(): View
     {
@@ -20,8 +18,6 @@ class ImageController extends Controller
 
     /**
      * Show the application dashboard.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function imageCropPost(Request $request): JsonResponse
     {

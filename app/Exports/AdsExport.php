@@ -8,9 +8,6 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 
 class AdsExport implements FromCollection
 {
-    /**
-     * @return \Illuminate\Support\Collection
-     */
     public function collection(): Collection
     {
         return Ad::all();
