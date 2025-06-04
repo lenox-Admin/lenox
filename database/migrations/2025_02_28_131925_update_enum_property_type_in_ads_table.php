@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         DB::statement("ALTER TABLE ads MODIFY COLUMN type ENUM(
             '',
@@ -30,7 +30,7 @@ return new class extends Migration
         ) NULL");
     }
 
-    public function down()
+    public function down(): void
     {
         DB::statement("ALTER TABLE ads MODIFY COLUMN type ENUM(
             '',

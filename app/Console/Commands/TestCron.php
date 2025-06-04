@@ -11,7 +11,7 @@ class TestCron extends Command
 
     protected $description = 'Test if cron job is working on live server';
 
-    public function handle()
+    public function handle(): void
     {
         Log::info('✅ Laravel cron job executed successfully at '.now());
     }

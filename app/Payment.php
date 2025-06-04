@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,12 +10,12 @@ class Payment extends Model
 {
     protected $guarded = [];
 
-    public function ad()
+    public function ad(): BelongsTo
     {
         return $this->belongsTo(Ad::class);
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

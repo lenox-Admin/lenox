@@ -2,6 +2,9 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Notifications\CustomResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -30,7 +33,7 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
-    public function country()
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
@@ -207,17 +210,17 @@ class User extends Authenticatable
         return $address;
     }
 
-    public function ads()
+    public function ads(): HasMany
     {
         return $this->hasMany(Ad::class);
     }
 
-    public function favourite_ads()
+    public function favourite_ads(): BelongsToMany
     {
         return $this->belongsToMany(Ad::class, 'favorites');
     }
 
-    public function favoriteUsers()
+    public function favoriteUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites', 'user_id', 'favorite_user_id', 'id');
     }
@@ -238,7 +241,7 @@ class User extends Authenticatable
         });
     }
 
-    public function sharedProperties()
+    public function sharedProperties(): HasMany
     {
         return $this->hasMany(SharedProperty::class, 'user_id', 'id')->with('ad');
     }
@@ -395,7 +398,7 @@ class User extends Authenticatable
         $this->save();
     }
 
-    public function media()
+    public function media(): HasMany
     {
         return $this->hasMany(Media::class); // Ensure this points to your Media model
     }
@@ -450,7 +453,7 @@ class User extends Authenticatable
         return $this->first_name.(($this->last_name) ? " $this->last_name" : null);
     }
 
-    public function savedSearches()
+    public function savedSearches(): HasMany
     {
         return $this->hasMany(SavedSearch::class);
     }

@@ -12,7 +12,7 @@ class CheckSavedSearchAlert extends Command
 
     protected $description = 'Check Saved Search Alert Daily and send alert notification to user';
 
-    public function handle()
+    public function handle(): void
     {
         try {
             $builder = SaveSearch::join('users', 'save_search.user_id', '=', 'users.id')

@@ -11,7 +11,7 @@ class StatesTableSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
         \Illuminate\Support\Facades\DB::table('states')->insert([
             0 => ['id' => 1, 'state_name' => 'Andaman and Nicobar Islands', 'country_id' => 101],

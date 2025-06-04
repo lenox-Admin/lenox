@@ -11,7 +11,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('ads', function (Blueprint $table) {
             $table->string('pf7', 100)->after('pf6')->nullable();
@@ -28,7 +28,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('ads', function (Blueprint $table) {
             $table->dropColumn(['pf7', 'pf8', 'pf9', 'pf10', 'pf11', 'pf12']);

@@ -15,12 +15,12 @@ class CustomResetPassword extends Notification
         $this->token = $token;
     }
 
-    public function via($notifiable)
+    public function via($notifiable): array
     {
         return ['mail'];
     }
 
-    public function toMail($notifiable)
+    public function toMail($notifiable): MailMessage
     {
         return (new MailMessage)
             ->from(get_option('email_address'), get_option('site_name')) // 👈 Add your dynamic FROM address here
