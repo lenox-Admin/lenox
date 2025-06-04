@@ -1154,10 +1154,10 @@ class UserController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        // Check email verification BEFORE attempting to login
-        // if (!$user->is_email_verified) {
-        //     return redirect(route('login'))->with('error', 'Please verify your email before logging in.');
-        // }
+        //Check email verification BEFORE attempting to login
+        if (!$user->is_email_verified) {
+            return redirect(route('login'))->with('error', 'Please verify your email before logging in.');
+        }
 
         // Authenticating
         if (Auth::attempt(['email' => $email, 'password' => $password, 'active_status' => '1'])) {
