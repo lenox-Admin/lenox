@@ -228,7 +228,7 @@
     <script src="{{ asset('assets/js/cropme.min.js') }}"></script>
     <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
     <script src="{{ asset('assets/js/profile-complete.js?version=1.0.1') }}"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
