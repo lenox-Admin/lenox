@@ -33,6 +33,7 @@ use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
@@ -259,8 +260,11 @@ Route::post('save-search-ad', [UserController::class, 'saveSearchAd'])->name('sa
 
 // Password reset routes...
 // Route::post('send-password-reset-link', ['as' => 'send_reset_link', 'uses'=>'Auth\ForgotPasswordController@postEmail']);
-Route::post('send-password-reset-link', [Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('send_reset_link');
+// Route::post('send-password-reset-link', [Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('send_reset_link');
 // Route::get('password/reset/{token}', 'Auth\ForgotPasswordController@getReset');
+
+Route::post('send-password-reset-link', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('send_reset_link');
+
 Route::get('password/reset/{token}', [Auth\ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('password/reset', [Auth\ResetPasswordController::class, 'reset'])->name('password.update');
 
