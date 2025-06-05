@@ -34,6 +34,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
@@ -244,7 +245,9 @@ Route::get('directory_ad', [DirectoryController::class, 'ad'])->name('directory_
 
 // email verification route
 // Route::get('verify/{email_token}', ['as' => 'verify.email','uses' => 'Auth\VerificationController@verifyEmail']);
+// EMAIL VERIFICATION route
 Route::get('verify/{email_token}', [VerificationController::class, 'verifyEmail'])->name('verify.email');
+
 
 // Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 
@@ -265,8 +268,9 @@ Route::post('save-search-ad', [UserController::class, 'saveSearchAd'])->name('sa
 
 Route::post('send-password-reset-link', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('send_reset_link');
 
-Route::get('password/reset/{token}', [Auth\ResetPasswordController::class, 'showResetForm'])->name('password.reset');
-Route::post('password/reset', [Auth\ResetPasswordController::class, 'reset'])->name('password.update');
+Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
+
 
 Route::post('get-sub-category-by-category', [AdsController::class, 'getSubCategoryByCategory'])->name('get_sub_category_by_category');
 Route::post('get-brand-by-category', [AdsController::class, 'getBrandByCategory'])->name('get_brand_by_category');
