@@ -81,11 +81,11 @@ class SearchService
     /**
      * Apply filters to the Ad query builder.
      *
-     * @param  Ad  $ads  The initial Ad query builder instance.
+     * @param  mixed  $ads  The initial Ad query builder instance.
      * @param  Request  $request  The request object containing filter parameters.
      * @return Ad The filtered Ad query builder instance.
      */
-    public static function applyFilters(Ad $ads, Request $request): Ad
+    public static function applyFilters($ads, Request $request)
     {
         if ($request->street_number) {
             $ads = $ads->where(function ($ads) use ($request) {
