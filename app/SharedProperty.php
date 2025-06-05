@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SharedProperty extends Model
 {
@@ -18,7 +19,7 @@ class SharedProperty extends Model
     /**
      * Get the user that owns the SharedProperty
      */
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
@@ -26,7 +27,7 @@ class SharedProperty extends Model
     /**
      * Get the user that owns the SharedProperty
      */
-    public function ad()
+    public function ad(): BelongsTo
     {
         return $this->belongsTo(Ad::class, 'ad_id', 'id');
     }

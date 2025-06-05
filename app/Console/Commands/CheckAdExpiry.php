@@ -15,7 +15,7 @@ class CheckAdExpiry extends Command
 
     protected $description = 'Update expired ads and send reminders for ads expiring in 5 days';
 
-    public function handle()
+    public function handle(): void
     {
         $today = Carbon::today();
         \Log::channel('expiry-emails')->info("------ Expiry Email Started ------ $today");

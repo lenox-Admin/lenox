@@ -3,12 +3,13 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Report_ad extends Model
 {
     protected $guarded = [];
 
-    public function ad()
+    public function ad(): BelongsTo
     {
         return $this->belongsTo(Ad::class);
     }

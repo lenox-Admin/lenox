@@ -8,10 +8,8 @@ class UsersTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         \Illuminate\Support\Facades\DB::table('users')->insert([
             'name' => 'John Doe',

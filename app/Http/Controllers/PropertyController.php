@@ -6,10 +6,13 @@ use App\Ad;
 use App\Media;
 use App\Services\SearchService;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 use Intervention\Image\Facades\Image;
 
 class PropertyController extends Controller
@@ -58,11 +61,9 @@ class PropertyController extends Controller
     /**
      * store
      *
-     * @param  mixed  $request
      * @param  mixed  $currentStep
-     * @return void
      */
-    public function store(Request $request, $currentStep)
+    public function store(Request $request, $currentStep): JsonResponse
     {
         try {
             $data = $request->only(self::getOnlyArray($currentStep));
@@ -79,12 +80,9 @@ class PropertyController extends Controller
     /**
      * update
      *
-     * @param  mixed  $request
      * @param  mixed  $currentStep
-     * @param  mixed  $ad
-     * @return void
      */
-    public function update(Request $request, $currentStep, Ad $ad)
+    public function update(Request $request, $currentStep, Ad $ad): JsonResponse
     {
         try {
             $data = $request->only(self::getOnlyArray($currentStep));
@@ -99,13 +97,10 @@ class PropertyController extends Controller
     /**
      * storeOrUpdate
      *
-     * @param  Request  $request
-     * @param  string  $currentStep
-     * @param  array  $data
      * @param  mixed  $ad
      * @return mixed $ad
      */
-    protected function storeOrUpdate($request, $currentStep, $data, $ad)
+    protected function storeOrUpdate(Request $request, string $currentStep, array $data, $ad)
     {
         if ($currentStep == 'unit-details' && $request->has('unit_details')) {
             $data = $this->setUnitDetailsData($request, $data);
@@ -405,7 +400,6 @@ class PropertyController extends Controller
     /**
      * success
      *
-     * @param  mixed  $request
      * @return void
      */
     public function success(Request $request)
@@ -423,11 +417,8 @@ class PropertyController extends Controller
 
     /**
      * uploadMedia
-     *
-     * @param  mixed  $request
-     * @return \Illuminate\Http\JsonResponse
      */
-    public function uploadMedia(Request $request, Ad $ad)
+    public function uploadMedia(Request $request, Ad $ad): JsonResponse
     {
         try {
             // Validate the request
@@ -489,11 +480,8 @@ class PropertyController extends Controller
 
     /**
      * updateMediaOrder
-     *
-     * @param  mixed  $request
-     * @return void
      */
-    public function updateMediaOrder(Request $request)
+    public function updateMediaOrder(Request $request): JsonResponse
     {
         $order = $request->input('order');
 
@@ -506,10 +494,7 @@ class PropertyController extends Controller
         return response()->json(['status' => 'success']);
     }
 
-    /**
-     * @return array
-     */
-    public function deleteMedia(Request $request)
+    public function deleteMedia(Request $request): JsonResponse
     {
         $media_id = $request->media_id;
         $media = Media::find($media_id);
@@ -529,14 +514,14 @@ class PropertyController extends Controller
         return response()->json(['success' => true], 200);
     }
 
-    public function detailPage(Request $request, Ad $ad)
+    public function detailPage(Request $request, Ad $ad): View
     {
         $data['ad'] = $ad;
 
         return view('inner-pages.property-detail', $data);
     }
 
-    public function extendExpiryFromEmail(Request $request, Ad $ad, $token)
+    public function extendExpiryFromEmail(Request $request, Ad $ad, $token): RedirectResponse
     {
         if (! $ad || ! $ad->extend_token || $ad->extend_token !== $token) {
             if (Auth::check()) {
@@ -562,7 +547,7 @@ class PropertyController extends Controller
         }
     }
 
-    public function disablePropertyFromEmail(Request $request, ?Ad $ad, $token)
+    public function disablePropertyFromEmail(Request $request, ?Ad $ad, $token): RedirectResponse
     {
         if (! $ad || ! $ad->extend_token || $ad->extend_token !== $token) {
             if (Auth::check()) {

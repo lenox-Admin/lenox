@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Closure;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Message;
@@ -59,10 +60,8 @@ class PasswordController extends Controller
 
     /**
      * Get the Closure which is used to build the password reset email message.
-     *
-     * @return \Closure
      */
-    protected function resetEmailBuilder()
+    protected function resetEmailBuilder(): Closure
     {
         return function (Message $message) {
             $message->from(get_option('email_address'), 'Reset your '.get_option('site_name').' password');

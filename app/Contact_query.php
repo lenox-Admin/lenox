@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Contact_query extends Model
 {
@@ -15,7 +16,7 @@ class Contact_query extends Model
         return $created_date_time;
     }
 
-    public function ad()
+    public function ad(): BelongsTo
     {
         return $this->belongsTo(Ad::class);
     }

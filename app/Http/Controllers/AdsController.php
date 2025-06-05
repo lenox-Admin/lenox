@@ -17,9 +17,11 @@ use App\Sub_Category;
 use App\User;
 use Carbon\Carbon;
 use DB;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 use Intervention\Image\Facades\Image;
 
 class AdsController extends Controller
@@ -27,7 +29,7 @@ class AdsController extends Controller
     /**
      * Contractors
      */
-    public function contractors(Request $request)
+    public function contractors(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('contractors');
         $users = $users->get();
@@ -38,7 +40,7 @@ class AdsController extends Controller
     /**
      * Contractor Listing
      */
-    public function contractorlisting(Request $request)
+    public function contractorlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('city', 'LIKE', "%{$request->city}%")->where('category', 'LIKE', 'contractors');
@@ -56,7 +58,7 @@ class AdsController extends Controller
     /**
      * Appraisers
      */
-    public function appraisers(Request $request)
+    public function appraisers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser');
         $users = $users->get();
@@ -67,7 +69,7 @@ class AdsController extends Controller
     /**
      * Appraiser Listing
      */
-    public function appraiserlisting(Request $request)
+    public function appraiserlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('agent')->where('name', 'LIKE', "%{$request->q}%");
@@ -90,7 +92,7 @@ class AdsController extends Controller
     /**
      * Real Estate Agents
      */
-    public function realestateagents(Request $request)
+    public function realestateagents(Request $request): View
     {
         return view($this->theme.'realestateagents');
     }
@@ -98,7 +100,7 @@ class AdsController extends Controller
     /**
      * Home Improvement Main
      */
-    public function homeimprovement(Request $request)
+    public function homeimprovement(Request $request): View
     {
         return view($this->theme.'homeimprovement');
     }
@@ -106,7 +108,7 @@ class AdsController extends Controller
     /**
      * Photographers Main
      */
-    public function photographers(Request $request)
+    public function photographers(Request $request): View
     {
         return view($this->theme.'photographers');
     }
@@ -114,7 +116,7 @@ class AdsController extends Controller
     /**
      * Inspectors
      */
-    public function inspectors(Request $request)
+    public function inspectors(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('inspectors');
         $users = $users->get();
@@ -125,7 +127,7 @@ class AdsController extends Controller
     /**
      * Agents
      */
-    public function agents(Request $request)
+    public function agents(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('agents');
         $users = $users->get();
@@ -136,7 +138,7 @@ class AdsController extends Controller
     /**
      * Brokers
      */
-    public function brokers(Request $request)
+    public function brokers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('brokers');
         $users = $users->get();
@@ -147,7 +149,7 @@ class AdsController extends Controller
     /**
      * Attorneys
      */
-    public function attorneys(Request $request)
+    public function attorneys(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('attorneys');
         $users = $users->get();
@@ -158,7 +160,7 @@ class AdsController extends Controller
     /**
      * Videographers
      */
-    public function videographers(Request $request)
+    public function videographers(Request $request): View
     {
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('videographers');
         $users = $users->get();
@@ -169,7 +171,7 @@ class AdsController extends Controller
     /**
      * Real Estate Agent Listing
      */
-    public function realestateagentlisting(Request $request)
+    public function realestateagentlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh', 'twitter', 'facebook', 'instagram')->whereUserType('agent')->where('name', 'LIKE', "%{$request->q}%");
@@ -192,7 +194,7 @@ class AdsController extends Controller
     /**
      * Inspector Listing
      */
-    public function inspectorlisting(Request $request)
+    public function inspectorlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'inspectors');
@@ -212,7 +214,7 @@ class AdsController extends Controller
     /**
      * Agent Listing
      */
-    public function agentlisting(Request $request)
+    public function agentlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'agents');
@@ -232,7 +234,7 @@ class AdsController extends Controller
     /**
      * Broker Listing
      */
-    public function brokerlisting(Request $request)
+    public function brokerlisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'brokers');
@@ -252,7 +254,7 @@ class AdsController extends Controller
     /**
      * Photographer Listing
      */
-    public function photographerlisting(Request $request)
+    public function photographerlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereCategory('photographers')->where('city', 'LIKE', "%{$request->city}%");
@@ -270,7 +272,7 @@ class AdsController extends Controller
     /**
      * Alarms Main
      */
-    public function alarms(Request $request)
+    public function alarms(Request $request): View
     {
         return view($this->theme.'alarms');
     }
@@ -278,7 +280,7 @@ class AdsController extends Controller
     /**
      * Alarm Listing
      */
-    public function alarmlisting(Request $request)
+    public function alarmlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('alarms')->where('city', 'LIKE', "%{$request->city}%");
@@ -296,7 +298,7 @@ class AdsController extends Controller
     /**
      * Appliances Main
      */
-    public function appliances(Request $request)
+    public function appliances(Request $request): View
     {
         return view($this->theme.'appliances');
     }
@@ -304,7 +306,7 @@ class AdsController extends Controller
     /**
      * Appliance Listing
      */
-    public function appliancelisting(Request $request)
+    public function appliancelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('appliances')->where('city', 'LIKE', "%{$request->city}%");
@@ -322,7 +324,7 @@ class AdsController extends Controller
     /**
      * Carpets Main
      */
-    public function carpets(Request $request)
+    public function carpets(Request $request): View
     {
         return view($this->theme.'carpets');
     }
@@ -330,7 +332,7 @@ class AdsController extends Controller
     /**
      * Carpet Listing
      */
-    public function carpetlisting(Request $request)
+    public function carpetlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('carpets')->where('city', 'LIKE', "%{$request->city}%");
@@ -348,7 +350,7 @@ class AdsController extends Controller
     /**
      * Driveways Main
      */
-    public function driveways(Request $request)
+    public function driveways(Request $request): View
     {
         return view($this->theme.'driveways');
     }
@@ -356,7 +358,7 @@ class AdsController extends Controller
     /**
      * Driveway Listing
      */
-    public function drivewaylisting(Request $request)
+    public function drivewaylisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('driveways')->where('city', 'LIKE', "%{$request->city}%");
@@ -374,7 +376,7 @@ class AdsController extends Controller
     /**
      * Electricians Main
      */
-    public function electricians(Request $request)
+    public function electricians(Request $request): View
     {
         return view($this->theme.'electricians');
     }
@@ -382,7 +384,7 @@ class AdsController extends Controller
     /**
      * Electrician Listing
      */
-    public function electricianlisting(Request $request)
+    public function electricianlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('electricians')->where('city', 'LIKE', "%{$request->city}%");
@@ -400,7 +402,7 @@ class AdsController extends Controller
     /**
      * Fences Main
      */
-    public function fences(Request $request)
+    public function fences(Request $request): View
     {
         return view($this->theme.'fences');
     }
@@ -408,7 +410,7 @@ class AdsController extends Controller
     /**
      * Fence Listing
      */
-    public function fencelisting(Request $request)
+    public function fencelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('fences')->where('city', 'LIKE', "%{$request->city}%");
@@ -426,7 +428,7 @@ class AdsController extends Controller
     /**
      * Garages Main
      */
-    public function garages(Request $request)
+    public function garages(Request $request): View
     {
         return view($this->theme.'garages');
     }
@@ -434,7 +436,7 @@ class AdsController extends Controller
     /**
      * Garage Listing
      */
-    public function garagelisting(Request $request)
+    public function garagelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('garages')->where('city', 'LIKE', "%{$request->city}%");
@@ -452,7 +454,7 @@ class AdsController extends Controller
     /**
      * Gutters Main
      */
-    public function gutters(Request $request)
+    public function gutters(Request $request): View
     {
         return view($this->theme.'gutters');
     }
@@ -460,7 +462,7 @@ class AdsController extends Controller
     /**
      * Gutter
      */
-    public function gutterlisting(Request $request)
+    public function gutterlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('gutters')->where('city', 'LIKE', "%{$request->city}%");
@@ -478,7 +480,7 @@ class AdsController extends Controller
     /**
      * Handymen Main
      */
-    public function handymen(Request $request)
+    public function handymen(Request $request): View
     {
         return view($this->theme.'handymen');
     }
@@ -486,7 +488,7 @@ class AdsController extends Controller
     /**
      * Handymen Listing
      */
-    public function handymenlisting(Request $request)
+    public function handymenlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('handymen')->where('city', 'LIKE', "%{$request->city}%");
@@ -504,7 +506,7 @@ class AdsController extends Controller
     /**
      * Theater Main
      */
-    public function theaters(Request $request)
+    public function theaters(Request $request): View
     {
         return view($this->theme.'theaters');
     }
@@ -512,7 +514,7 @@ class AdsController extends Controller
     /**
      * Handymen Listing
      */
-    public function theaterlisting(Request $request)
+    public function theaterlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('theaters')->where('city', 'LIKE', "%{$request->city}%");
@@ -530,7 +532,7 @@ class AdsController extends Controller
     /**
      * HVAC Main
      */
-    public function hvac(Request $request)
+    public function hvac(Request $request): View
     {
         return view($this->theme.'hvac');
     }
@@ -538,7 +540,7 @@ class AdsController extends Controller
     /**
      * HVAC Listing
      */
-    public function hvaclisting(Request $request)
+    public function hvaclisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('hvac')->where('city', 'LIKE', "%{$request->city}%");
@@ -556,7 +558,7 @@ class AdsController extends Controller
     /**
      * Landscaping Main
      */
-    public function landscaping(Request $request)
+    public function landscaping(Request $request): View
     {
         return view($this->theme.'landscaping');
     }
@@ -564,7 +566,7 @@ class AdsController extends Controller
     /**
      * Landscaping Listing
      */
-    public function landscapinglisting(Request $request)
+    public function landscapinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('landscaping')->where('city', 'LIKE', "%{$request->city}%");
@@ -582,7 +584,7 @@ class AdsController extends Controller
     /**
      * Moving Main
      */
-    public function moving(Request $request)
+    public function moving(Request $request): View
     {
         return view($this->theme.'moving');
     }
@@ -590,7 +592,7 @@ class AdsController extends Controller
     /**
      * Moving Listing
      */
-    public function movinglisting(Request $request)
+    public function movinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('movers')->where('city', 'LIKE', "%{$request->city}%");
@@ -608,7 +610,7 @@ class AdsController extends Controller
     /**
      * Paving Main
      */
-    public function paving(Request $request)
+    public function paving(Request $request): View
     {
         return view($this->theme.'paving');
     }
@@ -616,7 +618,7 @@ class AdsController extends Controller
     /**
      * Paving Listing
      */
-    public function pavinglisting(Request $request)
+    public function pavinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('paving')->where('city', 'LIKE', "%{$request->city}%");
@@ -634,7 +636,7 @@ class AdsController extends Controller
     /**
      * Painting Main
      */
-    public function painting(Request $request)
+    public function painting(Request $request): View
     {
         return view($this->theme.'painting');
     }
@@ -642,7 +644,7 @@ class AdsController extends Controller
     /**
      * Painting Listing
      */
-    public function paintinglisting(Request $request)
+    public function paintinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('painting')->where('city', 'LIKE', "%{$request->city}%");
@@ -660,7 +662,7 @@ class AdsController extends Controller
     /**
      * Pest Main
      */
-    public function pest(Request $request)
+    public function pest(Request $request): View
     {
         return view($this->theme.'pest');
     }
@@ -668,7 +670,7 @@ class AdsController extends Controller
     /**
      * Pest Listing
      */
-    public function pestlisting(Request $request)
+    public function pestlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('pest')->where('city', 'LIKE', "%{$request->city}%");
@@ -686,7 +688,7 @@ class AdsController extends Controller
     /**
      * Pool Main
      */
-    public function pool(Request $request)
+    public function pool(Request $request): View
     {
         return view($this->theme.'pool');
     }
@@ -694,7 +696,7 @@ class AdsController extends Controller
     /**
      * Pool Listing
      */
-    public function poollisting(Request $request)
+    public function poollisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('pool')->where('city', 'LIKE', "%{$request->city}%");
@@ -712,7 +714,7 @@ class AdsController extends Controller
     /**
      * Plumbing Main
      */
-    public function plumbing(Request $request)
+    public function plumbing(Request $request): View
     {
         return view($this->theme.'plumbing');
     }
@@ -720,7 +722,7 @@ class AdsController extends Controller
     /**
      * Plumbing Listing
      */
-    public function plumbinglisting(Request $request)
+    public function plumbinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('plumbing')->where('city', 'LIKE', "%{$request->city}%");
@@ -738,7 +740,7 @@ class AdsController extends Controller
     /**
      * Roofing Main
      */
-    public function roofing(Request $request)
+    public function roofing(Request $request): View
     {
         return view($this->theme.'roofing');
     }
@@ -746,7 +748,7 @@ class AdsController extends Controller
     /**
      * Roofing Listing
      */
-    public function roofinglisting(Request $request)
+    public function roofinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('roofing')->where('city', 'LIKE', "%{$request->city}%");
@@ -764,7 +766,7 @@ class AdsController extends Controller
     /**
      * Septic Main
      */
-    public function septic(Request $request)
+    public function septic(Request $request): View
     {
         return view($this->theme.'septic');
     }
@@ -772,7 +774,7 @@ class AdsController extends Controller
     /**
      * Septic Listing
      */
-    public function septiclisting(Request $request)
+    public function septiclisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('septic')->where('city', 'LIKE', "%{$request->city}%");
@@ -790,7 +792,7 @@ class AdsController extends Controller
     /**
      * Siding Main
      */
-    public function siding(Request $request)
+    public function siding(Request $request): View
     {
         return view($this->theme.'siding');
     }
@@ -798,7 +800,7 @@ class AdsController extends Controller
     /**
      * Siding Listing
      */
-    public function sidinglisting(Request $request)
+    public function sidinglisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('siding')->where('city', 'LIKE', "%{$request->city}%");
@@ -816,7 +818,7 @@ class AdsController extends Controller
     /**
      * Tile Main
      */
-    public function tile(Request $request)
+    public function tile(Request $request): View
     {
         return view($this->theme.'tile');
     }
@@ -824,7 +826,7 @@ class AdsController extends Controller
     /**
      * Tile Listing
      */
-    public function tilelisting(Request $request)
+    public function tilelisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('tile')->where('city', 'LIKE', "%{$request->city}%");
@@ -842,7 +844,7 @@ class AdsController extends Controller
     /**
      * Window Main
      */
-    public function window(Request $request)
+    public function window(Request $request): View
     {
         return view($this->theme.'window');
     }
@@ -850,7 +852,7 @@ class AdsController extends Controller
     /**
      * Window Listing
      */
-    public function windowlisting(Request $request)
+    public function windowlisting(Request $request): View
     {
         if ($request->city) {
             $users = User::select('*')->whereSubcat('window')->where('city', 'LIKE', "%{$request->city}%");
@@ -868,7 +870,7 @@ class AdsController extends Controller
     /**
      * Attorney Listing
      */
-    public function attorneylisting(Request $request)
+    public function attorneylisting(Request $request): View
     {
         if ($request->q) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('name', 'LIKE', "%{$request->q}%")->where('category', 'LIKE', 'attorneys');
@@ -888,7 +890,7 @@ class AdsController extends Controller
     /**
      * Videographer Listing
      */
-    public function videographerlisting(Request $request)
+    public function videographerlisting(Request $request): View
     {
 
         if ($request->city) {
@@ -926,10 +928,8 @@ class AdsController extends Controller
 
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(): View
     {
         $title = trans('app.all_ads');
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereIn('type', ['apartment', 'loft', 'condo', 'singlefamily', 'multifamily'])->orderBy('price', 'asc')->where('price', '<>', 0)->paginate(100);
@@ -937,14 +937,14 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function advanced_search()
+    public function advanced_search(): View
     {
         $cities = City::where('state_id', 1)->get();
 
         return view('theme.modern.advanced_search', compact('cities'));
     }
 
-    public function adminPendingAds()
+    public function adminPendingAds(): View
     {
         $title = trans('app.pending_ads');
         $ads = Ad::with('city', 'country', 'state')->whereStatus(0)->orderBy('id', 'desc')->paginate(20);
@@ -952,7 +952,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminBlockedAds()
+    public function adminBlockedAds(): View
     {
         $title = trans('app.blocked_ads');
         $ads = Ad::with('city', 'country', 'state')->whereStatus(2)->orderBy('price', 'asc')->paginate(100);
@@ -967,7 +967,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads', 'expired_ads'));
     }
 
-    public function adminPMCAds()
+    public function adminPMCAds(): View
     {
         $title = trans('app.pmc_ads');
         $ads = Ad::with('city', 'country', 'state')->whereType('pmc')->orderBy('title', 'asc')->paginate(100);
@@ -975,7 +975,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminCommAds()
+    public function adminCommAds(): View
     {
         $title = trans('app.comm_ads');
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereIn('type', ['office', 'medical', 'restaurant', 'retail', 'storefront', 'industrial', 'warehouse', 'land', 'other', 'flex', 'commercial'])->orderBy('title', 'desc')->paginate(20);
@@ -983,7 +983,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminSaleAds()
+    public function adminSaleAds(): View
     {
         $title = 'Residential Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereIn('sale_type', ['condo', 'single-family', 'multi-family', 'land'])->orderBy('title', 'desc')->paginate(20);
@@ -991,7 +991,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminSingleFamilySaleAds()
+    public function adminSingleFamilySaleAds(): View
     {
         $title = 'Single-Family Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereSaleType('single-family')->orderBy('title', 'desc')->paginate(20);
@@ -999,7 +999,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminMultiFamilySaleAds()
+    public function adminMultiFamilySaleAds(): View
     {
         $title = 'Multi-Family Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereSaleType('multi-family')->orderBy('title', 'desc')->paginate(20);
@@ -1007,7 +1007,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminCondoSaleAds()
+    public function adminCondoSaleAds(): View
     {
         $title = 'Condo Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereSaleType('condo')->orderBy('title', 'desc')->paginate(20);
@@ -1015,7 +1015,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminLandSaleAds()
+    public function adminLandSaleAds(): View
     {
         $title = 'Land Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereCategory('land_sale')->orderBy('title', 'desc')->paginate(20);
@@ -1023,7 +1023,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function adminCommSaleAds()
+    public function adminCommSaleAds(): View
     {
         $title = 'Commercial Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereSaleType('commercial')->orderBy('title', 'desc')->paginate(20);
@@ -1031,7 +1031,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads', 'sale_type'));
     }
 
-    public function adminMixedSaleAds()
+    public function adminMixedSaleAds(): View
     {
         $title = 'Mixed Use Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereSaleType('mixed_sale')->orderBy('title', 'desc')->paginate(20);
@@ -1039,7 +1039,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads', 'sale_type'));
     }
 
-    public function adminResSaleAds()
+    public function adminResSaleAds(): View
     {
         $title = 'Residential Sale Listings';
         $ads = Ad::with('city', 'country', 'state')->whereStatus(1)->whereCategory('residential_sale')->orderBy('title', 'desc')->paginate(20);
@@ -1047,7 +1047,7 @@ class AdsController extends Controller
         return view('admin.all_ads', compact('title', 'ads'));
     }
 
-    public function myAds()
+    public function myAds(): View
     {
         $title = trans('app.my_ads');
         $user = Auth::user();
@@ -1060,7 +1060,7 @@ class AdsController extends Controller
         return view('admin.my_ads', compact('title', 'ads'));
     }
 
-    public function pendingAds()
+    public function pendingAds(): View
     {
         $title = trans('app.my_ads');
 
@@ -1070,7 +1070,7 @@ class AdsController extends Controller
         return view('admin.pending_ads', compact('title', 'ads'));
     }
 
-    public function favoriteAds()
+    public function favoriteAds(): View
     {
         $title = trans('app.favorite_ads');
 
@@ -1082,10 +1082,8 @@ class AdsController extends Controller
 
     /**
      * Show the form for creating a new residential resource.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function create_pmc()
+    public function create_pmc(): View
     {
         $user_id = Auth::user()->id;
         $title = trans('app.post_an_ad');
@@ -1364,21 +1362,17 @@ class AdsController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(int $id)
     {
         //
     }
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(int $id): View
     {
 
         $user = Auth::user();
@@ -1415,10 +1409,9 @@ class AdsController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $ad = Ad::find($id);
         // dd($ad);
@@ -2299,10 +2292,7 @@ class AdsController extends Controller
         ];
     }
 
-    /**
-     * @return mixed
-     */
-    public function appendMediaImage()
+    public function appendMediaImage(): View
     {
         $user_id = Auth::user()->id;
         $ads_images = Media::whereUserId($user_id)->whereAdId(0)->whereRef('ad')->get();
@@ -2310,7 +2300,7 @@ class AdsController extends Controller
         return view('admin.append_media', compact('ads_images'));
     }
 
-    public function search()
+    public function search(): View
     {
 
         $cities = City::where('state_id', 1)->get();
@@ -2321,7 +2311,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function listing(Request $request)
+    public function listing(Request $request): View
     {
         $currentDate = date('Y-m-d');
         $ads = Ad::active()
@@ -2415,7 +2405,7 @@ class AdsController extends Controller
         return view($this->theme.'listing', compact('ads', 'title', 'map_ads'));
     }
 
-    public function newListing(Request $request)
+    public function newListing(Request $request): View
     {
         $currentDate = date('Y-m-d');
         $ads = Ad::active();
@@ -2502,7 +2492,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function resRentalListing(Request $request)
+    public function resRentalListing(Request $request): View
     {
         $ads = Ad::active();
 
@@ -2601,7 +2591,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function resSaleListing(Request $request)
+    public function resSaleListing(Request $request): View
     {
         $ads = Ad::active();
 
@@ -2700,7 +2690,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function commRentalListing(Request $request)
+    public function commRentalListing(Request $request): View
     {
         $ads = Ad::active();
 
@@ -2799,7 +2789,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function commSaleListing(Request $request)
+    public function commSaleListing(Request $request): View
     {
         $ads = Ad::active();
 
@@ -2898,7 +2888,7 @@ class AdsController extends Controller
     /**
      * Filter
      */
-    public function landSaleListing(Request $request)
+    public function landSaleListing(Request $request): View
     {
         $ads = Ad::active();
 
@@ -2997,7 +2987,7 @@ class AdsController extends Controller
     /**
      * catListing
      */
-    public function catListing(Request $request, $category)
+    public function catListing(Request $request, $category): View
     {
         $ads = Ad::active();
 
@@ -3176,7 +3166,7 @@ class AdsController extends Controller
     /**
      * searchListing
      */
-    public function searchListing(Request $request)
+    public function searchListing(Request $request): View
     {
         $ads = Ad::active();
         $cities = City::where('state_id', 1)->get();
@@ -3246,7 +3236,7 @@ class AdsController extends Controller
     /**
      * Listing
      */
-    public function singleAdListing(Request $request)
+    public function singleAdListing(Request $request): View
     {
         $ads = Ad::active();
         dd($ads);
@@ -3442,7 +3432,7 @@ class AdsController extends Controller
     /**
      * PMC Listing
      */
-    public function pmclisting(Request $request)
+    public function pmclisting(Request $request): View
     {
         $ads = Ad::active();
 
@@ -3637,7 +3627,7 @@ class AdsController extends Controller
     /**
      * Commercial Listing
      */
-    public function commlisting(Request $request)
+    public function commlisting(Request $request): View
     {
         $ads = Ad::active();
 
@@ -3832,9 +3822,8 @@ class AdsController extends Controller
     /**
      * @param
      *        	$slug
-     * @return mixed
      */
-    public function singleAd($slug)
+    public function singleAd($slug): View
     {
         $ad = Ad::whereSlug($slug)->first();
 
@@ -3879,17 +3868,14 @@ class AdsController extends Controller
         return view($this->theme.'single_ad', compact('ad', 'title', 'red_flag'));
     }
 
-    /**
-     * @return mixed
-     */
-    public function serviceAd($id)
+    public function serviceAd($id): View
     {
         $user = User::find($id);
 
         return view($this->theme.'service_ad', compact('user'));
     }
 
-    public function embeddedAd($slug)
+    public function embeddedAd($slug): View
     {
         $ad = Ad::whereSlug($slug)->first();
 
@@ -3931,7 +3917,7 @@ class AdsController extends Controller
         ];
     }
 
-    public function reports()
+    public function reports(): View
     {
         $reports = Report_ad::orderBy('id', 'desc')->with('ad')->paginate(20);
         $title = trans('app.ad_reports');
@@ -3949,7 +3935,7 @@ class AdsController extends Controller
         ];
     }
 
-    public function reportsByAds($slug)
+    public function reportsByAds($slug): View
     {
         $user = Auth::user();
 
@@ -3972,10 +3958,8 @@ class AdsController extends Controller
 
     /**
      * Generate Image upload View
-     *
-     * @return void
      */
-    public function dropzone()
+    public function dropzone(): View
     {
         return view('dropzone-view');
     }
@@ -4036,10 +4020,8 @@ class AdsController extends Controller
 
     /**
      * Generate Image upload View
-     *
-     * @return void
      */
-    public function images($id)
+    public function images($id): View
     {
         $ad = Ad::find($id);
         $ads_images = Media::whereAdId($id)->get();
@@ -4115,20 +4097,16 @@ class AdsController extends Controller
 
     /**
      * Generate mortgage calculator View
-     *
-     * @return void
      */
-    public function mortgage()
+    public function mortgage(): View
     {
         return view($this->theme.'mortgage');
     }
 
     /**
      * Show the info Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function introInfo(Request $request)
+    public function introInfo(Request $request): View
     {
         $category = $request->category;
         $sale_type = $request->sale_type;
@@ -4138,10 +4116,8 @@ class AdsController extends Controller
 
     /**
      * Show the info Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function createInfo(Request $request)
+    public function createInfo(Request $request): View
     {
         $category = $request->category;
         $sale_type = $request->sale_type;
@@ -4154,10 +4130,8 @@ class AdsController extends Controller
 
     /**
      * Post Request to store the info in session
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function postCreateInfo(Request $request, $category, $sale_type)
+    public function postCreateInfo(Request $request, $category, $sale_type): RedirectResponse
     {
         $category = $request->category;
         $comm_type = '';
@@ -4286,10 +4260,8 @@ class AdsController extends Controller
 
     /**
      * Show the detail Form for creating a new product.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function createDetail(Request $request)
+    public function createDetail(Request $request): View
     {
         $sale_type = $request->sale_type;
         $ad = $request->session()->get('ad');
@@ -4299,10 +4271,8 @@ class AdsController extends Controller
 
     /**
      * Post Request to store detail info in session
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function postCreateDetail(Request $request)
+    public function postCreateDetail(Request $request): RedirectResponse
     {
         $ad = $request->session()->get('ad');
         $category = $request->category;
@@ -4644,10 +4614,8 @@ class AdsController extends Controller
 
     /**
      * Show the PMC units page
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function pmcUnits(Request $request)
+    public function pmcUnits(Request $request): View
     {
         $ad = $request->session()->get('ad');
 
@@ -4657,10 +4625,8 @@ class AdsController extends Controller
 
     /**
      * Store PMC units
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function postPMCUnits(Request $request)
+    public function postPMCUnits(Request $request): RedirectResponse
     {
 
         $data = [
@@ -4735,10 +4701,8 @@ class AdsController extends Controller
 
     /**
      * Show the Multi units page
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function multiUnits(Request $request)
+    public function multiUnits(Request $request): View
     {
         $ad = $request->session()->get('ad');
 
@@ -4747,10 +4711,8 @@ class AdsController extends Controller
 
     /**
      * Store Multi units
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function postMultiUnits(Request $request)
+    public function postMultiUnits(Request $request): RedirectResponse
     {
 
         $data = [
@@ -4844,10 +4806,8 @@ class AdsController extends Controller
 
     /**
      * Show the Property Review page
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function createReview(Request $request)
+    public function createReview(Request $request): View
     {
         $ad = $request->session()->get('ad');
 
@@ -4856,10 +4816,8 @@ class AdsController extends Controller
 
     /**
      * Store property
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function postCreateReview(Request $request)
+    public function postCreateReview(Request $request): RedirectResponse
     {
         $ad = $request->session()->get('ad');
 
@@ -4871,10 +4829,8 @@ class AdsController extends Controller
 
     /**
      * Show the Property images page
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function createImages(Request $request)
+    public function createImages(Request $request): View
     {
         $ad = $request->session()->get('ad');
         $user_id = Auth::user()->id;
@@ -4884,10 +4840,8 @@ class AdsController extends Controller
 
     /**
      * Show the Property Review page
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function createSuccess(Request $request)
+    public function createSuccess(Request $request): View
     {
         $ad = $request->session()->get('ad');
 
@@ -5006,7 +4960,7 @@ class AdsController extends Controller
     /**
      * Open House Listing
      */
-    public function openhouses()
+    public function openhouses(): View
     {
         $currentDate = date('Y-m-d');
         $ads = Ad::where('openhouse_date', '>=', $currentDate)->orderBy('openhouse_date')->get();
@@ -5017,7 +4971,7 @@ class AdsController extends Controller
     /**
      * Open House Listing
      */
-    public function openhouselisting(Request $request)
+    public function openhouselisting(Request $request): View
     {
 
         $currentDate = date('Y-m-d');

@@ -3,6 +3,9 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Auth;
 
 class Ad extends Model
@@ -18,37 +21,37 @@ class Ad extends Model
         });
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function city()
+    public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    public function state()
+    public function state(): BelongsTo
     {
         return $this->belongsTo(State::class);
     }
 
-    public function country()
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
 
-    public function category()
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function sub_category()
+    public function sub_category(): BelongsTo
     {
         return $this->belongsTo(Sub_Category::class);
     }
 
-    public function brand()
+    public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
     }
@@ -83,7 +86,7 @@ class Ad extends Model
         return $query->whereType('personal');
     }
 
-    public function feature_img()
+    public function feature_img(): HasOne
     {
         // $feature_img = $this->hasOne(Media::class)->whereIsFeature('1')->orderBy('image_order');
 
@@ -94,15 +97,12 @@ class Ad extends Model
         // return $feature_img;
     }
 
-    public function media_img()
+    public function media_img(): HasMany
     {
         return $this->hasMany(Media::class)->whereType('image');
     }
 
-    /**
-     * @return bool
-     */
-    public function is_published()
+    public function is_published(): bool
     {
         if ($this->status == 1) {
             return true;
@@ -172,7 +172,7 @@ class Ad extends Model
         }
     }
 
-    public function reports()
+    public function reports(): HasMany
     {
         return $this->hasMany(Report_ad::class);
     }
@@ -283,7 +283,7 @@ class Ad extends Model
      *
      * @return string $status
      */
-    public function getAdStatusBadgeAttribute()
+    public function getAdStatusBadgeAttribute(): string
     {
         $status = \App\Constants::AD_STATUS[$this->status] ?? 'Pending';
 

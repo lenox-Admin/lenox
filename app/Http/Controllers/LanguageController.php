@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Language;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class LanguageController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $title = trans('app.language_settings');
         $languages = Language::all();

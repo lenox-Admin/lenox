@@ -5,52 +5,53 @@ namespace App\Http\Controllers;
 use App\Option;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class SettingsController extends Controller
 {
-    public function GeneralSettings()
+    public function GeneralSettings(): View
     {
         $title = trans('app.general_settings');
 
         return view('admin.general_settings', compact('title'));
     }
 
-    public function PaymentSettings()
+    public function PaymentSettings(): View
     {
         $title = trans('app.payment_settings');
 
         return view('admin.payment_settings', compact('title'));
     }
 
-    public function AdSettings()
+    public function AdSettings(): View
     {
         $title = trans('app.ad_settings_and_pricing');
 
         return view('admin.ad_settings', compact('title'));
     }
 
-    public function StorageSettings()
+    public function StorageSettings(): View
     {
         $title = trans('app.file_storage_settings');
 
         return view('admin.storage_settings', compact('title'));
     }
 
-    public function SocialSettings()
+    public function SocialSettings(): View
     {
         $title = trans('app.social_settings');
 
         return view('admin.social_settings', compact('title'));
     }
 
-    public function BlogSettings()
+    public function BlogSettings(): View
     {
         $title = trans('app.blog_settings');
 
         return view('admin.blog_settings', compact('title'));
     }
 
-    public function OtherSettings()
+    public function OtherSettings(): View
     {
         $title = trans('app.other_settings');
 
@@ -97,21 +98,21 @@ class SettingsController extends Controller
 
     }
 
-    public function ThemeSettings()
+    public function ThemeSettings(): View
     {
         $title = trans('app.theme_settings');
 
         return view('admin.theme_settings', compact('title'));
     }
 
-    public function modernThemeSettings()
+    public function modernThemeSettings(): View
     {
         $title = trans('app.modern_theme_settings');
 
         return view('admin.modern_theme_settings', compact('title'));
     }
 
-    public function SocialUrlSettings()
+    public function SocialUrlSettings(): View
     {
         $title = trans('app.social_url_settings');
 
@@ -138,7 +139,7 @@ class SettingsController extends Controller
         return redirect()->back()->with('success', trans('app.settings_saved_msg'));
     }
 
-    public function monetization()
+    public function monetization(): View
     {
         $title = trans('app.website_monetization');
 
