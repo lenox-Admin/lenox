@@ -23,7 +23,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 use Intervention\Image\Facades\Image;
-use Session;
 use willvincent\Rateable\Rating;
 use Yajra\Datatables\Datatables;
 
@@ -106,7 +105,7 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
@@ -114,12 +113,12 @@ class UserController extends Controller
                 return $user->signed_up_datetime();
             })
             ->addColumn('action', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '" class="btn btn-info btn-xs"><i class="fa fa-eye"></i> ' . trans('app.view') . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'" class="btn btn-info btn-xs"><i class="fa fa-eye"></i> '.trans('app.view').'</a>';
 
                 if ($user->feature == 0) {
-                    $html .= '<a href="javascript:;" class="btn btn-default btn-xs agent-feature-btn" data-user-id="' . $user->id . '"><i class="fa fa-star-o"></i></a>';
+                    $html .= '<a href="javascript:;" class="btn btn-default btn-xs agent-feature-btn" data-user-id="'.$user->id.'"><i class="fa fa-star-o"></i></a>';
                 } else {
-                    $html .= '<a href="javascript:;" class="btn btn-default btn-xs agent-feature-btn" data-user-id="' . $user->id . '"><i class="fa fa-star"></i></a>';
+                    $html .= '<a href="javascript:;" class="btn btn-default btn-xs agent-feature-btn" data-user-id="'.$user->id.'"><i class="fa fa-star"></i></a>';
                 }
 
                 return $html;
@@ -151,7 +150,7 @@ class UserController extends Controller
                 return $rating->created_at;
             })
             ->editColumn('action', function ($rating) {
-                $html = '<button class="delete-modal btn btn-danger rating-delete-btn" data-rating-id="' . $rating->id . '"> <span class="glyphicon glyphicon-trash"></span> Delete</button></td>';
+                $html = '<button class="delete-modal btn btn-danger rating-delete-btn" data-rating-id="'.$rating->id.'"> <span class="glyphicon glyphicon-trash"></span> Delete</button></td>';
 
                 return $html;
             })
@@ -165,12 +164,12 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
             ->editColumn('company', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->company . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->company.'</a>';
 
                 return $html;
             })
@@ -178,7 +177,7 @@ class UserController extends Controller
                 return $user->signed_up_datetime();
             })
             ->addColumn('action', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '" class="btn btn-info btn-xs"><i class="fa fa-eye"></i> ' . trans('app.view') . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'" class="btn btn-info btn-xs"><i class="fa fa-eye"></i> '.trans('app.view').'</a>';
 
                 return $html;
             })
@@ -192,7 +191,7 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
@@ -209,7 +208,7 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
@@ -226,7 +225,7 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
@@ -243,7 +242,7 @@ class UserController extends Controller
 
         return Datatables::of($users)
             ->editColumn('name', function ($user) {
-                $html = '<a href="' . route('user_info', $user->id) . '">' . $user->name . '</a>';
+                $html = '<a href="'.route('user_info', $user->id).'">'.$user->name.'</a>';
 
                 return $html;
             })
@@ -273,9 +272,9 @@ class UserController extends Controller
         $status = $request->status;
         User::whereId($user_id)->update(['active_status' => $status]);
         if ($status == 1) {
-            return '<p class="alert alert-success">' . trans('app.user_has_been_activated') . ' </p>';
+            return '<p class="alert alert-success">'.trans('app.user_has_been_activated').' </p>';
         } elseif ($status == 2) {
-            return '<p class="alert alert-warning">' . trans('app.user_has_been_blocked') . ' </p>';
+            return '<p class="alert alert-warning">'.trans('app.user_has_been_blocked').' </p>';
         }
     }
 
@@ -341,7 +340,7 @@ class UserController extends Controller
         $data = [
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
-            'name' => $request->first_name . ' ' . $request->last_name,
+            'name' => $request->first_name.' '.$request->last_name,
             // 'address'          => $request->address,
             'street_name' => $request->street_name,
             'street_num' => $request->street_num,
@@ -572,7 +571,7 @@ class UserController extends Controller
 
         // Validating
         $rules = [
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,'.$user->id,
         ];
         $this->validate($request, $rules);
 
@@ -584,12 +583,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = time() . $image->getClientOriginalExtension();
+            $image_name = time().$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -603,7 +602,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -617,12 +616,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('agent_logo');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -636,7 +635,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -650,12 +649,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('company_pdf');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -669,7 +668,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -698,8 +697,8 @@ class UserController extends Controller
         [, $data] = explode(',', $data);
 
         $data = base64_decode($data);
-        $image_name = time() . '.png';
-        $path = public_path() . '/uploads/avatar/' . $image_name;
+        $image_name = time().'.png';
+        $path = public_path().'/uploads/avatar/'.$image_name;
 
         file_put_contents($path, $data);
 
@@ -736,12 +735,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -755,7 +754,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -769,12 +768,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('agent_logo');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -788,7 +787,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -804,12 +803,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo2');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -823,7 +822,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -837,12 +836,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo3');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -856,7 +855,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -870,12 +869,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo4');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -889,7 +888,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -903,12 +902,12 @@ class UserController extends Controller
             $this->validate($request, $rules);
 
             $image = $request->file('photo5');
-            $file_base_name = str_replace('.' . $image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */stream();
+            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
 
-            $image_name = strtolower(time() . str_random(5) . '-' . str_slug($file_base_name)) . '.' . $image->getClientOriginalExtension();
+            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
 
-            $imageFileName = 'uploads/avatar/' . $image_name;
+            $imageFileName = 'uploads/avatar/'.$image_name;
 
             // Upload original image
             $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
@@ -922,7 +921,7 @@ class UserController extends Controller
                 $user->save();
 
                 if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/' . $previous_photo;
+                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
                     $storage = Storage::disk($previous_photo_storage);
                     if ($storage->has($previous_photo_path)) {
                         $storage->delete($previous_photo_path);
@@ -934,7 +933,7 @@ class UserController extends Controller
         if ($request->hasFile('photo6')) {
             foreach ($request->file('photo6') as $livefile) {
                 $name = $livefile->getClientOriginalName();
-                $livefile->move(public_path() . '/files/', $name);
+                $livefile->move(public_path().'/files/', $name);
                 $data[] = $name;
 
                 Media::create([
@@ -949,7 +948,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo7')) {
             $name = $request->file('photo7')->getClientOriginalName();
-            $request->file('photo7')->move(public_path() . '/files/', $name);
+            $request->file('photo7')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -964,7 +963,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo8')) {
             $name = $request->file('photo8')->getClientOriginalName();
-            $request->file('photo8')->move(public_path() . '/files/', $name);
+            $request->file('photo8')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -979,7 +978,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo9')) {
             $name = $request->file('photo9')->getClientOriginalName();
-            $request->file('photo9')->move(public_path() . '/files/', $name);
+            $request->file('photo9')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -994,7 +993,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo10')) {
             $name = $request->file('photo10')->getClientOriginalName();
-            $request->file('photo10')->move(public_path() . '/files/', $name);
+            $request->file('photo10')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -1009,7 +1008,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo11')) {
             $name = $request->file('photo11')->getClientOriginalName();
-            $request->file('photo11')->move(public_path() . '/files/', $name);
+            $request->file('photo11')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -1024,7 +1023,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo12')) {
             $name = $request->file('photo12')->getClientOriginalName();
-            $request->file('photo12')->move(public_path() . '/files/', $name);
+            $request->file('photo12')->move(public_path().'/files/', $name);
             $data[] = $name;
 
             Media::create([
@@ -1077,7 +1076,7 @@ class UserController extends Controller
         $data = [
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
-            'name' => $request->first_name . ' ' . $request->last_name,
+            'name' => $request->first_name.' '.$request->last_name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
             'user_type' => 'admin',
@@ -1283,11 +1282,11 @@ class UserController extends Controller
             if (! $get_previous_favorite) {
                 Favorite::create(['user_id' => $user->id, 'favorite_user_id' => $favUser->id]);
 
-                return ['status' => 1, 'action' => 'added', 'msg' => "<img src='" . asset('assets/img/heart-filled-red.svg') . "' alt='heart icon'>"];
+                return ['status' => 1, 'action' => 'added', 'msg' => "<img src='".asset('assets/img/heart-filled-red.svg')."' alt='heart icon'>"];
             } else {
                 $get_previous_favorite->delete();
 
-                return ['status' => 1, 'action' => 'removed', 'msg' => "<img src='" . asset('assets/img/heart-outline-red.svg') . "' alt='heart icon'>"];
+                return ['status' => 1, 'action' => 'removed', 'msg' => "<img src='".asset('assets/img/heart-outline-red.svg')."' alt='heart icon'>"];
             }
         }
 
@@ -1304,7 +1303,7 @@ class UserController extends Controller
             $user_id = $ad->user->id;
             $slug = $ad->slug;
             $emailTo = $ad->user->email;
-            $subject = 'Contact regarding: ' . $ad->title . ' ' . $ad->slug;
+            $subject = 'Contact regarding: '.$ad->title.' '.$ad->slug;
         } elseif (! empty($request->agent_id)) {
             $user_id = $request->agent_id;
             $slug = null;
@@ -1370,7 +1369,7 @@ class UserController extends Controller
                 try {
                     Mail::send('emails.share_by_email', ['data' => $data], function ($m) use ($data, $ad) {
                         $m->from(get_option('email_address'), get_option('site_name'));
-                        $m->to($ad->user->remail, $ad->user->name)->subject('query from ' . $ad->title);
+                        $m->to($ad->user->remail, $ad->user->name)->subject('query from '.$ad->title);
                         $m->replyTo($data['semail'], $data['sname']);
                     });
                 } catch (\Exception $e) {
@@ -1405,7 +1404,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'professionallisting', compact('users', 'title'));
+        return view($this->theme.'professionallisting', compact('users', 'title'));
     }
 
     /**
@@ -1428,7 +1427,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'appraiserlisting', compact('users', 'title'));
+        return view($this->theme.'appraiserlisting', compact('users', 'title'));
     }
 
     /**
@@ -1451,7 +1450,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'realestateagentlisting', compact('users', 'title'));
+        return view($this->theme.'realestateagentlisting', compact('users', 'title'));
     }
 
     /**
@@ -1469,7 +1468,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'contractorlisting', compact('users', 'title'));
+        return view($this->theme.'contractorlisting', compact('users', 'title'));
     }
 
     /**
@@ -1489,7 +1488,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'inspectorlisting', compact('users', 'title'));
+        return view($this->theme.'inspectorlisting', compact('users', 'title'));
     }
 
     /**
@@ -1509,7 +1508,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'agentlisting', compact('users', 'title'));
+        return view($this->theme.'agentlisting', compact('users', 'title'));
     }
 
     /**
@@ -1529,7 +1528,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'brokerlisting', compact('users', 'title'));
+        return view($this->theme.'brokerlisting', compact('users', 'title'));
     }
 
     /**
@@ -1537,7 +1536,7 @@ class UserController extends Controller
      */
     public function photographers(Request $request): View
     {
-        return view($this->theme . 'photographers');
+        return view($this->theme.'photographers');
     }
 
     /**
@@ -1556,7 +1555,7 @@ class UserController extends Controller
         dd($users);
         $users = $users->get();
 
-        return view($this->theme . 'photographerlisting', compact('users', 'title'));
+        return view($this->theme.'photographerlisting', compact('users', 'title'));
     }
 
     /**
@@ -1564,7 +1563,7 @@ class UserController extends Controller
      */
     public function homeimprovement(Request $request): View
     {
-        return view($this->theme . 'homeimprovement');
+        return view($this->theme.'homeimprovement');
     }
 
     /**
@@ -1572,7 +1571,7 @@ class UserController extends Controller
      */
     public function alarms(Request $request): View
     {
-        return view($this->theme . 'alarms');
+        return view($this->theme.'alarms');
     }
 
     /**
@@ -1590,7 +1589,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'alarmlisting', compact('users', 'title'));
+        return view($this->theme.'alarmlisting', compact('users', 'title'));
     }
 
     /**
@@ -1598,7 +1597,7 @@ class UserController extends Controller
      */
     public function appliances(Request $request): View
     {
-        return view($this->theme . 'appliances');
+        return view($this->theme.'appliances');
     }
 
     /**
@@ -1617,7 +1616,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'appliancelisting', compact('users', 'title'));
+        return view($this->theme.'appliancelisting', compact('users', 'title'));
     }
 
     /**
@@ -1625,7 +1624,7 @@ class UserController extends Controller
      */
     public function carpets(Request $request): View
     {
-        return view($this->theme . 'carpets');
+        return view($this->theme.'carpets');
     }
 
     /**
@@ -1643,7 +1642,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'carpetlisting', compact('users', 'title'));
+        return view($this->theme.'carpetlisting', compact('users', 'title'));
     }
 
     /**
@@ -1651,7 +1650,7 @@ class UserController extends Controller
      */
     public function driveways(Request $request): View
     {
-        return view($this->theme . 'driveways');
+        return view($this->theme.'driveways');
     }
 
     /**
@@ -1669,7 +1668,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'drivewaylisting', compact('users', 'title'));
+        return view($this->theme.'drivewaylisting', compact('users', 'title'));
     }
 
     /**
@@ -1677,7 +1676,7 @@ class UserController extends Controller
      */
     public function electricians(Request $request): View
     {
-        return view($this->theme . 'electricians');
+        return view($this->theme.'electricians');
     }
 
     /**
@@ -1695,7 +1694,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'electricianlisting', compact('users', 'title'));
+        return view($this->theme.'electricianlisting', compact('users', 'title'));
     }
 
     /**
@@ -1703,7 +1702,7 @@ class UserController extends Controller
      */
     public function fences(Request $request): View
     {
-        return view($this->theme . 'fences');
+        return view($this->theme.'fences');
     }
 
     /**
@@ -1721,7 +1720,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'fencelisting', compact('users', 'title'));
+        return view($this->theme.'fencelisting', compact('users', 'title'));
     }
 
     /**
@@ -1729,7 +1728,7 @@ class UserController extends Controller
      */
     public function garages(Request $request): View
     {
-        return view($this->theme . 'garages');
+        return view($this->theme.'garages');
     }
 
     /**
@@ -1747,7 +1746,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'garagelisting', compact('users', 'title'));
+        return view($this->theme.'garagelisting', compact('users', 'title'));
     }
 
     /**
@@ -1755,7 +1754,7 @@ class UserController extends Controller
      */
     public function gutters(Request $request): View
     {
-        return view($this->theme . 'gutters');
+        return view($this->theme.'gutters');
     }
 
     /**
@@ -1773,7 +1772,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'gutterlisting', compact('users', 'title'));
+        return view($this->theme.'gutterlisting', compact('users', 'title'));
     }
 
     /**
@@ -1781,7 +1780,7 @@ class UserController extends Controller
      */
     public function handymen(Request $request): View
     {
-        return view($this->theme . 'handymen');
+        return view($this->theme.'handymen');
     }
 
     /**
@@ -1799,7 +1798,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'handymenlisting', compact('users', 'title'));
+        return view($this->theme.'handymenlisting', compact('users', 'title'));
     }
 
     /**
@@ -1807,7 +1806,7 @@ class UserController extends Controller
      */
     public function theaters(Request $request): View
     {
-        return view($this->theme . 'theaters');
+        return view($this->theme.'theaters');
     }
 
     /**
@@ -1825,7 +1824,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'theaterlisting', compact('users', 'title'));
+        return view($this->theme.'theaterlisting', compact('users', 'title'));
     }
 
     /**
@@ -1833,7 +1832,7 @@ class UserController extends Controller
      */
     public function hvac(Request $request): View
     {
-        return view($this->theme . 'hvac');
+        return view($this->theme.'hvac');
     }
 
     /**
@@ -1851,7 +1850,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'hvaclisting', compact('users', 'title'));
+        return view($this->theme.'hvaclisting', compact('users', 'title'));
     }
 
     /**
@@ -1859,7 +1858,7 @@ class UserController extends Controller
      */
     public function landscaping(Request $request): View
     {
-        return view($this->theme . 'landscaping');
+        return view($this->theme.'landscaping');
     }
 
     /**
@@ -1877,7 +1876,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'landscapinglisting', compact('users', 'title'));
+        return view($this->theme.'landscapinglisting', compact('users', 'title'));
     }
 
     /**
@@ -1885,7 +1884,7 @@ class UserController extends Controller
      */
     public function moving(Request $request): View
     {
-        return view($this->theme . 'moving');
+        return view($this->theme.'moving');
     }
 
     /**
@@ -1903,7 +1902,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'movinglisting', compact('users', 'title'));
+        return view($this->theme.'movinglisting', compact('users', 'title'));
     }
 
     /**
@@ -1911,7 +1910,7 @@ class UserController extends Controller
      */
     public function paving(Request $request): View
     {
-        return view($this->theme . 'paving');
+        return view($this->theme.'paving');
     }
 
     /**
@@ -1929,7 +1928,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'pavinglisting', compact('users', 'title'));
+        return view($this->theme.'pavinglisting', compact('users', 'title'));
     }
 
     /**
@@ -1937,7 +1936,7 @@ class UserController extends Controller
      */
     public function painting(Request $request): View
     {
-        return view($this->theme . 'painting');
+        return view($this->theme.'painting');
     }
 
     /**
@@ -1955,7 +1954,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'paintinglisting', compact('users', 'title'));
+        return view($this->theme.'paintinglisting', compact('users', 'title'));
     }
 
     /**
@@ -1963,7 +1962,7 @@ class UserController extends Controller
      */
     public function pest(Request $request): View
     {
-        return view($this->theme . 'pest');
+        return view($this->theme.'pest');
     }
 
     /**
@@ -1981,7 +1980,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'pestlisting', compact('users', 'title'));
+        return view($this->theme.'pestlisting', compact('users', 'title'));
     }
 
     /**
@@ -1989,7 +1988,7 @@ class UserController extends Controller
      */
     public function pool(Request $request): View
     {
-        return view($this->theme . 'pool');
+        return view($this->theme.'pool');
     }
 
     /**
@@ -2007,7 +2006,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'poollisting', compact('users', 'title'));
+        return view($this->theme.'poollisting', compact('users', 'title'));
     }
 
     /**
@@ -2015,7 +2014,7 @@ class UserController extends Controller
      */
     public function plumbing(Request $request): View
     {
-        return view($this->theme . 'plumbing');
+        return view($this->theme.'plumbing');
     }
 
     /**
@@ -2033,7 +2032,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'plumbinglisting', compact('users', 'title'));
+        return view($this->theme.'plumbinglisting', compact('users', 'title'));
     }
 
     /**
@@ -2041,7 +2040,7 @@ class UserController extends Controller
      */
     public function roofing(Request $request): View
     {
-        return view($this->theme . 'roofing');
+        return view($this->theme.'roofing');
     }
 
     /**
@@ -2059,7 +2058,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'roofinglisting', compact('users', 'title'));
+        return view($this->theme.'roofinglisting', compact('users', 'title'));
     }
 
     /**
@@ -2067,7 +2066,7 @@ class UserController extends Controller
      */
     public function septic(Request $request): View
     {
-        return view($this->theme . 'septic');
+        return view($this->theme.'septic');
     }
 
     /**
@@ -2085,7 +2084,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'septiclisting', compact('users', 'title'));
+        return view($this->theme.'septiclisting', compact('users', 'title'));
     }
 
     /**
@@ -2093,7 +2092,7 @@ class UserController extends Controller
      */
     public function siding(Request $request): View
     {
-        return view($this->theme . 'siding');
+        return view($this->theme.'siding');
     }
 
     /**
@@ -2111,7 +2110,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'sidinglisting', compact('users', 'title'));
+        return view($this->theme.'sidinglisting', compact('users', 'title'));
     }
 
     /**
@@ -2119,7 +2118,7 @@ class UserController extends Controller
      */
     public function tile(Request $request): View
     {
-        return view($this->theme . 'tile');
+        return view($this->theme.'tile');
     }
 
     /**
@@ -2137,7 +2136,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'tilelisting', compact('users', 'title'));
+        return view($this->theme.'tilelisting', compact('users', 'title'));
     }
 
     /**
@@ -2145,7 +2144,7 @@ class UserController extends Controller
      */
     public function window(Request $request): View
     {
-        return view($this->theme . 'window');
+        return view($this->theme.'window');
     }
 
     /**
@@ -2163,7 +2162,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'windowlisting', compact('users', 'title'));
+        return view($this->theme.'windowlisting', compact('users', 'title'));
     }
 
     /**
@@ -2183,7 +2182,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'attorneylisting', compact('users', 'title'));
+        return view($this->theme.'attorneylisting', compact('users', 'title'));
     }
 
     /**
@@ -2206,7 +2205,7 @@ class UserController extends Controller
         }
         $users = $users->get();
 
-        return view($this->theme . 'videographerlisting', compact('users', 'title'));
+        return view($this->theme.'videographerlisting', compact('users', 'title'));
     }
 
     /**
@@ -2217,7 +2216,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('prof');
         $users = $users->get();
 
-        return view($this->theme . 'professionals', compact('users'));
+        return view($this->theme.'professionals', compact('users'));
     }
 
     /**
@@ -2228,7 +2227,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser');
         $users = $users->get();
 
-        return view($this->theme . 'appraisers', compact('users'));
+        return view($this->theme.'appraisers', compact('users'));
     }
 
     /**
@@ -2236,7 +2235,7 @@ class UserController extends Controller
      */
     public function realestateagents(Request $request): View
     {
-        return view($this->theme . 'realestateagents', compact('top_categories', 'ads', 'title', 'countries', 'selected_categories', 'selected_sub_categories', 'selected_countries', 'selected_states', 'premium_ads', 'agents'));
+        return view($this->theme.'realestateagents', compact('top_categories', 'ads', 'title', 'countries', 'selected_categories', 'selected_sub_categories', 'selected_countries', 'selected_states', 'premium_ads', 'agents'));
     }
 
     /**
@@ -2247,7 +2246,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('contractors');
         $users = $users->get();
 
-        return view($this->theme . 'contractors', compact('users'));
+        return view($this->theme.'contractors', compact('users'));
     }
 
     /**
@@ -2258,7 +2257,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('inspectors');
         $users = $users->get();
 
-        return view($this->theme . 'inspectors', compact('users'));
+        return view($this->theme.'inspectors', compact('users'));
     }
 
     /**
@@ -2269,7 +2268,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('agents');
         $users = $users->get();
 
-        return view($this->theme . 'agents', compact('users'));
+        return view($this->theme.'agents', compact('users'));
     }
 
     /**
@@ -2280,7 +2279,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('brokers');
         $users = $users->get();
 
-        return view($this->theme . 'brokers', compact('users'));
+        return view($this->theme.'brokers', compact('users'));
     }
 
     /**
@@ -2291,7 +2290,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('attorneys');
         $users = $users->get();
 
-        return view($this->theme . 'attorneys', compact('users'));
+        return view($this->theme.'attorneys', compact('users'));
     }
 
     /**
@@ -2302,7 +2301,7 @@ class UserController extends Controller
         $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('videographers');
         $users = $users->get();
 
-        return view($this->theme . 'videographers', compact('users'));
+        return view($this->theme.'videographers', compact('users'));
     }
 
     public function verify($token): RedirectResponse

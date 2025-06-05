@@ -9,6 +9,8 @@
 
 use App\Ad;
 use App\Http\Controllers\AdsController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\BrandsController;
 use App\Http\Controllers\CategoriesController;
@@ -33,8 +35,6 @@ use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\Auth\ResetPasswordController;
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');
@@ -248,7 +248,6 @@ Route::get('directory_ad', [DirectoryController::class, 'ad'])->name('directory_
 // EMAIL VERIFICATION route
 Route::get('verify/{email_token}', [VerificationController::class, 'verifyEmail'])->name('verify.email');
 
-
 // Route::get('slider', ['as' => 'slider', 'uses' => 'AdsController@slider']);
 
 Route::post('save-ad-as-favorite', [UserController::class, 'saveAdAsFavorite'])->name('save_ad_as_favorite');
@@ -270,7 +269,6 @@ Route::post('send-password-reset-link', [ForgotPasswordController::class, 'sendR
 
 Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
-
 
 Route::post('get-sub-category-by-category', [AdsController::class, 'getSubCategoryByCategory'])->name('get_sub_category_by_category');
 Route::post('get-brand-by-category', [AdsController::class, 'getBrandByCategory'])->name('get_brand_by_category');
