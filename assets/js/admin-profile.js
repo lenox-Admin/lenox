@@ -536,16 +536,19 @@ $(document).ready(function() {
     });
 });
 
-const form = document.getElementById('profileForm');
-const companyInput = document.getElementById('company_name');
-const fields = ['video2_title', 'video3_title', 'video4_title'];
-const limit9digit = document.querySelectorAll('.limit-9-digits');
-const limit99 = document.querySelectorAll('.limit-0-99');
-const license_number = document.querySelectorAll('.license_number');
-const limit50 = document.querySelectorAll('.limit50');
-const limit100 = document.querySelectorAll('.limit100');
 
-if (form) {
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById('profileForm');
+    if (!form) return;
+
+    const companyInput = document.getElementById('company_name');
+    const fields = ['video2_title', 'video3_title', 'video4_title'];
+    const limit9digit = document.querySelectorAll('.limit-9-digits');
+    const limit99 = document.querySelectorAll('.limit-0-99');
+    const license_number = document.querySelectorAll('.license_number');
+    const limit50 = document.querySelectorAll('.limit50');
+    const limit100 = document.querySelectorAll('.limit100');
+    const selectedFiles = []; // Assumes you're managing this elsewhere
 
     function isValidVideoUrl(url) {
         const platforms = {
@@ -554,353 +557,182 @@ if (form) {
             dailymotion: /dailymotion\.com\/(video\/|embed\/video\/)|dai\.ly\//,
             facebook: /facebook\.com\/(watch\/?\?v=|.+\/videos\/)|fb\.watch\//
         };
-
         return Object.values(platforms).some(regex => regex.test(url));
     }
-    form.addEventListener('submit', function (event) {
-        event.preventDefault(); // prevent default for async base64 handling
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
         event.stopPropagation();
 
+        let isValid = true;
+
         const videoInput = document.getElementById('video');
-        const url = videoInput.value.trim();
-
-        if (url && !isValidVideoUrl(url)) {
-            videoInput.setCustomValidity('Please enter a valid video URL');
-            videoInput.classList.add('is-invalid');
-            videoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            videoInput.focus();
+        if (videoInput) {
+            const url = videoInput.value.trim();
+            if (url && !isValidVideoUrl(url)) {
+                videoInput.setCustomValidity('Please enter a valid video URL');
+                videoInput.classList.add('is-invalid');
+                videoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                videoInput.focus();
+                isValid = false;
+            } else {
+                videoInput.setCustomValidity('');
+                videoInput.classList.remove('is-invalid');
+            }
         }
-        else {
-            // Clear validation if empty or valid
-            videoInput.setCustomValidity('');
-            videoInput.classList.remove('is-invalid');
-        }
 
-        const value = companyInput.value.trim();
-        const pattern = /^[a-zA-Z0-9 &\-.]{1,100}$/;
-
-        // Clear previous error
-        companyInput.setCustomValidity('');
-        companyInput.classList.remove('is-invalid');
-
-        // Only validate if input is not empty
-        if (value !== "" && !pattern.test(value)) {
-            companyInput.setCustomValidity('Please enter a valid company name.');
-            companyInput.classList.add('is-invalid');
-            companyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            companyInput.focus();
+        if (companyInput) {
+            const value = companyInput.value.trim();
+            const pattern = /^[a-zA-Z0-9 &\-.]{1,100}$/;
+            companyInput.setCustomValidity('');
+            companyInput.classList.remove('is-invalid');
+            if (value && !pattern.test(value)) {
+                companyInput.setCustomValidity('Please enter a valid company name.');
+                companyInput.classList.add('is-invalid');
+                companyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                companyInput.focus();
+                isValid = false;
+            }
         }
 
         fields.forEach(id => {
-            const inputList = document.getElementsByName(id);
-            const input = inputList[0]; // get the actual input element
-
+            const input = document.getElementsByName(id)[0];
             if (!input) return;
-
             const value = input.value.trim();
-
-            // Clear previous validation
             input.setCustomValidity('');
             input.classList.remove('is-invalid');
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
+            input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
 
-            if (value !== "" && value.length > 20) {
+            if (value.length > 20) {
                 input.setCustomValidity('Max 20 characters allowed.');
                 input.classList.add('is-invalid');
-                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                input.focus();
                 const feedback = document.createElement('div');
                 feedback.className = 'invalid-feedback';
                 feedback.innerText = 'Max 20 characters allowed.';
                 input.insertAdjacentElement('afterend', feedback);
+                isValid = false;
             }
         });
 
-        limit9digit.forEach(input => {
-            const value = input.value.trim();
+        const validateLengthInputs = (inputs, maxLength, message) => {
+            inputs.forEach(input => {
+                const value = input.value.trim();
+                input.setCustomValidity('');
+                input.classList.remove('is-invalid');
+                input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
 
-            // Reset previous validation state
-            input.setCustomValidity('');
-            input.classList.remove('is-invalid');
-
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-
-            // Validate only if not empty
-            if (value !== "") {
-                const numericValue = value.replace(/,/g, '');
-                const isValidNumber = /^\d{1,9}$/.test(numericValue);
-                if (!isValidNumber) {
-                    input.setCustomValidity('Please enter a number with up to 9 digits.');
+                if (value && value.length > maxLength) {
+                    input.setCustomValidity(message);
                     input.classList.add('is-invalid');
-
                     const feedback = document.createElement('div');
                     feedback.className = 'invalid-feedback';
-                    feedback.innerText = 'Please enter a valid number (1–9 digits, max 999,999,999).';
+                    feedback.innerText = message;
                     input.insertAdjacentElement('afterend', feedback);
-
                     isValid = false;
                 }
-            }
-        });
+            });
+        };
+
+        validateLengthInputs(limit9digit, 9, 'Please enter a number with up to 9 digits.');
+        validateLengthInputs(limit50, 50, 'Max 50 characters allowed.');
+        validateLengthInputs(limit100, 100, 'Max 100 characters allowed.');
+        validateLengthInputs(license_number, 50, 'Education must be 50 characters or fewer.');
 
         limit99.forEach(input => {
             const value = input.value.trim();
-
-            // Reset previous validation state
             input.setCustomValidity('');
             input.classList.remove('is-invalid');
-
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-
-            // Validate only if not empty
-            if (value !== "") {
-                const isNumeric = /^\d{1,2}$/.test(value);
-                const numValue = parseInt(value, 10);
-                if (!isNumeric || numValue < 0 || numValue > 99) {
-                    input.setCustomValidity('Please enter a number between 0 and 99.');
-                    input.classList.add('is-invalid');
-
-                    const feedback = document.createElement('div');
-                    feedback.className = 'invalid-feedback';
-                    feedback.innerText = 'Only positive numbers from 0 to 99 are allowed.';
-                    input.insertAdjacentElement('afterend', feedback);
-                }
-            }
-        });
-
-        license_number.forEach(input => {
-            const value = input.value.trim();
-
-            // Reset previous validation state
-            input.setCustomValidity('');
-            input.classList.remove('is-invalid');
-
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-
-            // Validate only if not empty
-            if (value !== "" && value.length > 50) {
-                input.setCustomValidity('length must be 50 characters or fewer.');
+            input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
+            const isNumeric = /^\d{1,2}$/.test(value);
+            const numValue = parseInt(value, 10);
+            if (value && (!isNumeric || numValue < 0 || numValue > 99)) {
+                input.setCustomValidity('Only positive numbers from 0 to 99 are allowed.');
                 input.classList.add('is-invalid');
-
                 const feedback = document.createElement('div');
                 feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Education must be 50 characters or fewer.';
+                feedback.innerText = 'Only positive numbers from 0 to 99 are allowed.';
                 input.insertAdjacentElement('afterend', feedback);
+                isValid = false;
             }
         });
 
-        limit50.forEach(input => {
-            const value = input.value.trim();
-
-            // Reset previous validation state
-            input.setCustomValidity('');
-            input.classList.remove('is-invalid');
-
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-
-            // Validate only if not empty
-            if (value !== "" && value.length > 50) {
-                input.setCustomValidity('Max 50 characters allowed.');
-                input.classList.add('is-invalid');
-
-                const feedback = document.createElement('div');
-                feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Max 50 characters allowed.';
-                input.insertAdjacentElement('afterend', feedback);
-            }
-        });
-
-        limit100.forEach(input => {
-            const value = input.value.trim();
-
-            // Reset previous validation state
-            input.setCustomValidity('');
-            input.classList.remove('is-invalid');
-
-            const existingFeedback = input.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-
-            // Validate only if not empty
-            if (value !== "" && value.length > 100) {
-                input.setCustomValidity('Max 50 characters allowed.');
-                input.classList.add('is-invalid');
-
-                const feedback = document.createElement('div');
-                feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Max 50 characters allowed.';
-                input.insertAdjacentElement('afterend', feedback);
-            }
-        });
-
-        for (instance in CKEDITOR.instances) {
+        for (let instance in CKEDITOR.instances) {
             CKEDITOR.instances[instance].updateElement();
         }
 
-        let $description = $('#description');
+        const $description = $('#description');
+        if ($description.length > 0) {
+            const plainText = $description.val().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+            const descriptionEl = $description[0];
+            const feedbackId = 'desc-feedback';
+            document.getElementById(feedbackId)?.remove();
 
-        if ($description.length > 0) {  // ✅ Only run if element exists in DOM
-        let plainText = $description.val().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
-
-        let descriptionEl = $description[0]; // Native DOM element
-
-        if (plainText.length < 1000 || plainText.length > 1500) {
-            // Clear any previous feedback
-            const existingFeedback = descriptionEl.nextElementSibling;
-            if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-            existingFeedback.remove();
-            }
-
-            descriptionEl.setCustomValidity('Please enter a description between 1000 and 1500 characters.');
-            descriptionEl.classList.add('is-invalid');
-
-            const feedback = document.createElement('div');
-            feedback.className = 'invalid-feedback';
-            feedback.innerText = 'Please enter a description between 1000 and 1500 characters.';
-            document.getElementById('cke_description')?.insertAdjacentElement('afterend', feedback);
-        } else {
-            // Clear errors if input is valid
-            descriptionEl.setCustomValidity('');
-            descriptionEl.classList.remove('is-invalid');
-                const existingFeedback = descriptionEl.nextElementSibling;
-                if (existingFeedback && existingFeedback.classList.contains('invalid-feedback')) {
-                existingFeedback.remove();
-            }
-        }
-        }
-
-        // This checks all form elements for HTML5 validation (required, pattern, etc.)
-        if (!form.checkValidity()) {
-            form.classList.add('was-validated'); // Bootstrap class (optional)
-            // Find first invalid element
-            const firstInvalid = form.querySelector(':invalid');
-
-            if (firstInvalid) {
-                // Scroll to and focus the first invalid input
-                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                firstInvalid.focus();
-                // You can add specific handling for pattern errors:
-                if (firstInvalid.validity.patternMismatch) {
-                    firstInvalid.setCustomValidity('Please match the requested format');
-                    firstInvalid.reportValidity();
+            if (plainText.length < 100 || plainText.length > 500) {
+                let message = 'Description must be between 100 and 500 characters.';
+                if (plainText.length < 100) {
+                    message = 'Please enter a description more than 100 characters.';
+                } else if (plainText.length > 500) {
+                    message = 'The description must not be greater than 500 characters.';
                 }
+
+                descriptionEl.setCustomValidity(message);
+                descriptionEl.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.id = feedbackId;
+                feedback.innerText = message;
+
+                document.getElementById('cke_description')?.insertAdjacentElement('afterend', feedback);
+                isValid = false;
+            } else {
+                descriptionEl.setCustomValidity('');
+                descriptionEl.classList.remove('is-invalid');
             }
-            return; // Stop here if any field is invalid
         }
 
-        // Clean up previously added dynamic hidden inputs
-        const oldInputs = form.querySelectorAll('.dynamic-hidden-file');
-        oldInputs.forEach(input => input.remove());
 
-        // If no images, submit immediately
-        if (selectedFiles.length === 0) {
-            // Remove any existing <input name="work_photos[]"> from the form
-            const inputsToRemove = form.querySelectorAll('input[name="work_photos[]"]');
-            inputsToRemove.forEach(input => input.remove());
-            form.submit();
+        if (!form.checkValidity() || !isValid) {
+            form.classList.add('was-validated');
             return;
         }
 
-        // Convert selectedFiles to base64 and append as hidden inputs
-        let loaded = 0;
-        const formData = new FormData(form); // get all fields
-
-        // Remove default file input if needed (optional)
-        formData.delete('work_photos[]');
-
-        // Add only selectedFiles
-        selectedFiles.forEach((file, index) => {
+        const formData = new FormData(form);
+        selectedFiles.forEach(file => {
             formData.append('work_photos[]', file);
         });
 
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
-        if (csrfToken) {
-            formData.append('_token', csrfToken);
-        }
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+            if (csrfToken) formData.append('_token', csrfToken);
 
-        // Submit form manually by creating a temporary form
-        const tempForm = document.createElement('form');
-        tempForm.action = form.action;
-        tempForm.method = form.method;
-        tempForm.enctype = 'multipart/form-data';
-        tempForm.style.display = 'none';
+            const response = await fetch(form.action, {
+                method: form.method,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData,
+            });
 
-        // Convert FormData to actual inputs
-        for (const [key, value] of formData.entries()) {
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = key;
-            if (value instanceof File) {
-                // For files, use a file input
-                const fileInput = document.createElement('input');
-                fileInput.type = 'file';
-                fileInput.name = key;
-                // Cannot set files directly in JS, skip and rely on server FormData
-                continue; // can't append File inputs this way, see below note
-            } else {
-                input.value = value;
-            }
-            tempForm.appendChild(input);
-        }
-
-        // Unfortunately, you cannot append File objects to a DOM form input directly in JS.
-        // So we must fallback to using `fetch` here if files must be submitted.
-
-        // Fallback to fetch
-        fetch(form.action, {
-            method: form.method,
-            body: formData,
-        }).then(response => {
-            if (response.redirected) {
-                window.location.href = response.url; // mimic normal submit
-                credentials: 'same-origin' // required for cookies and CSRF
-            } else {
-                return response.text().then(html => {
+            if (response.ok) {
+                const redirectURL = response.url;
+                if (response.redirected) {
+                    window.location.href = redirectURL;
+                } else {
+                    const html = await response.text();
                     document.documentElement.innerHTML = html;
-                });
-            }
-        }).catch(err => {
-            console.error("Upload failed", err);
-            //const errorText = await err?.response?.text?.() || '';
-            //console.error("Upload failed", err, errorText);
-            //alert("An error occurred while submitting the form.");
-        });
-
-        /*selectedFiles.forEach((file, index) => {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const hiddenInput = document.createElement('input');
-                hiddenInput.type = 'hidden';
-                hiddenInput.name = 'work_photos_base64[]';
-                hiddenInput.value = e.target.result;
-                hiddenInput.classList.add('dynamic-hidden-file');
-                form.appendChild(hiddenInput);
-
-                loaded++;
-                if (loaded === selectedFiles.length) {
-                    form.submit(); // submit after all base64 strings added
                 }
-            };
-            reader.readAsDataURL(file);
-        });*/
+            } else {
+                const errorText = await response.text();
+                console.error('Form submission failed:', errorText);
+                alert('Submission failed. Please try again.');
+            }
+        } catch (err) {
+            console.error('Submission error:', err);
+            alert('Something went wrong while submitting the form.');
+        }
     });
-}
+});
 
 
 // Open file input when clicking on cropper area
