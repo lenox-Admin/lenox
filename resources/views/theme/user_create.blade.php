@@ -25,7 +25,10 @@
                         </div>
                     @endif
 
-                    {{ Form::open(['route'=>'user.store', 'role'=> 'form']) }}
+                    {{-- {{ Form::open(['route'=>'user.store', 'role'=> 'form']) }} --}}
+                    <form action="{{ route('user.store') }}" method="POST" role="form">
+                        @csrf
+
                     <div class="row">
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('first_name')? 'has-error':'' }} ">
@@ -88,7 +91,8 @@
                         <div class="col-xs-12"><input type="submit" value="Sign Up" class="btn btn-primary" tabindex="19"></div>
                     </div>
                     </div>
-                    {{ Form::close() }}
+                    {{-- {{ Form::close() }} --}}
+                </form>
                 </div>  
             </div>
             <h3 class="authTitle">Already Registered? <a href="{{ route('login') }}">Login</a></h3> 
