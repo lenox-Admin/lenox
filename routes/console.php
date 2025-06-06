@@ -1,13 +1,12 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
-
 
 app(Schedule::class)->command('ads:check-expiry')->everyMinute();
 
@@ -19,6 +18,6 @@ Artisan::command('inspire', function () {
 // ✅ Cron Scheduling for Laravel 11
 app(Schedule::class)->command('cron:test')->everyMinute();
 
-//app(Schedule::class)->command('ads:check-expiry')->dailyAt('06:00');
+// app(Schedule::class)->command('ads:check-expiry')->dailyAt('06:00');
 
 app(Schedule::class)->command('ads:save-search-alert')->dailyAt('08:00');
