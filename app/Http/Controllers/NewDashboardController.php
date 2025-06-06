@@ -7,7 +7,7 @@ use App\Contact_query;
 use App\Media;
 use App\SaveSearch;
 use App\SharedProperty;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

@@ -6,7 +6,7 @@ use App\Ad;
 use App\Contact_query;
 use App\Payment;
 use App\Report_ad;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
