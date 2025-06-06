@@ -18,7 +18,7 @@ class VerificationController extends Controller
                 ->with('error', 'Invalid or expired verification link.');
         }
 
-        $user->is_email_verified = 1;
+        $user->is_email_verified = '1';
         $user->email_token = null;
         $user->save();
 
