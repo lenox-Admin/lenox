@@ -10,7 +10,7 @@ use App\Media;
 use App\SaveSearch;
 use App\Services\EmailVerificationService;
 // use App\Models\User;
-use APp\Models\User;
+use App\Models\User;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\JsonResponse;
