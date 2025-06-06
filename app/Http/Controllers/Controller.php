@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-
 class Controller
 {
-
     public $theme = '';
 
     public function __construct()

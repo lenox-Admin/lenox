@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
 use App\Http\Controllers\Controller;
 use Closure;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Message;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\Password;
 
 class PasswordController extends Controller implements HasMiddleware
