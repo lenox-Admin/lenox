@@ -7,6 +7,7 @@ use App\Option;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
 
         try {
             if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
-                \Illuminate\Support\Facades\URL::forceScheme('https');
+                URL::forceScheme('https');
             }
 
             DB::connection()->getPdo();
