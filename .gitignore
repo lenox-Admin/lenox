@@ -24,3 +24,5 @@ storage
 uploads
 files
 pdf
+/storage/pail
+/.nova
