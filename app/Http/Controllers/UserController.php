@@ -9,8 +9,7 @@ use App\Favorite;
 use App\Media;
 use App\SaveSearch;
 use App\Services\EmailVerificationService;
-// use App\Models\User;
-use App\Models\User;
+use App\User;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\JsonResponse;
@@ -2369,7 +2368,7 @@ class UserController extends Controller
         $user = User::find($user_id);
 
         $rating = new Rating;
-        $rating->rateable_type = \App\Models\User::class;
+        $rating->rateable_type = \App\User::class;
         $rating->rating = $request->rating;
         $rating->user_id = $user_id;
         $rating->rateable_id = $request->rateable_id;

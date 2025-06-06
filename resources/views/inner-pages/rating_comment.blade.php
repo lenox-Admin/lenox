@@ -1,7 +1,7 @@
 
 @php
 $userDetails = null;
-$userDetails = \App\Models\User::find($rate->user_id);
+$userDetails = \App\User::find($rate->user_id);
 @endphp
 <div class="votes mb-3">
     @if (!empty($rate->title))

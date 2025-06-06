@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Contact_query;
 use App\Media;
-use App\Models\User;
+use App\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;

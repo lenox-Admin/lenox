@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Media;
-use App\Models\User;
+use App\User;
 use Auth;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

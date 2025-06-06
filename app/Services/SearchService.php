@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Ad;
 use App\SaveSearch;
-use App\Models\User;
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;

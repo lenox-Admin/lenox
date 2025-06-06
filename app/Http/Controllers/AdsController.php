@@ -14,7 +14,7 @@ use App\Report_ad;
 use App\Services\SearchService;
 use App\State;
 use App\Sub_Category;
-use App\Models\User;
+use App\User;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\RedirectResponse;
