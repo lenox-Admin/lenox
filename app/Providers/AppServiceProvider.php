@@ -1,14 +1,14 @@
 <?php
-
+ 
 namespace App\Providers;
-
+ 
 use App\Constants;
 use App\Option;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-
+ 
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,26 +19,26 @@ class AppServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/home';
-
+ 
     /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
-
+ 
         try {
             if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
-                URL::forceScheme('https');
+                \Illuminate\Support\Facades\URL::forceScheme('https');
             }
-
+ 
             DB::connection()->getPdo();
-
+ 
             $options = Option::all()->pluck('option_value', 'option_key')->toArray();
-
+ 
             $allOptions = [];
             $allOptions['options'] = $options;
             config($allOptions);
-
+ 
             /**
              * Set dynamic configuration for third party services
              */
@@ -65,22 +65,22 @@ class AppServiceProvider extends ServiceProvider
                     'redirect' => url('login/google-callback'),
                 ],
             ];
-
+ 
             $generalConfig = [
                 'app.name' => get_option('site_name'),
             ];
-
+ 
             config($amazonS3Config);
             config($facebookConfig);
             config($googleConfig);
             config($generalConfig);
-
+ 
             // dd(config('app.name'));
-
+ 
             view()->composer('*', function ($view) {
                 $header_menu_pages = config('header_menu_pages');
                 $show_in_footer_menu = config('show_in_footer_menu');
-
+ 
                 $enable_monetize = get_option('enable_monetize');
                 $loggedUser = null;
                 if (Auth::check()) {
@@ -91,9 +91,9 @@ class AppServiceProvider extends ServiceProvider
         } catch (\Exception $exception) {
             //
         }
-
+ 
     }
-
+ 
     /**
      * Register any application services.
      */
