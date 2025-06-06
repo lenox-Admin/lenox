@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -56,32 +57,38 @@ class Ad extends Model
         return $this->belongsTo(Brand::class);
     }
 
-    public function scopeActivePremium($query)
+    #[Scope]
+    protected function activePremium($query)
     {
         return $query->whereStatus('1')->wherePricePlan('premium');
     }
 
-    public function scopeActiveRegular($query)
+    #[Scope]
+    protected function activeRegular($query)
     {
         return $query->whereStatus('1')->wherePricePlan('regular');
     }
 
-    public function scopeActiveUrgent($query)
+    #[Scope]
+    protected function activeUrgent($query)
     {
         return $query->whereStatus('1')->whereMarkAdUrgent('1');
     }
 
-    public function scopeActive($query)
+    #[Scope]
+    protected function active($query)
     {
         return $query->whereStatus('1');
     }
 
-    public function scopeBusiness($query)
+    #[Scope]
+    protected function business($query)
     {
         return $query->whereType('business');
     }
 
-    public function scopePersonal($query)
+    #[Scope]
+    protected function personal($query)
     {
         return $query->whereType('personal');
     }
