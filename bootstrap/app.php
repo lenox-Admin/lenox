@@ -8,7 +8,6 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withProviders([
         \Barryvdh\Debugbar\ServiceProvider::class,
-        \Intervention\Image\ImageServiceProvider::class,
         \Laravel\Socialite\SocialiteServiceProvider::class,
         \Yajra\Datatables\DataTablesServiceProvider::class,
         \Maatwebsite\Excel\ExcelServiceProvider::class,
