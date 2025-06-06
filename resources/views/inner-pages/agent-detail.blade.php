@@ -519,7 +519,6 @@
                             </div>
                         </div>
                     </div>
-                    {{-- {!! Form::open(['id' => 'replyByEmailForm']) !!} --}}
                     <form id="replyByEmailForm" method="POST">
                     @csrf
                     <div class="d-flex rowfirst">

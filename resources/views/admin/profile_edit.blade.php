@@ -75,7 +75,8 @@
                 
                 @include('admin.flash_msg')
                 
-                        {!! Form::open(['class'=>'form-horizontal', 'files'=>'true']) !!}
+                        <form method="POST" class="form-horizontal">
+                            @csrf
                         
                         <div class="accordion">
                             <ul>
@@ -1046,7 +1047,7 @@
                         </div>
                     </div>
 
-                    {!! Form::close() !!}
+                </form>
                 </div>
 @endsection
 

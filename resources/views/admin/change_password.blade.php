@@ -21,10 +21,8 @@
                 <div class="row">
                     <div class="col-sm-8 col-sm-offset-1 col-xs-12">
 
-
-
-
-                        {!! Form::open(['class' => 'form-horizontal']) !!}
+                        <form method="POST" class="form-horizontal">
+                            @csrf
 
                         <div class="form-group {{ $errors->has('old_password')? 'has-error' : '' }}">
                             <label class="col-sm-3 control-label" for="old_password">@lang('app.old_password') *</label>

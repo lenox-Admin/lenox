@@ -11,12 +11,14 @@ $title }} | @endif @parent @endsection
 <div class="container">
     <div class="row">
         <div class="col-md-12">
-            {!! Form::open([ 'route' => [ 'images_store', $ad->id ], 'files' => true, 'enctype' => 'multipart/form-data', 'class' => 'dropzone', 'id' => 'image-upload' ]) !!}
-            <div>
-                <h3>Upload / Add Your Images</h3>
-            </div>
+            <form method="POST" action="{{ route('images_store', $ad->id) }}" enctype="multipart/form-data" class="form-horizontal" id='image-upload'>
+                @csrf
+
+                <div>
+                    <h3>Upload / Add Your Images</h3>
+                </div>
             
-            {!! Form::close() !!}
+            </form>
                         <p>&nbsp;</p>
 					<div align="center">
 						<a href="{{ url('/dashboard/u/posts/images/') }}/{{ $ad->id }}" class="btn btn-primary">Finished</a>

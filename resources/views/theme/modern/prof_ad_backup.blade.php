@@ -353,7 +353,8 @@ a.button-contact:hover{
         </div>
         <div class="col-md-3" style="background-color: #ececec";>
             <h4 align="center">Ask {{ ucwords($user->first_name) }} a Question</h4>
-        {!! Form::open(['id' => 'replyByEmailForm']) !!}
+                        <form id="replyByEmailForm" method="POST">
+                        @csrf
                             <div class="form-group">
                                 <label for="name" class="control-label">@lang('app.name'):</label>
                                 <input type="text" class="form-control" id="name" name="name" data-validation="required">
@@ -679,7 +680,8 @@ a.button-contact:hover{
                             <h4 class="modal-title"></h4>
                         </div>
         
-                        {!! Form::open(['id' => 'replyByEmailForm']) !!}
+                        <form id="replyByEmailForm" method="POST">
+                            @csrf
                         <div class="modal-body">
                             <div class="form-group">
                                 <label for="name" class="control-label">@lang('app.name'):</label>
@@ -728,7 +730,9 @@ a.button-contact:hover{
                             <h4 class="modal-title"></h4>
                         </div>
                 
-                        {!! Form::open(['id' => 'recommendForm']) !!}
+                        <form id="replyByEmailForm" method="POST">
+                            @csrf
+                        
                         <div class="modal-body">
                             <div class="form-group">
                                 <label for="name" class="control-label">@lang('app.name') To Send Info:</label>

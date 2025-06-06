@@ -19,8 +19,9 @@
                 
                 <legend>Company Info</legend>
                 
-                {!! Form::open(['class'=>'form-horizontal', 'files'=>'true']) !!}
-                
+                <form method="POST" enctype="multipart/form-data" class="form-horizontal">
+                    @csrf
+
                 <div class="row">
                     <div class="col">
                         <input type="text" class="form-control" placeholder="First name">
@@ -414,7 +415,7 @@
                             </div>
                         </div>
 
-                        {!! Form::close() !!}
+                    </form>
             </div>
         </div>
 @endsection

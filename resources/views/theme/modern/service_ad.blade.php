@@ -290,7 +290,8 @@ td {
                     <h4 class="modal-title"></h4>
                 </div>
 
-                {!! Form::open(['id' => 'replyByEmailForm']) !!}
+                <form id="replyByEmailForm" method="POST">
+                    @csrf
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="name" class="control-label">@lang('app.name'):</label>

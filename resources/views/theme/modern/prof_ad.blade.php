@@ -545,7 +545,9 @@
                             </div>
                         </div>
                     </div>
-                    {!! Form::open(['id' => 'replyByEmailForm']) !!}
+                    <form id="replyByEmailForm" method="POST">
+                    @csrf
+
                     <div class="form-group">
                         <label for="name" class="control-label">@lang('app.name'):</label>
                         <input type="text" class="form-control" id="name" name="name"

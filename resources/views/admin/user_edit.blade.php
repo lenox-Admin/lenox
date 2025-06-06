@@ -20,8 +20,9 @@
                 <div class="row">
                     <div class="col-xs-12">
 
-                        {!! Form::open(['class'=>'form-horizontal', 'files'=>'true']) !!}
-@if(!$lUser->is_saveuser())
+                        <form method="POST" class="form-horizontal">
+                            @csrf
+                        @if(!$lUser->is_saveuser())
                         <div class="form-group {{ $errors->has('name')? 'has-error':'' }}">
                             <label for="name" class="col-sm-4 control-label">@lang('app.name')</label>
                             <div class="col-sm-8">
@@ -420,7 +421,7 @@
                                 {!! $errors->has('uh')? '<p class="help-block">'.$errors->first('uh').'</p>':'' !!}
                             </div>
                         </div>
-@endif
+                        @endif
                         <hr />
                         <b>Social Media Links</b>
                         
@@ -454,7 +455,7 @@
                             </div>
                         </div>
 
-                        {!! Form::close() !!}
+                    </form>
 
                     </div>
                 </div>
