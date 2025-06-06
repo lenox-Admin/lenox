@@ -23,13 +23,18 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Redirect guests to login
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
+        // Redirect authenticated users to AppServiceProvider::HOME
+        $middleware->redirectUsersTo(fn () => AppServiceProvider::HOME);
+
+        // CSRF Exceptions
         $middleware->validateCsrfTokens(except: [
             'dashboard/u/posts/checkout/*/payment-success',
         ]);
 
+        // Custom middleware
         $middleware->web(\App\Http\Middleware\SetApplicationLanguage::class);
 
         $middleware->throttleApi();
@@ -41,5 +46,6 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
-    })->create();
+        // Define global exception handling if needed
+    })
+    ->create();
