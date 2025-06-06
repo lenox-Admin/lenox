@@ -359,8 +359,8 @@ $title }} | @endif @parent @endsection
                             <div class="col-sm-8">
                                 <select class="form-control select2" id="city_select" name="city">
                                     <option value="">@lang('app.select_a_city')</option>
-                                    @if($previous_cities->count() > 0) @foreach($previous_cities as
-                                    $city)
+                                    @if($previous_cities->count() > 0) 
+                                    @foreach($previous_cities as $city)
                                     <option value="{{ $city->id }}" {{ $ad->city_id == $city->id ?
                                         'selected':'' }}>{{ $city->city_name }}</option> @endforeach
                                     @endif
