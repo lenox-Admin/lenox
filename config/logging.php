@@ -16,6 +16,13 @@ return [
             'path' => storage_path('logs/saveSearchEmails.log'),
             'level' => 'info',
         ],
+        'daily' => [
+        'driver' => 'daily',
+        'path' => storage_path('logs/laravel.log'),
+        'level' => env('LOG_LEVEL', 'debug'),
+        'days' => 14,
+    ],
+
     ],
 
 ];
