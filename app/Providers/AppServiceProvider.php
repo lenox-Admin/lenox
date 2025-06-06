@@ -1,4 +1,4 @@
-<?php
+        <?php
 
 namespace App\Providers;
 
@@ -26,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
     {
 
         try {
+            if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
+                \Illuminate\Support\Facades\URL::forceScheme('https');
+            }
+
             DB::connection()->getPdo();
 
             $options = Option::all()->pluck('option_value', 'option_key')->toArray();
