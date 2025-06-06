@@ -335,7 +335,7 @@ class UserController extends Controller
             'password_confirmation' => 'required',
             // 'agree'    => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $data = [
             'first_name' => $request->first_name,
@@ -573,14 +573,14 @@ class UserController extends Controller
         $rules = [
             'email' => 'required|email|unique:users,email,'.$user->id,
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $inputs = array_except($request->input(), ['_token', 'photo']);
         $user->update($inputs);
 
         if ($request->hasFile('photo')) {
             $rules = ['photo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -613,7 +613,7 @@ class UserController extends Controller
 
         if ($request->hasFile('agent_logo')) {
             $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('agent_logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -646,7 +646,7 @@ class UserController extends Controller
 
         if ($request->hasFile('company_pdf')) {
             $rules = ['company_pdf' => 'mimes:pdf'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('company_pdf');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -725,14 +725,14 @@ class UserController extends Controller
         $rules = [
             // 'email'    => 'required|email|unique:users,email,'.$user->id,
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $inputs = array_except($request->input(), ['_token', 'photo']);
         $user->update($inputs);
 
         if ($request->hasFile('photo')) {
             $rules = ['photo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -765,7 +765,7 @@ class UserController extends Controller
 
         if ($request->hasFile('agent_logo')) {
             $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('agent_logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -800,7 +800,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo2')) {
             $rules = ['photo2' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo2');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -833,7 +833,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo3')) {
             $rules = ['photo3' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo3');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -866,7 +866,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo4')) {
             $rules = ['photo4' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo4');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -899,7 +899,7 @@ class UserController extends Controller
 
         if ($request->hasFile('photo5')) {
             $rules = ['photo5' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('photo5');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -1071,7 +1071,7 @@ class UserController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $data = [
             'first_name' => $request->first_name,
@@ -1212,7 +1212,7 @@ class UserController extends Controller
             'new_password' => 'required|confirmed',
             'new_password_confirmation' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $old_password = $request->old_password;
         $new_password = $request->new_password;

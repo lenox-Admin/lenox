@@ -50,7 +50,7 @@ class PagesController extends Controller
         $messages = [
             'captcha.captcha' => 'The CAPTCHA code is incorrect. Please try again.',
         ];
-        $this->validate($request, $rules, $messages);
+        $request->validate($rules, $messages);
         Contact_query::create(array_only($request->input(), ['name', 'email', 'question', 'message']));
         try {
             Mail::send('emails.reply_by_email', ['data' => $request->all()], function ($m) {

@@ -75,7 +75,7 @@ class PostController extends Controller
             'title' => 'required',
             'post_content' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $slug = unique_slug($request->title, 'Post');
         $data = [
@@ -114,7 +114,7 @@ class PostController extends Controller
             'title' => 'required',
             'post_content' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
         $page = Post::whereSlug($slug)->first();
 
         $data = [
@@ -216,7 +216,7 @@ class PostController extends Controller
             'title' => 'required',
             'post_content' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $show_in_header_menu = $request->show_in_header_menu ? '1' : '0';
         $show_in_footer_menu = $request->show_in_footer_menu ? '1' : '0';
@@ -271,7 +271,7 @@ class PostController extends Controller
             'title' => 'required',
             'post_content' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
         $page = Post::whereSlug($slug)->first();
 
         $show_in_header_menu = $request->show_in_header_menu ? '1' : '0';

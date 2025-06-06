@@ -1433,7 +1433,7 @@ class AdsController extends Controller
 
         ];
 
-        $this->validate($request, $rules);
+        $request->validate($rules);
         $title = $request->ad_title;
         $slug = unique_slug($title);
 
@@ -2005,7 +2005,7 @@ class AdsController extends Controller
 
         if ($request->hasFile('pmc_logo')) {
             $rules = ['pmc_logo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('pmc_logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
@@ -4170,7 +4170,7 @@ class AdsController extends Controller
             ];
         }
 
-        $this->validate($request, $rules);
+        $request->validate($rules);
         $status = 1;
         $user_id = Auth::user()->id;
         $state_id = 1;
@@ -4325,7 +4325,7 @@ class AdsController extends Controller
 
         // dd($request);
 
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $data = [
             'square_unit_space' => $request->square_unit_space,

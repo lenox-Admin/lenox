@@ -22,7 +22,7 @@ class LanguageController extends Controller
             'language_name' => 'required',
             'language_code' => 'required|max:5',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $language_exist = Language::where('language_name', $request->language_name)->orWhere('language_code', $request->language_code)->first();
         if ($language_exist) {
