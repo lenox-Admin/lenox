@@ -43,7 +43,7 @@ class CategoriesController extends Controller
         $rules = [
             'category_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $data = [
             'category_name' => $request->category_name,
@@ -95,7 +95,7 @@ class CategoriesController extends Controller
         $rules = [
             'category_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $data = [
             'category_name' => $request->category_name,

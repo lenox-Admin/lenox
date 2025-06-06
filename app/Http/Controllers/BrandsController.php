@@ -40,7 +40,7 @@ class BrandsController extends Controller
         $rules = [
             'brand_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $slug = str_slug($request->brand_name);
         $duplicate = Brand::where('brand_slug', $slug)->count();
@@ -90,7 +90,7 @@ class BrandsController extends Controller
         $rules = [
             'brand_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $slug = str_slug($request->brand_name);
         $duplicate = Brand::where('brand_slug', $slug)->count();

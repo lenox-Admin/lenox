@@ -46,7 +46,7 @@ class PasswordController extends Controller
      */
     public function sendResetLinkEmail(Request $request)
     {
-        $this->validate($request, ['email' => 'required|email']);
+        $request->validate(['email' => 'required|email']);
 
         /*
                 //Send email to Merchant about this joined

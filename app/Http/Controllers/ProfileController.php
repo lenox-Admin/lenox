@@ -98,7 +98,7 @@ class ProfileController extends Controller
         $user = Auth::user();
         if ($request->hasFile('profile_image')) {
             $rules = ['profile_image' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('profile_image');
             $extension = $image->getClientOriginalExtension();
@@ -136,7 +136,7 @@ class ProfileController extends Controller
 
         if ($request->hasFile('agent_logo')) {
             $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('agent_logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());

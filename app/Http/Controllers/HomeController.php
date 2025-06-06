@@ -53,7 +53,7 @@ class HomeController extends Controller
             'phone' => 'required',
             'message' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
         dd($request);
         Contact_query::create(array_only($request->input(), ['name', 'email', 'phone', 'message']));
         mail('ronmellojr@gmail.com', 'Contact Query', $request->message);

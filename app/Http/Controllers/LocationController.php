@@ -39,7 +39,7 @@ class LocationController extends Controller
             'country_id' => 'required',
             'state_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $duplicate = State::whereStateName($request->state_name)->count();
         if ($duplicate > 0) {
@@ -73,7 +73,7 @@ class LocationController extends Controller
             'country_id' => 'required',
             'state_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $duplicate = State::whereStateName($request->state_name)->where('id', '!=', $id)->count();
         if ($duplicate > 0) {
@@ -122,7 +122,7 @@ class LocationController extends Controller
             'state' => 'required',
             'city_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $duplicate = City::whereCityName($request->city_name)->count();
         if ($duplicate > 0) {
@@ -167,7 +167,7 @@ class LocationController extends Controller
             'state' => 'required',
             'city_name' => 'required',
         ];
-        $this->validate($request, $rules);
+        $request->validate($rules);
 
         $duplicate = City::whereCityName($request->city_name)->where('id', '!=', $id)->count();
         if ($duplicate > 0) {

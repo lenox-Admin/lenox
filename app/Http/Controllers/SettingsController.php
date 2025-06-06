@@ -63,7 +63,7 @@ class SettingsController extends Controller
 
         if ($request->hasFile('logo')) {
             $rules = ['logo' => 'mimes:jpeg,jpg,png'];
-            $this->validate($request, $rules);
+            $request->validate($rules);
 
             $image = $request->file('logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
