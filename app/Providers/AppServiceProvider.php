@@ -1,14 +1,14 @@
 <?php
- 
+
 namespace App\Providers;
- 
+
 use App\Constants;
 use App\Option;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
- 
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,30 +19,30 @@ class AppServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/home';
- 
+
     /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
- 
+        // ✅ Enforce HTTPS if behind a proxy or SSL termination
+        if (
+            request()->isSecure() ||
+            request()->server('HTTP_X_FORWARDED_PROTO') === 'https'
+        ) {
+            URL::forceScheme('https');
+        }
+
         try {
-            if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
-                \Illuminate\Support\Facades\URL::forceScheme('https');
-            }
- 
+            // ✅ Check database connection
             DB::connection()->getPdo();
- 
-            $options = Option::all()->pluck('option_value', 'option_key')->toArray();
- 
-            $allOptions = [];
-            $allOptions['options'] = $options;
-            config($allOptions);
- 
-            /**
-             * Set dynamic configuration for third party services
-             */
-            $amazonS3Config = [
+
+            // ✅ Load options from DB
+            $options = Option::pluck('option_value', 'option_key')->toArray();
+            config(['options' => $options]);
+
+            // ✅ Dynamically configure services using DB options
+            config([
                 'filesystems.disks.s3' => [
                     'driver' => 's3',
                     'key' => get_option('amazon_key'),
@@ -50,57 +50,39 @@ class AppServiceProvider extends ServiceProvider
                     'region' => get_option('amazon_region'),
                     'bucket' => get_option('bucket'),
                 ],
-            ];
-            $facebookConfig = [
                 'services.facebook' => [
                     'client_id' => get_option('fb_app_id'),
                     'client_secret' => get_option('fb_app_secret'),
                     'redirect' => url('login/facebook-callback'),
                 ],
-            ];
-            $googleConfig = [
                 'services.google' => [
                     'client_id' => get_option('google_client_id'),
                     'client_secret' => get_option('google_client_secret'),
                     'redirect' => url('login/google-callback'),
                 ],
-            ];
- 
-            $generalConfig = [
                 'app.name' => get_option('site_name'),
-            ];
- 
-            config($amazonS3Config);
-            config($facebookConfig);
-            config($googleConfig);
-            config($generalConfig);
- 
-            // dd(config('app.name'));
- 
+            ]);
+
+            // ✅ Share global variables with all views
             view()->composer('*', function ($view) {
-                $header_menu_pages = config('header_menu_pages');
-                $show_in_footer_menu = config('show_in_footer_menu');
- 
-                $enable_monetize = get_option('enable_monetize');
-                $loggedUser = null;
-                if (Auth::check()) {
-                    $loggedUser = Auth::user();
-                }
-                $view->with(['lUser' => $loggedUser, 'enable_monetize' => $enable_monetize]);
+                $view->with([
+                    'lUser' => Auth::user(),
+                    'enable_monetize' => get_option('enable_monetize'),
+                ]);
             });
-        } catch (\Exception $exception) {
-            //
+
+        } catch (\Throwable $e) {
+            // ⚠️ Log the error if needed
+            // logger()->error('Boot error in AppServiceProvider: ' . $e->getMessage());
         }
- 
     }
- 
+
     /**
      * Register any application services.
      */
     public function register(): void
     {
-        $this->app->singleton('constants', function () {
-            return new Constants;
-        });
+        // ✅ Bind constants globally
+        $this->app->singleton(Constants::class, fn () => new Constants());
     }
 }
