@@ -16,6 +16,7 @@ return [
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         'Redis' => Illuminate\Support\Facades\Redis::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+        'Image' => Intervention\Image\Facades\Image::class,
     ])->toArray(),
 
     'twilio' => [

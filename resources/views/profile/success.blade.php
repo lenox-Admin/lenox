@@ -6,10 +6,10 @@
                 <img class="div-shadow" src="{{ asset('assets/images/green-check.png') }}" />
                 <h4>
                     Congratulations. <br> Your profile is complete</h4>
-                <p>
+                {{-- <p>
                     Display a message here that prompts <br>
                     users to add all of their properties
-                </p>
+                </p> --}}
             </div>
             @if($user->is_prof())
                 <div class="col-sm-5">

@@ -396,8 +396,10 @@ class SearchService
      */
     public static function getPropertyDetails(int $propertyId): ?array
     {
-        return Ad::find($propertyId);
+        $ad = Ad::find($propertyId);
+        return $ad ? $ad->toArray() : null;
     }
+
 
     /**
      * Get all saved searches from the database
@@ -410,7 +412,7 @@ class SearchService
             ->where('alert', 'rightAway')
             ->when(! empty($excludeUser->id), function ($query) use ($excludeUser) {
                 $query->where('user_id', '!=', $excludeUser->id);
-            })->whereNotNull('query_param')->get();
+            })->whereNotNull('query_param')->get()->toArray();;
     }
 
     /**

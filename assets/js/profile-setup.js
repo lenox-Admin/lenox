@@ -109,16 +109,16 @@ function validateCurrentTab($this) {
     });
 
     // URL validation
-    $this.closest('.tab').find('.url-input').each(function () {
-        if ($(this).val() && !isValidUrl($(this).val())) {
-            $(this).addClass('is-invalid');
-            $(this).next('.invalid-feedback').show();
-            valid = false;
-            if (!firstInvalidElement) {
-                firstInvalidElement = $(this);
-            }
-        }
-    });
+    // $this.closest('.tab').find('.url-input').each(function () {
+    //     if ($(this).val() && !isValidUrl($(this).val())) {
+    //         $(this).addClass('is-invalid');
+    //         $(this).next('.invalid-feedback').show();
+    //         valid = false;
+    //         if (!firstInvalidElement) {
+    //             firstInvalidElement = $(this);
+    //         }
+    //     }
+    // });
 
     // Character limit validation (30 chars max)
     $this.closest('.tab').find('.limit-30').each(function () {
@@ -187,31 +187,46 @@ $(document).on('input', "input[data-type='number']", function() {
 });
 
 document.addEventListener('input', function (e) {
-  const el = e.target;
-  const val = el.value;
+    const el = e.target;
+    let val = el.value;
 
-  // Get selected user type
-  const userType = document.querySelector('input[name="user_type"]:checked')?.value;
+    // Get selected user type
+    const userType = document.querySelector('input[name="user_type"]:checked')?.value;
 
-  // Only apply restrictions if user type is 'agent' or 'prof'
-  if (userType === 'agent' || userType === 'prof') {
-    if (el.classList.contains('limit-20-alpha-numeric')) {
-      el.value = val.replace(/[^a-zA-Z0-9&., ]/g, '').slice(0, 20);
-    } else if (el.classList.contains('limit-20')) {
-      el.value = val.slice(0, 20);
-    } else if (el.classList.contains('limit-0-99')) {
-      el.value = val.replace(/[^0-9]/g, '').slice(0, 2);
-    } else if (el.classList.contains('limit-50')) {
-      el.value = val.slice(0, 50);
-    } else if (el.classList.contains('limit-100')) {
-      el.value = val.slice(0, 100);
-    } else if (el.classList.contains('limit-9-digits')) {
-      el.value = val.replace(/\D/g, '').slice(0, 9);
-    } else if (el.classList.contains('limit-license')) {
-      el.value = val.replace(/[^a-zA-Z0-9\-\/]/g, '').slice(0, 20);
+    // Only apply restrictions if user type is 'agent' or 'prof'
+    if (userType === 'agent' || userType === 'prof') {
+        if (el.classList.contains('limit-20-alpha-numeric')) {
+            el.value = val.replace(/[^a-zA-Z0-9&., ]/g, '').slice(0, 20);
+        } else if (el.classList.contains('limit-20')) {
+            el.value = val.slice(0, 20);
+        } else if (el.classList.contains('limit-0-99')) {
+            el.value = val.replace(/[^0-9]/g, '').slice(0, 2);
+        } else if (el.classList.contains('limit-50')) {
+            el.value = val.slice(0, 50);
+        } else if (el.classList.contains('limit-100')) {
+            el.value = val.slice(0, 100);
+        } else if (el.classList.contains('limit-license')) {
+            el.value = val.replace(/[^a-zA-Z0-9\-\/]/g, '').slice(0, 20);
+        } else if (el.classList.contains('limit-9-digits')) {
+            // Get only digits (strip commas etc.)
+            let digitsOnly = val.replace(/\D/g, '');
+
+            // Limit to 9 digits
+            if (digitsOnly.length > 9) {
+                digitsOnly = digitsOnly.slice(0, 9);
+            }
+
+            // Format with commas
+            el.value = formatNumber(digitsOnly);
+        }
     }
-  }
 });
+
+function formatNumber(value) {
+    return value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+
 
 /*document.querySelectorAll('.limit-20-alpha-numeric').forEach(function (input) {
     input.addEventListener('input', function () {

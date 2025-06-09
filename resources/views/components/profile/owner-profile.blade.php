@@ -609,7 +609,7 @@ input[type='file'] {
                         @if (!$userData->is_landlord())
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Company Name *</label>
-                                <input type="text" class="form-control" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
+                                <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
                                 <div class="invalid-feedback">Please enter a valid company name</div>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -682,12 +682,12 @@ input[type='file'] {
                         </div>
                         <div class="col-md-3 mb-3">
                             <label for="website-id" class="form-label">Website</label>
-                            <input type="url" class="form-control url-input" id="website-id" pattern="https?://.+" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
+                            <input type="text" class="form-control url-input" id="website-id" name="website" value="{{ $userData->website }}" placeholder="Enter your website URL">
                             <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
-                            <label class="form-label">Description</label>
-                            <textarea class="form-control" rows="4" placeholder="Enter your description here" name="description" id="description">{{ $userData->description }}</textarea>
+                            <label class="form-label">Descriptionssssss</label>
+                            <textarea class="form-control" placeholder="Enter your description here" name="description" id="description">{{ $userData->description }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -700,7 +700,7 @@ input[type='file'] {
                     <div class="row g-4">
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Twitter</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
                             <div class="invalid-feedback">Please enter a valid Twitter URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
@@ -745,7 +745,7 @@ input[type='file'] {
                     <div class="row g-3">
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Main Video URL</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}" >
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}" >
                             <div class="invalid-feedback">Please enter a valid Url</div>
                         </div>
                     </div>

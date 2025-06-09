@@ -172,4 +172,13 @@ $(document).ready(function(){
         principal: '200,000',
         rate: '5.0'
     });
+
+    // Add comma formatting to Purchase Price input
+    $(document).on('input', '#purchasePrice', function () {
+        let value = $(this).val().replace(/,/g, '');
+        if (!isNaN(value) && value.length > 0) {
+            const formatted = parseFloat(value).toLocaleString('en-US');
+            $(this).val(formatted);
+        }
+    });
 });

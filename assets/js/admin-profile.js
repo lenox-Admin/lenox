@@ -667,28 +667,28 @@ document.addEventListener("DOMContentLoaded", () => {
             const feedbackId = 'desc-feedback';
             document.getElementById(feedbackId)?.remove();
 
-            if (plainText.length < 100 || plainText.length > 500) {
-                let message = 'Description must be between 100 and 500 characters.';
-                if (plainText.length < 100) {
-                    message = 'Please enter a description more than 100 characters.';
-                } else if (plainText.length > 500) {
-                    message = 'The description must not be greater than 500 characters.';
-                }
+            // if (plainText.length < 100 || plainText.length > 500) {
+            //     let message = 'Description must be between 100 and 500 characters.';
+            //     if (plainText.length < 100) {
+            //         message = 'Please enter a description more than 100 characters.';
+            //     } else if (plainText.length > 500) {
+            //         message = 'The description must not be greater than 500 characters.';
+            //     }
 
-                descriptionEl.setCustomValidity(message);
-                descriptionEl.classList.add('is-invalid');
+            //     descriptionEl.setCustomValidity(message);
+            //     descriptionEl.classList.add('is-invalid');
 
-                const feedback = document.createElement('div');
-                feedback.className = 'invalid-feedback';
-                feedback.id = feedbackId;
-                feedback.innerText = message;
+            //     const feedback = document.createElement('div');
+            //     feedback.className = 'invalid-feedback';
+            //     feedback.id = feedbackId;
+            //     feedback.innerText = message;
 
-                document.getElementById('cke_description')?.insertAdjacentElement('afterend', feedback);
-                isValid = false;
-            } else {
-                descriptionEl.setCustomValidity('');
-                descriptionEl.classList.remove('is-invalid');
-            }
+            //     document.getElementById('cke_description')?.insertAdjacentElement('afterend', feedback);
+            //     isValid = false;
+            // } else {
+            //     descriptionEl.setCustomValidity('');
+            //     descriptionEl.classList.remove('is-invalid');
+            // }
         }
 
 

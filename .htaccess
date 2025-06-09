@@ -4,15 +4,26 @@
     </IfModule>
 
     RewriteEngine On
-    #RewriteBase /home/ronmel5/1-800/public/
-   # change above to your site i.e.,  RewriteBase /whatever/public/
+
+    # Optional: Set base if hosted in a subdirectory (uncomment and adjust if needed)
+    # RewriteBase /your-subdirectory/
 
     # Redirect Trailing Slashes...
-    RewriteRule ^(.*)/$ /$1 [L,R=301]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
 
-    # Handle Front Controller...
+    # Allow access to files in public directoryPprp
+    RewriteCond %{REQUEST_URI} !^/public/
+
+    # Serve uploaded/static files directly (e.g., /uploads/avatar.png)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Laravel front controller
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
+    RewriteRule ^ public/index.php [L]
 </IfModule>
-
