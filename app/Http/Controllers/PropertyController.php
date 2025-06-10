@@ -13,7 +13,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use Intervention\Image\Facades\Image;
+//use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+
 
 class PropertyController extends Controller
 {
@@ -371,18 +374,18 @@ class PropertyController extends Controller
         $uniqueFileName = $uniqueFileName2 = $uniqueFileName3 = null;
 
         if ($request->company_pdf) {
-            $uniqueFileName = uniqid().$request->company_pdf->getClientOriginalName();
-            $request->company_pdf->move(public_path().'/pdf/', $uniqueFileName);
+            $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
+            $request->company_pdf->move(public_path() . '/pdf/', $uniqueFileName);
         }
 
         if ($request->company_pdf2) {
-            $uniqueFileName2 = uniqid().$request->company_pdf2->getClientOriginalName();
-            $request->company_pdf2->move(public_path().'/pdf/', $uniqueFileName2);
+            $uniqueFileName2 = uniqid() . $request->company_pdf2->getClientOriginalName();
+            $request->company_pdf2->move(public_path() . '/pdf/', $uniqueFileName2);
         }
 
         if ($request->company_pdf3) {
-            $uniqueFileName3 = uniqid().$request->company_pdf3->getClientOriginalName();
-            $request->company_pdf3->move(public_path().'/pdf/', $uniqueFileName3);
+            $uniqueFileName3 = uniqid() . $request->company_pdf3->getClientOriginalName();
+            $request->company_pdf3->move(public_path() . '/pdf/', $uniqueFileName3);
         }
 
         $ad->company_pdf = $uniqueFileName;
@@ -418,38 +421,50 @@ class PropertyController extends Controller
     /**
      * uploadMedia
      */
+    
+
     public function uploadMedia(Request $request, Ad $ad): JsonResponse
     {
         try {
             // Validate the request
             $request->validate([
-                'images.*' => 'required|mimes:jpg,png|max:2048', // Only JPG & PNG, max 2MB
-                'order.*' => 'integer', // Ensure order is an integer
+                'images.*' => 'required|mimes:jpg,png|max:2048',
+                'order.*' => 'integer',
             ]);
 
             $uploadedImages = [];
 
-            if (! empty($ad)) {
+            if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
                 $width = 432 * 2;
                 $height = 288 * 2;
                 $quality = 90;
+
+                // ✅ Correctly instantiate Intervention Image v3
+                $imageManager = new ImageManager(new Driver());
+
                 foreach ($files as $index => $livefile) {
-                    $name = Carbon::now()->valueOf().'-'.$livefile->getClientOriginalName();
-                    $resized_thumb = Image::make($livefile)
+                    $name = Carbon::now()->valueOf() . '-' . $livefile->getClientOriginalName();
+
+                    // ✅ Resize using new Intervention Image API
+                    $resized_thumb = $imageManager->read($livefile)
                         ->resize($width, $height, function ($constraint) {
                             $constraint->aspectRatio();
                             $constraint->upsize();
                         })
-                        ->sharpen(8)  // Adjust this value if needed
-                        ->encode('jpg', $quality);
-                    $imageThumbName = 'public/uploads/images/thumbs/'.$name;
+                        ->sharpen(8)
+                        ->toJpeg(quality: $quality);
 
-                    // Move the main image
-                    $livefile->move(public_path().'/public/uploads/images/', $name);
-                    current_disk()->put($imageThumbName, $resized_thumb->__toString(), 'public');
+                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
 
+                    // Move the main image to public path
+                    $livefile->move(public_path('public/uploads/images'), $name);
+
+                    // Save the thumbnail using Laravel filesystem
+                    current_disk()->put($imageThumbName, $resized_thumb->toString(), 'public');
+
+                    // Create media record
                     $media = Media::create([
                         'user_id' => Auth::id(),
                         'ad_id' => $ad->id,
@@ -473,10 +488,10 @@ class PropertyController extends Controller
             return response()->json(['error' => $e->errors()], 422);
         } catch (\Exception $e) {
             Log::error($e);
-
             return response()->json(['error' => 'Something went wrong. Please try again.'], 500);
         }
     }
+
 
     /**
      * updateMediaOrder
@@ -499,13 +514,13 @@ class PropertyController extends Controller
         $media_id = $request->media_id;
         $media = Media::find($media_id);
         $storage = Storage::disk($media->storage);
-        if ($storage->has('uploads/images/'.$media->media_name)) {
-            $storage->delete('uploads/images/'.$media->media_name);
+        if ($storage->has('uploads/images/' . $media->media_name)) {
+            $storage->delete('uploads/images/' . $media->media_name);
         }
 
         if ($media->type == 'image') {
-            if ($storage->has('uploads/images/thumbs/'.$media->media_name)) {
-                $storage->delete('uploads/images/thumbs/'.$media->media_name);
+            if ($storage->has('uploads/images/thumbs/' . $media->media_name)) {
+                $storage->delete('uploads/images/thumbs/' . $media->media_name);
             }
         }
 
@@ -541,7 +556,8 @@ class PropertyController extends Controller
         if (Auth::check()) {
             return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully extended by 50 days!');
         } else {
-            return redirect()->route('login')->with('success',
+            return redirect()->route('login')->with(
+                'success',
                 'Your ad has been successfully extended by 50 days!Please login to check your property.'
             );
         }
@@ -564,7 +580,8 @@ class PropertyController extends Controller
         if (Auth::check()) {
             return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully disabled.');
         } else {
-            return redirect()->route('login')->with('success',
+            return redirect()->route('login')->with(
+                'success',
                 'Your ad has been successfully disabled, Please login to check your property.'
             );
         }

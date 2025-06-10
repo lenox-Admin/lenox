@@ -14,10 +14,12 @@
         "butschster/meta-tags": "^3.2",
         "doctrine/dbal": "^3.5",
         "google/recaptcha": "~1.1",
-        "intervention/image": "^3.7",
+        "guzzlehttp/guzzle": "^7.8",
+        "intervention/image": "^3.11",
         "laravel/framework": "^12.17",
         "laravel/socialite": "^5.17",
         "laravel/tinker": "^2.10.1",
+        "laravel/ui": "^4.6",
         "league/flysystem-aws-s3-v3": "^3.0",
         "maatwebsite/excel": "^3.1",
         "mews/captcha": "^3.4",
@@ -25,9 +27,7 @@
         "stripe/stripe-php": "^7.2",
         "symfony/polyfill-iconv": "^1.20",
         "willvincent/laravel-rateable": "^3.5",
-        "yajra/laravel-datatables-oracle": "^12.0",
-        "laravel/ui": "^4.6",
-        "guzzlehttp/guzzle": "^7.8"
+        "yajra/laravel-datatables-oracle": "^12.0"
     },
     "require-dev": {
         "mockery/mockery": "^1.6",

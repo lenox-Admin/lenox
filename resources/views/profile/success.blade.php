@@ -6,10 +6,16 @@
                 <img class="div-shadow" src="{{ asset('assets/images/green-check.png') }}" />
                 <h4>
                     Congratulations. <br> Your profile is complete</h4>
-                <p>
-                    Display a message here that prompts <br>
-                    users to add all of their properties
-                </p>
+                @if($user->is_prof())
+                    <p>Please check your ad to ensure the information is<br>
+                        correct and that it is displaying correctly
+                    </p>
+                @else
+                    <p>You can now enter your properties for sale or for rent for free!<br>
+                        Make sure to double check your ads to ensure the information is correct<br>
+                         and displaying correctly. Good luck!
+                    </p>
+                @endif
             </div>
             @if($user->is_prof())
                 <div class="col-sm-5">

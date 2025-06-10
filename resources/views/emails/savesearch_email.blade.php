@@ -108,7 +108,7 @@
                                                                 @endphp
                                                                 @if ($sqFtValue)                                                                    
                                                                     Sq Ft:
-                                                                    <span style="color:#2A4089; font-weight: 700;">{{ $sqFtValue }}</span>
+                                                                    <span style="color:#2A4089; font-weight: 700;">{{ number_format($sqFtValue) }}</span>
                                                                 @endif
                                                                 <br>
                                                                 Property Type:
@@ -172,7 +172,7 @@
                                                             @endphp
                                                             @if ($sqFtValue)                                                                    
                                                                 Sq Ft:
-                                                                <span style="color:#2A4089; font-weight: 700;">{{ $sqFtValue }}</span>
+                                                                <span style="color:#2A4089; font-weight: 700;">{{ number_format($sqFtValue) }}</span>
                                                             @endif
                                                             <br>
                                                             Property Type:
