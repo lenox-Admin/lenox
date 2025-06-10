@@ -686,7 +686,7 @@ input[type='file'] {
                             <div class="invalid-feedback">Please enter a valid website URL.</div>
                         </div>
                         <div class="col-md-12 mb-3">
-                            <label class="form-label">Descriptionssssss</label>
+                            <label class="form-label">Description</label>
                             <textarea class="form-control" placeholder="Enter your description here" name="description" id="description">{{ $userData->description }}</textarea>
                         </div>
                     </div>
