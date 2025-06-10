@@ -4,6 +4,13 @@ use Illuminate\Support\Facades\Facade;
 
 return [
 
+        // Add these at the top level of the array
+    'url' => env('APP_URL', 'https://demo.lenoxproperty.com'),
+    'asset_url' => env('ASSET_URL', 'https://demo.lenoxproperty.com'),
+
+    // Add this if using trusted proxies (recommended for load balancers)
+    'trusted_proxies' => env('TRUSTED_PROXIES', '*') === '*' ? '*' : explode(',', env('TRUSTED_PROXIES', '')),
+
     'log' => env('APP_LOG', 'single'),
 
     'log_level' => env('APP_LOG_LEVEL', 'debug'),

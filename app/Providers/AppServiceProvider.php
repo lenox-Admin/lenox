@@ -6,47 +6,56 @@ use App\Constants;
 use App\Option;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
+use Illuminate\Http\Request;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * The path to your application's "home" route.
      *
+     * Typically, users are redirected here after authentication.
+     *
      * @var string
      */
     public const HOME = '/home';
 
     /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        $this->app->singleton(Constants::class, fn () => new Constants);
-    }
-
-    /**
      * Bootstrap any application services.
      */
+
     public function boot(): void
     {
-        // Force HTTPS in all URLs
-        if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
-            URL::forceScheme('https');
-        }
+
+             \URL::forceScheme('https');
+
+    // If using AWS ALB:
+             $this->app['request']->server->set('HTTPS', true);
+
+         if (app()->environment(['demo', 'production'])) {
+              \URL::forceScheme('https');
+              request()->setTrustedProxies(
+              ['10.1.0.0/16'], // AWS VPC range
+              Request::HEADER_X_FORWARDED_AWS_ELB );
+            }
 
         try {
-            // Ensure DB connection
+            if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
+                \Illuminate\Support\Facades\URL::forceScheme('https');
+            }
+
             DB::connection()->getPdo();
 
-            // Load and set config options from DB
             $options = Option::all()->pluck('option_value', 'option_key')->toArray();
-            config(['options' => $options]);
 
-            // Third-party service configs
-            config([
+            $allOptions = [];
+            $allOptions['options'] = $options;
+            config($allOptions);
+
+            /**
+             * Set dynamic configuration for third party services
+             */
+            $amazonS3Config = [
                 'filesystems.disks.s3' => [
                     'driver' => 's3',
                     'key' => get_option('amazon_key'),
@@ -54,31 +63,57 @@ class AppServiceProvider extends ServiceProvider
                     'region' => get_option('amazon_region'),
                     'bucket' => get_option('bucket'),
                 ],
+            ];
+            $facebookConfig = [
                 'services.facebook' => [
                     'client_id' => get_option('fb_app_id'),
                     'client_secret' => get_option('fb_app_secret'),
                     'redirect' => url('login/facebook-callback'),
                 ],
+            ];
+            $googleConfig = [
                 'services.google' => [
                     'client_id' => get_option('google_client_id'),
                     'client_secret' => get_option('google_client_secret'),
                     'redirect' => url('login/google-callback'),
                 ],
-                'app.name' => get_option('site_name'),
-            ]);
+            ];
 
-            // Share data to all views
-            View::composer('*', function ($view) {
-                $view->with([
-                    'lUser' => Auth::check() ? Auth::user() : null,
-                    'enable_monetize' => get_option('enable_monetize'),
-                    'header_menu_pages' => config('header_menu_pages'),
-                    'show_in_footer_menu' => config('show_in_footer_menu'),
-                ]);
+            $generalConfig = [
+                'app.name' => get_option('site_name'),
+            ];
+
+            config($amazonS3Config);
+            config($facebookConfig);
+            config($googleConfig);
+            config($generalConfig);
+
+            // dd(config('app.name'));
+
+            view()->composer('*', function ($view) {
+                $header_menu_pages = config('header_menu_pages');
+                $show_in_footer_menu = config('show_in_footer_menu');
+
+                $enable_monetize = get_option('enable_monetize');
+                $loggedUser = null;
+                if (Auth::check()) {
+                    $loggedUser = Auth::user();
+                }
+                $view->with(['lUser' => $loggedUser, 'enable_monetize' => $enable_monetize]);
             });
-        } catch (\Throwable $e) {
-            // Log or silently handle the exception
-            logger()->error('AppServiceProvider boot error: ' . $e->getMessage());
+        } catch (\Exception $exception) {
+            //
         }
+
+    }
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        $this->app->singleton('constants', function () {
+            return new Constants;
+        });
     }
 }
