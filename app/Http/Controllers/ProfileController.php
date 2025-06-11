@@ -16,7 +16,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Encoders\JpegEncoder;
+use Intervention\Image\Encoders\PngEncoder;
+use Intervention\Image\ImageManager;
 
 class ProfileController extends Controller
 {
@@ -38,7 +40,7 @@ class ProfileController extends Controller
         return view('profile.setup', compact('user'));
     }
 
-    public function complete(Request $request)
+    public function complete(Request $request, ImageManager $imageManager)
     {
         try {
             $user = Auth::user();
@@ -47,10 +49,35 @@ class ProfileController extends Controller
             }
             if ($request->ajax()) {
                 $input = $request->only([
-                    'video', 'video2', 'video2_title', 'video3', 'video3_title', 'video4', 'video4_title',
-                    'visa', 'mastercard', 'zelle', 'paypal', 'venmo', 'cashapp', 'cash', 'checks', 'asp',
-                    'asp2', 'asp3', 'tsa', 'tsa2', 'tsa3', 'tsa4', 'tsa5', 'tsa6', 'license_number', 'education',
-                    'education2', 'education3', 'years_bus',
+                    'video',
+                    'video2',
+                    'video2_title',
+                    'video3',
+                    'video3_title',
+                    'video4',
+                    'video4_title',
+                    'visa',
+                    'mastercard',
+                    'zelle',
+                    'paypal',
+                    'venmo',
+                    'cashapp',
+                    'cash',
+                    'checks',
+                    'asp',
+                    'asp2',
+                    'asp3',
+                    'tsa',
+                    'tsa2',
+                    'tsa3',
+                    'tsa4',
+                    'tsa5',
+                    'tsa6',
+                    'license_number',
+                    'education',
+                    'education2',
+                    'education3',
+                    'years_bus',
                 ]);
                 $input['user_temp'] = null;
                 if ($request->has('property')) {
@@ -68,14 +95,14 @@ class ProfileController extends Controller
                     $workingHours = [];
                     foreach ($request->working_hours as $key => $val) {
                         $workingHours[$key] = (! empty($val['from']) && ! empty($val['to']))
-                            ? (date('g:i A', strtotime($val['from'])).' TO '.date('g:i A', strtotime($val['to'])))
+                            ? (date('g:i A', strtotime($val['from'])) . ' TO ' . date('g:i A', strtotime($val['to'])))
                             : null;
                     }
                     $input += $workingHours;
                 }
 
                 $user->update($input);
-                $this->checkAndUploadMedia($request);
+                $this->checkAndUploadMedia($request, $imageManager);
 
                 return view('profile.success', compact('user'))->render();
             }
@@ -93,110 +120,222 @@ class ProfileController extends Controller
         }
     }
 
-    protected function checkAndUploadMedia($request)
+    // protected function checkAndUploadMedia($request)
+    // {
+    //     $user = Auth::user();
+    //     if ($request->hasFile('profile_image')) {
+    //         $rules = ['profile_image' => 'mimes:jpeg,jpg,png'];
+    //         $request->validate($rules);
+
+    //         $image = $request->file('profile_image');
+    //         $extension = $image->getClientOriginalExtension();
+    //         // If the extension is missing, use the MIME type as a fallback
+    //         if (empty($extension)) {
+    //             $mimeType = $image->getMimeType();
+    //             $extension = explode('/', $mimeType)[1]; // Extract the extension from MIME type if possible
+    //         }
+    //         $file_base_name = str_replace('.'.$extension, '', $image->getClientOriginalName());
+    //         $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+
+    //         $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$extension;
+
+    //         $imageFileName = 'uploads/avatar/'.$image_name;
+
+    //         // Upload original image
+    //         $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
+
+    //         if ($is_uploaded) {
+    //             $previous_photo = $user->photo;
+    //             $previous_photo_storage = $user->photo_storage;
+
+    //             $user->photo = $image_name;
+    //             $user->photo_storage = get_option('default_storage');
+
+    //             if ($previous_photo) {
+    //                 $previous_photo_path = 'uploads/avatar/'.$previous_photo;
+    //                 $storage = \Storage::disk($previous_photo_storage);
+    //                 if ($storage->has($previous_photo_path)) {
+    //                     $storage->delete($previous_photo_path);
+    //                 }
+    //             }
+    //         }
+    //     }
+
+    //     if ($request->hasFile('agent_logo')) {
+    //         $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
+    //         $request->validate($rules);
+
+    //         $image = $request->file('agent_logo');
+    //         $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
+    //         $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+
+    //         $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
+
+    //         $imageFileName = 'uploads/avatar/'.$image_name;
+
+    //         // Upload original image
+    //         $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
+
+    //         if ($is_uploaded) {
+    //             $previous_photo = $user->agent_logo;
+    //             $previous_photo_storage = $user->photo_storage;
+
+    //             $user->agent_logo = $image_name;
+    //             $user->photo_storage = get_option('default_storage');
+
+    //             if ($previous_photo) {
+    //                 $previous_photo_path = 'uploads/avatar/'.$previous_photo;
+    //                 $storage = Storage::disk($previous_photo_storage);
+    //                 if ($storage->has($previous_photo_path)) {
+    //                     $storage->delete($previous_photo_path);
+    //                 }
+    //             }
+    //         }
+    //     }
+
+    //     // Add the other photos here ...
+    //     if ($request->has('property')) {
+    //         foreach ($request->property as $key => $property) {
+    //             if ($request->hasFile("property.$key.image")) {
+    //                 $image = $property['image'];
+    //                 $name = $image->getClientOriginalName();
+    //                 $image->move(public_path().'/files/', $name);
+    //                 $index = $key + 1;
+    //                 $input = [
+    //                     'user_id' => $user->id,
+    //                     'media_name' => $name,
+    //                     'type' => 'image',
+    //                     'storage' => get_option('default_storage'),
+    //                     'ref' => 'user',
+    //                     'img'.$index => 1,
+    //                 ];
+    //                 Media::create($input);
+    //             }
+    //         }
+    //     }
+
+    //     if ($request->hasFile('photo6')) {
+    //         foreach ($request->file('photo6') as $key => $livefile) {
+    //             $name = $livefile->getClientOriginalName();
+    //             $livefile->move(public_path().'/files/', $name);
+    //             $titleKey = 'title_'.($key + 1);
+    //             $mediaTitle = $request->input($titleKey, '');
+    //             Media::create([
+    //                 'user_id' => $user->id,
+    //                 'media_name' => $name,
+    //                 'media_title' => $mediaTitle,
+    //                 'type' => 'image',
+    //                 'storage' => get_option('default_storage'),
+    //                 'ref' => 'user',
+    //             ]);
+    //         }
+    //     }
+
+    //     $user->save();
+
+    //     return true;
+    // }
+
+    protected function checkAndUploadMedia(Request $request, ImageManager $imageManager)
     {
         $user = Auth::user();
+
         if ($request->hasFile('profile_image')) {
-            $rules = ['profile_image' => 'mimes:jpeg,jpg,png'];
-            $request->validate($rules);
+            $request->validate(['profile_image' => 'mimes:jpeg,jpg,png']);
 
             $image = $request->file('profile_image');
-            $extension = $image->getClientOriginalExtension();
-            // If the extension is missing, use the MIME type as a fallback
-            if (empty($extension)) {
-                $mimeType = $image->getMimeType();
-                $extension = explode('/', $mimeType)[1]; // Extract the extension from MIME type if possible
-            }
-            $file_base_name = str_replace('.'.$extension, '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+            $extension = strtolower($image->getClientOriginalExtension() ?: explode('/', $image->getMimeType())[1]);
+            $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
 
-            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$extension;
+            $encodedImage = $imageManager->read($image)->encode(
+                $extension === 'png' ? new PngEncoder() : new JpegEncoder()
+            );
 
-            $imageFileName = 'uploads/avatar/'.$image_name;
+            $image_name = strtolower(time() . Str::random(5) . '-' . Str::slug($file_base_name)) . '.' . $extension;
+            $imagePath = 'uploads/avatar/' . $image_name;
 
-            // Upload original image
-            $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
+            $uploaded = current_disk()->put($imagePath, $encodedImage, 'public');
 
-            if ($is_uploaded) {
-                $previous_photo = $user->photo;
-                $previous_photo_storage = $user->photo_storage;
+            if ($uploaded) {
+                // delete old image
+                $prev = $user->photo;
+                $prevDisk = $user->photo_storage;
 
                 $user->photo = $image_name;
                 $user->photo_storage = get_option('default_storage');
 
-                if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
-                    $storage = \Storage::disk($previous_photo_storage);
-                    if ($storage->has($previous_photo_path)) {
-                        $storage->delete($previous_photo_path);
+                if ($prev) {
+                    $storage = Storage::disk($prevDisk);
+                    if ($storage->exists("uploads/avatar/$prev")) {
+                        $storage->delete("uploads/avatar/$prev");
                     }
                 }
             }
         }
 
         if ($request->hasFile('agent_logo')) {
-            $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
-            $request->validate($rules);
+            $request->validate(['agent_logo' => 'mimes:jpeg,jpg,png']);
 
             $image = $request->file('agent_logo');
-            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+            $extension = strtolower($image->getClientOriginalExtension());
+            $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
 
-            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
+            $encodedImage = $imageManager->read($image)->encode(
+                $extension === 'png' ? new PngEncoder() : new JpegEncoder()
+            );
 
-            $imageFileName = 'uploads/avatar/'.$image_name;
+            $image_name = strtolower(time() . Str::random(5) . '-' . Str::slug($file_base_name)) . '.' . $extension;
+            $imagePath = 'uploads/avatar/' . $image_name;
 
-            // Upload original image
-            $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
+            $uploaded = current_disk()->put($imagePath, $encodedImage, 'public');
 
-            if ($is_uploaded) {
-                $previous_photo = $user->agent_logo;
-                $previous_photo_storage = $user->photo_storage;
+            if ($uploaded) {
+                // delete old logo
+                $prev = $user->agent_logo;
+                $prevDisk = $user->photo_storage;
 
                 $user->agent_logo = $image_name;
                 $user->photo_storage = get_option('default_storage');
 
-                if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
-                    $storage = Storage::disk($previous_photo_storage);
-                    if ($storage->has($previous_photo_path)) {
-                        $storage->delete($previous_photo_path);
+                if ($prev) {
+                    $storage = Storage::disk($prevDisk);
+                    if ($storage->exists("uploads/avatar/$prev")) {
+                        $storage->delete("uploads/avatar/$prev");
                     }
                 }
             }
         }
 
-        // Add the other photos here ...
+        // Optional property image uploads
         if ($request->has('property')) {
             foreach ($request->property as $key => $property) {
                 if ($request->hasFile("property.$key.image")) {
                     $image = $property['image'];
                     $name = $image->getClientOriginalName();
-                    $image->move(public_path().'/files/', $name);
+                    $image->move(public_path('files'), $name);
                     $index = $key + 1;
-                    $input = [
+                    Media::create([
                         'user_id' => $user->id,
                         'media_name' => $name,
                         'type' => 'image',
                         'storage' => get_option('default_storage'),
                         'ref' => 'user',
-                        'img'.$index => 1,
-                    ];
-                    Media::create($input);
+                        'img' . $index => 1,
+                    ]);
                 }
             }
         }
 
+        // Multiple files from photo6[]
         if ($request->hasFile('photo6')) {
-            foreach ($request->file('photo6') as $key => $livefile) {
-                $name = $livefile->getClientOriginalName();
-                $livefile->move(public_path().'/files/', $name);
-                $titleKey = 'title_'.($key + 1);
-                $mediaTitle = $request->input($titleKey, '');
+            foreach ($request->file('photo6') as $key => $file) {
+                $name = $file->getClientOriginalName();
+                $file->move(public_path('files'), $name);
+                $title = $request->input("title_" . ($key + 1), '');
                 Media::create([
                     'user_id' => $user->id,
                     'media_name' => $name,
-                    'media_title' => $mediaTitle,
+                    'media_title' => $title,
                     'type' => 'image',
                     'storage' => get_option('default_storage'),
                     'ref' => 'user',
@@ -205,7 +344,6 @@ class ProfileController extends Controller
         }
 
         $user->save();
-
         return true;
     }
 
@@ -242,11 +380,16 @@ class ProfileController extends Controller
             ]);
 
             $user->update($validatedData);
-
         } elseif ($request->input('profile-type') === 'professional') {
             $checkboxFields = [
-                'visa', 'mastercard', 'zelle', 'paypal',
-                'venmo', 'cashapp', 'cash', 'checks',
+                'visa',
+                'mastercard',
+                'zelle',
+                'paypal',
+                'venmo',
+                'cashapp',
+                'cash',
+                'checks',
             ];
 
             foreach ($checkboxFields as $field) {
@@ -334,8 +477,8 @@ class ProfileController extends Controller
                 foreach ($request->file('work_photos') as $key => $photo) {
                     // $path = $photo->store('files', 'public');
                     $name = $photo->getClientOriginalName();
-                    $photo->move(public_path().'/files/', $name);
-                    $titleKey = 'title_'.($key + 1);
+                    $photo->move(public_path() . '/files/', $name);
+                    $titleKey = 'title_' . ($key + 1);
                     $mediaTitle = $request->input($titleKey, '');
                     Media::create([
                         'user_id' => $id,
@@ -379,7 +522,6 @@ class ProfileController extends Controller
             }
 
             return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
-
         } else {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
@@ -490,7 +632,7 @@ class ProfileController extends Controller
                 // Delete old media if flag set or new file uploaded
                 if ($deleteFlag == 1 || $request->hasFile($fileInputName)) {
                     if ($existingMedia) {
-                        $filePath = public_path('files/'.$existingMedia->media_name);
+                        $filePath = public_path('files/' . $existingMedia->media_name);
                         if (file_exists($filePath)) {
                             @unlink($filePath);
                         }
@@ -501,7 +643,7 @@ class ProfileController extends Controller
                 // Upload new image if file uploaded
                 if ($request->hasFile($fileInputName)) {
                     $image = $request->file($fileInputName);
-                    $name = time().'_'.$image->getClientOriginalName();
+                    $name = time() . '_' . $image->getClientOriginalName();
                     $image->move(public_path('files/'), $name);
 
                     Media::create([
@@ -510,7 +652,7 @@ class ProfileController extends Controller
                         'type' => 'image',
                         'storage' => get_option('default_storage'),
                         'ref' => 'user',
-                        'img'.$index => 1,
+                        'img' . $index => 1,
                     ]);
                 }
             }
@@ -529,7 +671,7 @@ class ProfileController extends Controller
 
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $imageName = time().'.'.$image->getClientOriginalExtension();
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
             $image->move(public_path('uploads/avatar'), $imageName);
 
             $user = Auth::user();
@@ -542,7 +684,7 @@ class ProfileController extends Controller
 
             return response()->json([
                 'success' => true,
-                'image_url' => asset('uploads/avatar/'.$imageName),
+                'image_url' => asset('uploads/avatar/' . $imageName),
             ]);
         }
 
@@ -564,7 +706,7 @@ class ProfileController extends Controller
             }*/
 
             // Construct the file path
-            $filePath = 'public/files/'.$media->media_name;
+            $filePath = 'public/files/' . $media->media_name;
 
             // Check if the file exists before deleting
             if (Storage::exists($filePath)) {
@@ -578,7 +720,7 @@ class ProfileController extends Controller
 
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
-            Log::error('Error deleting media: '.$e->getMessage());
+            Log::error('Error deleting media: ' . $e->getMessage());
 
             return response()->json([
                 'success' => false,
@@ -587,46 +729,47 @@ class ProfileController extends Controller
         }
     }
 
-    public function changePassword(Request $request): View
+    public function changePassword()
     {
         return view('dashboard.change-password');
     }
 
-    public function changePasswordPost(Request $request): RedirectResponse
+    public function changePasswordPost(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'old_password' => 'required',
-            'new_password' => 'required',
+            'new_password' => 'required|min:8|different:old_password',
             'new_password_confirmation' => 'required|same:new_password',
         ]);
 
         if ($validator->fails()) {
-            return redirect()
-                ->route('new-dashboard.change-password') // or URL path
-                ->withErrors($validator)
-                ->withInput();
+            // If AJAX, return JSON
+            if ($request->expectsJson()) {
+                return response()->json(['errors' => $validator->errors()], 422);
+            }
+            return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        // Assuming you have a logged-in user
         $user = auth()->user();
 
-        // Check if old password is correct
-        if (! Hash::check($request->old_password, $user->password)) {
-            return redirect()
-                ->route('new-dashboard.change-password') // route to your Blade form
-                ->withErrors(['old_password' => 'The old password is incorrect.'])
-                ->withInput();
+        if (!Hash::check($request->old_password, $user->password)) {
+            if ($request->expectsJson()) {
+                return response()->json(['errors' => ['old_password' => ['Current password is incorrect']]], 422);
+            }
+            return back()->withErrors(['old_password' => 'Current password is incorrect']);
         }
 
-        // Update the user's password
-        $user->password = Hash::make($request->new_password);
-        $user->save();
+        $user->update([
+            'password' => Hash::make($request->new_password)
+        ]);
 
-        // Redirect with success flash message
-        return redirect()
-            ->route('new-dashboard.change-password')
-            ->with('success', 'Password changed successfully!');
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Password changed successfully!']);
+        }
+
+        return back()->with('success', 'Password changed successfully!');
     }
+
 
     // Function to convert YouTube, Dailymotion, Vimeo, TikTok, and Instagram URLs to embed links
     private function convertToEmbedUrl($url)
@@ -634,19 +777,19 @@ class ProfileController extends Controller
         if (strpos($url, 'youtube.com') !== false || strpos($url, 'youtu.be') !== false) {
             preg_match('/(?:youtube\.com\/(?:[^\/]+\/[^\/]+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $url, $matches);
 
-            return isset($matches[1]) ? 'https://www.youtube.com/embed/'.$matches[1] : $url;
+            return isset($matches[1]) ? 'https://www.youtube.com/embed/' . $matches[1] : $url;
         }
 
         if (strpos($url, 'dailymotion.com') !== false) {
             preg_match('/video\/([a-zA-Z0-9]+)/', $url, $matches);
 
-            return isset($matches[1]) ? 'https://www.dailymotion.com/embed/video/'.$matches[1] : $url;
+            return isset($matches[1]) ? 'https://www.dailymotion.com/embed/video/' . $matches[1] : $url;
         }
 
         if (strpos($url, 'vimeo.com') !== false) {
             preg_match('/vimeo\.com\/(\d+)/', $url, $matches);
 
-            return isset($matches[1]) ? 'https://player.vimeo.com/video/'.$matches[1] : $url;
+            return isset($matches[1]) ? 'https://player.vimeo.com/video/' . $matches[1] : $url;
         }
 
         if (strpos($url, 'tiktok.com') !== false) {
@@ -654,7 +797,7 @@ class ProfileController extends Controller
         }
 
         if (strpos($url, 'instagram.com') !== false) {
-            return rtrim($url, '/').'/embed/';
+            return rtrim($url, '/') . '/embed/';
         }
 
         return $url; // Return the original URL if no match is found

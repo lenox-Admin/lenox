@@ -117,7 +117,7 @@
           <input type="hidden" name="marketing_date" id="marketingDateInput" value="">
 
           <!-- 30 Days Option -->
-          <div class="form-check mb-3">
+          <div class="form-check mb-3 d-flex align-items-center">
             <input class="form-check-input" type="radio" name="durationOption" id="extend30" value="30">
             <label class="form-check-label" for="extend30">
               Extend by 30 days
@@ -125,7 +125,7 @@
           </div>
 
           <!-- Custom Duration Option -->
-          <div class="form-check mb-3">
+          <div class="form-check mb-3 d-flex align-items-center">
             <input class="form-check-input" type="radio" name="durationOption" id="customDuration" value="custom">
             <label class="form-check-label" for="customDuration">
               Custom duration

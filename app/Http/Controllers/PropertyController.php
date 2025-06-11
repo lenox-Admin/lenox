@@ -421,12 +421,10 @@ class PropertyController extends Controller
     /**
      * uploadMedia
      */
-    
 
     public function uploadMedia(Request $request, Ad $ad): JsonResponse
     {
         try {
-            // Validate the request
             $request->validate([
                 'images.*' => 'required|mimes:jpg,png|max:2048',
                 'order.*' => 'integer',
@@ -437,18 +435,27 @@ class PropertyController extends Controller
             if (!empty($ad)) {
                 $files = $request->file('images');
                 $order = $request->input('order');
-                $width = 432 * 2;
-                $height = 288 * 2;
+                $width = 864; // 432 * 2
+                $height = 576; // 288 * 2
                 $quality = 90;
 
-                // ✅ Correctly instantiate Intervention Image v3
                 $imageManager = new ImageManager(new Driver());
 
                 foreach ($files as $index => $livefile) {
                     $name = Carbon::now()->valueOf() . '-' . $livefile->getClientOriginalName();
 
-                    // ✅ Resize using new Intervention Image API
-                    $resized_thumb = $imageManager->read($livefile)
+                    $mainDir = public_path('uploads/images');
+                    $thumbDir = public_path('uploads/images/thumbs');
+
+                    if (!file_exists($mainDir)) {
+                        mkdir($mainDir, 0775, true);
+                    }
+                    if (!file_exists($thumbDir)) {
+                        mkdir($thumbDir, 0775, true);
+                    }
+
+                    // ✅ Read the original file contents BEFORE moving it
+                    $resized_thumb = $imageManager->read($livefile->getRealPath())
                         ->resize($width, $height, function ($constraint) {
                             $constraint->aspectRatio();
                             $constraint->upsize();
@@ -456,31 +463,28 @@ class PropertyController extends Controller
                         ->sharpen(8)
                         ->toJpeg(quality: $quality);
 
-                    $imageThumbName = 'public/uploads/images/thumbs/' . $name;
+                    // ✅ Save thumbnail
+                    file_put_contents($thumbDir . '/' . $name, $resized_thumb->toString());
 
-                    // Move the main image to public path
-                    $livefile->move(public_path('public/uploads/images'), $name);
+                    // ✅ Move original image
+                    $livefile->move($mainDir, $name);
 
-                    // Save the thumbnail using Laravel filesystem
-                    current_disk()->put($imageThumbName, $resized_thumb->toString(), 'public');
-
-                    // Create media record
                     $media = Media::create([
                         'user_id' => Auth::id(),
                         'ad_id' => $ad->id,
                         'media_name' => $name,
                         'type' => 'image',
-                        'storage' => get_option('default_storage'),
+                        'storage' => 'public',
                         'ref' => 'ad',
                         'image_order' => $order[$index] ?? 0,
                     ]);
 
-                    // Push uploaded image details
                     $uploadedImages[] = [
                         'id' => $media->id,
                         'image_url' => media_url($media, true),
                     ];
                 }
+                // dd($uploadedImages);
             }
 
             return response()->json($uploadedImages);
@@ -491,7 +495,6 @@ class PropertyController extends Controller
             return response()->json(['error' => 'Something went wrong. Please try again.'], 500);
         }
     }
-
 
     /**
      * updateMediaOrder

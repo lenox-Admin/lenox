@@ -15,8 +15,7 @@
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="description-textarea" class="form-label">Description</label>
-                <textarea name="description" class="form-control limit-200-textarea" id="description-textarea" name="description" cols="30" rows="10"></textarea>
-                <div class="invalid-feedback">Maximum 200 characters allowed.</div>
+                <textarea name="description" class="form-control" id="description-textarea" name="description" cols="30" rows="10"></textarea>
             </div>
         </div>
         <div class="col-sm-12 mt-3 mb-3" id="socialMediaDescription">

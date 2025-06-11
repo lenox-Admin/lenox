@@ -78,8 +78,8 @@
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="website-id-1" class="form-label">Website *</label>
-                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL" required>
+                <label for="website-id-1" class="form-label">Website</label>
+                <input type="text" class="form-control url-input" id="website-id-1" name="website" placeholder="Enter your website URL">
                 <div class="invalid-feedback">Please enter a valid website URL.</div>
             </div>
         </div>

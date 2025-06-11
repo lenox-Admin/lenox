@@ -50,7 +50,8 @@
                         <div class="col-xs-6 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('password')? 'has-error':'' }}">
                                 <label>Email *</label>
-                                <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}" placeholder="Email Address" tabindex="3"> 
+                                <input type="email" name="email" id="email" class="form-control" value="{{ old('email', request('email')) }}" placeholder="Email Address" tabindex="3">
+ 
                                 {!! $errors->has('email')? '<p class="help-block">'.$errors->first('email').'</p>':'' !!}
 
                             </div>

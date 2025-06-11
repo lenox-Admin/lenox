@@ -340,10 +340,10 @@ Route::prefix('new-dashboard')->middleware('dashboard')->group(function () {
             Route::get('/delete/{lead}', [NewDashboardController::class, 'removeLead'])->name('remove');
         });
 
-        Route::post('change-password', [ProfileController::class, 'changePasswordPost']);
-        Route::get('change-password', [ProfileController::class, 'changePassword'])->name('change-password');
+        Route::get('change-password', [ProfileController::class, 'changePassword'])->name('change-passwords');
+        Route::post('change-password', [ProfileController::class, 'changePasswordPost'])->name('change-password-post');
     });
-    Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                            // progress
+    Route::get('profile', [ProfileController::class, 'showProfile'])->name('profile.main');                                                       // progress
     Route::post('profile/owner/update/{id}', [ProfileController::class, 'updateOwnerProfile'])->name('ownerProfile.update');
     Route::post('profile/upload-profile-image', [ProfileController::class, 'uploadProfileImage'])->name('profile.uploadProfileImage');
     Route::delete('/delete-media/{id}', [ProfileController::class, 'deleteMedia'])->name('delete.media');

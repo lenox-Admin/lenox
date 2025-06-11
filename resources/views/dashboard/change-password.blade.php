@@ -8,7 +8,7 @@
             <div class="row">
                 @include('components.sidebar')
                 <div class="main-content pt-3">
-                    <form id="submitForm" class="needs-validation" novalidate action="{{ route('new-dashboard.change-password') }}" method="post">
+                    <form id="submitForm" class="needs-validation" novalidate action="{{ route('new-dashboard.change-password-post') }}" method="POST">
                         @csrf
                         <!-- Basic Info Section -->
                         <div class="card mt-5 mb-4">

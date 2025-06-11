@@ -83,19 +83,16 @@
         Shared Properties
       </a>
     </li>
-    {{-- <li class="@if (Request::routeIs('new-dashboard.leads.list')) {{'active'}} @endif">
-      <a href="{{ route('new-dashboard.leads.list') }}">
-        <span class="menu-icon"><img src="{{ asset('assets/img/icon-inbox.svg') }}" alt="Icon Inbox" /></span>
-        Inbox
-      </a>
-    </li> --}}
-    <li class="@if (Request::routeIs('new-dashboard.change-password')) {{'active'}} @endif">
-      <a href="{{ route('new-dashboard.change-password') }}">
-        <span class="menu-icon"><img src="{{ asset('assets/img/icon-change-password.svg') }}"
-            alt="Icon Change Password" /></span>
-        Change Password
+
+    <li class="@if (Request::routeIs('new-dashboard.change-passwords')) active @endif">
+      <a href="{{ route('new-dashboard.change-passwords') }}">
+          <span class="menu-icon">
+              <img src="{{ asset('assets/img/icon-change-password.svg') }}" alt="Icon Change Password" />
+          </span>
+          Change Password
       </a>
     </li>
+
     <li>
       <a href="{{ route('dashboard.logout') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out.svg') }}"
