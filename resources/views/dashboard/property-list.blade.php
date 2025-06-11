@@ -121,16 +121,16 @@
 
           <!-- 30 Days Option -->
           <div class="form-check mb-3 d-flex align-items-center">
-            <input class="form-check-input" type="radio" name="durationOption" id="extend30" value="30">
-            <label class="form-check-label" for="extend30">
+            <input class="form-check-input mb-3" type="radio" name="durationOption" id="extend30" value="30">
+            <label class="form-check-label pl-3" for="extend30">
               Extend by 30 days
             </label>
           </div>
 
           <!-- Custom Duration Option -->
           <div class="form-check mb-3 d-flex align-items-center">
-            <input class="form-check-input" type="radio" name="durationOption" id="customDuration" value="custom">
-            <label class="form-check-label" for="customDuration">
+            <input class="form-check-input mb-3" type="radio" name="durationOption" id="customDuration" value="custom">
+            <label class="form-check-label pl-3 pr-3" for="customDuration">
               Custom duration
             </label>
 
