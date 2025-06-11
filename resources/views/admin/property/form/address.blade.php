@@ -78,18 +78,22 @@
                                                             <div class="invalid-feedback">Please enter a valid zipcode.</div>
                                                         </div>
                                                     </div>
+                                                    
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="city-select" class="form-label">City *</label>
                                                             <select class="form-control" id="city-select" name="city_id" required>
                                                                 <option value="" disabled selected>Select a City</option>
                                                                 @foreach (\App\City::getAllCities() as $item)
-                                                                    <option value="{{ $item->id }}"  {{ (@$ad->city_id != $item->id) ?: 'selected' }}>{{ $item->city_name }}</option>
+                                                                    <option value="{{ $item->id }}" {{ (@$ad->city_id != $item->id) ?: 'selected' }}>
+                                                                        {{ $item->city_name }}, {{ $item->state->state_name ?? '' }}
+                                                                    </option>
                                                                 @endforeach
                                                             </select>
                                                             <div class="invalid-feedback">Please select a city.</div>
                                                         </div>
                                                     </div>
+
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="state-select" class="form-label">State *</label>

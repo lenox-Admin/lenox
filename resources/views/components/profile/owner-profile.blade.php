@@ -647,7 +647,7 @@ input[type='file'] {
                             <select class="form-control-select" id="city_select" name="city" required>
                                 <option value="">@lang('app.select_a_city')</option>
                                 @foreach (\App\City::getAllCities() as $item)
-                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}</option>
+                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}, {{ $item->state->state_name ?? '' }}</option>
                                 @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid city</div>

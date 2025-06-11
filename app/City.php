@@ -18,8 +18,12 @@ class City extends Model
 
     public static function getAllCities()
     {
-        return self::whereHas('state', function ($query) {
-            return $query->whereIn('country_id', \App\Constants::ACTIVE_COUNTRIES);
-        })->orderBy('city_name')->get();
+        return self::with('state') // <-- add eager loading here
+            ->whereHas('state', function ($query) {
+                $query->whereIn('country_id', \App\Constants::ACTIVE_COUNTRIES);
+            })
+            ->orderBy('city_name')
+            ->get();
     }
+
 }
