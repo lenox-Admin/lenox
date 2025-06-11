@@ -423,3 +423,15 @@ div.dataTables_paginate {
 .extend-dropdown .form-control {
     padding: 22px;
 }
+
+.date-input {
+    padding-right: 35px; /* Space for the icon */
+}
+
+.calendar-icon {
+    position: absolute;
+    margin-left: 15px;
+    top: 56px;
+    color: #888;
+    pointer-events: none;
+}

@@ -76,17 +76,20 @@
                 <form id="openHouseModalForm">
                     <div class="row">
                         <div class="col-sm-12">
-                            <div class="form-group">
+                            <div class="form-group  position-relative">
                                 <label for="openhouse_date">Date:</label>
                                 <input type="text" class="form-control" id="openhouse_date" name="openhouse_date" autocomplete="off">
+                                <i class="fa fa-calendar-plus-o calendar-icon"></i>
                             </div>
                         </div>
+
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label>Start Time</label>
-                                <input type="time" class="form-control" value="09:00" name="openhouse_time" id="openhouse_time">
+                                <label for="start_date">Start Date</label>
+                                <input type="text" class="form-control date-input" id="start_date" name="start_date" placeholder="dd/mm/yyyy">
                             </div>
                         </div>
+
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label>Finish Time</label>
