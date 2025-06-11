@@ -54,7 +54,7 @@
 </td>
 
 @php
-    $displayStatus = $dayLeft < 10 ? 'Disabled' : $ad->ad_status_badge;
+    $displayStatus = $dayLeft < 1 ? 'Disabled' : $ad->ad_status_badge;
 @endphp
 <td>
     <span class="badge badge-pill status-{{ strtolower($displayStatus) }}">
@@ -120,34 +120,10 @@
                         @endforeach
                     </ul>
                 </li>
-
-                {{-- updated chnage from here --}}
-                {{-- @if ($dayLeft > 0)
-                    <li>
-                        <a href="#" class="submenu-toggle">
-                            <span class="status-indicator status-active"></span>Change Status
-                        </a>
-                        <ul class="dropdown-menu submenu"
-                            data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
-                            @foreach (\App\Constants::AD_STATUS as $key => $status)
-                                <li><a href="#" class="change-status" data-status="{{ $key }}">
-                                    <span class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}
-                                </a></li>
-                            @endforeach
-                        </ul>
-                    </li>
-                @else
-                    <li class="disabled text-muted" style="pointer-events: none; opacity: 0.6;">
-                        <i class="fa fa-ban"></i> Status change disabled (Expired)
-                    </li>
-                @endif --}}
-
-                {{-- updated chnange ends here --}}
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
                 <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i>
                         Delete</a></li>
             </ul>
-
         </div>
     </div>
 </td>
