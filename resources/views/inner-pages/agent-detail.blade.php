@@ -443,7 +443,7 @@
                 <div class="row">
                     <div class="agent-details">
                         <div class="col-md-7 d-flex">
-                            <div class="img-container" style="margin-left: -80px">
+                            <div class="img-container">
                                 <div class="owner-image">
                                     <img src="{{ $user->get_photo() }}" alt="user image">
                                 </div>

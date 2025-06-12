@@ -133,7 +133,7 @@ class PagesController extends Controller
 
         $users = $users->get();
 
-        return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug]);
+        return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug, 'cityName' => $cityName]);
         // return view($this->theme . $pageSlug, compact('users'));
     }
 
