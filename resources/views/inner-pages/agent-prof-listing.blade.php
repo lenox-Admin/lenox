@@ -124,7 +124,7 @@
                         <h1><span class="blue-text font-gendy">Rhode Island</span> Window Contractors</h1>
                         @break                    
                     @default
-                        <h1>Real Estate Agents in <span class="blue-text font-gendy">Rhode Island</span></h1>
+                        <h1>Real Estate Agents in <span class="blue-text font-gendy">{{ $cityName }}</span></h1>
                 @endswitch
 
             </div>

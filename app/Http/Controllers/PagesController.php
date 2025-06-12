@@ -125,6 +125,12 @@ class PagesController extends Controller
             });
         }
 
+        if($request->input('city') != ""){
+            $cityName = $request->input('city');
+        }else{
+            $cityName = "United States";
+        }
+
         $users = $users->get();
 
         return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug]);

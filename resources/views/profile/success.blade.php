@@ -12,7 +12,7 @@
                     </p>
                 @else
                     <p>You can now enter your properties for sale or for rent for free!<br>
-                        Make sure to double check your ads to ensure the information is correct<br>
+                        Make sure to double check your ads to ensure the information is correct
                          and displaying correctly. Good luck!
                     </p>
                 @endif
