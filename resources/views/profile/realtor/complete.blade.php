@@ -157,7 +157,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Years Experience</label>
-                                    <input type="number" class="form-control limit-0-99" name="years_bus" placeholder="Enter Year">
+                                    <input type="text" class="form-control limit-0-99" name="years_bus" placeholder="Enter Year" maxlength="2" inputmode="numeric">
                                 </div>
                             </div>
                             <div class="col-md-6">

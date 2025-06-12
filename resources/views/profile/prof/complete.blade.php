@@ -181,8 +181,8 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="form-label">Years in business</label>
-                                    <input type="number" class="form-control limit-0-99" name="years_bus"
-                                        placeholder="Enter Year" min="0" max="99" step="1" inputmode="numeric" >
+                                    <input type="text" class="form-control limit-0-99" name="years_bus"
+                                        placeholder="Enter Year" maxlength="2"  step="1" inputmode="numeric" >
                                 </div>
                             </div>
                             <div class="col-md-12">

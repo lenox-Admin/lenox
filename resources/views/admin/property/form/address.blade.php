@@ -86,7 +86,7 @@
                                                                 <option value="" disabled selected>Select a City</option>
                                                                 @foreach (\App\City::getAllCities() as $item)
                                                                     <option value="{{ $item->id }}" {{ (@$ad->city_id != $item->id) ?: 'selected' }}>
-                                                                        {{ $item->city_name }}, {{ $item->state->state_name ?? '' }}
+                                                                        {{ $item->city_name }}, &nbsp;{{ $item->state->state_name ?? '' }}
                                                                     </option>
                                                                 @endforeach
                                                             </select>

@@ -200,7 +200,12 @@ document.addEventListener('input', function (e) {
         } else if (el.classList.contains('limit-20')) {
             el.value = val.slice(0, 20);
         } else if (el.classList.contains('limit-0-99')) {
-            el.value = val.replace(/[^0-9]/g, '').slice(0, 2);
+            val = val.replace(/[^0-9]/g, '').slice(0, 2);
+            let numericVal = parseInt(val, 10);
+            if (numericVal > 99) {
+                numericVal = 99;
+            }
+            el.value = isNaN(numericVal) ? '' : numericVal.toString();
         } else if (el.classList.contains('limit-50')) {
             el.value = val.slice(0, 50);
         } else if (el.classList.contains('limit-100')) {

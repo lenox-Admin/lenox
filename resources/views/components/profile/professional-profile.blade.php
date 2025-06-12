@@ -599,7 +599,7 @@
                             <select class="form-control form-control-select" id="city_select" name="city" required>
                                 <option value="">@lang('app.select_a_city')</option>
                                 @foreach (\App\City::getAllCities() as $item)
-                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}, {{ $item->state->state_name ?? '' }}</option>
+                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}, &nbsp;{{ $item->state->state_name ?? '' }}</option>
                                 @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid city</div>
@@ -755,9 +755,9 @@
                     <div class="row g-4">
                         <div class="col-md-6 mb-3">
                             <div class="">
-                                <label class="sub-heading">Years in business</label>
+                                <label class="sub-heading">Years in businessmmmm</label>
                             </div>
-                            <input type="number" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}">
+                            <input type="text" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}" maxlength="2" inputmode="numeric">
                         </div>
                     </div>
 

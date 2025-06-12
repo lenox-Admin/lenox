@@ -85,7 +85,7 @@
                 <select class="form-control" id="city-select-id-2" name="city" required>
                     <option value="" disabled selected>Select a City</option>
                     @foreach (\App\City::getAllCities() as $item)
-                        <option value="{{ $item->city_name }}">{{ $item->city_name }} , {{ $item->state->state_name ?? '' }}</option>
+                        <option value="{{ $item->city_name }}">{{ $item->city_name }} ,&nbsp; {{ $item->state->state_name ?? '' }}</option>
                     @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a city.</div>

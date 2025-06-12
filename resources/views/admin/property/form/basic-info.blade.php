@@ -56,7 +56,7 @@
                                                                 $priceLabel = ($ad->sale_type == 'Commercial_Rental') ? "Rental Price" : 'Property Price';
                                                             @endphp
                                                             <label for="price-input-id" class="form-label"> {{ $priceLabel }} * <span>(Number Only)</span> </label>
-                                                            <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" required>
+                                                            <input type="text" data-type="number" class="form-control" id="price-input-id" name="price" placeholder="Enter Price" value="{{ $ad->price ?? null }}" maxlength="11" required>
                                                             <div class="invalid-feedback">Please enter price.</div>
                                                         </div>
                                                     </div>
