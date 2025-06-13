@@ -20,24 +20,31 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class PropertyController extends Controller
 {
+
     public function create(Request $request, $step)
     {
+        // Safely fetch from session and cast to object if needed
         $ad = $request->session()->get('ad');
-        if (empty($ad) && $step != 'address') {
-            return redirect()->route('new-dashboard.property.create', 'address');
-        } else {
-            if ($step == 'success' && isset($ad->id)) {
-                $ad->status = 1;
-                $ad->save();
-                SearchService::processNewProperty($ad->id);
-
-                return redirect()->route('new-dashboard.property.success');
-            }
-            $data['ad'] = $ad;
-            $data['images'] = ($step == 'media' && ! empty($ad->id)) ? $ad->load('media_img') : [];
-
-            return view("admin.property.form.$step", $data);
+        if (is_array($ad)) {
+            $ad = (object) $ad;
         }
+
+        if (empty($ad) && $step !== 'address') {
+            return redirect()->route('new-dashboard.property.create', 'address');
+        }
+
+        if ($step === 'success' && isset($ad->id)) {
+            $ad->status = 1;
+            $ad->save();
+            SearchService::processNewProperty($ad->id);
+
+            return redirect()->route('new-dashboard.property.success');
+        }
+
+        $data['ad'] = $ad;
+        $data['images'] = ($step === 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
+
+        return view("admin.property.form.$step", $data);
     }
 
     public function edit($step, Ad $ad)
@@ -45,17 +52,22 @@ class PropertyController extends Controller
         if ($ad->user_id != Auth::user()->id) {
             return redirect()->route('new-dashboard.property.list')->with('error', 'You do not have permission!');
         }
+
         $data['ad'] = $ad;
-        $data['images'] = ($step == 'media' && ! empty($ad->id)) ? $ad->load('media_img') : [];
-        if ($step == 'success') {
+        $data['images'] = ($step === 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
+
+        if ($step === 'success') {
             $recentlyUpdated = $ad->updated_at && $ad->updated_at->gt(now()->subMinutes(5));
+
             if ($recentlyUpdated) {
                 SearchService::processNewProperty($ad->id);
             }
+
             $ad->status = 1;
             $ad->save();
 
-            return redirect()->route('new-dashboard.property.list')->with('success', 'Propety has been updated!');
+            return redirect()->route('new-dashboard.property.list')
+                ->with('success', 'Property has been updated!');
         }
 
         return view("admin.property.form.$step", $data);

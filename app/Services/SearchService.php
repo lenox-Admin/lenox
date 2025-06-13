@@ -281,57 +281,66 @@ class SearchService
         \Log::channel('saveSearchEmails')->info('------ Right Away Email Started ------ '.Carbon::now());
 
         try {
-            // Get property details
+            // Get property
             $property = self::getPropertyDetails($propertyId);
             if (! $property) {
+                \Log::channel('saveSearchEmails')->error('Property not found.');
                 return ['error' => 'Property not found'];
             }
 
-            // Get all saved searches
-            $savedSearches = self::getAllSavedSearches(Auth::user());
-            $notifiedUsers = []; // Store notified emails here
+            // Get saved searches (without converting to array!)
+            $savedSearches = self::getAllSavedSearches(); // Collection of SaveSearch models
+            $notifiedUsers = [];
+
             foreach ($savedSearches as $saveSearch) {
                 $user = $saveSearch->user;
-                if (! $user) {
-                    return ['error' => 'Save search user not found'];
+                if (! $user || empty($user->email)) {
+                    \Log::channel('saveSearchEmails')->warning('No valid user or email for saved search ID: ' . $saveSearch->id);
+                    continue;
                 }
-                $queryParam = $saveSearch->query_param."&id=$property->id";
+
+                // Build request
+                $queryParam = $saveSearch->query_param . "&id={$property->id}";
                 $request = self::requestFromQueryString($queryParam);
                 $results = self::getSearchResults($request);
+
                 if (! $results->isEmpty()) {
                     foreach ($results as $ad) {
-
-                        if (! empty($user->email)) {
-                            if (in_array($user->email, $notifiedUsers)) {
-                                \Log::channel('saveSearchEmails')->info('Skipped duplicate email for '.$user->email);
-
-                                continue;
-                            }
-
-                            \Log::channel('saveSearchEmails')->info('------ Property Details ------ '.json_encode(['id' => $ad->id, 'slug' => $ad->slug]));
-                            \Log::channel('saveSearchEmails')->info('------ Sending Email To ------ '.$user->email);
-
-                            // Email sending block with try-catch
-                            try {
-                                Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user) {
-                                    $m->from(get_option('email_address'), get_option('site_name'));
-                                    $m->to($user->email)->subject('Save Search Alert');
-                                });
-
-                                $notifiedUsers[] = $user->email; // Mark as notified
-                            } catch (\Exception $mailEx) {
-                                \Log::channel('saveSearchEmails')->error('Failed to send email to '.$user->email.': '.$mailEx->getMessage());
-                            }
+                        if (in_array($user->email, $notifiedUsers)) {
+                            \Log::channel('saveSearchEmails')->info("Skipped duplicate email to " . $user->email);
+                            continue;
                         }
+
+                        \Log::channel('saveSearchEmails')->info("Sending email to: " . $user->email);
+                        \Log::channel('saveSearchEmails')->info("Property matched: " . json_encode(['id' => $ad->id, 'slug' => $ad->slug]));
+
+                        try {
+                            $fromEmail = get_option('email_address') ?? 'test@example.com';
+                            $fromName = get_option('site_name') ?? 'Local Site';
+
+                            \Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user, $fromEmail, $fromName) {
+                                $m->from($fromEmail, $fromName);
+                                $m->to($user->email)->subject('Save Search Alert');
+                            });
+
+                            $notifiedUsers[] = $user->email;
+                            \Log::channel('saveSearchEmails')->info("Email sent to " . $user->email);
+                        } catch (\Throwable $mailEx) {
+                            \Log::channel('saveSearchEmails')->error("Error sending to " . $user->email . ": " . $mailEx->getMessage());
+                        }
+
                     }
                 }
             }
-        } catch (\Exception $e) {
-            \Log::channel('saveSearchEmails')->error('General error: '.$e->getMessage());
+        } catch (\Throwable $e) {
+            \Log::channel('saveSearchEmails')->error("General error: " . $e->getMessage());
+            \Log::channel('saveSearchEmails')->error($e->getTraceAsString());
         }
 
-        \Log::channel('saveSearchEmails')->info('------ Right Away Email End ------ '.Carbon::now());
+        \Log::channel('saveSearchEmails')->info('------ Right Away Email End ------ ' . \Carbon\Carbon::now());
+
     }
+
 
     public static function processRecentPropertiesEmailOnSaveSearches($saveSearch)
     {
@@ -394,11 +403,12 @@ class SearchService
      * @param  int  $propertyId  Property ID
      * @return array|null Property details or null if not found
      */
-    public static function getPropertyDetails(int $propertyId): ?array
+
+    public static function getPropertyDetails(int $propertyId): ?Ad
     {
-        $ad = Ad::find($propertyId);
-        return $ad ? $ad->toArray() : null;
+        return Ad::find($propertyId);
     }
+
 
 
     /**
@@ -406,13 +416,16 @@ class SearchService
      *
      * @return array List of saved searches
      */
-    public static function getAllSavedSearches($excludeUser = null): array
+
+    public static function getAllSavedSearches($excludeUser = null)
     {
         return SaveSearch::with('user')
             ->where('alert', 'rightAway')
-            ->when(! empty($excludeUser->id), function ($query) use ($excludeUser) {
+            ->when(! empty($excludeUser?->id), function ($query) use ($excludeUser) {
                 $query->where('user_id', '!=', $excludeUser->id);
-            })->whereNotNull('query_param')->get()->toArray();;
+            })
+            ->whereNotNull('query_param')
+            ->get();
     }
 
     /**
