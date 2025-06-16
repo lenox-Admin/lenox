@@ -30,7 +30,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video2_title-input-id" class="form-label">Video 1: Title</label>
-                                    <input type="text" class="form-control limit-20" id="video2_title-input-id" name="video2_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video2_title-input-id" name="video2_title" placeholder="Enter title your video" maxlength="20">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -43,7 +43,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video3_title-input-id" class="form-label">Video 2: Title</label>
-                                    <input type="text" class="form-control limit-20" id="video3_title-input-id" name="video3_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video3_title-input-id" name="video3_title" placeholder="Enter title your video" maxlength="20">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -56,7 +56,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label for="video4_title-input-id" class="form-label">Video 3: Title</label>
-                                    <input type="text" class="form-control limit-20" id="video4_title-input-id" name="video4_title" placeholder="Enter title your video">
+                                    <input type="text" class="form-control limit-20" id="video4_title-input-id" name="video4_title" placeholder="Enter title your video" maxlength="20">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -97,7 +97,7 @@
                                 <div class="col-sm-6">
                                     <div class="form-group">
                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                        <input type="text" data-type="number" class="form-control limit-9-digits" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars">
+                                        <input type="text" data-type="number" class="form-control limit-9-digits" id="selling-input-1" name="property[0][selling_price]" placeholder="Your selling price in dollars" maxlength="13">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -163,7 +163,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">License Number</label>
-                                    <input type="text" class="form-control limit-license" name="license_number" placeholder="Enter License Number">
+                                    <input type="text" class="form-control limit-license" name="license_number" placeholder="Enter License Number" maxlength="20">
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -171,7 +171,7 @@
                                     <label class="form-label">Education <span>(Enter up to 3 degrees or certificates which you hold)</span></label>
                                     <div id="education-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100 limit-50" name="education" placeholder="Enter Value">
+                                            <input type="text" class="form-control border-radius-100 limit-50" name="education" placeholder="Enter Value" maxlength="50">
                                             <button type="button" onclick="addField('education-container', 'education', 3)">+</button>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@
                                     <label class="form-label">Areas <span>(Enter up to 6 Towns where you mainly focus your business. This is a text box)</span></label>
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value" maxlength="13">
+                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value" maxlength="15">
                                             <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
                                     </div>

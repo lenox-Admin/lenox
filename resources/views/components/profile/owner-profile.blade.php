@@ -609,18 +609,18 @@ input[type='file'] {
                         @if (!$userData->is_landlord())
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Company Name *</label>
-                                <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
+                                <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" maxlength="20" required>
                                 <div class="invalid-feedback">Please enter a valid company name</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}" maxlength="100" pattern="^[a-zA-Z0-9]*$">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}" maxlength="100" maxlength="100">
                                 <div class="invalid-feedback">Please enter a valid Title</div>
                             </div>
                         @else
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title-1" value="{{ $userData->title }}">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title-1" value="{{ $userData->title }}" maxlength="100">
                             </div>
                         @endif
                         <div class="col-md-3 mb-3">
@@ -759,7 +759,7 @@ input[type='file'] {
                         <div class="row g-3">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 1: Title</label>
-                                <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video">
+                                <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video" maxlength="20">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -767,7 +767,7 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 2: Title</label>
-                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="20">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -775,7 +775,7 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 3: Title</label>
-                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video">
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="20">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -844,7 +844,7 @@ input[type='file'] {
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
                                                         <label for="selling-input-1" class="form-label">Selling Price</label>
-                                                        <input type="text" data-type="number" value="{{ $soldValue }}" class="form-control limit-9-digits" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars">
+                                                        <input type="text" data-type="number" value="{{ $soldValue }}" class="form-control limit-9-digits" id="selling-input-{{$key + 1}}" name="property[{{$key}}][selling_price]" placeholder="Your selling price in dollars" maxlength="13">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6 col-md-6 d-flex justify-content-center position-relative" style="flex-direction:column">
@@ -952,7 +952,7 @@ input[type='file'] {
                                 <div class="">
                                     <label class="sub-heading">License Number</label>
                                 </div>
-                                <input type="text" class="form-control limit-license" placeholder="Enter License Number" name="license_number" id="license_number" value="{{ $userData->license_number }}">
+                                <input type="text" class="form-control limit-license" placeholder="Enter License Number" name="license_number" id="license_number" value="{{ $userData->license_number }}" maxlength="20">
                             </div>
                         </div>
 
@@ -964,15 +964,15 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 1</label>
-                                <input type="text" class="form-control limit50" placeholder="Education" name="education" id="education" value="{{ $userData->education }}">
+                                <input type="text" class="form-control limit50" placeholder="Education" name="education" id="education" value="{{ $userData->education }}" maxlength="50">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 2</label>
-                                <input type="text" class="form-control limit50" placeholder="Education 2" name="education2" id="education2" value="{{ $userData->education2 }}">
+                                <input type="text" class="form-control limit50" placeholder="Education 2" name="education2" id="education2" value="{{ $userData->education2 }}" maxlength="50">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Education 3</label>
-                                <input type="text" class="form-control limit50" placeholder="Education 3" name="education3" id="education3" value="{{ $userData->education3 }}">
+                                <input type="text" class="form-control limit50" placeholder="Education 3" name="education3" id="education3" value="{{ $userData->education3 }}" maxlength="50">
                             </div>
                         </div>
 
@@ -1004,27 +1004,27 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 1</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="15">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 2</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="15">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 3</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="15">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 4</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="15">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 5</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="15">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Area served 6</label>
-                                <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="13">
+                                <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="15">
                             </div>
                         </div>
                     </div>

@@ -197,7 +197,7 @@
                                     <div class="form-group {{ $errors->has('title')? 'has-error':'' }}">
                                         <label for="company" class="col-sm-4 control-label">Title</label>
                                         <div class="col-sm-8">
-                                            <input type="text" class="form-control" id="title" value="{{ old('title')? old('title') : $user->title }}" name="title" placeholder="Title">
+                                            <input type="text" class="form-control" id="title" value="{{ old('title')? old('title') : $user->title }}" name="title" placeholder="Title" maxlength="100">
                                             {!! $errors->has('title')? '<p class="help-block">'.$errors->first('title').'</p>':'' !!}
                                         </div>
                                     </div>

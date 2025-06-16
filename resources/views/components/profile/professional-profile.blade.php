@@ -567,12 +567,12 @@
 
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Company Name *</label>
-                            <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required>
+                            <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required maxlength="20">
                             <div class="invalid-feedback">Please enter a valid company name</div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Slogan</label>
-                            <input type="text" class="form-control limit100" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}" pattern="^[a-zA-Z0-9]*$">
+                            <input type="text" class="form-control limit100" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}" maxlength="100">
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number *</label>
@@ -654,32 +654,32 @@
                     <div class="row g-4">
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Twitter</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="twitter" id="twitter" value="{{ $userData->twitter }}">
                             <div class="invalid-feedback">Please enter a valid Twitter URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Facebook</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="facebook" id="facebook" value="{{ $userData->facebook }}">
                             <div class="invalid-feedback">Please enter a valid Facebook URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Instagram</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="instagram" id="instagram" value="{{ $userData->instagram }}">
                             <div class="invalid-feedback">Please enter a valid Instagram URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Pinterest</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="pintrest" id="pintrest" value="{{ $userData->pintrest }}">
                             <div class="invalid-feedback">Please enter a valid Pinterest URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Linkedin</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="linkedin" id="linkedin" value="{{ $userData->linkedin }}">
                             <div class="invalid-feedback">Please enter a valid Linkedin URL.</div>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Tiktok</label>
-                            <input type="url" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
+                            <input type="text" class="form-control" placeholder="Enter your profile link" name="tiktok" id="tiktok" value="{{ $userData->tiktok }}">
                             <div class="invalid-feedback">Please enter a valid Tiktok URL.</div>
                         </div>
                     </div>
@@ -789,27 +789,27 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 1</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="15">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 2</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="15">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 3</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="15">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 4</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="15">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 5</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="15">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 6</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="13">
+                            <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="15">
                         </div>
                     </div>
 

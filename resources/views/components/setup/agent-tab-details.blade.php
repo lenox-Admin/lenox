@@ -9,7 +9,7 @@
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="company-name-id" class="form-label">Company Name *</label>
-                <input type="text" class="form-control limit-20-alpha-numeric" id="company-name-id" name="company" placeholder="ex: Lenox Property" required>
+                <input type="text" class="form-control limit-20-alpha-numeric" id="company-name-id" name="company" placeholder="ex: Lenox Property" maxlength="20" required>
                 <div class="invalid-feedback">Please enter a valid company name.</div>
             </div>
         </div>

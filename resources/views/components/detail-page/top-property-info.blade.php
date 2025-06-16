@@ -53,7 +53,7 @@
     @if ($ad->building_size)
         <div class="additional-info">
             <div class="info-value">{{ number_format($ad->building_size) }}</div>
-            <p>Sq Ft</p>
+            <p>Sq Ft Bldg</p>
         </div>
     @endif
     @if ($ad->property_type_text)
