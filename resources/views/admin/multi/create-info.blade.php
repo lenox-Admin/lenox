@@ -67,7 +67,7 @@
             <div class="col-md-6">
                 <div class="form-group {{ $errors->has('title')? 'has-error':'' }}">
                     <label for="title" style="color: #FF0000";>Property Title *</label> (Not shown to the public)
-                    <input type="text" value="{{ old('title') ?? $ad->title ?? old('title') }}"" class="form-control" id="title"  name="title">
+                    <input type="text" value="{{ old('title') ?? $ad->title ?? old('title') }}"" class="form-control" id="title"  name="title" maxlength="30">
                     {!! $errors->has('title')? ' <p class="help-block">'.$errors->first('title').'</p> ':'' !!}
                 </div>
             </div>

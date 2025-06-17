@@ -110,21 +110,23 @@ h2, .center {
 			return ( $('input:radio[name="termtype"]:checked').val() === 'months' ) ? term : term * 12;
 		}
 
-
 		function calculate()
 		{
 			// Standard Mortgage Formula:
-			// M = P[i(1+i)n] / [(1+i)n - 1]
-			// x = (1+i)n
+			// M = P[i(1+i)^n] / [(1+i)^n - 1]
 
 			var P = amountLeft();
 			var i = ($('#rate').val().replace(/[^0-9\.]/g, '') / 100) / 12;
 			var n = paymentsLeft();
-			var x = Math.pow((1 + i ), n);
-			var M = ( P * ((i * x) / (x - 1)) ).toFixed(2);
-			return M;
-		}
+			var x = Math.pow((1 + i), n);
+			var M = P * ((i * x) / (x - 1));
 
+			// Format as currency-style with commas and 2 decimals
+			return M.toLocaleString('en-US', {
+				minimumFractionDigits: 2,
+				maximumFractionDigits: 2
+			});
+		}
 
 		function returnOutput()
 		{
@@ -133,13 +135,13 @@ h2, .center {
 
 			// Purchase Price
 			out += "<div class='form-group'><label for='purchasePrice'>Purchase Price (" + settings.currencysym + ")</label>";
-			out += "<input type='text' class='form-control' id='purchasePrice' value='" + settings.principal + "'></div></hr>";
+			out += "<input type='text' class='form-control' id='purchasePrice' value='" + settings.principal + "' maxlength="13"></div></hr>";
 
 			// Down Payment
 			out += "<div class=<label for='downPayment'>Down Payment</label><input type='text' class='form-control' id='dpamount' value='" + settings.dpamount + "'></div>";
 
 			// Down Payment Type - Percentage
-			out += "<label class='radio-inline'><input type='radio' name='dptype' id='downpercentage' value='percentage'";
+			out += "<label class='radio-inline'><input type='radio' maxlength="3" name='dptype' id='downpercentage' value='percentage'";
 			if ( settings.dptype === 'percentage' ){ out += ' checked'; }
 			out += ">Percent (%)</label>";
 

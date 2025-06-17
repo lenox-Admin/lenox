@@ -6,7 +6,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="form-group"><label for="purchasePrice">Purchase Price</label><input type="text"
-                            class="form-control" id="purchasePrice" value="200,000"></div>
+                            class="form-control" id="purchasePrice" value="200,000" maxlength="13"></div>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="form-group"><label for="rate">Interest Rate (%)</label><input type="text"
