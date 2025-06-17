@@ -1,3 +1,8 @@
+@php
+    use App\Helpers\ProfessionHelper;
+    $professionName = ProfessionHelper::getProfessionName($pageSlug);
+@endphp
+
 @extends('layout-new.main')
 @section('page-css')
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,116 +17,116 @@
             <div class="container text-center">
                 @switch($pageSlug)
                     @case('brokerlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Mortgage Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Mortgage Services</h1>
                         @break
                     @case('attorneylisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Attorney Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Attorney Services</h1>
                         @break
                     @case('inspectorlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Home Inspection Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Home Inspection Services</h1>
                         @break
                     @case('photographerlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Photographer Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Photographer Services</h1>
                         @break
                     @case('videographerlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Videographer Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Videographer Services</h1>
                         @break
                     @case('agentlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Insurance Agents</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Insurance Agents</h1>
                         @break
                     @case('appraiserlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Appraisers</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Appraisers</h1>
                         @break
                         @case('alarmlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Alarm Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Alarm Companies</h1>
                         @break
                     
                     @case('appliancelisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Appliance & Repair</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Appliance & Repair</h1>
                         @break
                     
                     @case('carpetlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Carpet Install/Cleaning</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Carpet Install/Cleaning</h1>
                         @break
                     
                     @case('drivewaylisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Driveway Paving/Sealing</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Driveway Paving/Sealing</h1>
                         @break
                     
                     @case('electricianlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Electrical Contractors</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Electrical Contractors</h1>
                         @break
                     
                     @case('fencelisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Fencing Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Fencing Companies</h1>
                         @break
                     
                     @case('garagelisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Garage Doors</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Garage Doors</h1>
                         @break
                     
                     @case('contractorlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> General Contractors</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> General Contractors</h1>
                         @break
                     
                     @case('gutterlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Gutter Install/Cleaning</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Gutter Install/Cleaning</h1>
                         @break
                     
                     @case('handymenlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Handymen</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Handymen</h1>
                         @break
                     
                     @case('theaterlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Home Theater</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Home Theater</h1>
                         @break
                     
                     @case('hvaclisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> HVAC Specialists</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> HVAC Specialists</h1>
                         @break
                     
                     @case('landscapinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Landscaping/Tree Service</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Landscaping/Tree Service</h1>
                         @break
                     
                     @case('movinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Moving Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Moving Companies</h1>
                         @break
                     
                     @case('paintinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Painting Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Painting Companies</h1>
                         @break
                     
                     @case('pestlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Pest Control</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Pest Control</h1>
                         @break
                     
                     @case('plumbinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Plumbing Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Plumbing Companies</h1>
                         @break
                     
                     @case('poollisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Pool Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Pool Companies</h1>
                         @break
                     
                     @case('roofinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Roofing Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Roofing Companies</h1>
                         @break
                     
                     @case('septiclisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Septic Services</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Septic Services</h1>
                         @break
                     
                     @case('sidinglisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Siding Companies</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Siding Companies</h1>
                         @break
                     
                     @case('tilelisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Tile Contractors</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Tile Contractors</h1>
                         @break
                     
                     @case('windowlisting')
-                        <h1><span class="blue-text font-gendy">Rhode Island</span> Window Contractors</h1>
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Window Contractors</h1>
                         @break                    
                     @default
                         <h1>Real Estate Agents in <span class="blue-text font-gendy">{{ $cityName }}</span></h1>
@@ -136,9 +141,10 @@
                         <h2>DO YOUR HOMEWORK</h2>
                     </div>
                     <div class="col-md-8 col-sm-12 col-xs-12 ">
-                        <p>Not all real estate agents are the same.  The biggest mistake people make when selecting a real
-                            estate agent is not picking a good one.  You want someone you can trust and who has experience
-                            with both the neighborhoods and specific type of transaction you are looking to engage in.</p>
+                        <p>
+                            Not all {{ $professionName }} are the same. The biggest mistake people make when selecting a {{ $professionName }} is not picking a good one. You want someone you can trust and who has experience
+                            with both the neighborhoods and specific type of transaction you are looking to engage in.
+                        </p>
                     </div>
                 </div>
             </div>
