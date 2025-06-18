@@ -572,7 +572,8 @@
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Slogan</label>
-                            <input type="text" class="form-control limit100" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}" maxlength="100">
+                            <input type="text" class="form-control limit100" placeholder="Enter Slogan" name="title" id="title" value="{{ $userData->title }}" maxlength="100" required>
+                            <div class="invalid-feedback">Please enter a valid slogan</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Street Number *</label>

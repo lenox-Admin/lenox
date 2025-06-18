@@ -155,17 +155,17 @@
                 let $description = $('#description-textarea');
                 let plainText = $description.val().replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
 
-                if (plainText.length > 200) {
-                    $description.addClass('is-invalid');
-                    $description.next('.invalid-feedback').text('Maximum 200 characters allowed.').show();
-                    $('html, body').animate({
-                        scrollTop: $description.offset().top - 500
-                    }, 500);
-                    return false;
-                } else {
-                    $description.removeClass('is-invalid');
-                    $description.next('.invalid-feedback').hide();
-                }
+                // if (plainText.length > 200) {
+                //     $description.addClass('is-invalid');
+                //     $description.next('.invalid-feedback').text('Maximum 200 characters allowed.').show();
+                //     $('html, body').animate({
+                //         scrollTop: $description.offset().top - 500
+                //     }, 500);
+                //     return false;
+                // } else {
+                //     $description.removeClass('is-invalid');
+                //     $description.next('.invalid-feedback').hide();
+                // }
             }
 
             var form_data = $('#submitForm').serialize();

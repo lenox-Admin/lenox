@@ -715,8 +715,9 @@ function geocodeAddress(geocoder, map, ad, address) {
 function getInfoWindowContent(ad) {
     const baseUrl = window.location.origin;
     const imageSrc = ad.media_img && ad.media_img.length > 0
-        ? `${baseUrl}/uploads/${ad.media_img[0].media_name}`
-        : `${baseUrl}/uploads/placeholder.png`;
+    ? `${baseUrl}/public/uploads/images/${ad.media_img[0].media_name}`
+    : `${baseUrl}/public/uploads/images/placeholder.png`;
+
 
     return `
         <div style="float:left">

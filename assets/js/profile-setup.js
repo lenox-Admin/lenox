@@ -75,7 +75,7 @@ $('.next-btn-click').on('click', function(e) {
         } else if (userType == 'prof') {
             text = "Tell us about your company. Craft a compelling narrative that showcases your unique identity, mission, and values. Focus on what sets you apart, the problems you solve, and the benefits you offer to your customers. Be clear, concise, and let your company's personality shine through. Remember, this is your opportunity to make a strong first impression.";
             // $('#socialMediaDescription').removeClass('hide');
-            $('#titleContainer label').html('Company Slogan');
+            $('#titleContainer label').html('Company Slogan *');
             $('#titleContainer input').attr('title', 'Enter a memorable phrase used to capture the essence of your brand, products, or service');
             $('#titleContainer input').attr('placeholder', 'Enter a memorable phrase used to capture the essence of your brand, products, ...');
         }
