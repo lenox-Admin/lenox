@@ -713,9 +713,14 @@ function geocodeAddress(geocoder, map, ad, address) {
 }
 
 function getInfoWindowContent(ad) {
+    const baseUrl = window.location.origin;
+    const imageSrc = ad.media_img && ad.media_img.length > 0
+        ? `${baseUrl}/uploads/${ad.media_img[0].media_name}`
+        : `${baseUrl}/uploads/placeholder.png`;
+
     return `
         <div style="float:left">
-            <img src="${ad.media_img && ad.media_img.length > 0 ? `${imageUrl}/${ad.media_img[0].media_name}` : 'http://dev.lenoxproperty.com/uploads/placeholder.png'}" width="250" height="165">
+            <img src="${imageSrc}" width="250" height="165">
         </div>
         <br />$${formatNumber(ad.price)}
         ${ad.beds || ad.attached_bath ? '<br />' : ''}
@@ -723,9 +728,10 @@ function getInfoWindowContent(ad) {
         <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
         ${ad.square_unit_space ? `<br />${ad.square_unit_space} sqft` : ''}
         <br /><br />
-        <a target="_blank" href="https://dev.lenoxproperty.com/real-estate/${ad.slug}">View Details</a>
+        <a target="_blank" href="${baseUrl}/real-estate/${ad.slug}">View Details</a>
     `;
 }
+
 
 function formatNumber(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
