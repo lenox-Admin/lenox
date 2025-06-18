@@ -693,19 +693,23 @@
                     <div class="row g-3">
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Video 1</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
+                            <div class="invalid-feedback">Please enter a valid URL.</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Video 2</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
+                            <div class="invalid-feedback">Please enter a valid URL.</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Video 3</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
+                            <div class="invalid-feedback">Please enter a valid URL.</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Video 4</label>
-                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
+                            <div class="invalid-feedback">Please enter a valid URL.</div>
                         </div>
                     </div>
                 </div>

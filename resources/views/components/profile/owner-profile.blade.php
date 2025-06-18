@@ -406,10 +406,12 @@ input[type='file'] {
                 <div class="row g-4">
                     @if(!empty($userData->video))
                     <div class="col-md-6 mb-3">
-                        @if (strpos($userData->video, 'facebook.com') !== false || strpos($userData->video, 'tiktok.com') !== false)
+                        @if (strpos($userData->video, 'facebook.com') !== false || strpos($userData->video, 'tiktok.com') !== false || strpos($userData->video, 'instagram.com') !== false )
                             <div class="ratio p-0">
+                                {{-- @php dd(1); @endphp --}}
                         @else
                             <div class="ratio ratio-16x9">
+                                {{-- @php dd($userData->video); @endphp --}}
                         @endif
                             {!! getIframeOnVideoUrl($userData->video, false) !!}
                         </div>
@@ -759,7 +761,7 @@ input[type='file'] {
                         <div class="row g-3">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 1: Title</label>
-                                <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video" maxlength="20">
+                                <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video" maxlength="40">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -767,7 +769,7 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 2: Title</label>
-                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="20">
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="40">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -775,7 +777,7 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 3: Title</label>
-                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="20">
+                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="40">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>

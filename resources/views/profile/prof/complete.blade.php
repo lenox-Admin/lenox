@@ -53,7 +53,7 @@
                                 <div class="form-group">
                                     <label for="video2_title-input-id" class="form-label">Video 1: Title</label>
                                     <input type="text" class="form-control limit-20" id="video2_title-input-id"
-                                        name="video2_title" placeholder="Enter title your video" maxlength="20">
+                                        name="video2_title" placeholder="Enter title your video" maxlength="40">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -68,7 +68,7 @@
                                 <div class="form-group">
                                     <label for="video3_title-input-id" class="form-label">Video 2: Title</label>
                                     <input type="text" class="form-control limit-20" id="video3_title-input-id"
-                                        name="video3_title" placeholder="Enter title your video" maxlength="20">
+                                        name="video3_title" placeholder="Enter title your video" maxlength="40">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -83,7 +83,7 @@
                                 <div class="form-group">
                                     <label for="video4_title-input-id" class="form-label">Video 3: Title</label>
                                     <input type="text" class="form-control limit-20" id="video4_title-input-id"
-                                        name="video4_title" placeholder="Enter title your video" maxlength="20">
+                                        name="video4_title" placeholder="Enter title your video" maxlength="40">
                                 </div>
                             </div>
                             <div class="col-sm-6">

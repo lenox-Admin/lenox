@@ -550,15 +550,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const limit100 = document.querySelectorAll('.limit100');
     const selectedFiles = []; // Assumes you're managing this elsewhere
 
+    // function isValidVideoUrl(url) {
+    //     const platforms = {
+    //         youtube: /youtube\.com\/(watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\//,
+    //         vimeo: /vimeo\.com\//,
+    //         dailymotion: /dailymotion\.com\/(video\/|embed\/video\/)|dai\.ly\//,
+    //         facebook: /facebook\.com\/(watch\/?\?v=|.+\/videos\/)|fb\.watch\//
+    //     };
+    //     return Object.values(platforms).some(regex => regex.test(url));
+    // }
+
     function isValidVideoUrl(url) {
         const platforms = {
-            youtube: /youtube\.com\/(watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\//,
+            youtube: /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)/,
             vimeo: /vimeo\.com\//,
-            dailymotion: /dailymotion\.com\/(video\/|embed\/video\/)|dai\.ly\//,
-            facebook: /facebook\.com\/(watch\/?\?v=|.+\/videos\/)|fb\.watch\//
+            dailymotion: /(?:dailymotion\.com\/(?:video\/|embed\/video\/)|dai\.ly\/)/,
+            facebook: /(?:facebook\.com\/(?:watch\/?\?v=|.+\/videos\/)|fb\.watch\/)/,
+            instagram: /(?:instagram\.com\/(?:reel|tv|p)\/)/,
+            twitter: /(?:twitter\.com\/\w+\/status\/)/,
+            tiktok: /(?:tiktok\.com\/@[\w.-]+\/video\/)/
         };
         return Object.values(platforms).some(regex => regex.test(url));
     }
+
 
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
