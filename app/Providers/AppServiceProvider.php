@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
             if (request()->isSecure() || request()->server('HTTP_X_FORWARDED_PROTO') === 'https') {
                 \Illuminate\Support\Facades\URL::forceScheme('https');
             }
+            Paginator::useBootstrap();
 
             DB::connection()->getPdo();
 
