@@ -128,143 +128,153 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
 <script src="{{ asset('assets/js/property.js?version=1.0.1') }}"></script>
 <script>
-
-    let map, marker, autocomplete;
+    let map, marker, autocomplete, geocoder;
+    let placeSelected = false;
 
     function initMap() {
-        // Get latitude and longitude from input fields
         let lat = parseFloat($('#latitude').val());
         let lng = parseFloat($('#longitude').val());
 
-        // Check if coordinates are valid, otherwise use a default location
         if (isNaN(lat) || isNaN(lng)) {
             lat = 41.5801; // Default: Rhode Island
             lng = -71.4774;
         }
 
-        // Initialize the map
+        const initialPos = { lat, lng };
+
         map = new google.maps.Map(document.getElementById('map'), {
-            center: { lat: lat, lng: lng },
-            zoom: 13
+            center: initialPos,
+            zoom: 13,
         });
 
-        // Initialize a marker
         marker = new google.maps.Marker({
             map: map,
-            position: { lat: lat, lng: lng },
-            draggable: true
+            position: initialPos,
+            draggable: true,
         });
 
-        // Initialize the autocomplete
+        geocoder = new google.maps.Geocoder();
+
         autocomplete = new google.maps.places.Autocomplete(
-            $('#autocomplete')[0],
+            document.getElementById('autocomplete'),
             { types: ['geocode'] }
         );
 
         autocomplete.setFields(['address_component', 'geometry']);
 
-        // On place selection, update map and fields
+        // When a place is selected from dropdown
         autocomplete.addListener('place_changed', function () {
             const place = autocomplete.getPlace();
+            if (place.geometry && place.geometry.location) {
+                const loc = place.geometry.location;
 
-            if (place.geometry) {
-                // Update map and marker
-                map.setCenter(place.geometry.location);
+                $('#latitude').val(loc.lat().toFixed(7));
+                $('#longitude').val(loc.lng().toFixed(7));
+
+                map.setCenter(loc);
                 map.setZoom(15);
-                marker.setPosition(place.geometry.location);
+                marker.setPosition(loc);
 
-                // Update lat/lng fields
-                $('#latitude').val(place.geometry.location.lat());
-                $('#longitude').val(place.geometry.location.lng());
+                updateAddressFields(place.address_components);
+                placeSelected = true;
+            } else {
+                // Fallback geocoding
+                const inputVal = $('#autocomplete').val();
+                if (inputVal) {
+                    geocoder.geocode({ address: inputVal }, function (results, status) {
+                        if (status === 'OK' && results[0]) {
+                            const location = results[0].geometry.location;
+
+                            $('#latitude').val(location.lat().toFixed(7));
+                            $('#longitude').val(location.lng().toFixed(7));
+
+                            map.setCenter(location);
+                            map.setZoom(15);
+                            marker.setPosition(location);
+
+                            updateAddressFields(results[0].address_components);
+                        } else {
+                            alert("Could not geocode address. Please try again.");
+                        }
+                    });
+                }
             }
-
-            updateAddressFields(place.address_components);
         });
 
-        // Add event listener to marker for manual drag
+        // When marker is manually dragged
         google.maps.event.addListener(marker, 'dragend', function () {
             const position = marker.getPosition();
+            $('#latitude').val(position.lat().toFixed(7));
+            $('#longitude').val(position.lng().toFixed(7));
 
-            // Update lat/lng fields
-            $('#latitude').val(position.lat());
-            $('#longitude').val(position.lng());
-
-            // Geocode the dragged position
-            const geocoder = new google.maps.Geocoder();
             geocoder.geocode({ location: position }, function (results, status) {
                 if (status === 'OK' && results[0]) {
-                    updateAddressFields(results[0].address_components);
-
-                    // Update autocomplete input
                     $('#autocomplete').val(results[0].formatted_address);
+                    updateAddressFields(results[0].address_components);
                 }
             });
         });
 
-        // Click map to place marker
+        // When user clicks on the map
         google.maps.event.addListener(map, 'click', function (event) {
-            marker.setPosition(event.latLng);
-            map.panTo(event.latLng);
+            const pos = event.latLng;
 
-            // Update lat/lng fields
-            $('#latitude').val(event.latLng.lat());
-            $('#longitude').val(event.latLng.lng());
+            marker.setPosition(pos);
+            map.panTo(pos);
 
-            const geocoder = new google.maps.Geocoder();
-            geocoder.geocode({ location: event.latLng }, function (results, status) {
+            $('#latitude').val(pos.lat().toFixed(7));
+            $('#longitude').val(pos.lng().toFixed(7));
+
+            geocoder.geocode({ location: pos }, function (results, status) {
                 if (status === 'OK' && results[0]) {
-                    updateAddressFields(results[0].address_components);
                     $('#autocomplete').val(results[0].formatted_address);
+                    updateAddressFields(results[0].address_components);
                 }
             });
         });
     }
 
-
-    // Update address fields
-    function updateAddressFields(components) {        
-        const getAddressComponent = (type) => {
-            const component = components.find(c => c.types.includes(type));
-            return component ? component.long_name : '';
+    function updateAddressFields(components) {
+        const getComponent = (type) => {
+            const comp = components.find(c => c.types.includes(type));
+            return comp ? comp.long_name : '';
         };
 
-        // Extract street name and street type separately
-        const fullRoute = getAddressComponent('route'); // e.g., "Amphitheatre Parkway"
+        const fullRoute = getComponent('route');
         let streetName = fullRoute;
         let streetType = '';
 
         if (fullRoute) {
-            const words = fullRoute.split(" ");
-            if (words.length > 1) {
-                streetType = words.pop(); // Last word (e.g., "Parkway")
-                streetName = words.join(" "); // Remaining words (e.g., "Amphitheatre")
+            const parts = fullRoute.split(' ');
+            if (parts.length > 1) {
+                streetType = parts.pop();
+                streetName = parts.join(' ');
             }
         }
 
-        // Populate fields
-        $('#street-number').val(getAddressComponent('street_number'));
-        $('#street-name').val(streetName); // Only the name
-        $('#street-type').val(streetType); // Street type (new field)
-        $('#neighborhood').val(getAddressComponent('neighborhood'));
-        $('#zip').val(getAddressComponent('postal_code'));
+        $('#street-number').val(getComponent('street_number'));
+        $('#street-name').val(streetName);
+        $('#street-type').val(streetType);
+        $('#neighborhood').val(getComponent('neighborhood'));
+        $('#zip').val(getComponent('postal_code'));
 
-        const cityName = getAddressComponent('locality');
-        const stateName = getAddressComponent('administrative_area_level_1');
+        const city = getComponent('locality');
+        const state = getComponent('administrative_area_level_1');
 
-        if (cityName) {
+        if (city) {
             $('#city-select option').each(function () {
-                if ($(this).text().trim().toLowerCase() === cityName.trim().toLowerCase()) {
-                    $(this).prop('selected', true); // Select the option
-                    return false; // Break the loop
+                if ($(this).text().trim().toLowerCase() === city.trim().toLowerCase()) {
+                    $(this).prop('selected', true);
+                    return false;
                 }
             });
         }
 
-        if (stateName) {
+        if (state) {
             $('#state-select option').each(function () {
-                if ($(this).text().trim().toLowerCase() === stateName.trim().toLowerCase()) {
-                    $(this).prop('selected', true); // Select the option
-                    return false; // Break the loop
+                if ($(this).text().trim().toLowerCase() === state.trim().toLowerCase()) {
+                    $(this).prop('selected', true);
+                    return false;
                 }
             });
         }
@@ -288,4 +298,5 @@
         initMap();
     });
 </script>
+
 @endsection

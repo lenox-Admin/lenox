@@ -148,27 +148,44 @@
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 
     <script src="{{ asset('assets/js/share-property.js?version=1.0.0') }}"></script>
+
     <script>
         function initMap() {
-            var map = new google.maps.Map(document.getElementById('detailPageMap'), {
+            const lat = parseFloat('{{ $ad->latitude }}');
+            const lng = parseFloat('{{ $ad->longitude }}');
+            const hasLatLng = !isNaN(lat) && !isNaN(lng);
+
+            const map = new google.maps.Map(document.getElementById('detailPageMap'), {
                 zoom: 18
             });
-            var geocoder = new google.maps.Geocoder();
-            geocodeAddress(geocoder, map);
-        }
 
-        function geocodeAddress(geocoder, resultsMap) {
-            var address =
-                '{{ $ad->street_num }} {{ $ad->street_name }} {{ $ad->street_type }} {{ $ad->new_state }} {{ $ad->new_city }}';
-            geocoder.geocode({
-                'address': address
-            }, function(results, status) {
-                resultsMap.setCenter(results[0].geometry.location);
-                var marker = new google.maps.Marker({
-                    map: resultsMap,
-                    position: results[0].geometry.location
+            if (hasLatLng) {
+                const position = { lat: lat, lng: lng };
+                map.setCenter(position);
+
+                new google.maps.Marker({
+                    map: map,
+                    position: position
                 });
-            });
+            } else {
+                // Fallback: Geocode full address if lat/lng are missing
+                const geocoder = new google.maps.Geocoder();
+
+                const address = '{{ trim($ad->street_num . " " . $ad->street_name . " " . $ad->street_type . " " . $ad->new_city . " " . $ad->new_state) }}';
+
+                geocoder.geocode({ address: address }, function(results, status) {
+                    if (status === 'OK' && results[0]) {
+                        map.setCenter(results[0].geometry.location);
+
+                        new google.maps.Marker({
+                            map: map,
+                            position: results[0].geometry.location
+                        });
+                    } else {
+                        console.error('Geocoding failed:', status);
+                    }
+                });
+            }
         }
     </script>
 

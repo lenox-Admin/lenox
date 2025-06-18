@@ -759,7 +759,7 @@
                     <div class="row g-4">
                         <div class="col-md-6 mb-3">
                             <div class="">
-                                <label class="sub-heading">Years in businessmmmm</label>
+                                <label class="sub-heading">Years in business</label>
                             </div>
                             <input type="text" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}" maxlength="2" inputmode="numeric">
                         </div>
