@@ -1,13 +1,17 @@
 @php
-    $dateStart = \Carbon\Carbon::parse($ad->start_date);
-    $dateEnd = \Carbon\Carbon::parse($ad->end_date);
-    $now = \Carbon\Carbon::now();
-    $dayLeft = $dateEnd->isPast() ? 0 : ceil($now->floatDiffInDays($dateEnd));
-    $totalDays = $dateEnd->diffInDays($dateStart);
+    use Carbon\Carbon;
+
+    $dateStart = Carbon::parse($ad->start_date)->startOfDay();
+    $dateEnd = Carbon::parse($ad->end_date)->startOfDay();
+    $now = Carbon::now()->startOfDay();
+    $daysInMarket = $dateStart->diffInDays($now) + 1;
+    $dayLeft = $dateEnd->isPast() ? 0 : $now->diffInDays($dateEnd) + 1;
+    $totalDays = $dateStart->diffInDays($dateEnd) + 1;
     $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
     $halfBath = is_numeric($ad->half_bath) ? $ad->half_bath : 0;
     $totalBaths = $attachedBath + ($halfBath * 0.5);
 @endphp
+
 <td>
     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
         <img src="{{ media_url($ad->feature_img) }}" class="thumb-listing-table w-100" alt="">
@@ -28,7 +32,7 @@
     </p>
 </td>
 
-<td>{{ $totalDays }}</td>
+<td>{{ $daysInMarket }}</td>
 
 <td class="text-left blue-text fw-500">
     @if ($ad->price != 0)

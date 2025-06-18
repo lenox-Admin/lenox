@@ -609,6 +609,25 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // fields.forEach(id => {
+        //     const input = document.getElementsByName(id)[0];
+        //     if (!input) return;
+        //     const value = input.value.trim();
+        //     input.setCustomValidity('');
+        //     input.classList.remove('is-invalid');
+        //     input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
+
+        //     if (value.length > 20) {
+        //         input.setCustomValidity('Max 20 characters allowed.');
+        //         input.classList.add('is-invalid');
+        //         const feedback = document.createElement('div');
+        //         feedback.className = 'invalid-feedback';
+        //         feedback.innerText = 'Max 20 characters allowed.';
+        //         input.insertAdjacentElement('afterend', feedback);
+        //         isValid = false;
+        //     }
+        // });
+
         fields.forEach(id => {
             const input = document.getElementsByName(id)[0];
             if (!input) return;
@@ -617,15 +636,7 @@ document.addEventListener("DOMContentLoaded", () => {
             input.classList.remove('is-invalid');
             input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
 
-            if (value.length > 20) {
-                input.setCustomValidity('Max 20 characters allowed.');
-                input.classList.add('is-invalid');
-                const feedback = document.createElement('div');
-                feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Max 20 characters allowed.';
-                input.insertAdjacentElement('afterend', feedback);
-                isValid = false;
-            }
+            // Removed the 20 character validation block
         });
 
         const validateLengthInputs = (inputs, maxLength, message) => {
