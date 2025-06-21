@@ -536,8 +536,8 @@ a.button-contact:hover{
         				}
         				?>
                 @endif
-                @if($user->video3_title)
-                    <p>{{ $user->video3_title }}</p>
+                @if($user->video4_title)
+                    <p>{{ $user->video4_title }}</p>
                 @endif
             </div>
     </div>

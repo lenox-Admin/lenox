@@ -48,10 +48,13 @@
         <div class="col-sm-6">
             <div class="form-group">
                 <label for="city-select-id-1" class="form-label">City *</label>
-                <select class="form-control" id="city-select-id-1" name="city" required>
+
+                <select class="form-control city-select" name="city" required>
                     <option value="" disabled selected>Select a City</option>
                     @foreach (\App\City::getAllCities() as $item)
-                        <option value="{{ $item->city_name }}">{{ $item->city_name }} ,&nbsp; {{ $item->state->state_name ?? '' }}</option>
+                        <option value="{{ $item->city_name }}" data-city="{{ $item->city_name }}" data-state="{{ $item->state->state_name ?? '' }}">
+                            {{ $item->city_name }} ,&nbsp; {{ $item->state->state_name ?? '' }}
+                        </option>
                     @endforeach
                 </select>
                 <div class="invalid-feedback">Please select a city.</div>
@@ -60,7 +63,7 @@
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="state-select-id-1" class="form-label">State *</label>
-                <select class="form-control" id="state-select-id-1" name="state" required>
+                <select class="form-control state-select" name="state" required>
                     <option value="" disabled selected>Select a State</option>
                     @foreach (\App\State::getAllStates() as $item)
                         <option value="{{ $item->state_name }}">{{ $item->state_name }}</option>

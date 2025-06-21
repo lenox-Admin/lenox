@@ -127,7 +127,17 @@
 @section('page-js')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
 <script src="{{ asset('assets/js/property.js?version=1.0.1') }}"></script>
+
 <script>
+    // === Blade data passed to JS ===
+    const cityStateMap = @json(
+        \App\City::with('state')->get()->pluck('state_id', 'id')
+    );
+
+    const stateOptions = @json(
+        \App\State::get()->mapWithKeys(fn($s) => [$s->id => $s->state_name])
+    );
+
     let map, marker, autocomplete, geocoder;
     let placeSelected = false;
 
@@ -136,7 +146,7 @@
         let lng = parseFloat($('#longitude').val());
 
         if (isNaN(lat) || isNaN(lng)) {
-            lat = 41.5801; // Default: Rhode Island
+            lat = 41.5801;
             lng = -71.4774;
         }
 
@@ -162,12 +172,10 @@
 
         autocomplete.setFields(['address_component', 'geometry']);
 
-        // When a place is selected from dropdown
         autocomplete.addListener('place_changed', function () {
             const place = autocomplete.getPlace();
             if (place.geometry && place.geometry.location) {
                 const loc = place.geometry.location;
-
                 $('#latitude').val(loc.lat().toFixed(7));
                 $('#longitude').val(loc.lng().toFixed(7));
 
@@ -178,20 +186,16 @@
                 updateAddressFields(place.address_components);
                 placeSelected = true;
             } else {
-                // Fallback geocoding
                 const inputVal = $('#autocomplete').val();
                 if (inputVal) {
                     geocoder.geocode({ address: inputVal }, function (results, status) {
                         if (status === 'OK' && results[0]) {
                             const location = results[0].geometry.location;
-
                             $('#latitude').val(location.lat().toFixed(7));
                             $('#longitude').val(location.lng().toFixed(7));
-
                             map.setCenter(location);
                             map.setZoom(15);
                             marker.setPosition(location);
-
                             updateAddressFields(results[0].address_components);
                         } else {
                             alert("Could not geocode address. Please try again.");
@@ -201,12 +205,10 @@
             }
         });
 
-        // When marker is manually dragged
         google.maps.event.addListener(marker, 'dragend', function () {
             const position = marker.getPosition();
             $('#latitude').val(position.lat().toFixed(7));
             $('#longitude').val(position.lng().toFixed(7));
-
             geocoder.geocode({ location: position }, function (results, status) {
                 if (status === 'OK' && results[0]) {
                     $('#autocomplete').val(results[0].formatted_address);
@@ -215,16 +217,12 @@
             });
         });
 
-        // When user clicks on the map
         google.maps.event.addListener(map, 'click', function (event) {
             const pos = event.latLng;
-
             marker.setPosition(pos);
             map.panTo(pos);
-
             $('#latitude').val(pos.lat().toFixed(7));
             $('#longitude').val(pos.lng().toFixed(7));
-
             geocoder.geocode({ location: pos }, function (results, status) {
                 if (status === 'OK' && results[0]) {
                     $('#autocomplete').val(results[0].formatted_address);
@@ -238,6 +236,15 @@
         const getComponent = (type) => {
             const comp = components.find(c => c.types.includes(type));
             return comp ? comp.long_name : '';
+        };
+
+        const getCity = () => {
+            const cityTypes = ['locality', 'sublocality', 'postal_town', 'administrative_area_level_2'];
+            for (const type of cityTypes) {
+                const comp = components.find(c => c.types.includes(type));
+                if (comp) return comp.long_name;
+            }
+            return '';
         };
 
         const fullRoute = getComponent('route');
@@ -258,45 +265,39 @@
         $('#neighborhood').val(getComponent('neighborhood'));
         $('#zip').val(getComponent('postal_code'));
 
-        const city = getComponent('locality');
+        const city = getCity();
         const state = getComponent('administrative_area_level_1');
 
-        if (city) {
+        if (city && state) {
             $('#city-select option').each(function () {
-                if ($(this).text().trim().toLowerCase() === city.trim().toLowerCase()) {
+                const optionText = $(this).text().toLowerCase().replace(/\s+/g, '');
+                const expectedText = `${city},${state}`.toLowerCase().replace(/\s+/g, '');
+                if (optionText.includes(expectedText)) {
                     $(this).prop('selected', true);
-                    return false;
-                }
-            });
-        }
-
-        if (state) {
-            $('#state-select option').each(function () {
-                if ($(this).text().trim().toLowerCase() === state.trim().toLowerCase()) {
-                    $(this).prop('selected', true);
+                    const cityId = $(this).val();
+                    const matchedStateId = cityStateMap[cityId];
+                    if (matchedStateId) {
+                        $('#state-select').val(matchedStateId);
+                    }
                     return false;
                 }
             });
         }
     }
 
-    document.getElementById('street-full').addEventListener('change', function () {
-        const fullStreet = this.value.trim();
-        const words = fullStreet.split(' ');
-
-        if (words.length > 1) {
-            document.getElementById('street-name').value = words.slice(0, -1).join(' '); // Everything except last word
-            document.getElementById('street-type').value = words[words.length - 1]; // Last word as street type
-        } else {
-            document.getElementById('street-name').value = fullStreet;
-            document.getElementById('street-type').value = ''; // No street type found
-        }
-    });
-
-    // Initialize the autocomplete on window load
-    $(document).on('ready', function () {
+    $(document).ready(function () {
         initMap();
+
+        // When city is manually changed, update state
+        $('#city-select').on('change', function () {
+            const selectedCityId = $(this).val();
+            const stateId = cityStateMap[selectedCityId];
+            if (stateId) {
+                $('#state-select').val(stateId);
+            }
+        });
     });
 </script>
+
 
 @endsection
