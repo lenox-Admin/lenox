@@ -114,7 +114,8 @@
 @section('page-js')
 <script src="{{ asset('assets/plugins/ckeditor/ckeditor.js') }}"></script>
 <script src="{{ asset('assets/js/profile-setup.js?version=1.0.1') }}"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAgXZt6_tFRNYQg505VTZFiDuUEIa3j954&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places"></script>
+
 <script>
     // Replace the <textarea id="editor1"> with a CKEditor
     // instance, using default configuration.
