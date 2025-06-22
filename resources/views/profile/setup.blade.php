@@ -194,22 +194,45 @@
         submitProfileForm();
     });
 </script>
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        // === Optional: City → State autofill if user manually selects city ===
+    
+
+        document.querySelectorAll(".city-select").forEach(function (citySelect) {
+            citySelect.addEventListener("change", function () {
+                const selectedOption = citySelect.options[citySelect.selectedIndex];
+                const stateNameFromOption = selectedOption.getAttribute("data-state");
+
+                const stateSelect = this.closest(".row, .company-container, form, .tab-content")?.querySelector(".state-select");
+                if (!stateSelect || !stateNameFromOption) return;
+
+                Array.from(stateSelect.options).forEach((option) => {
+                    option.selected = (option.value === stateNameFromOption);
+                });
+            });
+        });
+
+
         initAutocomplete();
 
-        // Prevent form submission when pressing Enter in autocomplete fields
+        // Prevent Enter key from submitting form when focused in autocomplete
         document.querySelectorAll(".autocomplete").forEach((input) => {
             input.addEventListener("keydown", function (event) {
                 if (event.key === "Enter") {
-                    event.preventDefault(); // Prevent form submission
+                    event.preventDefault();
                 }
             });
         });
     });
+
     function initAutocomplete() {
         document.querySelectorAll('input.autocomplete').forEach((input) => {
-            let autocomplete = new google.maps.places.Autocomplete(input, { types: ['geocode'] });
+            let autocomplete = new google.maps.places.Autocomplete(input, {
+                types: ['geocode'],
+                componentRestrictions: { country: 'us' }
+            });
 
             autocomplete.setFields(['address_component']);
 
@@ -223,49 +246,48 @@
     }
 
     function updateAddressFields(addressComponents, inputElement) {
-        // Determine which tab's fields to update based on the closest parent container
-        let container = inputElement.closest('.company-container');
-
+        const container = inputElement.closest('.company-container') || inputElement.closest('.tab-content');
         if (!container) return;
 
-        // Get all fields
-        let streetNumberField = container.querySelector('input[name="street_num"]');
-        let streetNameField = container.querySelector('input[name="street_name"]');
-        let streetTypeField = container.querySelector('input[name="street_type"]');
-        let unitNumberField = container.querySelector('input[name="unit_no"]');
-        let zipField = container.querySelector('input[name="zip"]');
-        let cityField = container.querySelector('select[name="city"]');
-        let stateField = container.querySelector('select[name="state"]');
+        const streetNumberField = container.querySelector('input[name="street_num"]');
+        const streetNameField = container.querySelector('input[name="street_name"]');
+        const streetTypeField = container.querySelector('input[name="street_type"]');
+        const unitNumberField = container.querySelector('input[name="unit_no"]');
+        const zipField = container.querySelector('input[name="zip"]');
+        const citySelect = container.querySelector('select.city-select');
+        const stateSelect = container.querySelector('select.state-select');
 
-        // Clear all fields
+        let fullRoute = "";
+        let cityName = "";
+        let stateName = "";
+
+        // Clear previous values
         if (streetNumberField) streetNumberField.value = "";
         if (streetNameField) streetNameField.value = "";
         if (streetTypeField) streetTypeField.value = "";
         if (unitNumberField) unitNumberField.value = "";
         if (zipField) zipField.value = "";
-        if (cityField) cityField.value = "";
-        if (stateField) stateField.value = "";
-
-        let fullRoute = ""; // Will store the full street name (e.g., "Amphitheatre Parkway")
+        if (citySelect) citySelect.value = "";
+        if (stateSelect) stateSelect.value = "";
 
         addressComponents.forEach(component => {
-            let componentType = component.types[0];
+            const type = component.types[0];
 
-            switch (componentType) {
+            switch (type) {
                 case 'street_number':
                     if (streetNumberField) streetNumberField.value = component.long_name;
                     break;
                 case 'route':
-                    fullRoute = component.long_name; // Store full street name
+                    fullRoute = component.long_name;
                     break;
                 case 'sublocality_level_1':
                     if (unitNumberField) unitNumberField.value = component.long_name;
                     break;
                 case 'locality':
-                    if (cityField) cityField.value = component.long_name;
+                    cityName = component.long_name;
                     break;
                 case 'administrative_area_level_1':
-                    if (stateField) stateField.value = component.long_name;
+                    stateName = component.long_name;
                     break;
                 case 'postal_code':
                     if (zipField) zipField.value = component.long_name;
@@ -273,21 +295,39 @@
             }
         });
 
-        // Extract Street Name and Street Type
+        // Set extracted city and state in dropdowns by matching both values
+        if (citySelect && cityName && stateName) {
+            const options = citySelect.querySelectorAll("option");
+            for (const option of options) {
+                const optCity = option.getAttribute("data-city");
+                const optState = option.getAttribute("data-state");
+
+                if (optCity === cityName && optState === stateName) {
+                    option.selected = true;
+                    break;
+                }
+            }
+        }
+
+        if (stateSelect && stateName) {
+            for (const option of stateSelect.options) {
+                if (option.value === stateName) {
+                    option.selected = true;
+                    break;
+                }
+            }
+        }
+
+        // Split street name and type
         if (fullRoute) {
-            let words = fullRoute.split(" ");
-            let streetType = words.length > 1 ? words.pop() : ""; // Extract last word as street type
-            let streetName = words.join(" "); // Remaining words as street name
+            const parts = fullRoute.split(" ");
+            const streetType = parts.length > 1 ? parts.pop() : "";
+            const streetName = parts.join(" ");
 
             if (streetNameField) streetNameField.value = streetName;
             if (streetTypeField) streetTypeField.value = streetType;
         }
     }
-
-    // Ensure Google Places API initializes when the document is loaded
-    document.addEventListener("DOMContentLoaded", function () {
-        initAutocomplete();
-    });
 </script>
 
 <script>

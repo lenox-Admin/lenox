@@ -598,13 +598,13 @@ input[type='file'] {
                     <div class="row g-3">
                         <div class="col-md-6 mb-3">
                             <label class="form-label">First Name*</label>
-                            <input type="text" class="form-control" required pattern="[A-Za-z ]{2,50}" placeholder="John" name="first_name" id="first_name" value="{{ $userData->first_name }}">
-                            <div class="invalid-feedback">Please enter a valid first name (2-50 characters, letters only)</div>
+                            <input type="text" class="form-control" required placeholder="John" name="first_name" id="first_name" value="{{ $userData->first_name }}">
+                            <div class="invalid-feedback">Please enter a valid first name</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Last Name*</label>
-                            <input type="text" class="form-control" required pattern="[A-Za-z ]{2,50}" placeholder="Doe" name="last_name" id="last_name" value="{{ $userData->last_name }}">
-                            <div class="invalid-feedback">Please enter a valid last name (2-50 characters, letters only)</div>
+                            <input type="text" class="form-control" required placeholder="Doe" name="last_name" id="last_name" value="{{ $userData->last_name }}">
+                            <div class="invalid-feedback">Please enter a valid last name</div>
                         </div>
                     </div>
                     <div class="row g-3">
@@ -644,26 +644,42 @@ input[type='file'] {
                             <label class="form-label">Unit No.</label>
                             <input type="text" class="form-control" placeholder="Enter Unit No." name="unit_no" id="unit_no" value="{{ $userData->unit_no }}">
                         </div>
+
                         <div class="col-md-3 mb-3">
                             <label class="form-label">City *</label>
-                            <select class="form-control-select" id="city_select" name="city" required>
+                            <select class="form-control-select city-select" id="city_select" name="city" required>
                                 <option value="">@lang('app.select_a_city')</option>
                                 @foreach (\App\City::getAllCities() as $item)
-                                    <option value="{{ $item->city_name }}" @if ($userData->city == $item->city_name) selected @endif>{{ $item->city_name }}, &nbsp;{{ $item->state->state_name ?? '' }}</option>
+                                    <option 
+                                        value="{{ $item->city_name }}" 
+                                        data-city="{{ $item->city_name }}" 
+                                        data-state="{{ $item->state->state_name ?? '' }}"
+                                        @if (
+                                            $userData->city == $item->city_name &&
+                                            $userData->state == $item->state->state_name
+                                        ) selected @endif>
+                                        {{ $item->city_name }}, &nbsp;{{ $item->state->state_name ?? '' }}
+                                    </option>
                                 @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid city</div>
                         </div>
+
                         <div class="col-md-6 mb-3">
                             <label class="form-label">State *</label>
-                            <select class="form-control-select" id="state_select" name="state" required>
+                            <select class="form-control-select state-select" id="state_select" name="state" required>
                                 <option value="">@lang('app.select_a_state')</option>
                                 @foreach (\App\State::getAllStates() as $item)
-                                    <option value="{{ $item->state_name }}" @if ($userData->state == $item->state_name) selected @endif>{{ $item->state_name }}</option>
+                                    <option 
+                                        value="{{ $item->state_name }}" 
+                                        @if ($userData->state == $item->state_name) selected @endif>
+                                        {{ $item->state_name }}
+                                    </option>
                                 @endforeach
                             </select>
                             <div class="invalid-feedback">Please select a valid state</div>
                         </div>
+
                         <div class="col-md-3 mb-3">
                             <label class="form-label">Zip Code *</label>
                             <input type="text" class="form-control" placeholder="Enter Zip Code" name="zip_code" id="zip_code" value="{{ $userData->zip }}" required>
@@ -777,7 +793,7 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Video 3: Title</label>
-                                <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="40">
+                                <input type="text" class="form-control" name="video4_title" value="{{ $userData->video4_title }}" placeholder="Enter title your video" maxlength="40">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Url</label>
@@ -1045,3 +1061,21 @@ input[type='file'] {
     <span class="close-btn">&times;</span>
     <img id="lightbox-img" src="/placeholder.svg" alt="Lightbox image">
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".city-select").forEach(function (citySelect) {
+            citySelect.addEventListener("change", function () {
+                const selectedOption = citySelect.options[citySelect.selectedIndex];
+                const stateName = selectedOption.getAttribute("data-state");
+
+                const stateSelect = document.querySelector(".state-select");
+                if (!stateSelect || !stateName) return;
+
+                for (const option of stateSelect.options) {
+                    option.selected = option.value === stateName;
+                }
+            });
+        });
+    });
+</script>
