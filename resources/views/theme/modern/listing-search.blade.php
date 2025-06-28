@@ -115,7 +115,7 @@
         <div class="row">
         <div class="col-md-3">
             <div class="col-md-6">
-                                    <label>Bathrooms</label>
+                                    <label>Full Baths</label>
                                     <div class="checkbox">
                                         <label for="type_baths" class="radio-inline">
                                             <input type="checkbox" value="1" id="type_baths1" name="attached_bath">

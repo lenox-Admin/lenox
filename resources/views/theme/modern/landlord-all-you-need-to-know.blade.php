@@ -55,7 +55,7 @@ p {
             		Few of us would argue that the rental landscape has changed in the last few years and that change is going to continue. The internet is currently giving potential tenants more knowledge about what is available to them as well as their rights. As a landlord you should also try to keep up to date with the market, and continue to have your properties fully occupied with satisfied tenants. Below are some tips that 1-800RealEstate.com.com has found to be helpful in achieving these goals.
             	</p>
             	<br />
-             	<button type="button" onclick="location.href='#'" class="btn btn-purple">Begin Researching</button>
+             	{{-- <button type="button" onclick="location.href='#'" class="btn btn-purple">Begin Researching</button> --}}
        		</div>
        		<div class="col-lg-2 mb30">
 				&nbsp;

@@ -4,6 +4,35 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
     <style>
+
+        /* 🔓 Allow click-through for visual overlays that may block interaction */
+        .play-button,
+        .play-button-overlay,
+        .facebook-thumb::after,
+        .lightbox-content.instagram-wrapper::after {
+            pointer-events: none !important;
+        }
+
+        /* 🔐 Keep .agent-modal and its icon fully clickable */
+        .agent-modal,
+        .agent-modal * {
+            pointer-events: auto !important;
+        }
+
+        .agent-icons div:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .agent-icons div{
+            position: relative;
+        }
+
+        .agent-icons {
+            display: flex;
+            gap: 14px;
+        }
+
         /* --- Banner Slider --- */
         .custom-banner-slider-container {
             position: relative;
@@ -38,7 +67,7 @@
             font-weight: 600;
             line-height: 32px;
             padding: 10px;
-        }
+        }tooltiptext
 
         .custom-banner-slider-container .slide .sold {
             position: absolute;
@@ -457,6 +486,28 @@
                                         <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
                                         <p>{{ ucwords($user->company) }}</p>
                                         <p>{{ formatPhoneNumber($user->mobile) }}</p>
+                                        
+                                        <div class="agent-icons">
+                                            <div class="fav">
+                                                <a href="javascript:;" class="save_as_favorite" data-id="{{ $user->id }}" data-slug="commercial-real-estate-fvvvfgfgffscscsac">
+                                                    <span class="new-modern-save-indicator">
+                                                        @if (!$user->is_my_favorite())
+                                                            <img src="{{ asset('assets/img/heart-outline-red.svg') }}" alt="heart icon">
+                                                        @else
+                                                            <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
+                                                        @endif
+                                                    </span>
+                                                </a>
+                                            </div>
+                                            <div class="share">
+                                                <a href="javascript:;" data-target="#shareAgentModal" class="agent-modal" data-id="{{ $user->id }}">
+                                                    <span class="new-modern-save-indicator">
+                                                        <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Share icon">
+                                                    </span>
+                                                    <span class="tooltiptext">Share Agent</span>
+                                                </a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -564,6 +615,42 @@
 @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+
+    <script>
+        $(function(){
+            $(".save_as_favorite").click(function(){
+                var selector = $(this);
+                var id = selector.data('id');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route('save_user_as_favorite') }}',
+                    data: {
+                        id: id,
+                        action: 'add',
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (data) {
+                        if (data.status == 1) {
+                            selector.html(data.msg);
+                        } else {
+                            if (data.redirect_url) {
+                                location.href = data.redirect_url;
+                            }
+                        }
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 419) {
+                            // CSRF token mismatch or session expired
+                            window.location.href = '{{ route('login') }}';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
     <script>
         $(document).ready(function() {
             $(".banner-slider").each(function() {

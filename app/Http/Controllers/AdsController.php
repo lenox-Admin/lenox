@@ -168,6 +168,17 @@ class AdsController extends Controller
         return view($this->theme.'videographers', compact('users'));
     }
 
+        /**
+     * propertymanagement
+     */
+    public function propertymanagement(Request $request): View
+    {
+        $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('propertymanagement');
+        $users = $users->get();
+
+        return view($this->theme.'propertymanagement', compact('users'));
+    }
+
     /**
      * Real Estate Agent Listing
      */
@@ -904,6 +915,25 @@ class AdsController extends Controller
         $users = $users->get();
 
         return view($this->theme.'videographerlisting', compact('users'));
+    }
+
+        /**
+     * Property Management Listing
+     */
+    public function propertymanagementlisting(Request $request): View
+    {
+
+        if ($request->city) {
+            $users = User::select('*')->whereCategory('propertymanagement')->where('city', 'LIKE', "%{$request->city}%");
+            if ($request->q) {
+                $users = $users->where('name', 'LIKE', "%{$request->q}%");
+            }
+        } else {
+            $users = User::select('*')->whereCategory('propertymanagement');
+        }
+        $users = $users->get();
+
+        return view($this->theme.'propertymanagementlisting', compact('users'));
     }
 
     public function upload(Request $request)

@@ -61,7 +61,7 @@
                         </div>
 
                         <div class="form-group {{ $errors->has('attached_bath') ? 'has-error' : '' }}">
-                            <label for="title">@lang('app.attached_bath')</label>
+                            <label for="title">Full Baths</label>
                             <select class="form-control select2NoSearch" name="attached_bath" id="attached_bath">
                                 <option value="">Please select bathrooms</option>
                                 <option value="0.5"

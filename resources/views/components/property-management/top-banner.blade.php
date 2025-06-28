@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <h2>What city are you looking in?</h2>
-                <form class="form-inline" action="{{ route('users.listing', 'appraiserlisting') }}"
+                <form class="form-inline" action="{{ route('users.listing', 'propertymanagement') }}"
                     method="get">
                     <input type="hidden" name="street_number" id="street_number">
                     <input type="hidden" name="street_name" id="street_name">
@@ -16,7 +16,7 @@
                     <input type="hidden" name="city" id="city">
                     <input type="hidden" name="state" id="state">
                     <input type="hidden" name="zipcode" id="zipcode">
-                    <input type="hidden" name="user_type" id="user_type" value="appriaser">
+                    <input type="hidden" name="category" id="category" value="propertymanagement">
                     <div class="form-group">
                         <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q" 
                             placeholder="Address, City or Zip" autocomplete="off">

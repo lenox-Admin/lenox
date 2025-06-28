@@ -83,7 +83,6 @@ $(document).ready(function() {
     $('#submit-btn').on('click', function(e) {
         e.preventDefault();
         removeCommaInNum();
-        let form = $('#completeProfileForm')[0];
         let formData = new FormData(form);
         let cropPromises = [];
         $(this).prop('disabled', true);
@@ -129,7 +128,6 @@ $(document).ready(function() {
             formData.append($(this).attr('name'), $(this).val());
         });
 
-        // Wait for all cropping to complete, then make the AJAX call
         Promise.all(cropPromises).then(function() {
             $.ajax({
                 url: $(form).attr('action'),
@@ -146,12 +144,11 @@ $(document).ready(function() {
                 },
                 error: function(error) {
                     console.error('Error during form submission', error);
-                    $(this).prop('disabled', false); // Re-enable the submit button on error
+                    $('#submit-btn').prop('disabled', false); // Re-enable the submit button on error
                 }
             });
         });
     });
-
 
     function checkImgAndAppendForm(formData, croppedImg, inputName) {
         if (croppedImg && /^data:image\/(jpeg|png|jpg);base64,[A-Za-z0-9+/]+={0,2}$/.test(croppedImg)) { // Check if base64 data exists
@@ -260,13 +257,13 @@ function addField(containerId, namePrefix, maxFields) {
         inputGroup.className = 'input-group mb-2';
         if (namePrefix.includes('asp')) {
             inputGroup.innerHTML = `
-            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="15">
+            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="30">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
             inputGroup.classList.add('limit-50'); // add extra class
         } else if (namePrefix.includes('tsa')) {
             inputGroup.innerHTML = `
-            <input type="text" class="form-control border-radius-100 limit-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="15">
+            <input type="text" class="form-control border-radius-100 limit-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="20">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
             inputGroup.classList.add('limit-50'); // add extra class

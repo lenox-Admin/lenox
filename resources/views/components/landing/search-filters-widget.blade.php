@@ -94,7 +94,7 @@
                                     class="radio-label">{{ $item }}+</label>
                             @endforeach
                         </div>
-                        <label>Bathrooms</label>
+                        <label>Full Baths</label>
                         <div class="radio-group">
                             <input type="radio" id="bath-Any" name="attached_bath" value="">
                             <label for="bath-Any" class="radio-label">Any</label>

@@ -82,3 +82,24 @@
     </div>
 </div>
 @endif
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+@php
+    $flashSuccess = session()->get('success');
+@endphp
+<script>
+    $(function () {
+        if (window.flashSuccess) {
+            toastr.options = {
+                closeButton: true,
+                progressBar: true,
+                timeOut: 5000,
+                positionClass: "toast-top-right"
+            };
+            toastr.success(window.flashSuccess, 'Success');
+        }
+    });
+</script>
+

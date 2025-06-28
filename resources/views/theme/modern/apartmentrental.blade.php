@@ -51,7 +51,7 @@
                     @if($ad->attached_bath != 0 and $ad->attached_bath != "")
         			<h3>{{ $ad->attached_bath }}</h3>
         			<img src="http://realtyri.com/assets/img/bath-icon-large.png" height="32px" width="32px" />
-                    <p>Bathrooms</p>
+                    <p>Full Baths</p>
         			@endif
         		</div>
         		<div class="col-md-2 col-sm-6 col-xs-6" align="center">

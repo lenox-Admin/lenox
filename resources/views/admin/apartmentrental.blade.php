@@ -211,11 +211,11 @@
 
 					<div
 						class="form-group {{ $errors->has('attached_bath')? 'has-error':'' }}">
-						<label for="attached_bath" class="col-sm-4 control-label">@lang('app.attached_bath')</label>
+						<label for="attached_bath" class="col-sm-4 control-label">Full Baths</label>
 						<div class="col-sm-8">
 							<input type="text" class="form-control" id="attached_bath"
 								value="{{ $ad->attached_bath }}" name="attached_bath"
-								placeholder="@lang('app.attached_bath')"> {!!
+								placeholder="Full Baths"> {!!
 							$errors->has('attached_bath')? '
 							<p class="help-block">'.$errors->first('attached_bath').'</p>
 							':'' !!}
