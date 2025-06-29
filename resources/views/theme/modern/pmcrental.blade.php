@@ -280,11 +280,11 @@ src="http://1-800.lenoxproperty.com/assets/img/contact.png" />&nbsp;&nbsp;&nbsp;
 				<h3>
 					{{ $ad->attached_bath }}</h3>
 					<img src="http://1-800.lenoxproperty.com/assets/img/bath-icon-large.png" />
-                                        <p>Bathrooms</p>
+                                        <p>Full Baths</p>
 				@endif @elseif($ad->type == "pmc" and (isset($bath_min) and isset($bath_max)))
 				<h3>{{ $bath_min }} - {{ $bath_max }}</h3>
 				<img src="http://1-800.lenoxproperty.com/assets/img/bath-icon-large.png" />
-						<p>Bathrooms</p>
+						<p>Full Baths</p>
 					@else @if($ad->building_size)
 					<h3>{{ $ad->building_size }}</h3>
 					<img src="http://1-800.lenoxproperty.com/assets/img/building-size.png" />

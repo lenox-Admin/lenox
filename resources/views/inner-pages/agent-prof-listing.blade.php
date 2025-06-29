@@ -34,10 +34,13 @@
                     @case('agentlisting')
                         <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Insurance Agents</h1>
                         @break
+                    @case('propertymanagement')
+                        <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Property Managements</h1>
+                        @break
                     @case('appraiserlisting')
                         <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Appraisers</h1>
                         @break
-                        @case('alarmlisting')
+                    @case('alarmlisting')
                         <h1><span class="blue-text font-gendy">{{ $cityName }}</span> Alarm Companies</h1>
                         @break
                     

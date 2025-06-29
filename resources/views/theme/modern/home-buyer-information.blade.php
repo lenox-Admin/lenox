@@ -104,19 +104,19 @@ body {
                         </div>
                         <div class="col-md-3 col-xs-6 column">
                         	<div class="entry-card top-rectangle">
-                            <a href="https://1-800.lenoxproperty.com/real-estate-properties?category=residential_sale&q=&x=73&y=48" class="entry-thumb">
+                            <a href="{{ url('/search-results?category=for_sale&q=')}}" class="entry-thumb">
                                 <img src="{{ asset('assets/img/buyer-search.jpg') }}" alt="" class="img-fluid" width="100%" height="160px">
                                 <span class="thumb-hover ti-back-right"></span>
                             </a><!--/entry thumb-->
                             <div class="entry-content">
                                 <h1 class="entry-title text-capitalize">
-                                    <a href="https://1-800.lenoxproperty.com/real-estate-properties?category=residential_sale&q=&x=73&y=48"><img src="{{ asset('assets/img/howitworks-4.png') }}" /></a>
+                                    <a href="{{ url('/search-results?category=for_sale&q=')}}"><img src="{{ asset('assets/img/howitworks-4.png') }}" /></a>
                                 </h1>
                                 <p>
                                     Start your search and go tour some homes!
                                 </p>
                                 <div class="text-center sticky">
-                                    <a href="https://1-800.lenoxproperty.com/real-estate-properties?category=residential_sale&q=&x=73&y=48">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+                                    <a href="{{ url('/search-results?category=for_sale&q=')}}">Read More <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </div><!--/entry content-->
                         </div>

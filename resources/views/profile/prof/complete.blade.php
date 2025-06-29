@@ -19,6 +19,7 @@
                 <!-- Main Box -->
                 <div class="custom-box">
                     @include('profile.include.profile-input', ['user_type' => 'prof'])
+                    <div class="alerts-container"></div>
 
                     <!-- Tab 2: videos about me -->
                     <div class="tab row" id="aboutVideosID">
@@ -34,7 +35,6 @@
                                     <div class="file-input-container">
                                         <button class="choose-image-btn">Choose Files</button>
                                         <input type="file" class="hidden-file-input fileInput form-control" name="upto20photos[]" multiple accept="image/*">
-
                                     </div>
                                 </div>
                             </div>
@@ -183,8 +183,9 @@
                                 <div class="form-group">
                                     <label class="form-label">Years in business</label>
                                     <input type="text" class="form-control limit-0-99" name="years_bus"
-                                        placeholder="Enter Year" maxlength="2"  step="1" inputmode="numeric" >
+                                        placeholder="Enter Year" maxlength="2"  step="1" inputmode="numeric" pattern="^\d{1,2}$">
                                 </div>
+
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -193,7 +194,7 @@
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control border-radius-100 limit-50" name="asp"
-                                                placeholder="Enter Value" maxlength="15">
+                                                placeholder="Enter Value" maxlength="30">
                                             <button type="button"
                                                 onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
@@ -208,7 +209,7 @@
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control border-radius-100 limit-100" name="tsa"
-                                                placeholder="Enter Value" maxlength="15">
+                                                placeholder="Enter Value" maxlength="20">
                                             <button type="button"
                                                 onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
@@ -316,126 +317,135 @@
     <script src="{{ asset('assets/js/profile-complete.js?version=1.0.1') }}"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
-    <script>
-        $(document).ready(function () {
-            $('.day-hours').addClass('hide');
-            $('.from-hour, .to-hour').prop('disabled', true);
+<script>
+    $(document).ready(function () {
+        $('.day-hours').addClass('hide');
+        $('.from-hour, .to-hour').prop('disabled', true);
 
-            $('.card-checkbox input[type="checkbox"]').on('change', function () {
-                $(this).closest('.card-checkbox').toggleClass('selected', this.checked);
-            });
+        $('.card-checkbox input[type="checkbox"]').on('change', function () {
+            $(this).closest('.card-checkbox').toggleClass('selected', this.checked);
+        });
 
-            $('.day-option').on('click', function () {
-                $(this).toggleClass('selected');
-                const day = $(this).data('day');
-                const hoursSelector = $('.day-hours[data-day="' + day + '"]');
-                const fromHourInput = hoursSelector.find('.from-hour');
-                const toHourInput = hoursSelector.find('.to-hour');
+        $('.day-option').on('click', function () {
+            $(this).toggleClass('selected');
+            const day = $(this).data('day');
+            const hoursSelector = $('.day-hours[data-day="' + day + '"]');
+            const fromHourInput = hoursSelector.find('.from-hour');
+            const toHourInput = hoursSelector.find('.to-hour');
 
-                if ($(this).hasClass('selected')) {
-                    hoursSelector.removeClass('hide');
-                    fromHourInput.prop('disabled', false);
-                    toHourInput.prop('disabled', false);
-                } else {
-                    hoursSelector.addClass('hide');
-                    fromHourInput.prop('disabled', true);
-                    toHourInput.prop('disabled', true);
-                }
-            });
-
-            $('.monday').click();
-
-            const $fileInput = $('.fileInput');
-            const $fileList = $(".img-container");
-
-            let imageSequence = 1;
-            let selectedFiles = [];
-
-            $fileInput.on('change', function () {
-                const files = Array.from(this.files);
-                const currentCount = selectedFiles.length;
-
-                if (currentCount >= 20) {
-                    toastr.error("You can upload a maximum of 20 images.");
-                    this.value = '';
-                    return;
-                }
-
-                for (let i = 0; i < files.length; i++) {
-                    const file = files[i];
-
-                    if (selectedFiles.length >= 20) {
-                        toastr.warning("Only 20 images are allowed. Extra files skipped.");
-                        break;
-                    }
-
-                    if (!file.type.startsWith('image/')) {
-                        toastr.error(`${file.name} is not a valid image file.`);
-                        continue;
-                    }
-
-                    const isDuplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified);
-                    if (isDuplicate) {
-                        toastr.error(`${file.name} is already added.`);
-                        continue;
-                    }
-
-                    selectedFiles.push(file);
-                    const currentSequence = imageSequence++;
-                    const reader = new FileReader();
-
-                    reader.onload = function (e) {
-                        const imageElement = `
-                            <div class="col-sm-4 position-relative mb-5 image-item" data-index="${selectedFiles.length - 1}">
-                                <div class="image-wrap">
-                                    <button class="delete-icon">
-                                        <i class="fa fa-trash" title="Remove"></i>
-                                    </button>
-                                    <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
-                                </div>
-                                <br/>
-                                <input type="text" class="form-control" name="title_${currentSequence}" placeholder="Enter title">
-                            </div>
-                        `;
-                        $fileList.append(imageElement);
-                    };
-
-                    reader.readAsDataURL(file);
-                }
-
-                // Enable sorting of the images
-                $fileList.sortable({
-                    placeholder: "sortable-placeholder",
-                    cursor: "move",
-                    update: function () {
-                        updateFileInputOrder();
-                    }
-                });
-
-                updateFileInputOrder();
-            });
-
-            $fileList.on('click', '.delete-icon', function () {
-                const $imageItem = $(this).closest('.image-item');
-                const indexToRemove = $imageItem.data('index');
-
-                selectedFiles.splice(indexToRemove, 1);
-                $imageItem.remove();
-
-                // Re-index after deletion
-                $fileList.find('.image-item').each(function (index) {
-                    $(this).attr('data-index', index);
-                });
-
-                updateFileInputOrder();
-            });
-
-            function updateFileInputOrder() {
-                const newDataTransfer = new DataTransfer();
-                selectedFiles.forEach(file => newDataTransfer.items.add(file));
-                $fileInput[0].files = newDataTransfer.files;
+            if ($(this).hasClass('selected')) {
+                hoursSelector.removeClass('hide');
+                fromHourInput.prop('disabled', false);
+                toHourInput.prop('disabled', false);
+            } else {
+                hoursSelector.addClass('hide');
+                fromHourInput.prop('disabled', true);
+                toHourInput.prop('disabled', true);
             }
         });
-    </script>
+
+        $('.monday').click();
+
+        const $fileInput = $('.fileInput');
+        const $fileList = $(".img-container");
+
+        let imageSequence = 1;
+        let selectedFiles = [];
+
+        $fileInput.on('change', function () {
+            const files = Array.from(this.files);
+            const currentCount = selectedFiles.length;
+
+            if (currentCount >= 20) {
+                toastr.error("You can upload a maximum of 20 images.");
+                this.value = '';
+                return;
+            }
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+
+                if (selectedFiles.length >= 20) {
+                    toastr.warning("Only 20 images are allowed. Extra files skipped.");
+                    break;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    toastr.error(`${file.name} is not a valid image file.`);
+                    continue;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    toastr.error(`${file.name} exceeds the 2MB size limit.`);
+                    continue;
+                }
+
+                const isDuplicate = selectedFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified);
+                if (isDuplicate) {
+                    toastr.error(`${file.name} is already added.`);
+                    continue;
+                }
+
+                selectedFiles.push(file);
+                const currentSequence = imageSequence++;
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const imageElement = `
+                        <div class="col-sm-4 position-relative mb-5 image-item" data-index="${selectedFiles.length - 1}">
+                            <div class="image-wrap">
+                                <button class="delete-icon">
+                                    <i class="fa fa-trash" title="Remove"></i>
+                                </button>
+                                <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
+                            </div>
+                            <br/>
+                            <input type="text" class="form-control" name="title_${currentSequence}" placeholder="Enter title">
+                        </div>
+                    `;
+                    $fileList.append(imageElement);
+                };
+
+                reader.readAsDataURL(file);
+            }
+
+            // Enable sorting of the images
+            $fileList.sortable({
+                placeholder: "sortable-placeholder",
+                cursor: "move",
+                update: function () {
+                    updateFileInputOrder();
+                }
+            });
+
+            updateFileInputOrder();
+        });
+
+        $fileList.on('click', '.delete-icon', function () {
+            const $imageItem = $(this).closest('.image-item');
+            const indexToRemove = $imageItem.data('index');
+
+            selectedFiles.splice(indexToRemove, 1);
+            $imageItem.remove();
+
+            // Re-index after deletion
+            $fileList.find('.image-item').each(function (index) {
+                $(this).attr('data-index', index);
+            });
+
+            updateFileInputOrder();
+        });
+
+        function updateFileInputOrder() {
+            const newDataTransfer = new DataTransfer();
+            selectedFiles.forEach(file => newDataTransfer.items.add(file));
+            $fileInput[0].files = newDataTransfer.files;
+
+            $fileList.find('.image-item').each(function (index) {
+                $(this).find('input[type="text"]').attr('name', 'title_' + (index + 1));
+            });
+        }
+    });
+</script>
 
 @endsection

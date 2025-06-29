@@ -23,7 +23,7 @@
                             to date with the market, and continue to have your properties fully occupied with satisfied
                             tenants. Below are some tips that 1-800RealEstate.com.com has found to be helpful in achieving
                             these goals.</p>
-                        <a class="btn btn-primary blue-button " href="#">Begin Researching</a>
+                        {{-- <a class="btn btn-primary blue-button " href="#">Begin Researching</a> --}}
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <img src="{{ asset('assets/img/landlord-all-top.jpg') }}" alt="" class="w-100" />

@@ -103,6 +103,37 @@ class ProfileController extends Controller
 
                 $user->update($input);
                 $this->checkAndUploadMedia($request, $imageManager);
+                // Save media (work photos)
+                if ($request->hasFile('upto20photos')) {
+                    foreach ($request->file('upto20photos') as $key => $photo) {
+                        $name = $photo->getClientOriginalName();
+
+                        // Save the file to public/files
+                        $photo->move(public_path('files'), $name);
+
+                        // Get the corresponding title (e.g., title_1, title_2, etc.)
+                        $titleKey = 'title_' . ($key + 1);
+                        $mediaTitle = $request->input($titleKey, '');
+
+                        // Save to media table
+                        Media::create([
+                            'user_id' => $user->id,
+                            'media_name' => $name,
+                            'media_title' => $mediaTitle,
+                            'type' => 'image',
+                        ]);
+                    }
+                }
+
+                Log::info('Complete request debug', [
+                    'input' => $input,
+                    'work_photos' => $request->file('work_photos'),
+                    'titles' => $request->only(['title_1', 'title_2', 'title_3']),
+                ]);
+
+                Log::info('Uploaded photos', [
+                    'photos' => $request->file('upto20photos'),
+                ]);
 
                 return view('profile.success', compact('user'))->render();
             }
@@ -428,7 +459,7 @@ class ProfileController extends Controller
                 'video2_title' => 'nullable|max:255',
                 'video3_title' => 'nullable|max:255',
                 'video4_title' => 'nullable|max:255',
-                // 'work_photos.*' => 'nullable|image|max:2048',
+                //'work_photos.*' => 'nullable|image|max:2048',
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
                 'asp3' => 'nullable|max:255',
@@ -520,8 +551,10 @@ class ProfileController extends Controller
                     Media::where('id', $id)->update(['media_title' => $value]);
                 }
             }
+            return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
 
-            return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
+
+            //return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
         } else {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
@@ -591,7 +624,9 @@ class ProfileController extends Controller
             $this->storeSoldProperties($request, $user);
         }
 
-        return redirect()->route('profile.main')->with('success', 'Profile updated successfully.');
+        // return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
+        return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
+
     }
 
     protected function storeSoldProperties($request, $user)

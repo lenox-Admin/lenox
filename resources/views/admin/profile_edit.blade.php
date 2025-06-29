@@ -86,14 +86,14 @@
                             <div class="form-group {{ $errors->has('first_name')? 'has-error':'' }}">
                                     <label for="first_name" class="col-sm-4 control-label">First Name</label>
                                     <div class="col-sm-8">
-                                        <input type="first_name" class="form-control" id="first_name" value="{{ old('first_name')? old('first_name') : $user->first_name }}" name="first_name" placeholder="First Name">
+                                        <input type="first_name" class="form-control" id="first_name" value="{{ old('first_name')? old('first_name') : $user->first_name }}" name="first_name" placeholder="First Name" maxlength="7">
                                         {!! $errors->has('first_name')? '<p class="help-block">'.$errors->first('first_name').'</p>':'' !!}
                                     </div>
                                 </div>
                                 <div class="form-group {{ $errors->has('last_name')? 'has-error':'' }}">
                                     <label for="last_name" class="col-sm-4 control-label">Last Name</label>
                                     <div class="col-sm-8">
-                                        <input type="text" class="form-control" id="last_name" value="{{ old('last_name')? old('last_name') : $user->last_name }}" name="last_name" placeholder="Last Name">
+                                        <input type="text" class="form-control" id="last_name" value="{{ old('last_name')? old('last_name') : $user->last_name }}" name="last_name" placeholder="Last Name" maxlength="7">
                                         {!! $errors->has('last_name')? '<p class="help-block">'.$errors->first('last_name').'</p>':'' !!}
                                     </div>
                                 </div>
@@ -128,6 +128,8 @@
                 									}}>Real Estate Agents</option>
                                             <option value="videographers" {{ $user->category == 'videographers' ? 'selected':''
                 									}}>Videography</option>
+                                            <option value="propertymanagement" {{ $user->category == 'propertymanagement' ? 'selected':''
+                									}}>Property Management</option>
                                         </select>
                                         </div>
                                         {!! $errors->has('category')? '<p class="help-block">'.$errors->first('category').'</p>':'' !!}

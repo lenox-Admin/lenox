@@ -155,33 +155,80 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }*/
 
+    // function handleFiles(e) {
+    //     const files = [...e.target.files];
+
+    //     // Calculate the total number of files (already uploaded + new files selected)
+    //     const totalFiles = totalFilesUploaded + files.length;
+
+    //     // If the total number of files exceeds 20, show an alert and stop the upload
+    //     if (totalFiles > 20) {
+    //         alert('You can only upload up to 20 files in total.');
+    //         return; // Exit the function early to prevent further processing
+    //     }
+
+    //     // Loop through the selected files and add them to the preview
+    //     files.forEach(file => {
+    //         selectedFiles.push(file);
+    //         previewFile(file); // existing function to preview the file
+    //     });
+
+    //     // Update the total files count after successfully uploading files
+    //     totalFilesUploaded += files.length;
+
+    //     // Optionally, update the user with the remaining slots
+    //     const remainingSlots = 20 - totalFilesUploaded;
+    //     console.log(`You can still upload ${remainingSlots} more files.`);
+    // }
+
     function handleFiles(e) {
         const files = [...e.target.files];
 
-        // Calculate the total number of files (already uploaded + new files selected)
-        const totalFiles = totalFilesUploaded + files.length;
+        const alertsContainer = document.querySelector('.alerts-container');
+        if (alertsContainer) alertsContainer.innerHTML = '';
 
-        // If the total number of files exceeds 20, show an alert and stop the upload
-        if (totalFiles > 20) {
-            alert('You can only upload up to 20 files in total.');
-            return; // Exit the function early to prevent further processing
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            if (selectedFiles.length + totalFilesUploaded >= 20) {
+                showAlert('You can only upload up to 20 work photos.', 'danger');
+                break;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                showAlert(`${file.name} is not a valid image file.`, 'danger');
+                continue;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                showAlert(`${file.name} exceeds the 2MB size limit.`, 'danger');
+                continue;
+            }
+
+            const isDuplicate = selectedFiles.some(f =>
+                f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+            );
+            if (isDuplicate) {
+                showAlert(`${file.name} is already added.`, 'danger');
+                continue;
+            }
+
+            selectedFiles.push(file);
+            previewFile(file); // your existing function to preview the image
         }
 
-        // Loop through the selected files and add them to the preview
-        files.forEach(file => {
-            selectedFiles.push(file);
-            previewFile(file); // existing function to preview the file
-        });
-
-        // Update the total files count after successfully uploading files
-        totalFilesUploaded += files.length;
-
-        // Optionally, update the user with the remaining slots
-        const remainingSlots = 20 - totalFilesUploaded;
-        console.log(`You can still upload ${remainingSlots} more files.`);
+        const remaining = 20 - selectedFiles.length - totalFilesUploaded;
+        console.log(`You can still upload ${remaining} more files.`);
     }
 
-
+    // Utility to show alerts
+    function showAlert(message, type = 'info') {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.innerText = message;
+        const container = document.querySelector('.alerts-container');
+        if (container) container.appendChild(alertDiv);
+    }
 
     function previewFile(file) {
         if (!file.type.startsWith('image/')) return;
@@ -664,22 +711,35 @@ document.addEventListener("DOMContentLoaded", () => {
         validateLengthInputs(license_number, 50, 'Education must be 50 characters or fewer.');
 
         limit99.forEach(input => {
-            const value = input.value.trim();
+            const rawValue = input.value.trim();
             input.setCustomValidity('');
             input.classList.remove('is-invalid');
-            input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
-            const isNumeric = /^\d{1,2}$/.test(value);
-            const numValue = parseInt(value, 10);
-            if (value && (!isNumeric || numValue < 0 || numValue > 99)) {
-                input.setCustomValidity('Only positive numbers from 0 to 99 are allowed.');
+
+            // Remove existing error message if any
+            if (input.nextElementSibling && input.nextElementSibling.classList.contains('invalid-feedback')) {
+                input.nextElementSibling.remove();
+            }
+
+            // Match only if input is 1 or 2 digits (like 0, 9, 09, 99)
+            const isValidFormat = /^\d{1,2}$/.test(rawValue);
+            const numericValue = isValidFormat ? Number(rawValue) : NaN;
+
+            // Final check: Must be between 0 and 99
+            if (!isValidFormat || isNaN(numericValue) || numericValue < 0 || numericValue > 99) {
+                input.setCustomValidity('Only numbers from 0 to 99 are allowed.');
                 input.classList.add('is-invalid');
+
                 const feedback = document.createElement('div');
                 feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Only positive numbers from 0 to 99 are allowed.';
+                feedback.innerText = 'Only numbers from 0 to 99 are allowed.';
                 input.insertAdjacentElement('afterend', feedback);
-                isValid = false;
+
+                if (typeof isValid !== 'undefined') {
+                    isValid = false;
+                }
             }
         });
+
 
         for (let instance in CKEDITOR.instances) {
             CKEDITOR.instances[instance].updateElement();

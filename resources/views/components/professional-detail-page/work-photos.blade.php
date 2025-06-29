@@ -1,3 +1,13 @@
+<style>
+    .slide .property-price .work-photos {
+        text-align: left;
+        font-size: 50px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 24px;
+        margin-bottom: 8px;
+    }
+</style>
 <div class="tab-content4">
     <div class="custom-banner-slider-container slider-wrapper">
         <button class="slide-prev">&#10094;</button>
@@ -8,7 +18,7 @@
                                 <img src="{{ asset('files/' . $media->media_name) }}" alt="Image {{ $key }}">
                                 @if(!empty($media->media_title))
                                     <div class="property-price">
-                                        <div class="prop-address">{{ $media->media_title }}</div>
+                                        <div class="work-photos">{{ $media->media_title }}</div>
                                     </div>
                                 @endif
                             </div>

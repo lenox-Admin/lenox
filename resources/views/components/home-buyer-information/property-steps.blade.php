@@ -56,7 +56,7 @@
             </div>
             <div class="col-md-3 col-sm-12 col-xs-12">
                 <div class="entry-card-img">
-                    <a href="{{ url('/real-estate-properties?category=residential_sale&q=&x=73&y=48')}}" class="entry-thumb">
+                    <a href="{{ url('/search-results?category=for_sale&q=')}}" class="entry-thumb">
                         <img src="{{ asset('assets/img/buyer-search.jpg') }}" alt="" class="img-fluid"
                             width="100%">
                         <div class="entry-content">

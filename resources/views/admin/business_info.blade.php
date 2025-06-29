@@ -85,6 +85,8 @@
 									}}>Real Estate Agents</option>
                             <option value="videographers" {{ $user->category == 'videographers' ? 'selected':''
 									}}>Videography</option>
+                            <option value="propertymanagement" {{ $user->category == 'propertymanagement' ? 'selected':''
+									}}>Property Management</option>
 							<option value="openhouses" {{ $user->category == 'openhouses' ? 'selected':''
 									}}>Open Houses</option>
                         </select>

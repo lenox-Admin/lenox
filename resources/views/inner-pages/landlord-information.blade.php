@@ -18,7 +18,7 @@
                             veteran or someone who is leasing their first property we suggest you read the page about
                             everything a landlord needs to know and then check out all of the other resources we have
                             provided.</p>
-                        <a class="btn btn-primary blue-button " href="{{ url('') }}/user/create">Begin Researching</a>
+                        {{-- <a class="btn btn-primary blue-button " href="{{ url('') }}/user/create">Begin Researching</a> --}}
                     </div>
                     <div class="col-md-7 col-sm-12 col-xs-12 right">
                         <img src="{{ asset('assets/img/landlord-information-banner.jpg') }}" alt=""
