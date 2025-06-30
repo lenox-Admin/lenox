@@ -317,7 +317,7 @@ if (isset($ad->multi_rent10)) {
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <p class="small-info">Bathrooms:</p>
+                            <p class="small-info">Full Baths:</p>
                             @if ($ad->half_bath)
                                 {{ $ad->attached_bath + $ad->half_bath * 0.5 }}
                             @else
@@ -647,7 +647,7 @@ if (isset($ad->multi_rent10)) {
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <p class="small-info">Bathrooms:</p>
+                            <p class="small-info">Full Baths:</p>
                             @if (isset($bath_min))
                                 {{ $bath_min }}
                             @endif Bath
@@ -803,7 +803,7 @@ if (isset($ad->multi_rent10)) {
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <p class="small-info">Bathrooms:</p>
+                            <p class="small-info">Full Baths:</p>
                             @if ($ad->half_bath)
                                 {{ $ad->attached_bath + $ad->half_bath * 0.5 }}
                             @else
@@ -873,7 +873,7 @@ if (isset($ad->multi_rent10)) {
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <p class="small-info">Bathrooms:</p>
+                            <p class="small-info">Full Baths:</p>
                             {{ array_sum($bath_array) + array_sum($half_array) }} Bath
                         </div>
                     </div>
@@ -941,7 +941,7 @@ if (isset($ad->multi_rent10)) {
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <p class="small-info">Bathrooms:</p>
+                            <p class="small-info">Full Baths:</p>
                             @if ($ad->half_bath)
                                 {{ $ad->attached_bath + $ad->half_bath * 0.5 }}
                             @else
@@ -1171,7 +1171,7 @@ if (isset($ad->multi_rent10)) {
                         </div>
                         <div class="col-md-6">
                             <div class="row">
-                                <p class="small-info">Bathrooms:</p>
+                                <p class="small-info">Full Baths:</p>
                                 {{ $ad->attached_bath }} Bath
                             </div>
                         </div>

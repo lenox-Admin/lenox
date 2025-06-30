@@ -155,7 +155,7 @@ Route::get('cat-listing', [AdsController::class, 'catListing'])->name('cat-listi
 // Route::get('realestateagent', ['as' => 'realestateagent', 'uses'=>'AdsController@realestateagents']);
 Route::get('/realestateagent', [PagesController::class, 'realestateagent']);
 Route::get('{pageSlug}', [PagesController::class, 'getUserListingPages'])->name('users.listing')
-    ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting|alarmlistin|alarmlisting|appliancelisting|carpetlisting|drivewaylisting|electricianlisting|fencelisting|garagelisting|contractorlisting|gutterlisting|handymenlisting|theaterlisting|hvaclisting|landscapinglisting|movinglisting|paintinglisting|pestlisting|plumbinglisting|poollisting|roofinglisting|septiclisting|sidinglisting|tilelisting|windowlisting');
+    ->where('pageSlug', 'realestateagentlisting|brokerlisting|attorneylisting|inspectorlisting|agentlisting|photographerlisting|videographerlisting|appraiserlisting|alarmlistin|alarmlisting|appliancelisting|carpetlisting|drivewaylisting|electricianlisting|fencelisting|garagelisting|contractorlisting|gutterlisting|handymenlisting|theaterlisting|hvaclisting|landscapinglisting|movinglisting|paintinglisting|pestlisting|plumbinglisting|poollisting|roofinglisting|septiclisting|sidinglisting|tilelisting|windowlisting|propertymanagement');
 // Route::get('realestateagentlisting', ['as' => 'realestateagent-listing', 'uses'=>'AdsController@realestateagentlisting']);
 
 Route::get('professionals', [UserController::class, 'professionals'])->name('professionals');
@@ -165,6 +165,7 @@ Route::get('professionallisting', [UserController::class, 'professionallisting']
 Route::get('/appraisers', [PagesController::class, 'appraisers']);
 Route::get('/property-management', [PagesController::class, 'propertymanagement']);
 Route::get('appraiserlisting', [AdsController::class, 'appraiserlisting'])->name('appraiser-listing');
+Route::get('propertymanagement', [AdsController::class, 'propertymanagement'])->name('propertymanagement-listing');
 
 // Route::get('home-improvement/alarm-companies', ['as' => 'alarms', 'uses'=>'AdsController@alarms']);
 // Route::get('alarmlisting', ['as' => 'alarm-listing', 'uses'=>'AdsController@alarmlisting']);

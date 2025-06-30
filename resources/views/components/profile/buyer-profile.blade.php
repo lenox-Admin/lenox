@@ -77,12 +77,12 @@
                      <div class="row g-3">
                          <div class="col-md-6 mb-3">
                              <label class="form-label">First Name*</label>
-                             <input type="text" class="form-control" required placeholder="John" name="first_name" id="first_name" value="{{ $userData->first_name }}">
+                             <input type="text" class="form-control" required placeholder="John" name="first_name" id="first_name" value="{{ $userData->first_name }}" maxlength="7">
                              <div class="invalid-feedback">Please enter a valid first name</div>
                          </div>
                          <div class="col-md-6 mb-3">
                              <label class="form-label">Last Name*</label>
-                             <input type="text" class="form-control" required placeholder="Doe" name="last_name" id="last_name" value="{{ $userData->last_name }}">
+                             <input type="text" class="form-control" required placeholder="Doe" name="last_name" id="last_name" value="{{ $userData->last_name }}" maxlength="7">
                              <div class="invalid-feedback">Please enter a valid last name (2-50 characters, letters only)</div>
 
                          </div>

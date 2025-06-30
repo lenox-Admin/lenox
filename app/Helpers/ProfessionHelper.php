@@ -12,6 +12,7 @@ class ProfessionHelper
             'inspectorlisting' => 'Home Inspectors',
             'photographerlisting' => 'Photographers',
             'videographerlisting' => 'Videographers',
+            'propertymanagement' => 'Property Management',
             'agentlisting' => 'Insurance Agents',
             'appraiserlisting' => 'Appraisers',
             'alarmlisting' => 'Alarm Companies',

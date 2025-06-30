@@ -183,7 +183,7 @@
                                     <label class="form-label">Specialties <span>(Enter up to 3 Areas of real estate which you specialize in. These are text boxes)</span></label>
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100 limit-50" name="asp" placeholder="Enter Value" maxlength="15">
+                                            <input type="text" class="form-control border-radius-100 limit-50" name="asp" placeholder="Enter Value" maxlength="30">
                                             <button type="button" onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@
                                     <label class="form-label">Areas <span>(Enter up to 6 Towns where you mainly focus your business. This is a text box)</span></label>
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
-                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value" maxlength="15">
+                                            <input type="text" class="form-control border-radius-100" name="tsa" placeholder="Enter Value" maxlength="20">
                                             <button type="button" onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
                                     </div>

@@ -93,6 +93,7 @@ class Constants
         'attorneys' => 'Real Estate Attorney',
         'real-estate-agents' => 'Real Estate Agents',
         'videographers' => 'videographers',
+        'propertymanagement' => 'Property Management'
     ];
 
     const HEATING_TYPE = [
