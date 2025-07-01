@@ -1,5 +1,6 @@
 let selectedFiles = [];
 let totalFilesUploaded = $(".already_added").length || 0; // Keep track of already uploaded files globally
+let imageSequence = totalFilesUploaded + 1;
 document.addEventListener('DOMContentLoaded', () => {
     let imageCount = 0; // Start from 0 (since we'll increment before assigning it)
     // Toggle Edit Form
@@ -147,78 +148,53 @@ document.addEventListener('DOMContentLoaded', () => {
         handleFiles({ target: { files } });
     }
 
-    /*function handleFiles(e) {
-        const files = [...e.target.files];
-        files.forEach(file => {
-            selectedFiles.push(file);
-            previewFile(file); // existing function
-        });
-    }*/
-
-    // function handleFiles(e) {
-    //     const files = [...e.target.files];
-
-    //     // Calculate the total number of files (already uploaded + new files selected)
-    //     const totalFiles = totalFilesUploaded + files.length;
-
-    //     // If the total number of files exceeds 20, show an alert and stop the upload
-    //     if (totalFiles > 20) {
-    //         alert('You can only upload up to 20 files in total.');
-    //         return; // Exit the function early to prevent further processing
-    //     }
-
-    //     // Loop through the selected files and add them to the preview
-    //     files.forEach(file => {
-    //         selectedFiles.push(file);
-    //         previewFile(file); // existing function to preview the file
-    //     });
-
-    //     // Update the total files count after successfully uploading files
-    //     totalFilesUploaded += files.length;
-
-    //     // Optionally, update the user with the remaining slots
-    //     const remainingSlots = 20 - totalFilesUploaded;
-    //     console.log(`You can still upload ${remainingSlots} more files.`);
-    // }
-
     function handleFiles(e) {
-        const files = [...e.target.files];
+        handleFileList(e.target.files);
+        fileInput.value = ""; // Clear to allow re-uploading same file
+    }
 
+    function handleFileList(files) {
         const alertsContainer = document.querySelector('.alerts-container');
         if (alertsContainer) alertsContainer.innerHTML = '';
 
         for (let i = 0; i < files.length; i++) {
             const file = files[i];
 
-            if (selectedFiles.length + totalFilesUploaded >= 20) {
-                showAlert('You can only upload up to 20 work photos.', 'danger');
+            if ((selectedFiles.length + totalFilesUploaded) >= 20) {
+                showAlert('You can upload a maximum of 20 images.', 'danger');
                 break;
             }
 
             if (!file.type.startsWith('image/')) {
-                showAlert(`${file.name} is not a valid image file.`, 'danger');
+                toastr.error(`${file.name} is not a valid image file.`);
                 continue;
             }
 
             if (file.size > 2 * 1024 * 1024) {
-                showAlert(`${file.name} exceeds the 2MB size limit.`, 'danger');
+                toastr.error(`${file.name} exceeds the 2MB size limit.`);
                 continue;
             }
 
-            const isDuplicate = selectedFiles.some(f =>
+            // Check against selectedFiles[] (newly added in this session)
+            const isDuplicateInSelected = selectedFiles.some(f =>
                 f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
             );
-            if (isDuplicate) {
-                showAlert(`${file.name} is already added.`, 'danger');
+
+            // Check against already uploaded files in DOM
+            const isDuplicateInUploaded = [...document.querySelectorAll('.already_added')].some(img => {
+                const srcParts = img.src.split('/');
+                const uploadedFileName = decodeURIComponent(srcParts[srcParts.length - 1]);
+                return uploadedFileName === file.name;
+            });
+
+            if (isDuplicateInSelected || isDuplicateInUploaded) {
+                toastr.error(`${file.name} is already added.`);
                 continue;
             }
 
             selectedFiles.push(file);
-            previewFile(file); // your existing function to preview the image
+            previewFile(file);
         }
-
-        const remaining = 20 - selectedFiles.length - totalFilesUploaded;
-        console.log(`You can still upload ${remaining} more files.`);
     }
 
     // Utility to show alerts
@@ -361,10 +337,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Form Validation
     const form = document.getElementById('profileForm');
+
     if (form) {
         form.addEventListener('submit', function (event) {
+            // ✅ Sync selectedFiles[] to fileInput.files
+            const dt = new DataTransfer();
+            selectedFiles.forEach(file => dt.items.add(file));
+            fileInput.files = dt.files;
+
+            // ✅ Perform built-in validation
             if (!form.checkValidity()) {
                 const invalidFields = [...form.elements].filter(el => !el.checkValidity());
 
@@ -376,16 +358,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         validationMessage: field.validationMessage
                     });
                 });
+
                 event.preventDefault();
                 event.stopPropagation();
             }
+
             form.classList.add('was-validated');
         });
     }
+
 });
 
 $(document).ready(function() {
-
     $(document).on('change', '#select-professional', toggleSubCategoryForProf);
     toggleSubCategoryForProf();
 
@@ -656,25 +640,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // fields.forEach(id => {
-        //     const input = document.getElementsByName(id)[0];
-        //     if (!input) return;
-        //     const value = input.value.trim();
-        //     input.setCustomValidity('');
-        //     input.classList.remove('is-invalid');
-        //     input.nextElementSibling?.classList?.contains('invalid-feedback') && input.nextElementSibling.remove();
-
-        //     if (value.length > 20) {
-        //         input.setCustomValidity('Max 20 characters allowed.');
-        //         input.classList.add('is-invalid');
-        //         const feedback = document.createElement('div');
-        //         feedback.className = 'invalid-feedback';
-        //         feedback.innerText = 'Max 20 characters allowed.';
-        //         input.insertAdjacentElement('afterend', feedback);
-        //         isValid = false;
-        //     }
-        // });
-
         fields.forEach(id => {
             const input = document.getElementsByName(id)[0];
             if (!input) return;
@@ -711,6 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
         validateLengthInputs(license_number, 50, 'Education must be 50 characters or fewer.');
 
         limit99.forEach(input => {
+            let isValid = true;
             const rawValue = input.value.trim();
             input.setCustomValidity('');
             input.classList.remove('is-invalid');
@@ -720,26 +686,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 input.nextElementSibling.remove();
             }
 
-            // Match only if input is 1 or 2 digits (like 0, 9, 09, 99)
-            const isValidFormat = /^\d{1,2}$/.test(rawValue);
-            const numericValue = isValidFormat ? Number(rawValue) : NaN;
+            // Skip empty values — it's optional
+            if (rawValue === '') return;
 
-            // Final check: Must be between 0 and 99
-            if (!isValidFormat || isNaN(numericValue) || numericValue < 0 || numericValue > 99) {
-                input.setCustomValidity('Only numbers from 0 to 99 are allowed.');
+            // Match exactly 2 digits (e.g., 00 to 99 only)
+            const isValidFormat = /^\d{2}$/.test(rawValue);
+
+            if (!isValidFormat) {
+                input.setCustomValidity('Enter exactly 2 digits (00–99).');
                 input.classList.add('is-invalid');
 
                 const feedback = document.createElement('div');
                 feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Only numbers from 0 to 99 are allowed.';
+                feedback.innerText = 'Enter exactly 2 digits (00–99).';
                 input.insertAdjacentElement('afterend', feedback);
 
-                if (typeof isValid !== 'undefined') {
-                    isValid = false;
-                }
+                isValid = false;
+
             }
+            
         });
 
+        if (!isValid) {
+            alert("error");
+            showAlert('Please correct the highlighted errors.', 'danger');
+            return;
+        }
 
         for (let instance in CKEDITOR.instances) {
             CKEDITOR.instances[instance].updateElement();

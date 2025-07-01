@@ -1,27 +1,37 @@
+@php
+    // Check globally if any title exists
+    $hasAnyVideoTitle = false;
+    foreach (['video2', 'video3', 'video4'] as $videoKey) {
+        $titleKey = $videoKey . '_title';
+        if (!empty($user->$titleKey)) {
+            $hasAnyVideoTitle = true;
+            break;
+        }
+    }
+    $titleWrapperClass = $hasAnyVideoTitle ? 'has-any-title' : 'no-title';
+@endphp
+
 <div class="tab-content2">
     <div class="custom-banner-slider-container slider-wrapper">
         <button class="slide-prev">&#10094;</button>
         <div class="banner-slider-wrapper">
-            <div id="banner-slider-2" class="banner-slider">
-                @foreach (['video2', 'video3', 'video4'] as $index => $videoKey)
+            <div id="banner-slider-2" class="banner-slider {{ $titleWrapperClass }}">
+                @foreach (['video2', 'video3', 'video4'] as $videoKey)
                     @if (!empty($user->$videoKey))
                         @php
                             $titleKey = $videoKey . '_title';
-                            $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : 'Untitled Video';
+                            $videoTitle = !empty($user->$titleKey) ? $user->$titleKey : null;
                             $videoUrl = $user->$videoKey;
-                            // $iframe = getIframeOnVideoUrl($videoUrl, false);
                         @endphp
 
-                        {{-- @if (!empty($iframe)) --}}
-                            <div class="slide" data-video-url="{{ $videoUrl }}" data-video-title="{{ $videoTitle }}">
-                                <div class="slide-title">
-                                    <h3>{{ $videoTitle }}</h3>
-                                </div>
-                                <div class="slide-content">
-                                    {{-- {!! $iframe !!} --}}
-                                </div>
+                        <div class="slide" data-video-url="{{ $videoUrl }}" data-video-title="{{ $videoTitle }}">
+                            <div class="slide-title">
+                                <h3>{{ $videoTitle ?? '' }}</h3>
                             </div>
-                        {{-- @endif --}}
+                            <div class="slide-content">
+                                {{-- iframe or preview --}}
+                            </div>
+                        </div>
                     @endif
                 @endforeach
             </div>

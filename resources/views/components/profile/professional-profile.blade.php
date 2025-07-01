@@ -7,6 +7,10 @@
     }
 </style>
 
+<!-- Required -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
 <div class="main-content">
 
     <h1 class="text-center">My Profile</h1>
@@ -535,6 +539,7 @@
             <div class="card mb-4">
                 <div class="card-body">
                     <h2 class="card-title mb-4">My Basic Info</h2>
+                    <div class="alerts-container"></div>
 
                     <div class="row g-3">
                         <div class="col-md-6 mb-3">

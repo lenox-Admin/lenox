@@ -59,7 +59,7 @@
             transition: transform 0.3s ease;
             position: relative;
         }
-
+        /* 
         .slide .slide-title {
             color: #2A4089;
             font-size: 32px;
@@ -67,7 +67,40 @@
             font-weight: 600;
             line-height: 32px;
             padding: 10px;
-        }tooltiptext
+        } */
+
+        /* Default title styling (used when at least one video has title) */
+        /* Default style */
+        .slide .slide-title {
+            display: block;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* When any title exists globally */
+        .banner-slider.has-any-title .slide .slide-title {
+            min-height: 76px;
+            padding: 10px;
+            color: #2A4089;
+            font-size: 32px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 32px;
+        }
+
+        /* When no title exists globally */
+        .banner-slider.no-title .slide .slide-title {
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .banner-slider.no-title .slide .slide-title h3 {
+            margin: 0;
+            font-size: 0 !important;
+            line-height: 0 !important;
+            visibility: hidden;
+        }
 
         .custom-banner-slider-container .slide .sold {
             position: absolute;
@@ -497,6 +530,7 @@
                                                             <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
                                                         @endif
                                                     </span>
+                                                    <span class="tooltiptext">Save as Favorite</span>
                                                 </a>
                                             </div>
                                             <div class="share">
@@ -541,6 +575,19 @@
         </div>
         @include('inner-pages.ratings')
     </main>
+    <div class="modal fade" id="shareAgentModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
+        <div class="modal-dialog modal-800" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="shareModalLabel">Share this Agent</h4>
+                </div>
+                <div class="modal-body" id="agentModalContent">
+
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
@@ -613,9 +660,17 @@
 @endsection
 
 @section('page-js')
-    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+
+    <script>
+        console.log("jQuery version (inside modal):", $.fn.jquery);
+        console.log("Validate plugin available?", typeof $.fn.validate);
+        console.log("Validator object?", typeof $.validator);
+    </script>
 
     <script>
         $(function(){
@@ -652,7 +707,49 @@
     </script>
 
     <script>
+        $('.agent-modal').click(function() {
+            var id = $(this).data('id');
+
+            $.ajax({
+                url: '/shareagent/' + id,
+                type: 'GET',
+                success: function(response) {
+                    $('#agentModalContent').html(response); // inject HTML
+                    $('#shareAgentModal').modal('show'); // show modal
+                    $('#shareAgentModal').addClass('in show').css('display', 'block');
+                    $('#shareAgentModal').on('shown.bs.modal', function () {
+                    // Check if form is present before applying validation
+                    if ($('#shareForm').length) {
+                        $("#shareForm").validate({
+                            rules: {
+                                email: {
+                                    required: true,
+                                    multipleMails: true
+                                },
+                                description: "required"
+                            },
+                            messages: {
+                                email: {
+                                    required: "Please enter at least one email address",
+                                    multipleMails: "Please enter valid email addresses separated by semicolons"
+                                },
+                                description: "Please enter a description"
+                            }
+                        });
+                    }
+                });
+                },
+                error: function(xhr) {
+                    //$('#modalContent').html('<p class="text-danger">Something went wrong.</p>');
+                    //$('#ajaxModal').modal('show');
+                }
+            });
+        });
+    </script>
+
+    <script>
         $(document).ready(function() {
+
             $(".banner-slider").each(function() {
                 let $bannerSlider = $(this);
                 let sliderId = $bannerSlider.attr("id");
@@ -722,9 +819,12 @@
                             </div>
                         `;
                     } 
+                    
+                    const titleClass = videoTitle ? 'has-video-title' : 'no-video-title';
+
                     $slide.html(`
-                        <div class="slide-title">
-                            <h3>${videoTitle}</h3>
+                        <div class="slide-title ${titleClass}">
+                            <h3>${videoTitle || ''}</h3>
                         </div>
                         <div class="slide-content">
                             ${contentHtml}

@@ -193,18 +193,15 @@ document.addEventListener('input', function (e) {
     // Get selected user type
     const userType = document.querySelector('input[name="user_type"]:checked')?.value;
 
-    // Only apply restrictions if user type is 'agent' or 'prof'
     if (userType === 'agent' || userType === 'prof') {
         if (el.classList.contains('limit-20-alpha-numeric')) {
             el.value = val.replace(/[^a-zA-Z0-9&., ]/g, '').slice(0, 20);
         } else if (el.classList.contains('limit-20')) {
             el.value = val.slice(0, 20);
         } else if (el.classList.contains('limit-0-99')) {
-            val = val.replace(/[^0-9]/g, '').slice(0, 2);
-            let numericVal = parseInt(val, 10);
-            if (numericVal > 99) {
-                numericVal = 99;
-            }
+            let cleaned = val.replace(/[^0-9]/g, '').slice(0, 2);
+            let numericVal = parseInt(cleaned, 10);
+            if (numericVal > 99) numericVal = 99;
             el.value = isNaN(numericVal) ? '' : numericVal.toString();
         } else if (el.classList.contains('limit-50')) {
             el.value = val.slice(0, 50);
@@ -213,15 +210,10 @@ document.addEventListener('input', function (e) {
         } else if (el.classList.contains('limit-license')) {
             el.value = val.replace(/[^a-zA-Z0-9\-\/]/g, '').slice(0, 20);
         } else if (el.classList.contains('limit-9-digits')) {
-            // Get only digits (strip commas etc.)
             let digitsOnly = val.replace(/\D/g, '');
-
-            // Limit to 9 digits
             if (digitsOnly.length > 9) {
                 digitsOnly = digitsOnly.slice(0, 9);
             }
-
-            // Format with commas
             el.value = formatNumber(digitsOnly);
         }
     }
