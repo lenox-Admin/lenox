@@ -325,7 +325,7 @@
             overflow: hidden;
             position: relative;
             font-size: 20px;
-            line-height: 30px;
+            line-height: 33.8px;
             color: #000;
         }
 

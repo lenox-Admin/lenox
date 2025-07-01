@@ -1423,6 +1423,7 @@ p.big-text {
 
 .property-details #read-more-text {
   margin-bottom: 10px;
+  line-height: 33.8px !important;
 }
 
 .professional-tab-section {
@@ -1858,7 +1859,7 @@ p.big-text {
 }
 
 .agent-list-container .agent-list {
-  margin-bottom: 70px;
+  margin-bottom: 60px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1867,6 +1868,10 @@ p.big-text {
 
 .agent-list .agent-name {
   margin-bottom: 8px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: center;
 }
 
 .agent-list .agent-name p {
@@ -1936,6 +1941,11 @@ p.big-text {
   font-size: 20px;
   font-weight: 400;
   line-height: 30px;
+  margin-bottom: 0;
+}
+
+.agent-list .agent-info .btn.btn-small.btn-primary-bordered {
+    margin-top: 0;
 }
 
 .agent-video-container iframe {
