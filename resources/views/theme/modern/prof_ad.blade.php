@@ -59,13 +59,44 @@
             position: relative;
         }
 
-        .slide .slide-title {
+        /* .slide .slide-title {
             color: #2A4089;
             font-size: 32px;
             font-style: normal;
             font-weight: 600;
             line-height: 32px;
             padding: 10px;
+        } */
+
+        .slide .slide-title {
+            display: block;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* When any title exists globally */
+        .banner-slider.has-any-title .slide .slide-title {
+            min-height: 76px;
+            padding: 10px;
+            color: #2A4089;
+            font-size: 32px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 32px;
+        }
+
+        /* When no title exists globally */
+        .banner-slider.no-title .slide .slide-title {
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .banner-slider.no-title .slide .slide-title h3 {
+            margin: 0;
+            font-size: 0 !important;
+            line-height: 0 !important;
+            visibility: hidden;
         }
 
         .custom-banner-slider-container .slide .sold {
