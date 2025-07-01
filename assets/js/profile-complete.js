@@ -79,10 +79,68 @@ $(document).ready(function() {
         $("#logo-cropper-container .cropme-container").css({ 'background' : '' });
     });
 
+    function showAlert(message, type = 'danger') {
+        const html = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${message}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>`;
+        document.querySelector('.alerts-container').innerHTML = html;
+
+        setTimeout(() => {
+            const alert = document.querySelector('.alert');
+            if (alert) alert.remove();
+        }, 5000);
+    }
+
     // On submit button click, crop and submit the form with AJAX
     $('#submit-btn').on('click', function(e) {
         e.preventDefault();
+
+        let isValid = true;
+
+        // Validate .limit-0-99 (e.g., years in business)
+        const limit99 = document.querySelectorAll('.limit-0-99');
+
+        limit99.forEach(input => {
+            const rawValue = input.value.trim();
+            input.setCustomValidity('');
+            input.classList.remove('is-invalid');
+
+            if (input.nextElementSibling && input.nextElementSibling.classList.contains('invalid-feedback')) {
+                input.nextElementSibling.remove();
+            }
+
+            // Optional field — skip validation if empty
+            if (rawValue === '') return;
+
+            // Accept 1 or 2 digit numbers (0 to 99)
+            const isValidFormat = /^\d{1,2}$/.test(rawValue);
+            const numericValue = isValidFormat ? Number(rawValue) : NaN;
+
+            if (!isValidFormat || isNaN(numericValue) || numericValue < 0 || numericValue > 99) {
+                input.setCustomValidity('Only numbers from 0 to 99 are allowed.');
+                input.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerText = 'Only numbers from 0 to 99 are allowed.';
+                input.insertAdjacentElement('afterend', feedback);
+
+                isValid = false;
+            }
+        });
+
+        // If not valid, stop everything
+        if (!isValid) {
+            showAlert('Please correct the highlighted fields.', 'danger');
+            return;
+        }
+
         removeCommaInNum();
+        let form = $('#completeProfileForm')[0];
         let formData = new FormData(form);
         let cropPromises = [];
         $(this).prop('disabled', true);

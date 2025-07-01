@@ -467,6 +467,7 @@
                                                             <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
                                                         @endif
                                                     </span>
+                                                    <span class="tooltiptext">Save as Favorite</span>
                                                 </a>
                                             </div>
                                             <div class="share">

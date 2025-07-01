@@ -773,7 +773,7 @@ class ProfileController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'old_password' => 'required',
-            'new_password' => 'required|min:8|different:old_password',
+            'new_password' => 'required|different:old_password',
             'new_password_confirmation' => 'required|same:new_password',
         ]);
 

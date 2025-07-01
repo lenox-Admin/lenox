@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class AdsController extends Controller
 {
@@ -3922,18 +3924,63 @@ class AdsController extends Controller
     /**
      * @return array
      */
+    // public function reportAds(Request $request)
+    // {
+    //     $ad = Ad::whereSlug($request->slug)->first();
+    //     // dd($ad);
+    //     if ($ad) {
+    //         $data = [
+    //             'ad_id' => $ad->id,
+    //             'reason' => $request->reason,
+    //             'email' => $request->email,
+    //             'message' => $request->message,
+    //         ];
+    //         Report_ad::create($data);
+
+    //         return [
+    //             'status' => 1,
+    //             'msg' => trans('app.ad_reported_msg'),
+    //         ];
+    //     }
+
+    //     return [
+    //         'status' => 0,
+    //         'msg' => trans('app.error_msg'),
+    //     ];
+    // }
+
     public function reportAds(Request $request)
     {
         $ad = Ad::whereSlug($request->slug)->first();
-        // dd($ad);
+
         if ($ad) {
             $data = [
-                'ad_id' => $ad->id,
-                'reason' => $request->reason,
-                'email' => $request->email,
+                'ad_id'   => $ad->id,
+                'reason'  => $request->reason,
+                'email'   => $request->email,
                 'message' => $request->message,
             ];
-            Report_ad::create($data);
+
+            $report = Report_ad::create($data);
+
+            // Compose the subject
+            $subject = 'Reported Ad: ' . $ad->title . ' (' . $ad->slug . ')';
+
+            // Email recipient (admin)
+            $emailTo = get_option('email_address') ?? 'admin@example.com';
+
+            try {
+                Mail::send('emails.report_ad', [
+                    'report' => $report,
+                    'ad' => $ad
+                ], function ($m) use ($data, $emailTo, $subject) {
+                    $m->from(get_option('email_address'), get_option('site_name'));
+                    $m->to($emailTo)->subject($subject);
+                    $m->replyTo($data['email'], $data['email']);
+                });
+            } catch (\Exception $e) {
+                Log::error('Failed to send ad report email: '.$e->getMessage());
+            }
 
             return [
                 'status' => 1,
@@ -3946,6 +3993,7 @@ class AdsController extends Controller
             'msg' => trans('app.error_msg'),
         ];
     }
+
 
     public function reports(): View
     {

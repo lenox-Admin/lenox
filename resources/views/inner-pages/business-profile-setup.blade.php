@@ -78,7 +78,7 @@
                     <div class="col-md-7 col-sm-12">
                         <span class="number">Four</span>
                         <h3>Where can we find you?</h2>
-                            <p>Put in up to 10 towns where you work. These are important as your ads will show up only in
+                            <p>Put in up to 6 towns where you work. These are important as your ads will show up only in
                                 the towns which you put in.</p>
                     </div>
                 </div>

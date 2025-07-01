@@ -135,7 +135,7 @@
                                             </h1>
                                             <h3>Where can we find you?</h3>
                                             <p>
-                                            	Put in up to 10 towns where you work.  These are important as your ads will show up only in the towns which you put in.
+                                            	Put in up to 6 towns where you work.  These are important as your ads will show up only in the towns which you put in.
                                             </p>
                                         </div>
                                     </div>

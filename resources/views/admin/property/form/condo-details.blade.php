@@ -44,14 +44,14 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div class="form-group">
-                                                        <label for="num-of-bathrooms" class="form-label">Number of Bathrooms </label>
+                                                        <label for="num-of-bathrooms" class="form-label">Number of Full Bathrooms </label>
                                                         <select class="form-control" id="num-of-bathrooms" name="attached_bath">
-                                                            <option value="" disabled selected>Select number of bathrooms</option>
+                                                            <option value="" disabled selected>Select number of full bathrooms</option>
                                                             @foreach (range(1,10) as $item)
                                                                 <option value="{{ $item }}" @if(@$ad->attached_bath == $item) selected @endif>{{ $item }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <div class="invalid-feedback">Please select number of bathrooms.</div>
+                                                        <div class="invalid-feedback">Please select number of full bathrooms.</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">

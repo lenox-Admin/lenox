@@ -111,7 +111,7 @@
                                             </h1>
                                             <h3 style="color:#8b85c1";>What are your specialties?</h3>
                                             <p>
-                                            	Put in up to 10 towns which you are really knowledgeable about. Then put in up to 5 types of real estate which you specialize in such as property management or buyers broker.
+                                            	Put in up to 6 towns which you are really knowledgeable about. Then put in up to 5 types of real estate which you specialize in such as property management or buyers broker.
 											</p>
                                         </div>
                                         <div class="col-lg-6 mb30">
