@@ -1,9 +1,3 @@
-{{-- Optional logging for debugging --}}
-@php
-    use Illuminate\Support\Facades\Log;
-    Log::info('📄 Flash available in dashboard view (final)', ['success' => $flashSuccess]);
-@endphp
-
 @if ($user->is_agent() || $user->is_landlord())
     @php
         $adsCounts = $user->getAdsCounts();
@@ -86,30 +80,3 @@
         </div>
     </div>
 @endif
-
-{{-- Only load toastr if flash exists --}}
-@if (!empty($flashSuccess))
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-@endif
-
-<script>
-    console.log('🧪 Toastr init script loaded');
-    var flashSuccess = {!! json_encode($flashSuccess) !!};
-
-    if (flashSuccess) {
-        console.log('✅ Toastr message exists (passed):', flashSuccess);
-        $(function () {
-            toastr.options = {
-                closeButton: true,
-                progressBar: true,
-                timeOut: 5000,
-                positionClass: "toast-top-right"
-            };
-            toastr.success(flashSuccess, 'Success');
-        });
-    } else {
-        console.log('❌ No success message found (passed variable is empty)');
-    }
-</script>
