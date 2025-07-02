@@ -604,6 +604,21 @@
         @include('inner-pages.ratings')
     </main>
 
+    {{-- share email modal --}}
+    <div class="modal fade" id="shareAgentModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel">
+        <div class="modal-dialog modal-800" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="shareModalLabel">Share this Agent</h4>
+                </div>
+                <div class="modal-body" id="agentModalContent">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade contact-agent w-75" id="replyByEmail" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -679,6 +694,7 @@
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 
     <script>
         $(function(){
@@ -708,6 +724,71 @@
                             // CSRF token mismatch or session expired
                             window.location.href = '{{ route('login') }}';
                         }
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        function ensureValidatorAndShowModal(scripts, callback) {
+            if (typeof $.validator !== 'undefined' && typeof $.validator.addMethod === 'function') {
+                callback(scripts);
+            } else {
+                $.getScript("https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js")
+                    .done(function () {
+                        console.log("✅ Validator reloaded");
+                        callback(scripts);
+                    })
+                    .fail(function () {
+                        console.error("❌ Failed to load jQuery Validate");
+                    });
+            }
+        }
+
+        $(document).ready(function () {
+            $('.agent-modal').click(function () {
+                const id = $(this).data('id');
+
+                $.ajax({
+                    url: '/shareagent/' + id,
+                    type: 'GET',
+                    success: function (response) {
+                        // 🔹 Extract scripts from response
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = response;
+                        const scriptTags = tempDiv.querySelectorAll('script');
+                        const scriptContents = [];
+                        scriptTags.forEach(script => {
+                            if (script.innerText.trim()) {
+                                scriptContents.push(script.innerText);
+                            }
+                        });
+
+                        // 🔹 Remove scripts from response before injecting HTML
+                        const htmlOnly = response.replace(/<script[\s\S]*?<\/script>/gi, '');
+
+                        // 🔹 Inject content
+                        $('#agentModalContent').html(htmlOnly);
+
+                        // 🔹 Ensure validator is ready and then run modal scripts
+                        ensureValidatorAndShowModal(scriptContents, function (scripts) {
+                            // Run modal's inline script
+                            scripts.forEach(function (code) {
+                                try {
+                                    new Function(code)();
+                                } catch (e) {
+                                    console.error("❌ Modal inline script error:", e);
+                                }
+                            });
+
+                            // Finally, show the modal
+                            $('#shareAgentModal').modal('show');
+                            $('#shareAgentModal').addClass('in show').css('display', 'block');
+                        });
+                    },
+                    error: function (xhr) {
+                        console.error('❌ AJAX error loading modal:', xhr.responseText);
                     }
                 });
             });

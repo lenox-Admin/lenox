@@ -45,7 +45,7 @@ class ProfileController extends Controller
         try {
             $user = Auth::user();
             if (is_null($user->user_temp)) {
-                return redirect()->to('dashboard');
+                return redirect()->to('new-dashboard');
             }
             if ($request->ajax()) {
                 $input = $request->only([
@@ -144,7 +144,7 @@ class ProfileController extends Controller
             } elseif ($user->is_prof()) {
                 return view('profile.prof.complete', compact('user'));
             } else {
-                return redirect()->to('dashboard');
+                return redirect()->to('new-dashboard');
             }
         } catch (\Exception $e) {
             Log::error($e);
@@ -272,109 +272,126 @@ class ProfileController extends Controller
         $user = Auth::user();
 
         if ($request->hasFile('profile_image')) {
-            $request->validate(['profile_image' => 'mimes:jpeg,jpg,png']);
+            $request->validate([
+                'profile_image' => 'mimes:jpeg,jpg,png|max:5120',
+            ]);
 
-            $image = $request->file('profile_image');
-            $extension = strtolower($image->getClientOriginalExtension() ?: explode('/', $image->getMimeType())[1]);
-            $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+            try {
+                $image = $request->file('profile_image');
+                $extension = strtolower($image->getClientOriginalExtension());
+                $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $image_name = time() . Str::random(5) . '-' . Str::slug($file_base_name) . '.' . $extension;
 
-            $encodedImage = $imageManager->read($image)->encode(
-                $extension === 'png' ? new PngEncoder() : new JpegEncoder()
-            );
+                $image->move(public_path('uploads/avatar'), $image_name);
 
-            $image_name = strtolower(time() . Str::random(5) . '-' . Str::slug($file_base_name)) . '.' . $extension;
-            $imagePath = 'uploads/avatar/' . $image_name;
-
-            $uploaded = current_disk()->put($imagePath, $encodedImage, 'public');
-
-            if ($uploaded) {
-                // delete old image
+                // Replace old image
                 $prev = $user->photo;
-                $prevDisk = $user->photo_storage;
+                $prevDisk = $user->photo_storage ?? get_option('default_storage');
 
                 $user->photo = $image_name;
-                $user->photo_storage = get_option('default_storage');
+                $user->photo_storage = 'public';
+                $user->save();
 
-                if ($prev) {
-                    $storage = Storage::disk($prevDisk);
-                    if ($storage->exists("uploads/avatar/$prev")) {
-                        $storage->delete("uploads/avatar/$prev");
-                    }
+                if ($prev && Storage::disk($prevDisk)->exists("uploads/avatar/$prev")) {
+                    Storage::disk($prevDisk)->delete("uploads/avatar/$prev");
                 }
+
+                Log::info('✅ Profile image uploaded', ['image_name' => $image_name]);
+            } catch (\Exception $e) {
+                Log::error('❌ Error uploading profile image', ['error' => $e->getMessage()]);
             }
         }
 
+        // Handle Agent Logo (via base64 blob or file)
         if ($request->hasFile('agent_logo')) {
-            $request->validate(['agent_logo' => 'mimes:jpeg,jpg,png']);
+            $request->validate([
+                'agent_logo' => 'mimes:jpeg,jpg,png|max:5120',
+            ]);
 
-            $image = $request->file('agent_logo');
-            $extension = strtolower($image->getClientOriginalExtension());
-            $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+            try {
+                $image = $request->file('agent_logo');
+                $extension = strtolower($image->getClientOriginalExtension() ?: explode('/', $image->getMimeType())[1]);
+                $file_base_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $image_name = time() . Str::random(5) . '-' . Str::slug($file_base_name) . '.' . $extension;
+                $imagePath = 'uploads/avatar/' . $image_name;
 
-            $encodedImage = $imageManager->read($image)->encode(
-                $extension === 'png' ? new PngEncoder() : new JpegEncoder()
-            );
+                $encodedImage = $imageManager->read($image)->encode(
+                    $extension === 'png' ? new PngEncoder() : new JpegEncoder()
+                );
 
-            $image_name = strtolower(time() . Str::random(5) . '-' . Str::slug($file_base_name)) . '.' . $extension;
-            $imagePath = 'uploads/avatar/' . $image_name;
+                $uploaded = current_disk()->put($imagePath, (string) $encodedImage, 'public');
 
-            $uploaded = current_disk()->put($imagePath, $encodedImage, 'public');
+                if ($uploaded) {
+                    $prev = $user->agent_logo;
+                    $prevDisk = $user->photo_storage ?? get_option('default_storage');
 
-            if ($uploaded) {
-                // delete old logo
-                $prev = $user->agent_logo;
-                $prevDisk = $user->photo_storage;
+                    $user->agent_logo = $image_name;
+                    $user->photo_storage = get_option('default_storage');
+                    $user->save();
 
-                $user->agent_logo = $image_name;
-                $user->photo_storage = get_option('default_storage');
-
-                if ($prev) {
-                    $storage = Storage::disk($prevDisk);
-                    if ($storage->exists("uploads/avatar/$prev")) {
-                        $storage->delete("uploads/avatar/$prev");
+                    if ($prev && Storage::disk($prevDisk)->exists("uploads/avatar/$prev")) {
+                        Storage::disk($prevDisk)->delete("uploads/avatar/$prev");
                     }
+
+                    Log::info('✅ Agent logo uploaded', ['image_name' => $image_name]);
+                } else {
+                    Log::warning('⚠️ Failed to upload agent logo');
                 }
+            } catch (\Exception $e) {
+                Log::error('❌ Error uploading agent logo', ['error' => $e->getMessage()]);
             }
         }
 
-        // Optional property image uploads
+        //Handle Property Images
         if ($request->has('property')) {
             foreach ($request->property as $key => $property) {
                 if ($request->hasFile("property.$key.image")) {
-                    $image = $property['image'];
-                    $name = $image->getClientOriginalName();
-                    $image->move(public_path('files'), $name);
-                    $index = $key + 1;
-                    Media::create([
-                        'user_id' => $user->id,
-                        'media_name' => $name,
-                        'type' => 'image',
-                        'storage' => get_option('default_storage'),
-                        'ref' => 'user',
-                        'img' . $index => 1,
-                    ]);
+                    try {
+                        $image = $property['image'];
+                        $name = time() . '-' . $image->getClientOriginalName();
+                        $image->move(public_path('files'), $name);
+
+                        Media::create([
+                            'user_id' => $user->id,
+                            'media_name' => $name,
+                            'type' => 'image',
+                            'storage' => get_option('default_storage'),
+                            'ref' => 'user',
+                            'img' . ($key + 1) => 1,
+                        ]);
+
+                        Log::info('✅ Property image uploaded', ['file' => $name]);
+                    } catch (\Exception $e) {
+                        Log::error('❌ Error uploading property image', ['error' => $e->getMessage()]);
+                    }
                 }
             }
         }
 
-        // Multiple files from photo6[]
+        // Handle photo6[] from JS Blob uploads
         if ($request->hasFile('photo6')) {
             foreach ($request->file('photo6') as $key => $file) {
-                $name = $file->getClientOriginalName();
-                $file->move(public_path('files'), $name);
-                $title = $request->input("title_" . ($key + 1), '');
-                Media::create([
-                    'user_id' => $user->id,
-                    'media_name' => $name,
-                    'media_title' => $title,
-                    'type' => 'image',
-                    'storage' => get_option('default_storage'),
-                    'ref' => 'user',
-                ]);
+                try {
+                    $name = time() . '-' . $file->getClientOriginalName();
+                    $file->move(public_path('files'), $name);
+                    $title = $request->input("title_" . ($key + 1), '');
+
+                    Media::create([
+                        'user_id' => $user->id,
+                        'media_name' => $name,
+                        'media_title' => $title,
+                        'type' => 'image',
+                        'storage' => get_option('default_storage'),
+                        'ref' => 'user',
+                    ]);
+
+                    Log::info('✅ Work photo uploaded', ['file' => $name, 'title' => $title]);
+                } catch (\Exception $e) {
+                    Log::error('❌ Error uploading work photo', ['error' => $e->getMessage()]);
+                }
             }
         }
 
-        $user->save();
         return true;
     }
 
@@ -551,9 +568,11 @@ class ProfileController extends Controller
                     Media::where('id', $id)->update(['media_title' => $value]);
                 }
             }
+
+            Log::info('🔁 Flash being set for redirect to new-dashboard', [
+                'success' => 'Profile updated successfully.'
+            ]);
             return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
-
-
             //return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
         } else {
             $validatedData = $request->validate([
@@ -624,7 +643,9 @@ class ProfileController extends Controller
             $this->storeSoldProperties($request, $user);
         }
 
-        // return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
+        Log::info('🔁 Flash being set for redirect to new-dashboard', [
+            'success' => 'Profile updated successfully.'
+        ]);
         return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
 
     }
