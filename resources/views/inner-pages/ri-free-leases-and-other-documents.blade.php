@@ -14,14 +14,14 @@
                         <h1 style="font-size: 60px; line-height: 70px;">Free leases, applications and forms <span
                                 style="font-size: 60px; line-height: 70px;" class="blue-text">for apartment rentals which
                                 you can download</span></h1>
-                        <div class="state-resource-container">
+                        {{-- <div class="state-resource-container">
                             <div class="btn-row inter-link">
                                 <a class="active" href="{{ url('/ri-free-leases-and-other-documents') }}">Rhode Island</a>
                                 <a class="" href="{{ url('/ma-free-leases-and-other-documents') }}">Massachusetts</a>
                                 <a class="" href="{{ url('/co-free-leases-and-other-documents') }}">Connecticut</a>
                             </div>
                             <img class="img-responsive" src="{{ asset('assets/img/ri-background.jpg') }}" alt="ri-image">
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="right state-resource-container">
                         <h3>State resources</h3>

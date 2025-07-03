@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 use Yajra\Datatables\Datatables;
+use Carbon\Carbon;
 
 class NewDashboardController extends Controller
 {
@@ -122,6 +123,33 @@ class NewDashboardController extends Controller
         $ad->save();
 
         return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
+    }
+
+    public function reactivateMarketing(Request $request, $id)
+    {
+        $ad = Ad::findOrFail($id);
+
+        $now = Carbon::now()->startOfDay();
+        $start = Carbon::parse($ad->start_date)->startOfDay();
+        $end = Carbon::parse($ad->end_date)->startOfDay();
+
+        // Calculate remaining days (if any)
+        $daysTotal = $start->diffInDays($end) + 1;
+        $daysUsed = $start->diffInDays($now) + 1;
+        $daysLeft = $end->isPast() ? 0 : $now->diffInDays($end) + 1;
+
+        if ($daysLeft < 1) {
+            return response()->json([
+                'message' => 'Marketing period has ended. Extend it first.',
+            ], 400);
+        }
+
+        $ad->status = 1; // Active
+        $ad->save();
+
+        return response()->json([
+            'message' => 'Property re-activated successfully.',
+        ]);
     }
 
     /**

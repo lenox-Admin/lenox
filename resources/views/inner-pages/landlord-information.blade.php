@@ -60,7 +60,7 @@
                         <h2>Local Laws</h2>
                         <p>Understand your rights and your responsibilities as either a landlord or a tenant! We have
                             provided you with links to the actual laws which you should be aware of.</p>
-                        <a class="btn btn-primary blue-button" href="{{ url('') }}/ri-screening-tools">Read more</a>
+                        <a class="btn btn-primary blue-button" href="{{ url('') }}/ri-links-to-local-laws">Read more</a>
                     </div>
                     <div class="col-md-5 col-sm-12">
                         <img src="{{ asset('assets/img/landlord-information3.jpg') }}" class="w-100" alt="Image">

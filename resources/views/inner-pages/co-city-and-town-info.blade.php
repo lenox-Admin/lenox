@@ -11,7 +11,7 @@
             <div class="container">
             <div class="flex-container equal-width gap-100 rhode-island-main">
                     <div class="left">
-                        <h1>Massachusetts <span class="blue-text">City and Town Information</span></h1>
+                        <h1>Connecticut <span class="blue-text">City and Town Information</span></h1>
                         <div class="state-resource-container">
                             <div class="btn-row inter-link">
                                 <a class="" href="{{ url('/ri-city-and-town-info') }}">Rhode Island</a>

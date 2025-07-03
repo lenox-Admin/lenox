@@ -80,3 +80,36 @@
         </div>
     </div>
 @endif
+
+@php
+    $successMessage = request()->query('success');
+@endphp
+
+@if ($successMessage)
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        $(function () {
+            var successMessage = {!! json_encode($successMessage) !!};
+            console.log('✅ Toastr success:', successMessage);
+            toastr.options = {
+                closeButton: true,
+                progressBar: true,
+                timeOut: 5000,
+                positionClass: "toast-top-right"
+            };
+            toastr.success(successMessage, 'Success');
+        });
+    </script>
+
+    <script>
+        if (window.history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.delete('success');
+            window.history.replaceState({}, document.title, url.pathname + url.search);
+        }
+    </script>
+
+@endif

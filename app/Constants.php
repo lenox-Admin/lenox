@@ -499,10 +499,9 @@ class Constants
 
     const AD_STATUS = [
         1 => 'Active',
-        0 => 'Pending',
-        2 => 'Sold',
+        0 => 'Draft',
+        // 2 => 'Sold',
         3 => 'Disabled',
-        4 => 'Draft',
     ];
 
     const RECIPIENTS = ['riya.mansuri@growexx.com', 'tapan.panda@growexx.com'];

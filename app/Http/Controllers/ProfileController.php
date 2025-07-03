@@ -420,7 +420,9 @@ class ProfileController extends Controller
     {
         $user = User::findOrFail($id);
 
-        if ($request->input('profile-type') === 'buyer') {
+        $profileType = $request->input('profile-type');
+
+        if ($profileType === 'buyer') {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'required|string|max:50',
@@ -428,23 +430,19 @@ class ProfileController extends Controller
             ]);
 
             $user->update($validatedData);
-        } elseif ($request->input('profile-type') === 'professional') {
+
+        } elseif ($profileType === 'professional') {
             $checkboxFields = [
-                'visa',
-                'mastercard',
-                'zelle',
-                'paypal',
-                'venmo',
-                'cashapp',
-                'cash',
-                'checks',
+                'visa', 'mastercard', 'zelle', 'paypal', 'venmo',
+                'cashapp', 'cash', 'checks',
             ];
 
             foreach ($checkboxFields as $field) {
-                if (! $request->has($field)) {
+                if (!$request->has($field)) {
                     $request->merge([$field => '0']);
                 }
             }
+
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
                 'last_name' => 'nullable|string|max:50',
@@ -476,7 +474,6 @@ class ProfileController extends Controller
                 'video2_title' => 'nullable|max:255',
                 'video3_title' => 'nullable|max:255',
                 'video4_title' => 'nullable|max:255',
-                //'work_photos.*' => 'nullable|image|max:2048',
                 'asp' => 'nullable|max:255',
                 'asp2' => 'nullable|max:255',
                 'asp3' => 'nullable|max:255',
@@ -510,7 +507,6 @@ class ProfileController extends Controller
                 'office_phone' => 'office',
             ];
 
-            // Prepare data
             $updateData = collect($validatedData)
                 ->mapWithKeys(function ($value, $key) use ($fieldMappings) {
                     $dbField = $fieldMappings[$key] ?? $key;
@@ -520,10 +516,8 @@ class ProfileController extends Controller
 
             $user->update($updateData);
 
-            // Save media (work photos)
             if ($request->hasFile('work_photos')) {
                 foreach ($request->file('work_photos') as $key => $photo) {
-                    // $path = $photo->store('files', 'public');
                     $name = $photo->getClientOriginalName();
                     $photo->move(public_path() . '/files/', $name);
                     $titleKey = 'title_' . ($key + 1);
@@ -537,43 +531,13 @@ class ProfileController extends Controller
                 }
             }
 
-            /*$base64Images = $request->input('work_photos_base64', []);
-
-            foreach ($base64Images as $key => $base64Image) {
-                if (preg_match('/^data:image\/(\w+);base64,/', $base64Image, $type)) {
-                    $imageData = substr($base64Image, strpos($base64Image, ',') + 1);
-                    $imageData = base64_decode($imageData);
-
-                    $extension = strtolower($type[1]); // e.g., jpg, png
-                    $fileName = Str::random(10) . '.' . $extension;
-                    $filePath = public_path('files/' . $fileName);
-
-                    File::put($filePath, $imageData); // Save the decoded image to the filesystem
-
-                    $titleKey = 'title_' . ($key + 1);
-                    $mediaTitle = $request->input($titleKey, '');
-
-                    Media::create([
-                        'user_id' => $id,
-                        'media_name' => $fileName,
-                        'media_title' => $mediaTitle,
-                        'type' => 'image',
-                    ]);
-                }
-            }*/
-
             foreach ($request->all() as $key => $value) {
                 if (Str::startsWith($key, 'media_title_')) {
-                    $id = str_replace('media_title_', '', $key);
-                    Media::where('id', $id)->update(['media_title' => $value]);
+                    $mediaId = str_replace('media_title_', '', $key);
+                    Media::where('id', $mediaId)->update(['media_title' => $value]);
                 }
             }
 
-            Log::info('🔁 Flash being set for redirect to new-dashboard', [
-                'success' => 'Profile updated successfully.'
-            ]);
-            return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
-            //return redirect()->route('profile.main', ['successMessage' => 'Profile updated successfully.']);
         } else {
             $validatedData = $request->validate([
                 'first_name' => 'required|string|max:50',
@@ -621,7 +585,6 @@ class ProfileController extends Controller
                 'license_number' => 'nullable|max:255',
             ]);
 
-            // Map input fields to database fields
             $fieldMappings = [
                 'street_number' => 'street_num',
                 'zip_code' => 'zip',
@@ -637,18 +600,17 @@ class ProfileController extends Controller
                 })
                 ->toArray();
 
-            // Update user
             $user->update($updateData);
-
             $this->storeSoldProperties($request, $user);
         }
 
         Log::info('🔁 Flash being set for redirect to new-dashboard', [
             'success' => 'Profile updated successfully.'
         ]);
-        return redirect()->route('new-dashboard')->with('success', 'Profile updated successfully.');
 
+        return redirect()->route('new-dashboard', ['success' => 'Profile updated successfully.']);
     }
+
 
     protected function storeSoldProperties($request, $user)
     {

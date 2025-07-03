@@ -313,6 +313,7 @@ Route::prefix('new-dashboard')->middleware('dashboard')->group(function () {
         Route::prefix('property')->name('property.')->middleware('only_seller_access')->group(function () {
             Route::get('/list', [NewDashboardController::class, 'myProperties'])->name('list');
             Route::post('/change-status/{ad}', [NewDashboardController::class, 'changePropertyStatus'])->name('change-status');
+            Route::post('/property/{id}/reactivate-marketing', [NewDashboardController::class, 'reactivateMarketing'])->name('reactivate-marketing');
             Route::post('/extend-marketing/{ad}', [NewDashboardController::class, 'extendMarketingDays'])->name('extend-marketing');
             Route::post('/store-open-house/{ad}', [NewDashboardController::class, 'storeOpenHouseDetails'])->name('store-open-house');
             Route::get('/create/{step}', [PropertyController::class, 'create'])->name('create');

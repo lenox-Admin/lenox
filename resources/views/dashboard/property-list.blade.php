@@ -309,6 +309,30 @@
                 });
             });
 
+            //reactivate property
+
+            $(document).on("click", ".reactivate-marketing-btn", function (e) {
+                e.preventDefault();
+
+                const url = $(this).data('action-url');
+                
+                $.ajax({
+                    url: url,
+                    type: "POST",
+                    data: {},
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (data) {
+                        toastr.success(data.message);
+                        $('#propertiesTableId').DataTable().ajax.reload(null, false);
+                    },
+                    error: function (xhr) {
+                        toastr.error('Something went wrong. Please try again.');
+                    }
+                });
+            });
+
             $(document).on('submit', '#extendMarketingForm', function(event) {
                 event.preventDefault();
 

@@ -534,16 +534,17 @@
                         </div>
                     </div>
                 </div>
+                
                 @php
                     $paymentOptions = [
-                        'visa' => 'Visa',
-                        'mastercard' => 'Mastercard',
-                        'zelle' => 'Zelle',
-                        'paypal' => 'PayPal',
-                        'venmo' => 'Venmo',
-                        'cashapp' => 'CashApp',
-                        'cash' => 'Cash',
-                        'checks' => 'Checks',
+                        'visa' => '<img src="' . asset('assets/images/visa.svg') . '" alt="VISA" style="width: 75px;">',
+                        'mastercard' => '<img src="' . asset('assets/images/mastercard.svg') . '" alt="Mastercard" style="width: 40px;">',
+                        'zelle' => '<img src="' . asset('assets/images/zelle.svg') . '" alt="Zelle" style="width: 40px;">',
+                        'paypal' => '<img src="' . asset('assets/images/paypal.svg') . '" alt="PayPal" style="width: 40px; height:40px;">',
+                        'venmo' => '<img src="' . asset('assets/images/venmo.svg') . '" alt="Venmo" style="width: 40px;">',
+                        'cashapp' => '<img src="' . asset('assets/images/cashapp.svg') . '" alt="CashApp" style="width: 40px;">',
+                        'cash' => '<img src="' . asset('assets/images/cash.svg') . '" alt="Cash" style="width: 40px;">',
+                        'checks' => '<img src="' . asset('assets/images/cheque.svg') . '" alt="Cheque" style="width: 40px;">',
                     ];
 
                     $acceptedPayments = [];
@@ -554,13 +555,18 @@
                         }
                     }
                 @endphp
+
                 @if(count($acceptedPayments))
                     <div class="row mb-4 mx-0 included-appliances">
                         <div class="col-lg-3 col-md-4 col-sm-12">
                             <h3>Accepted Payments</h3>
                         </div>
                         <div class="col-lg-9 col-md-8 col-sm-12">
-                            <p>{{ implode(', ', $acceptedPayments) }}</p>
+                            <p>
+                                @foreach ($acceptedPayments as $payment)
+                                    <span style="margin-right: 19px;">{!! $payment !!}</span>
+                                @endforeach
+                            </p>
                         </div>
                     </div>
                 @endif

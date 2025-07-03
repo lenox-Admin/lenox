@@ -42,7 +42,7 @@
     @endif
 </td>
 
-<td>
+{{-- <td>
     @if ($dayLeft >= 10)
         <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span> 
     @elseif ($dayLeft < 10 && $dayLeft > 0)
@@ -55,11 +55,51 @@
         data-end-date="{{ $ad->end_date }}">
         <span class="badge badge-pill status-active">Extend Marketing</span>
     </a>
-</td>
+</td> --}}
 
 @php
     $displayStatus = $dayLeft < 1 ? 'Disabled' : $ad->ad_status_badge;
 @endphp
+
+<td>
+    @if ($displayStatus === 'Disabled')
+        @php
+            $reactivatable = $dayLeft > 0;
+        @endphp
+
+        @if ($dayLeft >= 10)
+            <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
+        @elseif ($dayLeft < 10 && $dayLeft > 0)
+            <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
+        @else
+            <span class="fw-500 red-text">Expired</span>
+        @endif
+        
+        @if ($reactivatable)
+            <a href="#" class="reactivate-marketing-btn"
+               data-id="{{ $ad->id }}"
+               data-action-url="{{ route('new-dashboard.property.reactivate-marketing', $ad->id) }}">
+                <span class="badge badge-pill status-disabled">Re-Activate Marketing</span>
+            </a>
+        @endif
+
+    @else
+        @if ($dayLeft >= 10)
+            <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
+        @elseif ($dayLeft < 10 && $dayLeft > 0)
+            <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
+        @else
+            <span class="fw-500 red-text">Expired</span>
+        @endif
+
+        <a href="#" class="extend-market-btn" data-toggle="modal" data-target="#extendMarketModal"
+           data-action-url="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}"
+           data-end-date="{{ $ad->end_date }}">
+            <span class="badge badge-pill status-active">Extend Marketing</span>
+        </a>
+    @endif
+</td>
+
 <td>
     <span class="badge badge-pill status-{{ strtolower($displayStatus) }}">
         {{ $displayStatus }}
