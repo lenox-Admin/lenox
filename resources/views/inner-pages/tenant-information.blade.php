@@ -14,7 +14,7 @@
                         <h1>Tenant <span class="blue-text">Resources</span></h1>
                         <p><b>Information to help tenants find apartments and houses for rent</b></p>
                         <p>Finding a great apartment takes a lot of hard work. There is a lot to know and we have provided you with a wealth of information as well as an easy way to search for properties with videos on most of the ads. Whether you are a seasoned veteran or someone who is leasing their first apartment we suggest you read the page about everything a tenant needs to know and then check out all of the other resources we have provided. The more organized you are with your search the better chance you have of securing a great place!</p>
-                        <a class="btn btn-primary blue-button " href="{{ url('') }}/real-estate-properties?category=residential_rental&q=&x=94&y=37">Search for property</a>
+                        <a class="btn btn-primary blue-button " href="{{ url('') }}/search-results?category=residential_rental&q=">Search for property</a>
                     </div>
                     <div class="col-md-7 col-sm-12 col-xs-12 right">
                         <img src="{{ asset('assets/img/tenant-information-banner.jpg') }}" alt="" class="w-100" />

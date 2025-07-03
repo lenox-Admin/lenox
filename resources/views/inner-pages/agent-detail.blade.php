@@ -325,7 +325,7 @@
             overflow: hidden;
             position: relative;
             font-size: 20px;
-            line-height: 33.8px;
+            line-height: 30px;
             color: #000;
         }
 
@@ -379,6 +379,12 @@
         .facebook-thumb+.play-button-overlay img{
             width: 138px;
             height: 138px;
+        }
+
+        .agent-owner-desc p {
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
         }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
@@ -517,6 +523,7 @@
                                 <div class="agent-section w-100">
                                     <div class="dflex">
                                         <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
+                                        <p style="font-size: 24px;">{{ ucwords($user->title) }}</p>
                                         <p>{{ ucwords($user->company) }}</p>
                                         <p>{{ formatPhoneNumber($user->mobile) }}</p>
                                         
@@ -569,8 +576,9 @@
                 @php
                     $description = trim($user->description);
                 @endphp
-                <p id="read-more-text">{!! $description !!}</p>
-                <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
+                <div class="agent-owner-desc">
+                    <p id="read-more-text">{!! $description !!}</p>
+                </div>
             </div>
         </div>
         @include('inner-pages.ratings')

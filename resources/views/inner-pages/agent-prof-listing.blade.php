@@ -26,17 +26,14 @@
     .agent-list .agent-info p.contact {
         margin:3px 0 5px 0;
     }
-    .agent-list-container .agent-list {
-        margin-bottom: 60px;
-    }
 
-    .agent-list .agent-name {
+    /* .agent-list .agent-name {
         margin-bottom: 8px;
         display: flex;
         flex-direction: row;
         gap: 10px;
         justify-content: center;
-    }
+    } */
     .agent-list .agent-info { 
         justify-content: normal;
         box-sizing: border-box;
