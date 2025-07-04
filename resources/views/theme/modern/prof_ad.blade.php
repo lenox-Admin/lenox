@@ -324,6 +324,12 @@
             color: #000;
         }
 
+        .agent-owner-desc p {
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
+        }
+
         #readMore {
             cursor: pointer;
             margin-top: 5px;
@@ -603,8 +609,9 @@
                 @php
                     $description = trim($user->description);
                 @endphp
-                <p id="read-more-text">{!! $description !!}</p>
-                <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
+                <div class="agent-owner-desc">
+                    <p id="read-more-text">{!! $description !!}</p>
+                </div>
             </div>
         </div>
         @include('inner-pages.ratings')

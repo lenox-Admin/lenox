@@ -30,6 +30,7 @@
                     <tr>
                         <td style="text-align: left; font-weight: 700; color: #2A4089;">Address:</td>
                         <td style="text-align: left;">{{ $ad->address ?? 'N/A' }}</td>
+                        <td>{{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . ', ' . $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}</td>
                     </tr>
                     <tr>
                         <td style="text-align: left; font-weight: 700; color: #2A4089;">Slug:</td>

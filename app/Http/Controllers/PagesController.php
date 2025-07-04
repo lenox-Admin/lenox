@@ -338,7 +338,7 @@ class PagesController extends Controller
     {
         $data = trans('inner-pages.home-improvements.landscaping-tree-service');
         $data += [
-            'subcat' => 'landscaping',
+            'subcat' => 'landscapers',
             'listing' => 'landscapinglisting',
         ];
 
