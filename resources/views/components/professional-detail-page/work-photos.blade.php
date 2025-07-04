@@ -1,9 +1,8 @@
 <style>
     .slide .property-price .work-photos {
         text-align: left;
-        font-size: 50px;
+        font-size: 30px;
         font-style: normal;
-        margin-bottom: 8px;
     }
 </style>
 <div class="tab-content4">
