@@ -401,7 +401,7 @@
                                 <img src="${e.target.result}" class="img-fluid" alt="Uploaded Image">
                             </div>
                             <br/>
-                            <input type="text" class="form-control" name="title_${currentSequence}" placeholder="Enter title">
+                            <input type="text" class="form-control" name="title_${currentSequence}" placeholder="Enter title" maxlength="40">
                         </div>
                     `;
                     $fileList.append(imageElement);
