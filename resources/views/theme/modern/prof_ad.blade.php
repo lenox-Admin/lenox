@@ -4,13 +4,6 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
     <style>
-                /* 🔓 Allow click-through for visual overlays that may block interaction */
-        .play-button,
-        .play-button-overlay,
-        .facebook-thumb::after,
-        .lightbox-content.instagram-wrapper::after {
-            pointer-events: none !important;
-        }
 
         /* 🔐 Keep .agent-modal and its icon fully clickable */
         .agent-modal,

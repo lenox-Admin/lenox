@@ -24,11 +24,11 @@
                     <div class="right state-resource-container">
                         <h3>State resources</h3>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://portal.ct.gov/das/services-for-agencies-and-municipalities/safety-codes-and-inspections/fire-safety-prevention?language=en_US" target="_blank" rel="nofollow">Fire Safety Code</a>
-                            <a class="btn btn-blue" href="https://search.mass.gov/all?q=lead%20paint" target="_blank" rel="nofollow">Lead Paint Laws</a>
+                            <a class="btn btn-navy-blue" href="https://www.mass.gov/orgs/department-of-fire-services" target="_blank" rel="nofollow">Fire Safety Code</a>
+                            <a class="btn btn-blue" href=" https://www.mass.gov/the-massachusetts-lead-law" target="_blank" rel="nofollow">Lead Paint Laws</a>
                         </div>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter148" target="_blank" rel="nofollow">General Laws</a>
+                            <a class="btn btn-navy-blue" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section197A" target="_blank" rel="nofollow">General Laws</a>
                             <a class="btn btn-blue" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter148/Section26F1~2" target="_blank" rel="nofollow">Carbon Monoxide Laws</a>
                         </div>
                     </div>
