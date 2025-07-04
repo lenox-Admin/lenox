@@ -196,37 +196,41 @@
     const maxWordLength = 100;
 
     const editorInstance = CKEDITOR.replace('description-textarea', {
+        enterMode: CKEDITOR.ENTER_P,
+        shiftEnterMode: CKEDITOR.ENTER_P,
+        forcePasteAsPlainText: false,
+        allowedContent: true,
+
         on: {
             instanceReady: function (evt) {
                 const editor = evt.editor;
 
-                // Block typing if max characters reached (but allow delete/backspace)
-                editor.on('key', function (e) {
-                    const plainText = getPlainText(editor.getData());
-                    const keyCode = e.data.keyCode;
-                    const isDeleteKey = [8, 46].includes(keyCode); // Backspace/Delete
-                    if (plainText.length >= maxChars && !isDeleteKey) {
-                        e.cancel();
-                        showValidationError('Input exceeds maximum character limit.');
+                //Single paste handler — clean + limit
+                editor.on('paste', function (evt) {
+                    const pastedHtml = evt.data.dataValue || '';
+                    const cleanedHtml = cleanHtmlAllowingHeadingsAndParagraphs(pastedHtml);
+
+                    const pastedPlain = getPlainText(cleanedHtml);
+                    const currentText = getPlainText(editor.getData());
+                    const totalLength = currentText.length + pastedPlain.length;
+
+                    if (totalLength > maxChars) {
+                        evt.cancel();
+                        showValidationError('Pasted content exceeds maximum character limit.');
+                        return;
+                    } else {
+                        evt.data.dataValue = cleanedHtml;  // ✅ Safe cleaned HTML
+                        showValidationError('Pasted content cleaned successfully.');
                     }
                 });
 
-                // Truncate pasted content to max limit
-                editor.on('paste', function (evt) {
-                    const currentText = getPlainText(editor.getData());
-                    const remaining = maxChars - currentText.length;
-
-                    // Extract text from paste
-                    const pastedText = evt.data.dataValue;
-                    const pastedPlain = getPlainText(pastedText);
-
-                    if (remaining <= 0) {
-                        evt.cancel();
+                editor.on('key', function (e) {
+                    const plainText = getPlainText(editor.getData());
+                    const keyCode = e.data.keyCode;
+                    const isDeleteKey = [8, 46].includes(keyCode);
+                    if (plainText.length >= maxChars && !isDeleteKey) {
+                        e.cancel();
                         showValidationError('Input exceeds maximum character limit.');
-                    } else if (pastedPlain.length > remaining) {
-                        const allowedText = pastedPlain.substring(0, remaining);
-                        evt.data.dataValue = CKEDITOR.tools.htmlEncode(allowedText).replace(/\n/g, '<br>'); // Safe encode
-                        showValidationError('Pasted content was trimmed to fit character limit.');
                     }
                 });
 
@@ -236,6 +240,37 @@
             }
         }
     });
+
+    function cleanHtmlAllowingHeadingsAndParagraphs(html) {
+        const allowedTags = ['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6'];
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = html;
+
+        const output = [];
+
+        function processNode(node) {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                if (allowedTags.includes(node.tagName)) {
+                    // Allow the tag but strip styles, classes etc.
+                    const cleanNode = document.createElement(node.tagName.toLowerCase());
+                    cleanNode.textContent = node.textContent;
+                    output.push(cleanNode.outerHTML);
+                } else {
+                    // If disallowed tag, process its children recursively
+                    node.childNodes.forEach(child => processNode(child));
+                }
+            } else if (node.nodeType === Node.TEXT_NODE) {
+                const text = node.textContent.trim();
+                if (text) {
+                    output.push(`<p>${CKEDITOR.tools.htmlEncode(text)}</p>`);
+                }
+            }
+        }
+
+        wrapper.childNodes.forEach(node => processNode(node));
+
+        return output.join('');
+    }
 
     function validateEditor() {
         const editor = CKEDITOR.instances['description-textarea'];
@@ -283,6 +318,7 @@
         return text.split(/\s+/).some(word => word.length > limit);
     }
 </script>
+
 
 
 @endsection
