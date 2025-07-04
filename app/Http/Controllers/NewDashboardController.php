@@ -337,6 +337,7 @@ class NewDashboardController extends Controller
             'user' => $user,
             'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
         ];
+
         if (! empty($data)) {
             $emails = array_map('trim', explode(';', $validatedData['email']));
             foreach ($emails as $email) {
@@ -345,7 +346,7 @@ class NewDashboardController extends Controller
                         'user' => $user,
                         'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
                         'loginUser' => $loginUser,
-                    ], function ($message) use ($email, $user) {
+                    ], function ($message) use ($email, $user, $loginUser) {
                         $message->to($email)
                             ->from(get_option('email_address'), get_option('site_name'))
                             ->subject($loginUser->full_name.' has shared this agent with you from 1-800RealEstate.com');
@@ -358,7 +359,7 @@ class NewDashboardController extends Controller
                     'user' => $user,
                     'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
                     'loginUser' => $loginUser,
-                ], function ($message) use ($user) {
+                ], function ($message) use ($user, $loginUser) {
                     $message->to(auth()->user()->email)
                         ->from(get_option('email_address'), get_option('site_name'))
                         ->subject($loginUser->full_name.' has shared this agent with you from 1-800RealEstate.com');
@@ -370,6 +371,7 @@ class NewDashboardController extends Controller
 
         return response()->json(['success' => false]);
     }
+
 
     /**
      * savedSearches

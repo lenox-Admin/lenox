@@ -16,7 +16,7 @@
                         <label class="control-label">@lang('app.reason'):</label>
                         <select class="form-control" name="reason">
                             <option value="">@lang('app.select_a_reason')</option>
-                            <option value="unavailable">@lang('app.item_sold_unavailable')</option>
+                            <option value="sold/unavailable">@lang('app.item_sold_unavailable')</option>
                             <option value="fraud">@lang('app.fraud')</option>
                             <option value="duplicate">@lang('app.duplicate')</option>
                             <option value="spam">@lang('app.spam')</option>
