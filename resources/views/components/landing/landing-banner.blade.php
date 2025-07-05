@@ -26,7 +26,7 @@
                     <div class="divider"></div>
 
                     <div class="form-group">
-                        <input type="text" id="searchTerms" name="searchTerms" class="form-control" placeholder="Address, City or Zip" />
+                        <input type="text" id="searchTerms" name="searchTerms" class="form-control" placeholder="Enter address, city, state, or zip" />
                         <input type="image" id="searchIcon" class="search-icon" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon" />
                     </div>
 
@@ -63,7 +63,6 @@ $(document).ready(function () {
     $form.on('submit', function (e) {
         if (!isSearchValid()) {
             e.preventDefault();
-            alert('Please enter an address, city, or zip code.');
             return false;
         }
         return true;
@@ -73,7 +72,6 @@ $(document).ready(function () {
     $searchIcon.on('click', function (e) {
         e.preventDefault();  // Always prevent default first
         if (!isSearchValid()) {
-            alert('Please enter an address, city, or zip code.');
         } else {
             $form.submit();  // Manually submit the form if valid
         }
