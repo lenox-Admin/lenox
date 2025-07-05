@@ -15,7 +15,7 @@
         <!-- Header -->
         <tr>
             <td style="border-bottom: 1px solid #ddd; padding: 30px; text-align: center;">
-                <img src="{{ asset('assets/img/logo.svg') }}" alt="Logo" style="height: 60px; width: auto;">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" style="height: 60px; width: auto;">
             </td>
         </tr>
 
@@ -112,7 +112,7 @@
                 <table width="100%">
                     <tr>
                         <td width="50%" style="text-align: left;">
-                            <img src="{{ asset('assets/img/logo.svg') }}" alt="Small Logo" style="max-width: 175px; display: block;">
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo" style="max-width: 175px; display: block;">
                             <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
                                 </br>Broadway Providence RI 02909</p>
                         </td>

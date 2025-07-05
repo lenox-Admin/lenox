@@ -13,7 +13,7 @@
         <!-- Header -->
         <tr>
             <td style="border-bottom: 1px solid #ddd; padding: 30px; text-align: center;">
-                <img src="{{ asset('assets/img/logo.svg') }}" alt="Logo" style="height: 60px; width: auto;">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" style="height: 60px; width: auto;">
             </td>
         </tr>
 
@@ -29,7 +29,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: left; font-weight: 700; color: #2A4089;">Address:</td>
-                        <td>{{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . ', ' . $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}</td>
+                        <td style="text-align: left;">{{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . ', ' . $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}</td>
                     </tr>
                     <tr>
                         <td style="text-align: left; font-weight: 700; color: #2A4089;">Reported By:</td>
@@ -57,7 +57,7 @@
                 <table width="100%" style="border-collapse: collapse;">
                     <tr>
                         <td width="50%">
-                            <img src="{{ asset('assets/img/logo.svg') }}" alt="Small Logo" style="max-width: 80px; display: block;">
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo" style="max-width: 80px; display: block;">
                             <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. <br> 380 Broadway Providence RI 02909</p>
                         </td>
                         <td width="50%" style="text-align: right;">
