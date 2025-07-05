@@ -17,7 +17,7 @@
         <!-- Header -->
         <tr>
             <td style="border-bottom: 1px solid #e0e0e0; padding: 30px; text-align: center;">
-                <img src="{{ asset('assets/img/logo.svg') }}" alt="Logo" style="height: 60px; width: auto;">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" style="height: 60px; width: auto;">
             </td>
         </tr>
 
@@ -66,7 +66,7 @@
                 <table width="100%" style="border-collapse: collapse;">
                     <tr>
                         <td width="50%">
-                            <img src="{{ asset('assets/img/logo.svg') }}" alt="Small Logo"
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
                                  style="max-width: 80px; display: block; margin-bottom: 10px;">
                             <p style="margin: 0; font-size: 14px; color: #777;">
                                 1-800RealEstate.com Inc.<br>

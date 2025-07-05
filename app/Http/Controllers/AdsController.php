@@ -3964,11 +3964,11 @@ class AdsController extends Controller
             $report = Report_ad::create($data);
 
             // Compose the subject
-            $subject = 'Reported Ad: ' . $ad->title . ' (' . $ad->slug . ')';
+            $subject = 'Ad Report Notification- ' . $ad->title;
 
             // Email recipient (admin)
             // $emailTo = get_option('email_address') ?? 'gabe@rentprov.com';
-            $emailTo = 'sumit.kajle@growexx.com';
+            $emailTo = 'shubham.dubey@growexx.com';
 
             try {
                 Mail::send('emails.report_ad', [

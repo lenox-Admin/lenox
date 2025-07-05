@@ -38,20 +38,23 @@ function initAutocomplete() {
         }
     });
 
-    // Submit on Enter key (select first result if needed)
     input.addEventListener('keydown', function (event) {
         if (event.key === 'Enter') {
-            event.preventDefault();  // Stop default form submission
-
-            // Force selection of the first place suggestion and submit
-            const firstPrediction = document.querySelector('.pac-item');
-            if (firstPrediction) {
-                firstPrediction.click();
-            } else {
-                input.form.submit();
+            event.preventDefault();  // Prevent default form submit
+            const form = input.form;
+            if (!form) return;
+            if (form.id === 'searchForm') {
+                const value = input.value.trim();
+                if (value === '') {
+                    console.log("empty searchbar");
+                    return false;
+                }
             }
+            form.submit();  // Submit in both cases (if valid on landing or on other pages)
         }
     });
+
+
 }
 
 // Update address fields based on the correct input field

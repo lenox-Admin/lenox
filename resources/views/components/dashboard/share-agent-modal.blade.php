@@ -161,10 +161,13 @@ p.p-warning {
     <div id="messageBox" class="alert" style="display: none;"></div>
 
 </form>
+
 <script>
 var loader = $('#loader');
 var messageBox = $('#messageBox');
-$(document).on('click', '#get-shareable-link', function() {
+
+// Shareable link copy
+$(document).off('click', '#get-shareable-link').on('click', '#get-shareable-link', function() {
     var shareUrl = this.getAttribute('data-url');
 
     // Modern Clipboard API
@@ -198,38 +201,44 @@ $(document).on('click', '#get-shareable-link', function() {
     }
 });
 
-$.validator.addMethod("multipleMails", function(value, element) {
-    return this.optional(element) || value.split(';').every(function(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+// Add custom validation method once
+if (typeof $.validator !== 'undefined' && !$.validator.methods.multipleMails) {
+    $.validator.addMethod("multipleMails", function(value, element) {
+        return this.optional(element) || value.split(';').every(function(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+        });
+    }, "Please enter valid email addresses separated by semicolons.");
+}
+
+// Set up validation once per form
+if ($('#shareForm').length && !$('#shareForm').data('validator')) {
+    $("#shareForm").validate({
+        rules: {
+            email: {
+                required: true,
+                multipleMails: true
+            },
+            description: "required"
+        },
+        messages: {
+            email: {
+                required: "Please enter at least one email address",
+                multipleMails: "Please enter valid email addresses separated by semicolons"
+            },
+            description: "Please enter a description"
+        }
     });
-}, "Please enter valid email addresses separated by semicolons.");
+}
 
-// Set up validation
-const validator = $("#shareForm").validate({
-    rules: {
-        email: {
-            required: true,
-            multipleMails: true
-        },
-        description: "required"
-    },
-    messages: {
-        email: {
-            required: "Please enter at least one email address",
-            multipleMails: "Please enter valid email addresses separated by semicolons"
-        },
-        description: "Please enter a description"
-    }
-});
+// Unbind any previous click handlers before binding new one (prevents multiple submissions)
+$(document).off('click', '#submitShareForm').on('click', '#submitShareForm', function () {
+    const form = $("#shareForm");
+    var formData = form.serialize();
 
-// Manual submit on button click
-$(document).on('click', '#submitShareForm', function () {
-    const form = $("#shareForm"); // Get form element
-    var formData = $(form).serialize();
-    if ($("#shareForm").valid()) {
+    if (form.valid()) {
         $.ajax({
             url: form.attr('action'),
-            type: form.attr('method'), // usually "POST"
+            type: form.attr('method'),
             data: formData,
             success: function (response) {
                 if (response.success) {
@@ -239,15 +248,12 @@ $(document).on('click', '#submitShareForm', function () {
                         .text('Agent shared successfully!')
                         .fadeIn();
 
-                    // Clear form fields
-                    $('#email').val('');
-                    $('#description').val('');
-                    $('#send_me_copy').prop('checked', false);
+                    form.trigger('reset');
 
                     setTimeout(function() {
                         $('#shareAgentModal').modal('hide');
                         messageBox.hide();
-                    }, 2000); // Hide modal after 2 sec
+                    }, 2000);
                 } else {
                     messageBox
                         .removeClass('alert-success')

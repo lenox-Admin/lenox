@@ -17,7 +17,7 @@
                             <table width="100%" cellpadding="0px" cellspacing="0px" border="0">
                                 <tr>
                                     <td align="center" style="padding: 0px 0 30px;">
-                                        <img src="{{ asset('assets/img/logo.svg') }}" alt="RealEstate Logo"
+                                        <img src="{{ asset('assets/img/logo.png') }}" alt="RealEstate Logo"
                                             width="335" style="display: block;">
                                     </td>
                                 </tr>
@@ -195,7 +195,7 @@
                                         <table width="100%">
                                             <tr>
                                                 <td>
-                                                    <img src="{{ asset('assets/img/logo.svg') }}" alt="RealEstate Logo"
+                                                    <img src="{{ asset('assets/img/logo.png') }}" alt="RealEstate Logo"
                                                         width="178" style="display:block; margin-bottom:5px;">
                                                     <p
                                                         style="margin:0; font-size:13px; color:#000000; font-weight: 400; line-height: 20px;">
