@@ -3,6 +3,17 @@ $(document).on('ready', function() {
     $(".img-container").on("click", ".delete-icon", function (e) {
         e.preventDefault();
         $this = $(this);
+
+        // Apply the restriction only inside .property-edit-page
+        if ($this.closest('.property-edit-page').length > 0) {
+            let totalImages = $(".img-container .ad-image").length;
+
+            if (totalImages <= 1) {
+                toastr.error("A property must have at least one image. Please upload a new image before deleting the existing one.");
+                return false;
+            }
+        }
+
         $.ajax({
             url: deleteUrl,
             method: 'POST',

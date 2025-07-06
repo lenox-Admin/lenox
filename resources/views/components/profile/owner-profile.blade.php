@@ -511,7 +511,7 @@ input[type='file'] {
                     <div class="row g-3">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="sub-heading">Years in business</label>
+                                <label class="sub-heading">Years of business</label>
                                 <p class="mb-0">{{ !empty($userData->years_bus) ? $userData->years_bus : '-' }}</p>
                             </div>
                         </div>
@@ -962,7 +962,7 @@ input[type='file'] {
                         <div class="row g-4">
                             <div class="col-md-6 mb-3">
                                 <div class="">
-                                    <label class="sub-heading">Years in business</label>
+                                    <label class="sub-heading">Years of business</label>
                                 </div>
                                 <input type="text" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}" maxlength="2" inputmode="numeric">
                             </div>

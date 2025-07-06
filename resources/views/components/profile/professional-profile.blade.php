@@ -413,7 +413,7 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label class="sub-heading">Years in business</label>
+                            <label class="sub-heading">Years of business</label>
                             <p class="mb-0">{{ !empty($userData->years_bus) ? $userData->years_bus : '-' }}</p>
                         </div>
                     </div>
@@ -717,30 +717,49 @@
                 </div>
             </div>
 
-            <!-- Videos Section -->
             <div class="card mb-4">
                 <div class="card-body">
-                    <h2 class="card-title mb-4">My Videos</h2>
+                    <h2 class="card-title mb-4">
+                        Main Video
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Main Video URL</label>
+                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}" >
+                            <div class="invalid-feedback">Please enter a valid Url</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    
+                    <h2 class="card-title mb-4">Helpful Videos</h2>
                     <div class="row g-3">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 1</label>
-                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video" id="video" value="{{ $userData->video }}">
-                            <div class="invalid-feedback">Please enter a valid URL.</div>
+                            <label class="form-label">Video 1: Title</label>
+                            <input type="text" class="form-control" name="video2_title" value="{{ $userData->video2_title }}" placeholder="Enter title your video" maxlength="40">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 2</label>
-                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
-                            <div class="invalid-feedback">Please enter a valid URL.</div>
+                            <label class="form-label">Url</label>
+                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video2" id="video2" value="{{ $userData->video2 }}">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 3</label>
-                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
-                            <div class="invalid-feedback">Please enter a valid URL.</div>
+                            <label class="form-label">Video 2: Title</label>
+                            <input type="text" class="form-control" name="video3_title" value="{{ $userData->video3_title }}" placeholder="Enter title your video" maxlength="40">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Video 4</label>
-                            <input type="text" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
-                            <div class="invalid-feedback">Please enter a valid URL.</div>
+                            <label class="form-label">Url</label>
+                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video3" id="video3" value="{{ $userData->video3 }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Video 3: Title</label>
+                            <input type="text" class="form-control" name="video4_title" value="{{ $userData->video4_title }}" placeholder="Enter title your video" maxlength="40">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Url</label>
+                            <input type="url" class="form-control" placeholder="Enter your video URL" name="video4" id="video4" value="{{ $userData->video4 }}">
                         </div>
                     </div>
                 </div>
@@ -790,7 +809,7 @@
                     <div class="row g-4">
                         <div class="col-md-6 mb-3">
                             <div class="">
-                                <label class="sub-heading">Years in business</label>
+                                <label class="sub-heading">Years of business</label>
                             </div>
                             <input type="text" class="form-control limit-0-99" placeholder="Enter year in business" name="years_bus" id="years_bus" value="{{ $userData->years_bus }}" maxlength="2" inputmode="numeric">
                         </div>

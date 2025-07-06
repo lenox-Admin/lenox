@@ -40,7 +40,7 @@
                         <td style="text-align: left;">{{ $report->reason }}</td>
                     </tr>
                     <tr>
-                        <td style="text-align: left; font-weight: 700; color: #2A4089;">Message:</td>
+                        <td style="text-align: left; font-weight: 700; color: #2A4089; vertical-align: top;">Message:</td>
                         <td style="text-align: left;">{!! nl2br(e($report->message)) !!}</td>
                     </tr>
                     <tr>
