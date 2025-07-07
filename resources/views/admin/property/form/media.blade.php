@@ -44,11 +44,14 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                                @if(!empty($isEdit))
+                                                    <div class="property-edit-page">
+                                                @endif
                                                 <div class="col-sm-12 row">
                                                     <div class="img-container row">
                                                         @foreach($ad->media_img->sortBy('image_order') as $img)
                                                             <div class="col-sm-3 position-relative mb-5">
-                                                                <div class="image-wrap" data-id="{{ $img->id }}">
+                                                                <div class="image-wrap ad-imag" data-id="{{ $img->id }}">
                                                                     <button class="delete-icon">
                                                                         <i class="fa fa-trash" data-file-name="{{ $img->media_name }}" title="Remove"></i>
                                                                     </button>
@@ -58,6 +61,9 @@
                                                         @endforeach
                                                     </div>
                                                 </div>
+                                                @if(!empty($isEdit))
+                                                    </div>
+                                                @endif
                                                 <div class="col-sm-12">
                                                     <p class="heading-line" style="font-size: 24px; margin-bottom:14px;">Videos</p>
                                                 </div>

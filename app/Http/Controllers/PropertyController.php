@@ -43,6 +43,7 @@ class PropertyController extends Controller
 
         $data['ad'] = $ad;
         $data['images'] = ($step === 'media' && !empty($ad->id)) ? $ad->load('media_img') : [];
+        $data['isEdit'] = false;
 
         return view("admin.property.form.$step", $data);
     }
@@ -70,6 +71,7 @@ class PropertyController extends Controller
                 ->with('success', 'Property has been updated!');
         }
 
+        $data['isEdit'] = true;
         return view("admin.property.form.$step", $data);
     }
 

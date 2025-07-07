@@ -263,7 +263,7 @@ div.dataTables_paginate {
     background: #0db3c5;
 }
 
-.status-pending {
+.status-draft {
     background: #E3B730;
 }
 
@@ -273,11 +273,6 @@ div.dataTables_paginate {
 
 .status-sold {
     background: #DB4D44;
-}
-
-.status-draft {
-    background-color: #2A4089;
-    /* Light Grey */
 }
 
 .grey-text {

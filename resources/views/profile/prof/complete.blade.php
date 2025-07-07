@@ -183,7 +183,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label class="form-label">Years in business</label>
+                                    <label class="form-label">Years of business</label>
                                     <input type="text" class="form-control limit-0-99" name="years_bus"
                                         placeholder="Enter Year" maxlength="2"  step="1" inputmode="numeric" pattern="^\d{1,2}$">
                                 </div>
