@@ -51,7 +51,7 @@
                                                     <div class="img-container row">
                                                         @foreach($ad->media_img->sortBy('image_order') as $img)
                                                             <div class="col-sm-3 position-relative mb-5">
-                                                                <div class="image-wrap ad-imag" data-id="{{ $img->id }}">
+                                                                <div class="image-wrap ad-image" data-id="{{ $img->id }}">
                                                                     <button class="delete-icon">
                                                                         <i class="fa fa-trash" data-file-name="{{ $img->media_name }}" title="Remove"></i>
                                                                     </button>

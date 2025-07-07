@@ -6,8 +6,7 @@ $(document).on('ready', function() {
 
         // Apply the restriction only inside .property-edit-page
         if ($this.closest('.property-edit-page').length > 0) {
-            let totalImages = $(".img-container .ad-image").length;
-
+            let totalImages = $this.closest('.img-container').find('.ad-image').length;
             if (totalImages <= 1) {
                 toastr.error("A property must have at least one image. Please upload a new image before deleting the existing one.");
                 return false;
@@ -106,7 +105,7 @@ $(document).on('ready', function() {
                 $.each(data, function (index, image) {
                     const imgHtml = `
                         <div class="col-sm-3 position-relative mb-5">
-                            <div class="image-wrap" data-id="${image.id}">
+                            <div class="image-wrap ad-image" data-id="${image.id}">
                                 <button class="delete-icon" data-id="${image.id}">
                                     <i class="fa fa-trash" title="Remove"></i>
                                 </button>
