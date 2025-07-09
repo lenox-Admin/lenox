@@ -33,23 +33,34 @@ function initBxSlider() {
     });
 }
 const filters = {};
-async function applyAndSubmitFilter(page = false) {
-    // alert('---1---');
 
+async function applyAndSubmitFilter(page = false) {
     let form = $('#submitFilter');
     if (!form.length) {
         console.error("Form not found");
         return;
     }
+
+    // Ensure hidden inputs exist and are updated
+    if (!form.find("#sortBy").length) {
+        form.append('<input type="hidden" name="sortBy" id="sortBy" value="desc">');
+    }
+    if (!form.find("#page").length) {
+        form.append('<input type="hidden" name="page" id="page" value="1">');
+    }
+
     if(page) {
         $('#page').val(page);
     }
-    // Serialize only enabled inputs
+
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
-    let searchTerms = $('#searchTerms').val();
+
+    let searchTerms = $('#searchTerms').val() || '';
     formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+
     let params = new URLSearchParams(formData);
     let summaryData = {};
+
     const selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
     let selectedCategoryLabel = '';
     if (selectedCategory) {
@@ -58,62 +69,19 @@ async function applyAndSubmitFilter(page = false) {
             selectedCategoryLabel = labelEl.textContent.trim();
         }
     }
-    console.log('selectedCategoryInput---',selectedCategoryLabel);
-    console.log('selectedCategory---',selectedCategory);
+
+    console.log('selectedCategoryInput---', selectedCategoryLabel);
+    console.log('selectedCategory---', selectedCategory);
+
     const categoryFieldsMap = {
-        for_sale: [
-            'min_price', 'max_price',
-            'beds', 'attached_bath',
-            'sale_type[]',
-            'keyword',
-            'user_type[]',
-            'min_sqft', 'max_sqft',
-            'min_lot_size', 'max_lot_size',
-            'min_year_built', 'max_year_built'
-        ],
-        residential_sale: [
-            'min_price', 'max_price',
-            'beds', 'attached_bath',
-            'sale_type[]',
-            'keyword',
-            'user_type[]',
-            'min_sqft', 'max_sqft',
-            'min_lot_size', 'max_lot_size',
-            'min_year_built', 'max_year_built'
-        ],
-        commercial_sale: [
-            'min_price', 'max_price',
-            'comm_type[]',
-            'keyword',
-            'user_type[]',
-            'min_sqft', 'max_sqft',
-            'min_lot_size', 'max_lot_size',
-            'min_year_built', 'max_year_built'
-        ],
-        residential_rental: [
-            'min_price', 'max_price',
-            'beds', 'attached_bath',
-            'type[]',
-            'keyword',
-            'user_type[]',
-            'parking[]', 'laundry[]', 'pets[]', 'utilities[]'
-        ],
-        commercial_rental: [
-            'min_price', 'max_price',
-            'type[]',
-            'keyword',
-            'user_type[]',
-            'min_sqft', 'max_sqft',
-            'min_lot_size', 'max_lot_size',
-            'min_year_built', 'max_year_built',
-            'min_building_size', 'max_building_size'
-        ],
-        land_sale: [
-            'min_price', 'max_price'
-        ]
+        for_sale: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        residential_sale: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        commercial_sale: [ 'min_price', 'max_price', 'comm_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        residential_rental: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'type[]', 'keyword', 'user_type[]', 'parking[]', 'laundry[]', 'pets[]', 'utilities[]' ],
+        commercial_rental: [ 'min_price', 'max_price', 'type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built', 'min_building_size', 'max_building_size' ],
+        land_sale: [ 'min_price', 'max_price' ]
     };
 
-    // Define friendly titles
     const fieldMap = {
         beds: "Beds",
         attached_bath: "Attached Bath",
@@ -134,15 +102,10 @@ async function applyAndSubmitFilter(page = false) {
         keyword: "Keyword"
     };
 
-    const multiFields = [
-        "sale_type[]", "user_type[]", "comm_type[]", "type[]",
-        "parking[]", "laundry[]", "pets[]", "utilities[]"
-    ];
+    const multiFields = [ "sale_type[]", "user_type[]", "comm_type[]", "type[]", "parking[]", "laundry[]", "pets[]", "utilities[]" ];
 
-    // Get allowed fields for current category
     const allowedFields = categoryFieldsMap[selectedCategory] || [];
 
-    // Populate summary data
     for (let [key, value] of params.entries()) {
         if (!allowedFields.includes(key) || value.trim() === '') continue;
         if (['min_price', 'max_price', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built', 'min_building_size', 'max_building_size'].includes(key)) continue;
@@ -150,7 +113,6 @@ async function applyAndSubmitFilter(page = false) {
         const cleanKey = key.replace("[]", "");
         const title = fieldMap[cleanKey] || cleanKey;
 
-        // Add "+" for bed and bath values
         if (key === 'beds' && value !== '0') {
             value = value + "+";
         } else if (key === 'beds' && value === '0') {
@@ -160,108 +122,73 @@ async function applyAndSubmitFilter(page = false) {
         }
 
         if (multiFields.includes(key)) {
-            if (!summaryData[title]) {
-                summaryData[title] = [];
-            }
+            if (!summaryData[title]) summaryData[title] = [];
             summaryData[title].push(value);
         } else {
             summaryData[title] = value;
         }
     }
-     // Helper function to format numbers with commas
-        const formatNumber = (num) => {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        };
 
-        // Helper function to convert sq ft to acres with proper formatting
-        const sqFtToAcres = (sqFt) => {
-            const acres = sqFt / 43560;
-            if (acres < 1) {
-                // For less than 1 acre, show fractional representation
-                if (acres === 0.25) return "0.25 Acre";
-                if (acres === 0.5) return "0.5 Acre";
-                return acres.toFixed(2) + " Acres";
-            }
-            return acres.toFixed(acres % 1 === 0 ? 0 : 2) + " Acres";
-        };
-        // Format price range separately with proper number formatting
-        const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
-            const cleanMin = minVal ? parseInt(minVal.replace(/,/g, '')) : null;
-            const cleanMax = maxVal ? parseInt(maxVal.replace(/,/g, '')) : null;
+    const formatNumber = (num) => num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-            if (cleanMin && cleanMax) {
-                return `${title}: ${prefix}${formatNumber(cleanMin)}–${prefix}${formatNumber(cleanMax)}${suffix}`;
-            } else if (cleanMin) {
-                return `${title}: From ${prefix}${formatNumber(cleanMin)}${suffix}`;
-            } else if (cleanMax) {
-                return `${title}: Up to ${prefix}${formatNumber(cleanMax)}${suffix}`;
-            }
-            return null;
-        };
+    const sqFtToAcres = (sqFt) => {
+        const acres = sqFt / 43560;
+        return acres < 1 ? acres.toFixed(2) + " Acres" : acres.toFixed(acres % 1 === 0 ? 0 : 2) + " Acres";
+    };
 
-        // Format key ranges
-        if (allowedFields.includes('min_price') || allowedFields.includes('max_price')) {
-            const min = params.get('min_price');
-            const max = params.get('max_price');
-            const range = formatRange("Price", min, max, '$');
-            if (range) summaryData["Price"] = range.replace("Price: ", "");
+    const formatRange = (title, minVal, maxVal, prefix = '', suffix = '') => {
+        const cleanMin = minVal ? parseInt(minVal.replace(/,/g, '')) : null;
+        const cleanMax = maxVal ? parseInt(maxVal.replace(/,/g, '')) : null;
+
+        if (cleanMin && cleanMax) {
+            return `${title}: ${prefix}${formatNumber(cleanMin)}–${prefix}${formatNumber(cleanMax)}${suffix}`;
+        } else if (cleanMin) {
+            return `${title}: From ${prefix}${formatNumber(cleanMin)}${suffix}`;
+        } else if (cleanMax) {
+            return `${title}: Up to ${prefix}${formatNumber(cleanMax)}${suffix}`;
         }
+        return null;
+    };
 
-        if (allowedFields.includes('min_sqft') || allowedFields.includes('max_sqft')) {
-            const min = params.get('min_sqft');
-            const max = params.get('max_sqft');
-            const range = formatRange("Sqft", min, max, '', ' sq ft');
-            if (range) summaryData["Sqft"] = range.replace("Sqft: ", "");
-        }
+    const minPrice = params.get('min_price');
+    const maxPrice = params.get('max_price');
+    const priceRange = formatRange("Price", minPrice, maxPrice, '$');
+    if (priceRange) summaryData["Price"] = priceRange.replace("Price: ", "");
 
-        if (allowedFields.includes('min_building_size') || allowedFields.includes('max_building_size')) {
-            const min = params.get('min_building_size');
-            const max = params.get('max_building_size');
-            const range = formatRange("Square footage", min, max, '', ' sq ft');
-            if (range) summaryData["Square footage"] = range.replace("Square footage: ", "");
-        }
+    const minSqft = params.get('min_sqft');
+    const maxSqft = params.get('max_sqft');
+    const sqftRange = formatRange("Sqft", minSqft, maxSqft, '', ' sq ft');
+    if (sqftRange) summaryData["Sqft"] = sqftRange.replace("Sqft: ", "");
 
-        // Format lot size with special handling for acres vs sq ft
-        if (allowedFields.includes('min_lot_size') || allowedFields.includes('max_lot_size')) {
-            const min = params.get('min_lot_size');
-            const max = params.get('max_lot_size');
+    const minBuilding = params.get('min_building_size');
+    const maxBuilding = params.get('max_building_size');
+    const buildingRange = formatRange("Square footage", minBuilding, maxBuilding, '', ' sq ft');
+    if (buildingRange) summaryData["Square footage"] = buildingRange.replace("Square footage: ", "");
 
-            if (min && max) {
-                let minFormatted = parseInt(min) >= 10890 ? sqFtToAcres(parseInt(min)) : formatNumber(parseInt(min)) + " sq ft";
-                let maxFormatted = parseInt(max) >= 10890 ? sqFtToAcres(parseInt(max)) : formatNumber(parseInt(max)) + " sq ft";
-                summaryData["Lot Size"] = `${minFormatted}–${maxFormatted}`;
-            } else if (min) {
-                let minFormatted = parseInt(min) >= 10890 ? sqFtToAcres(parseInt(min)) : formatNumber(parseInt(min)) + " sq ft";
-                summaryData["Lot Size"] = `From ${minFormatted}`;
-            } else if (max) {
-                let maxFormatted = parseInt(max) >= 10890 ? sqFtToAcres(parseInt(max)) : formatNumber(parseInt(max)) + " sq ft";
-                summaryData["Lot Size"] = `Up to ${maxFormatted}`;
-            }
-        }
+    const minLot = params.get('min_lot_size');
+    const maxLot = params.get('max_lot_size');
+    if (minLot || maxLot) {
+        let minFormatted = minLot && parseInt(minLot) >= 10890 ? sqFtToAcres(parseInt(minLot)) : minLot ? formatNumber(parseInt(minLot)) + " sq ft" : null;
+        let maxFormatted = maxLot && parseInt(maxLot) >= 10890 ? sqFtToAcres(parseInt(maxLot)) : maxLot ? formatNumber(parseInt(maxLot)) + " sq ft" : null;
+        summaryData["Lot Size"] = minFormatted && maxFormatted ? `${minFormatted}–${maxFormatted}` : minFormatted ? `From ${minFormatted}` : maxFormatted ? `Up to ${maxFormatted}` : null;
+    }
 
-        if (allowedFields.includes('min_year_built') || allowedFields.includes('max_year_built')) {
-            const min = params.get('min_year_built');
-            const max = params.get('max_year_built');
-            const range = formatRange("Year Built", min, max, '', '', false);
-            if (range) summaryData["Year Built"] = range.replace("Year Built: ", "");
-        }
+    const minYear = params.get('min_year_built');
+    const maxYear = params.get('max_year_built');
+    const yearRange = formatRange("Year Built", minYear, maxYear);
+    if (yearRange) summaryData["Year Built"] = yearRange.replace("Year Built: ", "");
 
-        // Build final summary
-        let summaryParts = [];
-        for (let title in summaryData) {
-            let value = summaryData[title];
-            if (Array.isArray(value)) {
-                summaryParts.push(`${title}: ${value.join(', ')}`);
-            } else {
-                summaryParts.push(`${title}: ${value}`);
-            }
-        }
-        if (selectedCategoryLabel) {
-            summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
-        }
+    let summaryParts = [];
+    for (let title in summaryData) {
+        let value = summaryData[title];
+        summaryParts.push(Array.isArray(value) ? `${title}: ${value.join(', ')}` : `${title}: ${value}`);
+    }
 
-        let summaryText = summaryParts.join(' | ');
-        $('.search-criteria-summary').html(summaryText || '<em>No criteria provided.</em>');
+    if (selectedCategoryLabel) {
+        summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
+    }
+
+    $('.search-criteria-summary').html(summaryParts.join(' | ') || '<em>No criteria provided.</em>');
 
     try {
         let response = await $.ajax({
@@ -293,14 +220,20 @@ async function applyAndSubmitFilter(page = false) {
     updatePropertyTypeCount();
 }
 
-$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e) {
+
+$(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e){
     e.preventDefault();
-    const formClass = this.className; // All classes on the form
+    //Update the hidden sortBy value FIRST before cloning
+    $('#sortBy').val($('#sortByDropdown').val());
+    const formClass = this.className;
     console.log("Form submitted with class:", formClass);
     prepareSearchQueryParams(formClass);
+    //Now clone inputs (they will include the correct sortBy value)
     await cloneInputToSubmitFilterForm($(this));
+    //submit the filter
     applyAndSubmitFilter();
 });
+
 
  function prepareSearchQueryParams(formClass) {
     console.log("Preparing search query params for class:", formClass);
@@ -442,28 +375,42 @@ function submitSaveSearch() {
     });
 }
 
-$(document).on("change", "#sortByDropdown", async function (e) {
-    $('#sortBy').val($(this).val());
-    // alert('---3---');
+$(document).on("change", "#sortByDropdown", function () {
+    const selectedSort = $('#sortByDropdown').val();
+    $('#sortBy').val(selectedSort);
+    console.log('Selected sort:', selectedSort);
+    console.log('Hidden sortBy value:', $('#sortBy').val());
     applyAndSubmitFilter();
 });
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
     // alert('---4---');
     let $targetForm = $("#submitFilter");
-    $('#page').val(1);
+
+    // Ensure page input exists
+    if (!$('#page').length) {
+        $targetForm.append(`<input type="hidden" name="page" id="page" value="1">`);
+    } else {
+        $('#page').val(1);
+    }
+
+    // Ensure sortBy input exists and is synced
+    let sortByVal = $('#sortByDropdown').val() || 'desc';
+    if (!$('#sortBy').length) {
+        $targetForm.append(`<input type="hidden" name="sortBy" id="sortBy" value="${sortByVal}">`);
+    } else {
+        $('#sortBy').val(sortByVal);
+    }
 
     $sourceForm.find("input, select").each(function () {
         let $input = $(this);
-
-        // Skip disabled inputs
         if ($input.prop("disabled")) return;
 
         let name = $input.attr("name");
         if (!name) return;
 
-        let value = ($input.is(":checkbox") || $input.is(":radio")) ?
-                    ($input.is(":checked") ? $input.val() : null) :
+        let value = ($input.is(":checkbox") || $input.is(":radio")) ? 
+                    ($input.is(":checked") ? $input.val() : null) : 
                     $input.val();
 
         let selector = name.endsWith("[]") ? `input[name='${name}'][value='${$input.val()}']` : `input[name='${name}']`;
@@ -471,14 +418,12 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
 
         if ($input.is(":checkbox") || $input.is(":radio")) {
             if (name.endsWith("[]")) {
-                // Handle checkboxes with [] (multiple values)
                 if (value === null) {
                     $targetForm.find(`input[name='${name}'][value='${$input.val()}']`).remove();
                 } else if (!$existing.length) {
                     $targetForm.append($("<input>", { type: "hidden", name, value }));
                 }
             } else {
-                // Handle checkboxes/radios without [] (single value)
                 if ($input.is(":checked")) {
                     if (!$existing.length) {
                         $targetForm.append($("<input>", { type: 'hidden', name, value }));
@@ -486,7 +431,6 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
                         $existing.val(value);
                     }
                 } else {
-                    // Remove only if no checkboxes/radios with the same name are checked
                     if (!$sourceForm.find(`input[name='${name}']:checked`).length) {
                         $targetForm.find(`input[name='${name}']`).remove();
                     }
@@ -630,6 +574,7 @@ function updatePropertyTypeCount() {
 // Update the hidden input field on pagination link click
 $(document).on('click', '#paginationLinks a', function (e) {
     // alert('---5---');
+    $('#sortBy').val($('#sortByDropdown').val());
     e.preventDefault();
     let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
     $('#page').val(page);
