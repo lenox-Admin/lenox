@@ -1,3 +1,4 @@
+
 <section class="search-filter">
     <div class="dropdown-wrapper">
         <div class="filter-container">
@@ -9,8 +10,10 @@
                 <input type="hidden" name="state" class="keep-values" id="state" value="{{ @request()->state }}">
                 <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ @request()->zipcode }}">
                 <input type="hidden" name="category" class="keep-values" id="category" value="{{ @request()->category }}">
-                <input type="hidden" name="page" id="page" value="1">
-                <input type="hidden" name="sortBy" id="sortBy" value="desc">
+                {{-- <input type="hidden" name="page" id="page" value="1">
+                <input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
+                <input type="hidden" name="sortBy" id="sortBy" value="{{ request()->get('sortBy', 'desc') }}">
+                <input type="hidden" name="page" id="page" value="{{ request()->get('page', 1) }}">
                 <input type="hidden" name="sale_type" id="sale_type" value="{{ @request()->sale_type }}">
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">

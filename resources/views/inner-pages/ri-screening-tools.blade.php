@@ -24,10 +24,10 @@
                     <div class="right state-resource-container">
                         <h3>State resources</h3>
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue" href="http://ma-appellatecourts.org/index.php" target="_blank" rel="nofollow">Judiciary Public Portal</a>
+                            <a class="btn btn-navy-blue" href="https://publicportal.courts.ri.gov/PublicPortal/Home/Dashboard/29" target="_blank" rel="nofollow">Judiciary Public Portal</a>
                         </div>
                         <div class="btn-row">
-                            <a class="btn btn-blue" href="http://www.mass.gov/eopss/agencies/sorb/" target="_blank" rel="nofollow">Parole Board and Sex Offender Community</a>
+                            <a class="btn btn-blue" href="https://paroleboard.ri.gov/sexual-offender-community-notification" target="_blank" rel="nofollow">Parole Board and Sex Offender Community</a>
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue-outline" href="https://www.nsopw.gov/?AspxAutoDetectCookieSupport=1" target="_blank" rel="nofollow">National Sex Offender Search</a>

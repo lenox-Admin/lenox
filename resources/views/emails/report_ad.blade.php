@@ -45,7 +45,7 @@
                     </tr>
                     <tr>
                         <td style="text-align: left; font-weight: 700; color: #2A4089;">Reported At:</td>
-                        <td style="text-align: left;">{{ $report->created_at->format('d M Y H:i') }}</td>
+                        <td style="text-align: left;">{{ $report->created_at->setTimezone('America/New_York')->format('d M Y H:i') }}</td>
                     </tr>
                 </table>
             </td>
