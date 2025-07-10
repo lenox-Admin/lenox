@@ -423,7 +423,7 @@
                                 <div class="agent-section w-100">
                                     <div class="dflex">
                                         <h4>{{ !empty($user->full_name) ? $user->full_name : $user->name }}</h4>
-                                        <p style="font-size: 24px">{{ ucwords($user->title) }}</p>
+                                        <p style="font-size: 20px; margin: 0px;">{{ ucwords($user->title) }}</p>
                                         <p>{{ formatPhoneNumber($user->mobile) }}</p>
                                     </div>
                                 </div>

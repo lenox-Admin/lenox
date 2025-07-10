@@ -23,9 +23,10 @@
                         <table id="usersTableId" class="table-responsive table display">
                             <thead class="grey-text ">
                                 <tr>
-                                    <th style="width: 25%">PHOTO</th>
-                                    <th style="width: 25%">COMPANY LOGO</th>
-                                    <th style="width: 45%">ADDRESS</th>
+                                    <th style="width: 18%">PHOTO</th>
+                                    <th style="width: 20%">Name</th>
+                                    <th style="width: 23%">Company Name</th>
+                                    <th style="width: 34%">ADDRESS</th>
                                     <th style="text-align:center; width: 5%;">ACTION</th>
                                 </tr>
                             </thead>
@@ -38,7 +39,10 @@
                                         </a>
                                     </td>
                                     <td>
-                                        <img src="{{ $user->get_agent_logo() }}" class="thumb-listing-table w-100" alt="">
+                                        <p class="text-left">{{ $user->name }}</p>
+                                    </td>
+                                    <td>
+                                        <p class="text-left">{{ $user->company }}</p>
                                     </td>
                                     <td>
                                         <p class="text-left">
@@ -105,7 +109,7 @@
             "order": [], // Prevent any default sorting on load
             "columnDefs": [{
                 orderable: false,
-                targets: [0, 1, -1] // Disable sorting for the first and second columns
+                targets: [0, -1] // Disable sorting for the first and second columns
             }],
             language: {
                 paginate: {

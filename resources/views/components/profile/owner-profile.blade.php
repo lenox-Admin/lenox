@@ -690,12 +690,13 @@ input[type='file'] {
                             <input type="email" class="form-control" placeholder="your.email@example.com" name="email" id="email" value="{{ $userData->email }}" readonly>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Mobile*</label><input type="tel" class="form-control mobile" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                            <label class="form-label">Mobile*</label>
+                            <input type="tel" class="form-control mobile" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label">{{ ($userData->is_landlord()) ? 'Secondary No.': 'Office Phone'}}</label>
-                            <input type="tel" class="form-control" placeholder="Enter phone number" name="office_phone" id="office_phone" value="{{ $userData->office }}">
+                            <input type="tel" class="form-control mobile" pattern="[\d\(\)\+\- ]+" placeholder="Enter phone number" name="office_phone" id="office_phone" value="{{ $userData->office }}">
                             <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                         </div>
                         <div class="col-md-3 mb-3">
