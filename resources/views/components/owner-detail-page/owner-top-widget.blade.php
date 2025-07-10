@@ -24,6 +24,14 @@
                 <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
                 <a href="Tel: {{ $user->mobile }}">{{ $user->mobile }}</a>
             </p>
+
+            @if (!empty($user->office) && strlen(preg_replace('/\D/', '', $user->office)) >= 10)
+                <p class="d-flex align-items-center" style="gap: 10px">
+                    <img src="{{ asset('assets/img/Phone.svg') }}" alt="Phone">
+                    <a href="Tel: {{ $user->office }}">{{ $user->office }}</a>
+                </p>
+            @endif
+
             @if (!empty($user->website))                                      
                 <p class="d-flex align-items-center" style="gap:8px; margin-top: 7px;">
                     <img src="{{ asset('assets/img/Globe.svg') }}" alt="website"> 
