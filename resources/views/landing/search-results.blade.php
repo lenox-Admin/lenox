@@ -27,8 +27,8 @@
 
 <script src="{{ asset('assets/js/jquery.bxslider.js') }}"></script>
 <script src="{{ asset('assets/js/jquery.backstretch.js') }}"></script>
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places"></script>
 <script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places&callback=initAutocomplete"></script>
 
 <script>
     let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();

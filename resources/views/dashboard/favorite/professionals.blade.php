@@ -17,10 +17,11 @@
                         <table id="usersTableId" class="table-responsive table display">
                             <thead class="grey-text ">
                                 <tr>
-                                    <th style="width: 20%">PICTURE</th>
-                                        <th style="width: 30%">ADDRESS</th>
-                                        <th style="width: 20%">CATEGORY</th>
-                                        <th style="text-align:center">ACTION</th>
+                                    <th style="width: 20%">PHOTO</th>
+                                    <th style="width: 23%">Company Name</th>
+                                    <th style="width: 20%">CATEGORY</th>
+                                    <th style="width: 32%">ADDRESS</th>
+                                    <th style="text-align:center; width: 5%;">ACTION</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -32,15 +33,19 @@
                                         </a>
                                     </td>
                                     <td>
+                                        <p class="text-left">{{ $user->company }}</p>
+                                    </td>
+                                    <td>
+                                        <p class="text-left">{{ \App\Constants::PROF_CATEGORY[$user->category] }}</p>
+                                    </td>
+                                    <td>
                                         <p class="text-left">
                                             {{ $user->street_num }} {{ $user->street_name }} {{ $user->street_type }},
                                             <br>{{ $user->city }}, {{ $user->state }}
                                             <br>{{ $user->zipcode }}
                                         </p>
                                     </td>
-                                    <td>
-                                        <p class="text-left">{{ \App\Constants::PROF_CATEGORY[$user->category] }}</p>
-                                    </td>
+                                    
                                     <td class="text-center" data-share-url="{{ route('agent_ad', $user->id) }}">
                                         <div class="d-inline">
                                             <!-- Remove Icon -->
@@ -99,7 +104,7 @@
             "order": [], // Prevent any default sorting on load
             "columnDefs": [{
                 orderable: false,
-                targets: [0, 1, -1] // Disable sorting for the first and second columns
+                targets: [0, -1] // Disable sorting for the first and second columns
             }],
             language: {
                 paginate: {
