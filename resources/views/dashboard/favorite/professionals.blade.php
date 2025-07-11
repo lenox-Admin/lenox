@@ -39,11 +39,15 @@
                                         <p class="text-left">{{ \App\Constants::PROF_CATEGORY[$user->category] }}</p>
                                     </td>
                                     <td>
-                                        <p class="text-left">
-                                            {{ $user->street_num }} {{ $user->street_name }} {{ $user->street_type }},
-                                            <br>{{ $user->city }}, {{ $user->state }}
-                                            <br>{{ $user->zipcode }}
-                                        </p>
+                                        @if(!empty($user->state && $user->city))
+                                            <p class="text-left">
+                                                {{ $user->street_num }} {{ $user->street_name }} {{ $user->street_type }},
+                                                <br>{{ $user->city }}, {{ $user->state }}
+                                                <br>{{ $user->zipcode }}
+                                            </p>
+                                        @else
+                                            <p>-</p>
+                                        @endif
                                     </td>
                                     
                                     <td class="text-center" data-share-url="{{ route('agent_ad', $user->id) }}">

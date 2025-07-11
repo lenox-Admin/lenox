@@ -432,6 +432,36 @@ class ProfileController extends Controller
             $user->update($validatedData);
 
         } elseif ($profileType === 'professional') {
+
+            // Fetch existing hours from user (in case some days are not submitted)
+            $existingHours = [
+                'mh' => $user->mh,
+                'th' => $user->th,
+                'wh' => $user->wh,
+                'rh' => $user->rh,
+                'fh' => $user->fh,
+                'sh' => $user->sh,
+                'uh' => $user->uh,
+            ];
+
+            // Merge new working hours into request
+            if ($request->has('working_hours')) {
+                foreach ($existingHours as $key => $oldValue) {
+                    if (isset($request->working_hours[$key])) {
+                        $from = trim($request->working_hours[$key]['from'] ?? '');
+                        $to = trim($request->working_hours[$key]['to'] ?? '');
+                        $combined = ($from && $to) ? $from . '-' . $to : '';
+                        $request->merge([$key => $combined]);
+                    } else {
+                        // If not submitted, preserve old value
+                        $request->merge([$key => $oldValue]);
+                    }
+                }
+            } else {
+                // If no working_hours submitted, preserve all old values
+                $request->merge($existingHours);
+            }
+
             $checkboxFields = [
                 'visa', 'mastercard', 'zelle', 'paypal', 'venmo',
                 'cashapp', 'cash', 'checks',
@@ -500,6 +530,18 @@ class ProfileController extends Controller
                 'cash' => 'nullable|in:1,0',
                 'checks' => 'nullable|in:1,0',
             ]);
+
+            $workingHours = $request->input('working_hours', []);
+
+            foreach (['mh', 'th', 'wh', 'rh', 'fh', 'sh', 'uh'] as $key) {
+                if (!empty($workingHours[$key]['from']) && !empty($workingHours[$key]['to'])) {
+                    $from = date('g:i A', strtotime($workingHours[$key]['from']));
+                    $to = date('g:i A', strtotime($workingHours[$key]['to']));
+                    $validatedData[$key] = $from . ' TO ' . $to;
+                } else {
+                    $validatedData[$key] = null;
+                }
+            }
 
             $fieldMappings = [
                 'street_number' => 'street_num',
