@@ -211,10 +211,42 @@
             }
         });
 
-        // Update preview image for new property
-        $newProperty.find('img.gallery-img')
-            .attr('id', `image-preview-${propertyIndex}`)
-            .attr('src', '{{ asset('uploads/placeholder.png') }}');
+        // Generate consistent new IDs and names
+        const newImageInputId = `image-input-${propertyIndex}`;
+        const newImagePreviewId = `image-preview-${propertyIndex}`;
+        const newDeleteFlagName = `property[${propertyIndex - 1}][delete_image]`;
+
+        // Update the preview image ID and src
+        const $image = $newProperty.find('img.gallery-img');
+        $image.attr('id', newImagePreviewId).attr('src', '{{ asset('uploads/placeholder.png') }}');
+
+        // Update the file input ID, name, and data attributes
+        const $fileInput = $newProperty.find('input[type="file"]');
+        $fileInput.attr({
+            id: newImageInputId,
+            name: `property[${propertyIndex - 1}][image]`,
+            'data-preview-id': newImagePreviewId,
+            'data-delete-flag-name': newDeleteFlagName
+        }).val('');
+
+        // Update the label's "for"
+        $newProperty.find(`label[for^="image-input-"]`).attr('for', newImageInputId);
+
+        // Update hidden delete flag name
+        $newProperty.find('input[type="hidden"]').attr('name', newDeleteFlagName).val('0');
+
+        // Bind the preview change event correctly
+        $fileInput.off('change').on('change', function () {
+            const previewId = $(this).data('preview-id');
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#' + previewId).attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
 
         $('#appendPropertyHere').before($newProperty);
 

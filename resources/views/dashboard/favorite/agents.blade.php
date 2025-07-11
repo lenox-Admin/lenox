@@ -45,11 +45,15 @@
                                         <p class="text-left">{{ $user->company }}</p>
                                     </td>
                                     <td>
-                                        <p class="text-left">
-                                            {{ $user->street_num }} {{ $user->street_name }} {{ $user->street_type }},
-                                            <br>{{ $user->city }}, {{ $user->state }}
-                                            <br>{{ $user->zipcode }}
-                                        </p>
+                                        @if(!empty($user->state && $user->city))
+                                            <p class="text-left">
+                                                {{ $user->street_num }} {{ $user->street_name }} {{ $user->street_type }},
+                                                <br>{{ $user->city }}, {{ $user->state }}
+                                                <br>{{ $user->zipcode }}
+                                            </p>
+                                        @else
+                                            <p>-</p>
+                                        @endif
                                     </td>
 
                                     <td class="text-center" data-share-url="{{ route('agent_ad', $user->id) }}">
@@ -58,11 +62,12 @@
                                             <a href="{{ route('new-dashboard.favorite.user.remove', $user->id) }}" class="remove-iconagent-modal agent-modal" data-id="{{$user->id}}" title="Remove">
                                                 <i class="glyphicon glyphicon-trash"></i>
                                             </a>
-                                        </div>
-                                        <div class="btn-group share-dropdown">
-                                            <button type="button" class="btn btn-link dropdown-toggle agent-modal" data-id="{{$user->id}}" data-target="#shareAgentModal" aria-haspopup="true" aria-expanded="false">
-                                                <i class="glyphicon glyphicon-share"></i>
-                                            </button>
+                                        
+                                            <div class="btn-group share-dropdown">
+                                                <button type="button" class="btn btn-link dropdown-toggle agent-modal" data-id="{{$user->id}}" data-target="#shareAgentModal" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="glyphicon glyphicon-share"></i>
+                                                </button>
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>

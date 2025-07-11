@@ -5,9 +5,68 @@
         gap: 31px;
         margin-top: 20px;
     }
+
+    .day-selector {
+        display: flex;
+        justify-content: center;
+    }
+
+    .day-option {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 30px;
+        cursor: pointer;
+        margin: 5px;
+        border: 1px solid #ccc;
+        background: rgba(217, 217, 217, 1);
+    }
+
+    .day-option.selected {
+        background-color: #1c3880;
+        color: #fff;
+    }
+    .day-option:hover {
+        background-color: #1c3880 !important;
+        color: #fff!important;
+    }
+
+    .hours-selector {
+        margin-top: 20px;
+        border-radius: 14px;
+        padding: 15px;
+        border: 1px solid #1c3880;
+    }
+
+    .day-selector, .day-hours{
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Align label and inputs */
+    }
+
+    .day-hours{
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .hours-selector label {
+        flex: 0 0 auto;
+        margin-right: 10px;
+        width: 150px;
+    }
+
+    .day-hours input {
+        line-height: 10px;
+        height: 50px;
+        padding: 10px;
+        border-radius: 14px;
+        border: 1px solid #1c3880;
+    }
 </style>
 
 <!-- Required -->
+
 <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
@@ -918,39 +977,57 @@
                         </div>
                     </div>
 
+                    @php
+                        $days = [
+                            'Monday'    => 'mh',
+                            'Tuesday'   => 'th',
+                            'Wednesday' => 'wh',
+                            'Thursday'  => 'rh',
+                            'Friday'    => 'fh',
+                            'Saturday'  => 'sh',
+                            'Sunday'    => 'uh',
+                        ];
+                    @endphp
+
                     <div class="row g-4">
                         <div class="col-md-12">
                             <div class="">
                                 <label class="sub-heading">Hours</label>
                             </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Monday</label>
-                            <input type="text" class="form-control" placeholder="Monday Hours" name="mh" id="mh" value="{{ $userData->mh }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Tuesday</label>
-                            <input type="text" class="form-control" placeholder="Tuesday Hours" name="th" id="th" value="{{ $userData->th }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Wednesday</label>
-                            <input type="text" class="form-control" placeholder="Wednesday Hours" name="wh" id="wh" value="{{ $userData->wh }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Thursday</label>
-                            <input type="text" class="form-control" placeholder="Thursday Hours" name="rh" id="rh" value="{{ $userData->rh }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Friday</label>
-                            <input type="text" class="form-control" placeholder="Friday Hours" name="fh" id="fh" value="{{ $userData->fh }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Saturday</label>
-                            <input type="text" class="form-control" placeholder="Saturday Hours" name="sh" id="sh" value="{{ $userData->sh }}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Sunday</label>
-                            <input type="text" class="form-control" placeholder="Sunday Hours" name="uh" id="uh" value="{{ $userData->uh }}">
+                            <div class="day-selector">
+                                @foreach ($days as $dayName => $shortKey)
+                                    @php
+                                        $existing = $userData->{$shortKey} ?? '';
+                                        $hasValue = !empty($existing);
+                                    @endphp
+                                    <div class="day-option {{ $hasValue ? 'selected' : '' }}" data-day="{{ $dayName }}">
+                                        {{ strtoupper(substr($dayName, 0, 1)) }}
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="hours-selector mt-3">
+                                @foreach ($days as $dayName => $shortKey)
+                                    @php
+                                        $hoursText = $userData->{$shortKey} ?? '';
+                                        $fromTime = '';
+                                        $toTime = '';
+
+                                        if (!empty($hoursText) && stripos($hoursText, 'TO') !== false) {
+                                            [$fromTimeRaw, $toTimeRaw] = explode('TO', $hoursText);
+                                            $fromTime = date('H:i', strtotime(trim($fromTimeRaw)));
+                                            $toTime = date('H:i', strtotime(trim($toTimeRaw)));
+                                        }
+                                    @endphp
+
+                                    <div class="day-hours {{ $hoursText ? '' : 'hide' }}" data-day="{{ $dayName }}">
+                                        <label style="width:150px">{{ $dayName }}</label>
+                                        <input type="time" class="from-hour" name="working_hours[{{ $shortKey }}][from]" value="{{ $fromTime }}">
+                                        <span style="margin:0 10px;">To</span>
+                                        <input type="time" class="to-hour" name="working_hours[{{ $shortKey }}][to]" value="{{ $toTime }}">
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
 
@@ -971,6 +1048,53 @@
     <span class="close-btn">&times;</span>
     <img id="lightbox-img" src="/placeholder.svg" alt="Lightbox image">
 </div>
+
+@push('page-js')
+    <script>
+        $(document).ready(function () {
+
+            $('.day-option').each(function () {
+                const day = $(this).data('day');
+                const hoursDiv = $('.day-hours[data-day="' + day + '"]');
+                const fromVal = hoursDiv.find('.from-hour').val();
+                const toVal = hoursDiv.find('.to-hour').val();
+
+                if (fromVal && toVal) {
+                    $(this).addClass('selected');
+                    hoursDiv.removeClass('hide');
+                    hoursDiv.find('.from-hour, .to-hour').prop('disabled', false);
+                } else {
+                    hoursDiv.addClass('hide');
+                    hoursDiv.find('.from-hour, .to-hour').prop('disabled', true);
+                }
+            });
+
+            $('.day-option').on('click', function () {
+                $(this).toggleClass('selected');
+                const day = $(this).data('day');
+                const hoursDiv = $('.day-hours[data-day="' + day + '"]');
+                const fromInput = hoursDiv.find('.from-hour');
+                const toInput = hoursDiv.find('.to-hour');
+
+                if ($(this).hasClass('selected')) {
+                    hoursDiv.removeClass('hide');
+                    fromInput.prop('disabled', false);
+                    toInput.prop('disabled', false);
+
+                    if (!fromInput.val()) fromInput.val('09:00');
+                    if (!toInput.val()) toInput.val('18:00');
+                } else {
+                    hoursDiv.addClass('hide');
+                    fromInput.prop('disabled', true).val('');
+                    toInput.prop('disabled', true).val('');
+                }
+            });
+
+        });
+    </script>
+
+@endpush
+
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {

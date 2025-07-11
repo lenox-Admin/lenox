@@ -364,13 +364,19 @@
     });
 
     document.getElementById('reset-filters').addEventListener('click', function(e) {
-        e.preventDefault(); // Prevent the default link click action
-        // Get the category value from the hidden input
-        var categoryValue = document.getElementById('category').value;
-        resetValue();
-        // Redirect to the URL with the category as a GET parameter
-        // var url = "{{ route('search.results') }}?category=" + encodeURIComponent(categoryValue);
-        // window.location.href = url; // Redirect to the new URL
+        e.preventDefault(); // Stop default link behavior
+
+        // Only reset More Filters checkboxes & fields inside #moreFiltersContainer
+        $('#moreFiltersContainer input[type="checkbox"]').prop('checked', false);
+        $('#moreFiltersContainer input[type="text"], #moreFiltersContainer select').val('');
+
+        // Remove corresponding hidden inputs if you are adding any to the form dynamically
+        const moreFilterNames = ['parking[]', 'laundry[]', 'pets[]', 'utilities[]', 'user_type[]'];
+
+        moreFilterNames.forEach(name => {
+            $("#submitFilter").find(`input[name="${name}"]`).remove();
+        });
+
     });
 
     document.getElementById('reset-price').addEventListener('click', function(e) {
