@@ -9,14 +9,14 @@
 <main class="innerpage innerpage-content login-signup-page login-page">
     <div class="container">
         <div class="row">
-            <div class="col-sm-8 col-sm-offset-2 col-xs-12 text-center">
+            <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1 col-xs-12 text-center">
                 <h1 class="title">Create an Account</h1>
                 <img src="{{ asset('assets/img/logo.svg') }}" alt="Real Estate .com" />
                 <p>Sign up to post your properties, advertise your business or save properties that you are looking to either buy or lease.</p>
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-8 col-sm-offset-2 col-xs-12">
+            <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1 col-xs-12">
                 <div class="login login-signup-box">
 
                     @if(session('error'))

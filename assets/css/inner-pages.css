@@ -2626,6 +2626,16 @@ section.landing-section3.do-homework {
   .agent-specialties {
     min-height: inherit;
   }
+  .Profile-SetUp-section2 span.number {
+    font-size: 30px;
+    line-height: 40px;
+  }
+  .Profile-SetUp-section2 h3 {
+    font-size: 48px;
+  }
+  .company-container, .about-container, .property-container {
+    width: 100%;
+  }
 
   .info-container {
     margin-bottom: 30px;
@@ -2734,9 +2744,15 @@ section.landing-section3.do-homework {
   }
 
   .img-text-box h3,
-  .innerpage .rating-section h2 {
+  .innerpage .rating-section h2,
+  .Profile-SetUp-section2 h3 {
     font-size: 32px;
     line-height: 42px;
+  }
+
+  .Profile-SetUp-section2 span.number {
+    font-size: 24px;
+    line-height: 30px;
   }
 
   .innerpage.sell_buy-property-inner section p {
