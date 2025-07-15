@@ -221,6 +221,7 @@
                                 <div class="form-group">
                                     <div class="day-selector">
                                         <label style="flex:1">Days</label>
+                                        <div class="days-name">
                                         <div class="day-option monday" data-day="Monday">M</div>
                                         <div class="day-option" data-day="Tuesday">T</div>
                                         <div class="day-option" data-day="Wednesday">W</div>
@@ -228,6 +229,7 @@
                                         <div class="day-option" data-day="Friday">F</div>
                                         <div class="day-option" data-day="Saturday">S</div>
                                         <div class="day-option" data-day="Sunday">S</div>
+                                        </div>
                                     </div>
 
                                     <div class="hours-selector">

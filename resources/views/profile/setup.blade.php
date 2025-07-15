@@ -16,6 +16,7 @@
         .padding-top {
             padding-top: 50px;
         }
+            
     </style>
 @endsection
 
