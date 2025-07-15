@@ -1787,6 +1787,12 @@ p.big-text {
   .info-with-image-block .info-container {
     order: 1;
   }
+  .home-improvement .btn-large{
+    margin-bottom: 20px;
+  }
+  .home-improvement .row .col-sm-4:last-of-type .btn-large{
+    margin-bottom: 0;
+  }
 }
 
 .light-blue-bg {
@@ -2299,10 +2305,25 @@ section.landing-section3.do-homework {
     width: 100% !important;
     height: 400px;
   }
-
+  .innerpages-top-banner{
+    padding-bottom: 75px;
+  }
+  .innerpage section.real-estate-professionals-section2{
+    padding: 75px 0;
+  }
   .innerpage-content .realestateagent-section4 h2 {
     font-size: 62px;
     line-height: 75px;
+  }
+  .innerpage section.p-y-150, .p-y-150{
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+  .innerpage section.pt-150, .pt-150{
+    padding-top: 75px;
+  }
+  .info-with-image-block{
+    margin-bottom: 75px;
   }
 }
 
@@ -2381,6 +2402,9 @@ section.landing-section3.do-homework {
   .speciality-basic-details {
     flex-direction: column;
   }
+  .innerpage-content h2{
+    margin-bottom: 30px;
+  }
 }
 
 @media only screen and (max-width: 992px) {
@@ -2437,14 +2461,22 @@ section.landing-section3.do-homework {
   }
 
   .innerpage section.real-estate-professionals-section2 {
-    padding: 40px 0;
+    padding: 40px 15px;
   }
-
+  .innerpage section.p-y-150, .p-y-150{
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .innerpage section.pt-150, .pt-150{
+    padding-top: 40px;
+  }
+  .info-with-image-block{
+    margin-bottom: 40px;
+  }
   .innerpage section.real-estate-professionals-section2 p {
     font-size: 28px;
     line-height: 40px;
   }
-
   .innerpage section.landlord-tenant-information-section2 a p {
     margin: 16px 0;
   }
@@ -2558,6 +2590,9 @@ section.landing-section3.do-homework {
 
   .agent-specialties {
     min-height: inherit;
+  }
+  .info-container{
+    margin-bottom: 30px;
   }
 }
 
