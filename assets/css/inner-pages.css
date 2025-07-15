@@ -1222,7 +1222,7 @@ p.big-text {
   display: flex;
 }
 
-.flex-container.equal-width > div {
+.flex-container.equal-width>div {
   flex-grow: 1;
   flex-basis: 0;
   min-width: 0;
@@ -1394,7 +1394,7 @@ p.big-text {
   margin-top: 12px;
 }
 
-.professional-bottom-section .agent-details + p {
+.professional-bottom-section .agent-details+p {
   color: #000;
 
   text-align: justify;
@@ -1444,6 +1444,7 @@ p.big-text {
 .professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered {
   margin-top: 0;
 }
+
 .professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered:hover,
 .professional-tab-section .col-md-5.equal-height .firm-details .btn.btn-small.btn-primary-bordered:focus {
   color: #fff;
@@ -1685,7 +1686,7 @@ p.big-text {
             #031a47 50px);
 } */
 
-.tab-content-wrapper > div {
+.tab-content-wrapper>div {
   display: none;
 }
 
@@ -1787,6 +1788,14 @@ p.big-text {
   .info-with-image-block .info-container {
     order: 1;
   }
+
+  .home-improvement .btn-large {
+    margin-bottom: 20px;
+  }
+
+  .home-improvement .row .col-sm-4:last-of-type .btn-large {
+    margin-bottom: 0;
+  }
 }
 
 .light-blue-bg {
@@ -1867,7 +1876,7 @@ p.big-text {
 }
 
 section.landing-section3.do-homework {
-    padding: 30px 0;
+  padding: 30px 0;
 }
 
 .agent-list .agent-name {
@@ -1949,7 +1958,7 @@ section.landing-section3.do-homework {
 }
 
 .agent-list .agent-info .btn.btn-small.btn-primary-bordered {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .agent-video-container iframe {
@@ -2084,7 +2093,8 @@ section.landing-section3.do-homework {
   margin-bottom: 18px;
 }
 
-.votes p.user-name, .votes-load-more {
+.votes p.user-name,
+.votes-load-more {
   font-size: 16px;
   color: #2A4089;
   font-weight: 700;
@@ -2135,11 +2145,11 @@ section.landing-section3.do-homework {
   float: left;
 }
 
-.rating > input {
+.rating>input {
   display: none;
 }
 
-.rating > label:before {
+.rating>label:before {
   margin: 5px;
   font-size: 38px;
   font-family: FontAwesome;
@@ -2147,12 +2157,12 @@ section.landing-section3.do-homework {
   content: "\f005";
 }
 
-.rating > .half:before {
+.rating>.half:before {
   content: "\f089";
   position: absolute;
 }
 
-.rating > label {
+.rating>label {
   color: #666666;
   float: right;
 }
@@ -2209,7 +2219,7 @@ section.landing-section3.do-homework {
   margin-bottom: 30px;
   padding: 10px;
   font-weight: 700;
-    color: #2a4089;
+  color: #2a4089;
 }
 
 .rating-form .btn {
@@ -2258,6 +2268,7 @@ section.landing-section3.do-homework {
 }
 
 @media only screen and (max-width: 1366px) {
+
   .sell-buy-top-banner h1,
   .innerpages-top-banner h1,
   .innerpages-top-banner h1 span {
@@ -2300,12 +2311,44 @@ section.landing-section3.do-homework {
     height: 400px;
   }
 
+  .innerpages-top-banner {
+    padding-bottom: 75px;
+  }
+
+  .innerpage section.real-estate-professionals-section2 {
+    padding: 75px 0;
+  }
+
   .innerpage-content .realestateagent-section4 h2 {
     font-size: 62px;
     line-height: 75px;
   }
-}
 
+  .innerpage section.p-y-150,
+  .p-y-150 {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .innerpage section.pt-150,
+  .pt-150 {
+    padding-top: 75px;
+  }
+
+  .info-with-image-block {
+    margin-bottom: 75px;
+  }
+
+  .innerpage section.do-homework h2 {
+    font-size: 54px;
+    line-height: 84px;
+  }
+}
+@media (max-width: 1366px) and (min-width: 768px) {
+  .agent-list-container .col-lg-3 {
+    width: 33.333333%;
+  }
+}
 @media only screen and (max-width: 1200px) {
   .entry-card-img .entry-content p {
     font-size: 18px;
@@ -2367,9 +2410,13 @@ section.landing-section3.do-homework {
     margin-top: -38px;
   }
 
-  .innerpage section.do-homework h2{
+  .innerpage section.do-homework h2 {
     font-size: 46px;
     line-height: 56px;
+  }
+  .agent-list .agent-name p{
+    font-size: 24px;
+    line-height: 36px;
   }
 }
 
@@ -2380,6 +2427,10 @@ section.landing-section3.do-homework {
 
   .speciality-basic-details {
     flex-direction: column;
+  }
+
+  .innerpage-content h2 {
+    margin-bottom: 30px;
   }
 }
 
@@ -2437,7 +2488,22 @@ section.landing-section3.do-homework {
   }
 
   .innerpage section.real-estate-professionals-section2 {
-    padding: 40px 0;
+    padding: 40px 15px;
+  }
+
+  .innerpage section.p-y-150,
+  .p-y-150 {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .innerpage section.pt-150,
+  .pt-150 {
+    padding-top: 40px;
+  }
+
+  .info-with-image-block {
+    margin-bottom: 40px;
   }
 
   .innerpage section.real-estate-professionals-section2 p {
@@ -2448,6 +2514,7 @@ section.landing-section3.do-homework {
   .innerpage section.landlord-tenant-information-section2 a p {
     margin: 16px 0;
   }
+
   .innerpage section.pt-150,
   .pt-150,
   .innerpage section.p-y-150,
@@ -2558,6 +2625,14 @@ section.landing-section3.do-homework {
 
   .agent-specialties {
     min-height: inherit;
+  }
+
+  .info-container {
+    margin-bottom: 30px;
+  }
+  .agent-list .agent-name p{
+    font-size: 20px;
+    line-height: 32px;
   }
 }
 
@@ -2865,5 +2940,9 @@ section.landing-section3.do-homework {
   .votes .text {
     font-size: 20px;
     line-height: 30px;
+  }
+  .agent-list .agent-name p{
+    font-size: 24px;
+    line-height: 36px;
   }
 }

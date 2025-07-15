@@ -1695,6 +1695,14 @@ margin-bottom: 30px;
         width: 100%;
         height: auto;
     }
+    .landing-section3 .row {
+        flex-direction: column;
+        gap: 30px;
+    }
+    section.landing-section3.do-homework{
+        padding-left: 30px;
+        padding-right: 30px;
+    }
 
 }
 @media only screen and (max-width: 860px) {

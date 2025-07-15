@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-md-4 col-sm-12 col-xs-12">
                 <h2>What city are you looking in?</h2>
-                <form class="form-inline" action="{{ url('/appraiserlisting') }}" method="get">
+                <!-- <form class="form-inline" action="{{ url('/appraiserlisting') }}" method="get">
                     <input type="hidden" name="city" />
 
                     <div class="form-group">
@@ -16,7 +16,7 @@
                             value="" placeholder="Address, City or Zip" autocomplete="off">
                         <input class="search-icon" type="image" src="{{ asset('assets/img/search.svg') }}" alt="Search Icon">
                     </div>
-                </form>
+                </form> -->
                 <form class="form-inline" action="{{ route('users.listing', 'appraiserlisting') }}"
                     method="get">
                     <input type="hidden" name="street_number" id="street_number">
