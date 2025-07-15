@@ -190,7 +190,7 @@
             <div class="container">
                 <div class="row">
                     @foreach ($users as $user)
-                        <div class="col-md-3 col-sm-6 col-12 equal-height">
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-12 equal-height">
                             <div class="agent-list">
                                 <div class="agent-name">
                                     <p>{{ @$user->first_name }}</p>
