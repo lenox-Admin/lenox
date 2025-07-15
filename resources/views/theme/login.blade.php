@@ -22,7 +22,7 @@
             </div>
 
             <div class="row">
-                <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2 col-xs-12">
+                <div class="col-sm-6 col-sm-offset-3 col-xs-12">
                     <div class="login login-signup-box">
 
                         @if (session('registration_success'))
