@@ -1196,7 +1196,7 @@ p.big-text {
   color: #0db3c5;
   font-size: 40px;
   text-decoration: underline;
-  margin: 25px 0 0;
+  margin: 25px 0;
 }
 
 .innerpage section.open-house-section3 h2 {
@@ -2257,11 +2257,11 @@ section.landing-section3.do-homework {
   }
 }
 
-@media only screen and (max-width: 1300px) {
+@media only screen and (max-width: 1366px) {
   .sell-buy-top-banner h1,
   .innerpages-top-banner h1,
   .innerpages-top-banner h1 span {
-    font-size: 62px;
+    font-size: 56px;
     line-height: 75px;
     margin: 30px 0;
   }
@@ -2366,6 +2366,11 @@ section.landing-section3.do-homework {
   .agent-details .img-container {
     margin-top: -38px;
   }
+
+  .innerpage section.do-homework h2{
+    font-size: 46px;
+    line-height: 56px;
+  }
 }
 
 @media only screen and (max-width: 1024px) {
@@ -2440,6 +2445,9 @@ section.landing-section3.do-homework {
     line-height: 40px;
   }
 
+  .innerpage section.landlord-tenant-information-section2 a p {
+    margin: 16px 0;
+  }
   .innerpage section.pt-150,
   .pt-150,
   .innerpage section.p-y-150,
@@ -2504,6 +2512,10 @@ section.landing-section3.do-homework {
 
   .innerpage .landlord-section13 h2 {
     margin-top: 20px;
+  }
+
+  .landlord-information3 .row h2 {
+    margin: 6px 0;
   }
 
   .custom-listing2 li {
