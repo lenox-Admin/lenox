@@ -2550,6 +2550,10 @@ section.landing-section3.do-homework {
     line-height: 40px;
   }
 
+  .innerpage section.landlord-information2 h2{
+    padding: 0;
+  }
+
   .sell-buy-prop-info-section2 .right p {
     margin-left: 0;
   }
@@ -2561,6 +2565,10 @@ section.landing-section3.do-homework {
   .innerpage section.real-estate-professionals-section2 p b .font-gendy {
     font-size: 38px;
     line-height: 44px;
+  }
+
+  .blue-button{
+    margin: 16px 0;
   }
 
   .tabs-container {
