@@ -8,7 +8,7 @@
                 $key = ($unitNo > 1) ? $unitNo : null;
             @endphp
             @if ($ad->{"multi_beds$key"} || $ad->{"multi_baths$key"} || $ad->{"multi_sqft$key"})    
-                <div class="col-md-3">
+                <div class="col-md-3 col-sm-6">
                     <div class="unit-box">
                         <h3>Unit {{ $unitNo }}</h3>
                         <p>
