@@ -2162,7 +2162,11 @@ h3.property-price {
     padding: 10px 16px;
   }
 }
-
+@media only screen and (max-width: 1366px) {
+  .prop-detail-boxes .prop-detail-box.w-25{
+    width: calc(33.33% - 10px);
+  }
+}
 @media only screen and (max-width: 1350px) {
   .property-details .inline-property-details h3.property-price {
     font-size: 32px;
@@ -2197,6 +2201,16 @@ h3.property-price {
 
   .property-details .inline-property-details .additional-info {
     padding: 0 12px;
+  }
+  .prop-detail-boxes{
+    width: 100%;
+    margin-top: 20px;
+  }
+  .unit-info .col-md-3 {
+    width: 33.333333%;
+  }
+  .bottom-flex{
+    flex-direction: column;
   }
 }
 
@@ -2238,7 +2252,22 @@ h3.property-price {
     gap: 5px;
   }
 }
-
+@media only screen and (max-width: 992px) {
+  .research-container{
+    margin-top: 20px;
+  }
+  .prop-detail-boxes .prop-detail-box.w-25{
+    width: calc(50% - 10px);
+  }
+  .unit-info .col-md-3 {
+    width: 50%;
+  }
+  .unit-info{
+    padding: 20px 0 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 @media only screen and (max-width: 870px) {
   .filter-container {
     position: relative;
@@ -2252,6 +2281,12 @@ h3.property-price {
   .custom-dropdown-menu {
     width: 100%;
     min-width: unset;
+  }
+  .filter-container{
+    gap: 7px;
+  }
+  .custom-dropdown-toggle{
+    padding: 11px 8px;
   }
 }
 
@@ -2304,6 +2339,16 @@ h3.property-price {
   .bottom-flex,
   .agent-section .dflex {
     flex-direction: column;
+  }
+  .unit-info .col-md-3 {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .property-details .user-details{
+    flex-direction: column;
+  }
+  .mortgage-container .btn{
+    text-wrap:wrap;
   }
 }
 

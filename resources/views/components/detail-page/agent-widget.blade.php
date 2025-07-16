@@ -1,4 +1,4 @@
-<div class="col-sm-12 pt-0 {{ (@$fullInfo) ? 'col-md-12' : 'col-md-6' }}">
+<div class="col-sm-12 pt-0 {{ (@$fullInfo) ? 'col-md-12' : 'col-lg-6' }}">
     <div class="user-details {{ (@$fullInfo) ? 'bottom-user-details' : '' }}">
         <div class="img-container">
             <div class="owner-image">
