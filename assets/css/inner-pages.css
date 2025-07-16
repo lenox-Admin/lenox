@@ -1344,10 +1344,10 @@ p.big-text {
 }
 
 .agent-details .agent-section h4 {
-  font-size: 42px;
+  font-size: 30px;
   font-style: normal;
   font-weight: 600;
-  line-height: 48px;
+  line-height: 36px;
   color: #2a4089;
 }
 
@@ -1572,6 +1572,21 @@ p.big-text {
   line-height: 30px;
 }
 
+.agent-specialties .specialties-top .speciality-basic-details {
+    flex-direction: column;
+    gap: 5px;
+}
+
+.agent-specialties .specialties-top .speciality-basic-details .speciality-title {
+  flex: inherit;
+}
+.agent-specialties .speciality-basic-details .list-container {
+  gap: 6px;
+}
+.agent-specialties .speciality-basic-details .list-container .list-item {
+  padding: 3px 10px
+}
+
 .specialties-top .agent-image {
   flex: 0 0 164px;
   height: 164px;
@@ -1603,7 +1618,7 @@ p.big-text {
 }
 
 .speciality-bottom {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .back-to-main {

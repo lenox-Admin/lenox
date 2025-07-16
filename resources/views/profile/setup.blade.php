@@ -16,6 +16,22 @@
         .padding-top {
             padding-top: 50px;
         }
+
+        @media (max-width: 992px) {
+    .custom-box {
+        padding: 25px 25px 25px 50px;
+        width: 90%;
+        margin-bottom: 5rem;
+    }
+
+    @media (max-width: 992px) {
+        label img {
+            width: 115px;
+        }
+        form#completeProfileForm label img {
+            width: 100%;
+        }
+    }
             
     </style>
 @endsection

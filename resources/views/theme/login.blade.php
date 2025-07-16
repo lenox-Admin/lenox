@@ -9,6 +9,24 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+    <style>
+        #forgotPasswordEmail .modal-dialog {
+            transform: translateY(-70%);
+            top: 50%;
+        }
+        @media (max-width: 992px) and (orientation: landscape) { 
+             #forgotPasswordEmail .modal-dialog {
+                transform: translateY(-70%);
+                top: 80%;
+        }
+        }
+        @media only screen and (max-width: 400px) {
+             #forgotPasswordEmail .modal-dialog {
+                transform: translateY(-70%);
+                top: 60%;
+        }
+        }
+    </style>
 @endsection
 
 @section('main')

@@ -312,6 +312,15 @@ label span {
     label img {
         width: 115px;
     }
+
+    form#completeProfileForm label img {
+        width: 100%;
+    }
+
+    .success-custom-box {
+        padding: 30px 50px;
+        width: 80%;
+    }
 }
 
 @media (max-width: 767px) {
@@ -333,5 +342,9 @@ label span {
     }
     .day-selector, .day-hours {
         flex-direction: column;
+    }
+    .success-custom-box {
+        padding: 30px 30px;
+        width: 80%;
     }
 }
