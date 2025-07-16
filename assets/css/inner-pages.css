@@ -146,13 +146,12 @@
 
 .sell-buy-top-banner h1,
 .innerpages-top-banner h1 {
-    width: 100%;
-    font-size: 72px;
+    width: 150%;
+    font-size: 76px;
     line-height: 84px;
     font-weight: 800;
     color: #000;
     margin: 50px 0;
-    word-break: break-word;
 }
 
 .sell-buy-top-banner .left {
@@ -185,12 +184,14 @@
   margin-bottom: 70px;
 }
 
-.sell_buy-property-inner .sell-buy-prop-section2 .right p {
-  color: #fff;
-  font-size: 32px;
-  line-height: 48px;
-  font-weight: 400;
-  margin: 0 0 0 15px;
+.sell-buy-top-banner h1,
+.innerpages-top-banner h1 {
+  width: 150%;
+  font-size: 76px;
+  line-height: 96px;
+  font-weight: 800;
+  color: #000;
+  margin: 50px 0;
 }
 
 .sell-buy-prop-section3 {
