@@ -47,7 +47,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('password')? 'has-error':'' }}">
                                 <label>Email *</label>
                                 <input type="email" name="email" id="email" class="form-control" value="{{ old('email', request('email')) }}" placeholder="Email Address" tabindex="3">
@@ -56,7 +56,7 @@
 
                             </div>
                         </div>
-                        <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('password_confirmation')? 'has-error':'' }}">
                                 <label>Mobile *</label>
                                 <input type="text" name="mobile" id="mobile" class="form-control" value="{{ old('mobile') }}" placeholder="Mobile Phone" tabindex="4">
@@ -66,7 +66,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('password')? 'has-error':'' }}">
                                 <label>Password *</label>
                                 <input type="password" name="password" id="password" class="form-control" placeholder="Password" tabindex="5">
@@ -74,7 +74,7 @@
 
                             </div>
                         </div>
-                        <div class="col-xs-6 col-sm-6 col-md-6">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
                             <div class="form-group {{ $errors->has('password_confirmation')? 'has-error':'' }}">
                                 <label>Confirm Password *</label>
                                 <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="Password Confirmation" tabindex="6">
