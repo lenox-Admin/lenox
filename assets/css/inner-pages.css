@@ -141,16 +141,23 @@
 .sell-buy-top-banner .right img {
   width: 100%;
   height: auto;
+  display: block;
 }
 
 .sell-buy-top-banner h1,
 .innerpages-top-banner h1 {
-  width: 150%;
-  font-size: 76px;
-  line-height: 96px;
-  font-weight: 800;
-  color: #000;
-  margin: 50px 0;
+    width: 100%;
+    font-size: 72px;
+    line-height: 84px;
+    font-weight: 800;
+    color: #000;
+    margin: 50px 0;
+    word-break: break-word;
+}
+
+.sell-buy-top-banner .left {
+    z-index: 9;
+    padding-right: 50px; /* Add some padding to separate from image */
 }
 
 .innerpages-top-banner h1 {
@@ -2425,6 +2432,22 @@ section.landing-section3.do-homework {
     font-size: 24px;
     line-height: 36px;
   }
+
+  .sell-buy-top-banner h1 .font-gendy, .innerpages-top-banner h1 .font-gendy{
+        font-size: 58px;
+        line-height: 74px;
+  }
+
+  .sell-buy-top-banner h1 .font-gendy, .innerpages-top-banner h1 .font-gendy{
+        font-size: 58px;
+        line-height: 74px;
+  }
+
+  .sell-buy-top-banner h1, .innerpages-top-banner h1, .innerpages-top-banner h1 span {
+    font-size: 48px;
+    line-height: 77px;
+    margin: 36px 0;
+  }
 }
 
 @media only screen and (max-width: 1024px) {
@@ -2439,6 +2462,15 @@ section.landing-section3.do-homework {
   .innerpage-content h2 {
     margin-bottom: 30px;
   }
+
+  .innerpage section.home-worth-section2 p{
+    line-height: 60px;
+  }
+
+  .sell-buy-top-banner h1{
+    font-size: 38px;
+  }
+  
 }
 
 @media only screen and (max-width: 992px) {
