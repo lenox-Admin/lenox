@@ -41,6 +41,6 @@
 
 <!-- Lightbox Popup -->
 <div class="lightbox-custom" style="display: none">
-    <span class="lightbox-close">&times;</span>
+    <span class="lightbox-close"><span>&times;</span></span>
     <div class="lightbox-content"></div>
 </div>

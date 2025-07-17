@@ -3968,7 +3968,6 @@ class AdsController extends Controller
 
             // Email recipient (admin)
             $emailTo = get_option('email_address') ?? 'gabe@rentprov.com';
-            //$emailTo = 'sumit.kajle@growexx.com';
 
             try {
                 Mail::send('emails.report_ad', [

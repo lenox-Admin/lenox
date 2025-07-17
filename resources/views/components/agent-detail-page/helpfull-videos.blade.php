@@ -41,7 +41,7 @@
 
     <!-- Lightbox -->
     <div class="lightbox-custom">
-        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-close"><span>&times;</span></span>
         <div class="lightbox-content"></div>
     </div>
 </div>

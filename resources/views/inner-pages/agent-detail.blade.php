@@ -180,7 +180,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 200;
+            z-index: 999999;
         }
 
         .lightbox-custom .lightbox-content {
@@ -222,9 +222,13 @@
             bottom:0;
 
         }
-                .lightbox-custom img,
         .lightbox-custom video {
             width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+        .lightbox-custom img{
+            max-width: 100%;
             max-height: 100%;
             border-radius: 8px;
         }
@@ -238,6 +242,13 @@
             cursor: pointer;
             font-size: 18px;
             border-radius: 50%;
+            height: 32px;
+    width: 32px;
+    z-index: 999;
+        }
+        .lightbox-close span{
+            display: block;
+    margin-top: -4px;
         }
 
         .lightbox-prev,
@@ -988,6 +999,7 @@
                     lightboxIndex = $clickedSlide.index();
                     updateLightbox();
                     $lightbox.fadeIn();
+                    $("body").addClass("no-scroll");
                     stopAutoplay();
                 });
 
@@ -996,11 +1008,13 @@
                     lightboxIndex = $(this).index();
                     updateLightbox();
                     $lightbox.fadeIn();
+                    $("body").addClass("no-scroll");
                     stopAutoplay();
                 });
 
                 $lightbox.find(".lightbox-close").click(() => {
                     $lightbox.fadeOut();
+                    $("body").removeClass("no-scroll");
                     stopVideo();
                     startAutoplay();
                 });
@@ -1022,6 +1036,7 @@
                 $lightbox.on("click", function(e) {
                     if ($(e.target).is($lightbox)) {
                         $lightbox.fadeOut();
+                        $("body").removeClass("no-scroll");
                         stopVideo();
                         startAutoplay();
                     }

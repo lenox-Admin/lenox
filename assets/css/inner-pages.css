@@ -2279,11 +2279,6 @@ section.landing-section3.do-homework {
     margin-top: 30px;
   }
 
-  .agent-details .agent-section h4 {
-    font-size: 36px;
-    margin: 0;
-  }
-
   .agent-details .agent-section p {
     font-size: 24px;
     margin: 0;
@@ -2454,6 +2449,13 @@ section.landing-section3.do-homework {
   .agent-list .agent-name p{
     font-size: 24px;
     line-height: 36px;
+  }
+  .agent-details{
+    flex-direction: column;
+    margin-bottom: 30px;
+  }
+  .agent-details .col-md-7,.agent-details .col-md-5 {
+    width: 100%;
   }
 }
 
@@ -2689,11 +2691,21 @@ section.landing-section3.do-homework {
     font-size: 20px;
     line-height: 32px;
   }
+  .agent-details{
+    margin-top: 20px;
+  }
+  .professional-tab-section .col-md-7.equal-height .agent-specialties{
+    height: auto !important;
+    margin-bottom: 30px;
+  }
 }
 
 @media only screen and (max-width: 767px) {
   .align-items-center {
     flex-direction: column;
+  }
+  .firm-address .align-items-center {
+    flex-direction: unset;
   }
 
   .sell-buy-top-banner {
@@ -3015,4 +3027,9 @@ section.landing-section3.do-homework {
     text-wrap: wrap;
     text-align: left;
   }
+}
+.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
 }
