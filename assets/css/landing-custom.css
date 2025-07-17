@@ -1944,4 +1944,8 @@ margin-bottom: 30px;
         flex: 0 0 100%;
         width: 100%;
     }
+    .innerpage section h2 {
+        font-size: 36px;
+        line-height: 48px;
+    }
 }
