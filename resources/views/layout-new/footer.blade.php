@@ -992,7 +992,7 @@
 
         if ($elements.length === 0) return; // Exit if no elements exist on the page
 
-        if ($(window).width() >= 768) {
+        if ($(window).width() >= 992) {
             let maxHeight = 0;
 
             // Reset height before recalculating (to handle shrinkage on resize)

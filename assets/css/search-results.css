@@ -2395,7 +2395,7 @@ h3.property-price {
   opacity: 1;
   font-weight: 500;
   font-size: 25px;
-  margin: 10px;
+  /* margin: 10px; */
 }
 
 .contact-agent .modal-content,

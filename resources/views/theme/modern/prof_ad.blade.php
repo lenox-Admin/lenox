@@ -176,7 +176,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 200;
+            z-index: 99999;
         }
 
         .lightbox-custom .lightbox-content {
@@ -234,6 +234,13 @@
             cursor: pointer;
             font-size: 18px;
             border-radius: 50%;
+            height: 32px;
+    width: 32px;
+    z-index: 999;
+        }
+        .lightbox-close span{
+            display: block;
+    margin-top: -4px;
         }
 
         .lightbox-prev,
