@@ -93,6 +93,21 @@
       </a>
     </li>
 
+    @php
+      $user = Auth::user();
+    @endphp
+
+    @if ($user && in_array($user->email, ['admin.lenoxproperty@yopmail.com', 'admin.lenox@yopmail.com']))
+      <li>
+          <a href="{{ route('properties.bulk-upload.form') }}">
+              <span class="menu-icon">
+                  <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="Icon" />
+              </span>
+              Bulk Upload
+          </a>
+      </li>
+    @endif
+
     <li>
       <a href="{{ route('dashboard.logout') }}">
         <span class="menu-icon"><img src="{{ asset('assets/img/icon-log-out.svg') }}"

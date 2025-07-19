@@ -60,7 +60,7 @@
         @elseif ($dayLeft < 10 && $dayLeft > 0)
             <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
         @else
-            <span class="fw-500 red-text">Expired</span>
+            <span class="fw-500 red-text">Expired</span><br>
         @endif
     @endif
 

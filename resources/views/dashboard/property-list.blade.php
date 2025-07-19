@@ -85,11 +85,10 @@
 
                         <div class="col-sm-6">
                             <div class="form-group">
-                                <label for="start_date">Start Date</label>
-                                <input type="text" class="form-control date-input" id="start_date" name="start_date" placeholder="dd/mm/yyyy">
+                                <label>Start Time</label>
+                                <input type="time" class="form-control" value="09:00" name="openhouse_time" id="openhouse_time">
                             </div>
                         </div>
-
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label>Finish Time</label>

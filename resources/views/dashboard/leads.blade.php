@@ -31,14 +31,15 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->email }}</td>
                                             <td>
-                                                <a href="{{ route('single_ad', $item->slug ?? '') }}" target="_blank">
-                                                    @if (!empty($item->ad))
-                                                        {{ $item->ad->title }}
-                                                    @else
-                                                        -
-                                                    @endif
-                                                </a>
+                                                @if (!empty($item->slug))
+                                                    <a href="{{ route('single_ad', ['ad' => $item->slug]) }}" target="_blank">
+                                                        {{ $item->ad->title ?? '-' }}
+                                                    </a>
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
+
                                             <td>
                                                 @if (!empty($item->ad))
                                                     <p class="text-left">

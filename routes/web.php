@@ -33,8 +33,19 @@ use App\Http\Controllers\SocialLogin;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\BulkPropertyUploadController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SampleTemplateController;
+use App\Http\Controllers\BulkAgentUploadController;
+
+Route::get('/bulk-upload', [BulkPropertyUploadController::class, 'showUploadForm'])->name('properties.bulk-upload.form');
+Route::post('/properties/bulk-upload', [BulkPropertyUploadController::class, 'handleUpload'])->name('properties.bulk-upload.handle');
+Route::get('/download-sample', [SampleTemplateController::class, 'download'])->name('sample.download');
+
+// Agent Upload
+Route::post('/agents/upload', [BulkAgentUploadController::class, 'upload'])->name('agents.upload');
+Route::get('/agents/sample-download', [BulkAgentUploadController::class, 'downloadSample'])->name('agents.sample-download');
 
 Route::get('buyer-information', [HomeController::class, 'buyerInformation'])->name('buyer_information');
 Route::get('home-selling-tips', [HomeController::class, 'sellerInformation'])->name('home-selling-tips');

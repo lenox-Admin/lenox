@@ -151,122 +151,6 @@ class ProfileController extends Controller
         }
     }
 
-    // protected function checkAndUploadMedia($request)
-    // {
-    //     $user = Auth::user();
-    //     if ($request->hasFile('profile_image')) {
-    //         $rules = ['profile_image' => 'mimes:jpeg,jpg,png'];
-    //         $request->validate($rules);
-
-    //         $image = $request->file('profile_image');
-    //         $extension = $image->getClientOriginalExtension();
-    //         // If the extension is missing, use the MIME type as a fallback
-    //         if (empty($extension)) {
-    //             $mimeType = $image->getMimeType();
-    //             $extension = explode('/', $mimeType)[1]; // Extract the extension from MIME type if possible
-    //         }
-    //         $file_base_name = str_replace('.'.$extension, '', $image->getClientOriginalName());
-    //         $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
-
-    //         $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$extension;
-
-    //         $imageFileName = 'uploads/avatar/'.$image_name;
-
-    //         // Upload original image
-    //         $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-
-    //         if ($is_uploaded) {
-    //             $previous_photo = $user->photo;
-    //             $previous_photo_storage = $user->photo_storage;
-
-    //             $user->photo = $image_name;
-    //             $user->photo_storage = get_option('default_storage');
-
-    //             if ($previous_photo) {
-    //                 $previous_photo_path = 'uploads/avatar/'.$previous_photo;
-    //                 $storage = \Storage::disk($previous_photo_storage);
-    //                 if ($storage->has($previous_photo_path)) {
-    //                     $storage->delete($previous_photo_path);
-    //                 }
-    //             }
-    //         }
-    //     }
-
-    //     if ($request->hasFile('agent_logo')) {
-    //         $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
-    //         $request->validate($rules);
-
-    //         $image = $request->file('agent_logo');
-    //         $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-    //         $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
-
-    //         $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
-
-    //         $imageFileName = 'uploads/avatar/'.$image_name;
-
-    //         // Upload original image
-    //         $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-
-    //         if ($is_uploaded) {
-    //             $previous_photo = $user->agent_logo;
-    //             $previous_photo_storage = $user->photo_storage;
-
-    //             $user->agent_logo = $image_name;
-    //             $user->photo_storage = get_option('default_storage');
-
-    //             if ($previous_photo) {
-    //                 $previous_photo_path = 'uploads/avatar/'.$previous_photo;
-    //                 $storage = Storage::disk($previous_photo_storage);
-    //                 if ($storage->has($previous_photo_path)) {
-    //                     $storage->delete($previous_photo_path);
-    //                 }
-    //             }
-    //         }
-    //     }
-
-    //     // Add the other photos here ...
-    //     if ($request->has('property')) {
-    //         foreach ($request->property as $key => $property) {
-    //             if ($request->hasFile("property.$key.image")) {
-    //                 $image = $property['image'];
-    //                 $name = $image->getClientOriginalName();
-    //                 $image->move(public_path().'/files/', $name);
-    //                 $index = $key + 1;
-    //                 $input = [
-    //                     'user_id' => $user->id,
-    //                     'media_name' => $name,
-    //                     'type' => 'image',
-    //                     'storage' => get_option('default_storage'),
-    //                     'ref' => 'user',
-    //                     'img'.$index => 1,
-    //                 ];
-    //                 Media::create($input);
-    //             }
-    //         }
-    //     }
-
-    //     if ($request->hasFile('photo6')) {
-    //         foreach ($request->file('photo6') as $key => $livefile) {
-    //             $name = $livefile->getClientOriginalName();
-    //             $livefile->move(public_path().'/files/', $name);
-    //             $titleKey = 'title_'.($key + 1);
-    //             $mediaTitle = $request->input($titleKey, '');
-    //             Media::create([
-    //                 'user_id' => $user->id,
-    //                 'media_name' => $name,
-    //                 'media_title' => $mediaTitle,
-    //                 'type' => 'image',
-    //                 'storage' => get_option('default_storage'),
-    //                 'ref' => 'user',
-    //             ]);
-    //         }
-    //     }
-
-    //     $user->save();
-
-    //     return true;
-    // }
-
     protected function checkAndUploadMedia(Request $request, ImageManager $imageManager)
     {
         $user = Auth::user();
@@ -646,10 +530,6 @@ class ProfileController extends Controller
             $this->storeSoldProperties($request, $user);
         }
 
-        Log::info('🔁 Flash being set for redirect to new-dashboard', [
-            'success' => 'Profile updated successfully.'
-        ]);
-
         return redirect()->route('new-dashboard', ['success' => 'Profile updated successfully.']);
     }
 
@@ -824,10 +704,10 @@ class ProfileController extends Controller
         ]);
 
         if ($request->expectsJson()) {
-            return response()->json(['message' => 'Password changed successfully!']);
+            return response()->json(['message' => trans('app.password_change_success')]);
         }
 
-        return back()->with('success', 'Password changed successfully!');
+        return back()->with('success', trans('app.password_change_success'));
     }
 
 
