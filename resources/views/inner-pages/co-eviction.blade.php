@@ -25,12 +25,22 @@
                         <h3>State resources</h3>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue" href="https://www.jud.ct.gov/jud2.htm" target="_blank" rel="nofollow">Judiciary Portal</a>
-                        </div>
-                        <div class="btn-row">
                             <a class="btn btn-blue" href="https://sheriffalerts.com/cap_office_disclaimer.php?office=54567" target="_blank" rel="nofollow">Sex offender Registry</a>
                         </div>
+                        
                         <div class="btn-row">
-                            <a class="btn btn-navy-blue-outline" href="https://www.nsopw.gov/?AspxAutoDetectCookieSupport=1" target="_blank" rel="nofollow">National Sex offender Registry</a>
+                            <a class="btn btn-navy-blue" href="https://www.nsopw.gov/?AspxAutoDetectCookieSupport=1" target="_blank" rel="nofollow">National Sex offender Registry</a>
+                            <a class="btn btn-blue" href="https://www.jud.ct.gov/Publications/hm014.pdf" target="_blank" rel="nofollow">Eviction Process</a>
+                        </div>
+                            
+                        <div class="btn-row">
+                            <a class="btn btn-navy-blue" href="https://www.jud.ct.gov/webforms/default.aspx?load_catg=Housing" target="_blank" rel="nofollow">Eviction forms</a>
+
+                            <a class="btn btn-blue" href="https://insideinvestigator.org/evicted-what-cts-changing-evictions-laws-mean-for-renters-and-landlords/" target="_blank" rel="nofollow">Changing Laws</a>
+                        </div>
+
+                        <div class="btn-row">
+                            <a class="btn btn-navy-blue" href="https://ctlawhelp.org/en/evictions-process-laws-connecticut" target="_blank" rel="nofollow">Understand the process</a>
                         </div>
                     </div>
                 </div>

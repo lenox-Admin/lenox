@@ -640,7 +640,7 @@
 
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Company Name *</label>
-                            <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required maxlength="20">
+                            <input type="text" class="form-control limit-20-alpha-numeric" placeholder="Enter Company" name="company" id="company_name" value="{{ $userData->company }}" required maxlength="30">
                             <div class="invalid-feedback">Please enter a valid company name</div>
                         </div>
                         <div class="col-md-12 mb-3">

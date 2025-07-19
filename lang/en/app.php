@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'password_change_success' => 'Password changed successfully!',
     'primary_features' => 'Property Features',
     'login' => 'Login',
     'signup' => 'Sign Up',
