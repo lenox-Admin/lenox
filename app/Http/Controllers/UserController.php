@@ -1413,17 +1413,17 @@ class UserController extends Controller
     public function appraiserlisting(Request $request): View
     {
         if ($request->q) {
-            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('agent')->where('name', 'LIKE', "%{$request->q}%");
+            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser')->where('name', 'LIKE', "%{$request->q}%");
             if ($request->city) {
                 $users = $users->where('city', 'LIKE', "%{$request->city}%");
             }
         } elseif ($request->city) {
-            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('agent')->where('city', 'LIKE', "%{$request->city}%");
+            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser')->where('city', 'LIKE', "%{$request->city}%");
             if ($request->q) {
                 $users = $users->where('name', 'LIKE', "%{$request->q}%");
             }
         } else {
-            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereUserType('appriaser');
+            $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->whereCategory('appraiser');
         }
         $users = $users->get();
 

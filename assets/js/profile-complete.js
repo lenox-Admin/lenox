@@ -315,13 +315,13 @@ function addField(containerId, namePrefix, maxFields) {
         inputGroup.className = 'input-group mb-2';
         if (namePrefix.includes('asp')) {
             inputGroup.innerHTML = `
-            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="30">
+            <input type="text" class="form-control border-radius-100 limit-50" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="50">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
             inputGroup.classList.add('limit-50'); // add extra class
         } else if (namePrefix.includes('tsa')) {
             inputGroup.innerHTML = `
-            <input type="text" class="form-control border-radius-100 limit-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="20">
+            <input type="text" class="form-control border-radius-100 limit-100" name="${namePrefix}${fieldCount}" placeholder="Enter Value" maxlength="30">
             <button type="button" onclick="this.parentNode.remove(); updateIcons('${containerId}', '${namePrefix}', ${maxFields});">-</button>
         `;
             inputGroup.classList.add('limit-50'); // add extra class

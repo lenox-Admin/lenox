@@ -18,7 +18,7 @@ class BulkPropertyFileUploadRequest extends FormRequest
     public function rules()
     {
         return [
-            'file' => 'required|file|mimes:csv,txt,xlsx|max:10240',
+            'file' => 'required|file|mimes:csv,xlsx|max:10240',
         ];
     }
 
@@ -26,7 +26,7 @@ class BulkPropertyFileUploadRequest extends FormRequest
     {
         return [
             'file.required' => 'Please upload a file.',
-            'file.mimes' => 'Only CSV or TXT or XLSX files are allowed.',
+            'file.mimes' => 'Only CSV or Excel (xlsx) files are allowed.',
             'file.max' => 'The file size must not exceed 10MB.',
         ];
     }

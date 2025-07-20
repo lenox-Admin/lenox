@@ -97,6 +97,10 @@ class BulkPropertyUploadController extends Controller
                 $row['sale_type'] = 'Commercial_Sale';
             }
 
+            if($row['category'] == 'commercial_rental'){
+                $row['sale_type'] = 'Commercial_Rental';
+            }
+
             if($row['category'] == 'land_sale'){
                 $row['sale_type'] = 'land_sale';
             }

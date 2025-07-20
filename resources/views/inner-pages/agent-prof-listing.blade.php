@@ -74,7 +74,7 @@
                     @case('appraiserlisting')
                         <h1><span class="blue-text">{{ $cityName }}</span> Appraisers</h1>
                         @break
-                        @case('alarmlisting')
+                    @case('alarmlisting')
                         <h1><span class="blue-text">{{ $cityName }}</span> Alarm Companies</h1>
                         @break
                     

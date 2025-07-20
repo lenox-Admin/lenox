@@ -195,7 +195,7 @@
                                     <div id="specialties-container">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control border-radius-100 limit-50" name="asp"
-                                                placeholder="Enter Value" maxlength="30">
+                                                placeholder="Enter Value" maxlength="50">
                                             <button type="button"
                                                 onclick="addField('specialties-container', 'asp', 3)">+</button>
                                         </div>
@@ -210,7 +210,7 @@
                                     <div id="areas-container">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control border-radius-100 limit-100" name="tsa"
-                                                placeholder="Enter Value" maxlength="20">
+                                                placeholder="Enter Value" maxlength="30">
                                             <button type="button"
                                                 onclick="addField('areas-container', 'tsa', 6)">+</button>
                                         </div>
