@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row align-items-center blue-section">
             <div class="col-md-7 col-sm-12 col-xs-12 left">
-                <h2>What are the <br><span class="text-blue">first step?</span></h2>
+                <h2>What are the <br><span class="text-blue">first steps?</span></h2>
                 <p>The first thing that anyone who is thinking about selling their house without an agent should do is
                     research your state laws with regards to what type of paperwork needs to be completed in order to
                     complete the transfer and whether or not your state has any kind of mandatory disclosure laws.</p>

@@ -84,8 +84,9 @@
                 <form id="agentUploadForm" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label for="agent_file">Upload Agent CSV</label>
+                        <label for="agent_file">Upload Agents</label>
                         <input type="file" name="agent_file" id="agent_file" class="form-control">
+                        <span style="font-size: 10px">(Only CSV or Excel (xlsx) files are allowed)</span>
                     </div>
                     <button type="submit" class="btn btn-primary">Upload Agents</button>
 
@@ -143,8 +144,9 @@
                 <form id="propertyUploadForm" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label for="property_file">Upload Property CSV</label>
+                        <label for="property_file">Upload Properties</label>
                         <input type="file" name="property_file" id="property_file" class="form-control">
+                        <span style="font-size: 10px">(Only CSV or Excel (xlsx) files are allowed)</span>
                     </div>
                     <button type="submit" class="btn btn-primary">Upload Properties</button>
 
@@ -163,11 +165,11 @@
                 <h5>Download Property Sample Templates</h5>
                 @php
                     $propertyTypes = [
-                        'residential_sale' => 'Residential Sale',
-                        'residential_rental' => 'Residential Rental',
-                        'commercial_rental' => 'Commercial Rental',
-                        'commercial_sale' => 'Commercial Sale',
-                        'land_sale' => 'Land Sale',
+                        'residential_sale' => 'Residential for sale',
+                        'residential_rental' => 'Residential for rent',
+                        'commercial_rental' => 'Commercial for rent',
+                        'commercial_sale' => 'Commercial for sale',
+                        'land_sale' => 'Land for sale',
                     ];
                 @endphp
 
@@ -175,7 +177,7 @@
                     <div class="sample-row">
                         <h5>{{ $label }}</h5>
                         <div class="btn-group">
-                            <a href="{{ route('sample.download', ['type' => $key, 'action' => 'download']) }}" class="btn btn-success btn-sm">Download</a>
+                            <a href="{{ route('sample.download', ['type' => $key, 'action' => 'download']) }}" class="btn btn-success btn-sm"><i class="fa fa-download"></i> Download</a>
                         </div>
                     </div>
                 @endforeach
@@ -225,6 +227,7 @@
                     if (res.success > 0) {
                         html += '<div class="alert alert-success">' + res.success + ' uploaded successfully.</div>';
                     }
+
                     if (res.errors && Object.keys(res.errors).length) {
                         html += '<div class="alert alert-danger"><strong>Errors:</strong><ul>';
                         $.each(res.errors, function (row, errors) {
@@ -244,10 +247,32 @@
                         $(progressBarId).closest('#progressContainer').fadeOut();
                     }, 1000);
                 },
-                error: function () {
-                    $(responseDivId).html('<div class="alert alert-danger">An error occurred. Please try again.</div>');
+                // error: function () {
+                //     $(responseDivId).html('<div class="alert alert-danger">An error occurred. Please try again.</div>');
+                //     $(progressBarId).closest('#progressContainer').fadeOut();
+                // }
+
+                error: function (xhr) {
+                    let errorMessage = '<div class="alert alert-danger"><strong>Error:</strong><ul>';
+
+                    if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                        $.each(xhr.responseJSON.errors, function (field, messages) {
+                            $.each(messages, function (i, msg) {
+                                errorMessage += '<li>' + msg + '</li>';
+                            });
+                        });
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage += '<li>' + xhr.responseJSON.message + '</li>';
+                    } else {
+                        errorMessage += '<li>An unexpected error occurred. Please try again.</li>';
+                    }
+
+                    errorMessage += '</ul></div>';
+
+                    $(responseDivId).html(errorMessage);
                     $(progressBarId).closest('#progressContainer').fadeOut();
                 }
+
             });
         }
 

@@ -25,7 +25,7 @@
                     <input type="hidden" name="city" id="city">
                     <input type="hidden" name="state" id="state">
                     <input type="hidden" name="zipcode" id="zipcode">
-                    <input type="hidden" name="category" id="category" value="agents">
+                    <input type="hidden" name="category" id="category" value="appraiser">
                     <div class="form-group">
                         <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q" 
                             placeholder="Address, City or Zip" autocomplete="off">

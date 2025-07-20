@@ -689,22 +689,20 @@ document.addEventListener("DOMContentLoaded", () => {
             // Skip empty values — it's optional
             if (rawValue === '') return;
 
-            // Match exactly 2 digits (e.g., 00 to 99 only)
-            const isValidFormat = /^\d{2}$/.test(rawValue);
+            const number = parseInt(rawValue, 10);
+            const isValidFormat = /^\d{1,2}$/.test(rawValue) && number >= 1 && number <= 99;
 
             if (!isValidFormat) {
-                input.setCustomValidity('Enter exactly 2 digits (00–99).');
+                input.setCustomValidity('Enter a number between 1 and 99.');
                 input.classList.add('is-invalid');
 
                 const feedback = document.createElement('div');
                 feedback.className = 'invalid-feedback';
-                feedback.innerText = 'Enter exactly 2 digits (00–99).';
+                feedback.innerText = 'Enter a number between 1 and 99.';
                 input.insertAdjacentElement('afterend', feedback);
 
                 isValid = false;
-
             }
-            
         });
 
         if (!isValid) {

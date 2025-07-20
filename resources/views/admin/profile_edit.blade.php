@@ -130,6 +130,8 @@
                 									}}>Videography</option>
                                             <option value="propertymanagement" {{ $user->category == 'propertymanagement' ? 'selected':''
                 									}}>Property Management</option>
+                                            <option value="appraiser" {{ $user->category == 'appraiser' ? 'selected':''
+                									}}>Appraiser</option>
                                         </select>
                                         </div>
                                         {!! $errors->has('category')? '<p class="help-block">'.$errors->first('category').'</p>':'' !!}
