@@ -8,7 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-app(Schedule::class)->command('ads:check-expiry')->everyMinute();
+app(Schedule::class)->command('ads:check-expiry')->daily();
 app(Schedule::class)->command('ads:save-search-alert')->dailyAt('08:00');
 
 
