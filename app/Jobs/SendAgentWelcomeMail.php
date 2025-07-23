@@ -22,16 +22,38 @@ class SendAgentWelcomeMail implements ShouldQueue
         $this->password = $password;
     }
 
+    // public function handle(): void
+    // {
+    //     Mail::send('emails.agent_welcome', [
+    //         'agent' => $this->agent,
+    //         'password' => $this->password,
+    //         'loginUrl' => route('login')
+    //     ], function ($message) {
+    //         $message->to($this->agent->email)
+    //                 ->subject('Welcome to Lenox Property');
+    //     });
+    // }
+
+    // public function handle(): void
+    // {
+    //     Mail::send('emails.agent_welcome', [
+    //         'agent' => $this->agent,
+    //         'password' => $this->password,
+    //         'loginUrl' => route('login')
+    //     ], function ($message) {
+    //         $message->to($this->agent->email)
+    //                 ->from('support@lenoxproperty.com', get_option('site_name'))// ✅ MUST be verified in SendGrid
+    //                 // ->from(get_option('email_address'), get_option('site_name'))
+    //                 ->subject('Welcome to Lenox Property');
+    //     });
+    // }
+
     public function handle(): void
     {
-        Mail::send('emails.agent_welcome', [
-            'agent' => $this->agent,
-            'password' => $this->password,
-            'loginUrl' => route('login')
-        ], function ($message) {
-            $message->to($this->agent->email)
-                    ->subject('Welcome to Lenox Property');
-        });
+        Mail::to($this->agent->email)
+            ->send(new \App\Mail\AgentWelcome($this->agent, $this->password));
     }
+
+
 }
 

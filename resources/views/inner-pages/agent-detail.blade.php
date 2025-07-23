@@ -1131,9 +1131,26 @@
                     }
                     $('#replyByEmail').modal('hide');
                     $('#loadingOverlay').hide();
+                },
+                error: function(xhr, status, error) {
+                    $('#loadingOverlay').hide();
+
+                    if (xhr.status === 419) {
+                        // CSRF token mismatch / session expired
+                        toastr.error('@lang('app.session_expired')', '@lang('app.error')', toastr_options);
+                    } else if (xhr.status === 401) {
+                        // Unauthorized access
+                        toastr.error('@lang('app.unauthorized_action')', '@lang('app.error')', toastr_options);
+                    } else {
+                        // Generic server error
+                        toastr.error('@lang('app.something_went_wrong')', '@lang('app.error')', toastr_options);
+                    }
+
+                    $('#replyByEmail').modal('hide');
                 }
             });
         });
+
         document.addEventListener("DOMContentLoaded", function() {
             const textBlock = document.getElementById("read-more-text");
             const readMoreLink = document.getElementById("readMore");

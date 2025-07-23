@@ -1,4 +1,9 @@
 @include('layout-new.header')
+@section('page-css')
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+@endsection
 
 <style>
     .upload-container {
@@ -49,6 +54,50 @@
         padding-bottom: 10px;
         margin-bottom: 25px;
     }
+
+    .custom-file-upload-wrapper {
+        display: flex;
+        align-items: center;
+        border: 1px solid #6a1b9a;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 38px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .custom-file-upload {
+        background-color: #e0e0e0;
+        font-weight: bold;
+        padding: 8px 50px;
+        cursor: pointer;
+        border: none;
+        height: 111%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .file-name-display {
+        font-style: italic;
+        padding: 0 12px;
+        flex-grow: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+        color: #444;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        background-color: #fff;
+    }
+
+    input[type="file"].hidden-input {
+        display: none;
+    }
+
 </style>
 
 <div class="container upload-container">
@@ -83,11 +132,17 @@
 
                 <form id="agentUploadForm" enctype="multipart/form-data">
                     @csrf
+                    
                     <div class="form-group">
                         <label for="agent_file">Upload Agents</label>
-                        <input type="file" name="agent_file" id="agent_file" class="form-control">
+                        <div class="custom-file-upload-wrapper">
+                            <label for="agent_file" class="custom-file-upload">Select File</label>
+                            <span class="file-name-display" id="agent-file-name">No file chosen</span>
+                        </div>
+                        <input type="file" name="agent_file" id="agent_file" class="hidden-input" accept=".csv,.xlsx,.xls">
                         <span style="font-size: 10px">(Only CSV or Excel (xlsx) files are allowed)</span>
                     </div>
+
                     <button type="submit" class="btn btn-primary">Upload Agents</button>
 
                     <div id="agentProgressContainer" style="display:none; margin-top: 10px;">
@@ -143,11 +198,17 @@
 
                 <form id="propertyUploadForm" enctype="multipart/form-data">
                     @csrf
+                   
                     <div class="form-group">
                         <label for="property_file">Upload Properties</label>
-                        <input type="file" name="property_file" id="property_file" class="form-control">
+                        <div class="custom-file-upload-wrapper">
+                            <label for="property_file" class="custom-file-upload">Select File</label>
+                            <span class="file-name-display" id="property-file-name">No file chosen</span>
+                        </div>
+                        <input type="file" name="property_file" id="property_file" class="hidden-input" accept=".csv,.xlsx,.xls">
                         <span style="font-size: 10px">(Only CSV or Excel (xlsx) files are allowed)</span>
                     </div>
+
                     <button type="submit" class="btn btn-primary">Upload Properties</button>
 
                     <div id="propertyProgressContainer" style="display:none; margin-top: 10px;">
@@ -186,10 +247,25 @@
     </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+{{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <!-- jQuery first, then Tether, then Bootstrap JS. -->
+    <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
 
 <script>
     $(document).ready(function () {
+        // Display selected file names
+        $('#agent_file').on('change', function () {
+            const fileName = this.files[0]?.name || 'No file chosen';
+            $('#agent-file-name').text(fileName);
+        });
+
+        $('#property_file').on('change', function () {
+            const fileName = this.files[0]?.name || 'No file chosen';
+            $('#property-file-name').text(fileName);
+        });
 
         function uploadFile(formId, fileInputId, progressBarId, responseDivId, uploadUrl) {
             const fileInput = $(fileInputId)[0];

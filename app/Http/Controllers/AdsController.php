@@ -1149,6 +1149,7 @@ class AdsController extends Controller
             'street_type' => 'required',
             'state' => 'required',
             'city' => 'required',
+            'zipcode' => 'required',
 
         ];
 

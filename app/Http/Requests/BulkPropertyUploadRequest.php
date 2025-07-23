@@ -24,11 +24,12 @@ class BulkPropertyUploadRequest extends FormRequest
             ($mapping['Description'] ?? 'description') => 'required|string',
             ($mapping['State'] ?? 'state_id') => 'nullable|exists:states,id',
             ($mapping['City'] ?? 'city_id') => 'nullable|exists:cities,id',
-            ($mapping['Zipcode'] ?? 'zipcode') => 'nullable|integer',
-            ($mapping['Street Number'] ?? 'street_num') => 'nullable|integer',
-            ($mapping['Street Name'] ?? 'street_name') => 'nullable|string|max:100',
-            ($mapping['Street Type'] ?? 'street_type') => 'nullable|string|max:100',
-            ($mapping['Neighborhood'] ?? 'neighborhood') => 'nullable|string|max:100',
+            // ($mapping['Zipcode'] ?? 'zipcode') => 'nullable|integer',
+            ($mapping['Zipcode'] ?? 'zipcode') => 'nullable|regex:/^\d+$/',
+            ($mapping['Street Number'] ?? 'street_num') => 'nullable',
+            ($mapping['Street Name'] ?? 'street_name') => 'nullable',
+            ($mapping['Street Type'] ?? 'street_type') => 'nullable',
+            ($mapping['Neighborhood'] ?? 'neighborhood') => 'nullable',
             ($mapping['Price'] ?? 'price') => 'nullable|numeric|min:0',
         ];
 
@@ -47,6 +48,7 @@ class BulkPropertyUploadRequest extends FormRequest
                 $mapping['Basement Type'] ?? 'basement_type' => 'nullable|in:none,crawl,full,partially,finished',
                 $mapping['Heating Fuel'] ?? 'heating_fuel' => 'nullable|in:none,coal,electric,gas,kerosene,oil,propane,pellet_stove,solar,wood,other',
             ];
+            return array_merge($baseRules, $rules);
         }
 
         if ($category === 'residential_rental') {

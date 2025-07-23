@@ -425,7 +425,7 @@ div.dataTables_paginate {
 
 .calendar-icon {
     position: absolute;
-    margin-left: 15px;
+    margin-left: 10px;
     top: 56px;
     color: #888;
     pointer-events: none;

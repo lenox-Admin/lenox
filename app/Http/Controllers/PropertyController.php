@@ -125,32 +125,60 @@ class PropertyController extends Controller
         if ($request->has('pf1')) {
             foreach (range(1, 12) as $index) {
                 $fieldName = "pf$index";
-                $ad->$fieldName = ! empty($request->$fieldName) ? $request->$fieldName : null;
+                $ad->$fieldName = !empty($request->$fieldName) ? $request->$fieldName : null;
             }
         }
+
         if ($currentStep == 'interior-details') {
             foreach (\App\Constants::APPLIANCES as $key => $value) {
-                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
             }
         }
+
         if ($currentStep == 'land-details') {
             foreach (\App\Constants::LAND_UTILITIES as $key => $value) {
-                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
             }
         }
+
         if ($currentStep == 'additional-information') {
             foreach (\App\Constants::AMENITIES as $key => $value) {
-                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
             }
         }
+
         if ($currentStep == 'condo-details') {
             foreach (\App\Constants::PETS as $key => $value) {
-                $data[$key] = ! empty($request->{$key}) ? 1 : 0;
+                $data[$key] = !empty($request->{$key}) ? 1 : 0;
             }
         }
+
         $ad->fill($data);
 
-        if (! empty($ad->id) || $currentStep == 'basic-info') {
+        // Set end_date only during property-type step
+        if ($currentStep === 'property-type') {
+            $category = $data['category'] ?? null;
+
+            $categoryDurations = [
+                'residential_sale'   => 100,
+                'residential_rental'   => 45,
+                'commercial_sale'    => 180,
+                'commercial_rental'    => 45,
+                'land_sale' => 30,
+            ];
+
+            $duration = $categoryDurations[$category] ?? 30;
+
+            // Only set these if not already set
+            if (empty($ad->start_date)) {
+                $ad->start_date = Carbon::now()->toDateTimeString();
+            }
+            if (empty($ad->end_date)) {
+                $ad->end_date = Carbon::now()->addDays($duration)->toDateTimeString();
+            }
+        }
+
+        if (!empty($ad->id) || $currentStep == 'basic-info') {
             $ad->save();
         }
 
@@ -191,8 +219,8 @@ class PropertyController extends Controller
         if (empty($request->session()->get('ad'))) {
             $ad = new Ad;
             $data += [
-                'start_date' => Carbon::now()->toDateTimeString(),              // Current datetime
-                'end_date' => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
+                // 'start_date' => Carbon::now()->toDateTimeString(),              // Current datetime
+                // 'end_date' => Carbon::now()->addDays(30)->toDateTimeString(),  // 30 days from now
                 'user_id' => Auth::user()->id,
             ];
             $ad->fill($data);

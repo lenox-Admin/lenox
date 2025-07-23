@@ -54,12 +54,15 @@ class BulkPropertyUploadController extends Controller
         $validRows = [];
 
         foreach ($rows as $index => $row) {
+            Log::info('Mapped Row', $row);
+
             $originalCity = $row['City'] ?? null;
             $originalState = $row['State'] ?? null;
 
             // Map header names to DB keys
             $row = PropertyUploadHelper::mapHeadersToDatabaseKeys($row);
 
+            // Resolve user_id from email
             if (!empty($row['_user_email'])) {
                 $user = \App\User::where('email', $row['_user_email'])->first();
                 if (!$user) {
@@ -85,31 +88,32 @@ class BulkPropertyUploadController extends Controller
                 $row['state_id'] = $stateId ?: null;
             }
 
-            if($row['category'] == 'residential_rental'){
-                $row['sale_type'] = 'Rental';
+            //Set sale_type based on category
+            $saleTypeMap = [
+                'residential_rental' => 'Rental',
+                'commercial_sale'    => 'Commercial_Sale',
+                'commercial_rental'  => 'Commercial_Rental',
+                'land_sale'          => 'land_sale',
+            ];
+            if (!empty($row['category']) && isset($saleTypeMap[$row['category']])) {
+                $row['sale_type'] = $saleTypeMap[$row['category']];
             }
 
-            if($row['category'] == 'residential_rental'){
-                $row['sale_type'] = 'Rental';
-            }
-
-            if($row['category'] == 'commercial_sale'){
-                $row['sale_type'] = 'Commercial_Sale';
-            }
-
-            if($row['category'] == 'commercial_rental'){
-                $row['sale_type'] = 'Commercial_Rental';
-            }
-
-            if($row['category'] == 'land_sale'){
-                $row['sale_type'] = 'land_sale';
-            }
-
-            // Slug,status and Dates
+            // Slug, status, and dates
             $row['slug'] = \Str::slug($row['title'] ?? uniqid());
             $row['start_date'] = now();
             $row['status'] = 0;
-            $row['end_date'] = now()->addDays(30);
+
+            // Set end_date based on category
+            $categoryDurations = [
+                'residential_sale'   => 100,
+                'residential_rental' => 45,
+                'commercial_sale'    => 180,
+                'commercial_rental'  => 45,
+                'land_sale'          => 30,
+            ];
+            $duration = $categoryDurations[$row['category']] ?? 30;
+            $row['end_date'] = now()->addDays($duration);
 
             // Validate
             $rules = (new BulkPropertyUploadRequest())->rules($row['category'] ?? null);
