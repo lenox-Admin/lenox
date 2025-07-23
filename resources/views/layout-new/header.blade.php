@@ -51,7 +51,7 @@
                 </button>
                 <div class="logo-brand navbar-brand">
                     <a href="{{ route('home') }}">
-                        <img src="{{ asset('assets/img/logo.png') }}" alt="Real Estate .com" />
+                        <img class="logo-40" src="{{ asset('assets/img/logo-lenox2x.png') }}" alt="Real Estate .com" />
                     </a>
                 </div>
             </div>
