@@ -35,7 +35,7 @@
             <div class="row">
                 <div class="com-md-12 text-center">
                     <h1 class="title">Welcome Back! </h1>
-                    <img src="{{ asset('assets/img/logo.svg') }}" alt="Real Estate .com" />
+                    <img class="logo-40" src="{{ asset('assets/img/logo-lenox2x.png') }}" alt="Real Estate .com" />
                 </div>
             </div>
 

@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1 col-xs-12 text-center">
                 <h1 class="title">Create an Account</h1>
-                <img src="{{ asset('assets/img/logo.png') }}" alt="Real Estate .com" />
+                <img class="logo-40" src="{{ asset('assets/img/logo-lenox2x.png') }}" alt="Real Estate .com" />
                 <p>Sign up to post your properties, advertise your business or save properties that you are looking to either buy or lease.</p>
             </div>
         </div>
