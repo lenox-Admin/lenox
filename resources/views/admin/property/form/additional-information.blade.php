@@ -127,7 +127,7 @@
                                                         <div class="form-group">
                                                             <label for="pdf_title">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title" id="pdf_title"
-                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title ?? null }}">
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title ?? null }}" maxlength="30">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
                                                     </div>
@@ -146,7 +146,7 @@
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title2" id="pdf_title2"
-                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title2 ?? null }}">
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title2 ?? null }}" maxlength="30">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
                                                     </div>
@@ -165,7 +165,7 @@
                                                         <div class="form-group">
                                                             <label for="pdf_title3">PDF Title</label>
                                                             <input type="text" class="form-control" name="pdf_title3" id="pdf_title3"
-                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title3 ?? null }}">
+                                                                placeholder="Enter PDF Title" value="{{ $ad->pdf_title3 ?? null }}" maxlength="30">
                                                             <div class="invalid-feedback">Please enter PDF title.</div>
                                                         </div>
                                                     </div>

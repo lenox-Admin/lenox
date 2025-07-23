@@ -5,7 +5,7 @@
     $dateEnd = Carbon::parse($ad->end_date)->startOfDay();
     $now = Carbon::now()->startOfDay();
     $daysInMarket = $dateStart->diffInDays($now) + 1;
-    $dayLeft = $dateEnd->isPast() ? 0 : $now->diffInDays($dateEnd) + 1;
+    $dayLeft = $dateEnd->isPast() ? 0 : $now->diffInDays($dateEnd);
     $totalDays = $dateStart->diffInDays($dateEnd) + 1;
     $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
     $halfBath = is_numeric($ad->half_bath) ? $ad->half_bath : 0;
@@ -58,7 +58,11 @@
         @if ($dayLeft >= 10)
             <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
         @elseif ($dayLeft < 10 && $dayLeft > 0)
-            <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span>
+            @if ($dayLeft == 1)
+                <span class="fw-500 yellow-text">{{ $dayLeft }} Day Left</span><br>
+            @else
+                <span class="fw-500 yellow-text">{{ $dayLeft }} Days Left</span><br>
+            @endif
         @else
             <span class="fw-500 red-text">Expired</span><br>
         @endif

@@ -352,6 +352,12 @@
             width: 138px;
             height: 138px;
         }
+
+        .agent-owner-desc p {
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
+        }
     </style>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 @endsection
@@ -452,8 +458,10 @@
                 @php
                     $description = trim($user->description);
                 @endphp
-                <p id="read-more-text">{!! $description !!}</p>
-                <a href="#" id="readMore" onclick="expandText(event)" style="display: none;">Read more</a>
+                {{-- <p id="read-more-text">{!! $description !!}</p> --}}
+                <div class="agent-owner-desc">
+                    <p id="read-more-text">{!! $description !!}</p>
+                </div>                
             </div>
         </div>
     </main>

@@ -3,6 +3,7 @@
 return [
     'residential_sale' => [
         'Category' => 'residential_sale',
+        'Property Type',
         'Property Title' => 'Property Title',
         'Email',
         'Price',
@@ -25,10 +26,10 @@ return [
         'Basement Type',
         'Heating Type',
         'Heating Fuel',
-        'Property Type',
     ],
     'residential_rental' => [
         'Category' => 'residential_rental',
+        'PropertyType',
         'Property Title' => 'Property Title for rental',
         'Email',
         'Price',
@@ -47,10 +48,10 @@ return [
         'Basement Type',
         'Heating Type',
         'Heating Fuel',
-        'PropertyType',
     ],
     'commercial_rental' => [
         'Category' => 'commercial_rental',
+        'PropertyType',
         'Property Title' => 'Commercial Sale title',
         'Email',
         'Price',
@@ -68,6 +69,7 @@ return [
     ],
     'commercial_sale' => [
         'Category' => 'commercial_sale',
+        'Commercial Sale Type',
         'Property Title',
         'Email',
         'Price',
@@ -79,7 +81,6 @@ return [
         'Zipcode',
         'City',
         'State',
-        'Commercial Sale Type',
         'Lot Sq Footage',
         'Assessment',
         'Taxes',

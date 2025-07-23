@@ -111,7 +111,8 @@ class BulkAgentUploadController extends Controller
                 $randomPassword = \Str::random(8);
                 $mappedRow['password'] = bcrypt($randomPassword);
                 $mappedRow['user_type'] = 'agent';
-                $mappedRow['is_email_verified'] = 1;
+                $mappedRow['is_email_verified'] = '1';
+                $mappedRow['active_status'] = '1';
                 $mappedRow['name'] = trim(($mappedRow['first_name'] ?? '') . ' ' . ($mappedRow['last_name'] ?? ''));
 
 
@@ -120,12 +121,12 @@ class BulkAgentUploadController extends Controller
                     'last_name' => 'required|string|max:10',
                     'email' => 'required|email|unique:users,email',
                     'mobile' => 'nullable|string|max:20',
-                    'company' => 'nullable|string|max:255',
-                    'street_num' => 'nullable|string|max:50',
-                    'street_name' => 'nullable|string|max:255',
-                    'street_type' => 'nullable|string|max:50',
-                    'zip' => 'nullable|string|max:20',
-                    'unit_no' => 'nullable|integer',
+                    'company' => 'nullable|string|max:30',
+                    'street_num' => 'nullable',
+                    'street_name' => 'nullable',
+                    'street_type' => 'nullable',
+                    'zip' => 'nullable|regex:/^\d+$/',
+                    'unit_no' => 'nullable',
                     'city' => 'nullable|exists:cities,city_name',
                     'state' => 'nullable|exists:states,state_name',
                 ]);

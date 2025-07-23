@@ -162,6 +162,9 @@ async function applyAndSubmitFilter(page = false) {
 
     const minBuilding = params.get('min_building_size');
     const maxBuilding = params.get('max_building_size');
+    // alert(1);
+    // alert(minBuilding);
+    // alert(maxBuilding);
     const buildingRange = formatRange("Square footage", minBuilding, maxBuilding, '', ' sq ft');
     if (buildingRange) summaryData["Square footage"] = buildingRange.replace("Square footage: ", "");
 
@@ -223,6 +226,7 @@ async function applyAndSubmitFilter(page = false) {
 
 $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e){
     e.preventDefault();
+    // alert(1);
     //Update the hidden sortBy value FIRST before cloning
     $('#sortBy').val($('#sortByDropdown').val());
     const formClass = this.className;

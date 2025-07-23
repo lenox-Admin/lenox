@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'session_expired' => 'Your session has expired. Please refresh the page and try again.',
+    'unauthorized_action' => 'You are not authorized to perform this action.',
+    'something_went_wrong' => 'Something went wrong. Please try again later.',
     'password_change_success' => 'Password changed successfully!',
     'primary_features' => 'Property Features',
     'login' => 'Login',
