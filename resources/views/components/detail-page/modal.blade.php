@@ -47,9 +47,9 @@
                     <!-- @if (!empty($ad->user->agent_logo))
                         <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo" style="width: 75px; float: left; border: 1px solid black; border-radius: 50%;">
                     @else
-                        <img src="{{ asset('assets/img/logo.svg') }}" alt="logo" style="width: 75px; float: left; border: 1px solid black;">
+                        <img src="{{ asset('assets/img/logo.png') }}" alt="logo" style="width: 75px; float: left; border: 1px solid black;">
                     @endif -->
-                    <img src="{{ asset('assets/img/logo.svg') }}" alt="logo" style="float: left; ">
+                    <img src="{{ asset('assets/img/logo.png') }}" alt="logo" style="float: left; ">
 
                     </div>
                     <div class="col-md-6">

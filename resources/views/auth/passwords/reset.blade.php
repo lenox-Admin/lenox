@@ -14,7 +14,7 @@
             <div class="row">
                 <div class="com-md-12 text-center">
                     <h1 class="title">Reset Password </h1>
-                    <img src="{{ asset('assets/img/logo.svg') }}" alt="Real Estate .com" />
+                    <img src="{{ asset('assets/img/logo.png') }}" alt="Real Estate .com" />
                 </div>
             </div>
             <div class="row">
