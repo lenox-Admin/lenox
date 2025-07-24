@@ -42,6 +42,19 @@
     #read-more-text {
         line-height: 169%;
     }
+
+    .user-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    /* .user-grid > div {
+        background: #fff;
+        border: 1px solid #eee;
+        padding: 10px;
+    } */
+
 </style>
 @endsection
 
@@ -188,9 +201,11 @@
         </section>
         <section class="agent-list-container">
             <div class="container">
-                <div class="row">
+                <div id="user-list" class="user-grid">
                     @foreach ($users as $user)
-                        <div class="col-lg-3 col-md-4 col-sm-6 col-12 equal-height">
+                        {{-- <div class="col-md-3 col-sm-6 col-12 equal-height"> --}}
+                        <div class="user-card equal-height">
+
                             <div class="agent-list">
                                 <div class="agent-name">
                                     <p>{{ @$user->first_name }}</p>
@@ -230,6 +245,9 @@
                             </div>
                         </div>
                     @endforeach
+                </div>
+                <div id="loading" style="display:none; text-align:center;">
+                    <img src="{{ asset('assets/img/loader.gif') }}" alt="Loading..." />
                 </div>
             </div>
         </section>
@@ -275,4 +293,45 @@
             });
         });
     </script>
+
+    <script>
+        let page = 1;
+        let isLoading = false;
+        let hasMorePages = true;
+
+        function loadMoreUsers() {
+            if (isLoading || !hasMorePages) return;
+            isLoading = true;
+            page++;
+
+            $('#loading').show();
+
+            $.ajax({
+                url: `{{ request()->url() }}?page=${page}&{!! http_build_query(request()->except('page')) !!}`,
+                type: 'GET',
+                success: function (response) {
+                    // If response is empty, stop further loading
+                    if ($.trim(response) === '') {
+                        hasMorePages = false;
+                        $('#loading').html('<p>---</p>');
+                    } else {
+                        $('#user-list').append(response);
+                        $('#loading').hide();
+                        isLoading = false;
+                    }
+                },
+                error: function () {
+                    $('#loading').hide();
+                    isLoading = false;
+                }
+            });
+        }
+
+        $(window).on('scroll', function () {
+            if ($(window).scrollTop() + $(window).height() >= $(document).height() - 300) {
+                loadMoreUsers();
+            }
+        });
+    </script>
+
 @endsection
