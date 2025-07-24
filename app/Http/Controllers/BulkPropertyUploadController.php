@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str as SupportStr;
 use Illuminate\Support\Facades\Storage;
 use App\Helpers\PropertyUploadHelper;
-use Illuminate\Support\Facades\Log;
+// use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 
 class BulkPropertyUploadController extends Controller
@@ -33,7 +33,7 @@ class BulkPropertyUploadController extends Controller
     public function handleUpload(BulkPropertyFileUploadRequest $request)
     {
 
-        Log::info('Bulk upload started.');
+        // Log::info('Bulk upload started.');
 
         $request->validate([
             'file' => 'required|mimes:csv,txt,xlsx|max:10240',
@@ -54,7 +54,7 @@ class BulkPropertyUploadController extends Controller
         $validRows = [];
 
         foreach ($rows as $index => $row) {
-            Log::info('Mapped Row', $row);
+            // Log::info('Mapped Row', $row);
 
             $originalCity = $row['City'] ?? null;
             $originalState = $row['State'] ?? null;
@@ -132,9 +132,9 @@ class BulkPropertyUploadController extends Controller
                 foreach ($validRows as $index => $row) {
                     try {
                         Ad::create($row);
-                        Log::info("Ad created", ['title' => $row['title']]);
+                        // Log::info("Ad created", ['title' => $row['title']]);
                     } catch (\Exception $e) {
-                        Log::error("Failed to create Ad", ['error' => $e->getMessage(), 'row' => $row]);
+                        // Log::error("Failed to create Ad", ['error' => $e->getMessage(), 'row' => $row]);
                         $errors[$index + 1][] = "DB insert error: " . $e->getMessage();
                     }
                 }

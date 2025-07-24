@@ -6,7 +6,7 @@ use App\Http\Requests\BulkAgentFileUploadRequest;
 use App\Http\Requests\BulkAgentUploadRequest;
 use App\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
+// use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
@@ -23,7 +23,7 @@ class BulkAgentUploadController extends Controller
 
     public function upload(BulkAgentFileUploadRequest $request)
     {
-        Log::info('Bulk Agent Upload Started');
+        // Log::info('Bulk Agent Upload Started');
 
         try {
             $file = $request->file('file');
@@ -166,7 +166,7 @@ class BulkAgentUploadController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            Log::error('Agent bulk upload failed: ' . $e->getMessage());
+            // Log::error('Agent bulk upload failed: ' . $e->getMessage());
 
             return response()->json([
                 'success' => 0,
