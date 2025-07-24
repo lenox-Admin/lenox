@@ -12,8 +12,8 @@ app(Schedule::class)->command('ads:check-expiry')->daily();
 app(Schedule::class)->command('ads:save-search-alert')->dailyAt('08:00');
 
 
-app(Schedule::class)->command('cronjob:test')->everyMinute(); //For testing purpose
-app(Schedule::class)->command('cron:test')->everyMinute();
+// app(Schedule::class)->command('cronjob:test')->everyMinute(); //For testing purpose
+// app(Schedule::class)->command('cron:test')->everyMinute();
 
 
 // Optional CLI command for fun
