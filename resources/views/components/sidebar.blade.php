@@ -101,7 +101,7 @@
       <li>
           <a href="{{ route('properties.bulk-upload.form') }}">
               <span class="menu-icon">
-                  <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="Icon" />
+                  <img src="{{ asset('assets/img/icon-bulk-upload.svg') }}" alt="Icon" />
               </span>
               Bulk Upload
           </a>

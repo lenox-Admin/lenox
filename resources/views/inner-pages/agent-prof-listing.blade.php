@@ -42,6 +42,19 @@
     #read-more-text {
         line-height: 169%;
     }
+
+    .user-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .user-grid > div {
+        background: #fff;
+        /* border: 1px solid #eee; */
+        /* padding: 10px; */
+    }
+
 </style>
 @endsection
 
@@ -189,6 +202,7 @@
         <section class="agent-list-container">
             <div class="container">
                 <div class="row">
+<<<<<<< Updated upstream
                     @foreach ($users as $user)
                         <div class="col-lg-3 col-md-4 col-sm-6 col-12 equal-height">
                             <div class="agent-list">
@@ -219,17 +233,58 @@
                                         <p class="experience">{{ $user->years_bus }} 
                                             @if ($user->years_bus == 1)
                                                 Year Experience
+=======
+                    {{-- <div id="user-list" class="row"> --}}
+                    <div id="user-list" class="user-grid">
+                        @foreach ($users as $user)
+                            {{-- <div class="col-md-3 col-sm-6 col-12 equal-height"> --}}
+                            <div class="user-card equal-height">
+
+                                <div class="agent-list">
+                                    <div class="agent-name">
+                                        <p>{{ @$user->first_name }}</p>
+                                        <p>{{ !empty($user->last_name) ? $user->last_name : null }}</p>
+                                    </div>
+                                    <div class="img-container">
+                                        <a href="javascript:;" class="save_as_favorite modern-save-indicator" data-id="{{ $user->id }}">
+                                            @if (!$user->is_my_favorite())
+                                                <img src="{{ asset('assets/img/heart-outline-red.svg') }}" alt="heart icon">
+>>>>>>> Stashed changes
                                             @else
-                                                Years Experience        
-                                            @endif 
-                                        </p>
-                                    @endif
-                                    <p class="contact">{{ formatPhoneNumber($user->mobile) }}</p>  
-                                    <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
+                                                <img src="{{ asset('assets/img/heart-filled-red.svg') }}" alt="heart icon">
+                                            @endif
+                                        </a>
+                                        <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" target="_blank">
+                                            <div class="owner-image">
+                                                <img src="{{ $user->get_photo() }}" alt="user image">
+                                            </div>
+                                            <div class="owner-company">
+                                                <img src="{{ $user->get_agent_logo() }}" alt="logo">
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="agent-info">
+                                        <h3>{{ ucwords($user->company) }}</h3>
+                                        @if (!empty($user->years_bus))
+                                            <p class="experience">{{ $user->years_bus }} 
+                                                @if ($user->years_bus == 1)
+                                                    Year Experience
+                                                @else
+                                                    Years Experience        
+                                                @endif 
+                                            </p>
+                                        @endif
+                                        <p class="contact">{{ formatPhoneNumber($user->mobile) }}</p>  
+                                        <a href="{{ ($user->is_agent()) ? route('agent_ad', $user->id) : route('prof_ad', $user->id) }}" target="_blank" class="btn btn-small btn-primary-bordered">VIEW PROFILE</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
+                    <div id="loading" style="display:none; text-align:center;">
+                        <img src="{{ asset('assets/img/loader.gif') }}" alt="Loading..." />
+                    </div>
+                    
                 </div>
             </div>
         </section>
@@ -275,4 +330,45 @@
             });
         });
     </script>
+
+    <script>
+        let page = 1;
+        let isLoading = false;
+        let hasMorePages = true;
+
+        function loadMoreUsers() {
+            if (isLoading || !hasMorePages) return;
+            isLoading = true;
+            page++;
+
+            $('#loading').show();
+
+            $.ajax({
+                url: `{{ request()->url() }}?page=${page}&{!! http_build_query(request()->except('page')) !!}`,
+                type: 'GET',
+                success: function (response) {
+                    // If response is empty, stop further loading
+                    if ($.trim(response) === '') {
+                        hasMorePages = false;
+                        $('#loading').html('<p>No more users</p>');
+                    } else {
+                        $('#user-list').append(response);
+                        $('#loading').hide();
+                        isLoading = false;
+                    }
+                },
+                error: function () {
+                    $('#loading').hide();
+                    isLoading = false;
+                }
+            });
+        }
+
+        $(window).on('scroll', function () {
+            if ($(window).scrollTop() + $(window).height() >= $(document).height() - 300) {
+                loadMoreUsers();
+            }
+        });
+    </script>
+
 @endsection

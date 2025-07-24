@@ -20,27 +20,40 @@ class CheckAdExpiry extends Command
         $today = Carbon::today();
         \Log::channel('expiry-emails')->info("------ Expiry Email Started ------ $today");
 
-        // Expire ads
+        // Step 1: Expire past-due ads
         Ad::where('end_date', '<', $today)
             ->where('status', '!=', 3)
             ->update(['status' => 3]);
 
-        // Ads expiring in 5 days
-        $reminderFiveDays = $today->copy()->addDays(5);
-        $reminderOneDay = $today->copy()->addDays(1);
-        $adsExpiringSoon = Ad::select('id', 'extend_token', 'end_date', 'status', 'user_id', 'slug', 'sale_type', 'price', 'title')
-            ->where(function ($query) use ($reminderFiveDays, $reminderOneDay) {
-                $query->whereDate('end_date', $reminderFiveDays)
-                    ->orWhereDate('end_date', $reminderOneDay);
-            })->with('media_img')->get();
-        foreach ($adsExpiringSoon as $ad) {
-            $ad->extend_token = Str::random(40); // Or 60 if you want longer
-            $ad->save();
-            if ($ad->user && $ad->user->email) {
-                \Log::channel('expiry-emails')->info('Email sent to: '.$ad->user->email." For Property : $ad->id");
+        // Step 2: Reminder Rules
+        $reminderRules = [
+            'residential_sale' => 30,
+            'residential_rental' => 15,
+            'commercial_rental' => 30,
+            'commercial_sale' => 60,
+        ];
 
-                Mail::to($ad->user->email)
-                    ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
+        foreach ($reminderRules as $category => $daysBeforeExpiry) {
+            $ads = Ad::where('category', $category)
+                ->where('status', '!=', 3)
+                ->whereDate('end_date', '>=', $today)
+                ->with('user', 'media_img')
+                ->get()
+                ->filter(function ($ad) use ($today, $daysBeforeExpiry) {
+                    $daysLeft = Carbon::parse($ad->end_date)->diffInDays($today);
+                    return $daysLeft <= $daysBeforeExpiry && $daysLeft % 7 === 0;
+                });
+
+            foreach ($ads as $ad) {
+                $ad->extend_token = Str::random(40);
+                $ad->save();
+
+                if ($ad->user && $ad->user->email) {
+                    \Log::channel('expiry-emails')->info('Email sent to: '.$ad->user->email." For Property : $ad->id");
+
+                    Mail::to($ad->user->email)
+                        ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
+                }
             }
         }
 

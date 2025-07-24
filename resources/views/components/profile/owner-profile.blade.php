@@ -53,6 +53,10 @@ input[type='file'] {
     border: none;
     color: #385399;
 }
+
+.profile-images .image-wrapper img{
+    border-radius: 0px;
+}
 </style>
 <div class="main-content">
 

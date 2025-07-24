@@ -591,22 +591,42 @@ class PropertyController extends Controller
             }
         }
 
-        // Extend the end_date by 50 days
-        $ad->end_date = Carbon::parse($ad->end_date)->addDays(50);
+        // Extend end_date based on category
+        switch ($ad->category) {
+            case 'residential_sale':
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(60);
+                break;
+
+            case 'residential_rental':
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(30);
+                break;
+
+            case 'commercial_rental':
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(30);
+                break;
+
+            case 'commercial_sale':
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(90);
+                break;
+
+            default:
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(50);
+        }
 
         // Invalidate the token
         $ad->extend_token = null;
         $ad->save();
 
         if (Auth::check()) {
-            return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully extended by 50 days!');
+            return redirect()->route('new-dashboard.property.list')->with('success', 'Your ad has been successfully extended!');
         } else {
             return redirect()->route('login')->with(
                 'success',
-                'Your ad has been successfully extended by 50 days!Please login to check your property.'
+                'Your ad has been successfully extended! Please login to check your property.'
             );
         }
     }
+
 
     public function disablePropertyFromEmail(Request $request, ?Ad $ad, $token): RedirectResponse
     {

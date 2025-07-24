@@ -83,59 +83,61 @@ class PagesController extends Controller
      *
      * @param  mixed  $pageSlug
      */
-    public function getUserListingPages(Request $request, $pageSlug): View
+
+    public function getUserListingPages(Request $request, $pageSlug)
     {
-        $users = User::select(
+        $query = User::select(
             'id', 'name', 'user_type', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description',
             'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5',
             'mh', 'th', 'wh', 'rh', 'fh', 'twitter', 'facebook', 'instagram', 'first_name', 'last_name'
         );
+
         if ($request->user_type) {
-            $users->where('user_type', $request->user_type);
+            $query->where('user_type', $request->user_type);
         }
         if ($request->category) {
-            $users->where('category', $request->category);
+            $query->where('category', $request->category);
         }
         if ($request->subcat) {
-            $users->where('subcat', $request->subcat);
+            $query->where('subcat', $request->subcat);
         }
 
         if (! empty($request->street_number)) {
-            $users->where(function ($query) use ($request) {
-                $query->where('street_num', 'LIKE', "%$request->street_number%")
-                    ->where('street_name', 'LIKE', "%$request->street_name%")
-                    ->where('street_type', 'LIKE', "%$request->street_type%")
-                    ->where('city', 'LIKE', "%{$request->city}%");
-                // ->Where('zipcode', $request->zipcode);
+            $query->where(function ($q) use ($request) {
+                $q->where('street_num', 'LIKE', "%{$request->street_number}%")
+                ->where('street_name', 'LIKE', "%{$request->street_name}%")
+                ->where('street_type', 'LIKE', "%{$request->street_type}%")
+                ->where('city', 'LIKE', "%{$request->city}%");
             });
         } elseif ($request->city || $request->state || $request->zipcode) {
             if ($request->city) {
-                $users->where('city', 'LIKE', "%{$request->city}%");
+                $query->where('city', 'LIKE', "%{$request->city}%");
             }
             if ($request->state) {
-                $users->where('state', 'LIKE', "%{$request->state}%");
+                $query->where('state', 'LIKE', "%{$request->state}%");
             }
             if ($request->zipcode) {
-                $users->where('zip', 'LIKE', "%{$request->zipcode}%");
+                $query->where('zip', 'LIKE', "%{$request->zipcode}%");
             }
         } elseif (! empty($request->q)) {
-            $users->where(function ($query) use ($request) {
-                $query->where('name', 'LIKE', "%{$request->q}%")
-                    ->orWhere('zip', 'LIKE', "%{$request->q}%");
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'LIKE', "%{$request->q}%")
+                ->orWhere('zip', 'LIKE', "%{$request->q}%");
             });
         }
 
-        if($request->input('city') != ""){
-            $cityName = $request->input('city');
-        }else{
-            $cityName = "United States";
+        $cityName = $request->input('city') ?: 'United States';
+
+        // Paginate: 20 per page
+        $users = $query->paginate(20);
+
+        if ($request->ajax()) {
+            return view('partials.user-cards', compact('users'))->render();
         }
 
-        $users = $users->get();
-
-        return view('inner-pages.agent-prof-listing', ['users' => $users, 'pageSlug' => $pageSlug, 'cityName' => $cityName]);
-        // return view($this->theme . $pageSlug, compact('users'));
+        return view('inner-pages.agent-prof-listing', compact('users', 'pageSlug', 'cityName'));
     }
+
 
     public function agentAd(User $user): View
     {
