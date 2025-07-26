@@ -191,7 +191,9 @@ $(document).on('ready', function() {
         // Validate Zip Code fields if needed
         $(form).find('.zipcode-input').each(function() {
             const zipValue = $(this).val().trim();
-            if (zipValue && !isValidZip(zipValue)) { // Validate only if there's a value
+
+            if (!zipValue || !isValidZip(zipValue)) {
+                // Show error if empty OR invalid
                 $(this).addClass('is-invalid');
                 $(this).next('.invalid-feedback').show();
                 valid = false;
@@ -200,6 +202,7 @@ $(document).on('ready', function() {
                 $(this).next('.invalid-feedback').hide();
             }
         });
+
 
         // Validate Year fields if needed
         $(form).find('.validate-year').each(function() {

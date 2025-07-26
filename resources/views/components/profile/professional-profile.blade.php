@@ -63,6 +63,10 @@
         border-radius: 14px;
         border: 1px solid #1c3880;
     }
+
+    .profile-images .image-wrapper img{
+        border-radius: 0px;
+    }
 </style>
 
 <!-- Required -->

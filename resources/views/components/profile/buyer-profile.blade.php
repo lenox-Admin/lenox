@@ -1,3 +1,10 @@
+ <style>
+    .profile-images .image-wrapper img{
+        border-radius: 0px;
+    }
+    
+ </style>
+ 
  <div class="main-content">
      <h1 class="text-center">My Profile</h1>
      <button class="btn btn-lg edit-button editProfileBtn">Edit</button>
