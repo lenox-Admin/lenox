@@ -10,7 +10,6 @@ return [
     'Street Name' => 'street_name',
     'Street Type' => 'street_type',
     'Zipcode' => 'zipcode',
-    'Neighborhood' => 'neighborhood',
     'City' => 'city_id',
     'State' => 'state_id',
     'Bedrooms' => 'beds',
@@ -30,4 +29,5 @@ return [
     'Space Available In Sq Ft' => 'space_available',
     'Building Size in Sq Ft' => 'building_size',
     'Commercial Sale Type' => 'comm_type',
+    'Lot Size Unit(sq_ft/acre)' => 'lot_size_unit'
 ];

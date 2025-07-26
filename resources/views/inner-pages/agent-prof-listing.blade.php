@@ -313,7 +313,7 @@
                     // If response is empty, stop further loading
                     if ($.trim(response) === '') {
                         hasMorePages = false;
-                        $('#loading').html('<p>---</p>');
+                        $('#loading').html('<p></p>');
                     } else {
                         $('#user-list').append(response);
                         $('#loading').hide();

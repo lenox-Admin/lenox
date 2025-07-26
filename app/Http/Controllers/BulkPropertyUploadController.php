@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use App\Ad;
+use Auth;
 use App\City;
 use App\State;
 use App\User;
@@ -23,6 +24,10 @@ class BulkPropertyUploadController extends Controller
 {
     public function showUploadForm()
     {
+        $userData = Auth::user();
+        if (! $userData) {
+            return redirect()->route('login')->with('error', 'Please log in first.');
+        }
         $allowedEmails = ['admin.lenoxproperty@yopmail.com', 'admin.lenox@yopmail.com', 'owner0099@email.com'];
         if (!in_array(auth()->user()->email, $allowedEmails)) {
             abort(403, 'Unauthorized access');
@@ -100,7 +105,7 @@ class BulkPropertyUploadController extends Controller
             }
 
             // Slug, status, and dates
-            $row['slug'] = \Str::slug($row['title'] ?? uniqid());
+            $row['slug'] = 'lenox-property-' . \Str::random(10);
             $row['start_date'] = now();
             $row['status'] = 0;
 
@@ -115,14 +120,18 @@ class BulkPropertyUploadController extends Controller
             $duration = $categoryDurations[$row['category']] ?? 30;
             $row['end_date'] = now()->addDays($duration);
 
-            // Validate
+            $trimmedRow = collect($row)->map(function ($value) {
+                return is_string($value) ? trim($value) : $value;
+            })->toArray();
+
             $rules = (new BulkPropertyUploadRequest())->rules($row['category'] ?? null);
-            $validator = \Validator::make($row, $rules);
+            $validator = \Validator::make($trimmedRow, $rules);
+
 
             if ($validator->fails()) {
                 $errors[$index + 1] = $validator->errors()->all();
             } else {
-                $validRows[] = $row;
+                $validRows[] = $trimmedRow;
             }
         }
 
