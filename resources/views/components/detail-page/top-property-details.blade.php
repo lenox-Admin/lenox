@@ -14,9 +14,7 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 'style' => !empty(\App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style])
                     ? \App\Constants::PROPERTY_STYLE['Single-Family'][$ad->style] : null,
-                'lot_size' => $ad->lot_size
-                        ? number_format($ad->lot_size) . ' ' . $ad->lot_size_unit_text . ' Lot'
-                        : null,
+                'lot_size' => $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') . ' ' . $ad->lot_size_unit_text . ' Lot' : null,
                 'heating_type' => $ad->heating_type ? $ad->heating_type . ' Heat' : "No Heat",
             ];
         } elseif ($ad->sale_type == 'Rental') {
@@ -37,7 +35,7 @@
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
                 // 'townhouse' => 'Townhouse',
                 'type' => !empty($ad->property_type_text) ? $ad->property_type_text : null,
-                'lot_size' => $ad->lot_size ? "$ad->lot_size $ad->lot_size_unit_text Lot" : null,
+                'lot_size' => $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') . ' ' . $ad->lot_size_unit_text . ' Lot' : null,
                 'heat' => $ad->heating_type ? $ad->heating_type . ' Heat' : null,
                 'tax_year' => $ad->tax_year ? "Tax Year {$ad->tax_year}" : null,
             ];
@@ -55,16 +53,15 @@
                 'lease_type' => $ad->lease_type ? "{$ad->lease_type} Lease" : null,
                 'building_size' => $ad->building_size ? number_format($ad->building_size) . ' Sq ft Bldg' : null,
                 'year_built' => 'Built ' . $ad->year_built,
-                'lot_size' => $ad->lot_size ? number_format($ad->lot_size) . " {$ad->lot_size_unit_text} Lot" : null,
+                'lot_size' => $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') . ' ' . $ad->lot_size_unit_text . ' Lot' : null,
             ];
         } elseif ($ad->sale_type == 'Commercial_Sale') {
             $properties = [
                 'year_built' => 'Built ' . $ad->year_built,
                 'stories' => $ad->stories ? "{$ad->stories} Stories" : null,
                 'taxes' => 'Taxes $' . number_format($ad->taxes),
-                'lot_size' => $ad->lot_size
-                        ? number_format($ad->lot_size) . ' ' . $ad->lot_size_unit_text . ' Lot'
-                        : null,
+                'lot_size' => $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') . ' ' . $ad->lot_size_unit_text . ' Lot' : null,
+
                 'tax_year' => $ad->tax_year ? "$ad->tax_year Tax Year": null,
                 'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             ];

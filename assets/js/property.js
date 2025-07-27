@@ -191,9 +191,7 @@ $(document).on('ready', function() {
         // Validate Zip Code fields if needed
         $(form).find('.zipcode-input').each(function() {
             const zipValue = $(this).val().trim();
-
-            if (!zipValue || !isValidZip(zipValue)) {
-                // Show error if empty OR invalid
+            if (zipValue && !isValidZip(zipValue)) { // Validate only if there's a value
                 $(this).addClass('is-invalid');
                 $(this).next('.invalid-feedback').show();
                 valid = false;
@@ -202,7 +200,6 @@ $(document).on('ready', function() {
                 $(this).next('.invalid-feedback').hide();
             }
         });
-
 
         // Validate Year fields if needed
         $(form).find('.validate-year').each(function() {
@@ -293,6 +290,22 @@ $(document).on('ready', function() {
             $(this).val(0);
         }
     });
+
+    $(document).on('input', '#lot_size', function () {
+        let val = $(this).val();
+
+        // Allow only digits and one dot
+        val = val.replace(/[^0-9.]/g, '');
+
+        // Ensure only one dot exists
+        const parts = val.split('.');
+        if (parts.length > 2) {
+            val = parts[0] + '.' + parts[1]; // remove extra dots
+        }
+
+        $(this).val(val);
+    });
+
 
     function removeCommaInNum() {
         $("input[data-type='number']").each(function() {

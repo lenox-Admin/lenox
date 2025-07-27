@@ -16,7 +16,7 @@
                 ? \App\Constants::HEATING_FUEL[$ad->heating_fuel] . " Heat" : 'No Heat Fuel',
             'sewer' => $ad->sewer_detail_text,
 
-            'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
+            'basement_type' => $ad->basement_type === 'none' ? 'No Basement' : (isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . ' Basement' : null),
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
                 ? \App\Constants::COOLING_TYPE[$ad->cooling] . " A/C" : null,
@@ -45,7 +45,7 @@
             'hw_fuel' => $ad->hw_fuel ? "{$ad->hw_fuel} Hot Water" : null,
             'owner_inc' => !empty($ad->owner_inc) ? "$ad->owner_inc Income/yr" : null,
 
-            'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
+            'basement_type' => $ad->basement_type === 'none' ? 'No Basement' : (isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . ' Basement' : null),
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
             'owner_exp' => !empty($ad->owner_exp) ? "$ad->owner_exp Expenses/yr" : null,
@@ -125,7 +125,7 @@
             'hw_fuel' => ($ad->hw_fuel && $ad->hw_fuel != 'None') ? "{$ad->hw_fuel} Hot Water" : 'No Hot Water',
             'below' => $ad->below ? "$ad->below Below Grade Sq Ft" : null,
 
-            'basement_type' => isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . " Basement" : null,
+            'basement_type' => $ad->basement_type === 'none' ? 'No Basement' : (isset(\App\Constants::BASEMENT_TYPE[$ad->basement_type]) ? \App\Constants::BASEMENT_TYPE[$ad->basement_type] . ' Basement' : null),
             'assessment' => $ad->assessment ? "Assessment $" . number_format($ad->assessment) : null,
             'water' => $ad->water_detail_text,
             'cooling' => (isset(\App\Constants::COOLING_TYPE[$ad->cooling]) && $ad->cooling != 'none')
