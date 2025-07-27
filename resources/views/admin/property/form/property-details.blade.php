@@ -114,9 +114,7 @@
                                                             <div class="form-group">
                                                                 <label for="lot_size" class="form-label">Lot Size *</label>
                                                                 <div class="input-group ">
-                                                                    {{-- <input type="text" data-type="number" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size ?? null }}"  required> --}}
-
-                                                                    <input type="text" data-allow-decimal="true" class="form-control" id="lot_size" name="lot_size" value="{{ rtrim(rtrim(number_format($ad->lot_size ?? '', 2, '.', ''), '0'), '.') }}" placeholder="Enter lot size" required>
+                                                                    <input type="text" class="form-control" id="lot_size" name="lot_size" placeholder="Enter lot size" value="{{ $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') : '' }}" required>
 
                                                                     <select class="form-control lot-size-unit" id="lot_size_unit" name="lot_size_unit">
                                                                         <option value="sq_ft" selected>Sq Ft.</option>
