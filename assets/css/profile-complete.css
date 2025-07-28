@@ -241,7 +241,11 @@ input[type='file'] {
 .day-selector, .day-hours{
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Align label and inputs */
+    justify-content: flex-start;/* Align label and inputs */
+}
+
+.day-hours{ 
+    justify-content: space-around;
 }
 
 .day-hours{

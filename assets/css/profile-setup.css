@@ -220,6 +220,14 @@ label span {
     }
 }
 
+.days-name {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
 /* Main container with border-radius */
 .success-custom-box {
     border: 1px solid rgba(128, 128, 128, 0.5);
@@ -342,6 +350,9 @@ label span {
     }
     .day-selector, .day-hours {
         flex-direction: column;
+    }
+    .hours-selector .day-hours label {
+        text-align: center;
     }
     .success-custom-box {
         padding: 30px 30px;

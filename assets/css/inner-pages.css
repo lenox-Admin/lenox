@@ -1987,10 +1987,6 @@ section.landing-section3.do-homework {
   margin-bottom: 0;
 }
 
-.agent-list .agent-info .btn.btn-small.btn-primary-bordered {
-  margin-top: 0;
-}
-
 .agent-video-container iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -3026,6 +3022,10 @@ section.landing-section3.do-homework {
   .state-resource-container .btn{
     text-wrap: wrap;
     text-align: left;
+  }
+  
+  .agent-list .agent-info .btn.btn-small.btn-primary-bordered {
+    margin-top: 0;
   }
 }
 .no-scroll {
