@@ -37,7 +37,7 @@
     .agent-list .agent-info { 
         justify-content: normal;
         box-sizing: border-box;
-        max-height: 140px;
+        min-height: 140px;
     }
     #read-more-text {
         line-height: 169%;
