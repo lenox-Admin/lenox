@@ -55,10 +55,6 @@
         padding: 10px;
     } */
 
-    .agent-list .agent-name .profUser{
-
-    }
-
 </style>
 @endsection
 
@@ -261,9 +257,10 @@
                         </div>
                     @endforeach
                 </div>
-                <div id="loading" style="display:none; text-align:center;">
-                    <img src="{{ asset('assets/img/loader.gif') }}" alt="Loading..." />
+                <div id="loading" style="display: none; text-align: center;">
+                    <div id="lottie-loader" style="width: 73px; height: 73px; margin: 0 auto;"></div>
                 </div>
+
             </div>
         </section>
     </main>
@@ -272,9 +269,26 @@
 @section('page-js')
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
 
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lottie.loadAnimation({
+                container: document.getElementById('lottie-loader'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: '{{ asset("assets/animations/loader.json") }}' // Adjust path to your JSON
+            });
+        });
+
+        $('#loading').show();
+        $('#loading').hide();
+    </script>
+
     <script>
         $(function(){
             $(".save_as_favorite").click(function(){

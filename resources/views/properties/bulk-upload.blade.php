@@ -256,15 +256,33 @@
 
 <script>
     $(document).ready(function () {
-        // Display selected file names
+        function validateFileType(fileName) {
+            const allowedExtensions = ['csv', 'xlsx', 'xls'];
+            const fileExt = fileName.split('.').pop().toLowerCase();
+            return allowedExtensions.includes(fileExt);
+        }
+
+        function handleFileChange(inputSelector, labelSelector, responseSelector) {
+            const input = $(inputSelector)[0];
+            const file = input.files[0];
+            const fileName = file?.name || 'No file chosen';
+            $(labelSelector).text(fileName);
+
+            if (file && !validateFileType(fileName)) {
+                $(responseSelector).html('<div class="alert alert-danger">Invalid file type. Only CSV or Excel (xlsx, xls) files are allowed.</div>');
+                $(inputSelector).val('');
+                $(labelSelector).text('No file chosen');
+            } else {
+                $(responseSelector).html('');
+            }
+        }
+
         $('#agent_file').on('change', function () {
-            const fileName = this.files[0]?.name || 'No file chosen';
-            $('#agent-file-name').text(fileName);
+            handleFileChange('#agent_file', '#agent-file-name', '#agent-response');
         });
 
         $('#property_file').on('change', function () {
-            const fileName = this.files[0]?.name || 'No file chosen';
-            $('#property-file-name').text(fileName);
+            handleFileChange('#property_file', '#property-file-name', '#property-response');
         });
 
         function uploadFile(formId, fileInputId, progressBarId, responseDivId, uploadUrl) {
@@ -275,7 +293,7 @@
             }
 
             const formData = new FormData();
-            formData.append('file', fileInput.files[0]); // name must be "file" for backend
+            formData.append('file', fileInput.files[0]);
             formData.append('_token', $('input[name="_token"]').val());
 
             $(progressBarId).css('width', '0%').text('0%');
@@ -323,11 +341,6 @@
                         $(progressBarId).closest('#progressContainer').fadeOut();
                     }, 1000);
                 },
-                // error: function () {
-                //     $(responseDivId).html('<div class="alert alert-danger">An error occurred. Please try again.</div>');
-                //     $(progressBarId).closest('#progressContainer').fadeOut();
-                // }
-
                 error: function (xhr) {
                     let errorMessage = '<div class="alert alert-danger"><strong>Error:</strong><ul>';
 
@@ -348,7 +361,6 @@
                     $(responseDivId).html(errorMessage);
                     $(progressBarId).closest('#progressContainer').fadeOut();
                 }
-
             });
         }
 

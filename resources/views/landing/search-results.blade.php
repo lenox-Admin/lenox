@@ -377,6 +377,9 @@
             $("#submitFilter").find(`input[name="${name}"]`).remove();
         });
 
+        // Submit the form programmatically
+        document.querySelector('form.moreFilters').submit();
+        location.reload();
     });
 
     document.getElementById('reset-price').addEventListener('click', function(e) {

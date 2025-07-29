@@ -1,4 +1,19 @@
-@if (!empty($ad->multi_type))    
+@php
+    $hasUnitData = false;
+
+    if (!empty($ad->multi_type)) {
+        foreach (range(1, $ad->total_units) as $unitNo) {
+            $key = ($unitNo > 1) ? $unitNo : null;
+
+            if (!empty($ad->{"multi_beds$key"}) || !empty($ad->{"multi_baths$key"}) || !empty($ad->{"multi_sqft$key"})) {
+                $hasUnitData = true;
+                break;
+            }
+        }
+    }
+@endphp
+
+@if ($hasUnitData)
     <div class="row unit-info">
         <div class="col-md-12">
             <h3>Unit Information</h3>

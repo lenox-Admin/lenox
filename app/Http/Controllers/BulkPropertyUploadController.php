@@ -59,6 +59,10 @@ class BulkPropertyUploadController extends Controller
         $validRows = [];
 
         foreach ($rows as $index => $row) {
+            //Skip rows where all fields are empty
+            if (empty(trim(implode('', array_map('trim', $row))))) {
+                continue;
+            }
             // Log::info('Mapped Row', $row);
 
             $originalCity = $row['City'] ?? null;
