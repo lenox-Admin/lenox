@@ -80,6 +80,7 @@ class PropertyController extends Controller
      *
      * @param  mixed  $currentStep
      */
+
     public function store(Request $request, $currentStep): JsonResponse
     {
         try {
@@ -90,9 +91,21 @@ class PropertyController extends Controller
 
             return response()->json(['success' => true, 'data' => $ad], 200);
         } catch (\Exception $e) {
-            Log::error($e);
+            Log::error('Property store error: ' . $e->getMessage(), [
+                'userId' => auth()->id(),
+                'step' => $currentStep,
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            // JsonResponse type requirement
+            return response()->json([
+                'success' => false,
+                'message' => 'An unexpected error occurred while saving. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
+
 
     /**
      * update

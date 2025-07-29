@@ -79,6 +79,11 @@ class BulkAgentUploadController extends Controller
             foreach ($rows as $index => $row) {
                 $rowNumber = $index + 1;
 
+                //Skip rows that are completely empty
+                if (empty(trim(implode('', array_map('trim', $row))))) {
+                    continue;
+                }
+
                 $mappedRow = [];
                 foreach ($mapping as $header => $dbField) {
                     $mappedRow[$dbField] = trim($row[$header] ?? '');

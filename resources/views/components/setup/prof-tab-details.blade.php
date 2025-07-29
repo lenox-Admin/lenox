@@ -61,8 +61,8 @@
         </div>
         <div class="col-sm-6">
             <div class="form-group">
-                <label for="street-type-id-2" class="form-label">Street Type *</label>
-                <input type="text" id="street-type-id-2" class="form-control" name="street_type" placeholder="ex: Avenue" required>
+                <label for="street-type-id-2" class="form-label">Street Type</label>
+                <input type="text" id="street-type-id-2" class="form-control" name="street_type" placeholder="ex: Avenue">
                 <div class="invalid-feedback">Please select a street type.</div>
             </div>
         </div>

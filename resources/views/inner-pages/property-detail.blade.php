@@ -110,6 +110,7 @@
                 @include('components.detail-page.property-details')
                 {{-- @include('components.detail-page.appliances') --}}
             @else
+                @include('components.detail-page.additional-attachments')
                 @include('components.detail-page.property-details')
             @endif
 

@@ -258,6 +258,7 @@ class SearchService
             'priceHL' => ['price', 'desc'],      // Price High to Low
             'priceLH' => ['price', 'asc'],       // Price Low to High
             'square_unit_space' => ['square_unit_space', 'desc'], // Sq. Footage
+            'building_size' => ['building_size', 'desc'] //building size for commercial rent and sale
         ];
 
         // Default to 'desc' if sortBy is invalid
@@ -268,6 +269,8 @@ class SearchService
                 WHEN lot_size_unit = 'acre' THEN lot_size * 43560
                 ELSE lot_size
             END) DESC");
+        }elseif ($sortBy === 'building_size') {
+            $ads = $ads->orderByRaw("CAST(building_size AS UNSIGNED) DESC");
         } else {
             $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
             $ads = $ads->orderBy($orderBy[0], $orderBy[1]);

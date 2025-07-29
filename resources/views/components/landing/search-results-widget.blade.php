@@ -19,14 +19,22 @@
         <div class="record-filter-block">
             <div class="sort-block">Sort
                 <select class="form-control" name="sortBy" id="sortByDropdown" onchange="adjustWidth(this)">
+
                     @php
                         $sortOptions = [
                             'desc' => 'Newest',
                             'priceHL' => 'Price (High to Low)',
                             'priceLH' => 'Price (Low to High)',
                             'lot_size' => 'Lot Size',
-                            'square_unit_space' => 'Sq. Footage'
                         ];
+
+                        $firstAd = $ads->first();
+                        if ($firstAd && ($firstAd->category == 'commercial_sale' || $firstAd->category == 'commercial_rental')) {
+                            $sortOptions['building_size'] = 'Sq. Footage';
+                        } else {
+                            $sortOptions['square_unit_space'] = 'Sq. Footage';
+                        }
+
                         $selectedSort = request('sortBy', 'desc');
                     @endphp
         

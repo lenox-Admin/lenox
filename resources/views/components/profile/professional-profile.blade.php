@@ -664,8 +664,8 @@
                             <div class="invalid-feedback">Please enter a valid street name</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <label class="form-label">Street Type *</label>
-                            <input type="text" class="form-control" placeholder="ex: Avenue" name="street_type" id="street_type" value="{{ $userData->street_type }}" required>
+                            <label class="form-label">Street Type</label>
+                            <input type="text" class="form-control" placeholder="ex: Avenue" name="street_type" id="street_type" value="{{ $userData->street_type }}">
                             <div class="invalid-feedback">Please enter a valid street type</div>
                         </div>
                         <div class="col-md-3 mb-3">
