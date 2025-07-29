@@ -61,7 +61,7 @@ class BulkPropertyUploadRequest extends FormRequest
                 $mapping['Sq Footage'] ?? 'square_unit_space' => 'nullable|integer',
                 $mapping['Lot Sq Footage'] ?? 'lot_size' => 'nullable|numeric',
                 $mapping['Lot Size Unit(sq_ft/acre)'] ?? 'lot_size_unit' => 'nullable|in:sq_ft,acre',
-                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer',
+                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer|max:' . now()->year,
                 $mapping['Taxes'] ?? 'taxes' => 'nullable|integer',
                 $mapping['Assessment'] ?? 'assessment' => 'nullable|integer',
                 $mapping['Basement Type'] ?? 'basement_type' => 'nullable|in:none,crawl,full,partially,finished',
@@ -88,11 +88,11 @@ class BulkPropertyUploadRequest extends FormRequest
 
         if ($category === 'commercial_rental') {
             $rules = [
-                $mapping['PropertyType'] ?? 'type' => 'nullable|in:all,health,industrial,office,retail,other',
+                $mapping['PropertyType'] ?? 'type' => 'nullable|in:all,health,industrial,office,retail,other,restaurant',
                 $mapping['Lot Sq Footage'] ?? 'lot_size' => 'nullable|numeric',
                 $mapping['Lot Size Unit(sq_ft/acre)'] ?? 'lot_size_unit' => 'nullable|in:sq_ft,acre',
                 $mapping['Space Available In Sq Ft'] ?? 'space_available' => 'nullable|integer',
-                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer',
+                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer|max:' . now()->year,
             ];
 
             return array_merge($baseRules, $rules);
@@ -101,7 +101,7 @@ class BulkPropertyUploadRequest extends FormRequest
         if ($category === 'commercial_sale') {
             $rules = [
                 $mapping['Commercial Sale Type'] ?? 'comm_type' => 'nullable|in:multi-family,industrial,health,hotel,mixed use,all,office,other',
-                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer',
+                $mapping['Year Built'] ?? 'year_built' => 'nullable|integer|max:' . now()->year,
                 $mapping['Taxes'] ?? 'taxes' => 'nullable|integer',
                 $mapping['Assessment'] ?? 'assessment' => 'nullable|integer',
                 $mapping['Lot Sq Footage'] ?? 'lot_size' => 'nullable|numeric',

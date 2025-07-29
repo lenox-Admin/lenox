@@ -58,6 +58,10 @@ class BulkPropertyUploadController extends Controller
         $errors = [];
         $validRows = [];
 
+        // Get mapping and reverse mapping for field <-> label
+        $headerToDbField = config('property_upload_mapping');
+        $dbFieldToHeader = array_flip($headerToDbField);
+
         foreach ($rows as $index => $row) {
             //Skip rows where all fields are empty
             if (empty(trim(implode('', array_map('trim', $row))))) {
@@ -81,7 +85,7 @@ class BulkPropertyUploadController extends Controller
                 $row['user_id'] = $user->id;
                 unset($row['_user_email']);
             } else {
-                $errors[$index + 1][] = "The email field is required.";
+                $errors[$index + 1][] = "The Email field is required.";
                 continue;
             }
 
@@ -108,12 +112,11 @@ class BulkPropertyUploadController extends Controller
                 $row['sale_type'] = $saleTypeMap[$row['category']];
             }
 
-            // Slug, status, and dates
+            // Add slug, start_date, status, end_date
             $row['slug'] = 'lenox-property-' . \Str::random(10);
             $row['start_date'] = now();
             $row['status'] = 0;
 
-            // Set end_date based on category
             $categoryDurations = [
                 'residential_sale'   => 100,
                 'residential_rental' => 45,
@@ -128,9 +131,18 @@ class BulkPropertyUploadController extends Controller
                 return is_string($value) ? trim($value) : $value;
             })->toArray();
 
+            // Validation rules
             $rules = (new BulkPropertyUploadRequest())->rules($row['category'] ?? null);
-            $validator = \Validator::make($trimmedRow, $rules);
 
+            // Build custom attribute names from config
+            $customAttributes = [];
+            foreach ($rules as $field => $rule) {
+                if (isset($dbFieldToHeader[$field])) {
+                    $customAttributes[$field] = $dbFieldToHeader[$field];
+                }
+            }
+
+            $validator = \Validator::make($trimmedRow, $rules, [], $customAttributes);
 
             if ($validator->fails()) {
                 $errors[$index + 1] = $validator->errors()->all();
@@ -145,20 +157,18 @@ class BulkPropertyUploadController extends Controller
                 foreach ($validRows as $index => $row) {
                     try {
                         Ad::create($row);
-                        // Log::info("Ad created", ['title' => $row['title']]);
                     } catch (\Exception $e) {
-                        // Log::error("Failed to create Ad", ['error' => $e->getMessage(), 'row' => $row]);
                         $errors[$index + 1][] = "DB insert error: " . $e->getMessage();
                     }
                 }
             });
         }
+
         return response()->json([
             'success' => count($validRows),
             'errors' => $errors,
         ]);
     }
-
 
     private function parseCsv($filepath)
     {

@@ -247,7 +247,7 @@ Route::get('videographerlisting', [AdsController::class, 'videographerlisting'])
 
 // Route::get('open-houses', ['as' => 'open-houses', 'uses'=>'AdsController@openhouses']);
 Route::get('/open-houses', [PagesController::class, 'openhouses']);
-Route::get('open-house-rhode-island-', [AdsController::class, 'openhouselisting'])->name('open-house');
+Route::get('open-house', [AdsController::class, 'openhouselisting'])->name('open-house');
 
 Route::get('service/{slug}', [AdsController::class, 'serviceAd'])->name('service_ad');
 
