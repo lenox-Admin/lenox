@@ -11,7 +11,13 @@ class PropertyUploadHelper
 
         foreach ($row as $header => $value) {
             $trimmedHeader = trim($header);
-            $key = $mapping[$trimmedHeader] ?? $trimmedHeader; // Fallback to original
+
+            // Skip if header is null or empty
+            if ($trimmedHeader === '' || $trimmedHeader === null) {
+                continue;
+            }
+
+            $key = $mapping[$trimmedHeader] ?? $trimmedHeader;
             $mapped[$key] = $value;
         }
 

@@ -55,6 +55,10 @@
         padding: 10px;
     } */
 
+    #loading {
+        transition: opacity 0.4s ease;
+    }
+
 </style>
 @endsection
 
@@ -281,7 +285,7 @@
                 renderer: 'svg',
                 loop: true,
                 autoplay: true,
-                path: '{{ asset("assets/animations/loader.json") }}' // Adjust path to your JSON
+                path: '/assets/animations/loader.json' // Adjust path to your JSON
             });
         });
 
@@ -330,23 +334,28 @@
 
         function loadMoreUsers() {
             if (isLoading || !hasMorePages) return;
+
             isLoading = true;
             page++;
 
-            $('#loading').show();
+            $('#loading').show(); // Show loader before AJAX
 
             $.ajax({
                 url: `{{ request()->url() }}?page=${page}&{!! http_build_query(request()->except('page')) !!}`,
                 type: 'GET',
                 success: function (response) {
-                    // If response is empty, stop further loading
-                    if ($.trim(response) === '') {
+                    const trimmed = $.trim(response);
+
+                    if (trimmed === '') {
                         hasMorePages = false;
                         $('#loading').html('<p></p>');
                     } else {
-                        $('#user-list').append(response);
-                        $('#loading').hide();
-                        isLoading = false;
+                        $('#user-list').append(trimmed);
+
+                        setTimeout(function () {
+                            $('#loading').hide();
+                            isLoading = false;
+                        }, 400);
                     }
                 },
                 error: function () {
@@ -361,6 +370,7 @@
                 loadMoreUsers();
             }
         });
+
     </script>
 
 @endsection
