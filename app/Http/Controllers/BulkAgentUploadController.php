@@ -61,20 +61,8 @@ class BulkAgentUploadController extends Controller
             $validRows = [];
             $successfulInsertCount = 0;
 
-            $mapping = [
-                'First Name' => 'first_name',
-                'Last Name' => 'last_name',
-                'Street Number' => 'street_num',
-                'Street Name' => 'street_name',
-                'Street Type' => 'street_type',
-                'Zipcode' => 'zip',
-                'Unit Number' => 'unit_no',
-                'City' => 'city',
-                'State' => 'state',
-                'Office Number' => 'mobile',
-                'Company Name' => 'company',
-                'Email' => 'email',
-            ];
+            $mapping = config('agent_upload_mapping');
+            $reverseMapping = array_flip($mapping);
 
             foreach ($rows as $index => $row) {
                 $rowNumber = $index + 1;
@@ -120,8 +108,7 @@ class BulkAgentUploadController extends Controller
                 $mappedRow['active_status'] = '1';
                 $mappedRow['name'] = trim(($mappedRow['first_name'] ?? '') . ' ' . ($mappedRow['last_name'] ?? ''));
 
-
-                $validator = \Validator::make($mappedRow, [
+                $validationRules = [
                     'first_name' => 'required|string|max:10',
                     'last_name' => 'required|string|max:10',
                     'email' => 'required|email|unique:users,email',
@@ -134,7 +121,16 @@ class BulkAgentUploadController extends Controller
                     'unit_no' => 'nullable',
                     'city' => 'nullable|exists:cities,city_name',
                     'state' => 'nullable|exists:states,state_name',
-                ]);
+                ];
+
+                $customAttributes = [];
+                foreach ($validationRules as $field => $rule) {
+                    if (isset($reverseMapping[$field])) {
+                        $customAttributes[$field] = $reverseMapping[$field];
+                    }
+                }
+
+                $validator = \Validator::make($mappedRow, $validationRules, [], $customAttributes);
 
                 if ($validator->fails()) {
                     $errors[$rowNumber] = array_merge($errors[$rowNumber] ?? [], $validator->errors()->all());

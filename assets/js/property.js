@@ -201,6 +201,26 @@ $(document).on('ready', function() {
             }
         });
 
+        $(form).find('.zipcode-input').each(function() {
+            const zipValue = $(this).val().trim();
+
+            if (!zipValue) {
+                // Show error if empty
+                $(this).addClass('is-invalid');
+                $(this).next('.invalid-feedback').show();
+                valid = false;
+            } else if (!isValidZip(zipValue)) {
+                // Show error if invalid format
+                $(this).addClass('is-invalid');
+                $(this).next('.invalid-feedback').show();
+                valid = false;
+            } else {
+                // Hide error if valid
+                $(this).removeClass('is-invalid');
+                $(this).next('.invalid-feedback').hide();
+            }
+        });
+
         // Validate Year fields if needed
         $(form).find('.validate-year').each(function() {
             const year = $(this).val().trim();
