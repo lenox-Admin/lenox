@@ -886,15 +886,15 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 1</label>
-                            <input type="text" class="form-control limit50" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}" maxlength="30">
+                            <input type="text" class="form-control limit50" placeholder="Specialty" name="asp" id="asp" value="{{ $userData->asp }}" maxlength="50">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 2</label>
-                            <input type="text" class="form-control limit50" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}" maxlength="30">
+                            <input type="text" class="form-control limit50" placeholder="Specialty 2" name="asp2" id="asp2" value="{{ $userData->asp2 }}" maxlength="50">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Speciality 3</label>
-                            <input type="text" class="form-control limit50" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}" maxlength="30">
+                            <input type="text" class="form-control limit50" placeholder="Specialty 3" name="asp3" id="asp3" value="{{ $userData->asp3 }}" maxlength="50">
                         </div>
                     </div>
 
@@ -906,27 +906,27 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 1</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served" name="tsa" id="tsa" value="{{ $userData->tsa }}" maxlength="30">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 2</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served 2" name="tsa2" id="tsa2" value="{{ $userData->tsa2 }}" maxlength="30">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 3</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served 3" name="tsa3" id="tsa3" value="{{ $userData->tsa3 }}" maxlength="30">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 4</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served 4" name="tsa4" id="tsa4" value="{{ $userData->tsa4 }}" maxlength="30">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 5</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served 5" name="tsa5" id="tsa5" value="{{ $userData->tsa5 }}" maxlength="30">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Area served 6</label>
-                            <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="20">
+                            <input type="text" class="form-control limit100" placeholder="Area served 6" name="tsa6" id="tsa6" value="{{ $userData->tsa6 }}" maxlength="30">
                         </div>
                     </div>
 
