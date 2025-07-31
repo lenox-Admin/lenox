@@ -1163,7 +1163,6 @@
 
         // Recommended safer way to bind modal open
         $(document).on('click', '#reply_by_email_btn', function () {
-            alert(1);
             $('#replyByEmail').modal('show');
         });
 

@@ -1117,7 +1117,7 @@ class UserController extends Controller
         if (Auth::check()) {
             return redirect()->to(route('new-dashboard'));
         }
-        $request->session()->put('url.intended', url()->previous());
+        // $request->session()->put('url.intended', url()->previous());
 
         return view('theme.login');
     }
