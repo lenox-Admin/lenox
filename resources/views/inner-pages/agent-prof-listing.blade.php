@@ -285,7 +285,7 @@
                 renderer: 'svg',
                 loop: true,
                 autoplay: true,
-                path: '/assets/animations/loader.json' // Adjust path to your JSON
+                path: '{{ asset("assets/images/loader.json") }}'
             });
         });
 
