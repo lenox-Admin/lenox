@@ -17,8 +17,8 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-12 col-xs-12">
                         <h2>What city are you looking in?</h2>
-                        <form class="form-inline" action="{{ url('/open-house-rhode-island-?city=') }}" method="get">
-                            <input type="hidden" name="city" />
+                        <form class="form-inline" action="{{ url('/open-house') }}" method="get">
+                            
         
                             <div class="form-group">
                                 <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q"
