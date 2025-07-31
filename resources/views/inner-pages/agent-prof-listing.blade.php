@@ -59,6 +59,15 @@
         transition: opacity 0.6s ease;
     }
 
+    .profUser p{
+        min-height: 80px;
+    }
+
+    .agent-list .agent-info h3.slogan {
+        min-height: 60px;
+        word-wrap: break-word;
+        max-width: 100%;
+    }
 </style>
 @endsection
 
@@ -241,7 +250,7 @@
                                 </div>
                                 <div class="agent-info">
                                     @if ($user->user_type == "prof")
-                                        <h3>{{ ucwords($user->title) }}</h3>
+                                        <h3 class="slogan">{{ ucwords($user->title) }}</h3>
                                     @else
                                         <h3>{{ ucwords($user->company) }}</h3>
                                     @endif
