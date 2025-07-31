@@ -3,227 +3,278 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Property Expiration Notice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
 </head>
-
-<body style="margin:0; padding:0; font-family: Arial, sans-serif; background-color: #EDF0F2;">
-    <table width="100%" cellpadding="120px" cellspacing="0" border="0" align="center" style="background-color:#EDF0F2;">
+<body
+    style="margin: 0; padding: 20px; background-color: #f5f5f5; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;">
+    <table width="850" align="center"
+        style="background: #ffffff; border-radius: 8px; padding: 30px; border-collapse: collapse; font-family: 'Plus Jakarta Sans', sans-serif;">
+        <!-- Header -->
         <tr>
-            <td align="center">
-                <table width="850px" cellpadding="0px" cellspacing="30px" border="0" align="center"
-                    style="background-color:#ffffff;">
-                    <tr>
-                        <td align="center">
-                            <table width="100%" cellpadding="0px" cellspacing="0px" border="0">
-                                <tr>
-                                    <td align="center" style="padding: 0px 0 30px;">
-                                        <img src="{{ asset('assets/img/logo.png') }}" alt="RealEstate Logo"
-                                            width="335" style="display: block;">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="center" style="border-top:1px solid #d1d1d1; padding: 30px 30px 0px;">
-                                        <p
-                                            style="font-size:24px; color:#000000; font-weight: 600; margin: 5px 0 0px; line-height: 36px;">
-                                             New property for You 
-                                            {{-- </br> search:
-                                            {{ $saveSearch->name }}</p> --}}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td align="center"
-                                        style="padding: 15px 15px 60px; font-size:20px; font-weight: 400; line-height: 30px; color:#000000;">
-                                        @php
-                                            $forSaleOrRent = (strpos($request->category, 'sale') !== false) ? 'for sale' : 'for rent';
-                                        @endphp
-                                        <p style="margin: 0;">New Listing {{ $forSaleOrRent }} in Rhode Island from
-                                            1-800RealEstate.com
-                                        </p>
-                                        <p style="margin: 0;">Here are the latest listings based on your preferences:
-                                        </p>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td style="padding: 0 15px;">
-                                        <p style="font-size:20px; color:#000000; line-height: 30px; font-weight: bold; text-align: left; margin: 0 0 15px;">
-                                            Property details
-                                        </p>
-                                    </td>
-                                </tr>
-                                <!-- Property Block - Repeat this for multiple properties -->
-                                @if (!empty($ads))
-                                    @foreach ($ads as $ad)
-                                        <tr>
-                                            <td align="center" style="border-bottom: 1px solid #e5e5e5;">
-                                                <table width="100%" cellpadding="0" cellspacing="0" border="0">
-                                                    <tr>
-                                                        <td width="270" style="padding:15px;">
-                                                            <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                                                @php
-                \Log::channel('saveSearchEmails')->info("------ shared images ------ " . media_url_without_public($ad->feature_img));
+            <td style="border-bottom: 1px solid #ddd; padding: 30px; text-align: center;">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" style="height: 60px; width: auto;">
+            </td>
+        </tr>
 
-                                                                @endphp
-                                                                {{-- <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;"> --}}
-                                                                <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;">
-                                                            </a>
-                                                        </td>
-                                                        <td style="padding:15px; vertical-align: top;">
-                                                            <p
-                                                                style="margin:0; font-size:24px; font-weight: 600; line-height: 36px; color: #2A4089;">
-                                                                    $   {{ number_format($ad->price) }}
-                                                                    @if ($ad->category == 'commercial_rental')
-                                                                    <span style="font-size:15px;">
-                                                                        {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
-                                                                    </span>
-                                                                @endif
-                                                            </p>
+        <!-- Main Content -->
+        <tr>
+            <td>
+                <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">
+                    <span style="color: #2A4089;">New Listing</span> matching your saved search!
+                </h3>
+            </td>
+        </tr>
+
         
-                                                            <p style="margin:0; font-size:20px; color:#666666; font-weight: 400; line-height: 30px; margin-bottom: 16px;">
-                                                                {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                                                    $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
-                                                            </p>
-                                                            <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
-                                                                @if ($ad->beds != '')                                                                    
-                                                                    Beds: 
-                                                                    <span style="color:#2A4089; font-weight: 700;">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</span>,
-                                                                @endif
-                                                                @php
-                                                                    $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
-                                                                    $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
-                                                                    $baths = $attachedBath + $halfBath;
-                                                                @endphp
-                                                                @if ($baths)
-                                                                    Baths:
-                                                                    <span style="color:#2A4089; font-weight: 700;">{{ $baths }}</span>,
-                                                                @endif
-                                                                @php
-                                                                    $sqFtValue = '';
-                                                                    if ($ad->category == 'commercial_rental' && $ad->space_available) {
-                                                                        $sqFtValue = $ad->space_available;
-                                                                    } else if ($ad->category == 'commercial_sale' && $ad->building_size) {
-                                                                        $sqFtValue = $ad->building_size;
-                                                                    } else if ($ad->square_unit_space) {
-                                                                        $sqFtValue = $ad->square_unit_space;
-                                                                    }
-                                                                @endphp
-                                                                @if ($sqFtValue)                                                                    
-                                                                    Sq Ft:
-                                                                    <span style="color:#2A4089; font-weight: 700;">{{ number_format($sqFtValue) }}</span>
-                                                                @endif
-                                                                <br>
-                                                                Property Type:
-                                                                <span style="color:#2A4089; font-weight: 700;">{{ $ad->sale_type_text }}</span>
-                                                            </p>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                @else
-                                    <tr>
-                                        <td align="center" style="border-bottom: 1px solid #e5e5e5;">
-                                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
-                                                <tr>
-                                                    <td width="270" style="padding:15px;">
-                                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                                            {{-- <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;"> --}}
-                                                            <img src="{{ media_url($ad->feature_img) }}" alt="Property Image" width="270" style="display: block; border-radius: 6px;">
-                                                        </a>
-                                                    </td>
-                                                    <td style="padding:15px; vertical-align: top;">
-                                                        <p
-                                                            style="margin:0; font-size:24px; font-weight: 600; line-height: 36px; color: #2A4089;">
-                                                                $   {{ number_format($ad->price) }}
-                                                                @if ($ad->category == 'commercial_rental')
-                                                                <span style="font-size:15px;">
-                                                                    {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
-                                                                </span>
-                                                            @endif
-                                                        </p>
+        <tr>
+            <td style="padding: 30px;">
+                <table width="100%" style="border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 5%;"></td>
+                        <td>
+                            <img style="border-radius: 20px; width: 100%; height: auto;" src="prop-image.png" alt="">
 
-                                                        <p style="margin:0; font-size:20px; color:#666666; font-weight: 400; line-height: 30px; margin-bottom: 16px;">
-                                                            {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
-                                                                $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
-                                                        </p>
-                                                        <p style="margin:0; font-size:18px; font-weight: 400; line-height: 24px; color:#666666;">
-                                                            @if ($ad->beds != '')                                                                    
-                                                                Beds: 
-                                                                <span style="color:#2A4089; font-weight: 700;">{{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}</span>,
-                                                            @endif
-                                                            @php
-                                                                $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
-                                                                $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
-                                                                $baths = $attachedBath + $halfBath;
-                                                            @endphp
-                                                            @if ($baths)
-                                                                Baths:
-                                                                <span style="color:#2A4089; font-weight: 700;">{{ $baths }}</span>,
-                                                            @endif
-                                                            @php
-                                                                $sqFtValue = '';
-                                                                if ($ad->category == 'commercial_rental' && $ad->space_available) {
-                                                                    $sqFtValue = $ad->space_available;
-                                                                } else if ($ad->category == 'commercial_sale' && $ad->building_size) {
-                                                                    $sqFtValue = $ad->building_size;
-                                                                } else if ($ad->square_unit_space) {
-                                                                    $sqFtValue = $ad->square_unit_space;
-                                                                }
-                                                            @endphp
-                                                            @if ($sqFtValue)                                                                    
-                                                                Sq Ft:
-                                                                <span style="color:#2A4089; font-weight: 700;">{{ number_format($sqFtValue) }}</span>
-                                                            @endif
-                                                            <br>
-                                                            Property Type:
-                                                            <span style="color:#2A4089; font-weight: 700;">{{ $ad->sale_type_text }}</span>
-                                                        </p>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                @endif
+                            @php
+                                        $propertyImg = asset('uploads/placeholder.png');
+                                        if ($ad->media_img->count() != 0) {
+                                            $propertyImg = media_url($ad->media_img->first());
+                                        }
+                                    @endphp
+                                    <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                        <img src="{{ $propertyImg }}" alt="Property Image" style="width: 100%; display: block;">
+                                    </a>
 
-                                <!-- End Property Block -->
-
-                                <!-- Repeat the above block for each property -->
-
+                        </td>
+                        <td style="width: 5%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 5%;"></td>
+                        <td style="padding: 10px 10px 0;">
+                            <table width="100%" style="border-collapse: collapse;">
                                 <tr>
-                                    <td align="center"
-                                        style="padding: 20px 0; border-top:1px solid #ccc; margin-top: 100px;">
-                                        <table width="100%">
+                                    <td style="text-align: left; width: 30%;">
+                                        <h3
+                                            style="margin: 0; text-align: left; font-size: 24px; font-weight: 700; color: #2A4089;">
+                                           ${{ number_format($ad->price) }}</h3>
+                                    </td>
+                                    <td style="text-align: center; width: 40%;">
+                                    </td>
+                                    <td style="text-align: center; width: 30%;">
+                                        <table width="100%" style="border-collapse: collapse;">
                                             <tr>
-                                                <td>
-                                                    <img src="{{ asset('assets/img/logo.png') }}" alt="RealEstate Logo"
-                                                        width="178" style="display:block; margin-bottom:5px;">
-                                                    <p
-                                                        style="margin:0; font-size:13px; color:#000000; font-weight: 400; line-height: 20px;">
-                                                        1-800RealEstate.com Inc. 380</br> Broadway Providence RI 02909
-                                                    </p>
+                                                <td
+                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
+                                                    {{ ($ad->beds == 0) ? 'Studio' :  $ad->beds}}
                                                 </td>
-                                                <td align="right">
-                                                    <p
-                                                        style="margin:0; font-size:13px; color:#666666; font-weight: 400; line-height: 20px;">
-                                                        <a href="{{ url('/page/privacy-policy') }}"
-                                                            style="color:#000000; text-decoration:none;">Privacy
-                                                            Policy</a>
-                                                    </p>
+
+                                                @php
+                                                        $baths = ($ad->half_bath) ? ($ad->attached_bath + $ad->half_bath * 0.5) : $ad->attached_bath;
+                                                    @endphp
+
+
+                                                    @if ($baths)
+                                                <td
+                                                
+                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #2A4089;">
+                                                       
+                                                        <span>{{ $baths }}</span>
+                                                   
                                                 </td>
+                                                @endif
+
+
+                                                @if ($ad->square_unit_space)
+                                                <td style="font-size: 16px; font-weight:600; color: #2A4089;">
+                                                
+
+                                                 <span>{{ number_format($ad->square_unit_space) }}</span>
+
+                                                </td>
+
+                                                @endif
+
+
+                                            </tr>
+                                            <tr>
+                                                <td
+                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
+                                                    bed
+                                                </td>
+
+
+                                                @if ($baths)
+
+                                                <td
+                                                    style="border-right:1px solid #DB4D44; font-size: 16px; font-weight:600; color: #9A9A9A;">
+                                                    bath
+                                                </td>
+
+                                                @endif
+
+                                                @if ($ad->square_unit_space)
+
+                                                <td style="font-size: 16px; font-weight:600; color: #9A9A9A;">
+                                                    sq. ft.
+                                                </td>
+                                                @endif
                                             </tr>
                                         </table>
                                     </td>
                                 </tr>
+                                <tr>
+                                    <td
+                                        style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089;">
+
+                                        {{ abbreviateAddress(
+                                                $ad->street_num .
+                                                    ' ' .
+                                                    $ad->street_name .
+                                                    ' ' .
+                                                    $ad->street_type_text .
+                                                    "\n" .
+                                                    $ad->city?->city_name .
+                                                    ', ' .
+                                                    $ad->state?->state_name .
+                                                    ' ' .
+                                                    $ad->zipcode,
+                                            ) }}
+
+                                        <!-- 54 Highland Ave Newport, RI 02845 -->
+                                    </td>
+                                    <td style="text-align: center; width: 40%;">
+                                    </td>
+                                    <td style="text-align: center; width: 30%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089; text-transform: uppercase;">
+                                       
+                                        {{ $ad->sale_type_text }}
+                                        <!-- Single Family -->
+                                    </td>
+                                    <td style="text-align: center; width: 40%;">
+                                    </td>
+                                    <td style="text-align: center; width: 30%;">
+                                    </td>
+                                </tr>
                             </table>
+                        </td>
+                        <td style="width: 5%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 5%;"></td>
+                        <td style="padding: 0 10px 0;">
+                            <hr style="border: 1px solid rgb(0 0 0 / 10%); margin: 30px 0; display: block;width: 100%;">
+                        </td>
+                        <td style="width: 5%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 5%;"></td>
+                        <td style="padding: 0 10px 0;">
+                            <table width="100%" style="border-collapse: collapse;">
+                                <tr>
+                                    <td style="text-align: left; width: 30%;">
+                                        <h3
+                                            style="margin: 0; text-align: left; font-size: 14px; font-weight: 700; color: #2A4089; margin-bottom: 20px;">
+                                            
+                                            
+                                            @php
+                                                $userType = (@$ad->user->is_landlord()) ? 'Listing Owner' : 'Listing Agent';
+                                                $listingTypeText = (@$ad->user->is_landlord()) ? $ad->rent_or_sale_by_text : 'Listing Agent';
+                                            @endphp
+
+                                            {{ $userType }}
+                                        
+                                        </h3>
+                                    </td>
+                                    <td style="text-align: center; width: 40%;">
+                                    </td>
+                                    <td style="text-align: center; width: 30%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table width="100%" style="border-collapse: collapse;">
+                                            <tr>
+                                                <td
+                                                    style="text-align: left; width: 30%; font-size: 14px; line-height: 20px; color: #2A4089;">
+                                                    <img style="height: 60px;width: 60px; border: 1px solid #2A4089; border-radius: 100%;"
+                                                        src="{{ $ad->user->get_photo() }}" alt="">
+
+
+                                                </td>
+                                                <td>
+                                                    <h4
+                                                        style="margin: 0; padding: 0; color: #2A4089; font-size: 20px; line-height: 30px; font-weight: 600; ">
+                                                        {{ ucwords(@$ad->user->full_name) }}
+                                                    </h4>
+                                                    <p
+                                                        style="margin: 0; padding: 0; color: #2A4089; font-size: 13px; font-weight: 600; line-height: 20px;">
+                                                        
+                                
+                                                        @if (@$ad->user->is_landlord())
+                                                            {{ $ad->rent_or_sale_by_text }}
+                                                        @else
+                                                            {{ ucwords(@$ad->user->company) }}
+                                                        @endif
+                                                    
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </td>
+                                    <td style="text-align: center; width: 40%;">
+                                    </td>
+                                    <td style="text-align: center; width: 30%;">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="width: 5%;"></td>
+                    </tr>
+                </table>
+            </td>
+
+            </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+            <td style="padding: 30px; text-align: left; border-top: 1px solid #ddd;">
+                <table width="100%" style="border-collapse: collapse;">
+                    <tr>
+                        <td>
+                            <table width="100%" style="border-collapse: collapse;">
+                                <tr>
+
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="50%" style="text-align: left;">
+
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
+                            style="max-width: 80px; display: block;">
+
+                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
+                                </br>Broadway Providence RI 02909</p>
+                        </td>
+                        <td width="50%" style="text-align: right;">
+                            <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
+                                Policy</a>
                         </td>
                     </tr>
                 </table>
-                <p style="margin:10px 0 0; font-size:11px; color:#999999;">© 2025. Lenox
-                    Properties, All
-                    Rights Reserved.</p>
             </td>
         </tr>
     </table>
+
+    <!-- Copyright -->
+    <p style="margin-top: 10px; font-size: 14px; color: #777;">© 2025. All Rights Reserved.</p>
 </body>
 
 </html>

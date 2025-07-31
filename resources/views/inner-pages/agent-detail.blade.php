@@ -604,8 +604,8 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                            aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span></button>
                     <h2 class="modal-title">Contact Agent</h2>
                 </div>
 
@@ -628,46 +628,54 @@
                             </div>
                         </div>
                     </div>
+
                     <form id="replyByEmailForm" method="POST">
-                    @csrf
-                    <div class="d-flex rowfirst">
-                        <div class="form-group">
-                            <label for="name" class="control-label">@lang('app.name'):</label>
-                            <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name"
-                                data-validation="required">
-                        </div>
+                        @csrf
+                        <div class="d-flex rowfirst">
+                            <div class="form-group">
+                                <label for="name" class="control-label">@lang('app.name'):</label>
+                                <input type="text" placeholder="Enter Name" class="form-control" id="name" name="name">
+                                <div class="invalid-feedback" style="display: none;">Please enter your name.</div>
+                            </div>
 
-                        <div class="form-group">
-                            <label for="email" class="control-label">@lang('app.email'):</label>
-                            <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
-                        </div>
+                            <div class="form-group">
+                                <label for="email" class="control-label">@lang('app.email'):</label>
+                                <input type="text" placeholder="Enter email" class="form-control" id="email" name="email">
+                                <div class="invalid-feedback" style="display: none;">Please enter a valid email.</div>
+                            </div>
 
+                            
+                        </div>
                         <div class="form-group">
                             <label for="phone_number" class="control-label">@lang('app.phone_number'):</label>
-                            <input type="text" placeholder="Enter phone number" class="form-control mobile"
-                                id="phone_number" name="phone_number">
+                            <input type="text" placeholder="Enter phone number" class="form-control" id="phone_number" name="phone_number">
+                            <div class="invalid-feedback" style="display: none;">Please enter a valid phone number.</div>
                         </div>
-                    </div>
 
-                    <div class="form-group">
-                        <label for="message-text" class="control-label">@lang('app.message'):</label>
-                        <textarea class="form-control" placeholder="Write message" id="message" name="message"></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label for="message-text" class="control-label">@lang('app.message'):</label>
+                            <textarea class="form-control" placeholder="Write message" id="message" name="message"></textarea>
+                            <div class="invalid-feedback" style="display: none;">Please enter your message.</div>
+                        </div>
 
-                    <p class="terms">By clicking “Send” below you are agreeing to the 1-800Realestate.com 
-                        <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a> and 
-                        <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>. 
-                    </p>
 
-                    <div>
-                        <input type="hidden" name="agent_id" value="{{ $user->id }}" />
-                        <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
-                    </div>
+                        <p class="terms">
+                            By clicking “Send” below you are agreeing to the 1-800Realestate.com
+                            <a class="fw-500" href="{{ url('/page/terms-and-conditions') }}" style="color: #2A4089;">Terms of Use</a>
+                            and
+                            <a class="fw-500" href="{{ url('/page/privacy-policy') }}" style="color: #2A4089;">Privacy Policy</a>.
+                        </p>
+
+                        <div>
+                            <input type="hidden" name="agent_id" value="{{ $user->id }}" />
+                            <button type="submit" class="btn btn-primary" id="reply_by_email_btn">@lang('app.send_email')</button>
+                        </div>
+                    </form>
                 </div>
-                </form>
             </div>
         </div>
     </div>
+
 @endsection
 
 @section('page-js')
@@ -1113,67 +1121,156 @@
     </script>
     <!-- jQuery first, then Tether, then Bootstrap JS. -->
     <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+
     <script>
-        $('#replyByEmailForm').submit(function(e) {
+        // Auto-format phone number on input: 1-888-888-8888
+        $('#phone_number').on('input', function () {
+            let input = $(this).val().replace(/\D/g, ''); // Remove non-digits
+
+            // Ensure '1' prefix
+            if (!input.startsWith('1')) {
+                input = '1' + input;
+            }
+
+            // Limit to 11 digits (1 + 10-digit number)
+            input = input.substring(0, 11);
+
+            let formatted = input;
+
+            if (input.length > 1) {
+                formatted = input.substring(0, 1); // '1'
+            }
+            if (input.length > 4) {
+                formatted += '-' + input.substring(1, 4);
+            } else if (input.length > 1) {
+                formatted += '-' + input.substring(1);
+            }
+
+            if (input.length > 7) {
+                formatted += '-' + input.substring(4, 7);
+            } else if (input.length > 4) {
+                formatted += '-' + input.substring(4);
+            }
+
+            if (input.length > 10) {
+                formatted += '-' + input.substring(7, 11);
+            } else if (input.length > 7) {
+                formatted += '-' + input.substring(7);
+            }
+
+            $(this).val(formatted);
+        });
+
+        // Recommended safer way to bind modal open
+        $(document).on('click', '#reply_by_email_btn', function () {
+            alert(1);
+            $('#replyByEmail').modal('show');
+        });
+
+        // Form submission with validation
+        $('#replyByEmailForm').submit(function (e) {
             e.preventDefault();
-            var reply_email_form_data = $(this).serialize();
+
+            const form = $(this);
+            form.find('.form-control').removeClass('is-invalid');
+            form.find('.invalid-feedback').hide();
+
+            let isValid = true;
+
+            const name = $('#name').val().trim();
+            const email = $('#email').val().trim();
+            const phone = $('#phone_number').val().trim();
+            const message = $('#message').val().trim();
+
+            const phoneRegex = /^1-\d{3}-\d{3}-\d{4}$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name) {
+                $('#name').addClass('is-invalid').next('.invalid-feedback').show();
+                isValid = false;
+            }
+
+            if (!email || !emailRegex.test(email)) {
+                $('#email').addClass('is-invalid').next('.invalid-feedback').show();
+                isValid = false;
+            }
+
+            if (!phone || !phoneRegex.test(phone)) {
+                $('#phone_number').addClass('is-invalid').next('.invalid-feedback').show();
+                isValid = false;
+            }
+
+            if (!message) {
+                $('#message').addClass('is-invalid').next('.invalid-feedback').show();
+                isValid = false;
+            }
+
+            if (!isValid) return;
 
             $('#loadingOverlay').show();
+
             $.ajax({
                 type: 'POST',
                 url: '{{ route('reply_by_email_post') }}',
-                data: reply_email_form_data,
-                success: function(data) {
+                data: form.serialize(),
+                success: function (data) {
+                    $('#loadingOverlay').hide();
                     if (data.status == 1) {
                         toastr.success(data.msg, '@lang('app.success')', toastr_options);
+                        form[0].reset();
+                        $('#replyByEmail').modal('hide');
                     } else {
                         toastr.error(data.msg, '@lang('app.error')', toastr_options);
                     }
-                    $('#replyByEmail').modal('hide');
-                    $('#loadingOverlay').hide();
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr) {
                     $('#loadingOverlay').hide();
-
                     if (xhr.status === 419) {
-                        // CSRF token mismatch / session expired
                         toastr.error('@lang('app.session_expired')', '@lang('app.error')', toastr_options);
                     } else if (xhr.status === 401) {
-                        // Unauthorized access
                         toastr.error('@lang('app.unauthorized_action')', '@lang('app.error')', toastr_options);
                     } else {
-                        // Generic server error
                         toastr.error('@lang('app.something_went_wrong')', '@lang('app.error')', toastr_options);
                     }
-
                     $('#replyByEmail').modal('hide');
                 }
             });
         });
 
-        document.addEventListener("DOMContentLoaded", function() {
+        // Reset modal on show/hide
+        $('#replyByEmail').on('show.bs.modal', function () {
+            const form = $('#replyByEmailForm');
+            form[0].reset();
+            form.find('.form-control').removeClass('is-invalid');
+            form.find('.invalid-feedback').hide();
+        });
+
+        // $('#replyByEmail').on('hidden.bs.modal', function () {
+        //     $(this).removeData('bs.modal');
+        // });
+
+        // Read More toggle visibility
+        document.addEventListener("DOMContentLoaded", function () {
             const textBlock = document.getElementById("read-more-text");
             const readMoreLink = document.getElementById("readMore");
-
-            if (textBlock.scrollHeight > textBlock.clientHeight) {
+            if (textBlock && textBlock.scrollHeight > textBlock.clientHeight) {
                 readMoreLink.style.display = "block";
             }
         });
 
+        // Toggle Read More text
         function expandText(event) {
             event.preventDefault();
-            let textBlock = document.getElementById("read-more-text");
-            let link = document.getElementById("readMore");
+            const textBlock = document.getElementById("read-more-text");
+            const link = document.getElementById("readMore");
 
-            if (textBlock.classList.contains("expanded")) {
-                textBlock.classList.remove("expanded");
-                link.textContent = "Read more";
-            } else {
-                textBlock.classList.add("expanded");
-                link.textContent = "Read less";
-            }
+            textBlock.classList.toggle("expanded");
+            link.textContent = textBlock.classList.contains("expanded") ? "Read less" : "Read more";
         }
     </script>
+
+
+
     <script>
         $(document).ready(function() {
             $('.agent-video-container a[target="_blank"]').each(function() {

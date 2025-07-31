@@ -320,10 +320,13 @@ class SearchService
                         try {
                             $fromEmail = get_option('email_address') ?? 'test@example.com';
                             $fromName = get_option('site_name') ?? 'Local Site';
+                            $town = $ad->city?->city_name ?? 'your area';
+                            $saleType = in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'for rent' : 'for sale';
+                            $subject = "New Listing $saleType in $town from 1-800RealEstate.com";
 
-                            \Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user, $fromEmail, $fromName) {
+                            \Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user, $fromEmail, $fromName, $subject) {
                                 $m->from($fromEmail, $fromName);
-                                $m->to($user->email)->subject('Save Search Alert');
+                                $m->to($user->email)->subject($subject);
                             });
 
                             $notifiedUsers[] = $user->email;
@@ -358,11 +361,15 @@ class SearchService
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
             $user = $saveSearch->user;
+            $town = $ads->first()->city?->city_name ?? 'your area';
+            $saleType = in_array($ads->first()->sale_type, ['Rental', 'Commercial_Rental']) ? 'for rent' : 'for sale';
+            $subject = "New Listing $saleType in $town from 1-800RealEstate.com";
+
             if (! $ads->isEmpty() && ! empty($user) && ! empty($user->email)) {
                 \Log::channel('saveSearchEmails')->info('------ User Email ------ '.$user->email);
-                $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user) {
+                $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user, $subject) {
                     $m->from(get_option('email_address'), get_option('site_name'));
-                    $m->to($user->email)->subject('Save Search Alert');
+                    $m->to($user->email)->subject($subject);
                 });
                 \Log::channel('saveSearchEmails')->info('------ Property Details ------ '.json_encode($ads->pluck('slug', 'id')));
             }

@@ -56,7 +56,7 @@
     } */
 
     #loading {
-        transition: opacity 0.4s ease;
+        transition: opacity 0.6s ease;
     }
 
 </style>
@@ -285,7 +285,7 @@
                 renderer: 'svg',
                 loop: true,
                 autoplay: true,
-                path: '/assets/animations/loader.json' // Adjust path to your JSON
+                path: '{{ asset("assets/images/loader.json") }}'
             });
         });
 
@@ -336,6 +336,8 @@
             if (isLoading || !hasMorePages) return;
 
             isLoading = true;
+            $('#loading').show(); // Show loader
+
             page++;
 
             $('#loading').show(); // Show loader before AJAX
@@ -348,14 +350,15 @@
 
                     if (trimmed === '') {
                         hasMorePages = false;
-                        $('#loading').html('<p></p>');
+                        $('#loading').hide();
                     } else {
                         $('#user-list').append(trimmed);
 
+                        // Keep loader visible for at least 600ms for smooth UI
                         setTimeout(function () {
                             $('#loading').hide();
                             isLoading = false;
-                        }, 400);
+                        }, 600);
                     }
                 },
                 error: function () {
@@ -365,12 +368,16 @@
             });
         }
 
+        // Improved scroll trigger — loads when user nears bottom of #user-list
         $(window).on('scroll', function () {
-            if ($(window).scrollTop() + $(window).height() >= $(document).height() - 300) {
+            let userList = $('#user-list');
+            let triggerPoint = userList.offset().top + userList.outerHeight() - $(window).height() - 200;
+
+            if ($(window).scrollTop() >= triggerPoint) {
                 loadMoreUsers();
             }
         });
-
     </script>
+
 
 @endsection
