@@ -325,105 +325,101 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-
         $rules = [
             'first_name' => 'required',
             'last_name' => 'required',
-            'email' => 'required|email|unique:users,email',
-            'mobile' => 'required', // USA format: 1-XXX-XXX-XXXX
+            'email' => 'required',
+            'mobile' => 'required',
             'password' => 'required|confirmed',
             'password_confirmation' => 'required',
         ];
         $validatedData = $request->validate($rules);
 
-        $normalizedMobile = preg_replace('/[^0-9]/', '', $validatedData['mobile']);
+        // $normalizedMobile = preg_replace('/[^0-9]/', '', $validatedData['mobile']);
 
-        $user = User::where('mobile', $normalizedMobile)
+        $user = User::where('mobile', $validatedData['mobile'])
             ->whereNotNull('mobile_verified_at')
             ->first();
 
-        // if (!$user) {
-        //     return back()->with('error', 'Mobile verification not found. Please complete OTP verification again.');
-        // }
-
-        $data = [
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'name' => $request->first_name.' '.$request->last_name,
-            // 'address'          => $request->address,
-            'street_name' => $request->street_name,
-            'street_num' => $request->street_num,
-            'street_type' => $request->street_type,
-            'unit_no' => $request->unit_no,
-            'city' => $request->city,
-            'state' => $request->state,
-            'zip' => $request->zip,
-            'mobile' => $request->mobile,
-            'fax' => $request->fax,
-            'company' => $request->company,
-            'title' => $request->title,
-            'years_bus' => $request->years_bus,
-            'video' => $request->video,
-            'video2' => $request->video2,
-            'video3' => $request->video3,
-            'video4' => $request->video4,
-            'videotitle2' => $request->videotitle2,
-            'videotitle3' => $request->videotitle3,
-            'videotitle4' => $request->videotitle4,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
-            'office' => $request->office,
-            'user_type' => 'basic',
-            'active_status' => '1',
-            'description' => $request->description,
-            'category' => $request->category,
-            'subcat' => $request->subcat,
-            'asp' => $request->asp,
-            'asp2' => $request->asp2,
-            'asp3' => $request->asp3,
-            'asp4' => $request->asp4,
-            'asp5' => $request->asp5,
-            'tsa' => $request->tsa,
-            'tsa2' => $request->tsa2,
-            'tsa3' => $request->tsa3,
-            'tsa4' => $request->tsa4,
-            'tsa5' => $request->tsa5,
-            'tsa6' => $request->tsa6,
-            'tsa7' => $request->tsa7,
-            'tsa8' => $request->tsa8,
-            'tsa9' => $request->tsa9,
-            'tsa10' => $request->tsa10,
-            'mh' => $request->mh,
-            'th' => $request->th,
-            'wh' => $request->wh,
-            'rh' => $request->rh,
-            'fh' => $request->fh,
-            'sh' => $request->sh,
-            'uh' => $request->uh,
-            'twitter' => $request->twitter,
-            'facebook' => $request->facebook,
-            'instagram' => $request->instagram,
-            'visa' => $request->visa,
-            'mastercard' => $request->mastercard,
-            'paypal' => $request->paypal,
-            'venmo' => $request->venmo,
-            'cashapp' => $request->cashapp,
-            'cash' => $request->cash,
-            'checks' => $request->checks,
-            // Removed email_token and is_email_verified
-        ];
+        if (! $user) {
+            return back()->with('error', 'Mobile number not verified. Please complete OTP verification.');
+        }
 
         DB::beginTransaction();
         try {
-            $user_create = User::create($data);
+            $user->update([
+                'first_name' => $request->first_name,
+                'last_name' => $request->last_name,
+                'name' => $request->first_name.' '.$request->last_name,
+                'street_name' => $request->street_name,
+                'street_num' => $request->street_num,
+                'street_type' => $request->street_type,
+                'unit_no' => $request->unit_no,
+                'city' => $request->city,
+                'state' => $request->state,
+                'zip' => $request->zip,
+                'mobile' => $request->mobile,
+                'fax' => $request->fax,
+                'company' => $request->company,
+                'title' => $request->title,
+                'years_bus' => $request->years_bus,
+                'video' => $request->video,
+                'video2' => $request->video2,
+                'video3' => $request->video3,
+                'video4' => $request->video4,
+                'videotitle2' => $request->videotitle2,
+                'videotitle3' => $request->videotitle3,
+                'videotitle4' => $request->videotitle4,
+                'email' => $request->email,
+                'password' => bcrypt($request->password),
+                'office' => $request->office,
+                'user_type' => 'basic',
+                'active_status' => '1',
+                'description' => $request->description,
+                'category' => $request->category,
+                'subcat' => $request->subcat,
+                'asp' => $request->asp,
+                'asp2' => $request->asp2,
+                'asp3' => $request->asp3,
+                'asp4' => $request->asp4,
+                'asp5' => $request->asp5,
+                'tsa' => $request->tsa,
+                'tsa2' => $request->tsa2,
+                'tsa3' => $request->tsa3,
+                'tsa4' => $request->tsa4,
+                'tsa5' => $request->tsa5,
+                'tsa6' => $request->tsa6,
+                'tsa7' => $request->tsa7,
+                'tsa8' => $request->tsa8,
+                'tsa9' => $request->tsa9,
+                'tsa10' => $request->tsa10,
+                'mh' => $request->mh,
+                'th' => $request->th,
+                'wh' => $request->wh,
+                'rh' => $request->rh,
+                'fh' => $request->fh,
+                'sh' => $request->sh,
+                'uh' => $request->uh,
+                'twitter' => $request->twitter,
+                'facebook' => $request->facebook,
+                'instagram' => $request->instagram,
+                'visa' => $request->visa,
+                'mastercard' => $request->mastercard,
+                'paypal' => $request->paypal,
+                'venmo' => $request->venmo,
+                'cashapp' => $request->cashapp,
+                'cash' => $request->cash,
+                'checks' => $request->checks,
+            ]);
+
             DB::commit();
 
-            // Automatically log in the user after successful registration
-            Auth::login($user_create);
+            Auth::login($user);
             return redirect()->route('profile.setup')->with('success', 'Registration successful!');
-            
-        } catch (Exception $e) {
+
+        } catch (\Exception $e) {
             DB::rollback();
+                \Log::error('Registration failed', ['error' => $e->getMessage()]);
             return back()->with('error', 'Registration failed. Please try again.');
         }
     }

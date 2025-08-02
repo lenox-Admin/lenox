@@ -6,6 +6,44 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <style>
+
+        .otp-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .otp-error-message {
+            color: #DB4D44;
+            font-size: 14px;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .text-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        #resendOtpBtn {
+            color: #021A47;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            background: none;
+            border: none;
+            font-weight: bold;
+        }
+
+        #resendOtpBtn:hover {
+            color: #0A0B5B;
+            text-decoration: underline;
+        }
+        
         #otpModal .modal-dialog {
             width: 565px;
             margin: 0 auto;
@@ -228,17 +266,27 @@
                                     </p>
 
                                     <div class="d-flex justify-content-center mb-3 otp-inputs">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp1" maxlength="1">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp2" maxlength="1">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp3" maxlength="1">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp4" maxlength="1">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp5" maxlength="1">
-                                    <input type="text" class="form-control otp-digit mx-1" id="otp6" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp1" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp2" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp3" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp4" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp5" maxlength="1">
+                                        <input type="text" class="form-control otp-digit mx-1" id="otp6" maxlength="1">
                                     </div>
+
+                                    {{-- <div id="otpErrorMessage" class="otp-error-message"></div>
 
                                     <div class="text-right">
                                         <span id="resendText" class="text-muted">Resend OTP (<span id="resendTimer">30</span>s)</span>
-                                        <p id="resendOtpBtn" class="resend-otp" style="display: none;">Resend OTP</p>
+                                        <p id="resendOtpBtn" class="resend-otp" style="display: none; cursor: pointer;">Resend OTP</p>
+                                    </div> --}}
+
+                                    <div class="otp-footer">
+                                        <div id="otpErrorMessage" class="otp-error-message"></div>
+                                        <div class="text-right">
+                                            <span id="resendText" class="text-muted">Resend OTP (<span id="resendTimer">30</span>s)</span>
+                                            <button id="resendOtpBtn" class="resend-otp" style="display: none;">Resend OTP</button>
+                                        </div>
                                     </div>
 
 
@@ -332,80 +380,22 @@
     });
 
 
-    // Verify OTP button in modal
-    // $('#verifyOtpBtn').click(function (e) {
-    //     e.preventDefault(); // Prevent accidental form submission
-
-    //     const mobile = $('#mobile').val().trim();
-    //     const otp = $('.otp-digit').map(function () {
-    //         return $(this).val();
-    //     }).get().join('');
-
-    //     // Validate OTP
-    //     if (otp.length !== 6) {
-    //         $('.otp-digit').addClass('error');
-    //         $('#otpError').removeClass('text-success').addClass('text-danger')
-    //             .text('Please enter a complete 6-digit OTP code').show();
-    //         $('.otp-digit').first().focus();
-    //         return;
-    //     }
-
-    //     // UI updates: disable button, hide old errors
-    //     $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Verifying...');
-    //     $('#otpError').hide();
-    //     $('.otp-digit').removeClass('error');
-
-    //     $.ajax({
-    //         url: '{{ route("verify.otp") }}',
-    //         type: 'POST',
-    //         data: {
-    //             _token: '{{ csrf_token() }}',
-    //             mobile: mobile,
-    //             otp: otp
-    //         },
-    //         success: function (response) {
-    //             if (response.success) {
-    //                 $('#mobileVerified').val('1'); // Mark mobile verified
-
-    //                 // Show success message
-    //                 $('#otpError').removeClass('text-danger').addClass('text-success')
-    //                     .text('OTP verified successfully!').show();
-
-    //                 // Close modal & submit form after 1.5s
-    //                 setTimeout(function () {
-    //                     $('#otpModal').modal('hide');
-    //                     $('#registrationForm').submit(); // Submit only after verification
-    //                 }, 1500);
-    //             } else {
-    //                 $('.otp-digit').addClass('error');
-    //                 $('#otpError').removeClass('text-success').addClass('text-danger')
-    //                     .text(response.message || 'Invalid OTP code').show();
-    //                 $('.otp-digit').val('').first().focus();
-    //             }
-    //         },
-    //         error: function (xhr) {
-    //             $('.otp-digit').addClass('error');
-    //             $('#otpError').removeClass('text-success').addClass('text-danger')
-    //                 .text(xhr.responseJSON?.message || 'Failed to verify OTP. Please try again.').show();
-    //             $('.otp-digit').first().focus();
-    //         },
-    //         complete: function () {
-    //             $('#verifyOtpBtn').prop('disabled', false).text('Verify OTP');
-    //         }
-    //     });
-    // });
-
     $('#verifyOtpBtn').click(function (e) {
         e.preventDefault();
+        
+        // Clear previous errors
+        $('#otpErrorMessage').hide().text('');
+        $('.otp-digit').removeClass('error');
 
         const mobile = $('#mobile').val().trim();
+        const email = $('#email').val().trim();
         const otp = $('.otp-digit').map(function () {
             return $(this).val();
         }).get().join('');
 
         // Validate OTP
         if (otp.length !== 6) {
-            toastr.error('Please enter a complete 6-digit OTP code', 'Error', toastr_options);
+            $('#otpErrorMessage').text('Please enter a complete 6-digit OTP code').show();
             $('.otp-digit').addClass('error').first().focus();
             return;
         }
@@ -418,24 +408,38 @@
             data: {
                 _token: '{{ csrf_token() }}',
                 mobile: mobile,
-                otp: otp
+                otp: otp,
+                email: email
             },
             success: function (response) {
                 if (response.success) {
                     $('#mobileVerified').val('1');
-                    toastr.success(response.message || 'OTP verified successfully!', 'Success', toastr_options);
+                    // Hide the header only for success message
+                    $('#otpModal .modal-header').hide();
                     
-                    setTimeout(function () {
+                    // Show success content in modal
+                    $('#otpModal .modal-body').html(`
+                        <div class="" style="padding-top:50px">
+                            <p class="mt-3" style="margin-bottom: 60px;">Your Phone successfully verified</p>
+                            <button id="completeRegistrationBtn" class="btn btn-primary" style="width: 100%; background: #021A47;">
+                                Continue to Complete Profile
+                            </button>
+                        </div>
+                    `);
+                    
+                    // Handle the continue button click
+                    $(document).off('click', '#completeRegistrationBtn').on('click', '#completeRegistrationBtn', function() {
                         $('#otpModal').modal('hide');
                         $('#registrationForm').submit();
-                    }, 1500);
+                    });
+                    
                 } else {
-                    toastr.error(response.message || 'Invalid OTP code', 'Error', toastr_options);
+                    $('#otpErrorMessage').text(response.message || 'Please enter a valid OTP').show();
                     $('.otp-digit').addClass('error').val('').first().focus();
                 }
             },
             error: function (xhr) {
-                toastr.error(xhr.responseJSON?.message || 'Failed to verify OTP. Please try again.', 'Error', toastr_options);
+                $('#otpErrorMessage').text(xhr.responseJSON?.message || 'Failed to verify OTP. Please try again.').show();
                 $('.otp-digit').addClass('error').first().focus();
             },
             complete: function () {
@@ -443,6 +447,55 @@
             }
         });
     });
+
+    // $('#verifyOtpBtn').click(function (e) {
+    //     e.preventDefault();
+
+    //     const mobile = $('#mobile').val().trim();
+    //     const otp = $('.otp-digit').map(function () {
+    //         return $(this).val();
+    //     }).get().join('');
+
+    //     // Validate OTP
+    //     if (otp.length !== 6) {
+    //         toastr.error('Please enter a complete 6-digit OTP code', 'Error', toastr_options);
+    //         $('.otp-digit').addClass('error').first().focus();
+    //         return;
+    //     }
+
+    //     $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Verifying...');
+
+    //     $.ajax({
+    //         url: '{{ route("verify.otp") }}',
+    //         type: 'POST',
+    //         data: {
+    //             _token: '{{ csrf_token() }}',
+    //             mobile: mobile,
+    //             otp: otp
+    //         },
+    //         success: function (response) {
+    //             if (response.success) {
+    //                 $('#mobileVerified').val('1');
+    //                 toastr.success(response.message || 'OTP verified successfully!', 'Success', toastr_options);
+                    
+    //                 setTimeout(function () {
+    //                     $('#otpModal').modal('hide');
+    //                     $('#registrationForm').submit();
+    //                 }, 1500);
+    //             } else {
+    //                 toastr.error(response.message || 'Invalid OTP code', 'Error', toastr_options);
+    //                 $('.otp-digit').addClass('error').val('').first().focus();
+    //             }
+    //         },
+    //         error: function (xhr) {
+    //             toastr.error(xhr.responseJSON?.message || 'Failed to verify OTP. Please try again.', 'Error', toastr_options);
+    //             $('.otp-digit').addClass('error').first().focus();
+    //         },
+    //         complete: function () {
+    //             $('#verifyOtpBtn').prop('disabled', false).text('Verify OTP');
+    //         }
+    //     });
+    // });
 
     $(document).on('click', '#backToRegistrationBtn', function(e) {
         e.preventDefault();
@@ -639,7 +692,7 @@
                 clearInterval(window.otpTimer);
                 // Hide the countdown text and show the resend button
                 $('#resendText').hide();
-                $('#resendOtpBtn').show();
+                $('#resendOtpBtn').show().css('cursor', 'pointer');
             }
         }, 1000);
     }
