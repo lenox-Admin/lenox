@@ -553,18 +553,42 @@ $(document).ready(function() {
         uploadImage(cropper, type, container);
     });
 
-    // Cancel upload
-    $('.cancel-icon').on('click', function() {
+    console.log(originalCompanyLogo, companyLogoCropper);
+
+    $('.cancel-icon').on('click', function () {
         const type = $(this).siblings('.confirm-icon').data('type');
-        const container = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
+        const containerSelector = type === 'company-logo' ? '#company-logo-cropper-container' : '#profile-photo-cropper-container';
         const originalImage = type === 'company-logo' ? originalCompanyLogo : originalProfilePhoto;
-        const cropper = type === 'company-log' ? companyLogoCropper : profilePhotoCropper;
-        cropper.cropme('destroy');
-        initCropperCall();
-        $(container).css('background-image', `url(${originalImage})`);
-        $(container).siblings('.action-icons').addClass('d-none');
-        $(container).siblings('.edit-icon').removeClass('d-none');
+        const wrapper = $(containerSelector);
+
+        const cropper = type === 'company-logo' ? companyLogoCropper : profilePhotoCropper;
+
+        // Properly destroy cropme
+        if (cropper && typeof cropper.cropme === 'function') {
+            cropper.cropme('destroy');
+
+            // Remove wrapper div added by cropme to avoid "already initialized" error
+            const newContainer = $('<div>')
+                .attr('id', wrapper.attr('id'))
+                .addClass('cropme-container')
+                .attr('data-initial-image', originalImage);
+
+            wrapper.replaceWith(newContainer); // Replace old DOM structure
+        }
+
+        // Re-init only the one we canceled
+        if (type === 'company-logo') {
+            companyLogoCropper = initializeCropper('#company-logo-input', '#company-logo-cropper-container');
+        } else {
+            profilePhotoCropper = initializeCropper('#profile-photo-input', '#profile-photo-cropper-container');
+        }
+
+        // UI Reset
+        $(containerSelector).siblings('.action-icons').addClass('d-none');
+        $(containerSelector).siblings('.edit-icon').removeClass('d-none');
     });
+
+
 });
 
 

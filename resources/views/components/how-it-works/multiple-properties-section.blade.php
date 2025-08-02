@@ -8,24 +8,24 @@
             <div class="col-md-6 col-sm-12 col-xs-12 right">
                 <div class="property-slider">
                     <div class="property">
-                        <img src="assets/img/home-office.jpg" alt="1 Point Street">
-                        <h3>1 Point Street</h3>
-                        <p>Warwick, RI</p>
+                        <img src="assets/img/first_prop.png" alt="1 Point Street">
+                        <h3>45 Willard street</h3>
+                        <p>Providence RI</p>
                     </div>
                     <div class="property">
-                        <img src="assets/img/home-office.jpg" alt="360 Broad Street">
-                        <h3>360 Broad Street</h3>
-                        <p>Providence, RI</p>
+                        <img src="assets/img/second_prop.png" alt="360 Broad Street">
+                        <h3>10 Redbrook Xing</h3>
+                        <p>Lincoln RI</p>
                     </div>
                     <div class="property">
-                        <img src="assets/img/home-office.jpg" alt="100 Pratt">
-                        <h3>100 Pratt</h3>
-                        <p>East Providence, RI</p>
+                        <img src="assets/img/third_prop.png" alt="100 Pratt">
+                        <h3>9 Cristy Ct. North</h3>
+                        <p>Smithfield RI</p>
                     </div>
                     <div class="property">
-                        <img src="assets/img/home-office.jpg" alt="200 Main Street">
-                        <h3>200 Main Street</h3>
-                        <p>Cranston, RI</p>
+                        <img src="assets/img/fourth_prop.png" alt="200 Main Street">
+                        <h3>43 Mayes Ave</h3>
+                        <p>Somerset MA</p>
                     </div>
                 </div>
             </div>

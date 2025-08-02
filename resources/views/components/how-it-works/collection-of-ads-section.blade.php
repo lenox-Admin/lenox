@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row reverce-row">
             <div class="col-md-6 col-sm-12 col-xs-12 left">
-                <img src="assets/img/collection-of-ads.jpg" alt="Collection of Ads">
+                <img src="assets/img/collection_ads.png" alt="Collection of Ads">
             </div>
             <div class="col-md-6 col-sm-12 col-xs-12 right">
                 <h2>Collection of Ads</h2>

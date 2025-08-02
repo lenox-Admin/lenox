@@ -6,7 +6,7 @@
                 <p>Users can research real estate agents and professionals who can help you with the transaction. We have provided links to professionals who you may need to help you with the process. Their pages are loaded with helpful information and videos to better educate you and help you decide the BEST people to work with.</p>                
             </div>
             <div class="col-md-6 col-sm-12 col-xs-12 right">
-                <img src="assets/img/professionals-available-thumb.jpg" alt="Professionals Available">
+                <img src="assets/img/prof_avail.png" alt="Professionals Available">
             </div>
         </div>
     </div>
