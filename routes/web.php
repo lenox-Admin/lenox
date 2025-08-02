@@ -38,6 +38,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SampleTemplateController;
 use App\Http\Controllers\BulkAgentUploadController;
+use App\Http\Controllers\OTPController;
+
+// OTP Verification Routes
+Route::post('/send-otp', [OTPController::class, 'sendOtp'])->name('send.otp');
+Route::post('/verify-otp', [OTPController::class, 'verifyOtp'])->name('verify.otp');
 
 Route::get('/bulk-upload', [BulkPropertyUploadController::class, 'showUploadForm'])->name('properties.bulk-upload.form');
 Route::post('/properties/bulk-upload', [BulkPropertyUploadController::class, 'handleUpload'])->name('properties.bulk-upload.handle');

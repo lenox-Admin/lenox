@@ -330,12 +330,21 @@ class UserController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'mobile' => 'required',
+            'mobile' => 'required', // USA format: 1-XXX-XXX-XXXX
             'password' => 'required|confirmed',
             'password_confirmation' => 'required',
-            // 'agree'    => 'required',
         ];
-        $request->validate($rules);
+        $validatedData = $request->validate($rules);
+
+        $normalizedMobile = preg_replace('/[^0-9]/', '', $validatedData['mobile']);
+
+        $user = User::where('mobile', $normalizedMobile)
+            ->whereNotNull('mobile_verified_at')
+            ->first();
+
+        // if (!$user) {
+        //     return back()->with('error', 'Mobile verification not found. Please complete OTP verification again.');
+        // }
 
         $data = [
             'first_name' => $request->first_name,
@@ -363,7 +372,6 @@ class UserController extends Controller
             'videotitle4' => $request->videotitle4,
             'email' => $request->email,
             'password' => bcrypt($request->password),
-            'email_token' => str_random(10),
             'office' => $request->office,
             'user_type' => 'basic',
             'active_status' => '1',
@@ -402,23 +410,24 @@ class UserController extends Controller
             'cashapp' => $request->cashapp,
             'cash' => $request->cash,
             'checks' => $request->checks,
+            // Removed email_token and is_email_verified
         ];
 
         DB::beginTransaction();
         try {
             $user_create = User::create($data);
-            $verificationService = new EmailVerificationService;
-            $verificationService->sendVerificationEmail($user_create);
-            // After creating the user send an email with the random token generated in the create method above
             DB::commit();
 
-            return redirect(route('login'))->with('success', trans('We have sent you a verification email!'));
+            // Automatically log in the user after successful registration
+            Auth::login($user_create);
+            return redirect()->route('profile.setup')->with('success', 'Registration successful!');
+            
         } catch (Exception $e) {
             DB::rollback();
-
-            return back();
+            return back()->with('error', 'Registration failed. Please try again.');
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -1145,9 +1154,9 @@ class UserController extends Controller
             return redirect()->route('login')->with('error', 'Invalid email or password.');
         }
 
-        // Check email verification BEFORE attempting to login
-        if (! $user->is_email_verified) {
-            return redirect()->route('login')->with('error', 'Please verify your email before logging in.');
+        // Check mobile verification
+        if (! $user->mobile_verified_at) {
+            return redirect()->route('login')->with('error', 'Please verify your mobile number before logging in.');
         }
 
         // Authenticating
