@@ -6,6 +6,28 @@
     <link rel="stylesheet" href="{{ asset('assets/css/inner-pages.css') }}">
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
     <style>
+        #otpModal .modal-dialog {
+            width: 565px;
+            margin: 0 auto;
+            top: 50%;
+            transform: translateY(-50%) !important;
+        }
+        #otpModal .modal-dialog .modal-header {
+            padding: 15px 30px !important;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        #otpModal .modal-dialog .modal-header h5 {
+            font-size: 24px;
+            line-height: 36px;
+            font-weight: 400;
+            color: #000;
+            width: auto;
+            float: left;
+        }
+        #otpModal .modal-dialog .modal-header .close {
+            margin-top: 5px;
+            opacity: 1;
+        }
         .otp-input {
             width: 40px;
             height: 50px;
@@ -35,25 +57,71 @@
         }
 
         .otp-digit {
-            width: 52px;
-            height: 50px;
+            width: 75px;
+            height: 52px;
             text-align: center;
             font-size: 20px;
-            border: 1.5px solid #0A0B5B;
-            border-radius: 8px;
+            border: 1px solid #1C3880;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 400;
         }
 
-        .otp-digit:focus {
-            outline: none;
-            box-shadow: 0 0 3px #0A0B5B;
-            border-color: #0A0B5B;
+        .otp-digit.error {
+            border-color: #DB4D44;
         }
-
-        #backToRegistrationBtn{
+        #backToRegistrationBtn {
             font-weight: 700;
             font-size: 16px;
             color: #0A0B5B;
             padding: 14px;
+            text-align: center;
+            padding-bottom: 10px;
+        }
+        a#backToRegistrationBtn span img {
+            margin-top: -2px;
+            margin-right: 5px;
+        }
+        #otpModal .modal-body {
+            padding: 30px 30px 20px;
+        }
+        #otpModal .modal-body p {
+            font-size: 20px;
+            line-height: 30px;
+            color: #000;
+            font-weight: 400;
+            margin: 0;
+        }
+        #otpModal .modal-dialog .otp-inputs {
+            gap: 6px;
+            margin-top: 30px;
+        }
+
+        #otpModal .modal-dialog .resend-otp {
+            font-size: 16px;
+            color: #666;
+        }
+        #otpModal .modal-dialog .verifyOtpBtn {
+            margin-top: 30px;
+            width: 100%;
+            background: #021A47;
+        }
+        @media only screen and (max-width: 767px) {
+            #otpModal .modal-dialog {
+                width: 90%;
+                margin: 0 auto;
+                top: 120px;
+                transform: inherit !important;
+            }
+            #otpModal .modal-dialog .otp-inputs {
+                gap: 0px;
+            }
+            .otp-digit {
+                width: 45px;
+                height: 40px;
+                padding: 14px 8px;
+                border-radius: 12px;
+            }
         }
 
     </style>
@@ -149,14 +217,14 @@
                             <div class="modal-dialog modal-dialog-centered" role="document">
                                 <div class="modal-content p-3 rounded-lg" style="border-radius: 15px;">
                                 <div class="modal-header border-0 pb-0">
-                                    <h5 class="modal-title font-weight-bold" id="otpModalLabel" style="font-size: 20px;">Enter verification code</h5>
+                                    <h5 class="modal-title font-weight-bold" id="otpModalLabel">Enter verification code</h5>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span style="font-size: 1.5rem;" aria-hidden="true">&times;</span>
+                                    <span style="font-size: 1.5rem;" aria-hidden="true"><img src="{{ asset('assets/img/icon-close.png') }}" alt="Icon close"></span>
                                     </button>
                                 </div>
-                                <div class="modal-body text-center">
-                                    <p class="mb-3" style="font-size: 14px;">We’ve sent you a 6 digit OTP to your phone number<br>
-                                    <strong id="maskedNumber" style="font-size: 16px;">*********15</strong>
+                                <div class="modal-body">
+                                    <p>We’ve sent you a 6 digit OTP to your phone number<br>
+                                    <p id="maskedNumber">*********15</p>
                                     </p>
 
                                     <div class="d-flex justify-content-center mb-3 otp-inputs">
@@ -168,16 +236,16 @@
                                     <input type="text" class="form-control otp-digit mx-1" id="otp6" maxlength="1">
                                     </div>
 
-                                    <div class="text-right mb-3" style="font-size: 13px;">
+                                    <div class="text-right">
                                         <span id="resendText" class="text-muted">Resend OTP (<span id="resendTimer">30</span>s)</span>
-                                        <button id="resendOtpBtn" class="btn btn-link p-0 ml-2" style="font-size: 13px; display: none;">Resend OTP</button>
+                                        <p id="resendOtpBtn" class="resend-otp" style="display: none;">Resend OTP</p>
                                     </div>
 
 
                                     <div class="text-danger small mt-1" id="otpError" style="display:none;"></div>
 
-                                    <button id="verifyOtpBtn" class="btn btn-block mt-2" style="background-color: #0A0B5B; color: white; border-radius: 8px; font-weight: 500;">Verify OTP</button>
-                                    <a href="#" class="d-block mt-3 text-primary" id="backToRegistrationBtn"><span style="font-weight: bold; font-size: 18px;">⟵</span> Back to change phone number</a>
+                                    <button id="verifyOtpBtn" class="btn btn-primary verifyOtpBtn">Verify OTP</button>
+                                    <a href="#" class="d-block mt-3 text-primary" id="backToRegistrationBtn"><span><img src="{{ asset('assets/img/arrow-narrow-left-blue.png') }}" alt="Icon"></span> Back to change phone number</a>
                                     {{-- <button id="backToRegistrationBtn" class="btn btn-link mt-2">
                                         <span style="font-weight: bold; font-size: 18px;">⟵</span> Back to change phone number
                                     </button> --}}
