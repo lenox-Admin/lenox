@@ -17,17 +17,17 @@ class OtpController extends Controller
             'email' => $request->email ?? null,
         ]);
 
-        // $validator = Validator::make($request->all(), [
-        //     'mobile' => ['unique:users,mobile'],
-        //     'email' => ['email', 'unique:users,email'],
-        // ]);
+        $validator = Validator::make($request->all(), [
+            'mobile' => ['unique:users,mobile'],
+            'email' => ['email', 'unique:users,email'],
+        ]);
 
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'success' => false,
-        //         'message' => $validator->errors()->first()
-        //     ], 422);
-        // }
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first()
+            ], 422);
+        }
 
         $formattedMobile = $request->mobile;
         $digits = str_replace('-', '', $formattedMobile);
@@ -41,12 +41,12 @@ class OtpController extends Controller
             ->whereNotNull('mobile_verified_at')
             ->first();
 
-        // if ($existingVerified) {
-        //     return response()->json([
-        //         'success' => false,
-        //         'message' => 'This mobile number is already verified.'
-        //     ], 422);
-        // }
+        if ($existingVerified) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This mobile number is already verified.'
+            ], 422);
+        }
 
         try {
             $twilio = new Client(

@@ -254,7 +254,7 @@ class SearchService
 
         // Validate and sanitize the sortBy parameter
         $validSortOptions = [
-            'desc' => ['id', 'desc'],            // Newest
+            'desc' => ['activated_at', 'desc'],            // Newest
             'priceHL' => ['price', 'desc'],      // Price High to Low
             'priceLH' => ['price', 'asc'],       // Price Low to High
             'square_unit_space' => ['square_unit_space', 'desc'], // Sq. Footage

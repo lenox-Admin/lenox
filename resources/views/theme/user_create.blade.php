@@ -43,7 +43,7 @@
             color: #0A0B5B;
             text-decoration: underline;
         }
-        
+
         #otpModal .modal-dialog {
             width: 565px;
             margin: 0 auto;
@@ -195,13 +195,13 @@
                                 <div class="col-xs-12 col-sm-6 col-md-6">
                                     <div class="form-group {{ $errors->has('first_name')? 'has-error':'' }} ">
                                         <label>First Name *</label> 
-                                        <input type="text" name="first_name" id="first_name" class="form-control" value="{{ old('first_name') }}" placeholder="First Name" tabindex="1" maxlength="10">
+                                        <input type="text" name="first_name" id="first_name" class="form-control" value="{{ old('first_name') }}" placeholder="First Name" tabindex="1">
                                     </div>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-6">
                                     <div class="form-group {{ $errors->has('last_name')? 'has-error':'' }} ">
                                         <label>Last Name *</label>
-                                        <input type="text" name="last_name" id="last_name" class="form-control" value="{{ old('last_name') }}" placeholder="Last Name" tabindex="2" maxlength="10">
+                                        <input type="text" name="last_name" id="last_name" class="form-control" value="{{ old('last_name') }}" placeholder="Last Name" tabindex="2">
                                         {!! $errors->has('last_name')? '<p class="help-block">'.$errors->first('last_name').'</p>':'' !!}
                                     </div>
                                 </div>
@@ -414,24 +414,21 @@
             success: function (response) {
                 if (response.success) {
                     $('#mobileVerified').val('1');
-                    // Hide the header only for success message
+                    // Hide the header
                     $('#otpModal .modal-header').hide();
                     
-                    // Show success content in modal
+                    // Show simple success message
                     $('#otpModal .modal-body').html(`
-                        <div class="" style="padding-top:50px">
-                            <p class="mt-3" style="margin-bottom: 60px;">Your Phone successfully verified</p>
-                            <button id="completeRegistrationBtn" class="btn btn-primary" style="width: 100%; background: #021A47;">
-                                Continue to Complete Profile
-                            </button>
+                        <div style="padding: 50px 20px; text-align: center;">
+                            <p style="font-size: 18px; margin: 0;">Your mobile number has been successfully verified</p>
                         </div>
                     `);
                     
-                    // Handle the continue button click
-                    $(document).off('click', '#completeRegistrationBtn').on('click', '#completeRegistrationBtn', function() {
+                    // Automatically submit after 1 second
+                    setTimeout(function() {
                         $('#otpModal').modal('hide');
                         $('#registrationForm').submit();
-                    });
+                    }, 2000);
                     
                 } else {
                     $('#otpErrorMessage').text(response.message || 'Please enter a valid OTP').show();
@@ -526,6 +523,16 @@
         // Validate last name
         if ($('#last_name').val().trim() === '') {
             showError('#last_name', 'Please enter your last name.');
+        }
+
+        const firstName = $('#first_name').val().trim();
+        const lastName = $('#last_name').val().trim();
+        const fullNameLength = (firstName + lastName).length;
+
+        if (fullNameLength > 20) {
+            showError('#first_name', 'Combined First and Last Name should not exceed 20 characters.');
+            showError('#last_name', ''); // Optional: also highlight last name
+            return false; // Stop form submission
         }
 
         // Validate email
