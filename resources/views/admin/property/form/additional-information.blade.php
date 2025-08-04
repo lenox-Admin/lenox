@@ -19,7 +19,7 @@
                             <!-- Main Content -->
                             <div class="col-md-10">
                                 <div class="custom-box">
-                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm">
+                                    <form action="{{ url()->current() }}" method="POST" id="propertyForm" enctype="multipart/form-data">
                                         @csrf
                                         <p class="heading-line">Additional Information
                                             {{-- <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span> --}}
@@ -115,12 +115,44 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 1</label>
-                                                            <div class="file-input-container">
+                                                            {{-- <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
                                                                 <span class="file-name">No file chosen</span>
                                                                 <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf">
+                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf" value="{{ $ad->company_pdf }}">
+                                                            </div> --}}
+                                                            {{-- @if (!empty($ad->company_pdf))
+                                                                <p class="file-name">Uploaded: {{ basename($ad->company_pdf) }}</p>
+                                                                <input type="hidden" name="company_pdf_existing" value="{{ $ad->company_pdf }}">
+                                                            @else
+                                                                <div class="file-input-container">
+                                                                    <button class="choose-pdf-btn">Select File</button>
+                                                                    <span class="file-name">No file chosen</span>
+                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                    <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf" value="{{ $ad->company_pdf }}">
+                                                                </div>
+                                                            @endif --}}
+
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                
+                                                                @if (!empty($ad->company_pdf))
+                                                                    <span class="file-name">{{ basename($ad->company_pdf) }}</span>
+                                                                    <span class="remove-file-icon" style="display: inline; cursor: pointer;">✖</span>
+                                                                    <input type="hidden" name="company_pdf_existing" value="{{ $ad->company_pdf }}">
+                                                                @else
+                                                                    <span class="file-name">No file chosen</span>
+                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                @endif
+
+                                                                <input type="file"
+                                                                    class="hidden-file-input"
+                                                                    accept="application/pdf"
+                                                                    data-target="pdf_title"
+                                                                    name="company_pdf"
+                                                                    value="">
                                                             </div>
+
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -134,11 +166,31 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 2</label>
-                                                            <div class="file-input-container">
+                                                            {{-- <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
                                                                 <span class="file-name">No file chosen</span>
                                                                 <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
                                                                 <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title2" name="company_pdf2">
+                                                            </div> --}}
+
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                
+                                                                @if (!empty($ad->company_pdf2))
+                                                                    <span class="file-name">{{ basename($ad->company_pdf2) }}</span>
+                                                                    <span class="remove-file-icon" style="display: inline; cursor: pointer;">✖</span>
+                                                                    <input type="hidden" name="company_pdf2_existing" value="{{ $ad->company_pdf2 }}">
+                                                                @else
+                                                                    <span class="file-name">No file chosen</span>
+                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                @endif
+
+                                                                <input type="file"
+                                                                    class="hidden-file-input"
+                                                                    accept="application/pdf"
+                                                                    data-target="pdf_title"
+                                                                    name="company_pdf2"
+                                                                    value="">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -153,11 +205,30 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 3</label>
-                                                            <div class="file-input-container">
+                                                            {{-- <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
                                                                 <span class="file-name">No file chosen</span>
                                                                 <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
                                                                 <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title3" name="company_pdf3">
+                                                            </div> --}}
+                                                            <div class="file-input-container">
+                                                                <button class="choose-pdf-btn">Select File</button>
+                                                                
+                                                                @if (!empty($ad->company_pdf3))
+                                                                    <span class="file-name">{{ basename($ad->company_pdf3) }}</span>
+                                                                    <span class="remove-file-icon" style="display: inline; cursor: pointer;">✖</span>
+                                                                    <input type="hidden" name="company_pdf3_existing" value="{{ $ad->company_pdf3 }}">
+                                                                @else
+                                                                    <span class="file-name">No file chosen</span>
+                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
+                                                                @endif
+
+                                                                <input type="file"
+                                                                    class="hidden-file-input"
+                                                                    accept="application/pdf"
+                                                                    data-target="pdf_title"
+                                                                    name="company_pdf3"
+                                                                    value="">
                                                             </div>
                                                         </div>
                                                     </div>

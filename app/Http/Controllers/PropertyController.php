@@ -35,6 +35,7 @@ class PropertyController extends Controller
 
         if ($step === 'success' && isset($ad->id)) {
             $ad->status = 1;
+            $ad->activated_at = now();
             $ad->save();
             SearchService::processNewProperty($ad->id);
 
@@ -132,6 +133,12 @@ class PropertyController extends Controller
      */
     protected function storeOrUpdate(Request $request, string $currentStep, array $data, $ad)
     {
+        // dd(
+        //     $request->hasFile('company_pdf'),
+        //     $request->file('company_pdf'),
+        //     $request->file('company_pdf2'),
+        //     $request->file('company_pdf3')
+        // );
         if ($currentStep == 'unit-details' && $request->has('unit_details')) {
             $data = $this->setUnitDetailsData($request, $data);
         }
@@ -196,7 +203,19 @@ class PropertyController extends Controller
         }
 
         if ($currentStep == 'additional-information') {
-            self::storeUploadedPDF($request, $ad);
+            // Only process PDFs if we have an existing record
+            if (!empty($ad->id)) {
+                self::storeUploadedPDF($request, $ad);
+            }
+            
+            // Store the titles in session even if files aren't uploaded yet
+            $ad->pdf_title = $request->pdf_title ?? null;
+            $ad->pdf_title2 = $request->pdf_title2 ?? null;
+            $ad->pdf_title3 = $request->pdf_title3 ?? null;
+
+            $ad->pdf_title = $request->pdf_title;
+            $ad->pdf_title = $request->pdf_title;
+            $ad->pdf_title = $request->pdf_title;
         }
 
         return $ad;
@@ -424,25 +443,37 @@ class PropertyController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
     public function storeUploadedPDF(Request $request, $ad)
     {
-        $uniqueFileName = $uniqueFileName2 = $uniqueFileName3 = null;
+        // Use current DB values as defaults
+        $uniqueFileName = $ad->company_pdf;
+        $uniqueFileName2 = $ad->company_pdf2;
+        $uniqueFileName3 = $ad->company_pdf3;
 
-        if ($request->company_pdf) {
-            $uniqueFileName = uniqid() . $request->company_pdf->getClientOriginalName();
-            $request->company_pdf->move(public_path() . '/pdf/', $uniqueFileName);
+        // Upload only if new file is provided
+        if ($request->hasFile('company_pdf')) {
+            $uniqueFileName = uniqid() . $request->file('company_pdf')->getClientOriginalName();
+            $request->file('company_pdf')->move(public_path('pdf'), $uniqueFileName);
+        }elseif ($request->filled('company_pdf_existing')) {
+            $ad->company_pdf = $request->input('company_pdf_existing');
         }
 
-        if ($request->company_pdf2) {
-            $uniqueFileName2 = uniqid() . $request->company_pdf2->getClientOriginalName();
-            $request->company_pdf2->move(public_path() . '/pdf/', $uniqueFileName2);
+        if ($request->hasFile('company_pdf2')) {
+            $uniqueFileName2 = uniqid() . $request->file('company_pdf2')->getClientOriginalName();
+            $request->file('company_pdf2')->move(public_path('pdf'), $uniqueFileName2);
+        }elseif ($request->filled('company_pdf2_existing')) {
+            $ad->company_pdf = $request->input('company_pdf2_existing');
         }
 
-        if ($request->company_pdf3) {
-            $uniqueFileName3 = uniqid() . $request->company_pdf3->getClientOriginalName();
-            $request->company_pdf3->move(public_path() . '/pdf/', $uniqueFileName3);
+        if ($request->hasFile('company_pdf3')) {
+            $uniqueFileName3 = uniqid() . $request->file('company_pdf3')->getClientOriginalName();
+            $request->file('company_pdf3')->move(public_path('pdf'), $uniqueFileName3);
+        }elseif ($request->filled('company_pdf3_existing')) {
+            $ad->company_pdf = $request->input('company_pdf3_existing');
         }
 
+        // Set only titles; PDFs are already preserved above
         $ad->company_pdf = $uniqueFileName;
         $ad->company_pdf2 = $uniqueFileName2;
         $ad->company_pdf3 = $uniqueFileName3;
@@ -454,6 +485,7 @@ class PropertyController extends Controller
 
         return true;
     }
+
 
     /**
      * success

@@ -41,6 +41,11 @@ async function applyAndSubmitFilter(page = false) {
         return;
     }
 
+    $('#min_price, #max_price').each(function() {
+        let value = $(this).val().replace(/[^0-9.]/g, '');
+        $(this).val(value);
+    });
+
     // Ensure hidden inputs exist and are updated
     if (!form.find("#sortBy").length) {
         form.append('<input type="hidden" name="sortBy" id="sortBy" value="desc">');
@@ -239,51 +244,99 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
 });
 
 
- function prepareSearchQueryParams(formClass) {
+//start for save search from here
+// Global filters object to store all search parameters
+
+/**
+ * Prepares search query parameters by collecting values from all filter forms
+ * @param {string} formClass - The class of the form that triggered the update
+ */
+function prepareSearchQueryParams(formClass) {
     console.log("Preparing search query params for class:", formClass);
-    filters.category = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-    if (formClass.includes("priceFilter")) {
-        filters.min_price = $('#min_price').val();
-        filters.max_price = $('#max_price').val();
+    
+    // Always include address fields from the main form
+    filters.street_number = $('#street_number').val();
+    filters.street_name = $('#street_name').val();
+    filters.street_type = $('#street_type').val();
+    filters.city = $('#city').val();
+    filters.state = $('#state').val();
+    filters.zipcode = $('#zipcode').val();
+    
+    // Include basic search parameters
+    filters.category = $('#category').val();
+    filters.sale_type = $('#sale_type').val();
+    filters.sortBy = $('#sortBy').val();
+    filters.page = $('#page').val();
+
+    // Price filter parameters - ensure no commas
+    if (formClass.includes("priceFilter") || formClass === 'initialize') {
+        let minPrice = $('#min_price').val();
+        let maxPrice = $('#max_price').val();
+        
+        // Remove commas and any non-numeric characters except digits and decimal point
+        filters.min_price = minPrice ? minPrice.replace(/[^0-9.]/g, '') : '';
+        filters.max_price = maxPrice ? maxPrice.replace(/[^0-9.]/g, '') : '';
+        
+        // Update the display fields to show formatted numbers
+        if (filters.min_price) {
+            $('#min_price').val(numberWithCommas(filters.min_price));
+        }
+        if (filters.max_price) {
+            $('#max_price').val(numberWithCommas(filters.max_price));
+        }
     }
-    if (formClass.includes("bedsNBathFilter")) {
+
+    // Beds/Baths filter parameters
+    if (formClass.includes("bedsNBathFilter") || formClass === 'initialize') {
         filters.beds = $('input[name="beds"]:checked').val();
         filters.attached_bath = $('input[name="attached_bath"]:checked').val();
     }
-    if (formClass.includes("propertyTypeFilter")) {
+
+    // Property type filter parameters
+    if (formClass.includes("propertyTypeFilter") || formClass === 'initialize') {
         filters.property_types = [];
         $('.propertyTypeFilter:visible input[type="checkbox"]:checked').each(function() {
-            filters.property_types.push($(this).val());
+            if ($(this).val() !== 'all') {
+                filters.property_types.push($(this).val());
+            }
         });
     }
-    if (formClass.includes("moreFilters")) {
+
+    // More filters parameters
+    if (formClass.includes("moreFilters") || formClass === 'initialize') {
         filters.keyword = $('#keyword').val();
+        
         // Listing type
         filters.user_type = [];
         $('input[name="user_type[]"]:checked').each(function() {
             filters.user_type.push($(this).val());
         });
+        
         // Parking
         filters.parking = [];
         $('input[name="parking[]"]:checked').each(function() {
             filters.parking.push($(this).val());
         });
+        
         // Laundry
         filters.laundry = [];
         $('input[name="laundry[]"]:checked').each(function() {
             filters.laundry.push($(this).val());
         });
+        
         // Pets
         filters.pets = [];
         $('input[name="pets[]"]:checked').each(function() {
             filters.pets.push($(this).val());
         });
+        
         // Utilities
         filters.utilities = [];
         $('input[name="utilities[]"]:checked').each(function() {
             filters.utilities.push($(this).val());
         });
-        // Sq Ft
+        
+        // Square footage
         filters.min_sqft = $('#min_sqft').val();
         filters.max_sqft = $('#max_sqft').val();
 
@@ -295,48 +348,138 @@ $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy,
         filters.min_year_built = $('#min_year_built').val();
         filters.max_year_built = $('#max_year_built').val();
     }
+    
     console.log("Filters prepared:", filters);
-    updateURLFromFilters(filters);
- }
+    updateURLFromFilters();
+}
 
- function updateURLFromFilters() {
+/**
+ * Updates the URL parameters and search query param input based on current filters
+ */
+
+function updateURLFromFilters() {
     const params = new URLSearchParams();
 
     Object.keys(filters).forEach(key => {
         const value = filters[key];
         if (Array.isArray(value)) {
             value.forEach(val => {
-                if (val !== '') params.append(key, val);
+                if (val !== '' && val !== undefined && val !== null) {
+                    // For price values, ensure they're not encoded
+                    if (key === 'min_price' || key === 'max_price') {
+                        params.append(key, val.toString());
+                    } else {
+                        params.append(key, val);
+                    }
+                }
             });
-        } else if (value !== '') {
-            params.set(key, value);
+        } else if (value !== '' && value !== undefined && value !== null) {
+            // For price values, ensure they're not encoded
+            if (key === 'min_price' || key === 'max_price') {
+                params.set(key, value.toString());
+            } else {
+                params.set(key, value);
+            }
         }
     });
 
     const queryParam = params.toString();
     $('#search-query-param').val(queryParam);
+    updateSearchCriteriaSummary();
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    const button = document.getElementById("saveSearchSubmit");
-    if (button) {
-        button.addEventListener("click", submitSaveSearch);
+function numberWithCommas(x) {
+    if (!x) return x;
+    // First remove any existing commas and non-numeric characters
+    x = x.toString().replace(/[^0-9.]/g, '');
+    // Then add commas properly
+    return x.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/**
+ * Updates the search criteria summary text
+ */
+function updateSearchCriteriaSummary() {
+    let summary = '';
+    
+    // Address summary
+    const addressParts = [];
+    if (filters.street_number) addressParts.push(filters.street_number);
+    if (filters.street_name) addressParts.push(filters.street_name);
+    if (filters.street_type) addressParts.push(filters.street_type);
+    if (filters.city || filters.state || filters.zipcode) {
+        const locationParts = [];
+        if (filters.city) locationParts.push(filters.city);
+        if (filters.state) locationParts.push(filters.state);
+        if (filters.zipcode) locationParts.push(filters.zipcode);
+        addressParts.push(locationParts.join(', '));
     }
-    });
-
-
-function submitSaveSearch() {
-        // alert('submitSaveSearch');
-        const keyword = document.getElementById('searchkeyword').value;
-        const alertNotification = document.getElementById('alert_notification').value;
-        const formData = $('.search-criteria-summary').text();
-        const queryParam = $('#search-query-param').val();
-        // Optional: Basic validation
-        if (!keyword.trim()) {
-            alert("Please enter a search name.");
-            return;
+    
+    if (addressParts.length > 0) {
+        summary += 'Location: ' + addressParts.join(' ') + '\n';
+    }
+    
+    // Sale/Rent type
+    if (filters.sale_type) {
+        const saleTypeMap = {
+            'for_sale': 'For Sale',
+            'residential_sale': 'Residential Sale',
+            'commercial_sale': 'Commercial Sale',
+            'residential_rental': 'Residential Rental',
+            'commercial_rental': 'Commercial Rental',
+            'land_sale': 'Land Sale'
+        };
+        summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
+    }
+    
+    // Price range
+    if (filters.min_price || filters.max_price) {
+        summary += 'Price: ';
+        if (filters.min_price) summary += '$' + filters.min_price + ' - ';
+        else summary += 'No Min - ';
+        if (filters.max_price) summary += '$' + filters.max_price + '\n';
+        else summary += 'No Max\n';
+    }
+    
+    // Beds/Baths
+    if (filters.beds || filters.attached_bath) {
+        if (filters.beds) {
+            summary += 'Beds: ' + (filters.beds === '0' ? 'Studio+' : filters.beds + '+') + ' ';
         }
-        // Prepare data
+        if (filters.attached_bath) {
+            summary += 'Baths: ' + filters.attached_bath + '+\n';
+        } else {
+            summary += '\n';
+        }
+    }
+    
+    // Property types
+    if (filters.property_types && filters.property_types.length > 0) {
+        summary += 'Property Types: ' + filters.property_types.join(', ') + '\n';
+    }
+    
+    // Other filters
+    if (filters.keyword) {
+        summary += 'Keywords: ' + filters.keyword + '\n';
+    }
+    
+    $('.search-criteria-summary').text(summary.trim());
+}
+
+/**
+ * Submits the save search form via AJAX
+ */
+function submitSaveSearch() {
+    const keyword = $('#searchkeyword').val();
+    const alertNotification = $('#alert_notification').val();
+    const formData = $('.search-criteria-summary').text();
+    const queryParam = $('#search-query-param').val();
+    
+    if (!keyword.trim()) {
+        toastr.error("Please enter a search name.");
+        return;
+    }
+
     const payload = {
         name: keyword,
         alert: alertNotification,
@@ -354,7 +497,7 @@ function submitSaveSearch() {
         success: function(data) {
             if (data.status == 1) {
                 $('.criteria-saved-msg').show();
-                if(alertNotification == 'no') {
+                if (alertNotification == 'no') {
                     toastr.success("Success!<br/> Your search has been saved");
                 } else {
                     toastr.success("Success!<br/> Your search has been saved and you will now receive emails with any new properties.");
@@ -363,9 +506,14 @@ function submitSaveSearch() {
                 if (toggleElement) {
                     toggleDropdown(toggleElement);
                 }
+                
+                // Hide the success message after 3 seconds
+                setTimeout(() => {
+                    $('.criteria-saved-msg').hide();
+                }, 3000);
             } else {
-                if (data.redirect_url){
-                    location.href= data.redirect_url;
+                if (data.redirect_url) {
+                    location.href = data.redirect_url;
                 }
                 if (data.status !== 1 && data.login == 1) {
                     toastr.error(data.msg);
@@ -378,6 +526,71 @@ function submitSaveSearch() {
         }
     });
 }
+
+// Initialize when DOM is ready
+$(document).ready(function() {
+    // Set up event listeners for all filter forms
+    // Format price inputs with commas on blur
+    $('#min_price, #max_price').on('blur', function() {
+        let value = $(this).val().replace(/[^0-9.]/g, '');
+        if (value && !isNaN(value)) {
+            $(this).val(numberWithCommas(value));
+        }
+    });
+    
+    // Remove commas before form submission
+    $('.priceFilter').on('submit', function(e) {
+        e.preventDefault();
+        $('#min_price, #max_price').each(function() {
+            let value = $(this).val().replace(/[^0-9.]/g, '');
+            $(this).val(value);
+        });
+        prepareSearchQueryParams('priceFilter');
+        // Restore commas for display
+        $('#min_price, #max_price').trigger('blur');
+    });
+    
+    $('.bedsNBathFilter').on('submit', function(e) {
+        e.preventDefault();
+        prepareSearchQueryParams('bedsNBathFilter');
+    });
+    
+    $('.propertyTypeFilter').on('submit', function(e) {
+        e.preventDefault();
+        prepareSearchQueryParams('propertyTypeFilter');
+    });
+    
+    $('.moreFilters').on('submit', function(e) {
+        e.preventDefault();
+        prepareSearchQueryParams('moreFilters');
+    });
+    
+    // Initialize filters with any existing values
+    prepareSearchQueryParams('initialize');
+    
+    // Set up save search button click handler
+    $('#saveSearchSubmit').on('click', submitSaveSearch);
+    
+    // Reset buttons
+    $('#reset-price').on('click', function(e) {
+        e.preventDefault();
+        $('#min_price, #max_price').val('');
+        prepareSearchQueryParams('priceFilter');
+    });
+    
+    $('#reset-filters').on('click', function(e) {
+        e.preventDefault();
+        // Reset all filter fields
+        $('input[type="text"], input[type="number"]').val('');
+        $('select').val('');
+        $('input[type="checkbox"], input[type="radio"]').prop('checked', false);
+        // Reset the first radio button in each group
+        $('.radio-group input[type="radio"]:first').prop('checked', true);
+        prepareSearchQueryParams('initialize');
+    });
+});
+
+//end for save search search here
 
 $(document).on("change", "#sortByDropdown", function () {
     const selectedSort = $('#sortByDropdown').val();

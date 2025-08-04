@@ -101,7 +101,7 @@
                          </div>
                          <div class="col-md-6 mb-3">
                              <label class="form-label">Mobile*</label>
-                             <input type="tel" class="form-control mobile" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}">
+                             <input type="tel" class="form-control mobile" required pattern="[\d\(\)\+\- ]+" placeholder="(+1) 555-123-4567" name="mobile" id="mobile" value="{{ $userData->mobile }}" readonly>
                              <div class="invalid-feedback">Please enter a valid phone number (only numbers, +, -, and parentheses allowed)</div>
                          </div>
                      </div>

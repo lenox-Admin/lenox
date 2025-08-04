@@ -119,11 +119,19 @@ class NewDashboardController extends Controller
      */
     public function changePropertyStatus(Request $request, Ad $ad): JsonResponse
     {
-        $ad->status = $request->status ?? 0;
+        $newStatus = $request->status ?? 0;
+
+        // If changing from inactive to active, update activated_at
+        if ($ad->status != 1 && $newStatus == 1) {
+            $ad->activated_at = now();
+        }
+
+        $ad->status = $newStatus;
         $ad->save();
 
         return response()->json(['success' => true, 'message' => 'Property status has been changed!']);
     }
+
 
     public function reactivateMarketing(Request $request, $id)
     {
