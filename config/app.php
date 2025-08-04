@@ -2,14 +2,11 @@
 
 use Illuminate\Support\Facades\Facade;
 
-//  'url' => env('APP_URL', 'https://demo.lenoxproperty.com'),
-//     'asset_url' => env('ASSET_URL', 'https://demo.lenoxproperty.com'),
-
 return [
 
         // Add these at the top level of the array
-    'url' => env('APP_URL', 'http://localhost:8000'),
-    'asset_url' => env('ASSET_URL', 'http://localhost:8000/'),
+    'url' => env('APP_URL', 'https://demo.lenoxproperty.com'),
+    'asset_url' => env('ASSET_URL', 'https://demo.lenoxproperty.com'),
 
     // Add this if using trusted proxies (recommended for load balancers)
     'trusted_proxies' => env('TRUSTED_PROXIES', '*') === '*' ? '*' : explode(',', env('TRUSTED_PROXIES', '')),
