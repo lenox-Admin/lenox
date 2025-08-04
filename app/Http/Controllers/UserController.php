@@ -1150,6 +1150,11 @@ class UserController extends Controller
             return redirect()->route('login')->with('error', 'Invalid email or password.');
         }
 
+        // Check mobile verification
+        // if (! $user->mobile_verified_at) {
+        //     return redirect()->route('login')->with('error', 'Please verify your mobile number before logging in.');
+        // }
+
         // Authenticating
         if (Auth::attempt(['email' => $email, 'password' => $password, 'active_status' => '1'])) {
             $user = Auth::user();

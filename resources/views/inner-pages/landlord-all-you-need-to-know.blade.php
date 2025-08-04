@@ -153,8 +153,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <h2>How to take the Phone call not look at various sites like 1-800RealEstate.com and see what other
-                            comparable apartments are renting for.</h2>
+                        <h2>How to take the Phone call</h2>
                     </div>
                 </div>
                 <div class="row">
