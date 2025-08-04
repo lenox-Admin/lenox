@@ -1195,6 +1195,39 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const isiPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+
+  if (isiPad) {
+    console.log("test1");
+    document.querySelectorAll('img[src$=".svg"]').forEach(img => {
+      const tester = new Image();
+
+      tester.onload = function () {
+        // Check if the image is invisible (0x0) or not rendered
+        if (tester.naturalWidth === 0 || tester.naturalHeight === 0) {
+          console.warn('Fallback triggered (onload but empty):', img.src);
+          fallback();
+        }
+      };
+
+      tester.onerror = function () {
+        console.warn('Fallback triggered (onerror):', img.src);
+        fallback();
+      };
+
+      tester.src = img.src;
+
+      function fallback() {
+        const fallbackSrc = img.getAttribute('data-fallback') || img.src.replace('.svg', '.png');
+        console.log('Replacing with fallback:', fallbackSrc);
+        img.src = fallbackSrc;
+      }
+    });
+  }
+});
+
 </script>
 </body>
 </html>
