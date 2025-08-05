@@ -546,7 +546,7 @@
                                             <div class="share">
                                                 <a href="javascript:;" data-target="#shareAgentModal" class="agent-modal" data-id="{{ $user->id }}">
                                                     <span class="new-modern-save-indicator">
-                                                        <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Share icon">
+                                                        <img src="{{ asset('assets/img/icon-prop-share.png') }}" height="35px" alt="Share icon">
                                                     </span>
                                                     <span class="tooltiptext">Share Agent</span>
                                                 </a>

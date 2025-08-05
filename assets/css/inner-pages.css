@@ -994,7 +994,7 @@ textarea::placeholder {
 }
 
 .custom-listing2 li {
-  background: url(../img/Check-circle.svg) no-repeat top 6px left;
+  background: url(../img/Check-circle.png) no-repeat top 6px left;
   background-size: 30px auto;
   color: #fff;
   font-size: 24px;

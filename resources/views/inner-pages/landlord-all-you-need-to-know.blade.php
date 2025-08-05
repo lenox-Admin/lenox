@@ -60,21 +60,21 @@
                     <div class="row">
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.png') }}" height="30px" alt="Check circle icon">
                                 <p>Be as descriptive and include the address. Too much information is better than to little.
                                 </p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.png') }}" height="30px" alt="Check circle icon">
                                 <p>The best way to advertise is via the internet. Advertise on as many sites as possible as
                                     this increases your odds of finding the kind of tenant you want.</p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.png') }}" height="30px" alt="Check circle icon">
                                 <p>Post flyers in places where the types of tenants you are looking to attract congregate.
                                     Example: If you are trying to attract students at a particular college, you may want to
                                     post flyers all over the campus.</p>
@@ -82,14 +82,14 @@
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info">
-                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.png') }}" height="30px" alt="Check circle icon">
                                 <p>Place a visible sign on the property with a visible phone number and e-mail address so
                                     that potential tenants can contact you.</p>
                             </div>
                         </div>
                         <div class="col-md-6 equal-height">
                             <div class="list-info m-b-0">
-                                <img src="{{ asset('assets/img/Check-circle.svg') }}" alt="Check circle icon">
+                                <img src="{{ asset('assets/img/Check-circle.png') }}" height="30px" alt="Check circle icon">
                                 <p>You will notice that we have not included print media in our tips. We have found that
                                     advertising in a local paper is expensive and not as effective as internet marketing.
                                 </p>

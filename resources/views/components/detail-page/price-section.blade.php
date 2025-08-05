@@ -28,9 +28,9 @@
                         class="save_as_favorite" data-slug="{{ $ad->slug }}">
                         <span class="new-modern-save-indicator">
                             @if (!$ad->is_my_favorite())
-                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                                <img src="{{ asset('assets/img/icon-prop-favorite.png') }}" height="35px" alt="heart icon">
                             @else
-                                <img src="{{ asset('assets/img/icon-prop-favorite.svg') }}" alt="heart icon">
+                                <img src="{{ asset('assets/img/icon-prop-favorite.png') }}" height="35px" alt="heart icon">
                             @endif
                         </span>
                         <span class="tooltiptext">Save your favorite</span>
@@ -59,20 +59,20 @@
                             'space_available' => $ad->space_available
                         ]) }}"
                         id="{{ $ad->id }}">
-                        <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Icon" class="tooltip" />
+                        <img src="{{ asset('assets/img/icon-prop-share.png') }}" height="35px" alt="Icon" class="tooltip" />
                         <span class="tooltiptext">Share</span>
                     </a>
                 </div>
                 <div class="contact-email">
                     <a href="#" data-toggle="modal" data-target="#replyByEmail">
-                        <img src="{{ asset('assets/img/icon-prop-email.svg') }}" alt="Icon"
+                        <img src="{{ asset('assets/img/icon-prop-email.png') }}" height="35px" alt="Icon"
                             class="tooltip" />
                         <span class="tooltiptext">Send Email</span>
                     </a>
                 </div>                
                 <div class="report">
                     <a href="#" data-toggle="modal" data-target="#reportAdModal">
-                        <img src="{{ asset('assets/img/icon-prop-report.svg') }}" alt="Icon" class="tooltip" />
+                        <img src="{{ asset('assets/img/icon-prop-report.png') }}" height="35px" alt="Icon" class="tooltip" />
                         <span class="tooltiptext">Report</span>
                     </a>
                 </div>

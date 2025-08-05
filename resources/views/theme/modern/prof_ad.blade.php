@@ -492,7 +492,7 @@
                                             <div class="fav">
                                                 {{-- <a href="javascript:;" id="save_as_favorite_1283" class="save_as_favorite" data-slug="commercial-real-estate-fvvvfgfgffscscsac">
                                                     <span class="new-modern-save-indicator">
-                                                    <img src="https://demo.lenoxproperty.com/assets/img/icon-prop-favorite.svg" alt="heart icon">
+                                                    <img src="https://demo.lenoxproperty.com/assets/img/icon-prop-favorite.png" height="35px" alt="heart icon">
                                                     </span>
                                                     <span class="tooltiptext">Save your favorite</span>
                                                 </a> --}}
@@ -510,7 +510,7 @@
                                             <div class="share">
                                                 <a href="javascript:;" data-target="#shareAgentModal" class="agent-modal" data-id="{{ $user->id }}">
                                                     <span class="new-modern-save-indicator">
-                                                        <img src="{{ asset('assets/img/icon-prop-share.svg') }}" alt="Share icon">
+                                                        <img src="{{ asset('assets/img/icon-prop-share.png') }}" height="35px" alt="Share icon">
                                                     </span>
                                                     <span class="tooltiptext">Share Professional</span>
                                                 </a>
