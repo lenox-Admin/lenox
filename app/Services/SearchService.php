@@ -92,28 +92,33 @@ class SearchService
     {
         if ($request->street_number) {
             $ads = $ads->where(function ($ads) use ($request) {
-                $ads->where('street_num', 'LIKE', "%$request->street_number%")
-                    ->Where('street_name', 'LIKE', "%$request->street_name%")
+                $ads->where('street_num', '=', $request->street_number)
+                    ->Where('street_name', '=', $request->street_name)
                     // ->Where('zipcode', $request->zipcode)
                     ->whereHas('city', function ($query) use ($request) {
-                        $query->where('city_name', 'LIKE', "%$request->city%");
+                        $query->where('city_name', '=', $request->city);
                     });
             });
         } elseif ($request->city) {
             $ads = $ads->whereHas('city', function ($query) use ($request) {
-                $query->where('city_name', 'LIKE', "%$request->city%");
+                $query->where('city_name', '=', $request->city);
             });
         } elseif ($request->state) {
             $ads = $ads->whereHas('state', function ($query) use ($request) {
-                $query->where('state_name', 'LIKE', "%$request->state%");
+                $query->where('state_name', '=', $request->state);
             });
-        } elseif ($request->searchTerms) {
+        } elseif ($request->country) {
+            $ads = $ads->whereHas('state', function ($query) use ($request) {
+                $query->where('state_name', '=', $request->state);
+            });
+        }
+        elseif ($request->searchTerms) {
             $ads = $ads->where(function ($ads) use ($request) {
-                $ads->where('title', 'like', "%{$request->searchTerms}%")
-                    ->orWhere('description', 'like', "%{$request->searchTerms}%")
-                    ->orWhere('zipcode', 'LIKE', $request->searchTerms)
-                    ->orWhere('street_num', 'LIKE', $request->searchTerms)
-                    ->orWhere('street_name', 'LIKE', $request->searchTerms)
+                $ads->where('title', '=', "$request->searchTerms")
+                    ->orWhere('description', '=', "$request->searchTerms")
+                    ->orWhere('zipcode', '=', $request->searchTerms)
+                    ->orWhere('street_num', '=', $request->searchTerms)
+                    ->orWhere('street_name', '=', $request->searchTerms)
                     ->orWhereIn('street_name', explode(' ', $request->searchTerms));
             });
         }
