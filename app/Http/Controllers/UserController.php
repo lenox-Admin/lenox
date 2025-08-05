@@ -326,6 +326,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $rules = [
+            'otp_user_id' => 'required|exists:users,id',
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required',
@@ -337,7 +338,7 @@ class UserController extends Controller
 
         // $normalizedMobile = preg_replace('/[^0-9]/', '', $validatedData['mobile']);
 
-        $user = User::where('mobile', $validatedData['mobile'])
+        $user = User::where('id', $request->otp_user_id)
             ->whereNotNull('mobile_verified_at')
             ->first();
 

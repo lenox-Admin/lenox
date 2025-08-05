@@ -69,6 +69,9 @@ class SearchService
             $ads = self::applyFilters($ads, $request);
             // TODO change in DB and then use
             // $ads_per_page = get_option('ads_per_page');
+            $sql = $ads->toSql();
+            $bindings = $ads->getBindings();
+            Log::debug('Search Query:', ['sql' => $sql, 'bindings' => $bindings]);
             $ads = $ads->paginate(10);
 
             return $ads;
