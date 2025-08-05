@@ -10,6 +10,8 @@
                 <input type="hidden" name="state" class="keep-values" id="state" value="{{ @request()->state }}">
                 <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ @request()->zipcode }}">
                 <input type="hidden" name="category" class="keep-values" id="category" value="{{ @request()->category }}">
+                <input type="hidden" name="minimum_price" class="keep-values" id="minimum_price" value="{{ @request()->min_price }}">
+                <input type="hidden" name="maximum_price" class="keep-values" id="minimum_price" value="{{ @request()->max_price }}">
                 {{-- <input type="hidden" name="page" id="page" value="1">
                 <input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
                 <input type="hidden" name="sortBy" id="sortBy" value="{{ request()->get('sortBy', 'desc') }}">
@@ -59,14 +61,14 @@
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price">
+                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price" value="{{ @request()->min_price }}">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price">
+                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price" value="{{ @request()->max_price }}">
                                 </div>
                             </div>
                         </div>

@@ -79,12 +79,12 @@ async function applyAndSubmitFilter(page = false) {
     console.log('selectedCategory---', selectedCategory);
 
     const categoryFieldsMap = {
-        for_sale: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
-        residential_sale: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
-        commercial_sale: [ 'min_price', 'max_price', 'comm_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
-        residential_rental: [ 'min_price', 'max_price', 'beds', 'attached_bath', 'type[]', 'keyword', 'user_type[]', 'parking[]', 'laundry[]', 'pets[]', 'utilities[]' ],
-        commercial_rental: [ 'min_price', 'max_price', 'type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built', 'min_building_size', 'max_building_size' ],
-        land_sale: [ 'min_price', 'max_price' ]
+        for_sale: ['minimum_price', 'maximum_price', 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        residential_sale: [ 'minimum_price','maximum_price','min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        commercial_sale: ['minimum_price', 'maximum_price','min_price', 'max_price', 'comm_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built' ],
+        residential_rental: ['minimum_price', 'maximum_price','min_price', 'max_price', 'beds', 'attached_bath', 'type[]', 'keyword', 'user_type[]', 'parking[]', 'laundry[]', 'pets[]', 'utilities[]' ],
+        commercial_rental: ['minimum_price', 'maximum_price','min_price', 'max_price', 'type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built', 'min_building_size', 'max_building_size' ],
+        land_sale: ['minimum_price', 'maximum_price','min_price', 'max_price' ]
     };
 
     const fieldMap = {

@@ -184,6 +184,8 @@ class SearchService
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
             'min_price' => 'price',
             'max_price' => 'price',
+            'minimum_price' => 'price',
+            'maximum_price' => 'price',
             'min_year_built' => 'year_built',
             'max_year_built' => 'year_built',
             'parking' => 'parking',
@@ -206,6 +208,7 @@ class SearchService
         }
 
         foreach ($filterableFields as $requestField => $dbField) {
+            
             if ($request->has($requestField) && isNotEmpty($request->$requestField)) {
                 $value = $request->$requestField;
                 if ($requestField === 'attached_bath') {
@@ -217,6 +220,7 @@ class SearchService
                     $value = str_replace(',', '', $value);
                     switch ($requestField) {
                         case 'min_price':
+                        case 'minimum_price':
                         case 'min_sqft':
                         case 'min_building_size':
                             $ads->where($dbField, '>=', (int) $value);
@@ -225,6 +229,7 @@ class SearchService
                             $ads->where($dbField, '>=', $value);
                             break;
                         case 'max_price':
+                            case 'maximum_price':
                         case 'max_sqft':
                         case 'max_building_size':
                             $ads->where($dbField, '<=', (int) $value);
