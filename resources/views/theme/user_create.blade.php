@@ -186,9 +186,8 @@
 
                     <form id="registrationForm" action="{{ route('user.store') }}" method="POST" role="form">
                         @csrf
-                        <input type="hidden" name="mobile_verified" id="mobileVerified" value="0">
                         <input type="hidden" id="mobileVerified" name="mobileVerified" value="0">
-
+                        <input type="hidden" id="otpUserId" name="otp_user_id">
 
                         <div id="registrationSection">
                             <div class="row">
@@ -389,6 +388,7 @@
 
         const mobile = $('#mobile').val().trim();
         const email = $('#email').val().trim();
+        const id = $('#otpUserId').val();
         const otp = $('.otp-digit').map(function () {
             return $(this).val();
         }).get().join('');
@@ -409,7 +409,7 @@
                 _token: '{{ csrf_token() }}',
                 mobile: mobile,
                 otp: otp,
-                email: email
+                id: id,
             },
             success: function (response) {
                 if (response.success) {
@@ -617,6 +617,8 @@
                 console.log('OTP Response:', response); // Debug log
                 
                 if (response.success) {
+                    $('#otpUserId').val(response.user_id); //Store backend ID
+
                     // Show OTP modal
                     $('#otpModal').modal('show');
                     $('.otp-digit').first().focus();
@@ -632,13 +634,6 @@
                     startCountdown();
                     toastr.success('A 6-digit code has been sent to your mobile', 'OTP Sent', toastr_options);
                     
-                    // Swal.fire({
-                    //     icon: 'success',
-                    //     title: 'OTP Sent',
-                    //     text: 'A 6-digit code has been sent to your mobile',
-                    //     timer: 3000,
-                    //     showConfirmButton: false
-                    // });
                 } else {
                     let errorMsg = response.message || 'Failed to send OTP';
                     

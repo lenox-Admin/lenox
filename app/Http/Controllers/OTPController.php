@@ -7,6 +7,7 @@ use Twilio\Rest\Client;
 use Illuminate\Support\Facades\Cache;
 use App\User;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class OtpController extends Controller
 {
@@ -18,8 +19,25 @@ class OtpController extends Controller
         ]);
 
         $validator = Validator::make($request->all(), [
-            'mobile' => ['unique:users,mobile'],
-            'email' => ['email', 'unique:users,email'],
+            'mobile' => [
+                'required',
+                function ($attribute, $value, $fail) {
+                    $normalized = preg_replace('/\D+/', '', $value);
+
+                    $exists = \App\User::where('mobile', $normalized)
+                        ->whereNotNull('mobile_verified_at')
+                        ->exists();
+
+                    if ($exists) {
+                        $fail('This mobile number is already verified.');
+                    }
+                }
+            ],
+            'email' => [
+                'nullable',
+                'email',
+                Rule::unique('users', 'email')->whereNotNull('email_verified_at'),
+            ]
         ]);
 
         if ($validator->fails()) {
@@ -62,16 +80,8 @@ class OtpController extends Controller
             Cache::put('otp_' . $formattedMobile, $otp, now()->addMinutes(5));
 
             // Get or create user (latest unverified)
-            $user = User::where('mobile', $formattedMobile)
-                ->orderBy('id', 'desc')
-                ->first();
-
-            if (!$user) {
-                $user = new User();
-                $user->mobile = $formattedMobile;
-                if ($request->email) $user->email = $request->email;
-            }
-
+            
+            $user = new User();
             $user->otp = $otp;
             $user->otp_expires_at = now()->addMinutes(5);
             $user->mobile_verified_at = null;
@@ -79,8 +89,10 @@ class OtpController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'OTP sent successfully'
+                'message' => 'OTP sent successfully',
+                'user_id' => $user->id
             ]);
+
 
         } catch (\Exception $e) {
             \Log::error('OTP Send Failed: ' . $e->getMessage());
@@ -96,8 +108,9 @@ class OtpController extends Controller
     public function verifyOtp(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'mobile' => ['required', 'regex:/^1-\d{3}-\d{3}-\d{4}$/'],
-            'otp' => 'required|digits:6'
+            'id' => 'required|exists:users,id',
+            'otp' => 'required|digits:6',
+            'mobile' => ['required', 'regex:/^1-\d{3}-\d{3}-\d{4}$/', 'unique:users,mobile']
         ]);
 
         if ($validator->fails()) {
@@ -107,46 +120,16 @@ class OtpController extends Controller
             ], 422);
         }
 
-        $formattedMobile = $request->mobile;
-        $otp = $request->otp;
-
-        $cachedOtp = Cache::get('otp_' . $formattedMobile);
-        if ($cachedOtp && $cachedOtp == $otp) {
-            Cache::forget('otp_' . $formattedMobile);
-            return $this->markMobileVerified($formattedMobile);
-        }
-
-        $user = User::where('mobile', $formattedMobile)
+        $user = User::where('id', $request->id)
+            ->where('otp', $request->otp)
             ->where('otp_expires_at', '>', now())
-            ->orderBy('id', 'desc')
-            ->first();
-
-        if ($user && $user->otp == $otp) {
-            $user->update([
-                'otp' => null,
-                'otp_expires_at' => null
-            ]);
-            return $this->markMobileVerified($formattedMobile);
-        }
-
-        return response()->json([
-            'success' => false,
-            'message' => 'The OTP is invalid or has expired.'
-        ], 422);
-    }
-
-
-    protected function markMobileVerified($mobile)
-    {
-        $user = User::where('mobile', $mobile)
-            ->orderBy('id', 'desc')
             ->first();
 
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'User not found.'
-            ], 404);
+                'message' => 'Invalid or expired OTP.'
+            ], 422);
         }
 
         $user->update([
@@ -157,7 +140,8 @@ class OtpController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Mobile number verified successfully!'
+            'message' => 'Mobile number verified and saved successfully!',
+            'user' => $user
         ]);
     }
 
