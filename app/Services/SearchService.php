@@ -90,36 +90,42 @@ class SearchService
      */
     public static function applyFilters($ads, Request $request)
     {
-        if ($request->street_number) {
-            $ads = $ads->where(function ($ads) use ($request) {
-                $ads->where('street_num', '=', $request->street_number)
-                    ->Where('street_name', '=', $request->street_name)
-                    // ->Where('zipcode', $request->zipcode)
-                    ->whereHas('city', function ($query) use ($request) {
-                        $query->where('city_name', '=', $request->city);
+        if ($request->street_number || $request->street_name || $request->city || $request->state) {
+            $ads = $ads->where(function ($query) use ($request) {
+                if ($request->street_number) {
+                    $query->where('street_num', '=', $request->street_number);
+                }
+        
+                if ($request->street_name) {
+                    $query->where('street_name', '=', $request->street_name);
+                }
+        
+                if ($request->city) {
+                    $query->whereHas('city', function ($q) use ($request) {
+                        $q->where('city_name', '=', $request->city);
                     });
+                }
+
+                if ($request->state) {
+                    $query->whereHas('state', function ($q) use ($request) {
+                        $q->where('state_name', '=', $request->state);
+                    });
+                }
             });
-        } elseif ($request->city) {
-            $ads = $ads->whereHas('city', function ($query) use ($request) {
-                $query->where('city_name', '=', $request->city);
-            });
-        } elseif ($request->state) {
-            $ads = $ads->whereHas('state', function ($query) use ($request) {
-                $query->where('state_name', '=', $request->state);
-            });
-        } elseif ($request->country) {
-            $ads = $ads->whereHas('state', function ($query) use ($request) {
-                $query->where('state_name', '=', $request->state);
-            });
-        }
-        elseif ($request->searchTerms) {
-            $ads = $ads->where(function ($ads) use ($request) {
-                $ads->where('title', '=', "$request->searchTerms")
-                    ->orWhere('description', '=', "$request->searchTerms")
-                    ->orWhere('zipcode', '=', $request->searchTerms)
-                    ->orWhere('street_num', '=', $request->searchTerms)
-                    ->orWhere('street_name', '=', $request->searchTerms)
-                    ->orWhereIn('street_name', explode(' ', $request->searchTerms));
+
+        }elseif ($request->searchTerms) {
+            $search = $request->searchTerms;
+
+            $ads = $ads->where(function ($query) use ($search) {
+                $query->where('title', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhereHas('city', function ($q) use ($search) {
+                        $q->where('city_name', 'like', "%{$search}%");
+                    })
+                    ->orWhere('zipcode', 'like', "%{$search}%")
+                    ->orWhere('street_num', 'like', "%{$search}%")
+                    ->orWhere('street_name', 'like', "%{$search}%")
+                    ->orWhereIn('street_name', explode(' ', $search));
             });
         }
 
