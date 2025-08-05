@@ -4,7 +4,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-3 col-md-3 col-sm-12">
-                <img class="footer-logo" src="<?php echo e(asset('assets/img/footer-logo.svg')); ?>" height="80" />
+                <img class="footer-logo" src="<?php echo e(asset('assets/img/footer-logo.png')); ?>" height="80" />
             </div>
             <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 footer-menu">
                 <div class="row">
@@ -1194,38 +1194,6 @@ document.addEventListener('DOMContentLoaded', function() {
             this.checked = false;
         });
     });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  const isiPad = /iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
-
-  if (isiPad) {
-    console.log("test1");
-    document.querySelectorAll('img[src$=".svg"]').forEach(img => {
-      const tester = new Image();
-
-      tester.onload = function () {
-        // Check if the image is invisible (0x0) or not rendered
-        if (tester.naturalWidth === 0 || tester.naturalHeight === 0) {
-          console.warn('Fallback triggered (onload but empty):', img.src);
-          fallback();
-        }
-      };
-
-      tester.onerror = function () {
-        console.warn('Fallback triggered (onerror):', img.src);
-        fallback();
-      };
-
-      tester.src = img.src;
-
-      function fallback() {
-        const fallbackSrc = img.getAttribute('data-fallback') || img.src.replace('.svg', '.png');
-        console.log('Replacing with fallback:', fallbackSrc);
-        img.src = fallbackSrc;
-      }
-    });
-  }
 });
 
 </script>

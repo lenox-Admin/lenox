@@ -14,7 +14,7 @@
                 @foreach ($pdfs as $pdf)
                     @if (!empty($pdf['file']))
                         <a class="btn btn-small btn-primary-bordered" href="{{ url('pdf/' . $pdf['file']) }}" target="_blank">
-                            <img src="{{ asset('/assets/img/icon-pdf-red.svg') }}" alt="pdf" />{{ $pdf['title'] }}
+                            <img src="{{ asset('/assets/img/icon-pdf-red.png') }}" height="24px" alt="pdf" />{{ $pdf['title'] }}
                         </a>
                     @endif
                 @endforeach
