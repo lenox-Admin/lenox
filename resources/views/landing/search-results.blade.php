@@ -250,26 +250,42 @@
     });
 
     $(document).ready(function () {
+        // Check if we have saved search parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasSearchParams = urlParams.toString().length > 0;
+        
         // First update UI and show appropriate filters
         updateDropdownTitle();
         showHideFiltersOnCategory();
         
-        // Only execute saved search restoration if we have URL parameters (indicating a saved search)
-        const urlParams = new URLSearchParams(window.location.search);
-        const hasSearchParams = urlParams.toString().length > 0;
-        
         if (hasSearchParams) {
-            // Execute saved search restoration
+            // Set flag to prevent other searches during restoration
+            if (typeof isRestoringSavedSearch !== 'undefined') {
+                isRestoringSavedSearch = true;
+                console.log('Set isRestoringSavedSearch = true');
+            }
+            
+            // Show loading indicator while restoring
+            $('#searchResults').html('<div style="text-align: center; padding: 50px;"><div style="font-size: 16px; color: #666;">Restoring saved search...</div></div>');
+            
+            // For saved searches: restore immediately and apply filters
+            console.log('Restoring saved search parameters...');
+            restoreSavedSearchFilters();
+            
+            // Apply filters immediately after restoration
+            console.log('Applying saved search filters...');
+            applyAndSubmitFilter('saved_search_restore');
+            
+            // Clear flag after a small delay to ensure restoration is complete
             setTimeout(function() {
-                console.log('Restoring saved search parameters...');
-                restoreSavedSearchFilters();
-                
-                // Apply filters to show search results after restoration
-                setTimeout(function() {
-                    console.log('Applying filters after restoration...');
-                    applyAndSubmitFilter();
-                }, 200);
-            }, 300);
+                if (typeof isRestoringSavedSearch !== 'undefined') {
+                    isRestoringSavedSearch = false;
+                    console.log('Set isRestoringSavedSearch = false');
+                }
+            }, 500);
+        } else {
+            // For regular search page without parameters, show default state
+            // No automatic search triggering
         }
     });
 

@@ -33,8 +33,14 @@ function initBxSlider() {
     });
 }
 const filters = {};
+let isRestoringSavedSearch = false;
 
 async function applyAndSubmitFilter(page = false) {
+    // Skip if we're currently restoring a saved search (unless this IS the restoration call)
+    if (isRestoringSavedSearch && page !== 'saved_search_restore') {
+        console.log('Skipping search - restoring saved search in progress');
+        return;
+    }
     let form = $('#submitFilter');
     if (!form.length) {
         console.error("Form not found");
@@ -249,6 +255,13 @@ async function applyAndSubmitFilter(page = false) {
 
 $(document).on("submit", ".priceFilter, .bedsNBathFilter, .moreFilters, .sortBy, .propertyTypeFilter, .saveSearch", async function (e){
     e.preventDefault();
+    
+    // Skip if we're currently restoring a saved search
+    if (isRestoringSavedSearch) {
+        console.log('Skipping form submission - restoring saved search in progress');
+        return;
+    }
+    
     // alert(1);
     //Update the hidden sortBy value FIRST before cloning
     $('#sortBy').val($('#sortByDropdown').val());
@@ -622,6 +635,12 @@ $(document).ready(function() {
 //end for save search search here
 
 $(document).on("change", "#sortByDropdown", function () {
+    // Skip if we're currently restoring a saved search
+    if (isRestoringSavedSearch) {
+        console.log('Skipping sort change - restoring saved search in progress');
+        return;
+    }
+    
     const selectedSort = $('#sortByDropdown').val();
     $('#sortBy').val(selectedSort);
     console.log('Selected sort:', selectedSort);
@@ -822,10 +841,17 @@ $(document).on('click', '#paginationLinks a', function (e) {
     // alert('---5---');
     $('#sortBy').val($('#sortByDropdown').val());
     e.preventDefault();
+    
+    // Skip if we're currently restoring a saved search
+    if (isRestoringSavedSearch) {
+        console.log('Skipping pagination - restoring saved search in progress');
+        return;
+    }
+    
     let page = $(this).attr('href').split('page=')[1]; // Extract the page number from URL
     $('#page').val(page);
 
-    applyAndSubmitFilter();
+    applyAndSubmitFilter(page);
 });
 
 function initMap() {
