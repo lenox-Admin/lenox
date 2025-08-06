@@ -22,10 +22,9 @@ class OtpController extends Controller
             'mobile' => [
                 'required',
                 function ($attribute, $value, $fail) {
-                    // Use the formatted mobile number (with dashes) for consistency
-                    $formattedMobile = $value; // Keep the original format 1-XXX-XXX-XXXX
+                    $normalized = preg_replace('/\D+/', '', $value);
 
-                    $exists = \App\User::where('mobile', $formattedMobile)
+                    $exists = \App\User::where('mobile', $normalized)
                         ->whereNotNull('mobile_verified_at')
                         ->exists();
 
@@ -50,16 +49,8 @@ class OtpController extends Controller
 
         $formattedMobile = $request->mobile;
         $digits = str_replace('-', '', $formattedMobile);
-        $userPhoneNumber = '+' . $digits;
+        $twilioNumber = '+' . $digits;
         $otp = rand(100000, 999999);
-
-        // Validate phone number format
-        if (!preg_match('/^\+1\d{10}$/', $userPhoneNumber)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid phone number format. Please use format: 1-XXX-XXX-XXXX'
-            ], 422);
-        }
 
         \Log::info("Generated OTP: $otp for $formattedMobile");
 
@@ -81,35 +72,16 @@ class OtpController extends Controller
                 env('TWILIO_AUTH_TOKEN')
             );
 
-            \Log::info('Twilio client created successfully');
-
-            $twilio->messages->create($userPhoneNumber, [
+            $twilio->messages->create($twilioNumber, [
                 'messagingServiceSid' => env('TWILIO_MESSAGING_SERVICE_SID'),
                 'body' => "Hi! Your OTP for Lenox Property is $otp. Valid for 5 minutes."
             ]);
 
-            \Log::info('SMS sent successfully to: ' . $userPhoneNumber);
-
             Cache::put('otp_' . $formattedMobile, $otp, now()->addMinutes(5));
 
             // Get or create user (latest unverified)
-            $user = User::where('mobile', $formattedMobile)
-                ->whereNull('mobile_verified_at')
-                ->latest()
-                ->first();
 
-            if (!$user) {
-                // Create a new user with basic information
-                $user = new User();
-                $user->mobile = $formattedMobile;
-                $user->first_name = $request->first_name ?? '';
-                $user->last_name = $request->last_name ?? '';
-                $user->email = $request->email ?? null;
-                $user->password = bcrypt($request->password ?? 'temp_password');
-                $user->user_type = 'user';
-                $user->active_status = '0'; // Pending verification
-            }
-
+            $user = new User();
             $user->otp = $otp;
             $user->otp_expires_at = now()->addMinutes(5);
             $user->mobile_verified_at = null;
@@ -135,22 +107,13 @@ class OtpController extends Controller
 
     public function verifyOtp(Request $request)
     {
-        \Log::info('Verify OTP Request', [
-            'id' => $request->id,
-            'mobile' => $request->mobile,
-            'otp' => $request->otp,
-        ]);
-
         $validator = Validator::make($request->all(), [
             'id' => 'required|exists:users,id',
             'otp' => 'required|digits:6',
-            'mobile' => ['required', 'regex:/^1-\d{3}-\d{3}-\d{4}$/']
+            'mobile' => ['required', 'regex:/^1-\d{3}-\d{3}-\d{4}$/', 'unique:users,mobile']
         ]);
 
         if ($validator->fails()) {
-            \Log::error('OTP Verification validation failed', [
-                'errors' => $validator->errors()->toArray()
-            ]);
             return response()->json([
                 'success' => false,
                 'message' => $validator->errors()->first()
@@ -163,33 +126,11 @@ class OtpController extends Controller
             ->first();
 
         if (!$user) {
-            \Log::error('OTP Verification failed - User not found or OTP invalid/expired', [
-                'id' => $request->id,
-                'otp' => $request->otp,
-                'current_time' => now()
-            ]);
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid or expired OTP.'
             ], 422);
         }
-
-        // Verify that the mobile number matches the user
-        if ($user->mobile !== $request->mobile) {
-            \Log::error('OTP Verification failed - Mobile number mismatch', [
-                'user_mobile' => $user->mobile,
-                'request_mobile' => $request->mobile
-            ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'Mobile number does not match the user record.'
-            ], 422);
-        }
-
-        \Log::info('OTP Verification successful', [
-            'user_id' => $user->id,
-            'mobile' => $user->mobile
-        ]);
 
         $user->update([
             'mobile_verified_at' => now(),
