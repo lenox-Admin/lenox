@@ -58,11 +58,29 @@ async function applyAndSubmitFilter(page = false) {
         $('#page').val(page);
     }
 
+    // Collect data from main form and all filter forms
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
 
-    let searchTerms = $('#searchTerms').val() || '';
-    formData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+    // Add data from separate filter forms
+    let priceData = $('.priceFilter').find('input').filter(':enabled').serialize();
+    let bedsData = $('.bedsNBathFilter').find('input:checked').serialize();
+    let propertyData = $('.propertyTypeFilter').find('input:checked').serialize();
+    let moreData = $('.moreFilters').find('input, select').filter(function() {
+        return $(this).is(':enabled') && ($(this).is(':checked') || $(this).attr('type') === 'text' || $(this).attr('type') === 'number' || $(this).is('select'));
+    }).serialize();
 
+    // Combine all form data
+    let allFormData = [formData, priceData, bedsData, propertyData, moreData].filter(data => data.length > 0).join('&');
+
+    let searchTerms = $('#searchTerms').val() || '';
+    if (searchTerms) {
+        allFormData += `&searchTerms=${encodeURIComponent(searchTerms)}`;
+    }
+    
+    formData = allFormData;
+    
+    console.log('Final form data being sent:', formData);
+    
     let params = new URLSearchParams(formData);
     let summaryData = {};
 
@@ -263,7 +281,13 @@ function prepareSearchQueryParams(formClass) {
     filters.zipcode = $('#zipcode').val();
     
     // Include basic search parameters
-    filters.category = $('#category').val();
+    // Get category from the checked radio button
+    const selectedRadio = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+    if (selectedRadio) {
+        filters.category = selectedRadio;
+        // Update the hidden category field
+        $('#category').val(selectedRadio);
+    }
     filters.sale_type = $('#sale_type').val();
     filters.sortBy = $('#sortBy').val();
     filters.page = $('#page').val();
@@ -351,6 +375,7 @@ function prepareSearchQueryParams(formClass) {
     
     console.log("Filters prepared:", filters);
     updateURLFromFilters();
+    updateSearchCriteriaSummary();
 }
 
 /**
@@ -365,20 +390,24 @@ function updateURLFromFilters() {
         if (Array.isArray(value)) {
             value.forEach(val => {
                 if (val !== '' && val !== undefined && val !== null) {
-                    // For price values, ensure they're not encoded
-                    if (key === 'min_price' || key === 'max_price') {
-                        params.append(key, val.toString());
-                    } else {
-                        params.append(key, val);
-                    }
+                    // Use proper array notation for array parameters
+                    const paramKey = ['user_type', 'parking', 'laundry', 'pets', 'utilities', 'comm_type', 'type', 'property_types', 'sale_type'].includes(key) 
+                        ? key + '[]' 
+                        : key;
+                    params.append(paramKey, val);
                 }
             });
         } else if (value !== '' && value !== undefined && value !== null) {
-            // For price values, ensure they're not encoded
-            if (key === 'min_price' || key === 'max_price') {
-                params.set(key, value.toString());
+            // Map category to sale_type for radio button compatibility
+            if (key === 'category') {
+                params.set('category', value);
+                // Also set sale_type for form compatibility
+                const selectedRadio = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+                if (selectedRadio) {
+                    params.set('sale_type', selectedRadio);
+                }
             } else {
-                params.set(key, value);
+                params.set(key, value.toString());
             }
         }
     });

@@ -31,115 +31,186 @@
 <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places&callback=initAutocomplete"></script>
 
 <script>
+    // Comprehensive saved search restoration function
+    function restoreSavedSearchFilters() {
+        const queryString = window.location.search;
+        const urlParams = new URLSearchParams(queryString);
+        
+        // Extract all parameters from URL
+        const params = {
+            // Address fields
+            street_number: urlParams.get('street_number'),
+            street_name: urlParams.get('street_name'),
+            street_type: urlParams.get('street_type'),
+            city: urlParams.get('city'),
+            state: urlParams.get('state'),
+            zipcode: urlParams.get('zipcode'),
+            
+            // Basic filters
+            category: urlParams.get('category'),
+            min_price: urlParams.get('min_price'),
+            max_price: urlParams.get('max_price'),
+            beds: urlParams.get('beds'),
+            attached_bath: urlParams.get('attached_bath'),
+            sale_type: urlParams.get('sale_type'),
+            
+            // More filters
+            keyword: urlParams.get('keyword'),
+            searchTerms: urlParams.get('searchTerms'),
+            min_sqft: urlParams.get('min_sqft'),
+            max_sqft: urlParams.get('max_sqft'),
+            min_lot_size: urlParams.get('min_lot_size'),
+            max_lot_size: urlParams.get('max_lot_size'),
+            min_year_built: urlParams.get('min_year_built'),
+            max_year_built: urlParams.get('max_year_built'),
+            
+            // Array parameters - using getAll() to get all values
+            user_type: urlParams.getAll('user_type[]'),
+            parking: urlParams.getAll('parking[]'),
+            laundry: urlParams.getAll('laundry[]'),
+            pets: urlParams.getAll('pets[]'),
+            utilities: urlParams.getAll('utilities[]'),
+            comm_type: urlParams.getAll('comm_type[]'),
+            type: urlParams.getAll('type[]'),
+            property_types: urlParams.getAll('property_types[]'),
+            sale_type_array: urlParams.getAll('sale_type[]')
+        };
+        
+        console.log('Restoring saved search with params:', params);
+        
+        // Restore address fields
+        if (params.street_number) $('#street_number').val(params.street_number);
+        if (params.street_name) $('#street_name').val(params.street_name);
+        if (params.street_type) $('#street_type').val(params.street_type);
+        if (params.city) $('#city').val(params.city);
+        if (params.state) $('#state').val(params.state);
+        if (params.zipcode) $('#zipcode').val(params.zipcode);
+        
+        // Restore category selection - update both radio button and hidden field
+        if (params.category) {
+            $('input[name="sale_type"][value="' + params.category + '"]').prop('checked', true);
+            $('#category').val(params.category);
+        }
+        // Also handle sale_type parameter for backward compatibility
+        if (params.sale_type && !params.category) {
+            $('input[name="sale_type"][value="' + params.sale_type + '"]').prop('checked', true);
+            $('#category').val(params.sale_type);
+        }
+        
+        // Restore price filters
+        if (params.min_price) $('#min_price').val(params.min_price);
+        if (params.max_price) $('#max_price').val(params.max_price);
+        
+        // Restore beds/baths
+        if (params.beds) {
+            $('input[name="beds"][value="' + params.beds + '"]').prop('checked', true);
+        }
+        if (params.attached_bath) {
+            $('input[name="attached_bath"][value="' + params.attached_bath + '"]').prop('checked', true);
+        }
+        
+        // Restore keyword and search terms
+        if (params.keyword) $('#keyword').val(params.keyword);
+        if (params.searchTerms) $('#searchTerms').val(params.searchTerms);
+        
+        // Restore square footage
+        if (params.min_sqft) $('#min_sqft').val(params.min_sqft);
+        if (params.max_sqft) $('#max_sqft').val(params.max_sqft);
+        
+        // Restore lot size (select dropdowns)
+        if (params.min_lot_size) $('#min_lot_size').val(params.min_lot_size);
+        if (params.max_lot_size) $('#max_lot_size').val(params.max_lot_size);
+        
+        // Restore year built
+        if (params.min_year_built) $('#min_year_built').val(params.min_year_built);
+        if (params.max_year_built) $('#max_year_built').val(params.max_year_built);
+        
+        // Restore array-based filters
+        
+        // User type (listing type)
+        if (params.user_type && params.user_type.length > 0) {
+            params.user_type.forEach(function(value) {
+                $('input[name="user_type[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Parking
+        if (params.parking && params.parking.length > 0) {
+            params.parking.forEach(function(value) {
+                $('input[name="parking[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Laundry
+        if (params.laundry && params.laundry.length > 0) {
+            params.laundry.forEach(function(value) {
+                $('input[name="laundry[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Pets
+        if (params.pets && params.pets.length > 0) {
+            params.pets.forEach(function(value) {
+                $('input[name="pets[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Utilities
+        if (params.utilities && params.utilities.length > 0) {
+            params.utilities.forEach(function(value) {
+                $('input[name="utilities[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Commercial type
+        if (params.comm_type && params.comm_type.length > 0) {
+            params.comm_type.forEach(function(value) {
+                $('input[name="comm_type[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Property type for rentals
+        if (params.type && params.type.length > 0) {
+            params.type.forEach(function(value) {
+                $('input[name="type[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Property types for sales
+        if (params.property_types && params.property_types.length > 0) {
+            params.property_types.forEach(function(value) {
+                if (value === 'all') {
+                    $('input[name="allBtn"][value="all"]').prop('checked', true);
+                } else {
+                    $('input[name="sale_type[]"][value="' + value + '"]').prop('checked', true);
+                }
+            });
+        }
+        
+        // Sale type array
+        if (params.sale_type_array && params.sale_type_array.length > 0) {
+            params.sale_type_array.forEach(function(value) {
+                $('input[name="sale_type[]"][value="' + value + '"]').prop('checked', true);
+            });
+        }
+        
+        // Handle single sale_type parameter
+        if (params.sale_type) {
+            $('input[name="sale_type[]"][value="' + params.sale_type + '"]').prop('checked', true);
+        }
+        
+        console.log('Saved search restoration completed');
+    }
+    
+    // Get selected category for backwards compatibility
     let selectedCategory = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-    const queryString = window.location.search;
-    const urlParams = new URLSearchParams(queryString);
+    
+    // Extract basic parameters for location display (backwards compatibility)
+    const urlParams = new URLSearchParams(window.location.search);
     const state = urlParams.get('state');
     const city = urlParams.get('city');
-    const category = urlParams.get('category');
-    const minPrice = urlParams.get('min_price');
-    const maxPrice = urlParams.get('max_price');
-    const beds = urlParams.get('beds');
-    const attachedBath = urlParams.get('attached_bath');
-    const saleType = urlParams.get('sale_type');
-    const keyword = urlParams.get('keyword');
-    const minSqft = urlParams.get('min_sqft');
-    const maxSqft = urlParams.get('max_sqft');
-    const minLotSize = urlParams.get('min_lot_size');
-    const maxLotSize = urlParams.get('max_lot_size');
-    const minYearBuilt = urlParams.get('min_year_built');
-    const maxYearBuilt = urlParams.get('max_year_built');
-    const userType = urlParams.get('user_type[]');
-    const parking = urlParams.get('parking[]');
-    const laundry = urlParams.get('laundry[]');
-    const pets = urlParams.get('pets[]');
-    const utilities = urlParams.get('utilities[]');
-    const commType = urlParams.get('comm_type[]');
-    const type = urlParams.get('type[]');
-    const propertyTypes = urlParams.getAll('property_types');
-
-    if (selectedCategory == 'for_sale' || selectedCategory == 'residential_sale') {
-        $("#min_price").val(minPrice);
-        $("#max_price").val(maxPrice);
-        $('input[name="beds"][value="'+ beds +'"]').prop('checked', true);
-        $('input[name="attached_bath"][value="'+ attachedBath +'"]').prop('checked', true);
-        $('input[name="sale_type[]"][value="'+ saleType +'"]').prop('checked', true);
-        $('#keyword').val(keyword);
-        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
-        $("#min_sqft").val(minSqft);
-        $("#max_sqft").val(maxSqft);
-        $('#min_lot_size').val(minLotSize);
-        $('#max_lot_size').val(maxLotSize);
-        $('#min_year_built').val(minYearBuilt);
-        $('#max_year_built').val(maxYearBuilt);
-        propertyTypes.forEach(type => {
-            $('input[name="sale_type[]"][value="'+ type +'"]').prop('checked', true);
-        });
-        if (propertyTypes.includes('all')) {
-            $('input[name="allBtn"][value="all"]').prop('checked', true);
-        }
-    }
-    if (selectedCategory == 'commercial_sale') {
-        $("#min_price").val(minPrice);
-        $("#max_price").val(maxPrice);
-        $('input[name="comm_type[]"][value="'+ commType +'"]').prop('checked', true);
-        $('#keyword').val(keyword);
-        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
-        $("#min_sqft").val(minSqft);
-        $("#max_sqft").val(maxSqft);
-        $('#min_lot_size').val(minLotSize);
-        $('#max_lot_size').val(maxLotSize);
-        $('#min_year_built').val(minYearBuilt);
-        $('#max_year_built').val(maxYearBuilt);
-        propertyTypes.forEach(type => {
-            $('input[name="comm_type[]"][value="'+ type +'"]').prop('checked', true);
-        });
-        if (propertyTypes.includes('all')) {
-            $('input[name="allBtn"][value="all"]').prop('checked', true);
-        }
-    }
-    if (selectedCategory == 'residential_rental') {
-        $("#min_price").val(minPrice);
-        $("#max_price").val(maxPrice);
-        $('input[name="beds"][value="'+ beds +'"]').prop('checked', true);
-        $('input[name="attached_bath"][value="'+ attachedBath +'"]').prop('checked', true);
-        $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
-        $('#keyword').val(keyword);
-        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
-        $('input[name="parking[]"][value="'+ parking +'"]').prop('checked', true);
-        $('input[name="laundry[]"][value="'+ laundry +'"]').prop('checked', true);
-        $('input[name="pets[]"][value="'+ pets +'"]').prop('checked', true);
-        $('input[name="utilities[]"][value="'+ utilities +'"]').prop('checked', true);
-        propertyTypes.forEach(type => {
-            $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
-        });
-        if (propertyTypes.includes('all')) {
-            $('input[name="allBtn"][value="all"]').prop('checked', true);
-        }
-    }
-    if (selectedCategory == 'commercial_rental') {
-        $("#min_price").val(minPrice);
-        $("#max_price").val(maxPrice);
-        $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
-        $('#keyword').val(keyword);
-        $('input[name="user_type[]"][value="'+ userType +'"]').prop('checked', true);
-        $("#min_sqft").val(minSqft);
-        $("#max_sqft").val(maxSqft);
-        $('#min_lot_size').val(minLotSize);
-        $('#max_lot_size').val(maxLotSize);
-        $('#min_year_built').val(minYearBuilt);
-        $('#max_year_built').val(maxYearBuilt);
-        propertyTypes.forEach(type => {
-            $('input[name="type[]"][value="'+ type +'"]').prop('checked', true);
-        });
-        if (propertyTypes.includes('all')) {
-            $('input[name="allBtn"][value="all"]').prop('checked', true);
-        }
-    }
-    if (selectedCategory == 'land_sale') {
-        $("#min_price").val(minPrice);
-        $("#max_price").val(maxPrice);
-    }
+    
+    // Note: Restoration will be called in document.ready for proper timing
     const icon1 = "{{ asset('assets/img/house-icon.png') }}";
     const markers = [];
     const imageUrl = "{{ url('public/uploads/images') }}";
@@ -179,9 +250,27 @@
     });
 
     $(document).ready(function () {
+        // First update UI and show appropriate filters
         updateDropdownTitle();
         showHideFiltersOnCategory();
-        // $('.priceFilter, .bedsNBathFilter, .propertyTypeFilter, .moreFilters').submit();
+        
+        // Only execute saved search restoration if we have URL parameters (indicating a saved search)
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasSearchParams = urlParams.toString().length > 0;
+        
+        if (hasSearchParams) {
+            // Execute saved search restoration
+            setTimeout(function() {
+                console.log('Restoring saved search parameters...');
+                restoreSavedSearchFilters();
+                
+                // Apply filters to show search results after restoration
+                setTimeout(function() {
+                    console.log('Applying filters after restoration...');
+                    applyAndSubmitFilter();
+                }, 200);
+            }, 300);
+        }
     });
 
 
