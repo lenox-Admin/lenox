@@ -178,7 +178,7 @@ class SearchService
         // Array of filterable fields and their database column names
         $filterableFields = [
             'type' => 'type',
-            'sale_type' => 'sale_type',
+            // sale_type is handled separately above with mapping logic
             'comm_type' => 'comm_type',
             'land_type' => 'land_type',
             'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
@@ -253,6 +253,31 @@ class SearchService
                     $query->orWhere('description', 'LIKE', "%{$word}%");
                 }
             });
+        }
+
+        // Handle sale_type filtering with mapping for 'for_sale'
+        if ($request->has('sale_type') && isNotEmpty($request->sale_type)) {
+            $saleType = $request->sale_type;
+            
+            // If sale_type is 'for_sale', map to all sale types that represent selling
+            if ($saleType === 'for_sale') {
+                // Map for_sale to all types that represent properties for sale
+                // Based on actual database values found in Columbus, Ohio
+                $ads->whereIn('sale_type', [
+                    'Multi-Family',       // Found in Columbus
+                    'Commercial_Sale',    // Found in Columbus  
+                    'land_sale',         // Found in Columbus
+                    'Single-Family',     // Common sale type
+                    'Condo',            // Common sale type
+                    'Townhouse',        // Common sale type
+                    'Co-op',            // Common sale type
+                    'Sale'              // Generic sale type
+                ]);
+            } else if (is_array($saleType)) {
+                $ads->whereIn('sale_type', $saleType);
+            } else {
+                $ads->where('sale_type', $saleType);
+            }
         }
 
         // Optimized category-based ordering

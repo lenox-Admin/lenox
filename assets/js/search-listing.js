@@ -67,13 +67,43 @@ async function applyAndSubmitFilter(page = false) {
     // Collect data from main form and all filter forms
     let formData = form.find('input, select, textarea').filter(':enabled').serialize();
 
+    // Clean number fields before collecting data
+    const numberFields = ['#min_price', '#max_price', '#min_sqft', '#max_sqft', '#min_year_built', '#max_year_built'];
+    const originalValues = {};
+    
+    // Temporarily clean number fields for form submission
+    numberFields.forEach(function(selector) {
+        const element = $(selector);
+        if (element.length && element.val()) {
+            originalValues[selector] = element.val();
+            const cleanValue = element.val().replace(/[^0-9.]/g, '');
+            element.val(cleanValue);
+        }
+    });
+    
     // Add data from separate filter forms
     let priceData = $('.priceFilter').find('input').filter(':enabled').serialize();
     let bedsData = $('.bedsNBathFilter').find('input:checked').serialize();
     let propertyData = $('.propertyTypeFilter').find('input:checked').serialize();
     let moreData = $('.moreFilters').find('input, select').filter(function() {
-        return $(this).is(':enabled') && ($(this).is(':checked') || $(this).attr('type') === 'text' || $(this).attr('type') === 'number' || $(this).is('select'));
+        const element = $(this);
+        const isEnabled = element.is(':enabled');
+        const isChecked = element.is(':checked');
+        const isText = element.attr('type') === 'text';
+        const isNumber = element.attr('type') === 'number';
+        const isSelect = element.is('select');
+        const hasValue = element.val() && element.val().trim() !== '';
+        
+        // Include if it's a checked checkbox/radio OR a text/number/select input with a value
+        return isEnabled && (isChecked || ((isText || isNumber || isSelect) && hasValue));
     }).serialize();
+    
+    // Restore formatted values for display
+    Object.keys(originalValues).forEach(function(selector) {
+        $(selector).val(originalValues[selector]);
+    });
+    
+    console.log('More filters data:', moreData);
 
     // Combine all form data
     let allFormData = [formData, priceData, bedsData, propertyData, moreData].filter(data => data.length > 0).join('&');
@@ -305,7 +335,7 @@ function prepareSearchQueryParams(formClass) {
     filters.sortBy = $('#sortBy').val();
     filters.page = $('#page').val();
 
-    // Price filter parameters - ensure no commas
+    // Price filter parameters - ensure no commas for saving
     if (formClass.includes("priceFilter") || formClass === 'initialize') {
         let minPrice = $('#min_price').val();
         let maxPrice = $('#max_price').val();
@@ -314,13 +344,8 @@ function prepareSearchQueryParams(formClass) {
         filters.min_price = minPrice ? minPrice.replace(/[^0-9.]/g, '') : '';
         filters.max_price = maxPrice ? maxPrice.replace(/[^0-9.]/g, '') : '';
         
-        // Update the display fields to show formatted numbers
-        if (filters.min_price) {
-            $('#min_price').val(numberWithCommas(filters.min_price));
-        }
-        if (filters.max_price) {
-            $('#max_price').val(numberWithCommas(filters.max_price));
-        }
+        // Note: We don't update the display fields here to avoid interfering with user input
+        // The display formatting happens on blur events
     }
 
     // Beds/Baths filter parameters
@@ -341,49 +366,55 @@ function prepareSearchQueryParams(formClass) {
 
     // More filters parameters
     if (formClass.includes("moreFilters") || formClass === 'initialize') {
-        filters.keyword = $('#keyword').val();
+        // Keyword text input
+        filters.keyword = $('#keyword').val() || '';
         
-        // Listing type
+        // Open house checkbox
+        filters.openhouse = $('input[name="openhouse"]:checked').length > 0 ? 'true' : '';
+        
+        // Listing type checkboxes
         filters.user_type = [];
         $('input[name="user_type[]"]:checked').each(function() {
             filters.user_type.push($(this).val());
         });
         
-        // Parking
+        // Parking checkboxes
         filters.parking = [];
         $('input[name="parking[]"]:checked').each(function() {
             filters.parking.push($(this).val());
         });
         
-        // Laundry
+        // Laundry checkboxes
         filters.laundry = [];
         $('input[name="laundry[]"]:checked').each(function() {
             filters.laundry.push($(this).val());
         });
         
-        // Pets
+        // Pets checkboxes
         filters.pets = [];
         $('input[name="pets[]"]:checked').each(function() {
             filters.pets.push($(this).val());
         });
         
-        // Utilities
+        // Utilities checkboxes
         filters.utilities = [];
         $('input[name="utilities[]"]:checked').each(function() {
             filters.utilities.push($(this).val());
         });
         
-        // Square footage
-        filters.min_sqft = $('#min_sqft').val();
-        filters.max_sqft = $('#max_sqft').val();
+        // Square footage text inputs - remove commas for saving
+        let minSqft = $('#min_sqft').val() || '';
+        let maxSqft = $('#max_sqft').val() || '';
+        filters.min_sqft = minSqft ? minSqft.replace(/[^0-9.]/g, '') : '';
+        filters.max_sqft = maxSqft ? maxSqft.replace(/[^0-9.]/g, '') : '';
 
-        // Lot size
-        filters.min_lot_size = $('#min_lot_size').val();
-        filters.max_lot_size = $('#max_lot_size').val();
+        // Lot size select dropdowns
+        filters.min_lot_size = $('#min_lot_size').val() || '';
+        filters.max_lot_size = $('#max_lot_size').val() || '';
 
-        // Year built
-        filters.min_year_built = $('#min_year_built').val();
-        filters.max_year_built = $('#max_year_built').val();
+        // Year built number inputs
+        filters.min_year_built = $('#min_year_built').val() || '';
+        filters.max_year_built = $('#max_year_built').val() || '';
     }
     
     console.log("Filters prepared:", filters);
@@ -500,9 +531,69 @@ function updateSearchCriteriaSummary() {
         summary += 'Property Types: ' + filters.property_types.join(', ') + '\n';
     }
     
-    // Other filters
+    // More filters
     if (filters.keyword) {
         summary += 'Keywords: ' + filters.keyword + '\n';
+    }
+    
+    if (filters.openhouse === 'true') {
+        summary += 'Open House only\n';
+    }
+    
+    // User type (listing type)
+    if (filters.user_type && filters.user_type.length > 0) {
+        const userTypeMap = {
+            'agent': 'By Agent',
+            'landlord': 'By Owner'
+        };
+        const userTypeLabels = filters.user_type.map(type => userTypeMap[type] || type);
+        summary += 'Listing Type: ' + userTypeLabels.join(', ') + '\n';
+    }
+    
+    // Square footage
+    if (filters.min_sqft || filters.max_sqft) {
+        summary += 'Square Footage: ';
+        if (filters.min_sqft) summary += filters.min_sqft + ' sqft - ';
+        else summary += 'No Min - ';
+        if (filters.max_sqft) summary += filters.max_sqft + ' sqft\n';
+        else summary += 'No Max\n';
+    }
+    
+    // Lot size
+    if (filters.min_lot_size || filters.max_lot_size) {
+        summary += 'Lot Size: ';
+        if (filters.min_lot_size) summary += filters.min_lot_size + ' sqft - ';
+        else summary += 'No Min - ';
+        if (filters.max_lot_size) summary += filters.max_lot_size + ' sqft\n';
+        else summary += 'No Max\n';
+    }
+    
+    // Year built
+    if (filters.min_year_built || filters.max_year_built) {
+        summary += 'Year Built: ';
+        if (filters.min_year_built) summary += filters.min_year_built + ' - ';
+        else summary += 'No Min - ';
+        if (filters.max_year_built) summary += filters.max_year_built + '\n';
+        else summary += 'No Max\n';
+    }
+    
+    // Amenities for residential rentals
+    const amenities = [];
+    if (filters.parking && filters.parking.length > 0) {
+        amenities.push('Parking: ' + filters.parking.join(', '));
+    }
+    if (filters.laundry && filters.laundry.length > 0) {
+        amenities.push('Laundry: ' + filters.laundry.join(', '));
+    }
+    if (filters.pets && filters.pets.length > 0) {
+        amenities.push('Pets: ' + filters.pets.join(', '));
+    }
+    if (filters.utilities && filters.utilities.length > 0) {
+        amenities.push('Utilities: ' + filters.utilities.join(', '));
+    }
+    
+    if (amenities.length > 0) {
+        summary += amenities.join('\n') + '\n';
     }
     
     $('.search-criteria-summary').text(summary.trim());
@@ -607,7 +698,7 @@ $(document).ready(function() {
         prepareSearchQueryParams('moreFilters');
     });
     
-    // Initialize filters with any existing values
+    // Initialize filters with any existing values from all filter sections
     prepareSearchQueryParams('initialize');
     
     // Set up save search button click handler

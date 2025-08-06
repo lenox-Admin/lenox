@@ -57,6 +57,7 @@
             // More filters
             keyword: urlParams.get('keyword'),
             searchTerms: urlParams.get('searchTerms'),
+            openhouse: urlParams.get('openhouse'),
             min_sqft: urlParams.get('min_sqft'),
             max_sqft: urlParams.get('max_sqft'),
             min_lot_size: urlParams.get('min_lot_size'),
@@ -97,9 +98,15 @@
             $('#category').val(params.sale_type);
         }
         
-        // Restore price filters
-        if (params.min_price) $('#min_price').val(params.min_price);
-        if (params.max_price) $('#max_price').val(params.max_price);
+        // Restore price filters - clean values and format for display
+        if (params.min_price) {
+            const cleanMinPrice = params.min_price.toString().replace(/[^0-9.]/g, '');
+            $('#min_price').val(cleanMinPrice ? numberWithCommas(cleanMinPrice) : '');
+        }
+        if (params.max_price) {
+            const cleanMaxPrice = params.max_price.toString().replace(/[^0-9.]/g, '');
+            $('#max_price').val(cleanMaxPrice ? numberWithCommas(cleanMaxPrice) : '');
+        }
         
         // Restore beds/baths
         if (params.beds) {
@@ -113,15 +120,26 @@
         if (params.keyword) $('#keyword').val(params.keyword);
         if (params.searchTerms) $('#searchTerms').val(params.searchTerms);
         
-        // Restore square footage
-        if (params.min_sqft) $('#min_sqft').val(params.min_sqft);
-        if (params.max_sqft) $('#max_sqft').val(params.max_sqft);
+        // Restore open house checkbox
+        if (params.openhouse === 'true') {
+            $('input[name="openhouse"]').prop('checked', true);
+        }
+        
+        // Restore square footage text inputs - clean values and format for display
+        if (params.min_sqft) {
+            const cleanMinSqft = params.min_sqft.toString().replace(/[^0-9.]/g, '');
+            $('#min_sqft').val(cleanMinSqft ? numberWithCommas(cleanMinSqft) : '');
+        }
+        if (params.max_sqft) {
+            const cleanMaxSqft = params.max_sqft.toString().replace(/[^0-9.]/g, '');
+            $('#max_sqft').val(cleanMaxSqft ? numberWithCommas(cleanMaxSqft) : '');
+        }
         
         // Restore lot size (select dropdowns)
         if (params.min_lot_size) $('#min_lot_size').val(params.min_lot_size);
         if (params.max_lot_size) $('#max_lot_size').val(params.max_lot_size);
         
-        // Restore year built
+        // Restore year built number inputs
         if (params.min_year_built) $('#min_year_built').val(params.min_year_built);
         if (params.max_year_built) $('#max_year_built').val(params.max_year_built);
         
@@ -200,6 +218,15 @@
         }
         
         console.log('Saved search restoration completed');
+    }
+    
+    // Add numberWithCommas function for restoration
+    function numberWithCommas(x) {
+        if (!x) return x;
+        // First remove any existing commas and non-numeric characters
+        x = x.toString().replace(/[^0-9.]/g, '');
+        // Then add commas properly
+        return x.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
     
     // Get selected category for backwards compatibility
