@@ -4,7 +4,7 @@
         <div class="filter-container">
             <form action="{{ request()->url() }}" id="submitFilter">
                 @php
-                    // Helper function to safely get request parameter (handle both arrays and strings)
+                    // Helper function to safely get request parameter(handle both arrays and strings)
                     function safeRequestValue($param) {
                         $value = @request()->$param;
                         if (is_array($value)) {
