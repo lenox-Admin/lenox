@@ -323,6 +323,12 @@ function prepareSearchQueryParams(formClass) {
     filters.state = $('#state').val();
     filters.zipcode = $('#zipcode').val();
     
+    // Include searchTerms if available
+    const searchTermsValue = $('#searchTerms').val();
+    if (searchTermsValue) {
+        filters.searchTerms = searchTermsValue;
+    }
+    
     // Include basic search parameters
     // Get category from the checked radio button
     const selectedRadio = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
@@ -331,7 +337,11 @@ function prepareSearchQueryParams(formClass) {
         // Update the hidden category field
         $('#category').val(selectedRadio);
     }
-    filters.sale_type = $('#sale_type').val();
+    // Only set sale_type from hidden field if it's not already set by property type checkboxes
+    const hiddenSaleType = $('#sale_type').val();
+    if (hiddenSaleType && (!filters.sale_type || (Array.isArray(filters.sale_type) && filters.sale_type.length === 0))) {
+        filters.sale_type = hiddenSaleType;
+    }
     filters.sortBy = $('#sortBy').val();
     filters.page = $('#page').val();
 
@@ -354,14 +364,50 @@ function prepareSearchQueryParams(formClass) {
         filters.attached_bath = $('input[name="attached_bath"]:checked').val();
     }
 
-    // Property type filter parameters
+    // Property type filter parameters - handle category-specific naming
     if (formClass.includes("propertyTypeFilter") || formClass === 'initialize') {
+        // Clear all property type arrays first
         filters.property_types = [];
+        filters.sale_type = [];
+        filters.comm_type = [];
+        filters.type = [];
+        
+        // Collect checked property types based on current category
         $('.propertyTypeFilter:visible input[type="checkbox"]:checked').each(function() {
             if ($(this).val() !== 'all') {
-                filters.property_types.push($(this).val());
+                const inputName = $(this).attr('name');
+                const inputValue = $(this).val();
+                
+                // Store in the correct array based on the input name
+                if (inputName === 'sale_type[]') {
+                    if (!filters.sale_type) filters.sale_type = [];
+                    filters.sale_type.push(inputValue);
+                } else if (inputName === 'comm_type[]') {
+                    if (!filters.comm_type) filters.comm_type = [];
+                    filters.comm_type.push(inputValue);
+                } else if (inputName === 'type[]') {
+                    if (!filters.type) filters.type = [];
+                    filters.type.push(inputValue);
+                } else {
+                    // Fallback to property_types for backwards compatibility
+                    filters.property_types.push(inputValue);
+                }
             }
         });
+        
+        // For backwards compatibility, if no category-specific types but property_types exist
+        if (filters.property_types.length > 0 && 
+            (!filters.sale_type || filters.sale_type.length === 0) &&
+            (!filters.comm_type || filters.comm_type.length === 0) &&
+            (!filters.type || filters.type.length === 0)) {
+            
+            // Determine current category and map accordingly
+            const currentCategory = filters.category || $('#category').val();
+            if (currentCategory === 'residential_sale' || currentCategory === 'for_sale') {
+                filters.sale_type = [...filters.property_types];
+                filters.property_types = [];
+            }
+        }
     }
 
     // More filters parameters
@@ -492,17 +538,26 @@ function updateSearchCriteriaSummary() {
         summary += 'Location: ' + addressParts.join(' ') + '\n';
     }
     
+    // Handle searchTerms first (override location if present)
+    if (filters.searchTerms) {
+        summary = 'Search: ' + filters.searchTerms + '\n';
+    }
+    
     // Sale/Rent type
     if (filters.sale_type) {
-        const saleTypeMap = {
-            'for_sale': 'For Sale',
-            'residential_sale': 'Residential Sale',
-            'commercial_sale': 'Commercial Sale',
-            'residential_rental': 'Residential Rental',
-            'commercial_rental': 'Commercial Rental',
-            'land_sale': 'Land Sale'
-        };
-        summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
+        if (Array.isArray(filters.sale_type)) {
+            summary += 'Property Types: ' + filters.sale_type.join(', ') + '\n';
+        } else {
+            const saleTypeMap = {
+                'for_sale': 'For Sale',
+                'residential_sale': 'Residential Sale',
+                'commercial_sale': 'Commercial Sale',
+                'residential_rental': 'Residential Rental',
+                'commercial_rental': 'Commercial Rental',
+                'land_sale': 'Land Sale'
+            };
+            summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
+        }
     }
     
     // Price range

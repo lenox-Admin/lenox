@@ -33,8 +33,8 @@
 <script>
     // Comprehensive saved search restoration function
     function restoreSavedSearchFilters() {
-        const queryString = window.location.search;
-        const urlParams = new URLSearchParams(queryString);
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
         
         // Extract all parameters from URL
         const params = {
@@ -79,23 +79,47 @@
         
         console.log('Restoring saved search with params:', params);
         
-        // Restore address fields
-        if (params.street_number) $('#street_number').val(params.street_number);
-        if (params.street_name) $('#street_name').val(params.street_name);
-        if (params.street_type) $('#street_type').val(params.street_type);
-        if (params.city) $('#city').val(params.city);
-        if (params.state) $('#state').val(params.state);
-        if (params.zipcode) $('#zipcode').val(params.zipcode);
+        // Restore searchTerms first (priority over individual address fields)
+        if (params.searchTerms) {
+            $('#searchTerms').val(params.searchTerms);
+            console.log('Restored searchTerms:', params.searchTerms);
+        } else {
+            // Only restore individual address fields if no searchTerms
+            if (params.street_number) $('#street_number').val(params.street_number);
+            if (params.street_name) $('#street_name').val(params.street_name);
+            if (params.street_type) $('#street_type').val(params.street_type);
+            if (params.city) $('#city').val(params.city);
+            if (params.state) $('#state').val(params.state);
+            if (params.zipcode) $('#zipcode').val(params.zipcode);
+        }
         
         // Restore category selection - update both radio button and hidden field
         if (params.category) {
             $('input[name="sale_type"][value="' + params.category + '"]').prop('checked', true);
             $('#category').val(params.category);
         }
-        // Also handle sale_type parameter for backward compatibility
-        if (params.sale_type && !params.category) {
-            $('input[name="sale_type"][value="' + params.sale_type + '"]').prop('checked', true);
-            $('#category').val(params.sale_type);
+        // Handle sale_type parameter - could be single value or array from property types
+        if (params.sale_type) {
+            // If sale_type is a single specific property type (not 'for_sale'), 
+            // check the corresponding property type checkbox
+            if (params.sale_type !== 'for_sale') {
+                $('input[name="sale_type[]"][value="' + params.sale_type + '"]').prop('checked', true);
+                console.log('Restored specific sale_type:', params.sale_type);
+            } else {
+                // Handle generic 'for_sale' - set category radio button
+                if (!params.category) {
+                    $('input[name="sale_type"][value="for_sale"]').prop('checked', true);
+                    $('#category').val('for_sale');
+                }
+            }
+        }
+        
+        // Handle sale_type array (property types)
+        if (params.sale_type_array && params.sale_type_array.length > 0) {
+            params.sale_type_array.forEach(function(type) {
+                $('input[name="sale_type[]"][value="' + type + '"]').prop('checked', true);
+                console.log('Restored sale_type array item:', type);
+            });
         }
         
         // Restore price filters - clean values and format for display
@@ -135,9 +159,15 @@
             $('#max_sqft').val(cleanMaxSqft ? numberWithCommas(cleanMaxSqft) : '');
         }
         
-        // Restore lot size (select dropdowns)
-        if (params.min_lot_size) $('#min_lot_size').val(params.min_lot_size);
-        if (params.max_lot_size) $('#max_lot_size').val(params.max_lot_size);
+        // Restore lot size (select dropdowns) ONLY if present in saved search
+        if (params.min_lot_size) {
+            $('#min_lot_size').val(params.min_lot_size);
+            console.log('Restored min_lot_size:', params.min_lot_size);
+        }
+        if (params.max_lot_size) {
+            $('#max_lot_size').val(params.max_lot_size);
+            console.log('Restored max_lot_size:', params.max_lot_size);
+        }
         
         // Restore year built number inputs
         if (params.min_year_built) $('#min_year_built').val(params.min_year_built);
@@ -198,7 +228,7 @@
         if (params.property_types && params.property_types.length > 0) {
             params.property_types.forEach(function(value) {
                 if (value === 'all') {
-                    $('input[name="allBtn"][value="all"]').prop('checked', true);
+            $('input[name="allBtn"][value="all"]').prop('checked', true);
                 } else {
                     $('input[name="sale_type[]"][value="' + value + '"]').prop('checked', true);
                 }

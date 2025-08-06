@@ -16,7 +16,7 @@
                 <input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
                 <input type="hidden" name="sortBy" id="sortBy" value="{{ request()->get('sortBy', 'desc') }}">
                 <input type="hidden" name="page" id="page" value="{{ request()->get('page', 1) }}">
-                <input type="hidden" name="sale_type" id="sale_type" value="{{ @request()->sale_type }}">
+                <input type="hidden" name="sale_type" id="sale_type" value="{{ is_array(@request()->sale_type) ? (count(@request()->sale_type) > 0 ? @request()->sale_type[0] : '') : (@request()->sale_type ?? '') }}">
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For Sale<span
