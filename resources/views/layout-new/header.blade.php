@@ -57,7 +57,13 @@
             </div>
             @if (request()->routeIs('search.results'))
                 <div class="search-box">
-                    <input type="text" class="search-input" id="searchTerms" value="{{ @request()->searchTerms }}" placeholder="Address, City or Zip">
+                    @php
+                        function safeRequestValueHeader($param) {
+                            $value = @request()->$param;
+                            return is_array($value) ? (count($value) > 0 ? $value[0] : '') : ($value ?? '');
+                        }
+                    @endphp
+                    <input type="text" class="search-input" id="searchTerms" value="{{ safeRequestValueHeader('searchTerms') }}" placeholder="Address, City or Zip">
                     <a href="#" class="search-icon" onclick="applyAndSubmitFilter(1);">
                         <svg viewBox="0 0 24 24">
                             <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.73.73l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>

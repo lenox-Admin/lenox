@@ -3,20 +3,30 @@
     <div class="dropdown-wrapper">
         <div class="filter-container">
             <form action="{{ request()->url() }}" id="submitFilter">
-                <input type="hidden" name="street_number" class="keep-values" id="street_number" value="{{ @request()->street_number }}">
-                <input type="hidden" name="street_name" class="keep-values" id="street_name" value="{{ @request()->street_name }}">
-                <input type="hidden" name="street_type" class="keep-values" id="street_type" value="{{ @request()->street_type }}">
-                <input type="hidden" name="city" class="keep-values" id="city" value="{{ @request()->city }}">
-                <input type="hidden" name="state" class="keep-values" id="state" value="{{ @request()->state }}">
-                <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ @request()->zipcode }}">
-                <input type="hidden" name="category" class="keep-values" id="category" value="{{ @request()->category }}">
-                <input type="hidden" name="minimum_price" class="keep-values" id="minimum_price" value="{{ @request()->min_price }}">
-                <input type="hidden" name="maximum_price" class="keep-values" id="minimum_price" value="{{ @request()->max_price }}">
+                @php
+                    // Helper function to safely get request parameter (handle both arrays and strings)
+                    function safeRequestValue($param) {
+                        $value = @request()->$param;
+                        if (is_array($value)) {
+                            return count($value) > 0 ? $value[0] : '';
+                        }
+                        return $value ?? '';
+                    }
+                @endphp
+                <input type="hidden" name="street_number" class="keep-values" id="street_number" value="{{ safeRequestValue('street_number') }}">
+                <input type="hidden" name="street_name" class="keep-values" id="street_name" value="{{ safeRequestValue('street_name') }}">
+                <input type="hidden" name="street_type" class="keep-values" id="street_type" value="{{ safeRequestValue('street_type') }}">
+                <input type="hidden" name="city" class="keep-values" id="city" value="{{ safeRequestValue('city') }}">
+                <input type="hidden" name="state" class="keep-values" id="state" value="{{ safeRequestValue('state') }}">
+                <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ safeRequestValue('zipcode') }}">
+                <input type="hidden" name="category" class="keep-values" id="category" value="{{ safeRequestValue('category') }}">
+                <input type="hidden" name="minimum_price" class="keep-values" id="minimum_price" value="{{ safeRequestValue('min_price') }}">
+                <input type="hidden" name="maximum_price" class="keep-values" id="minimum_price" value="{{ safeRequestValue('max_price') }}">
                 {{-- <input type="hidden" name="page" id="page" value="1">
                 <input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
                 <input type="hidden" name="sortBy" id="sortBy" value="{{ request()->get('sortBy', 'desc') }}">
                 <input type="hidden" name="page" id="page" value="{{ request()->get('page', 1) }}">
-                <input type="hidden" name="sale_type" id="sale_type" value="{{ is_array(@request()->sale_type) ? (count(@request()->sale_type) > 0 ? @request()->sale_type[0] : '') : (@request()->sale_type ?? '') }}">
+                <input type="hidden" name="sale_type" id="sale_type" value="{{ safeRequestValue('sale_type') }}">
             </form>
             <div class="custom-dropdown sale-or-rent-dropdown">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">For Sale<span
@@ -61,14 +71,14 @@
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price" value="{{ @request()->min_price }}">
+                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price" value="{{ safeRequestValue('min_price') }}">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price" value="{{ @request()->max_price }}">
+                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price" value="{{ safeRequestValue('max_price') }}">
                                 </div>
                             </div>
                         </div>
