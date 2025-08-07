@@ -1,11 +1,11 @@
-
 <section class="search-filter">
     <div class="dropdown-wrapper">
         <div class="filter-container">
             <form action="{{ request()->url() }}" id="submitFilter">
                 @php
                     // Helper function to safely get request parameter(handle both arrays and strings)
-                    function safeRequestValue($param) {
+                    function safeRequestValue($param)
+                    {
                         $value = @request()->$param;
                         if (is_array($value)) {
                             return count($value) > 0 ? $value[0] : '';
@@ -13,17 +13,26 @@
                         return $value ?? '';
                     }
                 @endphp
-                <input type="hidden" name="street_number" class="keep-values" id="street_number" value="{{ safeRequestValue('street_number') }}">
-                <input type="hidden" name="street_name" class="keep-values" id="street_name" value="{{ safeRequestValue('street_name') }}">
-                <input type="hidden" name="street_type" class="keep-values" id="street_type" value="{{ safeRequestValue('street_type') }}">
-                <input type="hidden" name="city" class="keep-values" id="city" value="{{ safeRequestValue('city') }}">
-                <input type="hidden" name="state" class="keep-values" id="state" value="{{ safeRequestValue('state') }}">
-                <input type="hidden" name="zipcode" class="keep-values" id="zipcode" value="{{ safeRequestValue('zipcode') }}">
-                <input type="hidden" name="category" class="keep-values" id="category" value="{{ safeRequestValue('category') }}">
-                <input type="hidden" name="minimum_price" class="keep-values" id="minimum_price" value="{{ safeRequestValue('min_price') }}">
-                <input type="hidden" name="maximum_price" class="keep-values" id="minimum_price" value="{{ safeRequestValue('max_price') }}">
+                <input type="hidden" name="street_number" class="keep-values" id="street_number"
+                    value="{{ safeRequestValue('street_number') }}">
+                <input type="hidden" name="street_name" class="keep-values" id="street_name"
+                    value="{{ safeRequestValue('street_name') }}">
+                <input type="hidden" name="street_type" class="keep-values" id="street_type"
+                    value="{{ safeRequestValue('street_type') }}">
+                <input type="hidden" name="city" class="keep-values" id="city"
+                    value="{{ safeRequestValue('city') }}">
+                <input type="hidden" name="state" class="keep-values" id="state"
+                    value="{{ safeRequestValue('state') }}">
+                <input type="hidden" name="zipcode" class="keep-values" id="zipcode"
+                    value="{{ safeRequestValue('zipcode') }}">
+                <input type="hidden" name="category" class="keep-values" id="category"
+                    value="{{ safeRequestValue('category') }}">
+                <input type="hidden" name="minimum_price" class="keep-values" id="minimum_price"
+                    value="{{ safeRequestValue('min_price') }}">
+                <input type="hidden" name="maximum_price" class="keep-values" id="minimum_price"
+                    value="{{ safeRequestValue('max_price') }}">
                 {{-- <input type="hidden" name="page" id="page" value="1">
-                <input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
+<input type="hidden" name="sortBy" id="sortBy" value="desc"> --}}
                 <input type="hidden" name="sortBy" id="sortBy" value="{{ request()->get('sortBy', 'desc') }}">
                 <input type="hidden" name="page" id="page" value="{{ request()->get('page', 1) }}">
                 <input type="hidden" name="sale_type" id="sale_type" value="{{ safeRequestValue('sale_type') }}">
@@ -59,7 +68,8 @@
 
             <div class="custom-dropdown price-filter-container">
                 <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
-                    <span class="price-filter-label">Price</span><span class="custom-caret"></span></div>
+                    <span class="price-filter-label">Price</span><span class="custom-caret"></span>
+                </div>
                 <div class="custom-dropdown-menu Price-dropdown">
                     <form action="" class="priceFilter">
                         <h3 class="dropdown-title">Price range</h3>
@@ -71,14 +81,16 @@
                                 <div class="form-group">
                                     <label for="min-range">Minimum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="min_price" id="min_price" value="{{ safeRequestValue('min_price') }}">
+                                    <input type="text" class="form-control" data-type='price-number' name="min_price"
+                                        id="min_price" value="{{ safeRequestValue('min_price') }}">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="max-range">Maximum</label>
                                     <span class="price-sign">$ </span>
-                                    <input type="text" class="form-control" data-type='price-number' name="max_price" id="max_price" value="{{ safeRequestValue('max_price') }}">
+                                    <input type="text" class="form-control" data-type='price-number'
+                                        name="max_price" id="max_price" value="{{ safeRequestValue('max_price') }}">
                                 </div>
                             </div>
                         </div>
@@ -91,7 +103,8 @@
             </div>
 
             <div class="custom-dropdown beds-filter-container">
-                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)"><span class="bads-baths-filter-label">Beds/Baths</span><span class="custom-caret"></span></div>
+                <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)"><span
+                        class="bads-baths-filter-label">Beds/Baths</span><span class="custom-caret"></span></div>
                 <form action="" class="bedsNBathFilter">
                     <div class="custom-dropdown-menu bed-bath">
                         <h3 class="dropdown-title">Bedrooms & Bathrooms</h3>
@@ -244,8 +257,11 @@
 
             @foreach ($propertyTypes as $category => $types)
                 @php
-                    $name =
-                        (( in_array($category, ['for_sale', 'residential_sale']) ) ? 'sale_type' : ($category == 'commercial_sale' ? 'comm_type' : 'type'));
+                    $name = in_array($category, ['for_sale', 'residential_sale'])
+                        ? 'sale_type'
+                        : ($category == 'commercial_sale'
+                            ? 'comm_type'
+                            : 'type');
                 @endphp
                 <div class="custom-dropdown hide propertyType-filter-container {{ $category }}">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
@@ -261,8 +277,9 @@
                                     <span>All</span>
                                 </label>
                                 @foreach ($types as $type)
-                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}" name="{{ $name }}[]" data-label="{{ $type['label'] }}" value="{{ $type['value'] }}"
-                                        @if (request()->has('sale_type') && in_array($type['value'], (array) request()->sale_type)) checked @endif >
+                                    <input type="checkbox" class="cinput" id="{{ $type['id'] }}"
+                                        name="{{ $name }}[]" data-label="{{ $type['label'] }}"
+                                        value="{{ $type['value'] }}" @if (request()->has('sale_type') && in_array($type['value'], (array) request()->sale_type)) checked @endif>
                                     <label for="{{ $type['id'] }}" class="checkbox-label">
                                         <div class="checkbox-custom"></div>
                                         @if (isset($type['icon']))
@@ -282,12 +299,11 @@
                 </div>
             @endforeach
 
-
             <div class="custom-dropdown" id="moreFiltersContainer">
                 <form action="" class="moreFilters">
                     <div class="custom-dropdown-toggle" onclick="toggleDropdown(this)">
-                        <span class="more-filter-label">More</span><span
-                            class="custom-caret"></span></div>
+                        <span class="more-filter-label">More</span><span class="custom-caret"></span>
+                    </div>
                     <div class="custom-dropdown-menu more-filter">
                         <h3 class="dropdown-title">More filters</h3>
                         <div class="form-group">
@@ -297,7 +313,8 @@
                         </div>
                         <div class="form-group residentialSaleMoreFilters hide">
                             <div class="checkbox-group first">
-                                <input type="checkbox" class="cinput" id="checkbox1" name="openhouse" value="true">
+                                <input type="checkbox" class="cinput" id="checkbox1" name="openhouse"
+                                    value="true">
                                 <label for="checkbox1" class="checkbox-label">
                                     <div class="checkbox-custom"></div>
                                     <span>Show only properties with Open Houses</span>
@@ -327,7 +344,9 @@
                                 <div class="col-md-4 col-sm-12">
                                     <div class="form-group">
                                         <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput" name="parking[]" id='{{ "parkingCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <input type="checkbox" class="cinput" name="parking[]"
+                                                id='{{ "parkingCheckbox-$loop->index" }}'
+                                                value="{{ $key }}">
                                             <label for='{{ "parkingCheckbox-$loop->index" }}' class="checkbox-label">
                                                 <div class="checkbox-custom"></div>
                                                 <span>{{ $value }}</span>
@@ -344,7 +363,9 @@
                                 <div class="col-md-4 col-sm-12">
                                     <div class="form-group">
                                         <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput" name="laundry[]" id='{{ "laundryCheckbox-$loop->index" }}' value="{{ $key }}">
+                                            <input type="checkbox" class="cinput" name="laundry[]"
+                                                id='{{ "laundryCheckbox-$loop->index" }}'
+                                                value="{{ $key }}">
                                             <label for='{{ "laundryCheckbox-$loop->index" }}' class="checkbox-label">
                                                 <div class="checkbox-custom"></div>
                                                 <span>{{ $value }}</span>
@@ -360,7 +381,8 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7" name="pets[]" value="no">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox7"
+                                            name="pets[]" value="no">
                                         <label for="checkbox7" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>No pets</span>
@@ -371,7 +393,8 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8" name="pets[]" value="dogs">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox8"
+                                            name="pets[]" value="dogs">
                                         <label for="checkbox8" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Dogs allowed</span>
@@ -382,7 +405,8 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9" name="pets[]" value="cats">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox9"
+                                            name="pets[]" value="cats">
                                         <label for="checkbox9" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats allowed</span>
@@ -393,7 +417,8 @@
                             <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <div class="checkbox-group others">
-                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10" name="pets[]" value="both">
+                                        <input type="checkbox" class="cinput pets-checkbox" id="checkbox10"
+                                            name="pets[]" value="both">
                                         <label for="checkbox10" class="checkbox-label">
                                             <div class="checkbox-custom"></div>
                                             <span>Cats and Dogs allowed</span>
@@ -409,8 +434,11 @@
                                 <div class="col-md-4 col-sm-12">
                                     <div class="form-group">
                                         <div class="checkbox-group others">
-                                            <input type="checkbox" class="cinput utilities" name="utilities[]" id='{{ "utilitiesCheckbox-$loop->index" }}' value="{{ $key }}">
-                                            <label for='{{ "utilitiesCheckbox-$loop->index" }}' class="checkbox-label">
+                                            <input type="checkbox" class="cinput utilities" name="utilities[]"
+                                                id='{{ "utilitiesCheckbox-$loop->index" }}'
+                                                value="{{ $key }}">
+                                            <label for='{{ "utilitiesCheckbox-$loop->index" }}'
+                                                class="checkbox-label">
                                                 <div class="checkbox-custom"></div>
                                                 <span>{{ $value }}</span>
                                             </label>
@@ -424,12 +452,14 @@
                             <div class="col-md-12"><label>Square footage</label></div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" name="min_sqft" placeholder="No Min" id="min_sqft" data-type="price-number">
+                                    <input type="text" class="form-control" name="min_sqft" placeholder="No Min"
+                                        id="min_sqft" data-type="price-number">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" name="max_sqft" placeholder="No Max" id="max_sqft" data-type="price-number">
+                                    <input type="text" class="form-control" name="max_sqft" placeholder="No Max"
+                                        id="max_sqft" data-type="price-number">
                                 </div>
                             </div>
                         </div>
@@ -493,38 +523,40 @@
             </div>
 
             <div class="custom-dropdown saveSearchContainer">
-                    <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search
-                        <span class="custom-caret"></span></div>
+                <div id="saveSearchToggle" class="custom-dropdown-toggle" onclick="toggleDropdown(this)">Save Search
+                    <span class="custom-caret"></span>
+                </div>
 
-                    <div class="custom-dropdown-menu more-filter">
-                    <div class="criteria-saved-msg" style="padding-bottom:10px;font-size:16px;font-weight: bold; lign-items: center;display: none;">
-  Criteria Saved!
-</div>
-                        <div class="form-group">
-                            <label for="searchkeyword">Name your search below</label>
-                            <input type="text" class="form-control" id="searchkeyword" name="searchkeyword"
-                                placeholder="e.g.,Providence, RI">
-                        </div>
-                        <div class="dropdown-title search-criteria-summary"></div>
+                <div class="custom-dropdown-menu more-filter">
+                    <div class="criteria-saved-msg"
+                        style="padding-bottom:10px;font-size:16px;font-weight: bold; lign-items: center;display: none;">
+                        Criteria Saved!
+                    </div>
+                    <div class="form-group">
+                        <label for="searchkeyword">Name your search below</label>
+                        <input type="text" class="form-control" id="searchkeyword" name="searchkeyword"
+                            placeholder="e.g.,Providence, RI">
+                    </div>
+                    <div class="dropdown-title search-criteria-summary"></div>
 
-                        <input type="hidden" class="form-control" id="search-query-param" name="search-query-param">
-                        <div class="row" id="alert">
+                    <input type="hidden" class="form-control" id="search-query-param" name="search-query-param">
+                    <div class="row" id="alert">
                         <div class="col-md-12"><label>How often do you want alerts?</label></div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <select class="form-control" name="alert_notification" id="alert_notification">
-                                        <option value="rightAway">Right Away</option>
-                                        <option value="daily">Once a Day</option>
-                                        <option value="no">No email notification please</option>
-                                    </select>
-                                </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <select class="form-control" name="alert_notification" id="alert_notification">
+                                    <option value="rightAway">Right Away</option>
+                                    <option value="daily">Once a Day</option>
+                                    <option value="no">No email notification please</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="text-right">
-                                <button type="button" class="blue-button" id="saveSearchSubmit">Submit</button>
-                        </div>
                     </div>
+                    <div class="text-right">
+                        <button type="button" class="blue-button" id="saveSearchSubmit">Submit</button>
+                    </div>
+                </div>
 
-        </div>
+            </div>
         </div>
 </section>
