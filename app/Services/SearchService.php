@@ -17,61 +17,126 @@ class SearchService
     public static function getSearchResults($request)
     {
         try {
-            $currentDate = date('Y-m-d');
+            $currentDate = date("Y-m-d");
             $currentDate = now()->toDateString(); // Ensures correct format (YYYY-MM-DD)
             $ads = Ad::active()
                 ->select([
-                    'id', 'title', 'description', 'slug', 'street_num', 'street_name', 'street_type', 'city_id', 'state_id', 'zipcode', 'user_id',
-                    'price', 'attached_bath', 'beds', 'square_unit_space', 'sale_type', 'openhouse_date', 'openhouse_time', 'openhouse_finish',
-                    'type', 'comm_type', 'category', 'total_units', 'lot_size', 'lot_size_unit', 'price_unit',
-                    'lot_frontage',
-                    'price_unit',
-                    'space_available', // For commercial_rental
-                    'building_size',   // For commercial_sale
-                    'half_bath',
+                    "id",
+                    "title",
+                    "description",
+                    "slug",
+                    "street_num",
+                    "street_name",
+                    "street_type",
+                    "city_id",
+                    "state_id",
+                    "zipcode",
+                    "user_id",
+                    "price",
+                    "attached_bath",
+                    "beds",
+                    "square_unit_space",
+                    "sale_type",
+                    "openhouse_date",
+                    "openhouse_time",
+                    "openhouse_finish",
+                    "type",
+                    "comm_type",
+                    "category",
+                    "total_units",
+                    "lot_size",
+                    "lot_size_unit",
+                    "price_unit",
+                    "lot_frontage",
+                    "price_unit",
+                    "space_available", // For commercial_rental
+                    "building_size", // For commercial_sale
+                    "half_bath",
                     \DB::raw("CASE 
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
-                    ELSE lot_size 
-                END AS lot_size_in_sqft"), // Alias created
+WHEN lot_size_unit = 'acre' THEN lot_size * 43560 
+ELSE lot_size 
+END AS lot_size_in_sqft"), // Alias created
                 ])
-                ->with(['city:id,city_name', 'state:id,state_name', 'user', 'media_img'])
-                ->whereDate('start_date', '<=', $currentDate)
-                ->whereDate('end_date', '>=', $currentDate)
+                ->with([
+                    "city:id,city_name",
+                    "state:id,state_name",
+                    "user",
+                    "media_img",
+                ])
+                ->whereDate("start_date", "<=", $currentDate)
+                ->whereDate("end_date", ">=", $currentDate)
 
                 // Use `WHERE` instead of `HAVING`
-                ->when($request->has('min_lot_size') && ! empty($request->min_lot_size), function ($query) use ($request) {
-                    return $query->whereRaw("(CASE
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
-                    ELSE lot_size
-                END) >= ?", [$request->min_lot_size]);
-                })
+                ->when(
+                    $request->has("min_lot_size") &&
+                        !empty($request->min_lot_size),
+                    function ($query) use ($request) {
+                        return $query->whereRaw(
+                            "(CASE
+WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+ELSE lot_size
+END) >= ?",
+                            [$request->min_lot_size]
+                        );
+                    }
+                )
 
-                ->when($request->has('max_lot_size') && ! empty($request->max_lot_size), function ($query) use ($request) {
-                    return $query->whereRaw("(CASE
-                    WHEN lot_size_unit = 'acre' THEN lot_size * 43560
-                    ELSE lot_size
-                END) <= ?", [$request->max_lot_size]);
-                })
+                ->when(
+                    $request->has("max_lot_size") &&
+                        !empty($request->max_lot_size),
+                    function ($query) use ($request) {
+                        return $query->whereRaw(
+                            "(CASE
+WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+ELSE lot_size
+END) <= ?",
+                            [$request->max_lot_size]
+                        );
+                    }
+                )
 
-                ->when($request->has('id') && ! empty($request->id), function ($query) use ($request) {
-                    return $query->where('id', $request->id);
+                ->when($request->has("id") && !empty($request->id), function (
+                    $query
+                ) use ($request) {
+                    return $query->where("id", $request->id);
                 })
-                ->when($request->has('excludeUserId') && ! empty($request->excludeUserId), function ($query) use ($request) {
-                    return $query->where('user_id', '!=', $request->excludeUserId);
-                })
-                ->when($request->has('last24hrs') && ! empty($request->last24hrs), function ($query) {
-                    return $query->where(function ($q) {
-                        $q->where('created_at', '>=', Carbon::now()->subDay())
-                            ->orWhere('updated_at', '>=', Carbon::now()->subDay());
-                    });
-                });
+                ->when(
+                    $request->has("excludeUserId") &&
+                        !empty($request->excludeUserId),
+                    function ($query) use ($request) {
+                        return $query->where(
+                            "user_id",
+                            "!=",
+                            $request->excludeUserId
+                        );
+                    }
+                )
+                ->when(
+                    $request->has("last24hrs") && !empty($request->last24hrs),
+                    function ($query) {
+                        return $query->where(function ($q) {
+                            $q->where(
+                                "created_at",
+                                ">=",
+                                Carbon::now()->subDay()
+                            )->orWhere(
+                                "updated_at",
+                                ">=",
+                                Carbon::now()->subDay()
+                            );
+                        });
+                    }
+                );
 
             $ads = self::applyFilters($ads, $request);
             // TODO change in DB and then use
             // $ads_per_page = get_option('ads_per_page');
             $sql = $ads->toSql();
             $bindings = $ads->getBindings();
-            Log::debug('Search Query:', ['sql' => $sql, 'bindings' => $bindings]);
+            Log::debug("Search Query:", [
+                "sql" => $sql,
+                "bindings" => $bindings,
+            ]);
             $ads = $ads->paginate(10);
 
             return $ads;
@@ -84,158 +149,174 @@ class SearchService
     /**
      * Apply filters to the Ad query builder.
      *
-     * @param  mixed  $ads  The initial Ad query builder instance.
-     * @param  Request  $request  The request object containing filter parameters.
+     * @param mixed $ads The initial Ad query builder instance.
+     * @param Request $request The request object containing filter parameters.
      * @return Ad The filtered Ad query builder instance.
      */
     public static function applyFilters($ads, Request $request)
     {
-        if ($request->street_number || $request->street_name || $request->city || $request->state) {
+        if (
+            $request->street_number ||
+            $request->street_name ||
+            $request->city ||
+            $request->state
+        ) {
             $ads = $ads->where(function ($query) use ($request) {
                 if ($request->street_number) {
-                    $query->where('street_num', '=', $request->street_number);
+                    $query->where("street_num", "=", $request->street_number);
                 }
-        
                 if ($request->street_name) {
-                    $query->where('street_name', '=', $request->street_name);
+                    $query->where("street_name", "=", $request->street_name);
                 }
-        
                 if ($request->city) {
-                    $query->whereHas('city', function ($q) use ($request) {
-                        $q->where('city_name', '=', $request->city);
+                    $query->whereHas("city", function ($q) use ($request) {
+                        $q->where("city_name", "=", $request->city);
                     });
                 }
 
                 if ($request->state) {
-                    $query->whereHas('state', function ($q) use ($request) {
-                        $q->where('state_name', '=', $request->state);
+                    $query->whereHas("state", function ($q) use ($request) {
+                        $q->where("state_name", "=", $request->state);
                     });
                 }
             });
-
-        }elseif ($request->searchTerms) {
+        }
+        // ALWAYS process searchTerms if present (not elseif)
+        if ($request->searchTerms) {
             $search = $request->searchTerms;
 
             $ads = $ads->where(function ($query) use ($search) {
-                $query->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhereHas('city', function ($q) use ($search) {
-                        $q->where('city_name', 'like', "%{$search}%");
+                $query
+                    ->where("title", "like", "%{$search}%")
+                    ->orWhere("description", "like", "%{$search}%")
+                    ->orWhereHas("city", function ($q) use ($search) {
+                        $q->where("city_name", "like", "%{$search}%");
                     })
-                    ->orWhere('zipcode', 'like', "%{$search}%")
-                    ->orWhere('street_num', 'like', "%{$search}%")
-                    ->orWhere('street_name', 'like', "%{$search}%")
-                    ->orWhereIn('street_name', explode(' ', $search));
+                    ->orWhere("zipcode", "like", "%{$search}%")
+                    ->orWhere("street_num", "like", "%{$search}%")
+                    ->orWhere("street_name", "like", "%{$search}%")
+                    ->orWhereIn("street_name", explode(" ", $search));
             });
         }
 
-        if (! empty($request->user_type)) {
-            $ads = $ads->whereHas('user', function ($query) use ($request) {
+        if (!empty($request->user_type)) {
+            $ads = $ads->whereHas("user", function ($query) use ($request) {
                 if (is_array($request->user_type)) {
-                    $query->whereIn('user_type', $request->user_type);
+                    $query->whereIn("user_type", $request->user_type);
                 } else {
-                    $query->where('user_type', $request->user_type);
+                    $query->where("user_type", $request->user_type);
                 }
             });
         }
 
         // to check whether its studio
         if (isset($request->beds)) {
-            if ($request->beds == '0') {
-                $ads->where('beds', $request->beds);
+            if ($request->beds == "0") {
+                $ads->where("beds", $request->beds);
             } else {
-                $ads->where('beds', '>=', $request->beds);
+                $ads->where("beds", ">=", $request->beds);
             }
         }
         // Check Pets
-        if (! empty($request->pets)) {
+        if (!empty($request->pets)) {
             foreach ($request->pets as $pet) {
                 switch ($pet) {
-                    case 'dogs':
-                        $ads->where('dogs', 'Dogs Allowed');
+                    case "dogs":
+                        $ads->where("dogs", "Dogs Allowed");
                         break;
-                    case 'cats':
-                        $ads->where('cats', 'Cats Allowed');
+                    case "cats":
+                        $ads->where("cats", "Cats Allowed");
                         break;
-                    case 'both':
+                    case "both":
                         $ads->where(function ($subQuery) {
-                            $subQuery->where('dogs', 'Dogs Allowed')
-                                ->orWhere('cats', 'Cats Allowed');
+                            $subQuery
+                                ->where("dogs", "Dogs Allowed")
+                                ->orWhere("cats", "Cats Allowed");
                         });
                         break;
-                    case 'no':
-                        $ads->where('dogs', 'Dogs NOT Allowed')
-                            ->Where('cats', 'Cats NOT Allowed');
+                    case "no":
+                        $ads->where("dogs", "Dogs NOT Allowed")->Where(
+                            "cats",
+                            "Cats NOT Allowed"
+                        );
                         break;
                 }
             }
         }
 
-        if (! empty($request->openhouse)) {
-            $currentDate = date('Y-m-d');
-            $ads->where('openhouse_date', '>=', $currentDate);
+        if (!empty($request->openhouse)) {
+            $currentDate = date("Y-m-d");
+            $ads->where("openhouse_date", ">=", $currentDate);
         }
         // Array of filterable fields and their database column names
         $filterableFields = [
-            'type' => 'type',
+            "type" => "type",
             // sale_type is handled separately above with mapping logic
-            'comm_type' => 'comm_type',
-            'land_type' => 'land_type',
-            'attached_bath' => 'attached_bath', // We'll apply the half bath logic here
-            'min_price' => 'price',
-            'max_price' => 'price',
-            'minimum_price' => 'price',
-            'maximum_price' => 'price',
-            'min_year_built' => 'year_built',
-            'max_year_built' => 'year_built',
-            'parking' => 'parking',
-            'laundry' => 'laundry',
-            'utilities' => 'utilities',
-            'min_building_size' => 'building_size',
-            'max_building_size' => 'building_size',
+            "comm_type" => "comm_type",
+            "land_type" => "land_type",
+            "attached_bath" => "attached_bath", // We'll apply the half bath logic here
+            "min_price" => "price",
+            "max_price" => "price",
+            "minimum_price" => "price",
+            "maximum_price" => "price",
+            "min_year_built" => "year_built",
+            "max_year_built" => "year_built",
+            "parking" => "parking",
+            "laundry" => "laundry",
+            "utilities" => "utilities",
+            "min_building_size" => "building_size",
+            "max_building_size" => "building_size",
         ];
 
-        if (! empty($request->category) && $request->category == 'commercial_rental') {
+        if (
+            !empty($request->category) &&
+            $request->category == "commercial_rental"
+        ) {
             $filterableFields += [
-                'min_sqft' => 'space_available',
-                'max_sqft' => 'space_available',
+                "min_sqft" => "space_available",
+                "max_sqft" => "space_available",
             ];
         } else {
             $filterableFields += [
-                'min_sqft' => 'square_unit_space',
-                'max_sqft' => 'square_unit_space',
+                "min_sqft" => "square_unit_space",
+                "max_sqft" => "square_unit_space",
             ];
         }
 
         foreach ($filterableFields as $requestField => $dbField) {
-            
-            if ($request->has($requestField) && isNotEmpty($request->$requestField)) {
+            if (
+                $request->has($requestField) &&
+                isNotEmpty($request->$requestField)
+            ) {
                 $value = $request->$requestField;
-                if ($requestField === 'attached_bath') {
+                if ($requestField === "attached_bath") {
                     // Apply half bath logic in the query: attached_bath + (half_bath * 0.5)
-                    $ads->whereRaw('(`attached_bath` + `half_bath` * 0.5) >= ?', [$value]);
+                    $ads->whereRaw(
+                        "(`attached_bath` + `half_bath` * 0.5) >= ?",
+                        [$value]
+                    );
                 } elseif (is_array($value)) {
                     $ads->whereIn($dbField, $value);
                 } else {
-                    $value = str_replace(',', '', $value);
+                    $value = str_replace(",", "", $value);
                     switch ($requestField) {
-                        case 'min_price':
-                        case 'minimum_price':
-                        case 'min_sqft':
-                        case 'min_building_size':
-                            $ads->where($dbField, '>=', (int) $value);
+                        case "min_price":
+                        case "minimum_price":
+                        case "min_sqft":
+                        case "min_building_size":
+                            $ads->where($dbField, ">=", (int) $value);
                             break;
-                        case 'min_year_built':
-                            $ads->where($dbField, '>=', $value);
+                        case "min_year_built":
+                            $ads->where($dbField, ">=", $value);
                             break;
-                        case 'max_price':
-                            case 'maximum_price':
-                        case 'max_sqft':
-                        case 'max_building_size':
-                            $ads->where($dbField, '<=', (int) $value);
+                        case "max_price":
+                        case "maximum_price":
+                        case "max_sqft":
+                        case "max_building_size":
+                            $ads->where($dbField, "<=", (int) $value);
                             break;
-                        case 'max_year_built':
-                            $ads->where($dbField, '<=', $value);
+                        case "max_year_built":
+                            $ads->where($dbField, "<=", $value);
                             break;
                         default:
                             $ads->where($dbField, $value);
@@ -244,79 +325,88 @@ class SearchService
             }
         }
 
-        if ($request->has('keyword') && isNotEmpty($request->keyword)) {
-            $keywords = explode(',', $request->keyword);
-            $keywords = array_map('trim', $keywords); // Remove extra spaces
+        if ($request->has("keyword") && isNotEmpty($request->keyword)) {
+            $keywords = explode(",", $request->keyword);
+            $keywords = array_map("trim", $keywords); // Remove extra spaces
 
             $ads->where(function ($query) use ($keywords) {
                 foreach ($keywords as $word) {
-                    $query->orWhere('description', 'LIKE', "%{$word}%");
+                    $query->orWhere("description", "LIKE", "%{$word}%");
                 }
             });
         }
 
         // Handle sale_type filtering with mapping for 'for_sale'
-        if ($request->has('sale_type') && isNotEmpty($request->sale_type)) {
+        if ($request->has("sale_type") && isNotEmpty($request->sale_type)) {
             $saleType = $request->sale_type;
-            
             // If sale_type is 'for_sale', map to all sale types that represent selling
-            if ($saleType === 'for_sale') {
+            if ($saleType === "for_sale") {
                 // Map for_sale to all types that represent properties for sale
                 // Based on actual database values found in Columbus, Ohio
-                $ads->whereIn('sale_type', [
-                    'Multi-Family',       // Found in Columbus
-                    'Commercial_Sale',    // Found in Columbus  
-                    'land_sale',         // Found in Columbus
-                    'Single-Family',     // Common sale type
-                    'Condo',            // Common sale type
-                    'Townhouse',        // Common sale type
-                    'Co-op',            // Common sale type
-                    'Sale'              // Generic sale type
+                $ads->whereIn("sale_type", [
+                    "Multi-Family", // Found in Columbus
+                    "Commercial_Sale", // Found in Columbus
+                    "land_sale", // Found in Columbus
+                    "Single-Family", // Common sale type
+                    "Condo", // Common sale type
+                    "Townhouse", // Common sale type
+                    "Co-op", // Common sale type
+                    "Sale", // Generic sale type
                 ]);
-            } else if (is_array($saleType)) {
-                $ads->whereIn('sale_type', $saleType);
+            } elseif (is_array($saleType)) {
+                // Handle case-insensitive matching for sale types
+                $normalizedSaleTypes = array_map(function ($type) {
+                    return self::normalizeSaleType($type);
+                }, $saleType);
+                $ads->whereIn("sale_type", $normalizedSaleTypes);
             } else {
-                $ads->where('sale_type', $saleType);
+                // Handle case-insensitive matching for single sale type
+                $normalizedSaleType = self::normalizeSaleType($saleType);
+                $ads->where("sale_type", $normalizedSaleType);
             }
         }
 
         // Optimized category-based ordering
         $categoryOrder = [
-            'residential_rental',
-            'residential_sale',
-            'commercial_rental',
-            'commercial_sale',
-            'land_sale',
+            "residential_rental",
+            "residential_sale",
+            "commercial_rental",
+            "commercial_sale",
+            "land_sale",
         ];
-        if ($request->has('category') && isNotEmpty($request->category)) {
+        if ($request->has("category") && isNotEmpty($request->category)) {
             if (in_array($request->category, $categoryOrder)) {
-                $ads->where('category', $request->category);
+                $ads->where("category", $request->category);
             } else {
-                $ads->whereIn('category', ['residential_sale', 'commercial_sale', 'land_sale']);
+                $ads->whereIn("category", [
+                    "residential_sale",
+                    "commercial_sale",
+                    "land_sale",
+                ]);
             }
         }
 
         // Validate and sanitize the sortBy parameter
         $validSortOptions = [
-            'desc' => ['activated_at', 'desc'],            // Newest
-            'priceHL' => ['price', 'desc'],      // Price High to Low
-            'priceLH' => ['price', 'asc'],       // Price Low to High
-            'square_unit_space' => ['square_unit_space', 'desc'], // Sq. Footage
-            'building_size' => ['building_size', 'desc'] //building size for commercial rent and sale
+            "desc" => ["activated_at", "desc"], // Newest
+            "priceHL" => ["price", "desc"], // Price High to Low
+            "priceLH" => ["price", "asc"], // Price Low to High
+            "square_unit_space" => ["square_unit_space", "desc"], // Sq. Footage
+            "building_size" => ["building_size", "desc"], //building size for commercial rent and sale
         ];
 
         // Default to 'desc' if sortBy is invalid
-        $sortBy = $request->get('sortBy', 'desc');
+        $sortBy = $request->get("sortBy", "desc");
         // Handle lot_size separately due to the alias
-        if ($sortBy === 'lot_size') {
+        if ($sortBy === "lot_size") {
             $ads = $ads->orderByRaw("(CASE
-                WHEN lot_size_unit = 'acre' THEN lot_size * 43560
-                ELSE lot_size
-            END) DESC");
-        }elseif ($sortBy === 'building_size') {
+WHEN lot_size_unit = 'acre' THEN lot_size * 43560
+ELSE lot_size
+END) DESC");
+        } elseif ($sortBy === "building_size") {
             $ads = $ads->orderByRaw("CAST(building_size AS UNSIGNED) DESC");
         } else {
-            $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions['desc'];
+            $orderBy = $validSortOptions[$sortBy] ?? $validSortOptions["desc"];
             $ads = $ads->orderBy($orderBy[0], $orderBy[1]);
         }
 
@@ -325,14 +415,16 @@ class SearchService
 
     public static function processNewProperty($propertyId)
     {
-        \Log::channel('saveSearchEmails')->info('------ Right Away Email Started ------ '.Carbon::now());
+        \Log::channel("saveSearchEmails")->info(
+            "------ Right Away Email Started ------ " . Carbon::now()
+        );
 
         try {
             // Get property
             $property = self::getPropertyDetails($propertyId);
-            if (! $property) {
-                \Log::channel('saveSearchEmails')->error('Property not found.');
-                return ['error' => 'Property not found'];
+            if (!$property) {
+                \Log::channel("saveSearchEmails")->error("Property not found.");
+                return ["error" => "Property not found"];
             }
 
             // Get saved searches (without converting to array!)
@@ -341,8 +433,11 @@ class SearchService
 
             foreach ($savedSearches as $saveSearch) {
                 $user = $saveSearch->user;
-                if (! $user || empty($user->email)) {
-                    \Log::channel('saveSearchEmails')->warning('No valid user or email for saved search ID: ' . $saveSearch->id);
+                if (!$user || empty($user->email)) {
+                    \Log::channel("saveSearchEmails")->warning(
+                        "No valid user or email for saved search ID: " .
+                            $saveSearch->id
+                    );
                     continue;
                 }
 
@@ -351,95 +446,155 @@ class SearchService
                 $request = self::requestFromQueryString($queryParam);
                 $results = self::getSearchResults($request);
 
-                if (! $results->isEmpty()) {
+                if (!$results->isEmpty()) {
                     foreach ($results as $ad) {
                         if (in_array($user->email, $notifiedUsers)) {
-                            \Log::channel('saveSearchEmails')->info("Skipped duplicate email to " . $user->email);
+                            \Log::channel("saveSearchEmails")->info(
+                                "Skipped duplicate email to " . $user->email
+                            );
                             continue;
                         }
 
-                        \Log::channel('saveSearchEmails')->info("Sending email to: " . $user->email);
-                        \Log::channel('saveSearchEmails')->info("Property matched: " . json_encode(['id' => $ad->id, 'slug' => $ad->slug]));
+                        \Log::channel("saveSearchEmails")->info(
+                            "Sending email to: " . $user->email
+                        );
+                        \Log::channel("saveSearchEmails")->info(
+                            "Property matched: " .
+                                json_encode([
+                                    "id" => $ad->id,
+                                    "slug" => $ad->slug,
+                                ])
+                        );
 
                         try {
-                            $fromEmail = get_option('email_address') ?? 'test@example.com';
-                            $fromName = get_option('site_name') ?? 'Local Site';
-                            $town = $ad->city?->city_name ?? 'your area';
-                            $saleType = in_array($ad->sale_type, ['Rental', 'Commercial_Rental']) ? 'for rent' : 'for sale';
+                            $fromEmail =
+                                get_option("email_address") ??
+                                "test@example.com";
+                            $fromName = get_option("site_name") ?? "Local Site";
+                            $town = $ad->city?->city_name ?? "your area";
+                            $saleType = in_array($ad->sale_type, [
+                                "Rental",
+                                "Commercial_Rental",
+                            ])
+                                ? "for rent"
+                                : "for sale";
                             $subject = "New Listing $saleType in $town from 1-800RealEstate.com";
 
-                            \Mail::send('emails.savesearch_email', compact('ad', 'saveSearch', 'request'), function ($m) use ($user, $fromEmail, $fromName, $subject) {
-                                $m->from($fromEmail, $fromName);
-                                $m->to($user->email)->subject($subject);
-                            });
+                            \Mail::send(
+                                "emails.savesearch_email",
+                                compact("ad", "saveSearch", "request"),
+                                function ($m) use (
+                                    $user,
+                                    $fromEmail,
+                                    $fromName,
+                                    $subject
+                                ) {
+                                    $m->from($fromEmail, $fromName);
+                                    $m->to($user->email)->subject($subject);
+                                }
+                            );
 
                             $notifiedUsers[] = $user->email;
-                            \Log::channel('saveSearchEmails')->info("Email sent to " . $user->email);
+                            \Log::channel("saveSearchEmails")->info(
+                                "Email sent to " . $user->email
+                            );
                         } catch (\Throwable $mailEx) {
-                            \Log::channel('saveSearchEmails')->error("Error sending to " . $user->email . ": " . $mailEx->getMessage());
+                            \Log::channel("saveSearchEmails")->error(
+                                "Error sending to " .
+                                    $user->email .
+                                    ": " .
+                                    $mailEx->getMessage()
+                            );
                         }
-
                     }
                 }
             }
         } catch (\Throwable $e) {
-            \Log::channel('saveSearchEmails')->error("General error: " . $e->getMessage());
-            \Log::channel('saveSearchEmails')->error($e->getTraceAsString());
+            \Log::channel("saveSearchEmails")->error(
+                "General error: " . $e->getMessage()
+            );
+            \Log::channel("saveSearchEmails")->error($e->getTraceAsString());
         }
 
-        \Log::channel('saveSearchEmails')->info('------ Right Away Email End ------ ' . \Carbon\Carbon::now());
-
+        \Log::channel("saveSearchEmails")->info(
+            "------ Right Away Email End ------ " . \Carbon\Carbon::now()
+        );
     }
 
-
-    public static function processRecentPropertiesEmailOnSaveSearches($saveSearch)
-    {
-        \Log::channel('saveSearchEmails')->info('------ Once A Day Email Started ------ '.Carbon::now());
+    public static function processRecentPropertiesEmailOnSaveSearches(
+        $saveSearch
+    ) {
+        \Log::channel("saveSearchEmails")->info(
+            "------ Once A Day Email Started ------ " . Carbon::now()
+        );
         try {
-            if (! $saveSearch && ! $saveSearch->query_param) {
+            if (!$saveSearch && !$saveSearch->query_param) {
                 return false;
             }
-            $queryParam = $saveSearch->query_param."&last24hrs=true&excludeUserId=$saveSearch->user_id";
-            \Log::channel('saveSearchEmails')->info('------ Save Search Query Param ------ '.$queryParam);
+            $queryParam =
+                $saveSearch->query_param .
+                "&last24hrs=true&excludeUserId=$saveSearch->user_id";
+            \Log::channel("saveSearchEmails")->info(
+                "------ Save Search Query Param ------ " . $queryParam
+            );
 
             $request = self::requestFromQueryString($queryParam);
             $ads = self::getSearchResults($request);
             $user = $saveSearch->user;
-            $town = $ads->first()->city?->city_name ?? 'your area';
-            $saleType = in_array($ads->first()->sale_type, ['Rental', 'Commercial_Rental']) ? 'for rent' : 'for sale';
+            $town = $ads->first()->city?->city_name ?? "your area";
+            $saleType = in_array($ads->first()->sale_type, [
+                "Rental",
+                "Commercial_Rental",
+            ])
+                ? "for rent"
+                : "for sale";
             $subject = "New Listing $saleType in $town from 1-800RealEstate.com";
 
-            if (! $ads->isEmpty() && ! empty($user) && ! empty($user->email)) {
-                \Log::channel('saveSearchEmails')->info('------ User Email ------ '.$user->email);
-                $mail = Mail::send('emails.savesearch_email', compact('ads', 'saveSearch', 'request'), function ($m) use ($user, $subject) {
-                    $m->from(get_option('email_address'), get_option('site_name'));
-                    $m->to($user->email)->subject($subject);
-                });
-                \Log::channel('saveSearchEmails')->info('------ Property Details ------ '.json_encode($ads->pluck('slug', 'id')));
+            if (!$ads->isEmpty() && !empty($user) && !empty($user->email)) {
+                \Log::channel("saveSearchEmails")->info(
+                    "------ User Email ------ " . $user->email
+                );
+                $mail = Mail::send(
+                    "emails.savesearch_email",
+                    compact("ads", "saveSearch", "request"),
+                    function ($m) use ($user, $subject) {
+                        $m->from(
+                            get_option("email_address"),
+                            get_option("site_name")
+                        );
+                        $m->to($user->email)->subject($subject);
+                    }
+                );
+                \Log::channel("saveSearchEmails")->info(
+                    "------ Property Details ------ " .
+                        json_encode($ads->pluck("slug", "id"))
+                );
             }
         } catch (Exception $e) {
-            \Log::channel('saveSearchEmails')->error($e);
+            \Log::channel("saveSearchEmails")->error($e);
         }
-        \Log::channel('saveSearchEmails')->info('------ Once A Day Email Ended ------ '.Carbon::now());
+        \Log::channel("saveSearchEmails")->info(
+            "------ Once A Day Email Ended ------ " . Carbon::now()
+        );
     }
 
     public static function requestFromQueryString($queryString): Request
     {
         $params = [];
 
-        foreach (explode('&', $queryString) as $pair) {
-            [$key, $value] = array_pad(explode('=', $pair, 2), 2, null);
+        foreach (explode("&", $queryString) as $pair) {
+            [$key, $value] = array_pad(explode("=", $pair, 2), 2, null);
             $key = urldecode($key);
             $value = urldecode($value);
 
             // Skip undefined and null strings
-            if ($value === 'undefined' || $value === 'null') {
+            if ($value === "undefined" || $value === "null") {
                 continue;
             }
 
             if (array_key_exists($key, $params)) {
                 // Convert to array if already set
-                if (! is_array($params[$key])) {
+                if (!is_array($params[$key])) {
                     $params[$key] = [$params[$key]];
                 }
                 $params[$key][] = $value;
@@ -454,7 +609,7 @@ class SearchService
     /**
      * Get property details from the database
      *
-     * @param  int  $propertyId  Property ID
+     * @param int $propertyId Property ID
      * @return array|null Property details or null if not found
      */
 
@@ -462,8 +617,6 @@ class SearchService
     {
         return Ad::find($propertyId);
     }
-
-
 
     /**
      * Get all saved searches from the database
@@ -473,19 +626,21 @@ class SearchService
 
     public static function getAllSavedSearches($excludeUser = null)
     {
-        return SaveSearch::with('user')
-            ->where('alert', 'rightAway')
-            ->when(! empty($excludeUser?->id), function ($query) use ($excludeUser) {
-                $query->where('user_id', '!=', $excludeUser->id);
+        return SaveSearch::with("user")
+            ->where("alert", "rightAway")
+            ->when(!empty($excludeUser?->id), function ($query) use (
+                $excludeUser
+            ) {
+                $query->where("user_id", "!=", $excludeUser->id);
             })
-            ->whereNotNull('query_param')
+            ->whereNotNull("query_param")
             ->get();
     }
 
     /**
      * Get user details from the database
      *
-     * @param  int  $userId  User ID
+     * @param int $userId User ID
      * @return array|null User details or null if not found
      */
     public static function getUserDetails(int $userId): ?array
@@ -493,5 +648,40 @@ class SearchService
         $user = User::find($userId);
 
         return $user ? $user->toArray() : null;
+    }
+
+    /**
+     * Normalize sale type values for case-insensitive matching
+     * Maps common variations to the correct database format
+     *
+     * @param string $saleType The sale type from user input
+     * @return string The normalized sale type for database query
+     */
+    public static function normalizeSaleType(string $saleType): string
+    {
+        // Define mapping from lowercase/variations to correct database format
+        $saleTypeMap = [
+            "multi-family" => "Multi-Family",
+            "multifamily" => "Multi-Family",
+            "single-family" => "Single-Family",
+            "singlefamily" => "Single-Family",
+            "commercial_sale" => "Commercial_Sale",
+            "commercial-sale" => "Commercial_Sale",
+            "land_sale" => "land_sale",
+            "land-sale" => "land_sale",
+            "condo" => "Condo",
+            "townhouse" => "Townhouse",
+            "co-op" => "Co-op",
+            "coop" => "Co-op",
+            "sale" => "Sale",
+        ];
+
+        $lowercaseType = strtolower(trim($saleType));
+        // Return mapped value if exists, otherwise return original with proper case
+        if (isset($saleTypeMap[$lowercaseType])) {
+            return $saleTypeMap[$lowercaseType];
+        }
+        // If no mapping found, return the original value (might be already correct)
+        return $saleType;
     }
 }
