@@ -635,6 +635,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let isValid = true;
 
+        const firstNameInput = document.getElementById('first_name');
+        const lastNameInput = document.getElementById('last_name');
+        const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+        const lastName = lastNameInput ? lastNameInput.value.trim() : '';
+        const fullNameLength = (firstName + lastName).length;
+
+        if (fullNameLength > 20) {
+            const errorMessage = 'Combined First and Last Name should not exceed 20 characters.';
+            
+            if (firstNameInput) {
+                firstNameInput.setCustomValidity(errorMessage);
+                firstNameInput.classList.add('is-invalid');
+                // Update or create the error message element
+                let feedback = firstNameInput.nextElementSibling;
+                if (!feedback || !feedback.classList.contains('invalid-feedback')) {
+                    feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    firstNameInput.parentNode.insertBefore(feedback, firstNameInput.nextSibling);
+                }
+                feedback.textContent = errorMessage;
+            }
+            
+            if (lastNameInput) {
+                lastNameInput.classList.add('is-invalid');
+                // Optional: Add empty error message to last name to highlight it too
+                let feedback = lastNameInput.nextElementSibling;
+                if (!feedback || !feedback.classList.contains('invalid-feedback')) {
+                    feedback = document.createElement('div');
+                    feedback.className = 'invalid-feedback';
+                    lastNameInput.parentNode.insertBefore(feedback, lastNameInput.nextSibling);
+                }
+            }
+            
+            isValid = false;
+            // Scroll to the first name field to show the error
+            firstNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            // Clear the errors if validation passes
+            if (firstNameInput) {
+                firstNameInput.setCustomValidity('');
+                firstNameInput.classList.remove('is-invalid');
+                const feedback = firstNameInput.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = 'Please enter a valid first name'; // Reset to original message
+                }
+            }
+            if (lastNameInput) {
+                lastNameInput.classList.remove('is-invalid');
+            }
+        }
+
         const videoInput = document.getElementById('video');
         if (videoInput) {
             const url = videoInput.value.trim();
@@ -730,7 +781,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (!isValid) {
-            alert("error");
             showAlert('Please correct the highlighted errors.', 'danger');
             return;
         }
