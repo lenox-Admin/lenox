@@ -165,17 +165,51 @@ class NewDashboardController extends Controller
      */
     public function extendMarketingDays(Request $request, Ad $ad): JsonResponse
     {
-        if (! $request->filled('marketing_date')) {
+        $reactivate = $request->has('reactivate_mode');
+        $customDate = $request->input('marketing_date');
+
+        if (! $customDate) {
             return response()->json([
                 'success' => false,
                 'message' => 'Please enter a valid date!',
             ]);
         }
-        $ad->end_date = $request->marketing_date;
+
+        if ($reactivate) {
+            // Set status to active
+            $ad->status = 1;
+
+            // If extend30 flag is present
+            if ($request->has('extend30')) {
+                $today = now()->startOfDay();
+                $endDate = $ad->end_date ? \Carbon\Carbon::parse($ad->end_date)->startOfDay() : $today;
+
+                if ($endDate->lt($today)) {
+                    // If expired, start from today
+                    $endDate = $today->copy()->addDays(30);
+                } else {
+                    // If still valid, add 30 days from current end_date
+                    $endDate = $endDate->copy()->addDays(30);
+                }
+
+                $ad->end_date = $endDate->toDateString();
+            } else {
+                // Use custom date
+                $ad->end_date = $customDate;
+            }
+        } else {
+            // Non-reactivate case – just update end_date
+            $ad->end_date = $customDate;
+        }
+
         $ad->save();
 
-        return response()->json(['success' => true, 'message' => 'Marketing campaign successfully extended until '.$request->marketing_date]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Marketing campaign successfully extended until '.$ad->end_date
+        ]);
     }
+
 
     /**
      * storeOpenHouseDetails

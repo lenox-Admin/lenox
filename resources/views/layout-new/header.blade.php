@@ -108,15 +108,17 @@
                                                 </div>
                                             </a>
                                         </div>
+                                        
                                         <div class="col-sm-4 mega-item">
-                                            <a href="{{ url('') }}/realestateagent">
-                                                <img src="{{ asset('assets/img/icon-agent-finder.png') }}" alt="Icon">
+                                            <a href="{{ url('') }}/open-houses">
+                                                <img src="{{ asset('assets/img/open_house2.png') }}" alt="Icon">
                                                 <div>
-                                                    <h5>Agent Finder</h5>
-                                                    <p>Research the leading Real Estate agents in your area</p>
+                                                    <h5>Open Houses</h5>
+                                                    <p>Search for open houses in your area</p>
                                                 </div>
                                             </a>
                                         </div>
+
                                         <div class="col-sm-4 mega-item">
                                             <a href="{{ url('') }}/real-estate-professionals">
                                                 <img src="{{ asset('assets/img/icon-comm-industry-professionals.png') }}"

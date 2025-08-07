@@ -10,6 +10,13 @@
     $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
     $halfBath = is_numeric($ad->half_bath) ? $ad->half_bath : 0;
     $totalBaths = $attachedBath + ($halfBath * 0.5);
+    
+    // New variables for status handling
+    $isActive = $ad->status == 1;
+    $isDraft = $ad->status == 0;
+    $isDisabled = $ad->status == 3;
+    $reactivatable = $dayLeft > 0;
+    $isNonReactivatableDisabled = $isDisabled && !$reactivatable;
 @endphp
 
 <td>
@@ -47,13 +54,6 @@
 @endphp
 
 <td>
-    @php
-        $isActive = $ad->status == 1;
-        $isDraft = $ad->status == 0;
-        $isDisabled = $ad->status == 3;
-        $reactivatable = $dayLeft > 0;
-    @endphp
-
     @if ($isActive)
         @if ($dayLeft >= 10)
             <span class="fw-500 green-text">{{ $dayLeft }} Days Left</span>
@@ -81,6 +81,14 @@
            data-end-date="{{ $ad->end_date }}">
             <span class="badge badge-pill status-active">Extend Marketing</span>
         </a>
+
+        {{-- <a href="#" class="extend-market-btn" data-toggle="modal" data-target="#extendMarketModal"
+            data-action-url="{{ route('new-dashboard.property.extend-marketing', ['ad' => $ad->id]) }}"
+            data-end-date="{{ $ad->end_date }}">
+            <span class="badge badge-pill status-active">Extend Marketing</span>
+        </a> --}}
+    @elseif ($isNonReactivatableDisabled)
+        <span class="badge badge-pill status-disabled">Expired</span>
     @endif
 </td>
 
@@ -140,17 +148,36 @@
                     <a href="#" class="submenu-toggle"><span class="status-indicator status-active"></span>Change
                         Status</a>
                     <ul class="dropdown-menu submenu"
-                        data-url={{ route('new-dashboard.property.change-status', $ad->id) }}>
+                        data-url="{{ route('new-dashboard.property.change-status', $ad->id) }}">
                         @foreach (\App\Constants::AD_STATUS as $key => $status)
-                            <li><a href="#" class="change-status" data-status="{{ $key }}"><span
-                                        class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}</a>
+                            <li>
+                                <a href="#" class="change-status @if($key === 1 && $isNonReactivatableDisabled) require-extension @endif" 
+                                   data-status="{{ $key }}" 
+                                   @if($key === 1 && $isNonReactivatableDisabled)
+                                   data-ad-id="{{ $ad->id }}"
+                                   data-end-date="{{ $ad->end_date }}"
+                                   @endif>
+                                    <span class="status-indicator status-{{ strtolower($status) }}"></span>{{ $status }}
+                                </a>
                             </li>
                         @endforeach
+                        
                     </ul>
                 </li>
                 <li><a href="#"><i class="fa fa-bar-chart"></i> View Stats</a></li>
                 <li><a href="#" class="deleteAds" data-slug="{{ $ad->slug }}"><i class="fa fa-trash"></i>
-                        Delete</a></li>
+                        Delete</a>
+                </li>
+                <li>
+                    @if ($isNonReactivatableDisabled)
+                        <a href="#" class="reactivate-extend-btn" data-toggle="modal" data-target="#extendMarketModal"
+                            data-action-url="{{ route('new-dashboard.property.extend-marketing', $ad->id) }}"
+                            data-end-date="{{ $ad->end_date }}"><img style="height:17px; margin-right:2px;" src="{{ asset('assets/img/reactivate.png') }}" alt="Icon">
+
+                            Reactivate & <br> Extend
+                        </a>
+                    @endif
+                </li>
             </ul>
         </div>
     </div>

@@ -60,7 +60,7 @@
                                         <p style="color: #666666; font-size: 16px; margin: 0 0 15px;">
                                             Expiring on: 
                                             <span style="color: #DB4D44; font-weight: 700;">
-                                                {{ \Carbon\Carbon::parse($ad->end_date)->format('d/m/Y') }}
+                                                {{ \Carbon\Carbon::parse($ad->end_date)->format('m/d/Y') }}
                                             </span>
                                         </p>
                                     </td>
@@ -109,8 +109,7 @@
                     <tr>
                         <td width="50%" style="text-align: left;">
                             <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo" style="max-width: 175px; display: block;">
-                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380
-                                </br>Broadway Providence RI 02909</p>
+                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380 Broadway Providence RI 02909</p>
                         </td>
                         <td width="50%" style="text-align: right;">
                             <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">Privacy
