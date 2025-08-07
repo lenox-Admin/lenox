@@ -2,7 +2,7 @@
     <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12 property-card-map">
         @php
             $resultTitle = (request()->city ? ucwords(request()->city) . ", " : '');
-            $resultTitle .= (request()->state ? ucwords(request()->state) : 'Rhode Island');
+            $resultTitle .= (request()->state ? ucwords(request()->state) : '');
             if(request()->category == 'residential_rental') {
                 $resultTitle .= ' Houses and Apartments for Rent.';
             } elseif (request()->category == 'commercial_rental') {

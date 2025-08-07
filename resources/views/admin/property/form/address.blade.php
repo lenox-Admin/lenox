@@ -85,7 +85,9 @@
                                                             <select class="form-control" id="city-select" name="city_id" required>
                                                                 <option value="" disabled selected>Select a City</option>
                                                                 @foreach (\App\City::getAllCities() as $item)
-                                                                    <option value="{{ $item->id }}" {{ (@$ad->city_id != $item->id) ?: 'selected' }}>
+                                                                    <option value="{{ $item->id }}" data-city="{{ $item->city_name }}"
+                                                                        data-state="{{ $item->state->state_name ?? '' }}"
+                                                                        {{ (@$ad->city_id != $item->id) ?: 'selected' }}>
                                                                         {{ $item->city_name }}, &nbsp;{{ $item->state->state_name ?? '' }}
                                                                     </option>
                                                                 @endforeach
@@ -271,9 +273,10 @@
 
         if (city && state) {
             $('#city-select option').each(function () {
-                const optionText = $(this).text().toLowerCase().replace(/\s+/g, '');
-                const expectedText = `${city},${state}`.toLowerCase().replace(/\s+/g, '');
-                if (optionText.includes(expectedText)) {
+                const optionCity = $(this).data('city');
+                const optionState = $(this).data('state');
+
+                if (optionCity === city && optionState === state) {
                     $(this).prop('selected', true);
                     const cityId = $(this).val();
                     const matchedStateId = cityStateMap[cityId];

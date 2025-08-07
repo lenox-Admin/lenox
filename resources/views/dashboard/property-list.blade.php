@@ -332,6 +332,10 @@
                 });
             });
 
+            $('#extendMarketModal').on('hidden.bs.modal', function () {
+                $('#reactivateMode').remove();
+            });
+
             $(document).on('submit', '#extendMarketingForm', function(event) {
                 event.preventDefault();
 
@@ -463,6 +467,34 @@
                 customDateInput.style.display = 'none';
 
                 setMarketingDate(extendedDate);
+
+                // Cleanup in case previous modal used reactivate
+                $('#reactivateMode').remove();
+
+                $('#extendMarketModal').modal('show');
+            });
+
+            $(document).on('click', '.reactivate-extend-btn', function () {
+                const actionUrl = $(this).data('action-url');
+                form.setAttribute('action', actionUrl);
+
+                // Set the extended date to 30 days from today
+                const today = new Date();
+                const extendedDate = new Date(today);
+                extendedDate.setDate(today.getDate() + 30);
+
+                // Check the 30-day option and hide custom input
+                extend30.checked = true;
+                customDateInput.style.display = 'none';
+
+                // Set the marketing date input
+                setMarketingDate(extendedDate);
+
+                $('#reactivateMode').remove();
+
+                $('#extendMarketingForm').append('<input type="hidden" id="reactivateMode" name="reactivate_mode" value="1">');
+
+                $('#extendMarketModal').modal('show');
             });
 
             // On 30 days selected
@@ -492,11 +524,9 @@
                 const selectedDate = new Date(this.value);
                 setMarketingDate(selectedDate);
             });
-            // });
         });
-
-        
     </script>
+    
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var dateInput = document.getElementById('customDateInput');
