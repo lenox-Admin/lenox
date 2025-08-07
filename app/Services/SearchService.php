@@ -183,19 +183,15 @@ END) <= ?",
         }
         // ALWAYS process searchTerms if present (not elseif)
         if ($request->searchTerms) {
-            $search = $request->searchTerms;
-
-            $ads = $ads->where(function ($query) use ($search) {
-                $query
-                    ->where("title", "like", "%{$search}%")
-                    ->orWhere("description", "like", "%{$search}%")
-                    ->orWhereHas("city", function ($q) use ($search) {
-                        $q->where("city_name", "like", "%{$search}%");
-                    })
-                    ->orWhere("zipcode", "like", "%{$search}%")
-                    ->orWhere("street_num", "like", "%{$search}%")
-                    ->orWhere("street_name", "like", "%{$search}%")
-                    ->orWhereIn("street_name", explode(" ", $search));
+            $ads = $ads->where(function ($query) use ($request) {
+                $query->where("title", "like", "%" . $request->searchTerms . "%")
+                      ->orWhere("description", "like", "%" . $request->searchTerms . "%")
+                      ->orWhere("zipcode", "like", "%" . $request->searchTerms . "%")
+                      ->orWhere("street_num", "like", "%" . $request->searchTerms . "%")
+                      ->orWhere("street_name", "like", "%" . $request->searchTerms . "%")
+                      ->orWhereHas("city", function ($q) use ($request) {
+                          $q->where("city_name", "like", "%" . $request->searchTerms . "%");
+                      });
             });
         }
 
@@ -327,11 +323,9 @@ END) <= ?",
 
         if ($request->has("keyword") && isNotEmpty($request->keyword)) {
             $keywords = explode(",", $request->keyword);
-            $keywords = array_map("trim", $keywords); // Remove extra spaces
-
-            $ads->where(function ($query) use ($keywords) {
-                foreach ($keywords as $word) {
-                    $query->orWhere("description", "LIKE", "%{$word}%");
+            $ads = $ads->where(function ($query) use ($keywords) {
+                foreach ($keywords as $keyword) {
+                    $query->orWhere("description", "like", "%" . trim($keyword) . "%");
                 }
             });
         }
@@ -366,7 +360,6 @@ END) <= ?",
             }
         }
 
-        // Optimized category-based ordering
         $categoryOrder = [
             "residential_rental",
             "residential_sale",
@@ -684,4 +677,6 @@ END) DESC");
         // If no mapping found, return the original value (might be already correct)
         return $saleType;
     }
+
+
 }
