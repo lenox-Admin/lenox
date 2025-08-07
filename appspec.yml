@@ -1,0 +1,29 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /var/www/lenox-property-cicd
+    except:
+    owner: ubuntu
+    group: www-data
+permissions:
+  - object: /var/www/lenox-property-cicd
+    owner: ubuntu
+    group: www-data
+    mode: 775
+    type:
+      - directory
+  - object: /var/www/lenox-property-cicd
+    owner: ubuntu
+    group: www-data
+    type:
+      - file
+hooks:
+ AfterInstall:
+   - location: scripts/after.sh
+     timeout: 180
+     runas: ubuntu
+ ValidateService:
+   - location: scripts/validate.sh
+     timeout: 120
+     runas: ubuntu
