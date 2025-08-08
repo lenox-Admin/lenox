@@ -163,35 +163,58 @@ END) <= ?",
         ) {
             $ads = $ads->where(function ($query) use ($request) {
                 if ($request->street_number) {
-                    $query->where("street_num", "=", $request->street_number);
+                    $query->where("street_num", "like", "%" . $request->street_number . "%");
                 }
                 if ($request->street_name) {
-                    $query->where("street_name", "=", $request->street_name);
+                    $query->where("street_name", "like", "%" . $request->street_name . "%");
                 }
                 if ($request->city) {
                     $query->whereHas("city", function ($q) use ($request) {
-                        $q->where("city_name", "=", $request->city);
+                        $q->where("city_name", "like", "%" . $request->city . "%");
                     });
                 }
 
                 if ($request->state) {
                     $query->whereHas("state", function ($q) use ($request) {
-                        $q->where("state_name", "=", $request->state);
+                        $q->where("state_name", "like", "%" . $request->state . "%");
                     });
                 }
             });
         }
         // ALWAYS process searchTerms if present (not elseif)
         if ($request->searchTerms) {
-            $ads = $ads->where(function ($query) use ($request) {
-                $query->where("title", "like", "%" . $request->searchTerms . "%")
-                      ->orWhere("description", "like", "%" . $request->searchTerms . "%")
-                      ->orWhere("zipcode", "like", "%" . $request->searchTerms . "%")
-                      ->orWhere("street_num", "like", "%" . $request->searchTerms . "%")
-                      ->orWhere("street_name", "like", "%" . $request->searchTerms . "%")
-                      ->orWhereHas("city", function ($q) use ($request) {
-                          $q->where("city_name", "like", "%" . $request->searchTerms . "%");
+            $searchTerms = $request->searchTerms;
+            
+            // Parse location strings from Google Places (e.g., "Providence, RI, USA")
+            $locationParts = array_map('trim', explode(',', $searchTerms));
+            
+            $ads = $ads->where(function ($query) use ($searchTerms, $locationParts) {
+                // Search the original full string
+                $query->where("title", "like", "%" . $searchTerms . "%")
+                      ->orWhere("description", "like", "%" . $searchTerms . "%")
+                      ->orWhere("zipcode", "like", "%" . $searchTerms . "%")
+                      ->orWhere("street_num", "like", "%" . $searchTerms . "%")
+                      ->orWhere("street_name", "like", "%" . $searchTerms . "%")
+                      ->orWhereHas("city", function ($q) use ($searchTerms) {
+                          $q->where("city_name", "like", "%" . $searchTerms . "%");
                       });
+                
+                // Also search individual location parts (city, state, etc.)
+                foreach ($locationParts as $part) {
+                    if (strlen($part) > 2) { // Only search meaningful parts
+                        $query->orWhere("title", "like", "%" . $part . "%")
+                              ->orWhere("description", "like", "%" . $part . "%")
+                              ->orWhere("zipcode", "like", "%" . $part . "%")
+                              ->orWhere("street_num", "like", "%" . $part . "%")
+                              ->orWhere("street_name", "like", "%" . $part . "%")
+                              ->orWhereHas("city", function ($q) use ($part) {
+                                  $q->where("city_name", "like", "%" . $part . "%");
+                              })
+                              ->orWhereHas("state", function ($q) use ($part) {
+                                  $q->where("state_name", "like", "%" . $part . "%");
+                              });
+                    }
+                }
             });
         }
 
