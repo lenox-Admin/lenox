@@ -163,20 +163,20 @@ END) <= ?",
         ) {
             $ads = $ads->where(function ($query) use ($request) {
                 if ($request->street_number) {
-                    $query->where("street_num", "like", "%" . $request->street_number . "%");
+                    $query->where("street_num", $request->street_number);
                 }
                 if ($request->street_name) {
-                    $query->where("street_name", "like", "%" . $request->street_name . "%");
+                    $query->where("street_name", $request->street_name);
                 }
                 if ($request->city) {
                     $query->whereHas("city", function ($q) use ($request) {
-                        $q->where("city_name", "like", "%" . $request->city . "%");
+                        $q->where("city_name", $request->city);
                     });
                 }
 
                 if ($request->state) {
                     $query->whereHas("state", function ($q) use ($request) {
-                        $q->where("state_name", "like", "%" . $request->state . "%");
+                        $q->where("state_name", $request->state);
                     });
                 }
             });
