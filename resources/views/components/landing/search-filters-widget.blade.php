@@ -307,10 +307,13 @@
                     <div class="custom-dropdown-menu more-filter">
                         <h3 class="dropdown-title">More filters</h3>
                         <div class="form-group">
-                            <label for="keyword">Keyword (Comma separated)</label>
+                            <label for="keyword">Keyword</label>
                             <input type="text" class="form-control" id="keyword" name="keyword"
-                                placeholder="Refine your search by entering keywords such as in-law, pool">
+                                placeholder="luxury, pool, garage"
+                                title="Enter keywords separated by commas">
                         </div>
+                        
+
                         <div class="form-group residentialSaleMoreFilters hide">
                             <div class="checkbox-group first">
                                 <input type="checkbox" class="cinput" id="checkbox1" name="openhouse"

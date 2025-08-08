@@ -40,11 +40,11 @@ let isRestoringSavedSearch = false;
 
 // Helper function to filter parameters based on category
 function shouldIncludeParameter(key, value, category) {
-    // Always include basic parameters
+    // Always include basic parameters  
     const basicParams = ['street_number', 'street_name', 'street_type', 'city', 'state', 'zipcode',
         'searchTerms', 'sortBy', 'page', 'minimum_price', 'maximum_price', 'min_price',
-        'max_price', 'beds', 'attached_bath', 'keyword', 'user_type[]', 'min_sqft',
-        'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built'
+        'max_price', 'keyword', 'user_type[]', 'min_lot_size', 'max_lot_size', 
+        'min_year_built', 'max_year_built', 'beds', 'attached_bath', 'min_sqft', 'max_sqft'
     ];
     if (basicParams.includes(key)) {
         return true;
@@ -53,6 +53,7 @@ function shouldIncludeParameter(key, value, category) {
     if (key === 'category') {
         return true;
     }
+    
     // Category-specific parameter filtering
     if (category === 'for_sale' || category === 'residential_sale') {
         // For residential sales: only allow sale_type[] (property types)
@@ -85,6 +86,12 @@ function shouldIncludeParameter(key, value, category) {
     // Include any other parameters not explicitly filtered
     return true;
 }
+
+
+
+
+
+
 
 async function applyAndSubmitFilter(page = false) {
     // Skip if we're currently restoring a saved search (unless this IS the restoration call)
@@ -150,22 +157,51 @@ async function applyAndSubmitFilter(page = false) {
         // For residential sales, collect sale_type[] checkboxes from any container (including hidden ones)
         // Use more generic selectors that match the actual DOM structure
         let allSaleTypeChecked = $('.propertyTypeFilter input[name="sale_type[]"]:checked').serialize();
+        
+        // Check if "All" checkbox is checked for this category
+        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container input[name="allBtn"][value="all"]:checked');
+        const isAllSelected = allCheckbox.length > 0;
+        
         // Debug: Check all sale_type checkboxes regardless of container
         const allSaleTypeCheckboxes = $('.propertyTypeFilter input[name="sale_type[]"]');
         const checkedSaleTypeCheckboxes = $('.propertyTypeFilter input[name="sale_type[]"]:checked');
-        console.log(`Checkbox debug - all sale_type total: ${allSaleTypeCheckboxes.length}, checked: ${checkedSaleTypeCheckboxes.length}`);
+        console.log(`Checkbox debug - all sale_type total: ${allSaleTypeCheckboxes.length}, checked: ${checkedSaleTypeCheckboxes.length}, All selected: ${isAllSelected}`);
         checkedSaleTypeCheckboxes.each(function() {
             console.log(` - checked value: ${$(this).val()}, container classes: ${$(this).closest('.propertyType-filter-container').attr('class')}`);
         });
+        
+        // If "All" is selected, add a special parameter to indicate this
         propertyData = allSaleTypeChecked;
+        if (isAllSelected) {
+            propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
+            console.log(`All property types selected for residential - added flag`);
+        }
         console.log(`Collecting residential property data - using: ${propertyData}`);
     } else if (currentCategory === 'commercial_sale') {
         // For commercial sales, only collect comm_type[] checkboxes 
         propertyData = $('.propertyTypeFilter .propertyType-filter-container.commercial_sale input[name="comm_type[]"]:checked').serialize();
+        
+        // Check if "All" checkbox is checked for commercial
+        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container.commercial_sale input[name="allBtn"][value="all"]:checked');
+        const isAllSelected = allCheckbox.length > 0;
+        
+        if (isAllSelected) {
+            propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
+            console.log(`All property types selected for commercial - added flag`);
+        }
         console.log(`Collecting commercial property data: ${propertyData}`);
     } else if (currentCategory.includes('rental')) {
         // For rentals, only collect type[] checkboxes
         propertyData = $('.propertyTypeFilter .propertyType-filter-container input[name="type[]"]:checked').serialize();
+        
+        // Check if "All" checkbox is checked for rentals
+        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container input[name="allBtn"][value="all"]:checked');
+        const isAllSelected = allCheckbox.length > 0;
+        
+        if (isAllSelected) {
+            propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
+            console.log(`All property types selected for rental - added flag`);
+        }
         console.log(`Collecting rental property data: ${propertyData}`);
     }
     let moreData = $('.moreFilters').find('input, select').filter(function() {
@@ -374,15 +410,15 @@ async function applyAndSubmitFilter(page = false) {
             // Initialize map only if map container exists
             try {
                 if ($('#map').length > 0) {
-                    initMap();
+            initMap();
                 }
             } catch (mapError) {
                 console.warn('Map initialization failed:', mapError);
                 // Continue without map - don't let map errors break search results
             }
             try {
-                initBxSlider();
-                initListingSlider();
+            initBxSlider();
+            initListingSlider();
             } catch (sliderError) {
                 console.warn('Slider initialization failed:', sliderError);
             }
@@ -660,16 +696,16 @@ function updateSearchCriteriaSummary() {
         if (Array.isArray(filters.sale_type)) {
             summary += 'Property Types: ' + filters.sale_type.join(', ') + '\n';
         } else {
-            const saleTypeMap = {
-                'for_sale': 'For Sale',
-                'residential_sale': 'Residential Sale',
-                'commercial_sale': 'Commercial Sale',
-                'residential_rental': 'Residential Rental',
-                'commercial_rental': 'Commercial Rental',
-                'land_sale': 'Land Sale'
-            };
-            summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
-        }
+        const saleTypeMap = {
+            'for_sale': 'For Sale',
+            'residential_sale': 'Residential Sale',
+            'commercial_sale': 'Commercial Sale',
+            'residential_rental': 'Residential Rental',
+            'commercial_rental': 'Commercial Rental',
+            'land_sale': 'Land Sale'
+        };
+        summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
+    }
     }
     // Price range
     if (filters.min_price || filters.max_price) {
@@ -1027,9 +1063,9 @@ async function cloneInputToSubmitFilterForm($sourceForm) {
         let name = $input.attr("name");
         if (!name) return;
 
-        let value = ($input.is(":checkbox") || $input.is(":radio")) ?
-            ($input.is(":checked") ? $input.val() : null) :
-            $input.val();
+        let value = ($input.is(":checkbox") || $input.is(":radio")) ? 
+                    ($input.is(":checked") ? $input.val() : null) : 
+                    $input.val();
 
         let selector = name.endsWith("[]") ? `input[name='${name}'][value='${$input.val()}']` : `input[name='${name}']`;
         let $existing = $targetForm.find(selector);
@@ -1305,17 +1341,17 @@ function getInfoWindowContent(ad) {
         `${baseUrl}/public/uploads/images/placeholder.png`;
 
     return `
-<div style="float:left">
-<img src="${imageSrc}" width="250" height="165">
-</div>
-<br />$${formatNumber(ad.price)}
-${ad.beds || ad.attached_bath ? '<br />' : ''}
-${ad.beds ? `${ad.beds}bd` : ''}${ad.attached_bath ? ` | ${ad.attached_bath}ba` : ''}
-<br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
-${ad.square_unit_space ? `<br />${ad.square_unit_space} sqft` : ''}
-<br /><br />
-<a target="_blank" href="${baseUrl}/real-estate/${ad.slug}">View Details</a>
-`;
+        <div style="float:left">
+            <img src="${imageSrc}" width="250" height="165">
+        </div>
+        <br />$${formatNumber(ad.price)}
+        ${ad.beds || ad.attached_bath ? '<br />' : ''}
+        ${ad.beds ? `${ad.beds}bd` : ''}${ad.attached_bath ? ` | ${ad.attached_bath}ba` : ''}
+        <br />${ad.street_num} ${ad.street_name} ${ad.street_type}, ${ad.city?.city_name}, ${ad.state?.state_name}
+        ${ad.square_unit_space ? `<br />${ad.square_unit_space} sqft` : ''}
+        <br /><br />
+        <a target="_blank" href="${baseUrl}/real-estate/${ad.slug}">View Details</a>
+    `;
 }
 
 function formatNumber(num) {
@@ -1408,10 +1444,12 @@ byOwnerLabel.addEventListener("click", () => {
 
 updateSelection(); // Initialize selection state
 
+
+
 /* listing page js */
 
 function initListingSlider() {
-    $(".slider-container").each(function() {
+        $(".slider-container").each(function() {
         let $container = $(this);
         let $slider = $container.find(".slider");
         let $slides = $container.find(".slide");

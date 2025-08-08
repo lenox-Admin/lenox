@@ -63,17 +63,20 @@
                 max_lot_size: urlParams.get('max_lot_size'),
                 min_year_built: urlParams.get('min_year_built'),
                 max_year_built: urlParams.get('max_year_built'),
-                // Array parameters - using getAll() to get all values
-                user_type: urlParams.getAll('user_type[]'),
-                parking: urlParams.getAll('parking[]'),
-                laundry: urlParams.getAll('laundry[]'),
-                pets: urlParams.getAll('pets[]'),
-                utilities: urlParams.getAll('utilities[]'),
-                comm_type: urlParams.getAll('comm_type[]'),
-                type: urlParams.getAll('type[]'),
-                property_types: urlParams.getAll('property_types[]'),
-                sale_type_array: urlParams.getAll('sale_type[]')
-            };
+                            // Array parameters - using getAll() to get all values
+            user_type: urlParams.getAll('user_type[]'),
+            parking: urlParams.getAll('parking[]'),
+            laundry: urlParams.getAll('laundry[]'),
+            pets: urlParams.getAll('pets[]'),
+            utilities: urlParams.getAll('utilities[]'),
+            comm_type: urlParams.getAll('comm_type[]'),
+            type: urlParams.getAll('type[]'),
+            property_types: urlParams.getAll('property_types[]'),
+            sale_type_array: urlParams.getAll('sale_type[]'),
+            
+            // Special flags
+            all_property_types: urlParams.get('all_property_types')
+        };
             console.log('Restoring saved search with params:', params);
             // Restore searchTerms first (priority over individual address fields)
             if (params.searchTerms) {
@@ -154,6 +157,15 @@
             // Restore keyword and search terms
             if (params.keyword) $('#keyword').val(params.keyword);
             if (params.searchTerms) $('#searchTerms').val(params.searchTerms);
+            
+            // Restore sort dropdown
+            const sortBy = urlParams.get('sortBy');
+            if (sortBy) {
+                $('#sortByDropdown').val(sortBy);
+                $('#sortBy').val(sortBy);
+                console.log('Restored sort order:', sortBy);
+            }
+            
             // Restore open house checkbox
             if (params.openhouse === 'true') {
                 $('input[name="openhouse"]').prop('checked', true);
@@ -255,6 +267,20 @@
                         true);
                 }
             }
+            // Handle "All" property types selection
+            if (params.all_property_types === 'true') {
+                console.log('Restoring "All" property types selection for category:', currentCategory);
+                // Check the "All" checkbox for the current category
+                $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).prop('checked', true);
+                
+                // Trigger the change event to automatically check all individual property types
+                // Use setTimeout to ensure the checkbox is checked first
+                setTimeout(function() {
+                    $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).trigger('change');
+                    console.log('Triggered "All" checkbox change event');
+                }, 10);
+            }
+            
             console.log('Saved search restoration completed');
             // Ensure correct property type container is visible after restoration
             console.log('Ensuring property type container is visible for category:', currentCategory);
@@ -368,7 +394,7 @@
             }
         });
     </script>
-    <script src="{{ asset('assets/js/search-listing.js?version=1.1.4') }}"></script>
+    <script src="{{ asset('assets/js/search-listing.js?version=1.2.0') }}"></script>
     <script>
         $(document).on('click', ".save_as_favorite", function() {
             var selector = $(this);

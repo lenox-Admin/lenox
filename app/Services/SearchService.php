@@ -163,39 +163,58 @@ END) <= ?",
         ) {
             $ads = $ads->where(function ($query) use ($request) {
                 if ($request->street_number) {
-                    $query->where("street_num", "=", $request->street_number);
+                    $query->where("street_num", $request->street_number);
                 }
                 if ($request->street_name) {
-                    $query->where("street_name", "=", $request->street_name);
+                    $query->where("street_name", $request->street_name);
                 }
                 if ($request->city) {
                     $query->whereHas("city", function ($q) use ($request) {
-                        $q->where("city_name", "=", $request->city);
+                        $q->where("city_name", $request->city);
                     });
                 }
 
                 if ($request->state) {
                     $query->whereHas("state", function ($q) use ($request) {
-                        $q->where("state_name", "=", $request->state);
+                        $q->where("state_name", $request->state);
                     });
                 }
             });
         }
         // ALWAYS process searchTerms if present (not elseif)
         if ($request->searchTerms) {
-            $search = $request->searchTerms;
-
-            $ads = $ads->where(function ($query) use ($search) {
-                $query
-                    ->where("title", "like", "%{$search}%")
-                    ->orWhere("description", "like", "%{$search}%")
-                    ->orWhereHas("city", function ($q) use ($search) {
-                        $q->where("city_name", "like", "%{$search}%");
-                    })
-                    ->orWhere("zipcode", "like", "%{$search}%")
-                    ->orWhere("street_num", "like", "%{$search}%")
-                    ->orWhere("street_name", "like", "%{$search}%")
-                    ->orWhereIn("street_name", explode(" ", $search));
+            $searchTerms = $request->searchTerms;
+            
+            // Parse location strings from Google Places (e.g., "Providence, RI, USA")
+            $locationParts = array_map('trim', explode(',', $searchTerms));
+            
+            $ads = $ads->where(function ($query) use ($searchTerms, $locationParts) {
+                // Search the original full string
+                $query->where("title", "like", "%" . $searchTerms . "%")
+                      ->orWhere("description", "like", "%" . $searchTerms . "%")
+                      ->orWhere("zipcode", "like", "%" . $searchTerms . "%")
+                      ->orWhere("street_num", "like", "%" . $searchTerms . "%")
+                      ->orWhere("street_name", "like", "%" . $searchTerms . "%")
+                      ->orWhereHas("city", function ($q) use ($searchTerms) {
+                          $q->where("city_name", "like", "%" . $searchTerms . "%");
+                      });
+                
+                // Also search individual location parts (city, state, etc.)
+                foreach ($locationParts as $part) {
+                    if (strlen($part) > 2) { // Only search meaningful parts
+                        $query->orWhere("title", "like", "%" . $part . "%")
+                              ->orWhere("description", "like", "%" . $part . "%")
+                              ->orWhere("zipcode", "like", "%" . $part . "%")
+                              ->orWhere("street_num", "like", "%" . $part . "%")
+                              ->orWhere("street_name", "like", "%" . $part . "%")
+                              ->orWhereHas("city", function ($q) use ($part) {
+                                  $q->where("city_name", "like", "%" . $part . "%");
+                              })
+                              ->orWhereHas("state", function ($q) use ($part) {
+                                  $q->where("state_name", "like", "%" . $part . "%");
+                              });
+                    }
+                }
             });
         }
 
@@ -327,11 +346,9 @@ END) <= ?",
 
         if ($request->has("keyword") && isNotEmpty($request->keyword)) {
             $keywords = explode(",", $request->keyword);
-            $keywords = array_map("trim", $keywords); // Remove extra spaces
-
-            $ads->where(function ($query) use ($keywords) {
-                foreach ($keywords as $word) {
-                    $query->orWhere("description", "LIKE", "%{$word}%");
+            $ads = $ads->where(function ($query) use ($keywords) {
+                foreach ($keywords as $keyword) {
+                    $query->orWhere("description", "like", "%" . trim($keyword) . "%");
                 }
             });
         }
@@ -366,7 +383,6 @@ END) <= ?",
             }
         }
 
-        // Optimized category-based ordering
         $categoryOrder = [
             "residential_rental",
             "residential_sale",
@@ -684,4 +700,6 @@ END) DESC");
         // If no mapping found, return the original value (might be already correct)
         return $saleType;
     }
+
+
 }
