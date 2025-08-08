@@ -353,7 +353,7 @@
                 }
                 // Show loading indicator while restoring
                 $('#searchResults').html(
-                    '<div style="text-align: center; padding: 50px;"><div style="font-size: 16px; color: #666;">Restoring saved search...</div></div>'
+                    '<div style="text-align: center; padding: 50px;"><div style="font-size: 16px; color: #666;">Loading...</div></div>'
                     );
                 // For saved searches: restore immediately and apply filters
                 console.log('Restoring saved search parameters...');
