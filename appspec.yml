@@ -5,6 +5,8 @@ files:
     destination: /var/www/lenox-property-cicd
     except:
       - public/uploads/
+      - public/public/
+      - public/storage/
     owner: ubuntu
     group: www-data
 permissions:
