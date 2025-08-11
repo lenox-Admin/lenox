@@ -4,6 +4,7 @@ files:
   - source: /
     destination: /var/www/lenox-property-cicd
     except:
+      - public/uploads/
     owner: ubuntu
     group: www-data
 permissions:
@@ -16,6 +17,7 @@ permissions:
   - object: /var/www/lenox-property-cicd
     owner: ubuntu
     group: www-data
+    mode: 664
     type:
       - file
 hooks:
