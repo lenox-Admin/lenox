@@ -26,7 +26,10 @@
 @elseif (in_array($ad->category, ['land_sale']))
     @if ($ad->lot_size)        
         <div class="additional-info">
-            <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+            <div class="info-value">
+                {{ $ad->lot_size !== null ? rtrim(rtrim($ad->lot_size, '0'), '.') : '' }}
+            </div>
+
             <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'Sq Ft' }}</p>
         </div>
     @endif
