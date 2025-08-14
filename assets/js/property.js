@@ -112,6 +112,35 @@ $(document).on('ready', function() {
             if (!isValid) valid = false;
         });
 
+        // Uploaded doc file validation
+        $(form).find('input[type="file"][name^="company_pdf"]').each(function() {
+            const fileInput = this;
+            const maxSize = 15 * 1024 * 1024; // 15MB in bytes
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            let isValid = true;
+            let errorMsg = '';
+
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                
+                // Validate file type
+                if (!allowedTypes.includes(file.type)) {
+                    isValid = false;
+                    errorMsg = 'Only PDF and Word documents are allowed';
+                }
+                // Validate file size (only if type is valid)
+                else if (file.size > maxSize) {
+                    isValid = false;
+                    errorMsg = 'File size must be less than 15MB';
+                }
+            }
+
+            $(fileInput).toggleClass('is-invalid', !isValid);
+            $(fileInput).closest('.form-group').find('.invalid-feedback').text(errorMsg).toggle(!isValid);
+
+            if (!isValid) valid = false;
+        });
+
         $(form).find('input[name="county"]').each(function () {
             const $field = $(this);
             const value = $field.val()?.trim();
