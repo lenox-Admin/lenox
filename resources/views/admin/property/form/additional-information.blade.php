@@ -115,23 +115,6 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 1</label>
-                                                            {{-- <div class="file-input-container">
-                                                                <button class="choose-pdf-btn">Select File</button>
-                                                                <span class="file-name">No file chosen</span>
-                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf" value="{{ $ad->company_pdf }}">
-                                                            </div> --}}
-                                                            {{-- @if (!empty($ad->company_pdf))
-                                                                <p class="file-name">Uploaded: {{ basename($ad->company_pdf) }}</p>
-                                                                <input type="hidden" name="company_pdf_existing" value="{{ $ad->company_pdf }}">
-                                                            @else
-                                                                <div class="file-input-container">
-                                                                    <button class="choose-pdf-btn">Select File</button>
-                                                                    <span class="file-name">No file chosen</span>
-                                                                    <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                    <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title" name="company_pdf" value="{{ $ad->company_pdf }}">
-                                                                </div>
-                                                            @endif --}}
 
                                                             <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
@@ -152,7 +135,7 @@
                                                                     name="company_pdf"
                                                                     value="">
                                                             </div>
-
+                                                            <div class="invalid-feedback">Please upload a valid pdf.</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -166,12 +149,6 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 2</label>
-                                                            {{-- <div class="file-input-container">
-                                                                <button class="choose-pdf-btn">Select File</button>
-                                                                <span class="file-name">No file chosen</span>
-                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title2" name="company_pdf2">
-                                                            </div> --}}
 
                                                             <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
@@ -188,10 +165,11 @@
                                                                 <input type="file"
                                                                     class="hidden-file-input"
                                                                     accept="application/pdf"
-                                                                    data-target="pdf_title"
+                                                                    data-target="pdf_title2"
                                                                     name="company_pdf2"
                                                                     value="">
                                                             </div>
+                                                                <div class="invalid-feedback">Please upload a valid pdf.</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -205,12 +183,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label for="pdf_title2">PDF 3</label>
-                                                            {{-- <div class="file-input-container">
-                                                                <button class="choose-pdf-btn">Select File</button>
-                                                                <span class="file-name">No file chosen</span>
-                                                                <span class="remove-file-icon" style="display: none; cursor: pointer;">✖</span>
-                                                                <input type="file" class="hidden-file-input" accept="application/pdf" data-target="pdf_title3" name="company_pdf3">
-                                                            </div> --}}
+                                                            
                                                             <div class="file-input-container">
                                                                 <button class="choose-pdf-btn">Select File</button>
                                                                 
@@ -226,10 +199,11 @@
                                                                 <input type="file"
                                                                     class="hidden-file-input"
                                                                     accept="application/pdf"
-                                                                    data-target="pdf_title"
+                                                                    data-target="pdf_title3"
                                                                     name="company_pdf3"
                                                                     value="">
                                                             </div>
+                                                            <div class="invalid-feedback">Please upload a valid pdf.</div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
