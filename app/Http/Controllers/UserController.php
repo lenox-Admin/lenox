@@ -47,7 +47,6 @@ class UserController extends Controller
         $title = 'Ratings';
         $users = User::all();
         $ratings = Rating::all();
-        dd($ratings);
 
         return view('admin.ratings', compact('title', 'ratings', 'users'));
     }
@@ -323,105 +322,114 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+
+    private function sanitizeInput(array $input)
+    {
+        return collect($input)->map(function ($value, $key) {
+            if (is_string($value)) {
+                $value = trim($value);
+                $value = preg_replace('/\s+/', ' ', $value);
+                $value = strip_tags($value);
+            }
+            return $value;
+        })->toArray();
+    }
+
     public function store(Request $request)
     {
+
         $rules = [
-            'otp_user_id' => 'required|exists:users,id',
             'first_name' => 'required',
             'last_name' => 'required',
-            'email' => 'required',
+            'email' => 'required|email|unique:users,email',
             'mobile' => 'required',
             'password' => 'required|confirmed',
             'password_confirmation' => 'required',
+            // 'agree'    => 'required',
         ];
-        $validatedData = $request->validate($rules);
+        $request->validate($rules);
 
-        // $normalizedMobile = preg_replace('/[^0-9]/', '', $validatedData['mobile']);
-
-        $user = User::where('id', $request->otp_user_id)
-            ->whereNotNull('mobile_verified_at')
-            ->first();
-
-        if (! $user) {
-            return back()->with('error', 'Mobile number not verified. Please complete OTP verification.');
-        }
+        $data = [
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'name' => $request->first_name.' '.$request->last_name,
+            // 'address'          => $request->address,
+            'street_name' => $request->street_name,
+            'street_num' => $request->street_num,
+            'street_type' => $request->street_type,
+            'unit_no' => $request->unit_no,
+            'city' => $request->city,
+            'state' => $request->state,
+            'zip' => $request->zip,
+            'mobile' => $request->mobile,
+            'fax' => $request->fax,
+            'company' => $request->company,
+            'title' => $request->title,
+            'years_bus' => $request->years_bus,
+            'video' => $request->video,
+            'video2' => $request->video2,
+            'video3' => $request->video3,
+            'video4' => $request->video4,
+            'videotitle2' => $request->videotitle2,
+            'videotitle3' => $request->videotitle3,
+            'videotitle4' => $request->videotitle4,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+            'email_token' => str_random(10),
+            'office' => $request->office,
+            'user_type' => 'basic',
+            'active_status' => '1',
+            'description' => $request->description,
+            'category' => $request->category,
+            'subcat' => $request->subcat,
+            'asp' => $request->asp,
+            'asp2' => $request->asp2,
+            'asp3' => $request->asp3,
+            'asp4' => $request->asp4,
+            'asp5' => $request->asp5,
+            'tsa' => $request->tsa,
+            'tsa2' => $request->tsa2,
+            'tsa3' => $request->tsa3,
+            'tsa4' => $request->tsa4,
+            'tsa5' => $request->tsa5,
+            'tsa6' => $request->tsa6,
+            'tsa7' => $request->tsa7,
+            'tsa8' => $request->tsa8,
+            'tsa9' => $request->tsa9,
+            'tsa10' => $request->tsa10,
+            'mh' => $request->mh,
+            'th' => $request->th,
+            'wh' => $request->wh,
+            'rh' => $request->rh,
+            'fh' => $request->fh,
+            'sh' => $request->sh,
+            'uh' => $request->uh,
+            'twitter' => $request->twitter,
+            'facebook' => $request->facebook,
+            'instagram' => $request->instagram,
+            'visa' => $request->visa,
+            'mastercard' => $request->mastercard,
+            'paypal' => $request->paypal,
+            'venmo' => $request->venmo,
+            'cashapp' => $request->cashapp,
+            'cash' => $request->cash,
+            'checks' => $request->checks,
+        ];
 
         DB::beginTransaction();
         try {
-            $user->update([
-                'first_name' => $request->first_name,
-                'last_name' => $request->last_name,
-                'name' => $request->first_name.' '.$request->last_name,
-                'street_name' => $request->street_name,
-                'street_num' => $request->street_num,
-                'street_type' => $request->street_type,
-                'unit_no' => $request->unit_no,
-                'city' => $request->city,
-                'state' => $request->state,
-                'zip' => $request->zip,
-                'mobile' => $request->mobile,
-                'fax' => $request->fax,
-                'company' => $request->company,
-                'title' => $request->title,
-                'years_bus' => $request->years_bus,
-                'video' => $request->video,
-                'video2' => $request->video2,
-                'video3' => $request->video3,
-                'video4' => $request->video4,
-                'videotitle2' => $request->videotitle2,
-                'videotitle3' => $request->videotitle3,
-                'videotitle4' => $request->videotitle4,
-                'email' => $request->email,
-                'password' => bcrypt($request->password),
-                'office' => $request->office,
-                'user_type' => 'basic',
-                'active_status' => '1',
-                'description' => $request->description,
-                'category' => $request->category,
-                'subcat' => $request->subcat,
-                'asp' => $request->asp,
-                'asp2' => $request->asp2,
-                'asp3' => $request->asp3,
-                'asp4' => $request->asp4,
-                'asp5' => $request->asp5,
-                'tsa' => $request->tsa,
-                'tsa2' => $request->tsa2,
-                'tsa3' => $request->tsa3,
-                'tsa4' => $request->tsa4,
-                'tsa5' => $request->tsa5,
-                'tsa6' => $request->tsa6,
-                'tsa7' => $request->tsa7,
-                'tsa8' => $request->tsa8,
-                'tsa9' => $request->tsa9,
-                'tsa10' => $request->tsa10,
-                'mh' => $request->mh,
-                'th' => $request->th,
-                'wh' => $request->wh,
-                'rh' => $request->rh,
-                'fh' => $request->fh,
-                'sh' => $request->sh,
-                'uh' => $request->uh,
-                'twitter' => $request->twitter,
-                'facebook' => $request->facebook,
-                'instagram' => $request->instagram,
-                'visa' => $request->visa,
-                'mastercard' => $request->mastercard,
-                'paypal' => $request->paypal,
-                'venmo' => $request->venmo,
-                'cashapp' => $request->cashapp,
-                'cash' => $request->cash,
-                'checks' => $request->checks,
-            ]);
-
+            $user_create = User::create($data);
+            $verificationService = new EmailVerificationService;
+            $verificationService->sendVerificationEmail($user_create);
+            // After creating the user send an email with the random token generated in the create method above
             DB::commit();
 
-            Auth::login($user);
-            return redirect()->route('profile.setup')->with('success', 'Registration successful!');
-
-        } catch (\Exception $e) {
+            return redirect(route('login'))->with('success', trans('We have sent you a verification email!'));
+        } catch (Exception $e) {
             DB::rollback();
-                \Log::error('Registration failed', ['error' => $e->getMessage()]);
-            return back()->with('error', 'Registration failed. Please try again.');
+
+            return back();
         }
     }
 
@@ -575,31 +583,30 @@ class UserController extends Controller
     {
         $user = User::find($id);
 
-        // Validating
+        // Sanitize inputs except files & CSRF token
+        $sanitized = $this->sanitizeInput($request->except(['_token', 'photo', 'agent_logo', 'company_pdf']));
+        $request->merge($sanitized);
+
         $rules = [
-            'email' => 'required|email|unique:users,email,'.$user->id,
+            'email' => 'required|email|unique:users,email,' . $user->id,
         ];
         $request->validate($rules);
 
-        $inputs = array_except($request->input(), ['_token', 'photo']);
-        $user->update($inputs);
+        $user->update($sanitized);
 
+        // Handle Photo upload
         if ($request->hasFile('photo')) {
             $rules = ['photo' => 'mimes:jpeg,jpg,png'];
             $request->validate($rules);
 
             $image = $request->file('photo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+            $resized_thumb = Image::make($image)->stream();
 
-            $image_name = time().$image->getClientOriginalExtension();
-
+            $image_name = time().'.'.$image->getClientOriginalExtension();
             $imageFileName = 'uploads/avatar/'.$image_name;
 
-            // Upload original image
-            $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-
-            if ($is_uploaded) {
+            if (current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public')) {
                 $previous_photo = $user->photo;
                 $previous_photo_storage = $user->photo_storage;
 
@@ -617,22 +624,19 @@ class UserController extends Controller
             }
         }
 
+        // Handle Agent Logo upload
         if ($request->hasFile('agent_logo')) {
             $rules = ['agent_logo' => 'mimes:jpeg,jpg,png'];
             $request->validate($rules);
 
             $image = $request->file('agent_logo');
             $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+            $resized_thumb = Image::make($image)->stream();
 
             $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
-
             $imageFileName = 'uploads/avatar/'.$image_name;
 
-            // Upload original image
-            $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-
-            if ($is_uploaded) {
+            if (current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public')) {
                 $previous_photo = $user->agent_logo;
                 $previous_photo_storage = $user->photo_storage;
 
@@ -650,34 +654,30 @@ class UserController extends Controller
             }
         }
 
+        // Handle Company PDF upload
         if ($request->hasFile('company_pdf')) {
             $rules = ['company_pdf' => 'mimes:pdf'];
             $request->validate($rules);
 
-            $image = $request->file('company_pdf');
-            $file_base_name = str_replace('.'.$image->getClientOriginalExtension(), '', $image->getClientOriginalName());
-            $resized_thumb = Image::make($image)->/* resize(300, 300)-> */ stream();
+            $pdf = $request->file('company_pdf');
+            $file_base_name = str_replace('.'.$pdf->getClientOriginalExtension(), '', $pdf->getClientOriginalName());
 
-            $image_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$image->getClientOriginalExtension();
+            $pdf_name = strtolower(time().str_random(5).'-'.str_slug($file_base_name)).'.'.$pdf->getClientOriginalExtension();
+            $pdfFileName = 'uploads/avatar/'.$pdf_name;
 
-            $imageFileName = 'uploads/avatar/'.$image_name;
-
-            // Upload original image
-            $is_uploaded = current_disk()->put($imageFileName, $resized_thumb->__toString(), 'public');
-
-            if ($is_uploaded) {
-                $previous_photo = $user->company_pdf;
+            if (current_disk()->put($pdfFileName, file_get_contents($pdf), 'public')) {
+                $previous_pdf = $user->company_pdf;
                 $previous_photo_storage = $user->photo_storage;
 
-                $user->company_pdf = $image_name;
+                $user->company_pdf = $pdf_name;
                 $user->photo_storage = get_option('default_storage');
                 $user->save();
 
-                if ($previous_photo) {
-                    $previous_photo_path = 'uploads/avatar/'.$previous_photo;
+                if ($previous_pdf) {
+                    $previous_pdf_path = 'uploads/avatar/'.$previous_pdf;
                     $storage = Storage::disk($previous_photo_storage);
-                    if ($storage->has($previous_photo_path)) {
-                        $storage->delete($previous_photo_path);
+                    if ($storage->has($previous_pdf_path)) {
+                        $storage->delete($previous_pdf_path);
                     }
                 }
             }
@@ -685,6 +685,7 @@ class UserController extends Controller
 
         return view('admin.user_info', compact('title', 'user'));
     }
+
 
     public function imageCrop(): View
     {
@@ -1151,6 +1152,11 @@ class UserController extends Controller
             return redirect()->route('login')->with('error', 'Invalid email or password.');
         }
 
+        // Check email verification BEFORE attempting to login
+        if (! $user->is_email_verified) {
+            return redirect()->route('login')->with('error', 'Please verify your email before logging in.');
+        }
+
         // Authenticating
         if (Auth::attempt(['email' => $email, 'password' => $password, 'active_status' => '1'])) {
             $user = Auth::user();
@@ -1180,8 +1186,6 @@ class UserController extends Controller
         if ($validator->fails()) {
             return redirect(route('login'))->withErrors($validator)->withInput();
         }
-
-        dd('In loop!');
 
         // Get input value
         $email = $request->email;
@@ -1462,7 +1466,6 @@ class UserController extends Controller
         if ($request->city) {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('city', 'LIKE', "%{$request->city}%")->where('category', 'LIKE', 'contractors');
         } elseif ($request->prof_category) {
-            // dd($request->prof_category);
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('subcat', 'LIKE', $request->prof_category)->where('category', 'LIKE', 'contractors');
         } else {
             $users = User::select('id', 'name', 'email', 'mobile', 'address', 'website', 'office', 'photo', 'agent_logo', 'description', 'city', 'state', 'zip', 'fax', 'company', 'title', 'years_bus', 'video', 'asp', 'asp2', 'asp3', 'asp4', 'asp5', 'mh', 'th', 'wh', 'rh', 'fh')->where('category', 'LIKE', 'contractors');
@@ -1553,7 +1556,6 @@ class UserController extends Controller
         } else {
             $users = User::select('*')->whereCategory('photographers');
         }
-        dd($users);
         $users = $users->get();
 
         return view($this->theme.'photographerlisting', compact('users', 'title'));
@@ -1606,7 +1608,6 @@ class UserController extends Controller
      */
     public function appliancelisting(Request $request): View
     {
-        dd($request);
         if ($request->city) {
             $users = User::select('*')->whereSubcat('appliances')->where('city', 'LIKE', "%{$request->city}%");
             if ($request->q) {
@@ -2340,7 +2341,6 @@ class UserController extends Controller
         $user_temp = $request->user_type;
         $user_id = $user->id;
         $user->user_temp = $user_temp;
-        // dd($user->user_temp);
         $user->save();
 
         // User::whereId($user_id)->update(['user_type' => $user_type]); // After user fills out profile!
