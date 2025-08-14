@@ -90,10 +90,10 @@
                 <table width="100%" style="border-collapse: collapse;">
                     <tr>
                         <td width="50%" style="text-align: left;">
-                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo" style="max-width: 80px; display: block;">
-                            <p style="margin: 5px 0; font-size: 14px; color: #000;">
-                                1-800RealEstate.com Inc. 380 Broadway Providence RI 02909
-                            </p>
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
+                            style="max-width: 80px; display: block;">
+
+                            <p style="margin: 5px 0; font-size: 14px; color: #000;">1-800RealEstate.com Inc. 380 Broadway Providence RI 02909</p>
                         </td>
                         <td width="50%" style="text-align: right;">
                             <a href="{{ url('/page/privacy-policy') }}" style="font-size: 14px; color: #000; text-decoration: none;">
