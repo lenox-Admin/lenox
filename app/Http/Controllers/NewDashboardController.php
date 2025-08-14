@@ -341,44 +341,52 @@ class NewDashboardController extends Controller
 
         $loginUser = Auth::user();
         $user = User::find($request->agent_id);
+
+        // Bail early if not found
+        if (! $user) {
+            return response()->json(['success' => false, 'message' => 'User not found'], 404);
+        }
+
+        // Choose template + subject based on user_type
+        if ($user->user_type === 'agent') {
+            $template = 'emails.share-agent';
+            $subject  = $loginUser->full_name . ' has shared this agent with you from 1-800RealEstate.com';
+        } elseif ($user->user_type === 'prof') {
+            $template = 'emails.share-agent';
+            $subject  = $loginUser->full_name . ' has shared this professional with you from 1-800RealEstate.com';
+        }
+
+        // Common data
         $data = [
             'user' => $user,
             'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
+            'loginUser' => $loginUser,
         ];
 
-        if (! empty($data)) {
-            $emails = array_map('trim', explode(';', $validatedData['email']));
-            foreach ($emails as $email) {
-                if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                    Mail::send('emails.share-agent', [
-                        'user' => $user,
-                        'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-                        'loginUser' => $loginUser,
-                    ], function ($message) use ($email, $user, $loginUser) {
-                        $message->to($email)
-                            ->from(get_option('email_address'), get_option('site_name'))
-                            ->subject($loginUser->full_name.' has shared this agent with you from 1-800RealEstate.com');
-                    });
-                }
-            }
+        $emails = array_map('trim', explode(';', $validatedData['email']));
 
-            if ($request->has('send_me_copy')) {
-                Mail::send('emails.share-agent', [
-                    'user' => $user,
-                    'userImages' => Media::whereUserId($user->id)->whereRef('user')->get(),
-                    'loginUser' => $loginUser,
-                ], function ($message) use ($user, $loginUser) {
-                    $message->to(auth()->user()->email)
+        foreach ($emails as $email) {
+            if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                Mail::send($template, $data, function ($message) use ($email, $subject) {
+                    $message->to($email)
                         ->from(get_option('email_address'), get_option('site_name'))
-                        ->subject($loginUser->full_name.' has shared this agent with you from 1-800RealEstate.com');
+                        ->subject($subject);
                 });
             }
-
-            return response()->json(['success' => true]);
         }
 
-        return response()->json(['success' => false]);
+        // If user asked for a copy
+        if ($request->has('send_me_copy')) {
+            Mail::send($template, $data, function ($message) use ($subject) {
+                $message->to(auth()->user()->email)
+                    ->from(get_option('email_address'), get_option('site_name'))
+                    ->subject($subject);
+            });
+        }
+
+        return response()->json(['success' => true]);
     }
+
 
 
     /**

@@ -349,7 +349,7 @@ class UserController extends Controller
             // 'agree'    => 'required',
         ];
         $request->validate($rules);
-
+        
         $data = [
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -1308,12 +1308,23 @@ class UserController extends Controller
             $user_id = $ad->user->id;
             $slug = $ad->slug;
             $emailTo = $ad->user->email;
-            $subject = 'Contact regarding: '.$ad->title.' '.$ad->slug;
+            // $emailTo = 'shubham.dubey@growexx.com';
+            $subject = 'Lead for: '.$ad->street_num.' '.$ad->street_name . 'from 1-800RealEstate.com';
+            $ad = Ad::with('media_img')->find($request->ad_id);
+
+            // Add property image using media_url() helper
+            $data['property_image'] = $ad->media_img->isNotEmpty()
+                ? media_url($ad->media_img->first())
+                : asset('uploads/placeholder.png');
+            $data['property_address'] = $ad->street_num .' ' .$ad->street_name .' ' .$ad->street_type_text ."\n" .$ad->city?->city_name .', ' .$ad->state?->state_name .' ' .$ad->zipcode ?? '';
+
+
         } elseif (! empty($request->agent_id)) {
             $user_id = $request->agent_id;
             $slug = null;
             $emailTo = User::find($request->agent_id)->email;
-            $subject = 'Contact regarding: Professional Service';
+            // $emailTo = 'shubham.dubey@growexx.com';
+            $subject = 'Lead from 1-800RealEstate.com';
         }
 
         $request->request->add(['user_id' => $user_id, 'slug' => $slug]);
@@ -1321,14 +1332,22 @@ class UserController extends Controller
         if (! empty($user_id)) {
             // $to_email = $ad->user->email;
             // $to_email = "ronmellojr@gmail.com";
-            Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug']));
+            Contact_query::create(array_only($request->input(), ['name', 'email', 'phone_number', 'message', 'user_id', 'ad_id', 'slug', 'property_image', ]));
             if ($emailTo) {
                 try {
-                    Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
-                        $m->from(get_option('email_address'), get_option('site_name'));
-                        $m->to($emailTo)->subject($subject);
-                        $m->replyTo($data['email'], $data['name']);
-                    });
+                    if(! empty($request->ad_id)){
+                        Mail::send('emails.email_property_owner', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+                            $m->from(get_option('email_address'), get_option('site_name'));
+                            $m->to($emailTo)->subject($subject);
+                            $m->replyTo($data['email'], $data['name']);
+                        });
+                    }elseif(! empty($request->agent_id)){
+                        Mail::send('emails.reply_by_email', ['data' => $data], function ($m) use ($data, $emailTo, $subject) {
+                            $m->from(get_option('email_address'), get_option('site_name'));
+                            $m->to($emailTo)->subject($subject);
+                            $m->replyTo($data['email'], $data['name']);
+                        });
+                    }
                 } catch (\Exception $e) {
                     Log::error($e);
                 }

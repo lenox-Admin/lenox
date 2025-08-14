@@ -67,8 +67,7 @@
                             <img src="{{ asset('assets/img/logo.png') }}" alt="Small Logo"
                                  style="max-width: 80px; display: block; margin-bottom: 10px;">
                             <p style="margin: 0; font-size: 14px; color: #777;">
-                                1-800RealEstate.com Inc.<br>
-                                380 Broadway, Providence, RI 02909
+                                1-800RealEstate.com Inc. 380 Broadway, Providence, RI 02909
                             </p>
                         </td>
                         <td width="50%" style="text-align: right;">
