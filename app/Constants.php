@@ -84,7 +84,7 @@ class Constants
     ];
 
     const PROF_CATEGORY = [
-        'contractors' => 'Contractors',
+        'contractors' => 'Home Improvement Contractors',
         'inspectors' => 'Home Inspectors',
         'agents' => 'Insurance Agents',
         'photographers' => 'Photography',

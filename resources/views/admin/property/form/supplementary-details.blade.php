@@ -70,14 +70,21 @@
                                                             <div class="invalid-feedback">Please enter occupancy %</div>
                                                         </div>
                                                     </div>
+                                                    
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="caprate">Cap Rate %</label>
-                                                            <input type="text" data-type="number" class="form-control" name="caprate" id="caprate" 
-                                                                placeholder="Enter Cap Rate %" value="{{ $ad->caprate ?? null }}">
-                                                            <div class="invalid-feedback">Please enter cap rate %</div>
+                                                            <input type="text" 
+                                                                class="form-control" 
+                                                                name="caprate" 
+                                                                id="caprate" 
+                                                                placeholder="Enter Cap Rate %" 
+                                                                value="{{ $ad->caprate !== null ? rtrim(rtrim($ad->caprate, '0'), '.') : '' }}">
+                                                            <div class="invalid-feedback">Please enter a valid Cap Rate %.</div>
                                                         </div>
                                                     </div>
+
+
                                                     {{-- <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label for="comm_use">Property Use</label>

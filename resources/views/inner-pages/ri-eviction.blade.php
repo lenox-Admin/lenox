@@ -30,7 +30,7 @@
                         </div>
                         <div class="btn-row">
                             <a class="btn btn-navy-blue"
-                                href="https://evictionnotice.com/wp-content/uploads/Rhode-Island-20-Day-Notice-to-Comply-or-Quit.pdf"
+                                href="https://www.courts.ri.gov/Forms/Eviction%20%E2%80%93%20Five%20(5)%20Day%20Demand%20Notice%20for%20Non-payment%20of%20Rent.pdf"
                                 target="_blank" rel="nofollow">5 Day Demand Notice for Non-Payment of Rent</a>
                         </div>
                         <div class="btn-row">
