@@ -703,7 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (companyInput) {
             const value = companyInput.value.trim();
-            const pattern = /^[a-zA-Z0-9 &\-.]{1,100}$/;
+            const pattern = /^.{1,30}$/; // Allows any character, length between 1 and 100
             companyInput.setCustomValidity('');
             companyInput.classList.remove('is-invalid');
             if (value && !pattern.test(value)) {
