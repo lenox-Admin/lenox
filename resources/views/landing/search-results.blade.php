@@ -394,7 +394,7 @@
             }
         });
     </script>
-    <script src="{{ asset('assets/js/search-listing.js?version=1.2.0') }}"></script>
+    <script src="{{ asset('assets/js/search-listing.js?version=1.2.3') }}"></script>
     <script>
         $(document).on('click', ".save_as_favorite", function() {
             var selector = $(this);

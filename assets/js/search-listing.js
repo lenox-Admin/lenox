@@ -1,4 +1,4 @@
-window.onload = function() {
+=window.onload = function() {
     async function initializeSliderAfterFilter() {
         await applyAndSubmitFilter(); // Wait for the filter to complete
     }
@@ -129,7 +129,7 @@ async function applyAndSubmitFilter(page = false) {
     // Fix category parameter for saved searches
     const urlParams = new URLSearchParams(window.location.search);
     const urlCategory = urlParams.get('category');
-    if (urlCategory && formData.includes('category=')) {
+    if (urlCategory && formData.includes('category=') && isRestoringSavedSearch){
         // Replace the category value in formData with the original URL category
         formData = formData.replace(/category=[^&]*/, `category=${urlCategory}`);
     }
@@ -1034,6 +1034,48 @@ $(document).on("change", "#sortByDropdown", function() {
     $('#sortBy').val(selectedSort);
     console.log('Selected sort:', selectedSort);
     console.log('Hidden sortBy value:', $('#sortBy').val());
+    applyAndSubmitFilter();
+});
+
+// Handle category radio button changes
+$(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio']", function() {
+    // Skip if we're currently restoring a saved search
+    if (isRestoringSavedSearch) {
+        console.log('Skipping category change - restoring saved search in progress');
+        return;
+    }
+
+    const selectedCategory = $(this).val();
+    console.log('Category changed to:', selectedCategory);
+
+    // Update the hidden category field
+    $('#category').val(selectedCategory);
+
+    // Update the dropdown button text
+    const categoryLabel = $(this).next('label').text();
+    $('.sale-or-rent-dropdown .dropdown-btn .btn-text').text(categoryLabel);
+
+    // Update filters object
+    filters.category = selectedCategory;
+
+    // Clear existing property type selections when category changes
+    $('.propertyTypeFilter input[type="checkbox"]').prop('checked', false);
+
+    // Show/hide property type containers and other filters based on category
+    if (typeof showHideFiltersOnCategory === 'function') {
+        showHideFiltersOnCategory();
+    } else {
+        // Fallback if showHideFiltersOnCategory doesn't exist
+        $('.propertyType-filter-container').addClass('hide');
+        $(`.propertyType-filter-container.${selectedCategory}`).removeClass('hide');
+
+        // If the new category doesn't exist, show for_sale as default
+        if ($(`.propertyType-filter-container.${selectedCategory}`).length === 0) {
+            $('.propertyType-filter-container.for_sale').removeClass('hide');
+        }
+    }
+
+    // Apply the filter with the new category
     applyAndSubmitFilter();
 });
 
