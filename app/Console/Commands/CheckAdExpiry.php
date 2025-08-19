@@ -12,52 +12,68 @@ use Illuminate\Support\Str;
 class CheckAdExpiry extends Command
 {
     protected $signature = 'ads:check-expiry';
-
-    protected $description = 'Update expired ads and send reminders for ads expiring in 5 days';
+    protected $description = 'Update expired ads and send reminders for ads nearing expiry';
 
     public function handle(): void
     {
         $today = Carbon::today();
-        \Log::channel('expiry-emails')->info("------ Expiry Email Started ------ $today");
+        \Log::channel('expiry-emails')->info("------ Expiry Email Started ------ {$today}");
 
         // Step 1: Expire past-due ads
-        Ad::where('end_date', '<', $today)
+        $expiredCount = Ad::where('end_date', '<', $today)
             ->where('status', '!=', 3)
             ->update(['status' => 3]);
 
+        if ($expiredCount > 0) {
+            \Log::channel('expiry-emails')->info("Expired {$expiredCount} ads.");
+        }
+
         // Step 2: Reminder Rules
         $reminderRules = [
-            'residential_sale' => 30,
+            'residential_sale'   => 30,
             'residential_rental' => 15,
-            'commercial_rental' => 30,
-            'commercial_sale' => 60,
+            'commercial_rental'  => 30,
+            'commercial_sale'    => 60,
         ];
 
         foreach ($reminderRules as $category => $daysBeforeExpiry) {
             $ads = Ad::where('category', $category)
-                ->where('status', '!=', 3)
+                ->where('status', 1) // only active ads
                 ->whereDate('end_date', '>=', $today)
-                ->with('user', 'media_img')
+                ->with(['user', 'media_img'])
                 ->get()
                 ->filter(function ($ad) use ($today, $daysBeforeExpiry) {
-                    $daysLeft = Carbon::parse($ad->end_date)->diffInDays($today);
-                    return $daysLeft <= $daysBeforeExpiry && $daysLeft % 7 === 0;
+                    // Always cast to int to avoid float/double issue
+                    $daysLeft = (int) $today->diffInDays(Carbon::parse($ad->end_date), false);
+
+                    // First reminder OR weekly reminders until expiry
+                    return (
+                        $daysLeft === $daysBeforeExpiry ||
+                        ($daysLeft <= $daysBeforeExpiry && $daysLeft >= 0 && $daysLeft % 7 === 0)
+                    );
                 });
 
             foreach ($ads as $ad) {
-                $ad->extend_token = Str::random(40);
-                $ad->save();
+                \Log::channel('expiry-emails')
+                    ->info("Reminder email queued to: {$ad->user->email} | Property ID: {$ad->id}");
+
+                if (empty($ad->extend_token)) {
+                    $ad->extend_token = Str::random(40);
+                    $ad->save();
+                }
 
                 if ($ad->user && $ad->user->email) {
-                    \Log::channel('expiry-emails')->info('Email sent to: '.$ad->user->email." For Property : $ad->id");
 
                     Mail::to($ad->user->email)
-                        ->send((new AdExpiryReminder($ad))->from(get_option('email_address'), get_option('site_name')));
+                        ->send(
+                            (new AdExpiryReminder($ad))
+                                ->from(get_option('email_address'), get_option('site_name'))
+                        );
                 }
             }
         }
 
         $this->info('Checked ads for expiry and sent reminders.');
-        \Log::channel('expiry-emails')->info("------ Expiry Email Ended ------ $today");
+        \Log::channel('expiry-emails')->info("------ Expiry Email Ended ------ {$today}");
     }
 }
