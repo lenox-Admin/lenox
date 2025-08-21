@@ -18,10 +18,16 @@
         <!-- Main Content -->
         <tr>
             <td>
+                @php
+                    $categories = \App\Constants::PROF_EMAIL_CATEGORY;
+                    $displayCategory = $categories[$user->category] ?? ucwords(str_replace('_', ' ', $user->category));
+                @endphp
+
+
                 <h3 style="font-size: 24px; line-height:36px; font-weight: 700; text-align: center; color: #000000;">
                     <span style="color: #2A4089;">{{ ucwords($loginUser->first_name) }}</span>
-                    thought you should look at this 
-                    {{ $user->is_agent() ? 'Agent' : ucwords($user->category) . ' Company' }}.
+                    thought you should look at this
+                    {{ $user->is_agent() ? 'Agent' : $displayCategory . ' Company' }}.
                 </h3>
             </td>
         </tr>
