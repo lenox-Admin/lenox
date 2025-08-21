@@ -4,465 +4,430 @@
 @parent 
 @endsection 
 
+@section('page-css')
+<link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}">
+<style>
+    .pac-container {
+        z-index: 9999 !important;
+        position: absolute !important;
+    }
+    
+    #map {
+        height: 155vh !important;
+    }
+</style>
+@endsection
+
 @section('main')
 
 <?php 
     $title = 'Open Houses';
 ?>
 
-@section('title'){{trans($title)}}@stop
 @section('description', 'View upcoming open houses in Rhode Island. Get open house times and dates for RI open house listings')
 @section('keywords', 'Open, House, Rhode Island, time, date, listings, RI')
 @section('robots', 'index, follow')
 @section('revisit-after', 'content="3 days')
 
-@section('page-css')
-<link rel="stylesheet" href="http://bxslider.com/lib/jquery.bxslider.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-    :root {
-        --primary-color: #2c3e50;
-        --secondary-color: #e74c3c;
-        --accent-color: #3498db;
-        --light-color: #ecf0f1;
-        --dark-color: #2c3e50;
-        --text-color: #333;
-        --text-light: #7f8c8d;
-    }
-    
-    body {
-        font-family: 'Poppins', sans-serif;
-        color: var(--text-color);
-    }
-    
-    .open-house-header {
-        background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 80px 0;
-        text-align: center;
-        margin-bottom: 40px;
-    }
-    
-    .open-house-header h1 {
-        font-size: 3rem;
-        font-weight: 700;
-        margin-bottom: 20px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    }
-    
-    .open-house-header p {
-        font-size: 1.2rem;
-        max-width: 800px;
-        margin: 0 auto;
-    }
-    
-    .open-house-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 15px;
-    }
-    
-    .open-house-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 30px;
-        margin-bottom: 50px;
-    }
-    
-    .open-house-card {
-        background: white;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        position: relative;
-    }
-    
-    .open-house-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-    
-    .property-image {
-        height: 200px;
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .property-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-    }
-    
-    .open-house-card:hover .property-image img {
-        transform: scale(1.05);
-    }
-    
-    .open-house-badge {
-        position: absolute;
-        top: 15px;
-        left: 15px;
-        background-color: var(--secondary-color);
-        color: white;
-        padding: 8px 12px;
-        border-radius: 4px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        z-index: 2;
-    }
-    
-    .favorite-button {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        z-index: 2;
-        background: rgba(255,255,255,0.8);
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-    
-    .favorite-button:hover {
-        background: white;
-        transform: scale(1.1);
-    }
-    
-    .favorite-button i {
-        color: var(--secondary-color);
-        font-size: 1.2rem;
-    }
-    
-    .property-details {
-        padding: 20px;
-    }
-    
-    .property-price {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--secondary-color);
-        margin-bottom: 10px;
-    }
-    
-    .property-address {
-        font-size: 1.1rem;
-        font-weight: 500;
-        margin-bottom: 10px;
-        color: var(--dark-color);
-    }
-    
-    .property-city {
-        color: var(--text-light);
-        font-size: 0.9rem;
-        margin-bottom: 15px;
-    }
-    
-    .property-features {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 15px;
-        flex-wrap: wrap;
-    }
-    
-    .feature {
-        display: flex;
-        align-items: center;
-        font-size: 0.9rem;
-        color: var(--text-light);
-    }
-    
-    .feature i {
-        margin-right: 5px;
-        color: var(--accent-color);
-    }
-    
-    .property-description {
-        font-size: 0.9rem;
-        line-height: 1.5;
-        margin-bottom: 15px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    
-    .property-agent {
-        display: flex;
-        align-items: center;
-        padding-top: 15px;
-        border-top: 1px solid #eee;
-    }
-    
-    .agent-logo {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        object-fit: cover;
-        margin-right: 15px;
-        border: 1px solid #eee;
-    }
-    
-    .agent-info {
-        flex: 1;
-    }
-    
-    .agent-name {
-        font-weight: 600;
-        font-size: 0.9rem;
-        margin-bottom: 2px;
-    }
-    
-    .agent-company {
-        font-size: 0.8rem;
-        color: var(--text-light);
-    }
-    
-    .sold-badge {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background-color: var(--secondary-color);
-        color: white;
-        padding: 5px 10px;
-        border-radius: 4px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        z-index: 2;
-    }
-    
-    .no-results {
-        text-align: center;
-        padding: 60px 20px;
-        background: white;
-        border-radius: 8px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        max-width: 800px;
-        margin: 40px auto;
-    }
-    
-    .no-results i {
-        font-size: 3rem;
-        color: var(--text-light);
-        margin-bottom: 20px;
-    }
-    
-    .no-results h2 {
-        font-weight: 500;
-        color: var(--dark-color);
-    }
-    
-    @media (max-width: 768px) {
-        .open-house-header {
-            padding: 60px 20px;
-        }
-        
-        .open-house-header h1 {
-            font-size: 2rem;
-        }
-        
-        .open-house-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-    
-    /* Existing slider styles */
-    @media screen and (max-width: 992px) {
-      .s01 form legend {
-        font-size: 50px;
-        text-align: center;
-        margin-bottom: 50px;
-      }
-      .s01 form .inner-form {
-        padding: 30px 35px;
-      }
-      .s01 form .inner-form .input-field {
-        height: 50px;
-      }
-    }
-    
-    @media screen and (max-width: 767px) {
-      .s01 form legend {
-        font-size: 30px;
-        margin-bottom: 40px;
-      }
-      .s01 form .inner-form {
-        -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-        padding: 20px;
-        width: 100%;
-      }
-      .s01 form .inner-form .input-field {
-        margin-right: 0;
-      }
-      .s01 form .inner-form .input-field input {
-        padding: 5px 15px;
-        font-size: 16px;
-      }
-      .s01 form .inner-form .input-field.first-wrap {
-        width: 100%;
-        margin-bottom: 20px;
-      }
-      .s01 form .inner-form .input-field.second-wrap {
-        width: calc(50% - 10px);
-        min-width: auto;
-      }
-      .s01 form .inner-form .input-field.third-wrap {
-        width: calc(50% - 10px);
-      }
-      .s01 form .inner-form .input-field.third-wrap .btn-search {
-        font-size: 16px;
-      }
-    }
-</style>
-@endsection
-
-<div class="open-house-header mt-5">
-    <div class="open-house-container ">
-        <h1>Discover Open Houses</h1>
-        <p>Explore upcoming open houses and find your perfect home</p>
-    </div>
-</div>
-
-<div class="open-house-container">
-    @if(count($ads) > 0)
-        <div class="open-house-grid">
-            @foreach($ads as $ad)
-                <div class="open-house-card">
-                    @if($ad->ad_status == 'Sold')
-                        <div class="sold-badge">Sold</div>
-                    @endif
-                    
-                    <div class="property-image">
-                        <a href="{{ route('single_ad', $ad->slug) }}">
-                            <ul class="bxslider" style="display:none">
-                                @if($ad->media_img->count() != 0)
-                                    @foreach($ad->media_img as $img)
-                                        <li><img src="{{ media_url($img, true) }}" alt="{{ $ad->title }}" /></li>
-                                    @endforeach
+<main>
+    <section>
+        <div class="container-fluid">
+            <div class="row">
+                @if ($ads->count() > 0)
+                    <div class="col-sm-12 col-md-8 col-sm-12 col-xs-12 property-card-map">
+                        @php
+                            $headingTitle = 'Open Houses';
+                            $searchQuery = request()->get('q', '');
+                            $searchCity = request()->get('city', '');
+                            $searchZipcode = request()->get('zipcode', '');
+                            
+                            if ($searchCity) {
+                                $headingTitle = ucwords($searchCity) . ' Open Houses';
+                            } elseif ($searchZipcode) {
+                                $headingTitle = $searchZipcode . ' Open Houses';
+                            } elseif ($searchQuery) {
+                                $headingTitle = ucwords($searchQuery) . ' Open Houses';
+                            } else {
+                                $headingTitle = 'Open Houses';
+                            }
+                        @endphp
+                        <h3>{{ $headingTitle }}</h3>
+                        <div class="record-filter-block">
+                            <span class="total-result">{{ $ads->count() }}
+                                @if ($ads->count() == 1)
+                                    open house
                                 @else
-                                    <img src="http://realtyri.com/assets/img/default-ri-property.png" alt="RI Property Rentals">
+                                    open houses
                                 @endif
-                            </ul>
-                        </a>
+                            </span>
+                        </div>
                         
-                        @if ($ad->openhouse_date)
-                            <div class="open-house-badge">
-                                Open House: {{ date("M j", strtotime($ad->openhouse_date)) }} • {{ formatTimeString($ad->openhouse_time) }}
+                        <div class="ad-box-grid-view mt-3">
+                            <div class="centered">
+                                <section class="cards">
+                                    @foreach ($ads as $ad)
+                                        <article class="card">
+                                            <div class="parent">
+                                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}"
+                                                    class="save_as_favorite" data-slug="{{ $ad->slug }}">
+                                                    <span class="modern-save-indicator">
+                                                        @if (!$ad->is_my_favorite())
+                                                            <img src="{{ asset('assets/img/heart-rounded.svg') }}" alt="heart icon">
+                                                        @else
+                                                            <img src="{{ asset('assets/img/heart-rounded-checked.svg') }}" alt="heart icon">
+                                                        @endif
+                                                    </span>
+                                                </a>
+                                                <div>
+                                                    <div class="slider-container">
+                                                        <div class="slider">
+                                                            @if ($ad->media_img->count() != 0)
+                                                                @foreach ($ad->media_img->sortBy('image_order') as $img)
+                                                                    <div class="slide">
+                                                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                            <img src="{{ media_url($img) }}" alt="{{ $ad->title }}">
+                                                                        </a>
+                                                                    </div>
+                                                                @endforeach
+                                                            @else
+                                                                <div class="slide">
+                                                                    <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                                        <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
+                                                                    </a>
                             </div>
                         @endif
-                        
-                        <div class="favorite-button">
-                            <a href="javascript:;" data-slug="{{ $ad->slug }}">
-                                @if( ! $ad->is_my_favorite()) 
-                                    <i class="fa fa-star-o"></i> 
+                                                        </div>
+                                                        <button type="button" class="slide-prev">
+                                                            <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
+                                                        </button>
+                                                        <button type="button" class="slide-next">
+                                                            <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
+                                                        </button>
+                                                        <div class="slider-bottom">
+                                                        <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                            <div class="owner-details">
+                                                                <div class="img-container">
+                                                                    <div class="owner-image">
+                                                                        <img src="{{ @$ad->user->get_photo() }}"
+                                                                            alt="user image">
+                                                                    </div>
+                                                                    <div class="owner-company">
+                                                                        @if (!empty($ad->user->agent_logo))
+                                                                            <img src="{{ asset('uploads/avatar/' . $ad->user->agent_logo) }}" alt="logo">
+                                                                        @else
+                                                                            <img src="{{ asset('assets/img/lenox-round-logo.svg') }}" alt="logo">
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                                <div class="owner-info">
+                                                                    <h4>{{ ucwords(@$ad->user->full_name) }}</h4>
+                                                                    @if (@$ad->user->is_landlord())
+                                                                        <span style="color: #7DACD6; font-weight:700">
+                                                                            {{ $ad->rent_or_sale_by_text }}
+                                                                        </span>
                                 @else 
-                                    <i class="fa fa-star"></i> 
+                                                                        <p>{{ ucwords(@$ad->user->company) }}</p>
                                 @endif
-                            </a>
+                                                                </div>
+                                                            </div>
+                                                            </a>
+                                                            @if ($ad->openhouse_date && \Carbon\Carbon::parse($ad->openhouse_date)->toDateString() >= now()->toDateString())
+                                                                <div class="property-type-details">
+                                                                    <img src="{{ asset('assets/img/home-outline.svg') }}" alt="home">
+                                                                    @php
+                                                                        $formattedTime = formateOpenHouseTime($ad->openhouse_time, $ad->openhouse_finish);
+                                                                    @endphp
+                                                                    <div class="open-house">Open House: {{ date("m/d", strtotime($ad->openhouse_date)) }}{{ $formattedTime ? ', ' . $formattedTime : '' }} </div>
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                        
                         </div>
                     </div>
-                    
-                    <div class="property-details">
-                        <div class="property-price">${{ number_format($ad->price) }}</div>
-                        <div class="property-address">
-                            @if($ad->street_num) {{ $ad->street_num }} @endif
-                            @if($ad->street_name) {{ $ad->street_name }} @endif
-                            @if($ad->street_type) {{ $ad->street_type }} @endif
+                                                <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
+                                                    <div class="inline-details listing">
+                                                        <h3 class="property-price">
+                                                            @if ($ad->price)
+                                                                ${{ number_format($ad->price) }}
+                                                                @if ($ad->category == 'commercial_rental')
+                                                                <span style="font-size:14px;">
+                                                                    {{ ($ad->price_unit == 'monthly') ? " per month" : " per sq ft" }}
+                                                                </span>
+                                                                @endif
+                                                            @else
+                                                                Call for price.
+                                                            @endif
+                                                        </h3>
+                                                        <div class="property-info">
+                                                            @if (in_array($ad->category, ['commercial_rental', 'commercial_sale', 'land_sale']))
+                                                                {{-- Land --}}
+                                                                @if ($ad->category == 'land_sale')
+                                                                    @if ($ad->lot_size)                                                    
+                                                                        <div class="additional-info">
+                                                                            <div class="info-value">{{ number_format($ad->lot_size) }}</div>
+                                                                            <p>{{ (@$ad->lot_size_unit == 'acre') ? 'acre' : 'sq. ft.' }}</p>
+                                                                        </div>
+                                                                    @endif
+                                                                @endif
+
+                                                                {{-- Commercial Rental --}}
+                                                                @if ($ad->category == 'commercial_rental')
+                                                                    @if ($ad->space_available)
+                                                                        <div class="additional-info">
+                                                                            <div class="info-value">{{ number_format($ad->space_available) }}</div>
+                                                                            <p>Sq Ft</p>
+                                                                        </div>
+                                                                    @endif
+                                                                    @if ($ad->sale_type_text)
+                                                                        <div class="additional-info">
+                                                                            <div class="info-value">{{ $ad->sale_type_text }}</div>
+                                                                            <p>type</p>
                         </div>
-                        <div class="property-city">{{ $ad->new_city }}, {{ $ad->new_state }}</div>
-                        
-                        <div class="property-features">
-                            @if($ad->type == "apartment" or $ad->type == "condo" or $ad->type == "loft" or $ad->type == "single-family" or $ad->type == "multi-family" or $ad->type == "pmc"
-                                or $ad->sale_type == "Single-Family" or $ad->sale_type == "Multi-Family" or $ad->sale_type == "Condo")
-                                @if($ad->beds)
-                                    <div class="feature"><i class="fa fa-bed"></i> {{ $ad->beds }} bd</div>
+                                                                    @endif
+                                                                @endif
+
+                                                                {{-- Commercial Sale --}}
+                                                                @if ($ad->category == 'commercial_sale')
+                                                                    @if ($ad->building_size)
+                                                                        <div class="additional-info">
+                                                                            <div class="info-value">{{ number_format($ad->building_size) }}</div>
+                                                                            <p>Sq Ft</p>
+                                                                        </div>
                                 @endif
-                                @if($ad->attached_bath)
-                                    <div class="feature"><i class="fa fa-bath"></i> {{ $ad->attached_bath }} ba</div>
+                                                                    @if ($ad->sale_type_text)
+                                                                        <div class="additional-info">
+                                                                            <div class="info-value">{{ $ad->sale_type_text }}</div>
+                                                                            <p>type</p>
+                                                                        </div>
                                 @endif
-                                @if($ad->square_unit_space)
-                                    <div class="feature"><i class="fa fa-square"></i> {{ number_format($ad->square_unit_space) }} sqft</div>
                                 @endif
-                            @elseif($ad->type == "office" or $ad->type =="flex" or
-                                $ad->type =="medical" or $ad->type =="restaurant" or $ad->type
-                                =="retail" or $ad->type =="storefront" or $ad->type =="industrial"
-                                or $ad->type =="warehouse" or $ad->type =="land" or $ad->type =="other" or $ad->type =="commercial")
-                                @if($ad->type)
-                                    <div class="feature"><i class="fa fa-home"></i> {{ ucwords($ad->type) }}</div>
+                                                            @else
+                                                                {{-- Residential / Condo --}}
+                                                                @if (isset($ad->beds) && $ad->beds !== '')
+                                                                    <div class="additional-info">
+                                                                        <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' : $ad->beds }}</div>
+                                                                        <p>bed</p>
+                                                                    </div>
                                 @endif
-                                @if($ad->building_size)
-                                    <div class="feature"><i class="fa fa-building"></i> {{ number_format($ad->building_size) }} sqft</div>
+
+                                                                @php
+                                                                    $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
+                                                                    $attachedBath = is_numeric($ad->attached_bath) ? $ad->attached_bath : 0;
+                                                                    $baths = $attachedBath + $halfBath;
+                                                                @endphp
+                                                                @if ($baths)
+                                                                    <div class="additional-info">
+                                                                        <div class="info-value">{{ $baths }}</div>
+                                                                        <p>bath</p>
+                                                                    </div>
                                 @endif
-                                @if($ad->square_unit_space)
-                                    <div class="feature"><i class="fa fa-square"></i> {{ number_format($ad->square_unit_space) }} sqft</div>
+
+                                                                @if ($ad->square_unit_space)
+                                                                    <div class="additional-info">
+                                                                        <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
+                                                                        <p>Sq Ft</p>
+                                                                    </div>
                                 @endif
                             @endif
                         </div>
-                        
-                        <div class="property-description">
-                            {{ $ad->comment }}
-                        </div>
-                        
-                        <div class="property-agent">
-                            {{-- @if($ad->user->agent_logo) 
-                                <img src="{{ $ad->user->get_agent_logo() }}" class="agent-logo" alt="Agent Logo">
-                            @else
-                                <img src="http://realtyri.com/uploads/logo/1493298353wsgtd-1489070237fcmar-logo.png" class="agent-logo" alt="Default Logo">
-                            @endif --}}
-                            <div class="agent-info">
-                                <div class="agent-name">Presented by: {{ $ad->user->name }}</div>
-                                @if($ad->user->company)
-                                    <div class="agent-company">{{ $ad->user->company }}</div>
-                                @endif
+                                                    </div>
+                                                </a>
+                                                <div class="inline-details sub-details">
+                                                    <div class="additional-info address-info">
+                                                        {{ abbreviateAddress($ad->street_num . ' ' . $ad->street_name . ' ' . $ad->street_type_text . "\n" .
+                                                            $ad->city?->city_name . ', ' . $ad->state?->state_name . ' ' . $ad->zipcode) }}
+                                                    </div>
+                                                    @if (!in_array($ad->category, ['commercial_rental', 'commercial_sale']))
+                                                        <div class="additional-info">
+                                                            {{ $ad->sale_type_text }}
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </article>
+                                    @endforeach
+                                </section>
                             </div>
                         </div>
                     </div>
+                    <div class="col-sm-12 col-md-4">
+                        <div id="map" class="mobile-nav"></div>
+                    </div>
+                @else
+                    @php
+                        $headingTitle = 'Open Houses';
+                        $searchQuery = request()->get('q', '');
+                        $searchCity = request()->get('city', '');
+                        $searchZipcode = request()->get('zipcode', '');
+                        
+                        if ($searchCity) {
+                            $headingTitle = ucwords($searchCity) . ' Open Houses';
+                        } elseif ($searchZipcode) {
+                            $headingTitle = $searchZipcode . ' Open Houses';
+                        } elseif ($searchQuery) {
+                            $headingTitle = ucwords($searchQuery) . ' Open Houses';
+                        } else {
+                            $headingTitle = 'Rhode Island Open Houses';
+                        }
+                    @endphp
+                    <div class="col-sm-12 col-md-12">
+                        <h3>{{ $headingTitle }}</h3>
+                        <div class="no-result-found">
+                            <img src="{{ asset('assets/img/search-grey.svg') }}" alt="search">
+                            <h3 class="info-index">No open houses found.</h3>
+                            @if($searchQuery || $searchCity || $searchZipcode)
+                                <p>We couldn't find any open houses matching "{{ $searchQuery ?: $searchCity ?: $searchZipcode }}" in Rhode Island. Please try searching something else.</p>
+                            @else
+                                <p>No open houses are currently scheduled in Rhode Island. Please check back later.</p>
+                                @endif
+                        </div>
+                    </div>
+                @endif
                 </div>
-            @endforeach
         </div>
-    @else
-        <div class="no-results">
-            <i class="fa fa-info-circle"></i>
-            <h2>No results found matching your search criteria in Rhode Island. Please try again.</h2>
-        </div>
-    @endif
-</div>
-
+    </section>
+</main>
 @endsection
 
 @section('page-js')
-<script src="{{ asset('assets/js/jquery.bxslider.js') }}"></script>
+<script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&callback=initMap"></script>
 <script>
     $(document).ready(function(){
-        $('.bxslider').show().bxSlider({
-            minSlides: 1,
-            maxSlides: 1,
-            slideWidth: 300,
-            slideMargin: 3,
-            adaptiveHeight: true,
-            responsive: true,
-            pager: false,
-            preloadImages: 'all'
+        // Initialize property card sliders and interactions
+        if (typeof initializePropertyCards === 'function') {
+            initializePropertyCards();
+        }
+        
+        // Favorite functionality
+        $('.save_as_favorite').on('click', function(e) {
+            e.preventDefault();
+            let slug = $(this).data('slug');
+            let element = $(this);
+            
+            $.ajax({
+                url: "{{ route('save_ad_as_favorite') }}",
+                method: 'POST',
+                data: {
+                    slug: slug,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        let heartImg = element.find('img');
+                        if (response.action === 'added') {
+                            heartImg.attr('src', "{{ asset('assets/img/heart-rounded-checked.svg') }}");
+                        } else {
+                            heartImg.attr('src', "{{ asset('assets/img/heart-rounded.svg') }}");
+                        }
+                    }
+                }
+            });
+        });
+    });
+    
+    // Google Maps initialization - matching other listing pages exactly
+    var ads = {!! json_encode($map_ads->toArray()) !!};
+    console.log(ads);
+    
+    var icon1 = "{{ asset('assets/img/house-icon.png') }}";
+    var icon2 = "https://maps.google.com/mapfiles/ms/icons/green-dot.png";
+    var markers = [];
+    
+    function initMap() {
+        var map = new google.maps.Map(document.getElementById('map'), {
+            center: new google.maps.LatLng(41.8333491, -71.4409135),
+            zoom: 11
         });
         
-        // Add smooth hover effects
-        $('.open-house-card').hover(
-            function() {
-                $(this).find('.property-image img').css('transform', 'scale(1.05)');
-            },
-            function() {
-                $(this).find('.property-image img').css('transform', 'scale(1)');
+        var geocoder = new google.maps.Geocoder();
+        
+        for(var o in ads) {
+            slug = ads[o].slug;
+            title = ads[o].title;
+            price = ads[o].price;
+            street_num = ads[o].street_num;
+            street_name = ads[o].street_name;
+            street_type = ads[o].street_type;
+            if(street_type) {
+                street_type = street_type.charAt(0).toUpperCase() + street_type.slice(1);
             }
-        );
-    });
+            city = ads[o].new_city;
+            state = ads[o].new_state;
+            console.log(street_num + ' ' + street_name + ' ' + city + ' ' + state);
+            type = ads[o].type;
+            beds = ads[o].beds;
+            attached_bath = ads[o].attached_bath;
+            square_unit_space = ads[o].square_unit_space;
+            openhouse_date = ads[o].openhouse_date;
+            openhouse_time = ads[o].openhouse_time;
+            var text = document.createElement('text');
+            
+            var point = new google.maps.LatLng(latitude, longitude);
+            var infowindow = new google.maps.InfoWindow(), marker, latitude, longitude;
+            var link = "http://1-800.lenoxproperty.com/real-estate/";
+            
+            address = street_num + ' ' + street_name + ' ' + city + ' ' + state;
+            
+            geocodeAddress(geocoder, map, openhouse_date, openhouse_time, type, price, beds, attached_bath, street_num, street_name, street_type, city, state, square_unit_space, slug);
+            
+            function geocodeAddress(geocoder, resultsMap, openhouse_date, openhouse_time, type, price, beds, attached_bath, street_num, street_name, street_type, city, state, square_unit_space, slug) {
+                geocoder.geocode({'address': address}, function(results, status) {
+                    if (status === 'OK') {
+                        resultsMap.setCenter(results[0].geometry.location);
+                        var marker = new google.maps.Marker({
+                            map: resultsMap,
+                            position: results[0].geometry.location,
+                            icon: icon1,
+                            animation: google.maps.Animation.DROP,
+                            infowindow: infowindow
+                        });
+                        
+                        google.maps.event.addListener(marker, 'click', function(e) {
+                            var contentString = "<div style='max-width: 300px;'>" +
+                                '<h5 style="margin: 0 0 10px 0; color: #333;">' + title + '</h5>' +
+                                '<p style="margin: 0 0 5px 0; font-weight: bold; color: #e74c3c;">$' + (price ? price.toLocaleString() : 'Call for price') + '</p>';
+                            
+                            if(beds || attached_bath || square_unit_space) {
+                                contentString += '<p style="margin: 0 0 5px 0; color: #666;">';
+                                if(beds) contentString += beds + 'bd ';
+                                if(attached_bath) contentString += '| ' + attached_bath + 'ba ';
+                                if(square_unit_space) contentString += '| ' + square_unit_space + 'sqft';
+                                contentString += '</p>';
+                            }
+                            
+                            contentString += '<p style="margin: 0 0 5px 0; color: #666;">' + 
+                                street_num + ' ' + street_name + ' ' + street_type + ' ' + city + ', ' + state + '</p>';
+                            
+                            if(openhouse_date && openhouse_time) {
+                                var date = new Date(openhouse_date);
+                                var dateStr = date.toLocaleDateString();
+                                contentString += '<p style="margin: 0 0 10px 0; color: #e74c3c; font-weight: bold;">Open House: ' + dateStr + ' at ' + openhouse_time + '</p>';
+                            }
+                            
+                            contentString += '<a target="_blank" href="' + link + slug + '">View Details</a></div>';
+                            
+                            infowindow.setContent(contentString);
+                            infowindow.open(map, this);
+                        });
+                        
+                        google.maps.event.addListener(marker, 'click', function (marker, i) {
+                            if ($('#info-container').css('display') == 'block') {
+                                $('#info-container').css('display', 'none');
+                            } else {
+                                $('#info-container').css('display', 'block');
+                            }
+                        });
+                        
+                        markers.push(marker);
+                    } else {
+                        console.warn('Geocode was not successful for the following reason: ' + status);
+                    }
+                });
+            }
+        }
+    }
+    
+    function doNothing() {}
 </script>
 @endsection
