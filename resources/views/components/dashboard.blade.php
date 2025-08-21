@@ -62,7 +62,7 @@
                     @endif
                 </div>
                 <div class="signup-text">
-                    <p>You can now save properties to your dashboard and share them with your spouse, parents, loved ones, or anyone else who may be interested.</p>
+                    <p>You can now save properties and share them with your spouse, parents, loved ones or anyone else that you think may be interested. You can also be instantly notified when properties are newly entered into our system, by saving your search criteria which will result in our system instantly sending you an email with all the new listings within that criteria.</p>
                     <p>We encourage you to also research professionals such as local real estate agents, mortgage people, real estate attorneys, or home improvement pros who may guide you through the process. You can save these individuals on your dashboard as well and share them too.</p>
                     @if ($user->is_saveuser())
                         <a class="light-blue-button" href="{{ route('home') }}" target="_blank">

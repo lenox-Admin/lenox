@@ -92,7 +92,21 @@ class Constants
         'moving' => 'Moving',
         'attorneys' => 'Real Estate Attorney',
         'real-estate-agents' => 'Real Estate Agents',
-        'videographers' => 'videographers',
+        'videographers' => 'Videographers',
+        'propertymanagement' => 'Property Management',
+        'appraiser' => 'Appraiser'
+    ];
+
+    const PROF_EMAIL_CATEGORY = [
+        'contractors' => 'Home Improvement Contractors',
+        'inspectors' => 'Home Inspection',
+        'agents' => 'Insurance Agents',
+        'photographers' => 'Photography',
+        'brokers' => 'Mortgage Brokers',
+        'moving' => 'Moving',
+        'attorneys' => 'Real Estate Attorney',
+        'real-estate-agents' => 'Real Estate Agents',
+        'videographers' => 'Videographers',
         'propertymanagement' => 'Property Management',
         'appraiser' => 'Appraiser'
     ];
