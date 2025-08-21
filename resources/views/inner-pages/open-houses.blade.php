@@ -18,8 +18,12 @@
                     <div class="col-md-4 col-sm-12 col-xs-12">
                         <h2>What city are you looking in?</h2>
                         <form class="form-inline" action="{{ url('/open-house') }}" method="get">
-                            
-        
+                            <input type="hidden" name="street_number" id="street_number">
+                            <input type="hidden" name="street_name" id="street_name">
+                            <input type="hidden" name="street_type" id="street_type">
+                            <input type="hidden" name="city" id="city">
+                            <input type="hidden" name="state" id="state">
+                            <input type="hidden" name="zipcode" id="zipcode">
                             <div class="form-group">
                                 <input type="text" id="searchTerms" class="form-control ui-autocomplete-input" name="q"
                                     value="" placeholder="Address, City or Zip" autocomplete="off">
@@ -66,9 +70,6 @@
 @endsection
 
 @section('page-js')
-    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-
-    <!-- jQuery first, then Tether, then Bootstrap JS. -->
-    <script src="{{ asset('assets/js/plugins/plugins.js') }}"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places&callback=initAutocomplete"></script>
+    <script src="{{ asset('assets/js/gmap-autofill-address.js') }}"></script>
 @endsection

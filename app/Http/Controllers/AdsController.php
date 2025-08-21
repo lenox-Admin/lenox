@@ -5052,31 +5052,42 @@ class AdsController extends Controller
      */
     public function openhouselisting(Request $request): View
     {
-
         $currentDate = date('Y-m-d');
-        // $ads = Ad::active ();
+        
+        $query = Ad::with(['media_img', 'city', 'state', 'user'])
+            ->whereStatus(1)
+            ->where('openhouse_date', '>=', $currentDate)
+            ->orderBy('openhouse_date');
+
         if ($request->city) {
-            $ads = Ad::with('city', 'country', 'state')
-                ->whereStatus(1)
-                ->orderBy('openhouse_date')
-                ->where([
-                    ['new_city', '=', "$request->city"],
-                    ['openhouse_date', '>=', $currentDate],
-                ])
-                ->paginate(100);
+            $query->where(function($q) use ($request) {
+                $q->where('new_city', 'LIKE', "%{$request->city}%")
+                  ->orWhereHas('city', function($cityQuery) use ($request) {
+                      $cityQuery->where('city_name', 'LIKE', "%{$request->city}%");
+                  });
+            });
         } elseif ($request->zipcode) {
-            $ads = Ad::with('city', 'country', 'state')
-                ->whereStatus(1)
-                ->orderBy('openhouse_date')
-                ->where([
-                    ['zipcode', '=', "$request->zipcode"],
-                    ['openhouse_date', '>=', $currentDate],
-                ])
-                ->paginate(100);
-        } else {
-            $ads = Ad::where('openhouse_date', '>=', $currentDate)->orderBy('openhouse_date')->get();
+            $query->where('zipcode', 'LIKE', "%{$request->zipcode}%");
+        } elseif ($request->q) {
+            // Handle general search query
+            $searchTerm = $request->q;
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('new_city', 'like', "%{$searchTerm}%")
+                  ->orWhere('zipcode', 'like', "%{$searchTerm}%")
+                  ->orWhere('street_name', 'like', "%{$searchTerm}%")
+                  ->orWhere('street_num', 'like', "%{$searchTerm}%")
+                  ->orWhere('title', 'like', "%{$searchTerm}%")
+                  ->orWhereHas('city', function($cityQuery) use ($searchTerm) {
+                      $cityQuery->where('city_name', 'LIKE', "%{$searchTerm}%");
+                  });
+            });
         }
 
-        return view($this->theme.'open-house', compact('ads'));
+        $ads = $query->paginate(12);
+        
+        // Map data for Google Maps (get all ads for mapping)
+        $map_ads = $ads->where('status', '==', 1);
+
+        return view($this->theme.'open-house', compact('ads', 'map_ads'));
     }
 }
