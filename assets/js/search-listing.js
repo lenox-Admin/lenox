@@ -245,30 +245,34 @@ async function applyAndSubmitFilter(page = false) {
     let params = new URLSearchParams(formData);
     let summaryData = {};
 
-    // Get category from URL params instead of radio button for saved searches
-    let selectedCategory = urlParams.get('category') || $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-    // Keep original URL category for backend, map for UI filtering only
-    const originalCategory = urlParams.get('category');
-    // Map URL category values to form category values for filtering
-    const categoryMapping = {
-        'for_sale': 'residential_sale',
-        'residential_sale': 'residential_sale',
-        'commercial_sale': 'commercial_sale',
-        'residential_rental': 'residential_rental',
-        'commercial_rental': 'commercial_rental',
-        'land_sale': 'land_sale'
-    };
-    selectedCategory = categoryMapping[selectedCategory] || selectedCategory;
+    // Get category from filters object (most reliable source) or fallback to other sources
+    let selectedCategory = filters.category || urlParams.get('category') || $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
+    
+    // Get the proper display label for the category
     let selectedCategoryLabel = '';
     if (selectedCategory) {
-        let labelEl = document.querySelector(`label[for="${selectedCategory}"]`);
-        if (labelEl) {
-            selectedCategoryLabel = labelEl.textContent.trim();
+        const categoryDisplayMap = {
+            'for_sale': 'Residential for sale',
+            'residential_sale': 'Residential for sale',
+            'commercial_sale': 'Commercial for sale',
+            'residential_rental': 'Residential for rent',
+            'commercial_rental': 'Commercial for rent',
+            'land_sale': 'Land for sale'
+        };
+        selectedCategoryLabel = categoryDisplayMap[selectedCategory] || selectedCategory;
+        
+        // Also try to get from DOM as fallback
+        if (!selectedCategoryLabel || selectedCategoryLabel === selectedCategory) {
+            let labelEl = document.querySelector(`label[for="${selectedCategory}"]`);
+            if (labelEl) {
+                selectedCategoryLabel = labelEl.textContent.trim();
+            }
         }
     }
 
-    console.log('selectedCategoryInput---', selectedCategoryLabel);
-    console.log('selectedCategory---', selectedCategory);
+    console.log('applyAndSubmitFilter - selectedCategoryLabel:', selectedCategoryLabel);
+    console.log('applyAndSubmitFilter - selectedCategory:', selectedCategory);
+    console.log('applyAndSubmitFilter - filters.category:', filters.category);
 
     const categoryFieldsMap = {
         for_sale: ['minimum_price', 'maximum_price', 'min_price', 'max_price', 'beds', 'attached_bath', 'sale_type[]', 'keyword', 'user_type[]', 'min_sqft', 'max_sqft', 'min_lot_size', 'max_lot_size', 'min_year_built', 'max_year_built'],
@@ -388,7 +392,12 @@ async function applyAndSubmitFilter(page = false) {
         summaryParts.unshift(`Category: ${selectedCategoryLabel}`);
     }
 
-    $('.search-criteria-summary').html(summaryParts.join(' | ') || '<em>No criteria provided.</em>');
+    // Only update the search results summary if we're not in the middle of a category change
+    // This prevents conflicts with the save search summary format
+    const isUpdatingFromCategoryChange = $('.search-criteria-summary').data('category-updating');
+    if (!isUpdatingFromCategoryChange) {
+        $('.search-criteria-summary').html(summaryParts.join(' | ') || '<em>No criteria provided.</em>');
+    }
 
     try {
         let response = await $.ajax({
@@ -483,13 +492,34 @@ function prepareSearchQueryParams(formClass) {
         filters.searchTerms = searchTermsValue;
     }
     // Include basic search parameters
-    // Get category from the checked radio button
+    // Get category from the checked radio button or URL parameter (for saved searches)
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlCategory = urlParams.get('category');
     const selectedRadio = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-    if (selectedRadio) {
-        filters.category = selectedRadio;
-        // Update the hidden category field
-        $('#category').val(selectedRadio);
+    
+    // For category changes, don't override the category that was just set
+    if (formClass === 'categoryChange') {
+        console.log('prepareSearchQueryParams - categoryChange detected, keeping existing category:', filters.category);
+        // Just update the hidden field to match
+        if (filters.category) {
+            $('#category').val(filters.category);
+        }
+    } else {
+        // Prioritize URL category (for saved searches) over radio button
+        if (urlCategory && isRestoringSavedSearch) {
+            filters.category = urlCategory;
+            $('#category').val(urlCategory);
+        } else if (selectedRadio) {
+            filters.category = selectedRadio;
+            // Update the hidden category field
+            $('#category').val(selectedRadio);
+        } else if ($('#category').val()) {
+            // Fallback to hidden field
+            filters.category = $('#category').val();
+        }
     }
+    
+    console.log('prepareSearchQueryParams - Final category:', filters.category);
     // Only set sale_type from hidden field if it's not already set by property type checkboxes
     const hiddenSaleType = $('#sale_type').val();
     if (hiddenSaleType && (!filters.sale_type || (Array.isArray(filters.sale_type) && filters.sale_type.length === 0))) {
@@ -528,18 +558,26 @@ function prepareSearchQueryParams(formClass) {
             if ($(this).val() !== 'all') {
                 const inputName = $(this).attr('name');
                 const inputValue = $(this).val();
-                // Store in the correct array based on the input name
+                // Store in the correct array based on the input name and avoid duplicates
                 if (inputName === 'sale_type[]') {
                     if (!filters.sale_type) filters.sale_type = [];
-                    filters.sale_type.push(inputValue);
+                    if (!filters.sale_type.includes(inputValue)) {
+                        filters.sale_type.push(inputValue);
+                    }
                 } else if (inputName === 'comm_type[]') {
                     if (!filters.comm_type) filters.comm_type = [];
-                    filters.comm_type.push(inputValue);
+                    if (!filters.comm_type.includes(inputValue)) {
+                        filters.comm_type.push(inputValue);
+                    }
                 } else if (inputName === 'type[]') {
                     if (!filters.type) filters.type = [];
-                    filters.type.push(inputValue);
-                } else {
-                    // Fallback to property_types for backwards compatibility
+                    if (!filters.type.includes(inputValue)) {
+                        filters.type.push(inputValue);
+                    }
+                }
+                // Also add to general property_types array for consistency
+                if (!filters.property_types) filters.property_types = [];
+                if (!filters.property_types.includes(inputValue)) {
                     filters.property_types.push(inputValue);
                 }
             }
@@ -564,30 +602,45 @@ function prepareSearchQueryParams(formClass) {
         filters.keyword = $('#keyword').val() || '';
         // Open house checkbox
         filters.openhouse = $('input[name="openhouse"]:checked').length > 0 ? 'true' : '';
-        // Listing type checkboxes
+        // Listing type checkboxes - avoid duplicates
         filters.user_type = [];
         $('input[name="user_type[]"]:checked').each(function() {
-            filters.user_type.push($(this).val());
+            const value = $(this).val();
+            if (value && !filters.user_type.includes(value)) {
+                filters.user_type.push(value);
+            }
         });
-        // Parking checkboxes
+        // Parking checkboxes - avoid duplicates
         filters.parking = [];
         $('input[name="parking[]"]:checked').each(function() {
-            filters.parking.push($(this).val());
+            const value = $(this).val();
+            if (value && !filters.parking.includes(value)) {
+                filters.parking.push(value);
+            }
         });
-        // Laundry checkboxes
+        // Laundry checkboxes - avoid duplicates
         filters.laundry = [];
         $('input[name="laundry[]"]:checked').each(function() {
-            filters.laundry.push($(this).val());
+            const value = $(this).val();
+            if (value && !filters.laundry.includes(value)) {
+                filters.laundry.push(value);
+            }
         });
-        // Pets checkboxes
+        // Pets checkboxes - avoid duplicates
         filters.pets = [];
         $('input[name="pets[]"]:checked').each(function() {
-            filters.pets.push($(this).val());
+            const value = $(this).val();
+            if (value && !filters.pets.includes(value)) {
+                filters.pets.push(value);
+            }
         });
-        // Utilities checkboxes
+        // Utilities checkboxes - avoid duplicates
         filters.utilities = [];
         $('input[name="utilities[]"]:checked').each(function() {
-            filters.utilities.push($(this).val());
+            const value = $(this).val();
+            if (value && !filters.utilities.includes(value)) {
+                filters.utilities.push(value);
+            }
         });
         // Square footage text inputs - remove commas for saving
         let minSqft = $('#min_sqft').val() || '';
@@ -628,25 +681,11 @@ function updateURLFromFilters() {
                 }
             });
         } else if (value !== '' && value !== undefined && value !== null) {
-            // Map category to sale_type for radio button compatibility
+            // Handle category properly for saved searches
             if (key === 'category') {
-                // Use original URL category if available, otherwise use the filters category
-                const urlParams = new URLSearchParams(window.location.search);
-                const originalCategory = urlParams.get('category');
-                const categoryToSave = originalCategory || value;
-                params.set('category', categoryToSave);
-                console.log('updateURLFromFilters - Category mapping:', {
-                    original: originalCategory,
-                    filters: value,
-                    saved: categoryToSave
-                });
-                // Only set sale_type for form compatibility if no specific sale_type array is set
-                if (!filters.sale_type || (Array.isArray(filters.sale_type) && filters.sale_type.length === 0)) {
-                    const selectedRadio = $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val();
-                    if (selectedRadio) {
-                        params.set('sale_type', selectedRadio);
-                    }
-                }
+                // Save the category value directly - this is the most important parameter
+                params.set('category', value);
+                console.log('updateURLFromFilters - Saving category:', value);
             } else {
                 params.set(key, value.toString());
             }
@@ -671,6 +710,7 @@ function numberWithCommas(x) {
  * Updates the search criteria summary text
  */
 function updateSearchCriteriaSummary() {
+    console.log('updateSearchCriteriaSummary called - filters.category:', filters.category);
     let summary = '';
     // Address summary
     const addressParts = [];
@@ -691,39 +731,48 @@ function updateSearchCriteriaSummary() {
     if (filters.searchTerms) {
         summary = 'Search: ' + filters.searchTerms + '\n';
     }
-    // Sale/Rent type
-    if (filters.sale_type) {
-        if (Array.isArray(filters.sale_type)) {
-            summary += 'Property Types: ' + filters.sale_type.join(', ') + '\n';
-        } else {
-        const saleTypeMap = {
-            'for_sale': 'For Sale',
-            'residential_sale': 'Residential Sale',
-            'commercial_sale': 'Commercial Sale',
-            'residential_rental': 'Residential Rental',
-            'commercial_rental': 'Commercial Rental',
-            'land_sale': 'Land Sale'
+    
+    // Category - get the proper category display
+    if (filters.category) {
+        const categoryMap = {
+            'for_sale': 'Residential for sale',
+            'residential_sale': 'Residential for sale',
+            'commercial_sale': 'Commercial for sale',
+            'residential_rental': 'Residential for rent',
+            'commercial_rental': 'Commercial for rent',
+            'land_sale': 'Land for sale'
         };
-        summary += 'Type: ' + (saleTypeMap[filters.sale_type] || filters.sale_type) + '\n';
+        const categoryDisplay = categoryMap[filters.category] || filters.category;
+        summary += 'Category: ' + categoryDisplay + '\n';
+        console.log('updateSearchCriteriaSummary - Category set to:', categoryDisplay);
     }
+    
+    // Property Types (from checkboxes) - avoid duplicates
+    if (filters.sale_type && Array.isArray(filters.sale_type) && filters.sale_type.length > 0) {
+        // Remove duplicates and filter out empty values
+        const uniqueTypes = [...new Set(filters.sale_type.filter(type => type && type.trim() !== ''))];
+        if (uniqueTypes.length > 0) {
+            summary += 'Property Type: ' + uniqueTypes.join(', ') + '\n';
+        }
     }
     // Price range
     if (filters.min_price || filters.max_price) {
         summary += 'Price: ';
-        if (filters.min_price) summary += '$' + filters.min_price + ' - ';
-        else summary += 'No Min - ';
-        if (filters.max_price) summary += '$' + filters.max_price + '\n';
-        else summary += 'No Max\n';
+        if (filters.min_price && filters.max_price) {
+            summary += '$' + numberWithCommas(filters.min_price) + '–$' + numberWithCommas(filters.max_price) + '\n';
+        } else if (filters.min_price) {
+            summary += 'From $' + numberWithCommas(filters.min_price) + '\n';
+        } else if (filters.max_price) {
+            summary += 'Up to $' + numberWithCommas(filters.max_price) + '\n';
+        }
     }
     // Beds/Baths
     if (filters.beds || filters.attached_bath) {
         if (filters.beds) {
-            summary += 'Beds: ' + (filters.beds === '0' ? 'Studio+' : filters.beds + '+') + ' ';
+            summary += 'Beds: ' + (filters.beds === '0' ? 'Studio' : filters.beds + '+') + '\n';
         }
         if (filters.attached_bath) {
-            summary += 'Baths: ' + filters.attached_bath + '+\n';
-        } else {
-            summary += '\n';
+            summary += 'Attached Bath: ' + filters.attached_bath + '+\n';
         }
     }
     // Property types
@@ -737,38 +786,59 @@ function updateSearchCriteriaSummary() {
     if (filters.openhouse === 'true') {
         summary += 'Open House only\n';
     }
-    // User type (listing type)
+    // User type (listing type) - avoid duplicates
     if (filters.user_type && filters.user_type.length > 0) {
         const userTypeMap = {
             'agent': 'By Agent',
             'landlord': 'By Owner'
         };
-        const userTypeLabels = filters.user_type.map(type => userTypeMap[type] || type);
-        summary += 'Listing Type: ' + userTypeLabels.join(', ') + '\n';
+        // Remove duplicates
+        const uniqueUserTypes = [...new Set(filters.user_type.filter(type => type && type.trim() !== ''))];
+        const userTypeLabels = uniqueUserTypes.map(type => userTypeMap[type] || type);
+        summary += 'User Type: ' + userTypeLabels.join(', ') + '\n';
     }
-    // Square footage
+    // Square footage  
     if (filters.min_sqft || filters.max_sqft) {
-        summary += 'Square Footage: ';
-        if (filters.min_sqft) summary += filters.min_sqft + ' sqft - ';
-        else summary += 'No Min - ';
-        if (filters.max_sqft) summary += filters.max_sqft + ' sqft\n';
-        else summary += 'No Max\n';
+        summary += 'Sqft: ';
+        if (filters.min_sqft && filters.max_sqft) {
+            summary += numberWithCommas(filters.min_sqft) + '–' + numberWithCommas(filters.max_sqft) + ' sq ft\n';
+        } else if (filters.min_sqft) {
+            summary += 'From ' + numberWithCommas(filters.min_sqft) + ' sq ft\n';
+        } else if (filters.max_sqft) {
+            summary += 'Up to ' + numberWithCommas(filters.max_sqft) + ' sq ft\n';
+        }
     }
     // Lot size
     if (filters.min_lot_size || filters.max_lot_size) {
         summary += 'Lot Size: ';
-        if (filters.min_lot_size) summary += filters.min_lot_size + ' sqft - ';
-        else summary += 'No Min - ';
-        if (filters.max_lot_size) summary += filters.max_lot_size + ' sqft\n';
-        else summary += 'No Max\n';
+        // Convert square feet to acres if the value is large enough
+        const formatLotSize = (sqft) => {
+            const sqftNum = parseFloat(sqft);
+            if (sqftNum >= 43560) { // 43,560 sq ft = 1 acre
+                const acres = (sqftNum / 43560).toFixed(2);
+                return acres + (acres == 1 ? ' Acre' : ' Acres');
+            }
+            return numberWithCommas(sqft) + ' sq ft';
+        };
+        
+        if (filters.min_lot_size && filters.max_lot_size) {
+            summary += formatLotSize(filters.min_lot_size) + '–' + formatLotSize(filters.max_lot_size) + '\n';
+        } else if (filters.min_lot_size) {
+            summary += 'From ' + formatLotSize(filters.min_lot_size) + '\n';
+        } else if (filters.max_lot_size) {
+            summary += 'Up to ' + formatLotSize(filters.max_lot_size) + '\n';
+        }
     }
     // Year built
     if (filters.min_year_built || filters.max_year_built) {
         summary += 'Year Built: ';
-        if (filters.min_year_built) summary += filters.min_year_built + ' - ';
-        else summary += 'No Min - ';
-        if (filters.max_year_built) summary += filters.max_year_built + '\n';
-        else summary += 'No Max\n';
+        if (filters.min_year_built && filters.max_year_built) {
+            summary += filters.min_year_built + '–' + filters.max_year_built + '\n';
+        } else if (filters.min_year_built) {
+            summary += 'From ' + filters.min_year_built + '\n';
+        } else if (filters.max_year_built) {
+            summary += 'Up to ' + filters.max_year_built + '\n';
+        }
     }
     // Amenities for residential rentals
     const amenities = [];
@@ -788,6 +858,7 @@ function updateSearchCriteriaSummary() {
         summary += amenities.join('\n') + '\n';
     }
     $('.search-criteria-summary').text(summary.trim());
+    console.log('updateSearchCriteriaSummary - Final summary:', summary.trim());
 }
 
 /**
@@ -900,27 +971,27 @@ function initializeFiltersFromURL() {
     if (urlParams.get('max_year_built')) filters.max_year_built = urlParams.get('max_year_built');
     // Array parameters
     const userTypeValues = urlParams.getAll('user_type[]');
-    if (userTypeValues.length > 0) filters.user_type = userTypeValues;
+    if (userTypeValues.length > 0) filters.user_type = [...new Set(userTypeValues.filter(val => val && val.trim() !== ''))];
     const parkingValues = urlParams.getAll('parking[]');
-    if (parkingValues.length > 0) filters.parking = parkingValues;
+    if (parkingValues.length > 0) filters.parking = [...new Set(parkingValues.filter(val => val && val.trim() !== ''))];
     const laundryValues = urlParams.getAll('laundry[]');
-    if (laundryValues.length > 0) filters.laundry = laundryValues;
+    if (laundryValues.length > 0) filters.laundry = [...new Set(laundryValues.filter(val => val && val.trim() !== ''))];
     const petsValues = urlParams.getAll('pets[]');
-    if (petsValues.length > 0) filters.pets = petsValues;
+    if (petsValues.length > 0) filters.pets = [...new Set(petsValues.filter(val => val && val.trim() !== ''))];
     const utilitiesValues = urlParams.getAll('utilities[]');
-    if (utilitiesValues.length > 0) filters.utilities = utilitiesValues;
-    // Handle category-specific property types
+    if (utilitiesValues.length > 0) filters.utilities = [...new Set(utilitiesValues.filter(val => val && val.trim() !== ''))];
+    // Handle category-specific property types - remove duplicates
     const commTypeValues = urlParams.getAll('comm_type[]');
     if (commTypeValues.length > 0 && currentCategory === 'commercial_sale') {
-        filters.comm_type = commTypeValues;
+        filters.comm_type = [...new Set(commTypeValues.filter(val => val && val.trim() !== ''))];
     }
     const typeValues = urlParams.getAll('type[]');
     if (typeValues.length > 0 && (currentCategory.includes('rental') || currentCategory === 'type')) {
-        filters.type = typeValues;
+        filters.type = [...new Set(typeValues.filter(val => val && val.trim() !== ''))];
     }
     const propertyTypesValues = urlParams.getAll('property_types[]');
     if (propertyTypesValues.length > 0) {
-        filters.property_types = propertyTypesValues;
+        filters.property_types = [...new Set(propertyTypesValues.filter(val => val && val.trim() !== ''))];
     }
     console.log('Filters initialized from URL:', filters);
     // Update the query param input field immediately
@@ -1000,6 +1071,23 @@ $(document).ready(function() {
         e.preventDefault();
         prepareSearchQueryParams('moreFilters');
     });
+    
+    // Update filters when individual checkboxes or inputs change
+    $(document).on('change', '.propertyTypeFilter input[type="checkbox"], .moreFilters input[type="checkbox"], input[name="beds"], input[name="attached_bath"]', function() {
+        const formClass = $(this).closest('.propertyTypeFilter').length ? 'propertyTypeFilter' : 
+                          $(this).closest('.moreFilters').length ? 'moreFilters' : 'bedsNBathFilter';
+        prepareSearchQueryParams(formClass);
+    });
+    
+    // Update filters when text inputs change (with debounce)
+    let debounceTimer;
+    $(document).on('input', '#min_price, #max_price, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built, #keyword', function() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            const formClass = $(this).closest('.priceFilter').length ? 'priceFilter' : 'moreFilters';
+            prepareSearchQueryParams(formClass);
+        }, 500);
+    });
     // Initialize filters with any existing values from all filter sections
     prepareSearchQueryParams('initialize');
     // Set up save search button click handler
@@ -1057,13 +1145,36 @@ $(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio'
 
     // Update filters object
     filters.category = selectedCategory;
+    
+    // Set flag to prevent conflicts with search results summary during category change
+    $('.search-criteria-summary').data('category-updating', true);
+    
+    // Immediately update the search query parameters to reflect the category change
+    prepareSearchQueryParams('categoryChange');
 
     // Clear existing property type selections when category changes
     $('.propertyTypeFilter input[type="checkbox"]').prop('checked', false);
+    
+    // Call resetValue if it exists (from the blade file)
+    if (typeof resetValue === 'function') {
+        resetValue();
+    }
+    
+    // Call updateDropdownTitle if it exists (from the blade file)
+    if (typeof updateDropdownTitle === 'function') {
+        updateDropdownTitle();
+    }
 
     // Show/hide property type containers and other filters based on category
     if (typeof showHideFiltersOnCategory === 'function') {
-        showHideFiltersOnCategory();
+        showHideFiltersOnCategory().then(() => {
+            // Update save search summary immediately after category change
+            updateSearchCriteriaSummary();
+            // Clear the flag to allow normal summary updates
+            $('.search-criteria-summary').data('category-updating', false);
+            // Apply the filter after the category filters are shown/hidden
+            applyAndSubmitFilter();
+        });
     } else {
         // Fallback if showHideFiltersOnCategory doesn't exist
         $('.propertyType-filter-container').addClass('hide');
@@ -1073,10 +1184,14 @@ $(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio'
         if ($(`.propertyType-filter-container.${selectedCategory}`).length === 0) {
             $('.propertyType-filter-container.for_sale').removeClass('hide');
         }
+        
+        // Update save search summary immediately after category change
+        updateSearchCriteriaSummary();
+        // Clear the flag to allow normal summary updates
+        $('.search-criteria-summary').data('category-updating', false);
+        // Apply the filter with the new category
+        applyAndSubmitFilter();
     }
-
-    // Apply the filter with the new category
-    applyAndSubmitFilter();
 });
 
 async function cloneInputToSubmitFilterForm($sourceForm) {
