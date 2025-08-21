@@ -422,17 +422,7 @@
 
 
 
-        $('.sale-or-rent-dropdown .radio-group input[type="radio"]').on('change', async function() {
-            let selectedValue = $(this).val();
-            $('#category').val(selectedValue); // Update category input
-            const urlParams = new URLSearchParams(window.location.search);
-            const saleType = urlParams.get('sale_type');
-            $('#sale_type').val(saleType); // Update sale_type input
-            resetValue();
-            updateDropdownTitle();
-            await showHideFiltersOnCategory();
-            applyAndSubmitFilter(); // Apply and submit the filter
-        });
+        // Note: Category radio button change handler moved to search-listing.js for better consistency
 
         function resetValue() {
             $('#min_price, #max_price, #keyword, #min_sqft, #max_sqft, #min_lot_size, #max_lot_size, #min_year_built, #max_year_built')
