@@ -457,6 +457,15 @@ END) DESC");
                     continue;
                 }
 
+                // Additional logging for debugging
+                \Log::channel("saveSearchEmails")->debug(
+                    "Processing saved search for user: " . $user->email . 
+                    " (ID: " . $user->id . 
+                    ", Type: " . $user->user_type . 
+                    ", Active: " . $user->active_status . 
+                    ", Verified: " . ($user->is_email_verified ?? 'null') . ")"
+                );
+
                 // Build request
                 $queryParam = $saveSearch->query_param . "&id={$property->id}";
                 $request = self::requestFromQueryString($queryParam);
@@ -635,9 +644,17 @@ END) DESC");
     }
 
     /**
-     * Get all saved searches from the database
+     * Get all saved searches from the database for email notifications
+     * 
+     * Only includes searches from:
+     * - Active users (active_status = '1')
+     * - Email verified users (is_email_verified = '1') 
+     * - Users with valid email addresses
+     * - Searches with 'rightAway' alert setting
+     * - Searches with valid query parameters
      *
-     * @return array List of saved searches
+     * @param User|null $excludeUser Optional user to exclude from results
+     * @return \Illuminate\Database\Eloquent\Collection List of saved searches
      */
 
     public static function getAllSavedSearches($excludeUser = null)
@@ -650,6 +667,11 @@ END) DESC");
                 $query->where("user_id", "!=", $excludeUser->id);
             })
             ->whereNotNull("query_param")
+            ->whereHas("user", function ($query) {
+                $query->where("active_status", "1")  // Only active users
+                      ->where("is_email_verified", "1")  // Only verified email users
+                      ->whereNotNull("email");  // Ensure email exists
+            })
             ->get();
     }
 

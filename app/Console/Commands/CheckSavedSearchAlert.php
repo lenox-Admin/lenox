@@ -17,6 +17,10 @@ class CheckSavedSearchAlert extends Command
         try {
             $builder = SaveSearch::join('users', 'save_search.user_id', '=', 'users.id')
                 ->where('save_search.alert', 'daily')
+                ->where('users.active_status', '1')  // Only active users
+                ->where('users.is_email_verified', '1')  // Only verified email users
+                ->whereNotNull('users.email')  // Ensure email exists
+                ->whereNotNull('save_search.query_param')  // Ensure query_param exists
                 ->select('users.email', 'save_search.*')
                 ->orderBy('users.id');
             $builder->chunk(100, function ($savedSearches) use (&$html) {
