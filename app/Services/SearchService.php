@@ -435,6 +435,9 @@ END) DESC");
             "------ Right Away Email Started ------ " . Carbon::now()
         );
 
+        $savedSearches = collect(); // Initialize as empty collection
+        $notifiedUsers = [];
+        
         try {
             // Get property
             $property = self::getPropertyDetails($propertyId);
@@ -443,9 +446,43 @@ END) DESC");
                 return ["error" => "Property not found"];
             }
 
+            // Log property details for debugging
+            $currentDate = now()->toDateString();
+            \Log::channel("saveSearchEmails")->info(
+                "Processing property ID {$property->id}:" .
+                " | Status: {$property->status}" .
+                " | Category: {$property->category}" .
+                " | Start Date: {$property->start_date}" .
+                " | End Date: {$property->end_date}" .
+                " | Current Date: {$currentDate}" .
+                " | Owner: User ID {$property->user_id}"
+            );
+
+            // Check if property meets basic criteria for search results
+            if ($property->status != '1') {
+                \Log::channel("saveSearchEmails")->warning(
+                    "Property ID {$property->id} has inactive status ({$property->status}). No notifications will be sent."
+                );
+            }
+            
+            if ($property->start_date && $property->start_date > $currentDate) {
+                \Log::channel("saveSearchEmails")->warning(
+                    "Property ID {$property->id} start date ({$property->start_date}) is in the future. No notifications will be sent until start date."
+                );
+            }
+            
+            if ($property->end_date && $property->end_date < $currentDate) {
+                \Log::channel("saveSearchEmails")->warning(
+                    "Property ID {$property->id} end date ({$property->end_date}) is in the past. No notifications will be sent."
+                );
+            }
+
             // Get saved searches (without converting to array!)
             $savedSearches = self::getAllSavedSearches(); // Collection of SaveSearch models
-            $notifiedUsers = [];
+
+            \Log::channel("saveSearchEmails")->info(
+                "Found " . $savedSearches->count() . " active saved searches with 'rightAway' alerts from verified users"
+            );
 
             foreach ($savedSearches as $saveSearch) {
                 $user = $saveSearch->user;
@@ -469,9 +506,24 @@ END) DESC");
                 // Build request
                 $queryParam = $saveSearch->query_param . "&id={$property->id}";
                 $request = self::requestFromQueryString($queryParam);
+                
+                // Debug logging to identify why properties might not match
+                \Log::channel("saveSearchEmails")->debug(
+                    "Testing property ID {$property->id} against saved search ID {$saveSearch->id}:" .
+                    " | Property Status: {$property->status}" .
+                    " | Start Date: {$property->start_date}" .
+                    " | End Date: {$property->end_date}" .
+                    " | Category: {$property->category}" .
+                    " | Query: {$queryParam}"
+                );
+                
                 $results = self::getSearchResults($request);
 
                 if (!$results->isEmpty()) {
+                    \Log::channel("saveSearchEmails")->info(
+                        "✓ Property ID {$property->id} MATCHES saved search ID {$saveSearch->id} for user {$user->email}"
+                    );
+                    
                     foreach ($results as $ad) {
                         if (in_array($user->email, $notifiedUsers)) {
                             \Log::channel("saveSearchEmails")->info(
@@ -532,6 +584,11 @@ END) DESC");
                             );
                         }
                     }
+                } else {
+                    \Log::channel("saveSearchEmails")->warning(
+                        "✗ Property ID {$property->id} does NOT match saved search ID {$saveSearch->id} for user {$user->email}" .
+                        " | Possible reasons: property status, dates, or search criteria mismatch"
+                    );
                 }
             }
         } catch (\Throwable $e) {
@@ -541,6 +598,11 @@ END) DESC");
             \Log::channel("saveSearchEmails")->error($e->getTraceAsString());
         }
 
+        \Log::channel("saveSearchEmails")->info(
+            "SUMMARY: Processed " . $savedSearches->count() . " saved searches, " .
+            "sent emails to " . count($notifiedUsers) . " unique users: [" . implode(", ", $notifiedUsers) . "]"
+        );
+        
         \Log::channel("saveSearchEmails")->info(
             "------ Right Away Email End ------ " . \Carbon\Carbon::now()
         );
@@ -673,6 +735,125 @@ END) DESC");
                       ->whereNotNull("email");  // Ensure email exists
             })
             ->get();
+    }
+
+    /**
+     * Debug why a specific user isn't receiving saved search notifications
+     * 
+     * @param int $userId User ID to debug
+     * @param int $propertyId Property ID to test against
+     * @return array Debug information
+     */
+    public static function debugSavedSearchNotifications($userId, $propertyId)
+    {
+        $results = [
+            'user_id' => $userId,
+            'property_id' => $propertyId,
+            'issues' => [],
+            'saved_searches' => [],
+            'property_details' => null,
+            'user_details' => null
+        ];
+
+        // Check user
+        $user = User::find($userId);
+        if (!$user) {
+            $results['issues'][] = "❌ User ID $userId not found";
+            return $results;
+        }
+        
+        $results['user_details'] = [
+            'id' => $user->id,
+            'email' => $user->email,
+            'user_type' => $user->user_type,
+            'active_status' => $user->active_status,
+            'is_email_verified' => $user->is_email_verified ?? 'NULL'
+        ];
+
+        // Check user account status
+        if ($user->active_status != '1') {
+            $results['issues'][] = "❌ User account is not active (status: {$user->active_status})";
+        }
+        if (!$user->is_email_verified || $user->is_email_verified != '1') {
+            $results['issues'][] = "❌ User email is not verified (verified: " . ($user->is_email_verified ?? 'NULL') . ")";
+        }
+        if (empty($user->email)) {
+            $results['issues'][] = "❌ User has no email address";
+        }
+
+        // Check property
+        $property = self::getPropertyDetails($propertyId);
+        if (!$property) {
+            $results['issues'][] = "❌ Property ID $propertyId not found";
+            return $results;
+        }
+
+        $currentDate = now()->toDateString();
+        $results['property_details'] = [
+            'id' => $property->id,
+            'status' => $property->status,
+            'category' => $property->category,
+            'start_date' => $property->start_date,
+            'end_date' => $property->end_date,
+            'current_date' => $currentDate,
+            'owner_id' => $property->user_id
+        ];
+
+        // Check property status
+        if ($property->status != '1') {
+            $results['issues'][] = "❌ Property is not active (status: {$property->status})";
+        }
+        if ($property->start_date && $property->start_date > $currentDate) {
+            $results['issues'][] = "❌ Property start date ({$property->start_date}) is in the future";
+        }
+        if ($property->end_date && $property->end_date < $currentDate) {
+            $results['issues'][] = "❌ Property end date ({$property->end_date}) is in the past";
+        }
+
+        // Check user's saved searches
+        $userSavedSearches = SaveSearch::where('user_id', $userId)->get();
+        
+        foreach ($userSavedSearches as $saveSearch) {
+            $searchInfo = [
+                'id' => $saveSearch->id,
+                'name' => $saveSearch->name,
+                'alert' => $saveSearch->alert,
+                'query_param' => $saveSearch->query_param,
+                'issues' => [],
+                'matches_property' => false
+            ];
+
+            // Check saved search configuration
+            if ($saveSearch->alert != 'rightAway') {
+                $searchInfo['issues'][] = "Alert type is '{$saveSearch->alert}' (should be 'rightAway')";
+            }
+            if (empty($saveSearch->query_param)) {
+                $searchInfo['issues'][] = "Query parameter is empty";
+            }
+
+            // Test if property matches this saved search
+            if (!empty($saveSearch->query_param) && $saveSearch->alert == 'rightAway') {
+                try {
+                    $queryParam = $saveSearch->query_param . "&id={$property->id}";
+                    $request = self::requestFromQueryString($queryParam);
+                    $searchResults = self::getSearchResults($request);
+                    
+                    if (!$searchResults->isEmpty()) {
+                        $searchInfo['matches_property'] = true;
+                        $searchInfo['match_count'] = $searchResults->count();
+                    } else {
+                        $searchInfo['issues'][] = "Property doesn't match search criteria";
+                        $searchInfo['tested_query'] = $queryParam;
+                    }
+                } catch (\Exception $e) {
+                    $searchInfo['issues'][] = "Error testing search: " . $e->getMessage();
+                }
+            }
+
+            $results['saved_searches'][] = $searchInfo;
+        }
+
+        return $results;
     }
 
     /**
