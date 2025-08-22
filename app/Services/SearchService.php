@@ -500,7 +500,10 @@ END) DESC");
                     " (ID: " . $user->id . 
                     ", Type: " . $user->user_type . 
                     ", Active: " . $user->active_status . 
-                    ", Verified: " . ($user->is_email_verified ?? 'null') . ")"
+                    ", Verified: " . ($user->is_email_verified ?? 'null') . ")" .
+                    " | Search Name: '{$saveSearch->name}'" .
+                    " | Alert Type: {$saveSearch->alert}" .
+                    " | Query Param: {$saveSearch->query_param}"
                 );
 
                 // Build request
@@ -514,6 +517,11 @@ END) DESC");
                     " | Start Date: {$property->start_date}" .
                     " | End Date: {$property->end_date}" .
                     " | Category: {$property->category}" .
+                    " | Price: " . ($property->price ?? 'NULL') .
+                    " | City: " . ($property->city?->city_name ?? 'NULL') .
+                    " | State: " . ($property->state?->state_name ?? 'NULL') .
+                    " | Type: " . ($property->type ?? 'NULL') .
+                    " | Sale Type: " . ($property->sale_type ?? 'NULL') .
                     " | Query: {$queryParam}"
                 );
                 
@@ -585,9 +593,51 @@ END) DESC");
                         }
                     }
                 } else {
+                    // Parse the saved search criteria to show what was expected vs actual
+                    $searchCriteria = [];
+                    parse_str($saveSearch->query_param, $searchCriteria);
+                    
+                    $mismatchReasons = [];
+                    
+                    // Check common mismatch reasons
+                    if (isset($searchCriteria['category']) && $searchCriteria['category'] != $property->category) {
+                        $mismatchReasons[] = "Category mismatch (wanted: {$searchCriteria['category']}, got: {$property->category})";
+                    }
+                    
+                    if (isset($searchCriteria['min_price']) && $property->price < $searchCriteria['min_price']) {
+                        $mismatchReasons[] = "Price too low (wanted: ≥{$searchCriteria['min_price']}, got: {$property->price})";
+                    }
+                    
+                    if (isset($searchCriteria['max_price']) && $property->price > $searchCriteria['max_price']) {
+                        $mismatchReasons[] = "Price too high (wanted: ≤{$searchCriteria['max_price']}, got: {$property->price})";
+                    }
+                    
+                    if (isset($searchCriteria['city']) && $property->city?->city_name != $searchCriteria['city']) {
+                        $mismatchReasons[] = "City mismatch (wanted: {$searchCriteria['city']}, got: " . ($property->city?->city_name ?? 'NULL') . ")";
+                    }
+                    
+                    if (isset($searchCriteria['state']) && $property->state?->state_name != $searchCriteria['state']) {
+                        $mismatchReasons[] = "State mismatch (wanted: {$searchCriteria['state']}, got: " . ($property->state?->state_name ?? 'NULL') . ")";
+                    }
+                    
+                    if (isset($searchCriteria['type']) && $property->type != $searchCriteria['type']) {
+                        $mismatchReasons[] = "Type mismatch (wanted: {$searchCriteria['type']}, got: {$property->type})";
+                    }
+                    
+                    if (isset($searchCriteria['sale_type']) && $property->sale_type != $searchCriteria['sale_type']) {
+                        $mismatchReasons[] = "Sale type mismatch (wanted: {$searchCriteria['sale_type']}, got: {$property->sale_type})";
+                    }
+                    
+                    $reasonsText = empty($mismatchReasons) ? "Advanced search criteria not met" : implode(" | ", $mismatchReasons);
+                    
                     \Log::channel("saveSearchEmails")->warning(
                         "✗ Property ID {$property->id} does NOT match saved search ID {$saveSearch->id} for user {$user->email}" .
-                        " | Possible reasons: property status, dates, or search criteria mismatch"
+                        " | Reasons: {$reasonsText}"
+                    );
+                    
+                    // Log the detailed comparison for debugging
+                    \Log::channel("saveSearchEmails")->debug(
+                        "Saved search criteria breakdown for search ID {$saveSearch->id}: " . json_encode($searchCriteria)
                     );
                 }
             }
