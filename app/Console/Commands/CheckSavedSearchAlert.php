@@ -8,12 +8,23 @@ use Illuminate\Console\Command;
 
 class CheckSavedSearchAlert extends Command
 {
-    protected $signature = 'ads:save-search-alert';
+    protected $signature = 'ads:save-search-alert {--property-id= : Test notifications for a specific property ID}';
 
-    protected $description = 'Check Saved Search Alert Daily and send alert notification to user';
+    protected $description = 'Check Saved Search Alert Daily and send alert notification to user. Use --property-id to test a specific property.';
 
     public function handle(): void
     {
+        // Check if testing a specific property
+        $propertyId = $this->option('property-id');
+        
+        if ($propertyId) {
+            $this->info("Testing saved search notifications for property ID: $propertyId");
+            SearchService::processNewProperty($propertyId);
+            $this->info('Test completed! Check saveSearchEmails log for detailed results.');
+            return;
+        }
+
+        // Regular daily email processing
         try {
             $builder = SaveSearch::join('users', 'save_search.user_id', '=', 'users.id')
                 ->where('save_search.alert', 'daily')
