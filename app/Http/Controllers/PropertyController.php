@@ -65,6 +65,7 @@ class PropertyController extends Controller
                 SearchService::processNewProperty($ad->id);
             }
 
+            $ad->activated_at = now();
             $ad->status = 1;
             $ad->save();
 
