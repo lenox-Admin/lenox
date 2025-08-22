@@ -68,16 +68,6 @@
                                     @foreach ($ads as $ad)
                                         <article class="card">
                                             <div class="parent">
-                                                <a href="javascript:;" id="save_as_favorite_{{ $ad->id }}"
-                                                    class="save_as_favorite" data-slug="{{ $ad->slug }}">
-                                                    <span class="modern-save-indicator">
-                                                        @if (!$ad->is_my_favorite())
-                                                            <img src="{{ asset('assets/img/heart-rounded.svg') }}" alt="heart icon">
-                                                        @else
-                                                            <img src="{{ asset('assets/img/heart-rounded-checked.svg') }}" alt="heart icon">
-                                                        @endif
-                                                    </span>
-                                                </a>
                                                 <div>
                                                     <div class="slider-container">
                                                         <div class="slider">
@@ -94,8 +84,8 @@
                                                                     <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                                                         <img src="{{ asset('uploads/placeholder.png') }}" alt="{{ $ad->title }}">
                                                                     </a>
-                            </div>
-                        @endif
+                                                                </div>
+                                                            @endif
                                                         </div>
                                                         <button type="button" class="slide-prev">
                                                             <img src="{{ asset('assets/img/slide-nav-arrow.svg') }}" alt="navigation arrow">
@@ -125,9 +115,9 @@
                                                                         <span style="color: #7DACD6; font-weight:700">
                                                                             {{ $ad->rent_or_sale_by_text }}
                                                                         </span>
-                                @else 
+                                                                    @else 
                                                                         <p>{{ ucwords(@$ad->user->company) }}</p>
-                                @endif
+                                                                    @endif
                                                                 </div>
                                                             </div>
                                                             </a>
@@ -142,8 +132,8 @@
                                                             @endif
                                                         </div>
                                                         
-                        </div>
-                    </div>
+                                                    </div>
+                                                </div>
                                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
                                                     <div class="inline-details listing">
                                                         <h3 class="property-price">
@@ -182,7 +172,7 @@
                                                                         <div class="additional-info">
                                                                             <div class="info-value">{{ $ad->sale_type_text }}</div>
                                                                             <p>type</p>
-                        </div>
+                                                                        </div>
                                                                     @endif
                                                                 @endif
 
@@ -193,14 +183,14 @@
                                                                             <div class="info-value">{{ number_format($ad->building_size) }}</div>
                                                                             <p>Sq Ft</p>
                                                                         </div>
-                                @endif
+                                                                    @endif
                                                                     @if ($ad->sale_type_text)
                                                                         <div class="additional-info">
                                                                             <div class="info-value">{{ $ad->sale_type_text }}</div>
                                                                             <p>type</p>
                                                                         </div>
-                                @endif
-                                @endif
+                                                                    @endif
+                                                                @endif
                                                             @else
                                                                 {{-- Residential / Condo --}}
                                                                 @if (isset($ad->beds) && $ad->beds !== '')
@@ -208,7 +198,7 @@
                                                                         <div class="info-value">{{ ($ad->beds == 0) ? 'Studio' : $ad->beds }}</div>
                                                                         <p>bed</p>
                                                                     </div>
-                                @endif
+                                                            @endif
 
                                                                 @php
                                                                     $halfBath = (is_numeric($ad->half_bath) && $ad->category == 'residential_rental') ? ($ad->half_bath * 0.5) : (is_numeric($ad->half_bath) ? $ad->half_bath : 0);
@@ -220,16 +210,16 @@
                                                                         <div class="info-value">{{ $baths }}</div>
                                                                         <p>bath</p>
                                                                     </div>
-                                @endif
+                                                                @endif
 
                                                                 @if ($ad->square_unit_space)
                                                                     <div class="additional-info">
                                                                         <div class="info-value">{{ number_format($ad->square_unit_space) }}</div>
                                                                         <p>Sq Ft</p>
                                                                     </div>
-                                @endif
-                            @endif
-                        </div>
+                                                                @endif
+                                                            @endif
+                                                        </div>
                                                     </div>
                                                 </a>
                                                 <div class="inline-details sub-details">
@@ -298,32 +288,6 @@
         if (typeof initializePropertyCards === 'function') {
             initializePropertyCards();
         }
-        
-        // Favorite functionality
-        $('.save_as_favorite').on('click', function(e) {
-            e.preventDefault();
-            let slug = $(this).data('slug');
-            let element = $(this);
-            
-            $.ajax({
-                url: "{{ route('save_ad_as_favorite') }}",
-                method: 'POST',
-                data: {
-                    slug: slug,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    if (response.success) {
-                        let heartImg = element.find('img');
-                        if (response.action === 'added') {
-                            heartImg.attr('src', "{{ asset('assets/img/heart-rounded-checked.svg') }}");
-                        } else {
-                            heartImg.attr('src', "{{ asset('assets/img/heart-rounded.svg') }}");
-                        }
-                    }
-                }
-            });
-        });
     });
     
     // Google Maps initialization - matching other listing pages exactly

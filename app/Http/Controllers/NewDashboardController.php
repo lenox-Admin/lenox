@@ -385,7 +385,7 @@ class NewDashboardController extends Controller
         if ($user->user_type === 'agent') {
             $template = 'emails.share-agent';
             $subject  = $loginUser->full_name . ' has shared this agent with you from 1-800RealEstate.com';
-        } elseif ($user->user_type === 'prof') {
+        } else {
             $template = 'emails.share-agent';
             $subject  = $loginUser->full_name . ' has shared this professional with you from 1-800RealEstate.com';
         }
