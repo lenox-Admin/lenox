@@ -44,8 +44,20 @@
                     <tr style="border-radius: 8px; overflow: hidden; background: #fff; margin-bottom: 30px;">
                         <td style="width:30%; vertical-align: top;">
                             <div style="position: relative; border-radius: 12px; overflow: hidden;">
+                                @php
+                                    $propertyImg = asset('uploads/placeholder.png');
+
+                                    // Feature image
+                                    if ($ad->feature_img) {
+                                        $propertyImg = media_url_without_public($ad->feature_img);
+                                    }
+                                    // Else fallback to first media image
+                                    elseif ($ad->media_img && $ad->media_img->isNotEmpty()) {
+                                        $propertyImg = media_url_without_public($ad->media_img->first());
+                                    }
+                                @endphp
                                 <a href="{{ route('single_ad', $ad->slug) }}" target="_blank">
-                                    <img src="{{ media_url_without_public($ad->feature_img) }}" alt="Property Image" style="width: 100%; display: block;">
+                                    <img src="{{ $propertyImg }}" alt="Property Image" style="width: 100%; display: block;">
                                 </a>
                             </div>
                         </td>

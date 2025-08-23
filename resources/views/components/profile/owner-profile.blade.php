@@ -620,13 +620,13 @@ input[type='file'] {
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}" maxlength="100" maxlength="100">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title" value="{{ $userData->title }}" maxlength="30" maxlength="30">
                                 <div class="invalid-feedback">Please enter a valid Title</div>
                             </div>
                         @else
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title-1" value="{{ $userData->title }}" maxlength="100">
+                                <input type="text" class="form-control" placeholder="Enter Title" name="title" id="title-1" value="{{ $userData->title }}" maxlength="30">
                             </div>
                         @endif
                         <div class="col-md-3 mb-3">
