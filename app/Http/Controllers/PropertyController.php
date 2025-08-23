@@ -644,7 +644,7 @@ class PropertyController extends Controller
                 break;
 
             case 'residential_rental':
-                $ad->end_date = Carbon::parse($ad->end_date)->addDays(30);
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(60);
                 break;
 
             case 'commercial_rental':
@@ -652,7 +652,7 @@ class PropertyController extends Controller
                 break;
 
             case 'commercial_sale':
-                $ad->end_date = Carbon::parse($ad->end_date)->addDays(90);
+                $ad->end_date = Carbon::parse($ad->end_date)->addDays(60);
                 break;
 
             default:
