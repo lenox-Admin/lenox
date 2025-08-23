@@ -35,7 +35,7 @@
         <div class="col-sm-12">
             <div class="form-group">
                 <label for="company-name-id-2" class="form-label">Company Name *</label>
-                <input type="text" class="form-control" id="company-name-id-2" name="company" maxlength="30" placeholder="ex: Lenox Property" required>
+                <input type="text" class="form-control" id="company-name-id-2" name="company" maxlength="34" placeholder="ex: Lenox Property" required>
                 <div class="invalid-feedback">Please enter a valid company name.</div>
             </div>
         </div>

@@ -71,11 +71,13 @@ $('.next-btn-click').on('click', function(e) {
         // $('#socialMediaDescription').addClass('hide');
         if(userType == 'agent') {
             text = "Enter a brief description about yourself so people feel comfortable buying or renting with you. Remember to focus on your brand and why people should use you over your competition.";
+            $('#titleContainer input').attr('maxlength', '30');
             $('#titleContainer input').attr('placeholder', 'Enter your title ex. Salesperson, Broker, Associate broker ect');
         } else if (userType == 'prof') {
             text = "Tell us about your company. Craft a compelling narrative that showcases your unique identity, mission, and values. Focus on what sets you apart, the problems you solve, and the benefits you offer to your customers. Be clear, concise, and let your company's personality shine through. Remember, this is your opportunity to make a strong first impression.";
             // $('#socialMediaDescription').removeClass('hide');
             $('#titleContainer label').html('Company Slogan *');
+            $('#titleContainer input').attr('maxlength', '40');
             $('#titleContainer input').attr('title', 'Enter a memorable phrase used to capture the essence of your brand, products, or service');
             $('#titleContainer input').attr('placeholder', 'Enter a memorable phrase used to capture the essence of your brand, products, ...');
         }
