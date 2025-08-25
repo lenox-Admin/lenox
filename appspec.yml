@@ -6,7 +6,7 @@ files:
     overwrite: true
     except:
       - public/uploads/
-      - public/public/
+      - public/public
       - public/storage/
     owner: ubuntu
     group: www-data
