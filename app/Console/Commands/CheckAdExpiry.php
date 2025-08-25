@@ -44,13 +44,21 @@ class CheckAdExpiry extends Command
                 ->get()
                 ->filter(function ($ad) use ($today, $daysBeforeExpiry) {
                     // Always cast to int to avoid float/double issue
-                    $daysLeft = (int) $today->diffInDays(Carbon::parse($ad->end_date), false);
+                    $endDate = Carbon::parse($ad->end_date);
+                    $daysLeft = (int) $today->diffInDays($endDate, false);
 
-                    // First reminder OR weekly reminders until expiry
-                    return (
-                        $daysLeft === $daysBeforeExpiry ||
-                        ($daysLeft <= $daysBeforeExpiry && $daysLeft >= 0 && $daysLeft % 7 === 0)
-                    );
+                    // Only send reminders if the ad is within the reminder window
+                    if ($daysLeft < 0 || $daysLeft > (int)$daysBeforeExpiry) {
+                        return false;
+                    }
+
+                    // First reminder at the threshold, then every 7 days after, until expiry
+                    if ($daysLeft === (int)$daysBeforeExpiry) {
+                        return true;
+                    }
+
+                    // Weekly reminders after the first, but only within the window
+                    return ($daysLeft < (int)$daysBeforeExpiry) && ($daysLeft % 7 === 0);
                 });
 
             foreach ($ads as $ad) {
