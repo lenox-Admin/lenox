@@ -3,7 +3,7 @@ os: linux
 files:
   - source: /
     destination: /var/www/lenox-property-cicd
-    overwrite: true
+    file_exists_behavior: OVERWRITE
     except:
       - public/uploads/
       - public/public/
