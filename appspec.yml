@@ -3,13 +3,14 @@ os: linux
 files:
   - source: /
     destination: /var/www/lenox-property-cicd
-file_exists_behavior: OVERWRITE
+    overwrite: true
     except:
       - public/uploads/
       - public/public/
       - public/storage/
     owner: ubuntu
     group: www-data
+file_exists_behavior: OVERWRITE
 permissions:
   - object: /var/www/lenox-property-cicd
     owner: ubuntu
