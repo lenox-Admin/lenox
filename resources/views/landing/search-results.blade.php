@@ -95,6 +95,13 @@
             if (params.category) {
                 $('input[name="sale_type"][value="' + params.category + '"]').prop('checked', true);
                 $('#category').val(params.category);
+                
+                // Show/hide appropriate property type containers based on category
+                if (typeof toggleFiltersBasedOnCategory === 'function') {
+                    toggleFiltersBasedOnCategory(params.category);
+                }
+                
+                console.log('Restored category:', params.category);
             }
             // Handle sale_type parameter - could be single value or array from property types
             if (params.sale_type) {
@@ -222,80 +229,164 @@
                     $('input[name="utilities[]"][value="' + value + '"]').prop('checked', true);
                 });
             }
-            // Get the current category to determine which container to target
+            // *** COMPREHENSIVE PROPERTY TYPE RESTORATION ***
             const currentCategory = params.category || 'for_sale';
-            const categoryContainerSelector = `.propertyType-filter-container.${currentCategory}`;
-            // Commercial type (only for commercial_sale category)
-            if (params.comm_type && params.comm_type.length > 0 && currentCategory === 'commercial_sale') {
-                params.comm_type.forEach(function(value) {
-                    $(`${categoryContainerSelector} input[name="comm_type[]"][value="${value}"]`).prop('checked',
-                        true);
-                });
+            let categoryContainerSelector = `.propertyType-filter-container.${currentCategory}`;
+            
+            // If category-specific container doesn't exist, use for_sale as fallback
+            if ($(categoryContainerSelector).length === 0) {
+                categoryContainerSelector = '.propertyType-filter-container.for_sale';
             }
-            // Property type for rentals (only for rental categories)
-            if (params.type && params.type.length > 0 && (currentCategory.includes('rental') || currentCategory ===
-                'type')) {
+            
+            console.log('Restoring property types for category:', currentCategory, 'using selector:', categoryContainerSelector);
+            
+            // Function to check property type checkbox with fallbacks
+            function checkPropertyTypeCheckbox(containerSelector, inputName, value) {
+                let selector = `${containerSelector} input[name="${inputName}"][value="${value}"]`;
+                let checkbox = $(selector);
+                
+                if (checkbox.length === 0) {
+                    // Try case-insensitive match
+                    checkbox = $(`${containerSelector} input[name="${inputName}"]`).filter(function() {
+                        return $(this).val().toLowerCase() === value.toLowerCase();
+                    });
+                }
+                
+                if (checkbox.length === 0) {
+                    // Try with capital first letter
+                    const capitalizedValue = value.charAt(0).toUpperCase() + value.slice(1);
+                    checkbox = $(`${containerSelector} input[name="${inputName}"][value="${capitalizedValue}"]`);
+                }
+                
+                if (checkbox.length > 0) {
+                    checkbox.prop('checked', true);
+                    console.log(`✓ Restored ${inputName}: ${value} (found: ${checkbox.length})`);
+                } else {
+                    console.log(`✗ Could not find checkbox for ${inputName}: ${value}`);
+                }
+                return checkbox.length > 0;
+            }
+            
+            // Helper function to get the correct input name for each category
+            function getInputNameForCategory(category) {
+                switch(category) {
+                    case 'residential_rental':
+                        return 'type[]';
+                    case 'commercial_rental':
+                    case 'commercial_sale':
+                        return 'comm_type[]';
+                    case 'residential_sale':
+                    case 'for_sale':
+                    case 'land_sale':
+                    default:
+                        return 'sale_type[]';
+                }
+            }
+            
+            // Restore property types based on category and parameter type
+            let restoredCount = 0;
+            
+            // For residential_rental: use type[] parameters
+            if (currentCategory === 'residential_rental' && params.type && params.type.length > 0) {
+                console.log('Restoring residential rental property types:', params.type);
                 params.type.forEach(function(value) {
-                    $(`${categoryContainerSelector} input[name="type[]"][value="${value}"]`).prop('checked', true);
-                });
-            }
-            // Property types for sales (legacy parameter)
-            if (params.property_types && params.property_types.length > 0) {
-                params.property_types.forEach(function(value) {
-                    if (value === 'all') {
-                        $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).prop('checked', true);
-                    } else {
-                        // Target the correct category container
-                        $(`${categoryContainerSelector} input[name="sale_type[]"][value="${value}"]`).prop(
-                            'checked', true);
+                    if (checkPropertyTypeCheckbox(categoryContainerSelector, 'type[]', value)) {
+                        restoredCount++;
                     }
                 });
             }
-            // Sale type array (only for sale categories)
-            if (params.sale_type_array && params.sale_type_array.length > 0 && (currentCategory.includes('sale') ||
-                    currentCategory === 'for_sale')) {
-                params.sale_type_array.forEach(function(value) {
-                    $(`${categoryContainerSelector} input[name="sale_type[]"][value="${value}"]`).prop('checked',
-                        true);
+            
+            // For commercial_rental and commercial_sale: use comm_type[] parameters
+            if ((currentCategory === 'commercial_rental' || currentCategory === 'commercial_sale') && 
+                params.comm_type && params.comm_type.length > 0) {
+                console.log('Restoring commercial property types:', params.comm_type);
+                params.comm_type.forEach(function(value) {
+                    if (checkPropertyTypeCheckbox(categoryContainerSelector, 'comm_type[]', value)) {
+                        restoredCount++;
+                    }
                 });
             }
-            // Handle single sale_type parameter (only for sale categories)
-            if (params.sale_type && (currentCategory.includes('sale') || currentCategory === 'for_sale')) {
-                // Only check if it's not the same as category (to avoid conflicts)
-                if (params.sale_type !== currentCategory) {
-                    $(`${categoryContainerSelector} input[name="sale_type[]"][value="${params.sale_type}"]`).prop('checked',
-                        true);
-                }
+            
+            // For residential_sale, for_sale, and land_sale: use sale_type[] parameters
+            if ((currentCategory === 'residential_sale' || currentCategory === 'for_sale' || currentCategory === 'land_sale') && 
+                params.sale_type_array && params.sale_type_array.length > 0) {
+                console.log('Restoring sale property types:', params.sale_type_array);
+                params.sale_type_array.forEach(function(value) {
+                    if (checkPropertyTypeCheckbox(categoryContainerSelector, 'sale_type[]', value)) {
+                        restoredCount++;
+                    }
+                });
             }
+            
+            // Legacy: Handle property_types[] parameter (fallback)
+            if (restoredCount === 0 && params.property_types && params.property_types.length > 0) {
+                console.log('Using legacy property_types parameter:', params.property_types);
+                const inputName = getInputNameForCategory(currentCategory);
+                params.property_types.forEach(function(value) {
+                    if (value === 'all') {
+                        $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).prop('checked', true);
+                        restoredCount++;
+                    } else {
+                        if (checkPropertyTypeCheckbox(categoryContainerSelector, inputName, value)) {
+                            restoredCount++;
+                        }
+                    }
+                });
+            }
+            
+            // Handle single sale_type parameter (when it's a specific property type, not category)
+            if (restoredCount === 0 && params.sale_type && params.sale_type !== 'for_sale' && params.sale_type !== currentCategory) {
+                console.log('Restoring single sale_type as property type:', params.sale_type);
+                const inputName = getInputNameForCategory(currentCategory);
+                checkPropertyTypeCheckbox(categoryContainerSelector, inputName, params.sale_type);
+            }
+            
             // Handle "All" property types selection
             if (params.all_property_types === 'true') {
                 console.log('Restoring "All" property types selection for category:', currentCategory);
-                // Check the "All" checkbox for the current category
-                $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).prop('checked', true);
-                
-                // Trigger the change event to automatically check all individual property types
-                // Use setTimeout to ensure the checkbox is checked first
-                setTimeout(function() {
-                    $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`).trigger('change');
-                    console.log('Triggered "All" checkbox change event');
-                }, 10);
+                const allCheckbox = $(`${categoryContainerSelector} input[name="allBtn"][value="all"]`);
+                if (allCheckbox.length > 0) {
+                    allCheckbox.prop('checked', true);
+                    // Trigger the change event to automatically check all individual property types
+                    setTimeout(function() {
+                        allCheckbox.trigger('change');
+                        console.log('Triggered "All" checkbox change event');
+                    }, 10);
+                }
             }
+            
+            console.log(`Property type restoration completed. Restored ${restoredCount} property types for category: ${currentCategory}`);
             
             console.log('Saved search restoration completed');
             // Ensure correct property type container is visible after restoration
             console.log('Ensuring property type container is visible for category:', currentCategory);
-            // Hide all property type containers first
-            $('.propertyType-filter-container').addClass('hide');
-            // Show the correct container for the current category
-            if (currentCategory === 'for_sale') {
-                $('.propertyType-filter-container.for_sale').removeClass('hide');
-                console.log('Showing for_sale container');
-            } else if (currentCategory === 'residential_sale') {
-                $('.propertyType-filter-container.residential_sale').removeClass('hide');
-                console.log('Showing residential_sale container');
-            } else if (currentCategory === 'commercial_sale') {
-                $('.propertyType-filter-container.commercial_sale').removeClass('hide');
-                console.log('Showing commercial_sale container');
+            
+            // Use the toggle function to show/hide appropriate containers
+            if (typeof toggleFiltersBasedOnCategory === 'function') {
+                toggleFiltersBasedOnCategory(currentCategory);
+                console.log('Used toggleFiltersBasedOnCategory for category:', currentCategory);
+            } else {
+                // Fallback: manual container management
+                $('.propertyType-filter-container').addClass('hide');
+                // Show containers for all categories that have property types
+                if (currentCategory === 'for_sale') {
+                    $('.propertyType-filter-container.for_sale').removeClass('hide');
+                } else if (currentCategory === 'residential_sale') {
+                    $('.propertyType-filter-container.residential_sale').removeClass('hide');
+                } else if (currentCategory === 'commercial_sale') {
+                    $('.propertyType-filter-container.commercial_sale').removeClass('hide');
+                } else if (currentCategory === 'residential_rental') {
+                    $('.propertyType-filter-container.residential_rental').removeClass('hide');
+                } else if (currentCategory === 'commercial_rental') {
+                    $('.propertyType-filter-container.commercial_rental').removeClass('hide');
+                } else if (currentCategory === 'land_sale') {
+                    // Land sale typically doesn't have property types, so hide all
+                    $('.propertyType-filter-container').addClass('hide');
+                } else {
+                    // Default fallback
+                    $('.propertyType-filter-container.for_sale').removeClass('hide');
+                }
+                console.log('Used fallback container management for category:', currentCategory);
             }
             // Debug: Final state of checkboxes after restoration
             setTimeout(function() {
