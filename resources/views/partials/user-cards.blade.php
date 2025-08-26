@@ -2,10 +2,16 @@
     {{-- <div class="col-md-3 col-sm-6 col-12 equal-height"> --}}
     <div class="user-card equal-height">
         <div class="agent-list">
-            <div class="agent-name">
-                <p>{{ @$user->first_name }}</p>
-                <p>{{ !empty($user->last_name) ? $user->last_name : null }}</p>
-            </div>
+            @if ($user->user_type == "prof")
+                <div class="agent-name profUser">
+                    <p>{{ !empty($user->company) ? $user->company : null }}</p>
+                </div>
+            @else
+                <div class="agent-name profName">
+                    <p>{{ @$user->first_name }}</p>
+                    <p>{{ !empty($user->last_name) ? $user->last_name : null }}</p>
+                </div>
+            @endif
             <div class="img-container">
                 <a href="javascript:;" class="save_as_favorite modern-save-indicator" data-id="{{ $user->id }}">
                     @if (!$user->is_my_favorite())
@@ -24,7 +30,11 @@
                 </a>
             </div>
             <div class="agent-info">
-                <h3>{{ ucwords($user->company) }}</h3>
+                @if ($user->user_type == "prof")
+                    <h3 class="slogan">{{ ucwords($user->title) }}</h3>
+                @else
+                    <h3>{{ ucwords($user->company) }}</h3>
+                @endif
                 @if (!empty($user->years_bus))
                     <p class="experience">{{ $user->years_bus }} 
                         @if ($user->years_bus == 1)
