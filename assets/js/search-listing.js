@@ -73,13 +73,31 @@ function shouldIncludeParameter(key, value, category) {
         if (key === 'sale_type[]' || key === 'type[]') {
             return false;
         }
-    } else if (category && category.includes('rental')) {
-        // For rentals: only allow type[]
+    } else if (category === 'residential_rental') {
+        // For residential rentals: only allow type[]
         if (key === 'type[]') {
             return true;
         }
-        // Exclude sale-specific parameters
+        // Exclude sale and commercial specific parameters
         if (key === 'sale_type[]' || key === 'comm_type[]') {
+            return false;
+        }
+    } else if (category === 'commercial_rental') {
+        // For commercial rentals: only allow comm_type[]
+        if (key === 'comm_type[]') {
+            return true;
+        }
+        // Exclude sale and residential rental specific parameters
+        if (key === 'sale_type[]' || key === 'type[]') {
+            return false;
+        }
+    } else if (category === 'land_sale') {
+        // For land sales: only allow sale_type[]
+        if (key === 'sale_type[]') {
+            return true;
+        }
+        // Exclude commercial and rental specific parameters
+        if (key === 'comm_type[]' || key === 'type[]') {
             return false;
         }
     }
@@ -190,19 +208,84 @@ async function applyAndSubmitFilter(page = false) {
             console.log(`All property types selected for commercial - added flag`);
         }
         console.log(`Collecting commercial property data: ${propertyData}`);
-    } else if (currentCategory.includes('rental')) {
-        // For rentals, only collect type[] checkboxes
-        propertyData = $('.propertyTypeFilter .propertyType-filter-container input[name="type[]"]:checked').serialize();
+    } else if (currentCategory === 'residential_rental') {
+        // Debug: Check all possible selectors for residential rental
+        const selector1 = $('.propertyType-filter-container.residential_rental .propertyTypeFilter input[name="type[]"]:checked');
+        const selector2 = $('.propertyType-filter-container.residential_rental input[name="type[]"]:checked');
+        const selector3 = $('.propertyTypeFilter input[name="type[]"]:checked');
+        const selector4 = $('input[name="type[]"]:checked');
         
-        // Check if "All" checkbox is checked for rentals
-        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container input[name="allBtn"][value="all"]:checked');
+        console.log(`DEBUG: Residential rental checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}, selector4: ${selector4.length}`);
+        
+        // Debug: Show values of found checkboxes
+        selector4.each(function() {
+            console.log(`DEBUG: Found type[] checkbox: value="${$(this).val()}" checked=${$(this).is(':checked')} visible=${$(this).is(':visible')}`);
+        });
+        
+        // Try the most specific selector first, then fallback
+        let targetSelector = selector1;
+        if (selector1.length === 0 && selector2.length > 0) {
+            targetSelector = selector2;
+            console.log('Using fallback selector2 for residential rental');
+        } else if (selector1.length === 0 && selector2.length === 0 && selector3.length > 0) {
+            targetSelector = selector3;
+            console.log('Using fallback selector3 for residential rental');
+        } else if (selector1.length === 0 && selector2.length === 0 && selector3.length === 0 && selector4.length > 0) {
+            targetSelector = selector4;
+            console.log('Using fallback selector4 for residential rental');
+        }
+        
+        propertyData = targetSelector.serialize();
+        
+        // Check if "All" checkbox is checked for residential rental
+        const allCheckbox = $('.propertyType-filter-container.residential_rental .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
         const isAllSelected = allCheckbox.length > 0;
         
         if (isAllSelected) {
             propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
-            console.log(`All property types selected for rental - added flag`);
+            console.log(`All property types selected for residential rental - added flag`);
         }
-        console.log(`Collecting rental property data: ${propertyData}`);
+        console.log(`Collecting residential rental property data: ${propertyData}`);
+    } else if (currentCategory === 'commercial_rental') {
+        // Debug: Check selectors for commercial rental
+        const selector1 = $('.propertyType-filter-container.commercial_rental .propertyTypeFilter input[name="comm_type[]"]:checked');
+        const selector2 = $('.propertyType-filter-container.commercial_rental input[name="comm_type[]"]:checked');
+        const selector3 = $('input[name="comm_type[]"]:checked');
+        
+        console.log(`DEBUG: Commercial rental checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}`);
+        
+        let targetSelector = selector1.length > 0 ? selector1 : (selector2.length > 0 ? selector2 : selector3);
+        propertyData = targetSelector.serialize();
+        
+        // Check if "All" checkbox is checked for commercial rental
+        const allCheckbox = $('.propertyType-filter-container.commercial_rental .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
+        const isAllSelected = allCheckbox.length > 0;
+        
+        if (isAllSelected) {
+            propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
+            console.log(`All property types selected for commercial rental - added flag`);
+        }
+        console.log(`Collecting commercial rental property data: ${propertyData}`);
+    } else if (currentCategory === 'land_sale') {
+        // Debug: Check selectors for land sale
+        const selector1 = $('.propertyType-filter-container.land_sale .propertyTypeFilter input[name="sale_type[]"]:checked');
+        const selector2 = $('.propertyType-filter-container.land_sale input[name="sale_type[]"]:checked');
+        const selector3 = $('input[name="sale_type[]"]:checked');
+        
+        console.log(`DEBUG: Land sale checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}`);
+        
+        let targetSelector = selector1.length > 0 ? selector1 : (selector2.length > 0 ? selector2 : selector3);
+        propertyData = targetSelector.serialize();
+        
+        // Check if "All" checkbox is checked for land sale
+        const allCheckbox = $('.propertyType-filter-container.land_sale .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
+        const isAllSelected = allCheckbox.length > 0;
+        
+        if (isAllSelected) {
+            propertyData += (propertyData ? '&' : '') + 'all_property_types=true';
+            console.log(`All property types selected for land sale - added flag`);
+        }
+        console.log(`Collecting land sale property data: ${propertyData}`);
     }
     let moreData = $('.moreFilters').find('input, select').filter(function() {
         const element = $(this);
@@ -554,10 +637,14 @@ function prepareSearchQueryParams(formClass) {
         filters.type = [];
         // Collect checked property types based on current category (only from visible/active category)
         const currentCategory = filters.category || $('#category').val() || 'for_sale';
+        // console.log('DEBUG: Collecting property types for category:', currentCategory);
+
         $(`.propertyType-filter-container.${currentCategory}:visible .propertyTypeFilter input[type="checkbox"]:checked`).each(function() {
             if ($(this).val() !== 'all') {
                 const inputName = $(this).attr('name');
                 const inputValue = $(this).val();
+                // console.log(`DEBUG: Found checked property type: ${inputValue} with name: ${inputName} for category: ${currentCategory}`);
+
                 // Store in the correct array based on the input name and avoid duplicates
                 if (inputName === 'sale_type[]') {
                     if (!filters.sale_type) filters.sale_type = [];
@@ -589,11 +676,29 @@ function prepareSearchQueryParams(formClass) {
             (!filters.type || filters.type.length === 0)) {
             // Determine current category and map accordingly
             const currentCategory = filters.category || $('#category').val();
+            // console.log('DEBUG: Mapping property_types to category-specific arrays for category:', currentCategory);
+
             if (currentCategory === 'residential_sale' || currentCategory === 'for_sale') {
                 filters.sale_type = [...filters.property_types];
-                filters.property_types = [];
+            } else if (currentCategory === 'commercial_sale' || currentCategory === 'commercial_rental') {
+                filters.comm_type = [...filters.property_types];
+            } else if (currentCategory === 'residential_rental') {
+                filters.type = [...filters.property_types];
+            } else if (currentCategory === 'land_sale') {
+                filters.sale_type = [...filters.property_types];
             }
+
+            // Clear property_types after mapping to avoid duplication
+            filters.property_types = [];
         }
+
+        // console.log('DEBUG: Final property type filters after processing:', {
+        //     category: currentCategory,
+        //     sale_type: filters.sale_type,
+        //     comm_type: filters.comm_type,
+        //     type: filters.type,
+        //     property_types: filters.property_types
+        // });
     }
 
     // More filters parameters
@@ -874,6 +979,20 @@ function submitSaveSearch() {
         return;
     }
 
+    // Debug: Log current query parameters before saving
+    // console.log('DEBUG: Save search - current query param:', queryParam);
+    
+    // Parse and debug the query parameters
+    // const urlParams = new URLSearchParams(queryParam);
+    // const debugParams = {
+    //     category: urlParams.get('category'),
+    //     type: urlParams.getAll('type[]'),
+    //     comm_type: urlParams.getAll('comm_type[]'),
+    //     sale_type: urlParams.getAll('sale_type[]'),
+    //     property_types: urlParams.getAll('property_types[]')
+    // };
+    // console.log('DEBUG: Save search - parsed property type parameters:', debugParams);
+
     const payload = {
         name: keyword,
         alert: alertNotification,
@@ -1038,6 +1157,34 @@ function initializeFiltersFromCurrentInputs() {
     updateURLFromFilters();
 }
 
+function toggleFiltersBasedOnCategory(category) {
+    // Get all filter containers
+    const propertyTypeFilter = $('.propertyType-filter-container');
+    const moreFilters = $('#moreFiltersContainer');
+    const bedsBathsFilter = $('.beds-filter-container');
+    
+    // Show all filters by default
+    propertyTypeFilter.removeClass('hide');
+    moreFilters.removeClass('hide');
+    bedsBathsFilter.removeClass('hide');
+    
+    // Hide specific filters for land_sale category
+    if (category === 'land_sale') {
+        propertyTypeFilter.addClass('hide');
+        moreFilters.addClass('hide');
+        bedsBathsFilter.addClass('hide');
+    } else {
+        // For other categories, show only the relevant property type container
+        propertyTypeFilter.addClass('hide');
+        $(`.propertyType-filter-container.${category}`).removeClass('hide');
+        
+        // If the category doesn't have a specific container, show for_sale as default
+        if ($(`.propertyType-filter-container.${category}`).length === 0) {
+            $('.propertyType-filter-container.for_sale').removeClass('hide');
+        }
+    }
+}
+
 // Initialize when DOM is ready
 $(document).ready(function() {
     // Set up event listeners for all filter forms
@@ -1071,6 +1218,24 @@ $(document).ready(function() {
         e.preventDefault();
         prepareSearchQueryParams('moreFilters');
     });
+
+    // Show the correct property type container based on initial URL category
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCategory = urlParams.get('category') || $('#category').val() || 'for_sale';
+    
+    // Use the toggle function to handle initial state
+    toggleFiltersBasedOnCategory(initialCategory);
+
+    // // Hide all property type containers first
+    // $('.propertyType-filter-container').addClass('hide');
+    
+    // // Show the container for the current category
+    // $(`.propertyType-filter-container.${initialCategory}`).removeClass('hide');
+    
+    // // If the category doesn't have a specific container, show for_sale as default
+    // if ($(`.propertyType-filter-container.${initialCategory}`).length === 0) {
+    //     $('.propertyType-filter-container.for_sale').removeClass('hide');
+    // }
     
     // Update filters when individual checkboxes or inputs change
     $(document).on('change', '.propertyTypeFilter input[type="checkbox"], .moreFilters input[type="checkbox"], input[name="beds"], input[name="attached_bath"]', function() {
@@ -1090,6 +1255,7 @@ $(document).ready(function() {
     });
     // Initialize filters with any existing values from all filter sections
     prepareSearchQueryParams('initialize');
+
     // Set up save search button click handler
     $('#saveSearchSubmit').on('click', submitSaveSearch);
     // Reset buttons
@@ -1155,6 +1321,9 @@ $(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio'
     // Clear existing property type selections when category changes
     $('.propertyTypeFilter input[type="checkbox"]').prop('checked', false);
     
+    // Use the toggle function to handle property type containers
+    toggleFiltersBasedOnCategory(selectedCategory);
+    
     // Call resetValue if it exists (from the blade file)
     if (typeof resetValue === 'function') {
         resetValue();
@@ -1165,33 +1334,12 @@ $(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio'
         updateDropdownTitle();
     }
 
-    // Show/hide property type containers and other filters based on category
-    if (typeof showHideFiltersOnCategory === 'function') {
-        showHideFiltersOnCategory().then(() => {
-            // Update save search summary immediately after category change
-            updateSearchCriteriaSummary();
-            // Clear the flag to allow normal summary updates
-            $('.search-criteria-summary').data('category-updating', false);
-            // Apply the filter after the category filters are shown/hidden
-            applyAndSubmitFilter();
-        });
-    } else {
-        // Fallback if showHideFiltersOnCategory doesn't exist
-        $('.propertyType-filter-container').addClass('hide');
-        $(`.propertyType-filter-container.${selectedCategory}`).removeClass('hide');
-
-        // If the new category doesn't exist, show for_sale as default
-        if ($(`.propertyType-filter-container.${selectedCategory}`).length === 0) {
-            $('.propertyType-filter-container.for_sale').removeClass('hide');
-        }
-        
-        // Update save search summary immediately after category change
-        updateSearchCriteriaSummary();
-        // Clear the flag to allow normal summary updates
-        $('.search-criteria-summary').data('category-updating', false);
-        // Apply the filter with the new category
-        applyAndSubmitFilter();
-    }
+    // Update save search summary immediately after category change
+    updateSearchCriteriaSummary();
+    // Clear the flag to allow normal summary updates
+    $('.search-criteria-summary').data('category-updating', false);
+    // Apply the filter with the new category
+    applyAndSubmitFilter();
 });
 
 async function cloneInputToSubmitFilterForm($sourceForm) {

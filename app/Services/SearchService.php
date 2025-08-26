@@ -270,7 +270,7 @@ END) <= ?",
         // Array of filterable fields and their database column names
         $filterableFields = [
             "type" => "type",
-            // sale_type is handled separately above with mapping logic
+            // sale_type is handled separately below with mapping logic
             "comm_type" => "comm_type",
             "land_type" => "land_type",
             "attached_bath" => "attached_bath", // We'll apply the half bath logic here
@@ -507,6 +507,25 @@ END) DESC");
                     " | Query Param: {$saveSearch->query_param}"
                 );
 
+                // Debug: Check if this saved search has property type filters
+                $searchCriteriaDebug = [];
+                parse_str($saveSearch->query_param, $searchCriteriaDebug);
+                $propertyTypeFilters = [];
+                if (isset($searchCriteriaDebug['type'])) $propertyTypeFilters['type'] = $searchCriteriaDebug['type'];
+                if (isset($searchCriteriaDebug['comm_type'])) $propertyTypeFilters['comm_type'] = $searchCriteriaDebug['comm_type'];
+                if (isset($searchCriteriaDebug['sale_type'])) $propertyTypeFilters['sale_type'] = $searchCriteriaDebug['sale_type'];
+                if (isset($searchCriteriaDebug['property_types'])) $propertyTypeFilters['property_types'] = $searchCriteriaDebug['property_types'];
+                
+                if (!empty($propertyTypeFilters)) {
+                    \Log::channel("saveSearchEmails")->debug(
+                        "Saved search ID {$saveSearch->id} has property type filters: " . json_encode($propertyTypeFilters)
+                    );
+                } else {
+                    \Log::channel("saveSearchEmails")->debug(
+                        "Saved search ID {$saveSearch->id} has NO property type filters - category: " . ($searchCriteriaDebug['category'] ?? 'null')
+                    );
+                }
+
                 // Build request
                 $queryParam = $saveSearch->query_param . "&id={$property->id}";
                 $request = self::requestFromQueryString($queryParam);
@@ -669,6 +688,20 @@ END) DESC");
                         } else {
                             if ($property->sale_type != $searchCriteria['sale_type']) {
                                 $mismatchReasons[] = "Sale type mismatch (wanted: {$searchCriteria['sale_type']}, got: {$propSaleType})";
+                            }
+                        }
+                    }
+                    
+                    // Check comm_type for commercial properties
+                    if (isset($searchCriteria['comm_type'])) {
+                        $propCommType = is_array($property->comm_type) ? json_encode($property->comm_type) : $property->comm_type;
+                        if (is_array($searchCriteria['comm_type'])) {
+                            if (!in_array($property->comm_type, $searchCriteria['comm_type'])) {
+                                $mismatchReasons[] = "Commercial type mismatch (wanted: " . implode('|', $searchCriteria['comm_type']) . ", got: {$propCommType})";
+                            }
+                        } else {
+                            if ($property->comm_type != $searchCriteria['comm_type']) {
+                                $mismatchReasons[] = "Commercial type mismatch (wanted: {$searchCriteria['comm_type']}, got: {$propCommType})";
                             }
                         }
                     }
