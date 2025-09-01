@@ -61,7 +61,7 @@
 
                     <button class="btn btn-success btn-lg">{{ themeqx_price_ng($ad) }}</button>
                     <h4 class="ads-detail-title">@lang('app.description')</h4>
-                    <p> {!! nl2br($ad->description) !!} </p>
+                    <p> {{ nl2br(e($ad->description)) }} </p>
 
                     @if($enable_monetize)
                         {!! get_option('monetize_code_below_ad_description') !!}
