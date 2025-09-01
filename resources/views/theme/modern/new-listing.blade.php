@@ -854,7 +854,6 @@ var ads = {!! json_encode($map_ads->toArray()) !!};
         }
       function doNothing() {}
     </script>
-    <script async
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZX8lkx1Dx4cZxNPicTYfZBNKAxkLhaZM&loading=async&callback=initMap">
-    </script>
+    
+    <script async src="https://maps.googleapis.com/maps/api/js?key={{ get_option('google_map_api_key') }}&callback=initMap"></script>
 @endsection

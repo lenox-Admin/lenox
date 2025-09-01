@@ -517,8 +517,6 @@ console.log(ads);
             }
         }
       function doNothing() {}
-    </script>
-    <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCWELyh7Ibn7Kg6sL9ZujlBRIagEwk-WSs&callback=initMap">
-    </script>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ get_option('google_map_api_key') }}&callback=initMap"></script>
 @endsection

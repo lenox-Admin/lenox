@@ -1316,6 +1316,9 @@ class UserController extends Controller
             $data['property_image'] = $ad->media_img->isNotEmpty()
                 ? media_url($ad->media_img->first())
                 : asset('uploads/placeholder.png');
+            $data['price'] = $ad->price;
+            $data['beds'] = $ad->beds;
+            $data['baths'] = $ad->attached_bath + $ad->half_bath;
             $data['property_address'] = $ad->street_num .' ' .$ad->street_name .' ' .$ad->street_type_text ."\n" .$ad->city?->city_name .', ' .$ad->state?->state_name .' ' .$ad->zipcode ?? '';
 
 
