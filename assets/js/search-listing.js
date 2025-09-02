@@ -39,12 +39,13 @@ const filters = {};
 let isRestoringSavedSearch = false;
 
 // Helper function to filter parameters based on category
+// Helper function to filter parameters based on category
 function shouldIncludeParameter(key, value, category) {
     // Always include basic parameters  
     const basicParams = ['street_number', 'street_name', 'street_type', 'city', 'state', 'zipcode',
         'searchTerms', 'sortBy', 'page', 'minimum_price', 'maximum_price', 'min_price',
         'max_price', 'keyword', 'user_type[]', 'min_lot_size', 'max_lot_size', 
-        'min_year_built', 'max_year_built', 'beds', 'attached_bath', 'min_sqft', 'max_sqft'
+        'min_year_built', 'max_year_built', 'min_sqft', 'max_sqft'
     ];
     if (basicParams.includes(key)) {
         return true;
@@ -52,6 +53,12 @@ function shouldIncludeParameter(key, value, category) {
     // Include category parameter
     if (key === 'category') {
         return true;
+    }
+    
+    // Exclude beds/baths for commercial categories
+    if ((category === 'commercial_sale' || category === 'commercial_rental') && 
+        (key === 'beds' || key === 'attached_bath')) {
+        return false;
     }
     
     // Category-specific parameter filtering
@@ -83,12 +90,12 @@ function shouldIncludeParameter(key, value, category) {
             return false;
         }
     } else if (category === 'commercial_rental') {
-        // For commercial rentals: only allow comm_type[]
-        if (key === 'comm_type[]') {
+        // For commercial rentals: only allow type[]
+        if (key === 'type[]') {
             return true;
         }
         // Exclude sale and residential rental specific parameters
-        if (key === 'sale_type[]' || key === 'type[]') {
+        if (key === 'sale_type[]' || key === 'comm_type[]') {
             return false;
         }
     } else if (category === 'land_sale') {
@@ -104,12 +111,6 @@ function shouldIncludeParameter(key, value, category) {
     // Include any other parameters not explicitly filtered
     return true;
 }
-
-
-
-
-
-
 
 async function applyAndSubmitFilter(page = false) {
     // Skip if we're currently restoring a saved search (unless this IS the restoration call)
@@ -151,6 +152,17 @@ async function applyAndSubmitFilter(page = false) {
         // Replace the category value in formData with the original URL category
         formData = formData.replace(/category=[^&]*/, `category=${urlCategory}`);
     }
+    
+    // Remove any existing property type parameters from main form data to avoid duplicates
+    const initialFormParams = new URLSearchParams(formData);
+    const cleanFormParams = new URLSearchParams();
+    for (const [key, value] of initialFormParams) {
+        // Skip property type parameters as they will be collected separately
+        if (!['sale_type[]', 'comm_type[]', 'type[]', 'property_types[]'].includes(key)) {
+            cleanFormParams.append(key, value);
+        }
+    }
+    formData = cleanFormParams.toString();
 
     // Clean number fields before collecting data
     const numberFields = ['#min_price', '#max_price', '#min_sqft', '#max_sqft', '#min_year_built', '#max_year_built'];
@@ -166,27 +178,24 @@ async function applyAndSubmitFilter(page = false) {
     });
     // Add data from separate filter forms
     let priceData = $('.priceFilter').find('input').filter(':enabled').serialize();
-    let bedsData = $('.bedsNBathFilter').find('input:checked').serialize();
+    
     // Get current category to determine which property types to collect
-    const currentCategory = urlCategory || $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val() || 'for_sale';
+    const currentCategory = filters.category || urlCategory || $('.sale-or-rent-dropdown .radio-group input[type="radio"]:checked').val() || 'for_sale';
+    
+    // Only collect beds/baths data for non-commercial categories
+    let bedsData = '';
+    if (currentCategory !== 'commercial_sale' && currentCategory !== 'commercial_rental') {
+        bedsData = $('.bedsNBathFilter').find('input:checked').serialize();
+    }
     // Only collect property types from the current category's container
     let propertyData = '';
     if (currentCategory === 'for_sale' || currentCategory === 'residential_sale') {
-        // For residential sales, collect sale_type[] checkboxes from any container (including hidden ones)
-        // Use more generic selectors that match the actual DOM structure
-        let allSaleTypeChecked = $('.propertyTypeFilter input[name="sale_type[]"]:checked').serialize();
+        // For residential sales, collect sale_type[] checkboxes from current category container
+        let allSaleTypeChecked = $(`.propertyType-filter-container.${currentCategory} input[name="sale_type[]"]:checked`).serialize();
         
         // Check if "All" checkbox is checked for this category
-        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container input[name="allBtn"][value="all"]:checked');
+        const allCheckbox = $(`.propertyType-filter-container.${currentCategory} input[name="allBtn"][value="all"]:checked`);
         const isAllSelected = allCheckbox.length > 0;
-        
-        // Debug: Check all sale_type checkboxes regardless of container
-        const allSaleTypeCheckboxes = $('.propertyTypeFilter input[name="sale_type[]"]');
-        const checkedSaleTypeCheckboxes = $('.propertyTypeFilter input[name="sale_type[]"]:checked');
-        console.log(`Checkbox debug - all sale_type total: ${allSaleTypeCheckboxes.length}, checked: ${checkedSaleTypeCheckboxes.length}, All selected: ${isAllSelected}`);
-        checkedSaleTypeCheckboxes.each(function() {
-            console.log(` - checked value: ${$(this).val()}, container classes: ${$(this).closest('.propertyType-filter-container').attr('class')}`);
-        });
         
         // If "All" is selected, add a special parameter to indicate this
         propertyData = allSaleTypeChecked;
@@ -196,11 +205,11 @@ async function applyAndSubmitFilter(page = false) {
         }
         console.log(`Collecting residential property data - using: ${propertyData}`);
     } else if (currentCategory === 'commercial_sale') {
-        // For commercial sales, only collect comm_type[] checkboxes 
-        propertyData = $('.propertyTypeFilter .propertyType-filter-container.commercial_sale input[name="comm_type[]"]:checked').serialize();
+        // For commercial sales, only collect comm_type[] checkboxes from current category container
+        propertyData = $(`.propertyType-filter-container.${currentCategory} input[name="comm_type[]"]:checked`).serialize();
         
         // Check if "All" checkbox is checked for commercial
-        const allCheckbox = $('.propertyTypeFilter .propertyType-filter-container.commercial_sale input[name="allBtn"][value="all"]:checked');
+        const allCheckbox = $(`.propertyType-filter-container.${currentCategory} input[name="allBtn"][value="all"]:checked`);
         const isAllSelected = allCheckbox.length > 0;
         
         if (isAllSelected) {
@@ -209,36 +218,11 @@ async function applyAndSubmitFilter(page = false) {
         }
         console.log(`Collecting commercial property data: ${propertyData}`);
     } else if (currentCategory === 'residential_rental') {
-        // Debug: Check all possible selectors for residential rental
-        const selector1 = $('.propertyType-filter-container.residential_rental .propertyTypeFilter input[name="type[]"]:checked');
-        const selector2 = $('.propertyType-filter-container.residential_rental input[name="type[]"]:checked');
-        const selector3 = $('.propertyTypeFilter input[name="type[]"]:checked');
-        const selector4 = $('input[name="type[]"]:checked');
-        
-        console.log(`DEBUG: Residential rental checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}, selector4: ${selector4.length}`);
-        
-        // Debug: Show values of found checkboxes
-        selector4.each(function() {
-            console.log(`DEBUG: Found type[] checkbox: value="${$(this).val()}" checked=${$(this).is(':checked')} visible=${$(this).is(':visible')}`);
-        });
-        
-        // Try the most specific selector first, then fallback
-        let targetSelector = selector1;
-        if (selector1.length === 0 && selector2.length > 0) {
-            targetSelector = selector2;
-            console.log('Using fallback selector2 for residential rental');
-        } else if (selector1.length === 0 && selector2.length === 0 && selector3.length > 0) {
-            targetSelector = selector3;
-            console.log('Using fallback selector3 for residential rental');
-        } else if (selector1.length === 0 && selector2.length === 0 && selector3.length === 0 && selector4.length > 0) {
-            targetSelector = selector4;
-            console.log('Using fallback selector4 for residential rental');
-        }
-        
-        propertyData = targetSelector.serialize();
+        // For residential rentals, collect type[] checkboxes from current category container
+        propertyData = $(`.propertyType-filter-container.${currentCategory} input[name="type[]"]:checked`).serialize();
         
         // Check if "All" checkbox is checked for residential rental
-        const allCheckbox = $('.propertyType-filter-container.residential_rental .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
+        const allCheckbox = $(`.propertyType-filter-container.${currentCategory} input[name="allBtn"][value="all"]:checked`);
         const isAllSelected = allCheckbox.length > 0;
         
         if (isAllSelected) {
@@ -247,18 +231,11 @@ async function applyAndSubmitFilter(page = false) {
         }
         console.log(`Collecting residential rental property data: ${propertyData}`);
     } else if (currentCategory === 'commercial_rental') {
-        // Debug: Check selectors for commercial rental
-        const selector1 = $('.propertyType-filter-container.commercial_rental .propertyTypeFilter input[name="comm_type[]"]:checked');
-        const selector2 = $('.propertyType-filter-container.commercial_rental input[name="comm_type[]"]:checked');
-        const selector3 = $('input[name="comm_type[]"]:checked');
-        
-        console.log(`DEBUG: Commercial rental checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}`);
-        
-        let targetSelector = selector1.length > 0 ? selector1 : (selector2.length > 0 ? selector2 : selector3);
-        propertyData = targetSelector.serialize();
+        // For commercial rentals, collect type[] checkboxes from current category container
+        propertyData = $(`.propertyType-filter-container.${currentCategory} input[name="type[]"]:checked`).serialize();
         
         // Check if "All" checkbox is checked for commercial rental
-        const allCheckbox = $('.propertyType-filter-container.commercial_rental .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
+        const allCheckbox = $(`.propertyType-filter-container.${currentCategory} input[name="allBtn"][value="all"]:checked`);
         const isAllSelected = allCheckbox.length > 0;
         
         if (isAllSelected) {
@@ -267,18 +244,11 @@ async function applyAndSubmitFilter(page = false) {
         }
         console.log(`Collecting commercial rental property data: ${propertyData}`);
     } else if (currentCategory === 'land_sale') {
-        // Debug: Check selectors for land sale
-        const selector1 = $('.propertyType-filter-container.land_sale .propertyTypeFilter input[name="sale_type[]"]:checked');
-        const selector2 = $('.propertyType-filter-container.land_sale input[name="sale_type[]"]:checked');
-        const selector3 = $('input[name="sale_type[]"]:checked');
-        
-        console.log(`DEBUG: Land sale checkbox counts - selector1: ${selector1.length}, selector2: ${selector2.length}, selector3: ${selector3.length}`);
-        
-        let targetSelector = selector1.length > 0 ? selector1 : (selector2.length > 0 ? selector2 : selector3);
-        propertyData = targetSelector.serialize();
+        // For land sales, collect sale_type[] checkboxes from current category container
+        propertyData = $(`.propertyType-filter-container.${currentCategory} input[name="sale_type[]"]:checked`).serialize();
         
         // Check if "All" checkbox is checked for land sale
-        const allCheckbox = $('.propertyType-filter-container.land_sale .propertyTypeFilter input[name="allBtn"][value="all"]:checked');
+        const allCheckbox = $(`.propertyType-filter-container.${currentCategory} input[name="allBtn"][value="all"]:checked`);
         const isAllSelected = allCheckbox.length > 0;
         
         if (isAllSelected) {
@@ -287,6 +257,7 @@ async function applyAndSubmitFilter(page = false) {
         }
         console.log(`Collecting land sale property data: ${propertyData}`);
     }
+
     let moreData = $('.moreFilters').find('input, select').filter(function() {
         const element = $(this);
         const isEnabled = element.is(':enabled');
@@ -587,6 +558,11 @@ function prepareSearchQueryParams(formClass) {
         if (filters.category) {
             $('#category').val(filters.category);
         }
+        // Clear all property type filters when category changes
+        filters.sale_type = [];
+        filters.comm_type = [];
+        filters.type = [];
+        filters.property_types = [];
     } else {
         // Prioritize URL category (for saved searches) over radio button
         if (urlCategory && isRestoringSavedSearch) {
@@ -623,13 +599,21 @@ function prepareSearchQueryParams(formClass) {
     }
 
     // Beds/Baths filter parameters
-    if (formClass.includes("bedsNBathFilter") || formClass === 'initialize') {
-        filters.beds = $('input[name="beds"]:checked').val();
-        filters.attached_bath = $('input[name="attached_bath"]:checked').val();
+    if (formClass.includes("bedsNBathFilter") || formClass === 'initialize' || formClass === 'categoryChange') {
+        // Only collect beds/baths for non-commercial categories
+        const currentCategory = filters.category || $('#category').val() || 'for_sale';
+        if (currentCategory !== 'commercial_sale' && currentCategory !== 'commercial_rental') {
+            filters.beds = $('input[name="beds"]:checked').val();
+            filters.attached_bath = $('input[name="attached_bath"]:checked').val();
+        } else {
+            // Clear beds/baths for commercial categories
+            filters.beds = '';
+            filters.attached_bath = '';
+        }
     }
 
     // Property type filter parameters - handle category-specific naming
-    if (formClass.includes("propertyTypeFilter") || formClass === 'initialize') {
+    if (formClass.includes("propertyTypeFilter") || formClass === 'initialize' || formClass === 'categoryChange') {
         // Clear all property type arrays first
         filters.property_types = [];
         filters.sale_type = [];
@@ -639,7 +623,7 @@ function prepareSearchQueryParams(formClass) {
         const currentCategory = filters.category || $('#category').val() || 'for_sale';
         // console.log('DEBUG: Collecting property types for category:', currentCategory);
 
-        $(`.propertyType-filter-container.${currentCategory}:visible .propertyTypeFilter input[type="checkbox"]:checked`).each(function() {
+        $(`.propertyType-filter-container.${currentCategory} input[type="checkbox"]:checked`).each(function() {
             if ($(this).val() !== 'all') {
                 const inputName = $(this).attr('name');
                 const inputValue = $(this).val();
@@ -662,11 +646,6 @@ function prepareSearchQueryParams(formClass) {
                         filters.type.push(inputValue);
                     }
                 }
-                // Also add to general property_types array for consistency
-                if (!filters.property_types) filters.property_types = [];
-                if (!filters.property_types.includes(inputValue)) {
-                    filters.property_types.push(inputValue);
-                }
             }
         });
         // For backwards compatibility, if no category-specific types but property_types exist
@@ -680,9 +659,9 @@ function prepareSearchQueryParams(formClass) {
 
             if (currentCategory === 'residential_sale' || currentCategory === 'for_sale') {
                 filters.sale_type = [...filters.property_types];
-            } else if (currentCategory === 'commercial_sale' || currentCategory === 'commercial_rental') {
+            } else if (currentCategory === 'commercial_sale') {
                 filters.comm_type = [...filters.property_types];
-            } else if (currentCategory === 'residential_rental') {
+            } else if (currentCategory === 'commercial_rental' || currentCategory === 'residential_rental') {
                 filters.type = [...filters.property_types];
             } else if (currentCategory === 'land_sale') {
                 filters.sale_type = [...filters.property_types];
@@ -763,7 +742,6 @@ function prepareSearchQueryParams(formClass) {
     }
     console.log("Filters prepared:", filters);
     updateURLFromFilters();
-    updateSearchCriteriaSummary();
 }
 
 /**
@@ -779,7 +757,7 @@ function updateURLFromFilters() {
             value.forEach(val => {
                 if (val !== '' && val !== undefined && val !== null) {
                     // Use proper array notation for array parameters
-                    const paramKey = ['user_type', 'parking', 'laundry', 'pets', 'utilities', 'comm_type', 'type', 'property_types', 'sale_type'].includes(key) ?
+                    const paramKey = ['user_type', 'parking', 'laundry', 'pets', 'utilities', 'comm_type', 'type', 'sale_type'].includes(key) ?
                         key + '[]' :
                         key;
                     params.append(paramKey, val);
@@ -832,6 +810,7 @@ function updateSearchCriteriaSummary() {
     if (addressParts.length > 0) {
         summary += 'Location: ' + addressParts.join(' ') + '\n';
     }
+    
     // Handle searchTerms first (override location if present)
     if (filters.searchTerms) {
         summary = 'Search: ' + filters.searchTerms + '\n';
@@ -852,14 +831,25 @@ function updateSearchCriteriaSummary() {
         console.log('updateSearchCriteriaSummary - Category set to:', categoryDisplay);
     }
     
-    // Property Types (from checkboxes) - avoid duplicates
+    
+    // Property Types - handle all category-specific types properly
     if (filters.sale_type && Array.isArray(filters.sale_type) && filters.sale_type.length > 0) {
-        // Remove duplicates and filter out empty values
         const uniqueTypes = [...new Set(filters.sale_type.filter(type => type && type.trim() !== ''))];
         if (uniqueTypes.length > 0) {
             summary += 'Property Type: ' + uniqueTypes.join(', ') + '\n';
         }
+    } else if (filters.comm_type && Array.isArray(filters.comm_type) && filters.comm_type.length > 0) {
+        const uniqueTypes = [...new Set(filters.comm_type.filter(type => type && type.trim() !== ''))];
+        if (uniqueTypes.length > 0) {
+            summary += 'Property Type: ' + uniqueTypes.join(', ') + '\n';
+        }
+    } else if (filters.type && Array.isArray(filters.type) && filters.type.length > 0) {
+        const uniqueTypes = [...new Set(filters.type.filter(type => type && type.trim() !== ''))];
+        if (uniqueTypes.length > 0) {
+            summary += 'Property Type: ' + uniqueTypes.join(', ') + '\n';
+        }
     }
+    
     // Price range
     if (filters.min_price || filters.max_price) {
         summary += 'Price: ';
@@ -871,6 +861,7 @@ function updateSearchCriteriaSummary() {
             summary += 'Up to $' + numberWithCommas(filters.max_price) + '\n';
         }
     }
+    
     // Beds/Baths
     if (filters.beds || filters.attached_bath) {
         if (filters.beds) {
@@ -880,10 +871,7 @@ function updateSearchCriteriaSummary() {
             summary += 'Attached Bath: ' + filters.attached_bath + '+\n';
         }
     }
-    // Property types
-    if (filters.property_types && filters.property_types.length > 0) {
-        summary += 'Property Types: ' + filters.property_types.join(', ') + '\n';
-    }
+
     // More filters
     if (filters.keyword) {
         summary += 'Keywords: ' + filters.keyword + '\n';
@@ -891,17 +879,18 @@ function updateSearchCriteriaSummary() {
     if (filters.openhouse === 'true') {
         summary += 'Open House only\n';
     }
+    
     // User type (listing type) - avoid duplicates
     if (filters.user_type && filters.user_type.length > 0) {
         const userTypeMap = {
             'agent': 'By Agent',
             'landlord': 'By Owner'
         };
-        // Remove duplicates
         const uniqueUserTypes = [...new Set(filters.user_type.filter(type => type && type.trim() !== ''))];
         const userTypeLabels = uniqueUserTypes.map(type => userTypeMap[type] || type);
         summary += 'User Type: ' + userTypeLabels.join(', ') + '\n';
     }
+    
     // Square footage  
     if (filters.min_sqft || filters.max_sqft) {
         summary += 'Sqft: ';
@@ -913,13 +902,13 @@ function updateSearchCriteriaSummary() {
             summary += 'Up to ' + numberWithCommas(filters.max_sqft) + ' sq ft\n';
         }
     }
+
     // Lot size
     if (filters.min_lot_size || filters.max_lot_size) {
         summary += 'Lot Size: ';
-        // Convert square feet to acres if the value is large enough
         const formatLotSize = (sqft) => {
             const sqftNum = parseFloat(sqft);
-            if (sqftNum >= 43560) { // 43,560 sq ft = 1 acre
+            if (sqftNum >= 43560) {
                 const acres = (sqftNum / 43560).toFixed(2);
                 return acres + (acres == 1 ? ' Acre' : ' Acres');
             }
@@ -934,6 +923,7 @@ function updateSearchCriteriaSummary() {
             summary += 'Up to ' + formatLotSize(filters.max_lot_size) + '\n';
         }
     }
+    
     // Year built
     if (filters.min_year_built || filters.max_year_built) {
         summary += 'Year Built: ';
@@ -945,6 +935,7 @@ function updateSearchCriteriaSummary() {
             summary += 'Up to ' + filters.max_year_built + '\n';
         }
     }
+
     // Amenities for residential rentals
     const amenities = [];
     if (filters.parking && filters.parking.length > 0) {
@@ -962,6 +953,7 @@ function updateSearchCriteriaSummary() {
     if (amenities.length > 0) {
         summary += amenities.join('\n') + '\n';
     }
+    
     $('.search-criteria-summary').text(summary.trim());
     console.log('updateSearchCriteriaSummary - Final summary:', summary.trim());
 }
@@ -1173,6 +1165,18 @@ function toggleFiltersBasedOnCategory(category) {
         propertyTypeFilter.addClass('hide');
         moreFilters.addClass('hide');
         bedsBathsFilter.addClass('hide');
+    } else if (category === 'commercial_sale' || category === 'commercial_rental') {
+        // Hide beds/baths filter for commercial categories
+        bedsBathsFilter.addClass('hide');
+        
+        // Show only the relevant property type container
+        propertyTypeFilter.addClass('hide');
+        $(`.propertyType-filter-container.${category}`).removeClass('hide');
+        
+        // If the category doesn't have a specific container, show for_sale as default
+        if ($(`.propertyType-filter-container.${category}`).length === 0) {
+            $('.propertyType-filter-container.for_sale').removeClass('hide');
+        }
     } else {
         // For other categories, show only the relevant property type container
         propertyTypeFilter.addClass('hide');
@@ -1213,6 +1217,7 @@ $(document).ready(function() {
     $('.propertyTypeFilter').on('submit', function(e) {
         e.preventDefault();
         prepareSearchQueryParams('propertyTypeFilter');
+        applyAndSubmitFilter();
     });
     $('.moreFilters').on('submit', function(e) {
         e.preventDefault();
@@ -1334,11 +1339,9 @@ $(document).on("change", ".sale-or-rent-dropdown .radio-group input[type='radio'
         updateDropdownTitle();
     }
 
-    // Update save search summary immediately after category change
-    updateSearchCriteriaSummary();
     // Clear the flag to allow normal summary updates
     $('.search-criteria-summary').data('category-updating', false);
-    // Apply the filter with the new category
+    // Apply the filter with the new category (this will update the summary)
     applyAndSubmitFilter();
 });
 
@@ -1823,3 +1826,8 @@ function addCommaInNum() {
         }
     });
 }
+
+// Also handle property type checkboxes that might not be inside a form with propertyTypeFilter class
+$(document).on('change', '.propertyType-filter-container input[type="checkbox"]', function() {
+    prepareSearchQueryParams('propertyTypeFilter');
+});
