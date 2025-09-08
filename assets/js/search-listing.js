@@ -158,7 +158,7 @@ async function applyAndSubmitFilter(page = false) {
     const cleanFormParams = new URLSearchParams();
     for (const [key, value] of initialFormParams) {
         // Skip property type parameters as they will be collected separately
-        if (!['sale_type[]', 'comm_type[]', 'type[]', 'property_types[]'].includes(key)) {
+        if (!['sale_type[]', 'comm_type[]', 'type[]', 'property_types[]', 'user_type[]'].includes(key)) {
             cleanFormParams.append(key, value);
         }
     }
@@ -266,9 +266,21 @@ async function applyAndSubmitFilter(page = false) {
         const isNumber = element.attr('type') === 'number';
         const isSelect = element.is('select');
         const hasValue = element.val() && element.val().trim() !== '';
+        
+        // // Skip user_type checkboxes to avoid duplication - they're handled separately
+        // if (element.attr('name') === 'user_type[]') {
+        //     return false;
+        // }
+        
         // Include if it's a checked checkbox/radio OR a text/number/select input with a value
         return isEnabled && (isChecked || ((isText || isNumber || isSelect) && hasValue));
     }).serialize();
+
+    // // Add user_type data separately to avoid duplication
+    // if (filters.user_type && filters.user_type.length > 0) {
+    //     const userTypeParams = filters.user_type.map(type => `user_type%5B%5D=${encodeURIComponent(type)}`).join('&');
+    //     moreData = moreData ? `${moreData}&${userTypeParams}` : userTypeParams;
+    // }
     // Restore formatted values for display
     Object.keys(originalValues).forEach(function(selector) {
         $(selector).val(originalValues[selector]);
@@ -686,14 +698,23 @@ function prepareSearchQueryParams(formClass) {
         filters.keyword = $('#keyword').val() || '';
         // Open house checkbox
         filters.openhouse = $('input[name="openhouse"]:checked').length > 0 ? 'true' : '';
-        // Listing type checkboxes - avoid duplicates
+        
+        // Listing type checkboxes - handle "All" checkbox properly
         filters.user_type = [];
-        $('input[name="user_type[]"]:checked').each(function() {
-            const value = $(this).val();
-            if (value && !filters.user_type.includes(value)) {
-                filters.user_type.push(value);
-            }
-        });
+        const allUserChecked = $('#allUser').prop('checked');
+
+        if (allUserChecked) {
+            // If "All" is checked, set both agent and landlord
+            filters.user_type = ['agent', 'landlord'];
+        } else {
+            // Only collect individual selections when "All" is not checked
+            $('input[name="user_type[]"]:checked').each(function() {
+                const value = $(this).val();
+                if (value && !filters.user_type.includes(value)) {
+                    filters.user_type.push(value);
+                }
+            });
+        }
         // Parking checkboxes - avoid duplicates
         filters.parking = [];
         $('input[name="parking[]"]:checked').each(function() {
@@ -880,15 +901,16 @@ function updateSearchCriteriaSummary() {
         summary += 'Open House only\n';
     }
     
-    // User type (listing type) - avoid duplicates
+    // User type (listing type) - avoid duplicates and only update after Apply
     if (filters.user_type && filters.user_type.length > 0) {
-        const userTypeMap = {
-            'agent': 'By Agent',
-            'landlord': 'By Owner'
-        };
+        // Deduplicate and filter out empty values
         const uniqueUserTypes = [...new Set(filters.user_type.filter(type => type && type.trim() !== ''))];
-        const userTypeLabels = uniqueUserTypes.map(type => userTypeMap[type] || type);
-        summary += 'User Type: ' + userTypeLabels.join(', ') + '\n';
+        // If "All" is selected, show both agent and landlord only once
+        if (uniqueUserTypes.length === 2 && uniqueUserTypes.includes('agent') && uniqueUserTypes.includes('landlord')) {
+            summary += 'User Type: agent, landlord\n';
+        } else if (uniqueUserTypes.length === 1) {
+            summary += 'User Type: ' + uniqueUserTypes[0] + '\n';
+        }
     }
     
     // Square footage  
@@ -1081,8 +1103,19 @@ function initializeFiltersFromURL() {
     if (urlParams.get('min_year_built')) filters.min_year_built = urlParams.get('min_year_built');
     if (urlParams.get('max_year_built')) filters.max_year_built = urlParams.get('max_year_built');
     // Array parameters
+    // Around line 1105-1110, replace the user_type logic:
     const userTypeValues = urlParams.getAll('user_type[]');
-    if (userTypeValues.length > 0) filters.user_type = [...new Set(userTypeValues.filter(val => val && val.trim() !== ''))];
+    if (userTypeValues.length > 0) {
+        // Only set user_type from URL if it's not already set by the form logic
+        if (!filters.user_type || filters.user_type.length === 0) {
+            filters.user_type = [...new Set(userTypeValues.filter(val => val && val.trim() !== ''))];
+        }
+    } else {
+        // If no user_type in URL, set default to "All" (both agent and landlord)
+        if (!filters.user_type || filters.user_type.length === 0) {
+            filters.user_type = ['agent', 'landlord'];
+        }
+    }
     const parkingValues = urlParams.getAll('parking[]');
     if (parkingValues.length > 0) filters.parking = [...new Set(parkingValues.filter(val => val && val.trim() !== ''))];
     const laundryValues = urlParams.getAll('laundry[]');
@@ -1219,10 +1252,6 @@ $(document).ready(function() {
         prepareSearchQueryParams('propertyTypeFilter');
         applyAndSubmitFilter();
     });
-    $('.moreFilters').on('submit', function(e) {
-        e.preventDefault();
-        prepareSearchQueryParams('moreFilters');
-    });
 
     // Show the correct property type container based on initial URL category
     const urlParams = new URLSearchParams(window.location.search);
@@ -1246,8 +1275,14 @@ $(document).ready(function() {
     $(document).on('change', '.propertyTypeFilter input[type="checkbox"], .moreFilters input[type="checkbox"], input[name="beds"], input[name="attached_bath"]', function() {
         const formClass = $(this).closest('.propertyTypeFilter').length ? 'propertyTypeFilter' : 
                           $(this).closest('.moreFilters').length ? 'moreFilters' : 'bedsNBathFilter';
+        // Only update filters for moreFilters on Apply, not on change
+        if (formClass === 'moreFilters') {
+            // Do not update filters immediately for moreFilters
+            return;
+        }
         prepareSearchQueryParams(formClass);
     });
+    // Ensure moreFilters only updates on submit
     
     // Update filters when text inputs change (with debounce)
     let debounceTimer;
@@ -1268,16 +1303,44 @@ $(document).ready(function() {
         e.preventDefault();
         $('#min_price, #max_price').val('');
         prepareSearchQueryParams('priceFilter');
+        applyAndSubmitFilter();
     });
+    
     $('#reset-filters').on('click', function(e) {
         e.preventDefault();
-        // Reset all filter fields
-        $('input[type="text"], input[type="number"]').val('');
-        $('select').val('');
-        $('input[type="checkbox"], input[type="radio"]').prop('checked', false);
-        // Reset the first radio button in each group
-        $('.radio-group input[type="radio"]:first').prop('checked', true);
-        prepareSearchQueryParams('initialize');
+        
+        // Reset only more filters fields
+        $('#moreFiltersContainer input[type="text"], #moreFiltersContainer input[type="number"]').val('');
+        $('#moreFiltersContainer select').val('');
+        $('#moreFiltersContainer input[type="checkbox"], #moreFiltersContainer input[type="radio"]').prop('checked', false);
+        
+        // Reset the first radio button in each group within more filters
+        $('#moreFiltersContainer .radio-group input[type="radio"]:first').prop('checked', true);
+        
+        // Make sure "All" user type is checked by default
+        $('#allUser').prop('checked', true);
+        $('#byAgent, #byOwner').prop('checked', false);
+        
+        // Manually update only the more filters properties in the filters object
+        filters.keyword = '';
+        filters.openhouse = '';
+        // filters.user_type = ['agent', 'landlord']; // Default to "All" (both agent and landlord)
+        filters.parking = [];
+        filters.laundry = [];
+        filters.pets = [];
+        filters.utilities = [];
+        filters.min_sqft = '';
+        filters.max_sqft = '';
+        filters.min_lot_size = '';
+        filters.max_lot_size = '';
+        filters.min_year_built = '';
+        filters.max_year_built = '';
+        
+        // Update URL and summary without affecting other filters
+        updateURLFromFilters();
+
+        // If your filter logic is tied to form submit, submit the form:
+        $('.moreFilters').submit(); // This will trigger the same logic as "Apply"
     });
 });
 
