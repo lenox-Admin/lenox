@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SampleTemplateController;
 use App\Http\Controllers\BulkAgentUploadController;
 use App\Http\Controllers\OTPController;
+use App\Http\Controllers\Auth\RegisterController;
 
 // OTP Verification Routes
 Route::post('/send-otp', [OTPController::class, 'sendOtp'])->name('send.otp');
@@ -110,7 +111,7 @@ Route::get('advanced_search', [AdsController::class, 'advanced_search'])->name('
 
 Auth::routes(['verify' => true]);
 
-Route::get('register/verify/{token}', [Auth\RegisterController::class, 'verify']);
+Route::get('register/verify/{token}', [RegisterController::class, 'verify']);
 
 Route::get('sidebar', [UserController::class, 'showSidebar']);
 

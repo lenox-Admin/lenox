@@ -685,25 +685,6 @@
             disableInvalidMaxOptions(); // Run on load
         });
 
-        document.getElementById('reset-filters').addEventListener('click', function(e) {
-            e.preventDefault(); // Stop default link behavior
-
-            // Only reset More Filters checkboxes & fields inside #moreFiltersContainer
-            $('#moreFiltersContainer input[type="checkbox"]').prop('checked', false);
-            $('#moreFiltersContainer input[type="text"], #moreFiltersContainer select').val('');
-
-            // Remove corresponding hidden inputs if you are adding any to the form dynamically
-            const moreFilterNames = ['parking[]', 'laundry[]', 'pets[]', 'utilities[]', 'user_type[]'];
-
-            moreFilterNames.forEach(name => {
-                $("#submitFilter").find(`input[name="${name}"]`).remove();
-            });
-
-            // Submit the form programmatically
-            document.querySelector('form.moreFilters').submit();
-            location.reload();
-        });
-
         document.getElementById('reset-price').addEventListener('click', function(e) {
             $('#min_price, #max_price').val('');
         });
